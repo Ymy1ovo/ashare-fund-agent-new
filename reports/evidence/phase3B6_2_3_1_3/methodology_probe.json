@@ -1,0 +1,101 @@
+{
+ "000300": {
+  "price_code": "000300",
+  "tr_candidates": [
+   "H00300"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000300.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300_Index_Methodology_cn.pdf",
+  "bytes": 1184619,
+  "sha256": "de6491e03e5d57ecf1aca104b1412543643a59e387a5343c9bd21ecbbdeba5b6"
+ },
+ "000905": {
+  "price_code": "000905",
+  "tr_candidates": [
+   "H00905"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000905.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000905_Index_Methodology_cn.pdf",
+  "bytes": 185201,
+  "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933"
+ },
+ "000906": {
+  "price_code": "000906",
+  "tr_candidates": [
+   "H00906"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000906.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000906_Index_Methodology_cn.pdf",
+  "bytes": 185201,
+  "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933"
+ },
+ "000016": {
+  "price_code": "000016",
+  "tr_candidates": [
+   "H00016"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000016.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000016_Index_Methodology_cn.pdf",
+  "bytes": 138004,
+  "sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df"
+ },
+ "H30184": {
+  "price_code": "H30184",
+  "tr_candidates": [
+   "H20184"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_H30184.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184_Index_Methodology_cn.pdf",
+  "bytes": 457088,
+  "sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7"
+ },
+ "000942": {
+  "price_code": "000942",
+  "tr_candidates": [
+   "H00942"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000942.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000942_Index_Methodology_cn.pdf",
+  "bytes": 145567,
+  "sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba"
+ },
+ "000922": {
+  "price_code": "000922",
+  "tr_candidates": [
+   "H00922"
+  ],
+  "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000922.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000922_Index_Methodology_cn.pdf",
+  "bytes": 1137267,
+  "sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991"
+ },
+ "399997": {
+  "price_code": "399997",
+  "tr_candidates": [
+   "H20539",
+   "399997CNY02"
+  ],
+  "file": null,
+  "url": null,
+  "status": "unavailable"
+ },
+ "000012": {
+  "price_code": "000012",
+  "tr_candidates": [
+   "H00012",
+   "N00012"
+  ],
+  "file": null,
+  "url": null,
+  "status": "unavailable"
+ },
+ "930930": {
+  "price_code": "930930",
+  "tr_candidates": [
+   "H20930"
+  ],
+  "file": null,
+  "url": null,
+  "status": "unavailable"
+ }
+}

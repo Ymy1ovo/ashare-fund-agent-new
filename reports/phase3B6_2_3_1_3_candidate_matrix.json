@@ -1,0 +1,2520 @@
+{
+ "phase": "3B-6.2.3.1.3",
+ "task": "全收益指数候选正式准入决策体系与证据缺口闭环",
+ "generated_at": "2026-11-30T11:19:24",
+ "baseline_head": "40462a37a29cf4d3c6fcb2fd1a10a09f96fa32e1",
+ "read_only": true,
+ "admission_tiers": {
+  "T1_raw_archived": {
+   "name": "原始数据候选",
+   "requires": [
+    "official_identity",
+    "raw_rows_archived"
+   ],
+   "meaning": "允许归档，**不代表数据质量通过**",
+   "allows": [
+    "数据质量审计",
+    "证据追溯研究"
+   ],
+   "forbids": [
+    "任何收益计算",
+    "任何回测"
+   ]
+  },
+  "T2_quality_verified": {
+   "name": "质量验证候选",
+   "requires": [
+    "official_identity",
+    "return_basis",
+    "data_quality_pass"
+   ],
+   "meaning": "身份、口径、数据质量已验证；可能仍有起点/连续性/时点问题",
+   "allows": [
+    "数据质量研究",
+    "异常模式分析"
+   ],
+   "forbids": [
+    "收益计算（若存在致命质量）",
+    "回测"
+   ]
+  },
+  "T3_proxy_research": {
+   "name": "代理研究候选",
+   "requires": [
+    "T2",
+    "calendar_proxy_verified_or_unknown_explicit"
+   ],
+   "meaning": "可做**明确标注限制**的探索性研究；**不得冒充官方完整历史序列**",
+   "allows": [
+    "描述性统计",
+    "探索性分析（须标注证据缺口）"
+   ],
+   "forbids": [
+    "声称无未来数据偏差的回测",
+    "正式排名",
+    "对外发布"
+   ]
+  },
+  "T4_formal_research_series": {
+   "name": "正式研究序列",
+   "requires": [
+    "T3",
+    "historical_start_confirmed",
+    "official_calendar_verified",
+    "point_in_time_verified"
+   ],
+   "meaning": "具备充分官方身份、口径、真实起点、官方日历、时点可用、质量证据",
+   "allows": [
+    "正式研究分析",
+    "基准结构分析"
+   ],
+   "forbids": [
+    "回测（需 T5）"
+   ]
+  },
+  "T5_backtest_admitted": {
+   "name": "回测准入序列",
+   "requires": [
+    "T4",
+    "no_lookahead_bias_verified",
+    "point_in_time_data_available",
+    "trading_day_alignment_evidenced",
+    "anomalies_explicitly_handled",
+    "no_unresolved_continuity_issue",
+    "all_processing_traceable_replayable"
+   ],
+   "meaning": "满足无未来偏差、历史可用、对齐有据、异常已处理、可追溯可重放",
+   "allows": [
+    "严格历史回测",
+    "业绩归因"
+   ],
+   "forbids": []
+  }
+ },
+ "evidence_items": [
+  "official_methodology",
+  "official_history_start_date",
+  "official_trading_calendar",
+  "official_history_archive",
+  "point_in_time_publication",
+  "revision_mechanism",
+  "synthetic_row_mechanism",
+  "closed_placeholder_truth",
+  "return_basis_rules",
+  "source_stability_reproducible"
+ ],
+ "evidence_status_values": [
+  "verified",
+  "partially_verified",
+  "unavailable",
+  "unknown"
+ ],
+ "candidates": [
+  {
+   "tr_code": "399997CNY02",
+   "price_index_code": "399997",
+   "official_full_name": "中证白酒净收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "net_total_return",
+   "row_count": 4349,
+   "current_grade": "B",
+   "current_continuity": "verified_against_proxy_calendar",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 0,
+   "allowed_uses": [
+    "描述性统计（收益分布、波动率、相关性）",
+    "基准结构分析（成分、权重研究）",
+    "代理收益序列的敏感性分析（须标注限制）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "unavailable",
+     "source": null,
+     "note": "尝试 7 种命名均未找到官方编制方案 PDF；**不能推断为官方不存在**"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2008-12-31、发布日 2015-01-21 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "partially_verified",
+     "source": "项目 trade_calendar",
+     "note": "相对 A 股代理日历无日历外日期（代理验证）"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_399997CNY02.json",
+     "note": "官方名称确认口径为 `net_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "unavailable",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 399997）",
+     "difficulty": "高（7 种命名均未找到）",
+     "actionable": false,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "partially_verified",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 1,
+   "blocking_gap_count": 8,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00012",
+   "price_index_code": "000012",
+   "official_full_name": "上证国债指数(净价)",
+   "market_group": "bond",
+   "market_label": "上交所债券市场",
+   "return_basis": "bond_clean_price",
+   "row_count": 3376,
+   "current_grade": "C",
+   "current_continuity": "unknown",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 0,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "unavailable",
+     "source": null,
+     "note": "尝试 7 种命名均未找到官方编制方案 PDF；**不能推断为官方不存在**"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2012-12-31、发布日 2018-01-02 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "bond 市场官方日历未取得；**不得用 A 股日历替代**"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "该市场日历未取得，无法核验"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00012.json",
+     "note": "官方名称确认口径为 `bond_clean_price`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "unavailable",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000012）",
+     "difficulty": "高（7 种命名均未找到）",
+     "actionable": false,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "bond 市场官方日历未取得",
+     "channel": "上交所/港交所官网（JS 渲染，需浏览器或官方 API）",
+     "difficulty": "中",
+     "actionable": true,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": true,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00016",
+   "price_index_code": "000016",
+   "official_full_name": "上证50全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5563,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000016_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000016.pdf",
+     "sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2003-12-31、发布日 2004-01-02 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00016.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000016）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00300",
+   "price_index_code": "000300",
+   "official_full_name": "沪深300全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5321,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000300.pdf",
+     "sha256": "de6491e03e5d57ecf1aca104b1412543643a59e387a5343c9bd21ecbbdeba5b6",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2004-12-31、发布日 2005-04-08 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00300.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000300）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00905",
+   "price_index_code": "000905",
+   "official_full_name": "中证小盘500全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5321,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000905_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000905.pdf",
+     "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2004-12-31、发布日 2007-01-15 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00905.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000905）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00906",
+   "price_index_code": "000906",
+   "official_full_name": "中证800全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5321,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000906_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000906.pdf",
+     "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2004-12-31、发布日 2007-01-15 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00906.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000906）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00922",
+   "price_index_code": "000922",
+   "official_full_name": "中证红利全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5321,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000922_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000922.pdf",
+     "sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2004-12-31、发布日 2008-05-26 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00922.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000922）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H00942",
+   "price_index_code": "000942",
+   "official_full_name": "中证内地消费主题全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5321,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000942_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_000942.pdf",
+     "sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2004-12-31、发布日 2009-10-28 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H00942.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000942）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H20184",
+   "price_index_code": "H30184",
+   "official_full_name": "中证全指半导体产品与设备全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 5320,
+   "current_grade": "D",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "has_fatal",
+   "fatal_issue_count": 1,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "仅供数据质量研究，不作为收益来源"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐",
+    "**不得作为任何收益来源**（存在致命数据质量问题）"
+   ],
+   "admission_tier": {
+    "current_tier": "T1_raw_archived",
+    "tier_name": "原始数据候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": false,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "存在致命数据质量问题",
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": null,
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "partially_verified",
+     "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184_Index_Methodology_cn.pdf",
+     "file": "reports/evidence/phase3B6_2_3_1_3/methodology_H30184.pdf",
+     "sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7",
+     "note": "已取得**价格指数**编制方案 PDF；**全收益/净收益变体无独立方案**，口径继承需人工判读（PDF 文本未解析）"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2004-12-31、发布日 2013-07-15 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H20184.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "partially_verified",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 H30184）",
+     "difficulty": "低（已取得 PDF）",
+     "actionable": true,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "低（PDF 已取得）",
+     "actionable": true,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "存在致命数据质量问题",
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H20539",
+   "price_index_code": "399997",
+   "official_full_name": "中证白酒全收益指数",
+   "market_group": "stock",
+   "market_label": "沪深A股",
+   "return_basis": "gross_total_return",
+   "row_count": 4350,
+   "current_grade": "C",
+   "current_continuity": "has_unresolved_suspicion",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 1,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "unavailable",
+     "source": null,
+     "note": "尝试 7 种命名均未找到官方编制方案 PDF；**不能推断为官方不存在**"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2008-12-31、发布日 2015-01-21 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "仅有项目 A 股交易日历**代理**；官方指数发布日历未取得"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "1 条疑似休市占位（如 2018-06-18）；**无官方日历证据**，仅技术推断"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H20539.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "unavailable",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 399997）",
+     "difficulty": "高（7 种命名均未找到）",
+     "actionable": false,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "stock 市场官方日历未取得",
+     "channel": "中证指数官方发布日历",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": false,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 1,
+   "blocking_gap_count": 8,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "H20930",
+   "price_index_code": "930930",
+   "official_full_name": "中证港股通综合全收益指数",
+   "market_group": "hk",
+   "market_label": "香港市场（港股通）",
+   "return_basis": "gross_total_return",
+   "row_count": 3003,
+   "current_grade": "C",
+   "current_continuity": "unknown",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 0,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "unavailable",
+     "source": null,
+     "note": "尝试 7 种命名均未找到官方编制方案 PDF；**不能推断为官方不存在**"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2014-11-14、发布日 2017-01-16 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "hk 市场官方日历未取得；**不得用 A 股日历替代**"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "该市场日历未取得，无法核验"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_H20930.json",
+     "note": "官方名称确认口径为 `gross_total_return`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "unavailable",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 930930）",
+     "difficulty": "高（7 种命名均未找到）",
+     "actionable": false,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "hk 市场官方日历未取得",
+     "channel": "上交所/港交所官网（JS 渲染，需浏览器或官方 API）",
+     "difficulty": "中",
+     "actionable": true,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": true,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  },
+  {
+   "tr_code": "N00012",
+   "price_index_code": "000012",
+   "official_full_name": "上证国债指数(利息及再投资)",
+   "market_group": "bond",
+   "market_label": "上交所债券市场",
+   "return_basis": "bond_interest_reinvestment",
+   "row_count": 3376,
+   "current_grade": "C",
+   "current_continuity": "unknown",
+   "calendar_is_official": false,
+   "historical_start_status": "unknown",
+   "point_in_time_status": "unknown",
+   "data_quality_status": "pass",
+   "fatal_issue_count": 0,
+   "suspected_synthetic_count": 1,
+   "suspected_market_closed_count": 0,
+   "allowed_uses": [
+    "有限描述性研究",
+    "作为代理序列做探索性分析（须明确标注证据缺口）"
+   ],
+   "forbidden_uses": [
+    "任何声称无未来数据偏差的回测",
+    "正式业绩归因与排名",
+    "对外发布的基金评价",
+    "历史时点严格回测（point-in-time unknown）",
+    "依赖官方交易日历的严格交易日对齐"
+   ],
+   "admission_tier": {
+    "current_tier": "T3_proxy_research",
+    "tier_name": "代理研究候选",
+    "tier_checks": {
+     "official_identity": true,
+     "raw_rows_archived": true,
+     "return_basis": true,
+     "data_quality_pass": true,
+     "calendar_proxy_verified_or_unknown_explicit": true,
+     "historical_start_confirmed": false,
+     "official_calendar_verified": false,
+     "point_in_time_verified": false
+    },
+    "tier_blockers": [
+     "真实历史起点未确认",
+     "官方交易日历未验证",
+     "历史时点可用性未验证"
+    ],
+    "next_tier": "T4_formal_research_series",
+    "can_reach_next_tier_now": false,
+    "reason": "下一层级所需证据本轮未取得，**不得因工程努力而升级**"
+   },
+   "evidence": {
+    "official_methodology": {
+     "status": "unavailable",
+     "source": null,
+     "note": "尝试 7 种命名均未找到官方编制方案 PDF；**不能推断为官方不存在**"
+    },
+    "official_history_start_date": {
+     "status": "unavailable",
+     "source": null,
+     "note": "官方基日 2012-12-31、发布日 2018-01-02 已知，但**无证据证明历史行情起始日**"
+    },
+    "official_trading_calendar": {
+     "status": "unavailable",
+     "source": null,
+     "note": "bond 市场官方日历未取得；**不得用 A 股日历替代**"
+    },
+    "official_history_archive": {
+     "status": "partially_verified",
+     "source": "csindex-home/perf/index-perf",
+     "note": "接口可返回历史行情，但**当前值 ≠ 历史发布值**；无历史档案快照"
+    },
+    "point_in_time_publication": {
+     "status": "unavailable",
+     "source": null,
+     "note": "无历史快照/发布时间证明/修订记录"
+    },
+    "revision_mechanism": {
+     "status": "unknown",
+     "source": null,
+     "note": "未取得官方修订机制说明"
+    },
+    "synthetic_row_mechanism": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.0.4 对照实验",
+     "note": "1 条疑似合成行已由对照实验证实（改起始日后消失），但**官方未发布机制说明**"
+    },
+    "closed_placeholder_truth": {
+     "status": "unknown",
+     "source": null,
+     "note": "该市场日历未取得，无法核验"
+    },
+    "return_basis_rules": {
+     "status": "partially_verified",
+     "source": "basic_N00012.json",
+     "note": "官方名称确认口径为 `bond_interest_reinvestment`；**分红处理细则未取得**"
+    },
+    "source_stability_reproducible": {
+     "status": "partially_verified",
+     "source": "3B-6.2.3.1.1.1.1 逐行核验",
+     "note": "55,942 行可重复获取且逐行一致；**历史版本不可复现**（仅单批次）"
+    }
+   },
+   "evidence_gap_plan": [
+    {
+     "evidence_item": "official_methodology",
+     "current_status": "unavailable",
+     "gap": "全收益变体无独立编制方案；口径继承需判读",
+     "channel": "oss-ch.csindex.com.cn PDF（价格指数 000012）",
+     "difficulty": "高（7 种命名均未找到）",
+     "actionable": false,
+     "note": "需人工判读 PDF 中的收益口径条款"
+    },
+    {
+     "evidence_item": "official_history_start_date",
+     "current_status": "unavailable",
+     "gap": "无官方文件证明历史行情起始日",
+     "channel": "官方编制方案 / 发布公告 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "接口返回最早日 = 请求起始日，不可作起点"
+    },
+    {
+     "evidence_item": "official_trading_calendar",
+     "current_status": "unavailable",
+     "gap": "bond 市场官方日历未取得",
+     "channel": "上交所/港交所官网（JS 渲染，需浏览器或官方 API）",
+     "difficulty": "中",
+     "actionable": true,
+     "note": "不得用 A 股日历替代债券/港股"
+    },
+    {
+     "evidence_item": "point_in_time_publication",
+     "current_status": "unavailable",
+     "gap": "无历史快照或发布时间证明",
+     "channel": "官方历史档案 / 第三方历史数据库（**非官方，不可冒充**）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "当前值 ≠ 历史发布值"
+    },
+    {
+     "evidence_item": "revision_mechanism",
+     "current_status": "unknown",
+     "gap": "未取得官方修订机制",
+     "channel": "官方编制方案 / 技术文档",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "无法判断历史数据是否被回溯修订"
+    },
+    {
+     "evidence_item": "synthetic_row_mechanism",
+     "current_status": "partially_verified",
+     "gap": "官方未发布合成行机制说明",
+     "channel": "官方接口文档 / 客服问询",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "技术判断已成立，官方确认缺失"
+    },
+    {
+     "evidence_item": "closed_placeholder_truth",
+     "current_status": "unknown",
+     "gap": "疑似休市占位行无官方日历证据",
+     "channel": "官方交易日历",
+     "difficulty": "中",
+     "actionable": true,
+     "note": "取得官方日历后可解决"
+    },
+    {
+     "evidence_item": "return_basis_rules",
+     "current_status": "partially_verified",
+     "gap": "分红处理细则未取得",
+     "channel": "官方编制方案（口径条款）",
+     "difficulty": "高",
+     "actionable": false,
+     "note": "需判读 PDF 中的分红再投资条款"
+    },
+    {
+     "evidence_item": "source_stability_reproducible",
+     "current_status": "partially_verified",
+     "gap": "历史版本不可复现（仅单批次采集）",
+     "channel": "持续定期采集 + 版本化存储（**工程可解决**）",
+     "difficulty": "低",
+     "actionable": true,
+     "note": "可通过工程手段建立时间序列快照"
+    }
+   ],
+   "actionable_gap_count": 3,
+   "blocking_gap_count": 6,
+   "formal_admission_blockers": [
+    "真实历史起点未确认",
+    "官方交易日历未验证",
+    "历史时点可用性未验证"
+   ]
+  }
+ ],
+ "summary": {
+  "total_candidates": 12,
+  "tier_distribution": {
+   "T3_proxy_research": 11,
+   "T1_raw_archived": 1
+  },
+  "grade_distribution": {
+   "B": 1,
+   "C": 10,
+   "D": 1
+  },
+  "continuity_distribution": {
+   "verified_against_proxy_calendar": 1,
+   "unknown": 3,
+   "has_unresolved_suspicion": 8
+  },
+  "evidence_status_distribution": {
+   "official_methodology": {
+    "unavailable": 5,
+    "partially_verified": 7
+   },
+   "official_history_start_date": {
+    "unavailable": 12
+   },
+   "official_trading_calendar": {
+    "unavailable": 12
+   },
+   "official_history_archive": {
+    "partially_verified": 12
+   },
+   "point_in_time_publication": {
+    "unavailable": 12
+   },
+   "revision_mechanism": {
+    "unknown": 12
+   },
+   "synthetic_row_mechanism": {
+    "partially_verified": 12
+   },
+   "closed_placeholder_truth": {
+    "partially_verified": 1,
+    "unknown": 11
+   },
+   "return_basis_rules": {
+    "partially_verified": 12
+   },
+   "source_stability_reproducible": {
+    "partially_verified": 12
+   }
+  },
+  "candidates_with_actionable_gaps": 12,
+  "candidates_fully_blocked": 0,
+  "formal_admitted": 0,
+  "backtest_admitted": 0,
+  "gates": {
+   "ready_for_research_analysis": true,
+   "ready_for_backtest": false,
+   "ready_for_formal_ranking": false,
+   "ready_for_3b6_2_3_1_series_build": false
+  }
+ },
+ "_self_check": {
+  "twelve_candidates": true,
+  "all_have_tier": true,
+  "all_have_evidence": true,
+  "all_have_gap_plan": true,
+  "no_t4": true,
+  "no_t5": true,
+  "no_formal_admitted": true,
+  "no_backtest_admitted": true,
+  "market_groups_separated": true,
+  "bond_hk_calendar_not_a_share": true
+ }
+}
