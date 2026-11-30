@@ -1,0 +1,140 @@
+{
+ "phase": "3B-6.2.3.2.1",
+ "task": "官方交易日历数据源发现与历史日历建设",
+ "generated_at": "2026-11-30T15:51:20",
+ "baseline_head": "7f38481d86843fab436acfcdf667a64a8c663029",
+ "read_only_on_quotes": true,
+ "data_layer": {
+  "tables": [
+   "cal_source",
+   "market_calendar_day",
+   "index_publication_calendar"
+  ],
+  "migration": "migrations/phase3b6_2_3_2_1_calendar.sql",
+  "rollback": "migrations/phase3b6_2_3_2_1_calendar_down.sql",
+  "separation_note": "market_calendar_day（交易所开市）与 index_publication_calendar（指数发布）**严格分离**"
+ },
+ "sources_registered": [
+  {
+   "source_id": "SZSE_CAL_PAGE_20261130",
+   "market": "stock",
+   "exchange": "SZSE",
+   "source_type": "official_html",
+   "official_url": "https://www.szse.cn/aboutus/calendar/",
+   "source_title": "深圳证券交易所 交易日历页",
+   "retrieval_time": "2026-11-30T15:28:21",
+   "file_path": "reports/evidence/phase3B6_2_3_2_1/szse_calendar_dom.html",
+   "file_sha256": "e46884afc2872292f9dbd16d3f7e363b09183d6996a5fa0404f51eda2b856cf1",
+   "file_bytes": 386656,
+   "coverage_start": null,
+   "coverage_end": null,
+   "evidence_level": "B",
+   "usable_for_history": 0,
+   "limitation": "页面存在且发现真实 API 路径 `{report_path}/exchange/onepersistenthour/monthList?month=YYYY-MM`（覆盖 2005-2026），但 **report_path 前缀未能确定**，**未取得任何日历数据**"
+  },
+  {
+   "source_id": "SSE_CLOSED_20261130",
+   "market": "bond",
+   "exchange": "SSE",
+   "source_type": "official_html",
+   "official_url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/",
+   "source_title": "上海证券交易所 休市安排",
+   "retrieval_time": "2026-11-30T15:28:21",
+   "file_path": "reports/evidence/phase3B6_2_3_2_1/sse_closed_dom.html",
+   "file_sha256": "c83097c46147860dd3ae1839dae06b84062751db6ab1dc4c716e7202f28cc070",
+   "file_bytes": 152434,
+   "coverage_start": null,
+   "coverage_end": null,
+   "evidence_level": "B",
+   "usable_for_history": 0,
+   "limitation": "提取到 7 行休市安排，但**仅覆盖单一年度**（推断 2015 年），页面生成时间 2023-06-05；**不是债券市场专用日历**，**无法覆盖 2004-2026**"
+  },
+  {
+   "source_id": "SSE_CAL_PAGE_20261130",
+   "market": "stock",
+   "exchange": "SSE",
+   "source_type": "official_html",
+   "official_url": "https://www.sse.com.cn/disclosure/dealinstruc/calendar/",
+   "source_title": "上海证券交易所 日历页（实为股东大会日历）",
+   "retrieval_time": "2026-11-30T15:28:21",
+   "file_path": "reports/evidence/phase3B6_2_3_2_1/sse_calendar_page_dom.html",
+   "file_sha256": "76be716ed9f6dc9a04be6c9733c1654fd393fbdf3a6f06de56e8dffec6d8cb42",
+   "file_bytes": 170799,
+   "coverage_start": null,
+   "coverage_end": null,
+   "evidence_level": "D",
+   "usable_for_history": 0,
+   "limitation": "该页为**股东大会日历**（证券代码/网络投票起始日/股东会开会日），**与交易日历无关**"
+  }
+ ],
+ "calendar_data_obtained": {
+  "stock_sse": 0,
+  "stock_szse": 0,
+  "bond_sse": 0,
+  "hk_hkex": 0,
+  "total_days": 0,
+  "reason": "本轮发现深交所真实 API 路径但 report_path 未确定；上交所仅有单年度休市安排；中证与港交所均未取得；**未取得任何可用于 2004-2026 历史核验的日历数据**"
+ },
+ "coverage": {
+  "stock_szse": {
+   "market": "stock",
+   "exchange": "SZSE",
+   "days": 0,
+   "coverage_start": null,
+   "coverage_end": null,
+   "years_covered": [],
+   "years_missing": []
+  },
+  "bond_sse": {
+   "market": "bond",
+   "exchange": "SSE",
+   "days": 0,
+   "coverage_start": null,
+   "coverage_end": null,
+   "years_covered": [],
+   "years_missing": []
+  },
+  "hk_hkex": {
+   "market": "hk",
+   "exchange": "HKEX",
+   "days": 0,
+   "coverage_start": null,
+   "coverage_end": null,
+   "years_covered": [],
+   "years_missing": []
+  }
+ },
+ "isolation": {
+  "cal_tables": [
+   "cal_source",
+   "index_publication_calendar",
+   "market_calendar_day"
+  ],
+  "cal_table_count": 3,
+  "leaked_into_index_daily": 0,
+  "isolated": true
+ },
+ "table_counts": {
+  "cal_source": 3,
+  "market_calendar_day": 0,
+  "index_publication_calendar": 0
+ },
+ "data_protection": {
+  "tr_index_daily_raw": 55942,
+  "index_daily": 50603,
+  "index_daily_fingerprint": "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6",
+  "integrity_check": "ok",
+  "foreign_key_check": 0
+ },
+ "_self_check": {
+  "three_tables_created": true,
+  "isolated_from_quotes": true,
+  "sources_registered": true,
+  "no_calendar_days_fabricated": true,
+  "no_publication_fabricated": true,
+  "raw_rows_unchanged": true,
+  "index_daily_unchanged": true,
+  "integrity_ok": true,
+  "fk_zero": true
+ }
+}

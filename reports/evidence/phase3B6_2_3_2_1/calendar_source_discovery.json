@@ -1,0 +1,85 @@
+{
+ "phase": "3B-6.2.3.2.1",
+ "generated_at": "2026-11-30T15:28:21",
+ "method": "Edge headless --dump-dom + JS 源码静态分析",
+ "findings": {
+  "szse_calendar": {
+   "page_url": "https://www.szse.cn/aboutus/calendar/",
+   "page_result": "SUCCESS（365,843 字符 DOM）",
+   "critical_discovery": {
+    "js_module": "https://res.static.szse.cn/modules/tradeCalendar/js/tradeCanledar_new.min.js?version=1.2.226",
+    "api_pattern": "{report_path}/exchange/onepersistenthour/monthList?month=YYYY-MM",
+    "single_day_pattern": "{report_path}/exchange/onepersistenthour/findDay?day=YYYY-MM-DD",
+    "min_year": 2005,
+    "year_options": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "significance": "**这是真正的官方交易日历数据源**，覆盖 2005-2026，有月/日粒度接口"
+   },
+   "blocker": {
+    "issue": "report_path 前缀无法确定",
+    "tried_bases": [
+     "https://www.szse.cn",
+     "https://reportdocs.static.szse.cn",
+     "https://res.static.szse.cn",
+     "https://res.szse.cn",
+     "https://www.szse.cn/api"
+    ],
+    "result": "全部 404",
+    "reason": "report_path 由 szsePath.js 中的 pathObj 动态拼装，需执行 JS 才能得到真实值；无 playwright/selenium，Edge --dump-dom 无法捕获 XHR",
+    "next_step": "安装 playwright 后捕获网络请求，或从浏览器 DevTools Network 面板手工确认"
+   }
+  },
+  "sse_calendar": {
+   "page_url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/",
+   "page_result": "SUCCESS（152,434 字节 DOM）",
+   "content": "7 行休市安排表格",
+   "limitation": "仅覆盖单一年度（2015 年推断），页面生成时间 2023-06-05",
+   "calendar_page": {
+    "url": "https://www.sse.com.cn/disclosure/dealinstruc/calendar/",
+    "actual_content": "**股东大会日历**（证券代码/投票日/开会日），**不是交易日历**"
+   },
+   "api_attempts": "多个 sqlId 猜测全部返回 data=null"
+  },
+  "csindex_calendar": {
+   "page_url": "https://www.csindex.com.cn/",
+   "page_result": "TIMEOUT（页面过重，Edge headless 300s 未完成）",
+   "api_attempts": "3 个路径全部 404"
+  }
+ },
+ "files": {
+  "sse_calendar_page_dom.html": {
+   "bytes": 170799,
+   "sha256": "76be716ed9f6dc9a04be6c9733c1654fd393fbdf3a6f06de56e8dffec6d8cb42"
+  },
+  "sse_closed_dom.html": {
+   "bytes": 152434,
+   "sha256": "c83097c46147860dd3ae1839dae06b84062751db6ab1dc4c716e7202f28cc070"
+  },
+  "szse_calendar_dom.html": {
+   "bytes": 386656,
+   "sha256": "e46884afc2872292f9dbd16d3f7e363b09183d6996a5fa0404f51eda2b856cf1"
+  }
+ }
+}

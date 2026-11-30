@@ -1,5 +1,202 @@
 # 变更日志
 
+## 2026-11-30 — 阶段3B-6.2.3.2.1 官方交易日历数据源发现与历史日历建设
+
+**建立日历数据层，但日历数据为 0 天。宁有空表，不填假数据。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `7f38481d86843fab436acfcdf667a64a8c663029` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、本轮最大发现：深交所真实交易日历 API**
+
+**调查路径**：
+
+| 步骤 | 结果 |
+| ---: | --- |
+| Edge headless 抓取 `szse.cn/aboutus/calendar/` | **成功（365,843 字符 DOM）** |
+| 定位 `.trade-calendar` 容器 | **找到** |
+| 提取年份下拉 | **2005–2026（22 年）** |
+| 定位 JS 模块 | `tradeCanledar_new.min.js?version=1.2.226` |
+| 分析 JS 中 API 配置 | **找到真实接口** |
+
+**找到的真实 API**：
+
+```javascript
+minYear: 2005,
+monthUrl: pathObj.report_path + "/exchange/onepersistenthour/monthList?month=",
+findDayUrl: pathObj.report_path + "/exchange/onepersistenthour/findDay?day="
+```
+
+| 接口 | 粒度 | 覆盖 |
+| --- | --- | --- |
+| `monthList?month=YYYY-MM` | 月 | **2005–2026** |
+| `findDay?day=YYYY-MM-DD` | 日 | **2005–2026** |
+
+**阻塞**：`report_path` 由 `szsePath.js` 的 `pathObj` **动态拼装**，
+需执行 JS 才能得到真实值。
+
+| 尝试的 base | 结果 |
+| --- | --- |
+| `www.szse.cn` | **404** |
+| `reportdocs.static.szse.cn` | **404** |
+| `res.static.szse.cn` | **404** |
+| `res.szse.cn` | **404** |
+| `www.szse.cn/api` | **404** |
+
+**工具限制**：`playwright`/`selenium` 均 MISSING；
+Edge `--dump-dom` 可用但**无法捕获 XHR 响应**。
+
+**二、其他市场调查结果**
+
+| 市场 | 来源 | 结果 |
+| --- | --- | --- |
+| A 股（上交所） | 休市安排页 | **仅单年度**（推断 2015），页面生成 2023-06-05 |
+| A 股（上交所） | `/calendar/` 页 | **实为股东大会日历**，与交易日历无关 |
+| A 股（中证） | 官网首页 | **Edge headless 超时**（300s） |
+| A 股（中证） | 3 个日历路径 | **全部 404** |
+| 债券 | 上交所债券专用日历 | **未取得** |
+| 港股 | HKEX 各页 | **404 / 无日历数据** |
+
+**上交所 API 尝试**：5 个 `sqlId` 全部返回 `data: null`；
+JS 静态分析（`sse_full.js` 373KB）**未找到任何 sqlId 定义**。
+
+**三、日历数据层已建立（3 张表）**
+
+| 表 | 用途 | 当前行数 |
+| --- | --- | ---: |
+| `cal_source` | 官方日历来源 | **3** |
+| `market_calendar_day` | 市场开市日历 | **0** |
+| `index_publication_calendar` | 指数发布日历 | **0** |
+
+**核心设计约束**：
+
+| # | 约束 | 实现 |
+| ---: | --- | --- |
+| 1 | **市场日历与指数发布日历严格分离** | 两张独立表；`market_calendar_day` 无 `index_code` |
+| 2 | 每条记录必须关联来源 | `source_id` **NOT NULL 外键** |
+| 3 | 未取得即 unknown | `evidence_status` 默认 `unknown` |
+| 4 | 同日不重复 | 联合主键 |
+| 5 | 与行情表隔离 | 全部 `cal_` 前缀 |
+
+**已登记 3 个来源**（全部 `usable_for_history = 0`）：
+
+| source_id | market | exchange | evidence_level |
+| --- | --- | --- | --- |
+| `SZSE_CAL_PAGE_20261130` | stock | SZSE | **B** |
+| `SSE_CLOSED_20261130` | bond | SSE | **B** |
+| `SSE_CAL_PAGE_20261130` | stock | SSE | **D** |
+
+**四、为何日历数据为 0 天**
+
+| 来源 | 为何不能写入 |
+| --- | --- |
+| 深交所页 | 发现 API，但 `report_path` 未确定，**未取得数据** |
+| 上交所休市页 | **仅单年度**，无法覆盖 2004-2026 |
+| 上交所「日历」页 | **实为股东大会日历** |
+
+**宁可有空表，也不填入推测数据。**
+
+**五、历史异常日期核验**
+
+**2018-06-18**（8 条疑似休市）：
+
+| 项 | 结果 |
+| --- | --- |
+| 官方日历证据 | **未取得** |
+| 能否解释 | **否** |
+| 状态 | **保持 `has_unresolved_suspicion`** |
+
+**2004-01-01**（12 条疑似合成）：
+
+| 项 | 结果 |
+| --- | --- |
+| 官方日历能否判断 | **否** |
+| 能否解释 API 行为 | **否** |
+| 状态 | **保持 `suspected_synthetic`** |
+
+**日历证据不能升级为合成机制的官方解释。**
+
+**六、覆盖缺口**
+
+| 市场 | 交易所 | 天数 | 覆盖年份 | 缺失年份 |
+| --- | --- | ---: | --- | --- |
+| stock | SZSE | **0** | `[]` | — |
+| bond | SSE | **0** | `[]` | — |
+| hk | HKEX | **0** | `[]` | — |
+
+**三个市场全部 100% 缺失。**
+
+**七、数据保护核验**
+
+| 项 | 值 | 结果 |
+| --- | --- | --- |
+| `tr_index_daily_raw` | **55,942** | ✅ |
+| `index_daily` | **50,603** | ✅ |
+| `index_daily` 内容指纹 | `dbbd07c1…` | ✅ |
+| `H20184` 零值 | **`0.0`** | ✅ |
+| 12 条疑似合成 | **12** | ✅ |
+| 8 条疑似休市 | **8** | ✅ |
+| `integrity_check` | **ok** | ✅ |
+| `foreign_key_check` | **0** | ✅ |
+
+**数据库文件 SHA256 因新增 3 张 `cal_` 表而变化（预期），行情数据完全未变。**
+
+**八、T0–T5 分布（未变）**
+
+| 层级 | 数量 |
+| --- | ---: |
+| T0 不合格 | **0** |
+| T1 原始数据 | **1**（`H20184`） |
+| T2 质量验证 | 0 |
+| T3 代理研究 | **11** |
+| **T4 正式研究** | **0** |
+| **T5 回测准入** | **0** |
+
+**取得日历数据层结构不代表获得 T4 资格。**
+
+**九、门禁（不变）**
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**十、新增文件**
+
+- `migrations/phase3b6_2_3_2_1_calendar.sql`（建表）
+- `migrations/phase3b6_2_3_2_1_calendar_down.sql`（回滚）
+- `app/fund/calendar_layer.py`（数据层模块）
+- `scripts/build_3b6_2_3_2_1_calendar.py`（构建脚本）
+- `tests/test_3b6_2_3_2_1_calendar.py`：**26 项**专项测试
+- `reports/phase3B6_2_3_2_1_calendar_source_audit.md`
+- `reports/phase3B6_2_3_2_1_calendar_data_layer.md`
+- `reports/phase3B6_2_3_2_1_audit.json`
+- `reports/evidence/phase3B6_2_3_2_1/`（3 份 DOM + 发现记录 + 2 份 pytest 日志）
+
+**十一、测试**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试 | **26 passed / 0 failed / 0 skipped / 8.81s** |
+| 全量测试 | 3181 → **3207**（**+26**）/ 1197.97s |
+
+`collected 3207` 与 `3207 passed` 一致。
+
+**十二、边界**
+
+未修改原始行情、未删除疑似记录、未修改既有审计结论、
+未升级任何证据等级或 T 层级、未开放任何门禁、
+未将交易所开市日历等同于指数发布日历、
+未将 A 股日历用于债券/港股、未无证据补全任何日期。
+
+---
+
 ## 2026-11-30 — 阶段3B-6.2.3.2.0.1 证据来源可追溯性修复与官方交易日历浏览器调查
 
 **只补来源与做日历调查。不升级任何证据等级，不改任何候选结论。**

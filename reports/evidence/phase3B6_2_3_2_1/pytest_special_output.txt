@@ -1,0 +1,35 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 26 items
+
+tests/test_3b6_2_3_2_1_calendar.py::test_source_files_sha_verified PASSED [  3%]
+tests/test_3b6_2_3_2_1_calendar.py::test_source_has_official_url PASSED  [  7%]
+tests/test_3b6_2_3_2_1_calendar.py::test_all_sources_not_usable PASSED   [ 11%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_fabricated_calendar_days PASSED [ 15%]
+tests/test_3b6_2_3_2_1_calendar.py::test_date_validity_check PASSED      [ 19%]
+tests/test_3b6_2_3_2_1_calendar.py::test_date_uniqueness PASSED          [ 23%]
+tests/test_3b6_2_3_2_1_calendar.py::test_source_link_required PASSED     [ 26%]
+tests/test_3b6_2_3_2_1_calendar.py::test_coverage_report_empty PASSED    [ 30%]
+tests/test_3b6_2_3_2_1_calendar.py::test_coverage_report_with_data PASSED [ 34%]
+tests/test_3b6_2_3_2_1_calendar.py::test_market_isolation PASSED         [ 38%]
+tests/test_3b6_2_3_2_1_calendar.py::test_market_check_constraint PASSED  [ 42%]
+tests/test_3b6_2_3_2_1_calendar.py::test_publication_separate_from_market PASSED [ 46%]
+tests/test_3b6_2_3_2_1_calendar.py::test_publication_status_check PASSED [ 50%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_auto_fill PASSED             [ 53%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_continuity_upgrade PASSED    [ 57%]
+tests/test_3b6_2_3_2_1_calendar.py::test_2004_synthetic_unchanged PASSED [ 61%]
+tests/test_3b6_2_3_2_1_calendar.py::test_2018_closed_unchanged PASSED    [ 65%]
+tests/test_3b6_2_3_2_1_calendar.py::test_raw_data_protected PASSED       [ 69%]
+tests/test_3b6_2_3_2_1_calendar.py::test_index_daily_fingerprint PASSED  [ 73%]
+tests/test_3b6_2_3_2_1_calendar.py::test_cal_layer_isolated PASSED       [ 76%]
+tests/test_3b6_2_3_2_1_calendar.py::test_gates_closed PASSED             [ 80%]
+tests/test_3b6_2_3_2_1_calendar.py::test_migration_idempotent PASSED     [ 84%]
+tests/test_3b6_2_3_2_1_calendar.py::test_rollback_only_drops_cal PASSED  [ 88%]
+tests/test_3b6_2_3_2_1_calendar.py::test_baseline_recorded PASSED        [ 92%]
+tests/test_3b6_2_3_2_1_calendar.py::test_self_check_all_pass PASSED      [ 96%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_vacuous_assertion PASSED     [100%]
+
+============================= 26 passed in 8.81s ==============================
