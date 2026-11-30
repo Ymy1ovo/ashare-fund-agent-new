@@ -1,6 +1,6 @@
 # 阶段3B-6.2.3.1.2 测试报告
 
-> ⚠️ **本报告已被 3B-6.2.3.1.2.1 修正**。新增 52 项边界修复专项测试，
+> ⚠️ **本报告已被 3B-6.2.3.1.2.1 / 1.2.2 修正**。边界修复专项共 **54 项**（原 52 项 + 后续新增 2 项），
 > 并重新生成全部审计结果。请以本报告为准。
 
 ## 阶段基线定义（不得互相覆盖）
@@ -15,11 +15,11 @@
 **本轮任务基线 HEAD（D）**：`450e04d726b4e71cc6ae02d6b944de56569fdf5a`
 **本轮交付内容 HEAD**：**`3e8072e548066486fc4e614888f15d2c7d25b1cc`**
 
-> 该提交包含本阶段全部审计产物、报告与测试的实际内容。
-> 其后仅有一个**元数据回填提交**，内容仅为更新本字段。
-> **因提交无法包含自身的 SHA（密码学固定点），
-> 最终 HEAD 请以 `git rev-parse HEAD` 为准**；
-> 交付内容版本即上述 SHA。
+> **内容提交 SHA** 用于定位本阶段完整审计产物、报告与测试代码。
+> 该提交之后可能存在**若干次元数据提交**，只调整交付说明文字，
+> **不改变审计结果、测试代码和原始数据**。
+> 仓库**最终 HEAD 以 `git rev-parse HEAD` 为准**。
+> Git 提交无法包含自身的 SHA，因此**不要求把最终提交自身的 SHA 写入该提交中的文件**。
 
 ---
 
@@ -206,76 +206,138 @@ H20930: 任务书=bond 实际=hk (中证港股通综合全收益指数)
 
 ---
 
-## 9. 3B-6.2.3.1.2.1 新增专项测试（52 项）
+## 9. 边界修复专项测试（54 项）
 
 文件：`tests/test_3b6_2_3_1_2_1_boundary.py`
 
+### 9.0 数量构成
+
+| 来源 | 数量 |
+| --- | ---: |
+| 3B-6.2.3.1.2.1 原边界修复 | 52 |
+| 3B-6.2.3.1.2.2 后续新增 | **2** |
+| **当前实际收集并执行** | **54** |
+
+**新增 2 项**：
+
+| # | 测试名 | 覆盖范围 |
+| ---: | --- | --- |
+| 1 | `test_fatal_beats_unknown` | **组合边界**：身份不足 + 致命质量问题 → **D 优先于 UNKNOWN** |
+| 2 | `test_priority_rule_declared_matches_code` | 判级优先级声明（`A → D → UNKNOWN → B → C`）与代码实际顺序一致 |
+
+> 以下 9.1–9.7 共 **54 项**，与 `pytest --collect-only` 输出逐一对应，
+> **无重复列出、无遗漏**。
+
 ### 9.1 修复1：连续性判定（9 项）
 
-| 测试 | 断言 |
-| --- | --- |
-| `test_suspected_closed_blocks_proxy_verification` | 有疑似休市 → `has_unresolved_suspicion` |
-| `test_no_suspected_can_be_proxy_verified` | 无疑似且无缺失 → 代理验证 |
-| `test_missing_trading_days_gives_has_issues` | 有缺失 → `has_issues` |
-| `test_bond_hk_still_unknown` | 债券/港股仍 unknown |
-| `test_suspected_not_bypassing_continuity` | 疑似记录不能绕过阻断 |
-| `test_all_12_real_candidates_checked` | **检查全部 12 个真实候选** |
-| `test_continuity_distribution_matches_baseline` | 分布与原始五态一致 |
-| `test_closed_placeholder_records_preserved` | 8 条疑似休市保留 |
-| `test_no_official_calendar_upgrade` | 代理不得升级为官方 |
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 1 | `test_suspected_closed_blocks_proxy_verification` | 有疑似休市 → `has_unresolved_suspicion` |
+| 2 | `test_no_suspected_can_be_proxy_verified` | 无疑似且无缺失 → 代理验证 |
+| 3 | `test_missing_trading_days_gives_has_issues` | 有缺失 → `has_issues` |
+| 4 | `test_bond_hk_still_unknown` | 债券/港股仍 unknown |
+| 5 | `test_suspected_not_bypassing_continuity` | 疑似记录不能绕过阻断 |
+| 6 | `test_all_12_real_candidates_checked` | **检查全部 12 个真实候选** |
+| 7 | `test_continuity_distribution_matches_baseline` | 分布与原始五态一致 |
+| 8 | `test_closed_placeholder_records_preserved` | 8 条疑似休市保留 |
+| 9 | `test_no_official_calendar_upgrade` | 代理不得升级为官方 |
 
-### 9.2 修复2：判级优先级（11 项）
+### 9.2 修复2：判级优先级（12 项）
 
-| 测试 | 断言 |
-| --- | --- |
-| `test_h20184_real_data_graded_d` | **H20184 真实数据评为 D** |
-| `test_close_zero_graded_d` | close=0 → D |
-| `test_close_negative_graded_d` | close<0 → D |
-| `test_calendar_unknown_no_fatal_graded_c` | 日历 unknown 无致命 → C |
-| `test_proxy_calendar_and_quality_graded_b` | 代理日历+质量 → B |
-| `test_all_six_graded_a` | 六项全通 → A |
-| `test_d_not_intercepted_by_c` | **D 不被 C 截获** |
-| `test_identity_missing_graded_unknown` | 身份不足 → UNKNOWN |
-| `test_grade_distribution_from_real_data` | 从真实数据重算，不硬编码 |
-| `test_grading_file_consistent` | 两个 JSON 一致 |
-| `test_d_not_intercepted_by_c`（重复断言优先级规则） | — |
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 10 | `test_h20184_real_data_graded_d` | **H20184 真实数据评为 D** |
+| 11 | `test_close_zero_graded_d` | close=0 → D |
+| 12 | `test_close_negative_graded_d` | close<0 → D |
+| 13 | `test_calendar_unknown_no_fatal_graded_c` | 日历 unknown 无致命 → C |
+| 14 | `test_proxy_calendar_and_quality_graded_b` | 代理日历+质量 → B |
+| 15 | `test_all_six_graded_a` | 六项全通 → A |
+| 16 | `test_d_not_intercepted_by_c` | **D 不被 C 截获** |
+| 17 | `test_identity_missing_graded_unknown` | 身份不足 → UNKNOWN |
+| 18 | **`test_fatal_beats_unknown`** | **D 优先于 UNKNOWN（1.2.2 新增）** |
+| 19 | **`test_priority_rule_declared_matches_code`** | **声明与代码一致（1.2.2 新增）** |
+| 20 | `test_grade_distribution_from_real_data` | 从真实数据重算，不硬编码 |
+| 21 | `test_grading_file_consistent` | 两个 JSON 一致 |
+
+> **注**：原报告此处误将 `test_d_not_intercepted_by_c` 列为两行，
+> 造成「11 项」的错误计数。实际该测试只有 1 项（第 16 行），
+> 加上 1.2.2 新增的 2 项，本类共 **12 项**。
 
 ### 9.3 修复3：无效前值（4 项）
 
-| 测试 | 断言 |
-| --- | --- |
-| `test_invalid_prev_close_blocks_return_calc` | 阻断计数 ≥1，**无虚假 extreme_jump** |
-| `test_invalid_prev_close_no_change_inconsistency` | 无虚假 change 不一致 |
-| `test_h20184_real_has_blocked_count` | 真实数据有阻断记录 |
-| `test_abnormal_value_still_preserved` | 原始 0.0 保留 |
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 22 | `test_invalid_prev_close_blocks_return_calc` | 阻断计数 ≥1，**无虚假 extreme_jump** |
+| 23 | `test_invalid_prev_close_no_change_inconsistency` | 无虚假 change 不一致 |
+| 24 | `test_h20184_real_has_blocked_count` | 真实数据有阻断记录 |
+| 25 | `test_abnormal_value_still_preserved` | 原始 0.0 保留 |
 
 ### 9.4 修复4：用途限制（4 项）
 
-| 测试 | 断言 |
-| --- | --- |
-| `test_usage_restrictions_present` | 显式筛选规则存在且自洽 |
-| `test_excluded_records_are_abnormal` | 排除的必须是异常行 |
-| `test_residual_continuity_gap_declared` | 缺口必须声明 |
-| `test_synthetic_rows_in_exclusion_list` | 12 条合成行在排除清单 |
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 26 | `test_usage_restrictions_present` | 显式筛选规则存在且自洽 |
+| 27 | `test_excluded_records_are_abnormal` | 排除的必须是异常行 |
+| 28 | `test_residual_continuity_gap_declared` | 缺口必须声明 |
+| 29 | `test_synthetic_rows_in_exclusion_list` | 12 条合成行在排除清单 |
 
-### 9.5 修复5：非交易日诊断（4 项 + 12 项逐项检查）
+### 9.5 修复5：非交易日诊断（4 项）
 
-| 测试 | 断言 |
-| --- | --- |
-| `test_non_trading_date_filled_for_stock` | **A 股实际填充** |
-| `test_non_trading_date_not_applicable_for_bond` | 债券不适用 |
-| `test_non_trading_date_not_applicable_for_hk` | 港股不适用 |
-| `test_non_trading_is_proxy_anomaly_not_official` | 只能标代理异常 |
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 30 | `test_non_trading_date_filled_for_stock` | **A 股实际填充** |
+| 31 | `test_non_trading_date_not_applicable_for_bond` | 债券不适用 |
+| 32 | `test_non_trading_date_not_applicable_for_hk` | 港股不适用 |
+| 33 | `test_non_trading_is_proxy_anomaly_not_official` | 只能标代理异常 |
 
-**12 项逐项真实函数测试**：非法日期、重复日期、close=0、
-high<low、OHLC 冲突、volume 负值、change 不一致、
-change_pct 不一致、异常跳变、连续重复价格等，
-**每项都用构造数据真实调用 `audit_row_quality()` 验证**。
+### 9.6 逐项质量检查真实函数测试（10 项）
 
-### 9.6 数据保护（9 项）
+每项都用构造数据**真实调用 `audit_row_quality()`** 验证：
 
-覆盖：行数不变、`index_daily` 指纹不变、`raw_record` 不变、
-证据 SHA256 不变、完整性/外键、隔离、异常行保留、门禁、基线。
+| # | 测试 | 构造场景 |
+| ---: | --- | --- |
+| 34 | `test_check_illegal_date` | `"2020-01-02"` 格式错误 |
+| 35 | `test_check_duplicate_date` | 同一日期出现两次 |
+| 36 | `test_check_close_zero` | `close=0.0` |
+| 37 | `test_check_high_lt_low` | `high=90 < low=110` |
+| 38 | `test_check_ohlc_inconsistent` | `high=95 < close=100` |
+| 39 | `test_check_volume_negative` | `volume=-1.0` |
+| 40 | `test_check_change_inconsistent` | 价差 10 但 `change=1.0` |
+| 41 | `test_check_change_pct_inconsistent` | 涨幅 10% 但 `change_pct=1.0` |
+| 42 | `test_check_extreme_jump` | 100 → 200（+100%） |
+| 43 | `test_check_repeated_price_run` | 连续 6 日同价 |
+
+### 9.7 数据保护（11 项）
+
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 44 | `test_raw_rows_unchanged` | 55,942 行不变 |
+| 45 | `test_index_daily_unchanged` | 50,603 行 + 指纹不变 |
+| 46 | `test_raw_record_unchanged` | `raw_record_json`/sha256 自洽 |
+| 47 | `test_evidence_unchanged` | 34 份证据 SHA256 不变 |
+| 48 | `test_integrity_and_fk` | integrity=ok，fk=0 |
+| 49 | `test_isolation_kept` | 六张 `tr_` 表与 `index_daily` 隔离 |
+| 50 | `test_synthetic_rows_preserved` | 12 条疑似合成行保留 |
+| 51 | `test_gates_closed` | 四项门禁关闭 + 准入 0 |
+| 52 | `test_baseline_recorded` | 审计基线正确 |
+| 53 | `test_self_check_all_pass` | 自校验全部通过 |
+| 54 | `test_no_vacuous_assertion` | 无恒真断言（AST 检查） |
+
+### 9.8 分类合计核对
+
+| 分类 | 项数 |
+| --- | ---: |
+| 9.1 连续性判定 | 9 |
+| 9.2 判级优先级 | 12 |
+| 9.3 无效前值 | 4 |
+| 9.4 用途限制 | 4 |
+| 9.5 非交易日诊断 | 4 |
+| 9.6 逐项质量检查 | 10 |
+| 9.7 数据保护 | 11 |
+| **合计** | **54** |
+
+**与 `pytest tests/test_3b6_2_3_1_2_1_boundary.py --collect-only` 输出的
+`54 tests collected` 完全一致。**
 
 ---
 
@@ -283,7 +345,7 @@ change_pct 不一致、异常跳变、连续重复价格等，
 
 | 类型 | 内容 |
 | --- | --- |
-| **实际执行** | 12 个候选真实审计（55,942 行）；52 项专项测试真实调用函数；数据库完整性检查；SHA256 真实计算 |
+| **实际执行** | 12 个候选真实审计（55,942 行）；**54 项边界专项 + 41 项原始专项 = 95 项**真实调用函数；数据库完整性检查；SHA256 真实计算；**全量 3068 项** |
 | **静态检查** | 判级优先级规则定义；连续性判定规则表 |
 
 **所有结论均有实际执行支撑。**
