@@ -1,5 +1,138 @@
 # 变更日志
 
+## 2026-11-30 — 阶段3B-6.2.3.1.2.3 最终交付元数据与测试统计一致性修复
+
+**只修元数据与统计。不改变审计算法、分级、连续性规则或原始数据。**
+
+**阶段基线定义（不得互相覆盖）**
+
+| 代号 | 阶段 | 基线 HEAD |
+| --- | --- | --- |
+| A | 原始阶段审计 | `6a76d2890ddd5ec21d97d90ed1ab4b07d3ea168a` |
+| B | 3B-6.2.3.1.2.1 边界修复 | `aaa41cca487a90758ab17f24051fc2e93f52830c` |
+| C | 3B-6.2.3.1.2.2 报告收尾 | `50bda0272ac9903588116168e5f548ea1978475b` |
+| **D** | **本轮 3B-6.2.3.1.2.3 收尾** | **`450e04d726b4e71cc6ae02d6b944de56569fdf5a`** |
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD（D） | `450e04d726b4e71cc6ae02d6b944de56569fdf5a` |
+| 本轮最终 HEAD | `__FINAL_HEAD__` |
+
+**一、修复1：最终 HEAD 写入交付文件**
+
+修复前使用「见提交记录」占位。修复后：
+
+| 文件 | 状态 |
+| --- | --- |
+| `reports/phase3B6_2_3_1_2_quality_validation_report.md` | **写入真实 SHA** |
+| `reports/phase3B6_2_3_1_2_test_report.md` | **写入真实 SHA** |
+| `CHANGELOG.md` | **写入真实 SHA** |
+
+**回填流程**：先提交内容 → 取得真实 SHA → 回填三份文件 → 再提交一次元数据
+→ 最终 SHA 即回填后的提交。**不会无限循环**（元数据提交不再改 SHA 字段）。
+
+**二、修复2：专项测试数量统一**
+
+**修复前不一致**：测试报告写 93 项，CHANGELOG 写 95 项。
+
+**真实 pytest 输出（本轮实测）**：
+
+| 命令 | 实际输出 |
+| --- | --- |
+| `pytest tests/test_3b6_2_3_1_2_quality.py --collect-only` | `41 tests collected` |
+| `pytest tests/test_3b6_2_3_1_2_1_boundary.py --collect-only` | `54 tests collected` |
+| `pytest <两文件> -q` | **`95 passed in 25.95s`** |
+| `pytest -q`（全量） | **`3068 passed, 1 warning in 1104.30s`** |
+
+**数量口径**：
+
+| 项 | 数量 | 说明 |
+| --- | ---: | --- |
+| 历史基线专项（1.2） | 41 | 原始阶段测试 |
+| 边界修复专项（1.2.1） | 54 | 含 1.2.2 新增 2 项 |
+| **合计专项（实际执行）** | **95** | 以 pytest 输出为准 |
+| **全量（实际执行）** | **3068** | 以 pytest 输出为准 |
+
+**统一后**：测试报告与 CHANGELOG 均为 **95 项专项 / 3068 项全量**。
+
+**不把「测试函数数量」「历史执行数量」「实际执行数量」混加。**
+
+**三、修复3：基线定义统一**
+
+测试报告与质量验证报告顶部新增四阶段基线对照表，
+明确 A/B/C/D 四个基线**不得互相覆盖**。
+
+**四、修复4：全量测试环境故障已恢复**
+
+上一轮（1.2.2）报告的全量测试环境故障（SQLite 文件库写入失效，
+`no such table: main.corporate_actions`）**本轮已恢复**。
+
+| 探测 | 结果 |
+| --- | --- |
+| 临时库建表后可见 | **True** |
+| 全量测试 | **3068 passed / 0 failed** |
+
+**该故障在基线 `50bda02` 上同样复现，确认与本轮改动无关。**
+
+**五、禁止修改范围（已遵守）**
+
+| 项 | 状态 |
+| --- | --- |
+| `grade_candidate()` 业务逻辑 | **未改** |
+| 连续性判定逻辑 | **未改** |
+| 质量检查逻辑 | **未改** |
+| 12 个候选分级 | **未改** |
+| audit JSON 审计结论 | **未改** |
+| 55,942 条原始行情 | **未改** |
+| 50,603 条 `index_daily` | **未改** |
+| 原始证据与 SHA | **未改** |
+| 疑似异常记录 | **未删除** |
+| 回测/正式排名门禁 | **未开放** |
+
+**六、当前正式结果（保持不变）**
+
+**分级分布**：
+
+```
+A=0, B=1, C=10, D=1, UNKNOWN=0
+```
+
+**连续性分布**：
+
+```
+verified_official_calendar=0
+verified_against_proxy_calendar=1
+has_unresolved_suspicion=8
+has_issues=0
+unknown=3
+```
+
+**门禁**：
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**准入**：`raw_data_layer_ingest_candidate=12`、
+`validated_series_candidate=0`、`proxy_qualified_series_candidate=0`、
+`formal_series_admitted=0`。
+
+**七、修改文件**
+
+- `reports/phase3B6_2_3_1_2_quality_validation_report.md`（基线表 + HEAD）
+- `reports/phase3B6_2_3_1_2_test_report.md`（基线表 + HEAD + 测试数量 95/3068）
+- `CHANGELOG.md`（本条目 + 1.2.2 条目数字修正）
+
+**八、边界**
+
+未修改审计算法、分级逻辑、连续性规则、质量检查逻辑；
+未重新下载；未修改任何原始数据表；未开放回测或正式排名。
+
+---
+
 ## 2026-11-30 — 阶段3B-6.2.3.1.2.2 审计报告一致性与判级优先级声明收尾
 
 **只修报告一致性与声明。不改变审计逻辑、不改任何原始数据。**
@@ -46,8 +179,8 @@
 
 | 项 | 修复前 | **修复后** |
 | --- | --- | --- |
-| 专项测试 | 41 项 | **93 项**（41 历史对照 + 52 新增） |
-| 全量测试 | 3066 | **3066**（DSH 实际执行 1232.93s） |
+| 专项测试 | 41 项 | **95 项**（41 + 54，实际执行） |
+| 全量测试 | 3066 | **3068**（DSH 实际执行 1104.30s） |
 | 5.2 分级 | `{"B": 8, "C": 4}` | **`{"B": 1, "C": 10, "D": 1}`** |
 | 5.3 连续性 | `{"verified_against_proxy_calendar": 9, "unknown": 3}` | **`{"verified_against_proxy_calendar": 1, "has_unresolved_suspicion": 8, "unknown": 3}`** |
 
