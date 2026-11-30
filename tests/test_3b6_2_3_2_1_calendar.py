@@ -48,7 +48,8 @@ def _rows(conn, sql, *a) -> list[dict]:
 def test_source_files_sha_verified(conn):
     """1. 官方来源文件 SHA256 必须与真实文件一致。"""
     srcs = _rows(conn, "select * from cal_source")
-    assert len(srcs) == 3
+    # 3B-6.2.3.2.1.1 新增深交所官方 API 来源，共 4 条
+    assert len(srcs) == 4
     checked = 0
     for s in srcs:
         f = ROOT / s["file_path"]
@@ -57,7 +58,7 @@ def test_source_files_sha_verified(conn):
             s["file_sha256"], s["source_id"]
         assert s["file_bytes"] == f.stat().st_size
         checked += 1
-    assert checked == 3
+    assert checked == 4
 
 
 def test_source_has_official_url(conn):
@@ -68,18 +69,37 @@ def test_source_has_official_url(conn):
         assert s["evidence_level"] in ("A", "B", "C", "D")
 
 
-def test_all_sources_not_usable(conn):
-    """本轮全部来源均不可用于历史核验。"""
-    for s in _rows(conn, "select * from cal_source"):
-        assert s["usable_for_history"] == 0
-        assert s["limitation"]
+def test_only_szse_api_usable(conn):
+    """3B-6.2.3.2.1.1 起：仅深交所官方 API 来源可用于历史核验。
+
+    其余来源（上交所休市页、股东大会页、深交所页面）仍不可用。
+    """
+    rows = _rows(conn, "select * from cal_source")
+    usable = [s for s in rows if s["usable_for_history"] == 1]
+    assert len(usable) == 1
+    assert usable[0]["source_id"] == "SZSE_API_MONTHLIST_20261130"
+    assert usable[0]["evidence_level"] == "A"
+    for s in rows:
+        if s["usable_for_history"] == 0:
+            assert s["limitation"]
 
 
 # ============================================================ 2. 日期合法性
-def test_no_fabricated_calendar_days(conn):
-    """2. 未取得日历数据时不得写入任何记录。"""
-    assert conn.execute(
-        "select count(*) from market_calendar_day").fetchone()[0] == 0
+def test_calendar_days_from_official_api(conn):
+    """2. 日历数据必须来自真实官方 API（非编造）。
+
+    3B-6.2.3.2.1.1 起已导入深交所 8,034 天；
+    **指数发布日历仍为 0**（未取得）。
+    """
+    n = conn.execute(
+        "select count(*) from market_calendar_day").fetchone()[0]
+    assert n == 8034, f"实际 {n}"
+    # 全部关联已验证来源
+    bad = conn.execute(
+        "select count(*) from market_calendar_day where source_id<>"
+        "'SZSE_API_MONTHLIST_20261130'").fetchone()[0]
+    assert bad == 0
+    # 指数发布日历仍为空
     assert conn.execute(
         "select count(*) from index_publication_calendar").fetchone()[0] == 0
 
@@ -145,13 +165,17 @@ def test_source_link_required(tmp_path):
 
 
 # ============================================================ 5. 覆盖率
-def test_coverage_report_empty(conn):
-    """5. 年度覆盖率计算：空表时返回 0 天。"""
-    for m, e in (("stock", "SZSE"), ("bond", "SSE"), ("hk", "HKEX")):
+def test_coverage_report_by_market(conn):
+    """5. 年度覆盖率：深交所有数据，债券/港股仍为空。"""
+    szse = cl.coverage_report(conn, "stock", "SZSE")
+    assert szse["days"] == 8034
+    assert szse["coverage_start"] == "2005-01-01"
+    assert szse["is_continuous"] is True
+    # 债券与港股仍无数据
+    for m, e in (("bond", "SSE"), ("hk", "HKEX")):
         r = cl.coverage_report(conn, m, e)
         assert r["days"] == 0
         assert r["coverage_start"] is None
-        assert r["years_covered"] == []
 
 
 def test_coverage_report_with_data(tmp_path):
@@ -180,13 +204,18 @@ def test_coverage_report_with_data(tmp_path):
 # ============================================================ 6. 市场隔离
 def test_market_isolation(conn):
     """6. 不同市场日历必须隔离（market 字段区分）。"""
-    # 即使写入，stock 与 bond 也不互相干扰
-    assert conn.execute(
+    stock = conn.execute(
         "select count(*) from market_calendar_day where market='stock'"
-    ).fetchone()[0] == 0
-    assert conn.execute(
+    ).fetchone()[0]
+    bond = conn.execute(
         "select count(*) from market_calendar_day where market='bond'"
-    ).fetchone()[0] == 0
+    ).fetchone()[0]
+    hk = conn.execute(
+        "select count(*) from market_calendar_day where market='hk'"
+    ).fetchone()[0]
+    assert stock == 8034
+    assert bond == 0, "债券日历未取得，不得有数据"
+    assert hk == 0, "港股日历未取得，不得有数据"
 
 
 def test_market_check_constraint(tmp_path):
@@ -239,11 +268,23 @@ def test_publication_status_check(tmp_path):
 
 # ============================================================ 8. 不自动填充
 def test_no_auto_fill(conn, audit):
-    """8. 缺失日期不得自动填充。"""
-    n = conn.execute(
-        "select count(*) from market_calendar_day").fetchone()[0]
-    assert n == 0, "未取得数据却存在日历记录"
-    assert audit["calendar_data_obtained"]["total_days"] == 0
+    """8. 日历数据必须逐日来自官方响应，不得自动填充。
+
+    3B-6.2.3.2.1.1 起深交所数据已导入，但债券/港股仍不得填充。
+    """
+    # 深交所天数 == 原始文件总天数（逐日对应，无填充）
+    idx = json.loads(
+        (REPORTS / "evidence" / "phase3B6_2_3_2_1_1" /
+         "szse_monthly_index.json").read_text(encoding="utf-8"))
+    expected = sum(v["days"] for v in idx["months"].values())
+    actual = conn.execute(
+        "select count(*) from market_calendar_day "
+        "where market='stock' and exchange='SZSE'").fetchone()[0]
+    assert actual == expected, "导入天数与原始响应不符（可能被填充）"
+    # 债券/港股不得有数据
+    assert conn.execute(
+        "select count(*) from market_calendar_day "
+        "where market in ('bond','hk')").fetchone()[0] == 0
 
 
 # ============================================================ 9. 不升级连续性

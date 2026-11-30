@@ -1,0 +1,144 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 54 items
+
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_publication_source_not_null PASSED [  1%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_publication_rejects_none_source PASSED [  3%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_publication_rejects_nonexistent_source PASSED [  5%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_source_id_notnull_in_schema PASSED [  7%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_invalid_dates_rejected PASSED [  9%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_valid_dates_accepted PASSED [ 11%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_insert_rejects_bad_date PASSED [ 12%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_is_open_none_rejected PASSED [ 14%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_is_open_missing_rejected PASSED [ 16%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_is_open_invalid_type_rejected PASSED [ 18%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_is_open_valid_types PASSED [ 20%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_session_type_whitelist PASSED [ 22%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_sse_closed_market_fixed PASSED [ 24%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_market_enum_extended PASSED [ 25%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_stock_bond_isolation PASSED [ 27%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_szse_raw_sha_verified PASSED [ 29%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_szse_month_vs_day_cross_check PASSED [ 31%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_2018_06_18_official_status PASSED [ 33%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_2018_06_18_records_not_upgraded PASSED [ 35%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_raw_data_protected PASSED [ 37%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_index_daily_fingerprint PASSED [ 38%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_migration_idempotent PASSED [ 40%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_rollback_only_cal PASSED  [ 42%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_coverage_full PASSED      [ 44%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_calendar_count_consistency PASSED [ 46%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_baseline_recorded PASSED  [ 48%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_self_check_all_pass PASSED [ 50%]
+tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_no_vacuous_assertion PASSED [ 51%]
+tests/test_3b6_2_3_2_1_calendar.py::test_source_files_sha_verified FAILED [ 53%]
+tests/test_3b6_2_3_2_1_calendar.py::test_source_has_official_url PASSED  [ 55%]
+tests/test_3b6_2_3_2_1_calendar.py::test_all_sources_not_usable FAILED   [ 57%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_fabricated_calendar_days FAILED [ 59%]
+tests/test_3b6_2_3_2_1_calendar.py::test_date_validity_check PASSED      [ 61%]
+tests/test_3b6_2_3_2_1_calendar.py::test_date_uniqueness PASSED          [ 62%]
+tests/test_3b6_2_3_2_1_calendar.py::test_source_link_required PASSED     [ 64%]
+tests/test_3b6_2_3_2_1_calendar.py::test_coverage_report_empty FAILED    [ 66%]
+tests/test_3b6_2_3_2_1_calendar.py::test_coverage_report_with_data PASSED [ 68%]
+tests/test_3b6_2_3_2_1_calendar.py::test_market_isolation FAILED         [ 70%]
+tests/test_3b6_2_3_2_1_calendar.py::test_market_check_constraint PASSED  [ 72%]
+tests/test_3b6_2_3_2_1_calendar.py::test_publication_separate_from_market PASSED [ 74%]
+tests/test_3b6_2_3_2_1_calendar.py::test_publication_status_check PASSED [ 75%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_auto_fill FAILED             [ 77%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_continuity_upgrade PASSED    [ 79%]
+tests/test_3b6_2_3_2_1_calendar.py::test_2004_synthetic_unchanged PASSED [ 81%]
+tests/test_3b6_2_3_2_1_calendar.py::test_2018_closed_unchanged PASSED    [ 83%]
+tests/test_3b6_2_3_2_1_calendar.py::test_raw_data_protected PASSED       [ 85%]
+tests/test_3b6_2_3_2_1_calendar.py::test_index_daily_fingerprint PASSED  [ 87%]
+tests/test_3b6_2_3_2_1_calendar.py::test_cal_layer_isolated PASSED       [ 88%]
+tests/test_3b6_2_3_2_1_calendar.py::test_gates_closed PASSED             [ 90%]
+tests/test_3b6_2_3_2_1_calendar.py::test_migration_idempotent PASSED     [ 92%]
+tests/test_3b6_2_3_2_1_calendar.py::test_rollback_only_drops_cal PASSED  [ 94%]
+tests/test_3b6_2_3_2_1_calendar.py::test_baseline_recorded PASSED        [ 96%]
+tests/test_3b6_2_3_2_1_calendar.py::test_self_check_all_pass PASSED      [ 98%]
+tests/test_3b6_2_3_2_1_calendar.py::test_no_vacuous_assertion PASSED     [100%]
+
+================================== FAILURES ===================================
+_______________________ test_source_files_sha_verified ________________________
+
+conn = <sqlite3.Connection object at 0x0000012A4113B3D0>
+
+    def test_source_files_sha_verified(conn):
+        """1. 官方来源文件 SHA256 必须与真实文件一致。"""
+        srcs = _rows(conn, "select * from cal_source")
+>       assert len(srcs) == 3
+E       AssertionError: assert 4 == 3
+E        +  where 4 = len([{'source_id': 'SZSE_CAL_PAGE_20261130', 'market': 'stock', 'exchange': 'SZSE', 'source_type': 'official_html', ...}, {'source_id': 'SSE_CLOSED_20261130', 'market': 'exchange_common', 'exchange': 'SSE', 'source_type': 'official_html', ...}, {'source_id': 'SSE_CAL_PAGE_20261130', 'market': 'stock', 'exchange': 'SSE', 'source_type': 'official_html', ...}, {'source_id': 'SZSE_API_MONTHLIST_20261130', 'market': 'stock', 'exchange': 'SZSE', 'source_type': 'official_api', ...}])
+
+tests\test_3b6_2_3_2_1_calendar.py:51: AssertionError
+_________________________ test_all_sources_not_usable _________________________
+
+conn = <sqlite3.Connection object at 0x0000012A4113B3D0>
+
+    def test_all_sources_not_usable(conn):
+        """本轮全部来源均不可用于历史核验。"""
+        for s in _rows(conn, "select * from cal_source"):
+>           assert s["usable_for_history"] == 0
+E           assert 1 == 0
+
+tests\test_3b6_2_3_2_1_calendar.py:74: AssertionError
+______________________ test_no_fabricated_calendar_days _______________________
+
+conn = <sqlite3.Connection object at 0x0000012A4113B3D0>
+
+    def test_no_fabricated_calendar_days(conn):
+        """2. 未取得日历数据时不得写入任何记录。"""
+>       assert conn.execute(
+            "select count(*) from market_calendar_day").fetchone()[0] == 0
+E       assert 8034 == 0
+
+tests\test_3b6_2_3_2_1_calendar.py:81: AssertionError
+_________________________ test_coverage_report_empty __________________________
+
+conn = <sqlite3.Connection object at 0x0000012A4113B3D0>
+
+    def test_coverage_report_empty(conn):
+        """5. 年度覆盖率计算：空表时返回 0 天。"""
+        for m, e in (("stock", "SZSE"), ("bond", "SSE"), ("hk", "HKEX")):
+            r = cl.coverage_report(conn, m, e)
+>           assert r["days"] == 0
+E           assert 8034 == 0
+
+tests\test_3b6_2_3_2_1_calendar.py:152: AssertionError
+____________________________ test_market_isolation ____________________________
+
+conn = <sqlite3.Connection object at 0x0000012A4113B3D0>
+
+    def test_market_isolation(conn):
+        """6. 不同市场日历必须隔离（market 字段区分）。"""
+        # 即使写入，stock 与 bond 也不互相干扰
+>       assert conn.execute(
+            "select count(*) from market_calendar_day where market='stock'"
+        ).fetchone()[0] == 0
+E       assert 8034 == 0
+
+tests\test_3b6_2_3_2_1_calendar.py:184: AssertionError
+______________________________ test_no_auto_fill ______________________________
+
+conn = <sqlite3.Connection object at 0x0000012A4113B3D0>
+audit = {'phase': '3B-6.2.3.2.1', 'task': '官方交易日历数据源发现与历史日历建设', 'generated_at': '2026-11-30T15:51:20', 'baseline_head': '7f38481d86843fab436acfcdf667a64a8c663029', ...}
+
+    def test_no_auto_fill(conn, audit):
+        """8. 缺失日期不得自动填充。"""
+        n = conn.execute(
+            "select count(*) from market_calendar_day").fetchone()[0]
+>       assert n == 0, "未取得数据却存在日历记录"
+E       AssertionError: 未取得数据却存在日历记录
+E       assert 8034 == 0
+
+tests\test_3b6_2_3_2_1_calendar.py:245: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b6_2_3_2_1_calendar.py::test_source_files_sha_verified - A...
+FAILED tests/test_3b6_2_3_2_1_calendar.py::test_all_sources_not_usable - asse...
+FAILED tests/test_3b6_2_3_2_1_calendar.py::test_no_fabricated_calendar_days
+FAILED tests/test_3b6_2_3_2_1_calendar.py::test_coverage_report_empty - asser...
+FAILED tests/test_3b6_2_3_2_1_calendar.py::test_market_isolation - assert 803...
+FAILED tests/test_3b6_2_3_2_1_calendar.py::test_no_auto_fill - AssertionError...
+======================== 6 failed, 48 passed in 14.14s ========================

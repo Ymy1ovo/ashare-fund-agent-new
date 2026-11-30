@@ -24,8 +24,55 @@ MIGRATION_DOWN = (ROOT / "migrations"
 CAL_TABLES = ("cal_source", "market_calendar_day",
               "index_publication_calendar")
 
-MARKETS = ("stock", "bond", "hk")
+MARKETS = ("stock", "bond", "hk", "exchange_common")
 EVIDENCE_LEVELS = ("A", "B", "C", "D")
+SESSION_TYPES = ("normal", "half_day", "closed", "special")
+FIX_MIGRATION_UP = (ROOT / "migrations"
+                    / "phase3b6_2_3_2_1_1_calendar_fix.sql")
+FIX_MIGRATION_DOWN = (ROOT / "migrations"
+                      / "phase3b6_2_3_2_1_1_calendar_fix_down.sql")
+
+
+def validate_date(value) -> str:
+    """严格校验 YYYY-MM-DD。非法即抛 ValueError。
+
+    接受：合法日历日（含闰年 2-29）
+    拒绝：2023-02-29、2024-13-01、2024-00-10、2024-1-1、空值、None
+    """
+    import re as _re
+    from datetime import datetime as _dt
+    if value is None:
+        raise ValueError("日期不得为 None")
+    if not isinstance(value, str):
+        raise ValueError(f"日期必须为字符串，实际 {type(value).__name__}")
+    if not _re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError(f"日期格式非法（须 YYYY-MM-DD）：{value!r}")
+    try:
+        _dt.strptime(value, "%Y-%m-%d")
+    except ValueError as exc:
+        raise ValueError(f"非法日历日期：{value!r}（{exc}）") from exc
+    return value
+
+
+def validate_is_open(value) -> int:
+    """严格校验 is_open。**None/缺失/非法类型一律拒绝，不得转为休市。**"""
+    if value is None:
+        raise ValueError("is_open 不得为 None（未知状态不得当作休市）")
+    if isinstance(value, bool):
+        return 1 if value else 0
+    if isinstance(value, int) and value in (0, 1):
+        return value
+    raise ValueError(f"is_open 非法类型/值：{value!r}（仅接受 True/False/1/0）")
+
+
+def validate_session_type(value) -> str:
+    """严格校验 session_type。"""
+    if value is None:
+        return "normal"
+    if value not in SESSION_TYPES:
+        raise ValueError(
+            f"session_type 非法：{value!r}（仅允许 {SESSION_TYPES}）")
+    return value
 
 
 def now_iso() -> str:
@@ -101,13 +148,19 @@ def insert_calendar_days(conn: sqlite3.Connection, market: str,
     """插入市场日历（幂等：主键冲突跳过）。"""
     inserted = skipped = 0
     for d in days:
+        if "is_open" not in d:
+            raise ValueError("缺少 is_open 字段（不得默认为休市）")
+        if "date" not in d:
+            raise ValueError("缺少 date 字段")
+        date_v = validate_date(d["date"])
+        open_v = validate_is_open(d["is_open"])
+        sess_v = validate_session_type(d.get("session_type"))
         cur = conn.execute(
             "insert or ignore into market_calendar_day "
             "(market, exchange, calendar_date, is_open, session_type, "
             "holiday_name, source_id, evidence_status, note) "
             "values (?,?,?,?,?,?,?,?,?)",
-            (market, exchange, d["date"], 1 if d.get("is_open") else 0,
-             d.get("session_type", "normal"), d.get("holiday_name"),
+            (market, exchange, date_v, open_v, sess_v, d.get("holiday_name"),
              source_id, d.get("evidence_status", "unknown"),
              d.get("note")))
         if cur.rowcount:
@@ -118,15 +171,25 @@ def insert_calendar_days(conn: sqlite3.Connection, market: str,
 
 
 def insert_publication(conn: sqlite3.Connection, index_code: str,
-                       rows: list[dict], source_id: str | None) -> dict:
-    """插入指数发布日历。"""
+                       rows: list[dict], source_id: str) -> dict:
+    """插入指数发布日历。**source_id 必填且必须存在。**"""
+    if not source_id:
+        raise ValueError("source_id 不得为空（发布记录必须有来源）")
+    exists = conn.execute(
+        "select count(*) from cal_source where source_id=?",
+        (source_id,)).fetchone()[0]
+    if not exists:
+        raise ValueError(f"source_id 不存在：{source_id}")
     inserted = skipped = 0
     for r in rows:
+        if "date" not in r:
+            raise ValueError("缺少 date 字段")
+        date_v = validate_date(r["date"])
         cur = conn.execute(
             "insert or ignore into index_publication_calendar "
             "(index_code, calendar_date, publication_status, "
             "publication_evidence, source_id, note) values (?,?,?,?,?,?)",
-            (index_code, r["date"],
+            (index_code, date_v,
              r.get("publication_status", "unknown"),
              r.get("publication_evidence"), source_id, r.get("note")))
         if cur.rowcount:
@@ -173,3 +236,26 @@ def assert_cal_isolated(conn: sqlite3.Connection) -> dict:
     return {"cal_tables": names, "cal_table_count": len(names),
             "leaked_into_index_daily": leaked,
             "isolated": len(names) == len(CAL_TABLES) and leaked == 0}
+
+
+def apply_boundary_fix(conn: sqlite3.Connection) -> dict:
+    """应用 3B-6.2.3.2.1.1 边界修复（幂等）。"""
+    enable_foreign_keys(conn)
+    cols = {r[1] for r in conn.execute(
+        "pragma table_info(index_publication_calendar)")}
+    if not cols:
+        return {"applied": False, "reason": "表不存在"}
+    # 检查 source_id 是否已 NOT NULL
+    info = {r[1]: r for r in conn.execute(
+        "pragma table_info(index_publication_calendar)")}
+    notnull = info["source_id"][3] if "source_id" in info else 0
+    if notnull:
+        return {"applied": False, "reason": "已修复（source_id NOT NULL）"}
+    conn.executescript(FIX_MIGRATION_UP.read_text(encoding="utf-8"))
+    return {"applied": True}
+
+
+def rollback_boundary_fix(conn: sqlite3.Connection) -> dict:
+    enable_foreign_keys(conn)
+    conn.executescript(FIX_MIGRATION_DOWN.read_text(encoding="utf-8"))
+    return {"rolled_back": True}

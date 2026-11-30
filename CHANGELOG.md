@@ -1,5 +1,225 @@
 # 变更日志
 
+## 2026-11-30 — 阶段3B-6.2.3.2.1.1 日历数据层边界修复与深交所真实API突破
+
+**重大突破：取得深交所官方日历 8,034 天，覆盖 2005-01-01 ~ 2026-12-31。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `c728576f5e524c80682cf9cfb8013afa8e7962fa` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、突破：`report_path` 解析成功**
+
+**上一轮阻塞**：`report_path` 由 `pathObj` 动态拼装，尝试 5 个域名全部 404。
+
+**本轮解法**：找到 `pathObj` 的真实定义文件。
+
+| 文件 | 大小 | 含 `pathObj` | 关键内容 |
+| --- | ---: | --- | --- |
+| `szsePath.js` | 5,267B | **否**（只有域名变量） | — |
+| `concatJs.min.js` | 81,655B | 是 | 只用到 `pathObj.report_path` |
+| **`concatversion.js`** | **22,398B** | **是** | **`report_path: '/api/report'`** ✅ |
+
+**原文**：
+
+```javascript
+unifieduser_path: '/api/uum',    //统一用户接口
+user_path: '/api/user',          //用户中心接口地址
+search_path: '/api/search',      //搜索接口地址
+market_path: '/api/market',      //行情接口地址
+disc_path: '/api/disc',          //信息披露接口地址
+report_path: '/api/report',      //报表接口地址
+bond_path: '/api/bond',          //固收接口地址
+```
+
+**二、真实 API 与数据**
+
+**接口**：
+
+| 接口 | URL |
+| --- | --- |
+| 月 | `https://www.szse.cn/api/report/exchange/onepersistenthour/monthList?month=YYYY-MM` |
+| 日 | `https://www.szse.cn/api/report/exchange/onepersistenthour/findDay?day=YYYY-MM-DD` |
+
+**字段语义**：`jybz` = **`1` 开市 / `0` 休市**；`jyrq` = 日期。
+
+**抽样验证（4 年）**：
+
+| 月份 | 天数 | 开市 | 休市 |
+| --- | ---: | ---: | ---: |
+| `2005-01` | 31 | 20 | 11 |
+| `2018-06` | 30 | 20 | 10 |
+| `2025-01` | 31 | 18 | 13 |
+| `2026-01` | 31 | 20 | 11 |
+
+**全量采集**：
+
+| 项 | 值 |
+| --- | ---: |
+| 月份 | **264**（2005-01 ~ 2026-12） |
+| 成功 | **264** |
+| 失败 | **0** |
+| 总天数 | **8,034** |
+| 覆盖率 | **100%** |
+
+**原始响应逐月保存**（每份含 SHA256）。
+
+**三、导入结果**
+
+| 项 | 值 |
+| --- | ---: |
+| 表 | `market_calendar_day` |
+| market / exchange | `stock` / `SZSE` |
+| 导入天数 | **8,034** |
+| 覆盖 | **2005-01-01 ~ 2026-12-31** |
+| 连续 | **True** |
+| 缺失年份 | **[]** |
+| 证据等级 | **A**（官方直接接口） |
+
+**四、2018-06-18 官方核验**
+
+| 日期 | `jybz` | 状态 |
+| --- | --- | --- |
+| 2018-06-15 | `1` | 开市 |
+| 2018-06-16 | `0` | 休市（周六） |
+| 2018-06-17 | `0` | 休市（周日） |
+| **2018-06-18** | **`0`** | **休市** |
+| 2018-06-19 | `1` | 开市 |
+
+> **深交所官方 API 明确返回 `2018-06-18` 休市。**
+
+**边界声明**：
+
+| 项 | 说明 |
+| --- | --- |
+| 已证明 | 深交所**开市状态**为该日休市 |
+| **未证明** | 中证指数当日**是否发布行情** |
+| 因此 | 8 条记录仍保持 `has_unresolved_suspicion`，**不因交易所日历而升级** |
+
+**五、数据层边界修复（5 项）**
+
+| # | 缺陷 | 修复 |
+| ---: | --- | --- |
+| 1 | `index_publication_calendar.source_id` 允许 NULL | **改为 NOT NULL + 外键** |
+| 2 | `insert_calendar_days()` 无日期校验 | **`validate_date()` 严格校验** |
+| 3 | `1 if d.get("is_open") else 0` 把 None 转成休市 | **`validate_is_open()` 拒绝 None** |
+| 4 | `session_type` 无校验 | **`validate_session_type()` 白名单** |
+| 5 | `SSE_CLOSED_20261130` 被标为 `bond` | **改为 `exchange_common`** |
+
+**严格日期校验**：
+
+| 输入 | 结果 |
+| --- | --- |
+| `2024-02-29` | **接受**（闰年） |
+| `2023-02-29` | **拒绝** |
+| `2024-13-01` / `2024-00-10` / `2024-1-1` | **拒绝** |
+| `None` / 空值 | **拒绝** |
+
+**`is_open` 严格校验**：
+
+| 输入 | 结果 |
+| --- | --- |
+| `True` / `1` / `False` / `0` | 接受 |
+| **`None`** | **拒绝**（未知不得当休市） |
+| **缺失字段** | **拒绝** |
+| `"1"` / `"yes"` / `2` | **拒绝** |
+
+**来源分类修正**：`market` 枚举扩展为 `stock` / `bond` / `hk` / **`exchange_common`**；
+`SSE_CLOSED_20261130` 改为 `exchange_common`，`usable_for_history` 保持 `0`。
+
+**六、当前数据层状态**
+
+| 表 | 行数 |
+| --- | ---: |
+| `cal_source` | **4** |
+| **`market_calendar_day`** | **8,034** |
+| `index_publication_calendar` | **0** |
+
+**已登记来源**：
+
+| source_id | market | exchange | 等级 | 可用于历史 |
+| --- | --- | --- | --- | --- |
+| **`SZSE_API_MONTHLIST_20261130`** | stock | SZSE | **A** | **1** ✅ |
+| `SZSE_CAL_PAGE_20261130` | stock | SZSE | B | 0 |
+| `SSE_CLOSED_20261130` | **exchange_common** | SSE | B | 0 |
+| `SSE_CAL_PAGE_20261130` | stock | SSE | D | 0 |
+
+**七、覆盖缺口（更新）**
+
+| 市场 | 交易所 | 天数 | 覆盖 | 连续 |
+| --- | --- | ---: | --- | --- |
+| **stock** | **SZSE** | **8,034** | **2005-01-01 ~ 2026-12-31** | **✅** |
+| stock | SSE | **0** | — | — |
+| bond | SSE | **0** | — | — |
+| hk | HKEX | **0** | — | — |
+
+**深交所已完全覆盖；上交所、债券、港股仍为 0。**
+
+**八、数据保护核验**
+
+| 项 | 值 | 结果 |
+| --- | --- | --- |
+| `tr_index_daily_raw` | **55,942** | ✅ |
+| `index_daily` | **50,603** | ✅ |
+| `index_daily` 内容指纹 | `dbbd07c1…` | ✅ |
+| `H20184` 零值 | **`0.0`** | ✅ |
+| 12 条疑似合成 | **12** | ✅ |
+| 8 条疑似休市 | **8** | ✅ |
+| `integrity_check` | **ok** | ✅ |
+| `foreign_key_check` | **0** | ✅ |
+
+**九、T0–T5 分布（未变）**
+
+| 层级 | 数量 |
+| --- | ---: |
+| T0 | **0** |
+| T1 | **1**（`H20184`） |
+| T2 | 0 |
+| T3 | **11** |
+| **T4** | **0** |
+| **T5** | **0** |
+
+**取得交易所日历不等于取得指数发布日历，T4 仍需三项关键条件。**
+
+**十、门禁（不变）**
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**十一、新增文件**
+
+- `migrations/phase3b6_2_3_2_1_1_calendar_fix.sql`（边界修复）
+- `migrations/phase3b6_2_3_2_1_1_calendar_fix_down.sql`（回滚）
+- `scripts/build_3b6_2_3_2_1_1_calendar_import.py`（导入）
+- `tests/test_3b6_2_3_2_1_1_calendar_fix.py`：**28 项**专项测试
+- `reports/phase3B6_2_3_2_1_1_szse_api_breakthrough.md`
+- `reports/phase3B6_2_3_2_1_1_audit.json`
+- `reports/evidence/phase3B6_2_3_2_1_1/`（**264 份月度原始响应** + 索引 + 2 份 pytest 日志）
+
+**十二、测试**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（1.1 + 1.0） | **54 passed / 0 failed / 0 skipped** |
+| 全量测试 | 3207 → **3235**（**+28**）/ 1220.62s |
+
+`collected 3235` 与 `3235 passed` 一致。
+
+**十三、边界**
+
+未修改原始行情、未删除疑似记录、未修改既有审计结论、
+未开放任何门禁、未将交易所开市日历等同于指数发布日历、
+未将 A 股日历用于债券/港股、未无证据补全任何日期。
+
+---
+
 ## 2026-11-30 — 阶段3B-6.2.3.2.1 官方交易日历数据源发现与历史日历建设
 
 **建立日历数据层，但日历数据为 0 天。宁有空表，不填假数据。**
