@@ -92,10 +92,11 @@ def test_every_candidate_has_gap_plan(matrix):
 
 # ============================================================ 2. 层级规则
 def test_five_tiers_defined():
-    """五级准入体系必须完整定义。"""
+    """准入体系必须完整定义（T0 阻断 + T1–T5 五级）。"""
     assert set(ADMISSION_TIERS) == {
-        "T1_raw_archived", "T2_quality_verified", "T3_proxy_research",
-        "T4_formal_research_series", "T5_backtest_admitted"}
+        "T0_unqualified", "T1_raw_archived", "T2_quality_verified",
+        "T3_proxy_research", "T4_formal_research_series",
+        "T5_backtest_admitted"}
     for k, v in ADMISSION_TIERS.items():
         assert v["name"] and v["requires"] is not None
         assert v["allows"] is not None and v["forbids"] is not None
@@ -392,6 +393,200 @@ def test_manifest_complete():
         f = EVID / name
         assert f.exists(), name
         assert hashlib.sha256(f.read_bytes()).hexdigest() == info["sha256"]
+
+
+# ============================================================ 8. T0/T1 判定
+def _mk(**over):
+    """构造 compute_tier 所需最小候选。"""
+    base = {
+        "tr_code": "T", "official_full_name": "测试指数", "row_count": 100,
+        "return_basis": "gross_total_return", "price_index_code": "000300",
+        "market_group": "stock", "row_quality_distribution": {},
+        "grading": {"final_grade": "C"},
+        "calendar": {"continuity_status": "unknown",
+                     "calendar_is_official": False},
+        "historical_start": {"historical_start_status": "unknown"},
+        "point_in_time": {"historical_point_in_time_status": "unknown"},
+        "row_quality": {"fatal_issue_count": 0,
+                        "data_quality_status": "pass"},
+    }
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            base[k] = {**base[k], **v}
+        else:
+            base[k] = v
+    return base
+
+
+def test_t0_when_no_official_identity():
+    """13. 缺官方身份 → T0，不得默认 T1。"""
+    r = compute_tier(_mk(official_full_name=""), {})
+    assert r["current_tier"] == "T0_unqualified", r["current_tier"]
+    assert any("官方身份" in b for b in r["tier_blockers"])
+
+
+def test_t0_when_no_raw_rows():
+    """14. 原始行数为 0 → T0。"""
+    r = compute_tier(_mk(row_count=0), {})
+    assert r["current_tier"] == "T0_unqualified"
+    assert any("原始归档行" in b for b in r["tier_blockers"])
+
+
+def test_t0_when_both_missing():
+    """15. 两项同时缺失 → T0。"""
+    r = compute_tier(_mk(official_full_name="", row_count=0), {})
+    assert r["current_tier"] == "T0_unqualified"
+    assert len(r["tier_blockers"]) >= 2
+
+
+def test_t1_when_minimal_conditions_met():
+    """16. 身份 + 原始行 → T1（正向）。"""
+    r = compute_tier(_mk(return_basis="unknown",
+                         row_quality={"fatal_issue_count": 1,
+                                      "data_quality_status": "has_fatal"}),
+                     {})
+    assert r["current_tier"] == "T1_raw_archived", r["current_tier"]
+
+
+def test_t2_above_t1_forward():
+    """17. 满足 T2 条件时正常向上（正向）。
+
+    `_mk()` 默认日历状态为 `unknown`（属显式状态），
+    因此会继续升到 T3；这里验证**至少达到 T2**。
+    """
+    r = compute_tier(_mk(), {})
+    assert r["current_tier"] in ("T2_quality_verified",
+                                 "T3_proxy_research"), r["current_tier"]
+    assert r["tier_checks"]["official_identity"] is True
+    assert r["tier_checks"]["return_basis"] is True
+    assert r["tier_checks"]["data_quality_pass"] is True
+
+
+def test_t0_in_matrix_is_zero(matrix):
+    """18. 当前 12 候选 T0 = 0。"""
+    assert matrix["summary"]["tier_distribution"].get(
+        "T0_unqualified", 0) == 0
+    for c in matrix["candidates"]:
+        assert c["admission_tier"]["tier_checks"]["official_identity"] is True
+        assert c["admission_tier"]["tier_checks"]["raw_rows_archived"] is True
+
+
+# ============================================================ 9. T5 判定
+def _t4_cand(**t5over):
+    """构造已达 T4 的候选，用于 T5 正向路径。"""
+    base = _mk(
+        calendar={"continuity_status": "verified_official_calendar",
+                  "calendar_is_official": True},
+        historical_start={"historical_start_status": "confirmed"},
+        point_in_time={"historical_point_in_time_status": "verified"},
+        t5_evidence={
+            "no_lookahead_bias_verified": True,
+            "point_in_time_data_available": True,
+            "trading_day_alignment_evidenced": True,
+            "anomaly_handling_rule_traceable": True,
+            "processing_traceable_replayable": True,
+        },
+    )
+    base["t5_evidence"].update(t5over)
+    return base
+
+
+def test_t5_full_path_forward():
+    """19. 全部条件满足 → T5（正向，真实调用）。"""
+    r = compute_tier(_t4_cand(), {})
+    assert r["current_tier"] == "T5_backtest_admitted", \
+        f"实际 {r['current_tier']}，t5_blockers={r['t5_blockers']}"
+    assert all(r["t5_checks"].values())
+
+
+def test_t5_requires_t4():
+    """20. T4 未通过 → 不得 T5。"""
+    c = _mk(t5_evidence={
+        "no_lookahead_bias_verified": True,
+        "point_in_time_data_available": True,
+        "trading_day_alignment_evidenced": True,
+        "anomaly_handling_rule_traceable": True,
+        "processing_traceable_replayable": True,
+    })
+    r = compute_tier(c, {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert r["t5_checks"]["t4_passed"] is False
+
+
+def test_t5_blocks_without_lookahead_evidence():
+    """21. 无未来偏差证据 → 不得 T5。"""
+    r = compute_tier(_t4_cand(no_lookahead_bias_verified=False), {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert "no_lookahead_bias_verified" in r["t5_blockers"]
+
+
+def test_t5_blocks_without_pit_data():
+    """22. 历史时点数据不可用 → 不得 T5。"""
+    r = compute_tier(_t4_cand(point_in_time_data_available=False), {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert "point_in_time_data_available" in r["t5_blockers"]
+
+
+def test_t5_blocks_without_alignment_evidence():
+    """23. 交易日对齐证据缺失 → 不得 T5。"""
+    r = compute_tier(_t4_cand(trading_day_alignment_evidenced=False), {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert "trading_day_alignment_evidenced" in r["t5_blockers"]
+
+
+def test_t5_blocks_without_anomaly_handling():
+    """24. 异常处理证据缺失 → 不得 T5。"""
+    r = compute_tier(_t4_cand(anomaly_handling_rule_traceable=False), {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert "anomaly_handling_rule_traceable" in r["t5_blockers"]
+
+
+def test_t5_blocks_with_unresolved_continuity():
+    """25. 连续性问题未解决 → 不得 T5。"""
+    c = _t4_cand()
+    c["calendar"] = {"continuity_status": "verified_against_proxy_calendar",
+                     "calendar_is_official": True}
+    r = compute_tier(c, {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert "no_unresolved_continuity_issue" in r["t5_blockers"]
+
+
+def test_t5_blocks_without_replayable():
+    """26. 不可追溯/不可重放 → 不得 T5。"""
+    r = compute_tier(_t4_cand(processing_traceable_replayable=False), {})
+    assert r["current_tier"] != "T5_backtest_admitted"
+    assert "processing_traceable_replayable" in r["t5_blockers"]
+
+
+def test_t5_has_seven_independent_conditions():
+    """27. T5 必须是 7 项独立条件，不得用单一布尔替代。"""
+    r = compute_tier(_mk(), {})
+    assert len(r["t5_checks"]) == 7
+    assert set(r["t5_checks"]) == {
+        "t4_passed", "no_lookahead_bias_verified",
+        "point_in_time_data_available", "trading_day_alignment_evidenced",
+        "anomaly_handling_rule_traceable",
+        "no_unresolved_continuity_issue", "processing_traceable_replayable"}
+
+
+def test_t5_zero_in_real_matrix(matrix):
+    """28. 当前 12 候选 T5 = 0。"""
+    assert matrix["summary"]["tier_distribution"].get(
+        "T5_backtest_admitted", 0) == 0
+    for c in matrix["candidates"]:
+        assert c["admission_tier"]["current_tier"] != "T5_backtest_admitted"
+        assert not all(c["admission_tier"]["t5_checks"].values())
+
+
+def test_t4_t5_strictly_distinct():
+    """29. T4 与 T5 严格区分：T4 通过不等于 T5。"""
+    t4 = compute_tier(_mk(
+        calendar={"continuity_status": "verified_official_calendar",
+                  "calendar_is_official": True},
+        historical_start={"historical_start_status": "confirmed"},
+        point_in_time={"historical_point_in_time_status": "verified"}), {})
+    assert t4["current_tier"] == "T4_formal_research_series"
+    assert not all(t4["t5_checks"].values())
 
 
 def test_no_vacuous_assertion():

@@ -21,6 +21,14 @@ AUDIT_12 = REPORTS / "phase3B6_2_3_1_2_audit.json"
 
 # ---- 准入层级定义（五级）----
 ADMISSION_TIERS = {
+    "T0_unqualified": {
+        "name": "不合格（未达 T1）",
+        "requires": ["official_identity", "raw_rows_archived"],
+        "meaning": ("**不满足 T1 前提**：缺官方身份或原始归档行为 0。"
+                    "不得归档使用，不得进入任何研究"),
+        "allows": ["无（仅可作数据问题排查对象）"],
+        "forbids": ["任何使用", "任何收益计算", "任何回测"],
+    },
     "T1_raw_archived": {
         "name": "原始数据候选",
         "requires": ["official_identity", "raw_rows_archived"],
@@ -220,20 +228,21 @@ def evidence_status_for(cand: dict, meth: dict) -> dict:
 
 
 def compute_tier(cand: dict, ev: dict) -> dict:
-    """按五级规则计算当前可达层级（**程序化判定**）。"""
+    """按五级规则计算当前可达层级（**程序化判定，T0–T5 全部真实实现**）。
+
+    判定顺序：T0 → T1 → T2 → T3 → T4 → T5，逐级 gate。
+    """
     grade = cand["grading"]["final_grade"]
     cal = cand["calendar"]
     fatal = cand["row_quality"]["fatal_issue_count"] > 0
 
+    # ---- 基础条件 ----
     checks = {
-        "official_identity": bool(cand["official_full_name"]),
-        "raw_rows_archived": cand["row_count"] > 0,
-        "return_basis": cand["return_basis"] != "unknown",
+        "official_identity": bool(cand.get("official_full_name")),
+        "raw_rows_archived": (cand.get("row_count") or 0) > 0,
+        "return_basis": cand.get("return_basis") not in (None, "unknown"),
         "data_quality_pass": not fatal,
-        # T3 要求日历状态**显式**（代理验证/未知/疑点均可）；
-        # **官方验证是更高等级，当然也满足 T3 前提**。
-        "calendar_proxy_verified_or_unknown_explicit":
-            cal["continuity_status"] in
+        "calendar_state_explicit": cal["continuity_status"] in
             ("verified_official_calendar",
              "verified_against_proxy_calendar", "unknown",
              "has_unresolved_suspicion"),
@@ -245,28 +254,54 @@ def compute_tier(cand: dict, ev: dict) -> dict:
             == "verified",
     }
 
-    # T1
-    tier = "T1_raw_archived"
-    # T2：身份+口径+质量
-    if (checks["official_identity"] and checks["return_basis"]
-            and checks["data_quality_pass"]):
-        tier = "T2_quality_verified"
-    # T3：T2 + 日历显式（代理/未知/疑点均可，但须显式）
-    if tier == "T2_quality_verified" and checks[
-            "calendar_proxy_verified_or_unknown_explicit"]:
-        tier = "T3_proxy_research"
-    # T4：T3 + 真实起点 + 官方日历 + 时点
-    if (tier == "T3_proxy_research"
-            and checks["historical_start_confirmed"]
-            and checks["official_calendar_verified"]
-            and checks["point_in_time_verified"]):
-        tier = "T4_formal_research_series"
-    # T5：T4 + 回测附加条件（本轮全部无法满足）
-    if tier == "T4_formal_research_series":
-        # 回测条件需要 T4 才可能；当前无一满足
-        pass
+    # ---- T5 七项独立条件（每项独立字段，不得用单一布尔替代）----
+    t5_src = cand.get("t5_evidence") or {}
+    t5_checks = {
+        "t4_passed": False,          # 稍后回填
+        "no_lookahead_bias_verified":
+            t5_src.get("no_lookahead_bias_verified") is True,
+        "point_in_time_data_available":
+            t5_src.get("point_in_time_data_available") is True,
+        "trading_day_alignment_evidenced":
+            t5_src.get("trading_day_alignment_evidenced") is True,
+        "anomaly_handling_rule_traceable":
+            t5_src.get("anomaly_handling_rule_traceable") is True,
+        "no_unresolved_continuity_issue":
+            cal["continuity_status"] in ("verified_official_calendar",),
+        "processing_traceable_replayable":
+            t5_src.get("processing_traceable_replayable") is True,
+    }
 
+    # ---- 逐级 gate ----
+    # T0：缺官方身份 或 无原始归档行
+    if not checks["official_identity"] or not checks["raw_rows_archived"]:
+        tier = "T0_unqualified"
+    # T1：官方身份 + 原始行已归档
+    elif True:
+        tier = "T1_raw_archived"
+        # T2：+ 口径 + 质量通过
+        if checks["return_basis"] and checks["data_quality_pass"]:
+            tier = "T2_quality_verified"
+            # T3：+ 日历状态显式
+            if checks["calendar_state_explicit"]:
+                tier = "T3_proxy_research"
+                # T4：+ 真实起点 + 官方日历 + 时点
+                if (checks["historical_start_confirmed"]
+                        and checks["official_calendar_verified"]
+                        and checks["point_in_time_verified"]):
+                    tier = "T4_formal_research_series"
+                    # T5：+ 七项全部满足
+                    t5_checks["t4_passed"] = True
+                    if all(t5_checks.values()):
+                        tier = "T5_backtest_admitted"
+
+    # ---- 阻断原因 ----
     blockers = []
+    if tier == "T0_unqualified":
+        if not checks["official_identity"]:
+            blockers.append("缺官方身份（official_full_name 为空）")
+        if not checks["raw_rows_archived"]:
+            blockers.append("无原始归档行（row_count = 0）")
     if not checks["data_quality_pass"]:
         blockers.append("存在致命数据质量问题")
     if not checks["historical_start_confirmed"]:
@@ -276,16 +311,24 @@ def compute_tier(cand: dict, ev: dict) -> dict:
     if not checks["point_in_time_verified"]:
         blockers.append("历史时点可用性未验证")
 
+    # T5 缺失项明细
+    t5_blockers = [k for k, v in t5_checks.items() if not v]
+
     return {
         "current_tier": tier,
         "tier_name": ADMISSION_TIERS[tier]["name"],
         "tier_checks": checks,
+        "t5_checks": t5_checks,
+        "t5_blockers": t5_blockers,
         "tier_blockers": blockers,
-        "next_tier": ("T4_formal_research_series"
-                      if tier == "T3_proxy_research"
-                      else "T3_proxy_research"
-                      if tier == "T2_quality_verified"
-                      else None),
+        "next_tier": {
+            "T0_unqualified": "T1_raw_archived",
+            "T1_raw_archived": "T2_quality_verified",
+            "T2_quality_verified": "T3_proxy_research",
+            "T3_proxy_research": "T4_formal_research_series",
+            "T4_formal_research_series": "T5_backtest_admitted",
+            "T5_backtest_admitted": None,
+        }[tier],
         "can_reach_next_tier_now": False,
         "reason": ("下一层级所需证据本轮未取得，"
                    "**不得因工程努力而升级**"),
@@ -462,6 +505,9 @@ def main() -> None:
                 1 for r in rows if r["actionable_gap_count"] == 0),
             "formal_admitted": 0,
             "backtest_admitted": 0,
+            "t5_condition_count": 7,
+            "t5_conditions": list(
+                rows[0]["admission_tier"]["t5_checks"].keys()) if rows else [],
             "gates": audit["summary"]["gates"],
         },
         "_self_check": {
@@ -471,8 +517,16 @@ def main() -> None:
             "all_have_evidence": all(len(r["evidence"]) == 10 for r in rows),
             "all_have_gap_plan": all(len(r["evidence_gap_plan"]) > 0
                                      for r in rows),
+            "no_t0": tier_dist.get("T0_unqualified", 0) == 0,
+            "t1_verified": all(
+                r["admission_tier"]["tier_checks"]["official_identity"]
+                and r["admission_tier"]["tier_checks"]["raw_rows_archived"]
+                for r in rows
+                if r["admission_tier"]["current_tier"] != "T0_unqualified"),
             "no_t4": tier_dist.get("T4_formal_research_series", 0) == 0,
             "no_t5": tier_dist.get("T5_backtest_admitted", 0) == 0,
+            "t5_fully_implemented": all(
+                len(r["admission_tier"]["t5_checks"]) == 7 for r in rows),
             "no_formal_admitted": True,
             "no_backtest_admitted": True,
             "market_groups_separated": all(

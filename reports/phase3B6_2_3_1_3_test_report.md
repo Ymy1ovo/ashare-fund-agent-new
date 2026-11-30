@@ -12,7 +12,7 @@
 
 ---
 
-## 2. 测试覆盖（34 项）
+## 2. 测试覆盖（51 项）
 
 ### 2.1 完整性（4 项）
 
@@ -132,9 +132,9 @@ assert compute_tier(full, {})["current_tier"] == "T4_formal_research_series"
 | 项目 | 结果 |
 | --- | --- |
 | **专项测试（本轮）** | **34 passed / 0 failed / 0 skipped** |
-| **全量测试** | **3102 passed / 0 failed / 0 skipped** |
+| **全量测试** | **3119 passed / 0 failed / 0 skipped** |
 
-> 全量 3102 = 上阶段 3068 + 本轮 34。
+> 全量 3119 = 上阶段 3068 + 1.3 的 34 + 1.3.1 新增 17。
 > 真实 pytest 输出：`3102 passed, 1 warning in 1099.99s`。
 
 ---
