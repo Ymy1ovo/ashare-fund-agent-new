@@ -131,11 +131,42 @@ assert compute_tier(full, {})["current_tier"] == "T4_formal_research_series"
 
 | 项目 | 结果 |
 | --- | --- |
-| **专项测试（本轮）** | **34 passed / 0 failed / 0 skipped** |
-| **全量测试** | **3119 passed / 0 failed / 0 skipped** |
+| **专项测试** | **51 passed / 0 failed / 0 skipped / 20.78s** |
+| **全量测试** | **3119 passed / 0 failed / 0 skipped / 1289.13s** |
 
-> 全量 3119 = 上阶段 3068 + 1.3 的 34 + 1.3.1 新增 17。
-> 真实 pytest 输出：`3102 passed, 1 warning in 1099.99s`。
+### 4.1 本轮真实 pytest 原始输出
+
+**专项**：
+
+```
+命令:     pytest tests/test_3b6_2_3_1_3_admission.py -v
+collected: 51 items
+结果:      51 passed in 20.78s
+退出码:    0
+日志:      reports/evidence/phase3B6_2_3_1_3_1/pytest_special_output.txt
+```
+
+**全量**：
+
+```
+命令:     pytest
+collected: 3119 items
+结果:      3119 passed, 1 warning in 1289.13s
+退出码:    0
+跳过:      0
+错误:      0
+日志:      reports/evidence/phase3B6_2_3_1_3_1/pytest_full_output.txt
+```
+
+### 4.2 全量构成核对
+
+| 阶段 | 数量 | 累计 |
+| --- | ---: | ---: |
+| 上阶段（1.2.4 结束） | 3068 | 3068 |
+| 1.3 新增 | +34 | 3102 |
+| **1.3.1 新增** | **+17** | **3119** |
+
+**`collected 3119` 与 `3119 passed` 一致；无跳过、无错误、无重复收集。**
 
 ---
 

@@ -1,5 +1,187 @@
 # 变更日志
 
+## 2026-11-30 — 阶段3B-6.2.3.1.3.1.1 测试执行证据核实与最终交付一致性修复
+
+**只修测试统计与交付证据。未修改 T0–T5 业务逻辑。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `6fca5e9f370fdd8f178e60c8a61965ec45a6b862` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、核实发现的三处数字矛盾**
+
+| # | 矛盾 | 真值 |
+| ---: | --- | --- |
+| 1 | 报告称「51 项」但测试结果表写「34 passed」 | 专项实际 **51 passed** |
+| 2 | 报告引用「3102 passed」冒充本轮输出 | 本轮全量实际 **3119 passed** |
+| 3 | 「51 项」被误当作「本轮新增 51 项」 | 本轮新增仅 **17 项** |
+
+**二、真实 pytest 执行（本轮实测，非历史引用）**
+
+**专项**：
+
+```
+命令:      pytest tests/test_3b6_2_3_1_3_admission.py -v
+collected: 51 items
+结果:      51 passed in 20.78s
+退出码:    0
+日志:      reports/evidence/phase3B6_2_3_1_3_1/pytest_special_output.txt
+```
+
+**全量**：
+
+```
+命令:      pytest
+collected: 3119 items
+结果:      3119 passed, 1 warning in 1289.13s
+退出码:    0
+跳过:      0
+错误:      0
+日志:      reports/evidence/phase3B6_2_3_1_3_1/pytest_full_output.txt
+```
+
+**`collected 3119` 与 `3119 passed` 一致；无跳过、无错误、无重复收集。**
+
+**三、测试数量口径（四类严格区分）**
+
+| 口径 | 数量 |
+| --- | ---: |
+| **测试函数覆盖数** | **51** |
+| 其中 1.3 原有 | **34** |
+| 其中 1.3.1 **本轮新增** | **17** |
+| **专项实际执行** | **51 passed** |
+| **全量实际执行** | **3119 passed** |
+
+**全量构成**：
+
+| 阶段 | 数量 | 累计 |
+| --- | ---: | ---: |
+| 上阶段（1.2.4 结束） | 3068 | 3068 |
+| 1.3 新增 | +34 | 3102 |
+| **1.3.1 新增** | **+17** | **3119** |
+
+> **51 项覆盖 ≠ 51 项本轮新增。本轮新增仅 17 项。**
+
+**四、本轮新增 17 项清单**
+
+| # | 测试 | 覆盖 |
+| ---: | --- | --- |
+| 1 | `test_t0_when_no_official_identity` | T0：缺官方身份 |
+| 2 | `test_t0_when_no_raw_rows` | T0：原始行数为 0 |
+| 3 | `test_t0_when_both_missing` | T0：两项同时缺 |
+| 4 | `test_t1_when_minimal_conditions_met` | T1 正向 |
+| 5 | `test_t2_above_t1_forward` | T2 正向 |
+| 6 | `test_t0_in_matrix_is_zero` | 真实矩阵 T0=0 |
+| 7 | `test_t5_full_path_forward` | **T5 正向（真实调用）** |
+| 8 | `test_t5_requires_t4` | T5 需 T4 |
+| 9 | `test_t5_blocks_without_lookahead_evidence` | 无偏差证据阻断 |
+| 10 | `test_t5_blocks_without_pit_data` | 时点数据不可用阻断 |
+| 11 | `test_t5_blocks_without_alignment_evidence` | 对齐无据阻断 |
+| 12 | `test_t5_blocks_without_anomaly_handling` | 异常无规则阻断 |
+| 13 | `test_t5_blocks_with_unresolved_continuity` | 连续性未解决阻断 |
+| 14 | `test_t5_blocks_without_replayable` | 不可重放阻断 |
+| 15 | `test_t5_has_seven_independent_conditions` | T5 七项独立 |
+| 16 | `test_t5_zero_in_real_matrix` | 真实矩阵 T5=0 |
+| 17 | `test_t4_t5_strictly_distinct` | T4 ≠ T5 |
+
+**五、T0–T5 代码与测试复核**
+
+**业务逻辑未修改**，逐层 gate 保持：
+
+| 层级 | 触发条件 | 已核验 |
+| --- | --- | --- |
+| T0 | 缺官方身份 **或** 原始行数 0 | ✅ |
+| T1 | 官方身份 + 原始归档行 | ✅ |
+| T2 | T1 + 收益口径 + 质量通过 | ✅ |
+| T3 | T2 + 日历状态显式 | ✅ |
+| T4 | T3 + 真实起点 + 官方日历 + 时点可用 | ✅ |
+| T5 | T4 + **七项独立条件全通** | ✅ |
+
+**T5 七项条件（逐项独立字段）**：
+
+| # | 字段 |
+| ---: | --- |
+| 1 | `t4_passed` |
+| 2 | `no_lookahead_bias_verified` |
+| 3 | `point_in_time_data_available` |
+| 4 | `trading_day_alignment_evidenced` |
+| 5 | `anomaly_handling_rule_traceable` |
+| 6 | `no_unresolved_continuity_issue` |
+| 7 | `processing_traceable_replayable` |
+
+**六、T0–T5 实际分布（当前 12 候选）**
+
+| 层级 | 数量 |
+| --- | ---: |
+| **T0 不合格** | **0** |
+| **T1 原始数据** | **1**（`H20184`） |
+| T2 质量验证 | 0 |
+| **T3 代理研究** | **11** |
+| **T4 正式研究** | **0** |
+| **T5 回测准入** | **0** |
+
+**自校验全部通过**：`no_t0` / `t1_verified` / `no_t4` / `no_t5` /
+`t5_fully_implemented` / `no_formal_admitted` / `no_backtest_admitted`。
+
+**`H20184` 仍为 T1，不得进入任何收益计算。**
+
+**七、PDF 证据结论保持不变**
+
+| 项 | 结论 |
+| --- | --- |
+| `000905` / `000906` 独立 URL | **各 1 条** |
+| 两份独立下载 SHA256 | **完全相同**（`6109ad83…`） |
+| 7 个 URL 对应独立内容 | **6 份** |
+| 性质 | **同一份通用模板** |
+| 是否两个独立编制规则 | **否**（不得宣称） |
+| 是否已核验分红再投资细则 | **否**（不得宣称） |
+| PDF 原始文件 | **未修改** |
+
+**八、数据保护核验**
+
+| 项 | 实际 | 结果 |
+| --- | --- | --- |
+| `tr_index_daily_raw` | **55,942** | ✅ |
+| `index_daily` | **50,603** | ✅ |
+| `H20184` `2013-06-28` `close` | **`0.0`** | ✅ |
+| `integrity_check` | **ok** | ✅ |
+| `foreign_key_check` | **0** | ✅ |
+| `methodology_000905.pdf` SHA | `6109ad83…`（未变） | ✅ |
+| `methodology_000906.pdf` SHA | `6109ad83…`（未变） | ✅ |
+| 12 候选审计 JSON | **未变** | ✅ |
+
+**九、门禁（不变）**
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**十、修改文件**
+
+- `reports/phase3B6_2_3_1_3_test_report.md`（数量口径四类区分 + 真实输出）
+- `reports/evidence/phase3B6_2_3_1_3_1/pytest_special_output.txt`（**新增**，真实日志）
+- `reports/evidence/phase3B6_2_3_1_3_1/pytest_full_output.txt`（**新增**，真实日志）
+- `CHANGELOG.md`
+
+**未修改**：`scripts/build_3b6_2_3_1_3_matrix.py`、
+`tests/test_3b6_2_3_1_3_admission.py`（T0–T5 业务逻辑与测试保持原样）。
+
+**十一、边界**
+
+未修改 12 候选原始审计 JSON、未改 A/B/C/D 分级、未改连续性五态、
+未改原始行情 55,942 行、未改 `index_daily` 50,603 行、
+未改 `H20184` 零值、未改上一阶段证据文件及 SHA、
+未改 `000905`/`000906` 原始 PDF、未开放任何门禁、
+未删除或跳过任何测试、未手工改测试数量。
+
+---
+
 ## 2026-11-30 — 阶段3B-6.2.3.1.3.1 五级准入计算闭环与官方证据文件核验
 
 **补齐 T0/T5 程序化判定，核验两份 SHA 相同的官方 PDF。**
@@ -171,8 +353,14 @@ else:
 
 | 项目 | 结果 |
 | --- | --- |
-| 专项测试（1.3 + 1.3.1） | **51 passed / 0 failed / 0 skipped** |
-| 全量测试 | 3068 → **3119**（**+51**） |
+| 专项测试覆盖数 | **51**（1.3 原有 34 + **1.3.1 新增 17**） |
+| **专项实际执行** | **51 passed / 0 failed / 0 skipped / 20.78s** |
+| **全量实际执行** | **3119 passed / 0 failed / 0 skipped / 1289.13s** |
+| 全量构成 | 3068（上阶段）+ 34（1.3）+ **17（1.3.1）** = **3119** |
+
+> **51 项覆盖 ≠ 51 项本轮新增。本轮新增仅 17 项。**
+> 真实日志：`reports/evidence/phase3B6_2_3_1_3_1/pytest_{special,full}_output.txt`
+> 全量 `collected 3119 items` → `3119 passed`，无跳过、无错误。
 
 **新增 17 项**覆盖：T0 三种缺失、T1 正向、T2 正向、
 T5 全通正向、T5 七项逐项负向、T4/T5 严格区分、T5 真实矩阵为 0。
