@@ -515,7 +515,7 @@ def audit_point_in_time(conn, cand: dict) -> dict:
 def grade_candidate(c: dict) -> dict:
     """按统一标准分级。
 
-    **判级优先级（修复）**：A → D → B → C → UNKNOWN
+    **判级执行顺序（与代码实际一致）**：A → D → UNKNOWN → B → C
 
     致命质量问题必须优先判为 D，不得被 C 级分支提前截获。
     """
@@ -599,7 +599,7 @@ def grade_candidate(c: dict) -> dict:
         "dimensions": dims,
         "final_grade": grade,
         "grade_reason": reason,
-        "grade_priority_rule": "A → D → B → C → UNKNOWN",
+        "grade_priority_rule": "A → D → UNKNOWN → B → C",
         "grade_definition": GRADE_DEFINITIONS[grade]["label"],
         "allowed_uses": allowed,
         "forbidden_uses": forbidden,
@@ -760,6 +760,9 @@ def main() -> None:
         "task": "全收益指数历史序列质量验证与可用性分级",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "baseline_head": "aaa41cca487a90758ab17f24051fc2e93f52830c",
+        "baseline_note": ("3B-6.2.3.1.2.1 任务基线；"
+                          "本轮 3B-6.2.3.1.2.2 为报告一致性收尾，"
+                          "未改变审计逻辑与数据"),
         "read_only": True,
         "no_redownload": True,
         "task_candidate_table_errors": {

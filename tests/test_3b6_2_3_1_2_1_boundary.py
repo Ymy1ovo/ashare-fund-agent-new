@@ -265,13 +265,35 @@ def test_d_not_intercepted_by_c():
                                 "fatal_issue_count": 1})
     g = grade_candidate(c)
     assert g["final_grade"] == "D", f"被 C 截获：{g['final_grade']}"
-    assert g["grade_priority_rule"] == "A → D → B → C → UNKNOWN"
+    assert g["grade_priority_rule"] == "A → D → UNKNOWN → B → C"
 
 
 def test_identity_missing_graded_unknown():
     """身份不足 → UNKNOWN。"""
     c = _base_cand(identity_evidence_level="none")
     assert grade_candidate(c)["final_grade"] == "UNKNOWN"
+
+
+def test_fatal_beats_unknown():
+    """组合边界：身份不足 + 致命质量问题 → D 优先于 UNKNOWN。"""
+    c = _base_cand(identity_evidence_level="none",
+                   row_quality={"data_quality_status": "has_fatal",
+                                "fatal_issue_count": 1})
+    g = grade_candidate(c)
+    assert g["final_grade"] == "D", \
+        f"致命质量未优先于 UNKNOWN：{g['final_grade']}"
+    assert g["grade_priority_rule"] == "A → D → UNKNOWN → B → C"
+
+
+def test_priority_rule_declared_matches_code():
+    """声明顺序必须与代码实际执行顺序一致。"""
+    c = _base_cand()
+    assert grade_candidate(c)["grade_priority_rule"] == \
+        "A → D → UNKNOWN → B → C"
+    src = (ROOT / "scripts" / "audit_3b6_2_3_1_2_quality.py").read_text(
+        encoding="utf-8")
+    assert "A → D → UNKNOWN → B → C" in src
+    assert "A → D → B → C → UNKNOWN" not in src
 
 
 def test_grade_distribution_from_real_data(audit):

@@ -1,6 +1,6 @@
 {
  "phase": "3B-6.2.3.1.2",
- "generated_at": "2026-11-28T17:10:28",
+ "generated_at": "2026-11-30T08:42:29",
  "grade_definitions": {
   "A": {
    "requires": [
@@ -53,7 +53,7 @@
    },
    "final_grade": "B",
    "grade_reason": "身份、口径、质量通过，日历达代理验证等级",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "关键质量条件通过，存在明确有限缺口",
    "allowed_uses": [
     "描述性统计（收益分布、波动率、相关性）",
@@ -88,7 +88,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=unknown）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -122,7 +122,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -156,7 +156,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -190,7 +190,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -224,7 +224,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -258,7 +258,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -292,7 +292,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -326,7 +326,7 @@
    },
    "final_grade": "D",
    "grade_reason": "存在 1 处致命数据质量问题，不能作为可靠收益序列",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "存在严重质量问题，不可作为可靠历史收益序列",
    "allowed_uses": [
     "仅供数据质量研究，不作为收益来源"
@@ -360,7 +360,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=has_unresolved_suspicion）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -394,7 +394,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=unknown）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
@@ -428,7 +428,7 @@
    },
    "final_grade": "C",
    "grade_reason": "身份与口径成立，但存在未解决限制（日历=unknown）",
-   "grade_priority_rule": "A → D → B → C → UNKNOWN",
+   "grade_priority_rule": "A → D → UNKNOWN → B → C",
    "grade_definition": "可用于有限描述性/代理研究，存在未解决关键限制",
    "allowed_uses": [
     "有限描述性研究",
