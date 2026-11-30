@@ -48,8 +48,8 @@ def _rows(conn, sql, *a) -> list[dict]:
 def test_source_files_sha_verified(conn):
     """1. 官方来源文件 SHA256 必须与真实文件一致。"""
     srcs = _rows(conn, "select * from cal_source")
-    # 3B-6.2.3.2.1.1 新增深交所官方 API 来源，共 4 条
-    assert len(srcs) == 4
+    # 3B-6.2.3.2.1.2 新增上交所 3 份年度通知来源，共 7 条
+    assert len(srcs) == 7
     checked = 0
     for s in srcs:
         f = ROOT / s["file_path"]
@@ -58,7 +58,7 @@ def test_source_files_sha_verified(conn):
             s["file_sha256"], s["source_id"]
         assert s["file_bytes"] == f.stat().st_size
         checked += 1
-    assert checked == 4
+    assert checked == 7
 
 
 def test_source_has_official_url(conn):
@@ -76,9 +76,12 @@ def test_only_szse_api_usable(conn):
     """
     rows = _rows(conn, "select * from cal_source")
     usable = [s for s in rows if s["usable_for_history"] == 1]
-    assert len(usable) == 1
-    assert usable[0]["source_id"] == "SZSE_API_MONTHLIST_20261130"
-    assert usable[0]["evidence_level"] == "A"
+    ids = sorted(s["source_id"] for s in usable)
+    # 深交所 1 个 + 上交所 3 个年度通知
+    assert ids == ["SSE_ANNUAL_NOTICE_2024", "SSE_ANNUAL_NOTICE_2025",
+                   "SSE_ANNUAL_NOTICE_2026", "SZSE_API_MONTHLIST_20261130"]
+    for s in usable:
+        assert s["evidence_level"] == "A"
     for s in rows:
         if s["usable_for_history"] == 0:
             assert s["limitation"]
@@ -93,11 +96,12 @@ def test_calendar_days_from_official_api(conn):
     """
     n = conn.execute(
         "select count(*) from market_calendar_day").fetchone()[0]
-    assert n == 8034, f"实际 {n}"
-    # 全部关联已验证来源
+    assert n == 9130, f"实际 {n}"   # 深交所 8034 + 上交所 1096
+    # 全部关联 A 级已验证来源
     bad = conn.execute(
-        "select count(*) from market_calendar_day where source_id<>"
-        "'SZSE_API_MONTHLIST_20261130'").fetchone()[0]
+        "select count(*) from market_calendar_day d join cal_source s "
+        "on d.source_id=s.source_id where s.evidence_level<>'A'"
+    ).fetchone()[0]
     assert bad == 0
     # 指数发布日历仍为空
     assert conn.execute(
@@ -213,7 +217,7 @@ def test_market_isolation(conn):
     hk = conn.execute(
         "select count(*) from market_calendar_day where market='hk'"
     ).fetchone()[0]
-    assert stock == 8034
+    assert stock == 9130   # 深交所 8034 + 上交所 1096
     assert bond == 0, "债券日历未取得，不得有数据"
     assert hk == 0, "港股日历未取得，不得有数据"
 

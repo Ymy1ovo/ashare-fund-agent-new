@@ -1,0 +1,53 @@
+{
+ "phase": "3B-6.2.3.2.1.2",
+ "generated_at": "2026-11-30T17:02:11",
+ "bond": {
+  "targets": [
+   {
+    "name": "上交所债券市场交易日历",
+    "result": "FAIL",
+    "detail": "上交所休市安排为交易所通用（exchange_common），非债券专用日历；债券专用日历未找到"
+   },
+   {
+    "name": "银行间债券市场（中国外汇交易中心）",
+    "result": "PARTIAL",
+    "detail": "chinamoney.com.cn 首页与 /chinese/bkccpr/ 返回 HTTP 200，但内容为 JS 渲染页面，未取得结构化日历数据"
+   },
+   {
+    "name": "中债指数发布日历",
+    "result": "FAIL",
+    "detail": "yield.chinabond.com.cn/cbweb-mn/indices/queryIndexList 返回 404；chinabond.com.cn/cb/cn/zzzs/ 返回 404"
+   }
+  ],
+  "conclusion": "债券市场官方日历 0 天取得；H00012/N00012 保持 unknown",
+  "not_used": "未将 A 股交易日历套用于债券市场"
+ },
+ "hk": {
+  "targets": [
+   {
+    "name": "HKEX Trading Calendar 页",
+    "result": "FAIL",
+    "detail": "Edge headless 渲染 505,935 字符 DOM，但 Trading Calendar/Holiday/Half Day/Typhoon 均出现 0 次；仅含新闻 PDF 链接"
+   },
+   {
+    "name": "HKEX 年度 PDF",
+    "result": "FAIL",
+    "detail": "Trading-Calendar-2025.pdf / holidays.htm / hours.htm 均 404"
+   }
+  ],
+  "special_mechanisms": {
+   "normal_trading_days": "未取得",
+   "public_holidays": "未取得",
+   "half_day": "未取得",
+   "typhoon_severe_weather": "未取得",
+   "special_suspension": "未取得"
+  },
+  "conclusion": "港股官方日历 0 天取得；H20930 保持 unknown"
+ },
+ "files": {
+  "hkex_calendar_page_dom.html": {
+   "bytes": 511149,
+   "sha256": "16f805647f2e7f36b2fd32a77fb77641df83ac3035cba46bae7659ff5d1fafd0"
+  }
+ }
+}

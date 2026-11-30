@@ -1,0 +1,81 @@
+{
+ "phase": "3B-6.2.3.2.1.2",
+ "generated_at": "2026-11-30T16:59:22",
+ "baseline_head": "9b418343665d9cf89598d9a82c24e4288d1b12e5",
+ "sse": {
+  "years_obtained": [
+   2024,
+   2025,
+   2026
+  ],
+  "year_stats": {
+   "2024": {
+    "ranges": 5,
+    "singles": 12,
+    "days": 366,
+    "open": 242,
+    "inserted": 366
+   },
+   "2025": {
+    "ranges": 5,
+    "singles": 9,
+    "days": 365,
+    "open": 243,
+    "inserted": 365
+   },
+   "2026": {
+    "ranges": 7,
+    "singles": 11,
+    "days": 365,
+    "open": 242,
+    "inserted": 365
+   }
+  },
+  "total_inserted": 1096,
+  "coverage": {
+   "market": "stock",
+   "exchange": "SSE",
+   "days": 1096,
+   "coverage_start": "2024-01-01",
+   "coverage_end": "2026-12-31",
+   "years_covered": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "years_missing": [],
+   "is_continuous": true
+  },
+  "list_pages": 6,
+  "annual_notices_found": 3,
+  "limitation": "上交所列表页最多回溯到 2024 年；**2005-2023 年通知未取得**，不得推断补齐"
+ },
+ "verification_2018_06_18": {
+  "sse_has_data": false,
+  "sse_is_open": null,
+  "note": "上交所该年日历未取得，无法核验"
+ },
+ "table_counts": {
+  "cal_source": 7,
+  "market_calendar_day": 9130,
+  "index_publication_calendar": 0
+ },
+ "data_protection": {
+  "tr_index_daily_raw": 55942,
+  "index_daily": 50603,
+  "index_daily_fingerprint": "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6",
+  "integrity_check": "ok",
+  "foreign_key_check": 0
+ },
+ "_self_check": {
+  "three_years_obtained": true,
+  "sse_days_inserted": true,
+  "coverage_only_2024_2026": true,
+  "no_fabrication_before_2024": true,
+  "szse_untouched": true,
+  "raw_rows_unchanged": true,
+  "index_daily_unchanged": true,
+  "integrity_ok": true,
+  "fk_zero": true
+ }
+}

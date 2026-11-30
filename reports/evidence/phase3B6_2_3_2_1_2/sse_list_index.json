@@ -1,0 +1,106 @@
+{
+ "retrieved_at": "2026-11-30T16:59:05",
+ "pages": {
+  "1": {
+   "bytes": 6594,
+   "sha256": "e2015650fb08b6776a6b6bbf18e85588c4daeed3900a07bfc585c788a60c85e0"
+  },
+  "2": {
+   "bytes": 6538,
+   "sha256": "0c27ff32bdb37924ff2725e37be8ec81f5ffce70c2c623233ec4b6ec9bbc9f75"
+  },
+  "3": {
+   "bytes": 6549,
+   "sha256": "563ba93cf208d4741baa3e43207257b8c35d26b795912e0c450f19a366177e4d"
+  },
+  "4": {
+   "bytes": 6531,
+   "sha256": "43933a286189a24a3cbc6e1fdee08560f9c0ca534cac1f077a4ca2f9cc73667d"
+  },
+  "5": {
+   "bytes": 6650,
+   "sha256": "60bb8be4fd67fe4dc88df866c454164732bda6582a83f529a36351ee41eef939"
+  },
+  "6": {
+   "bytes": 4392,
+   "sha256": "8e6c73860a658cfe5e696dec7dd63e1452e7dc300060f2edfeb1d67bb4f52043"
+  }
+ },
+ "all_notices": {
+  "/disclosure/announcement/general/c/c_20260915_10832273.shtml": "关于2026年中秋节、国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20260611_10821419.shtml": "关于2026年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20260423_10816345.shtml": "关于2026年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20260331_10813622.shtml": "关于2026年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20260205_10808618.shtml": "关于2026年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20251222_10802507.shtml": "关于上海证券交易所2026年部分节假日休市安排的通知",
+  "/disclosure/announcement/general/c/c_20250925_10792976.shtml": "关于2025年国庆节、中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20250522_10779724.shtml": "关于2025年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20250424_10777645.shtml": "关于2025年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20250327_10776462.shtml": "关于2025年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20250123_10770570.shtml": "关于2025年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20241223_10767108.shtml": "关于上海证券交易所2025年部分节假日休市安排的通知",
+  "/disclosure/announcement/general/c/c_20240919_10762012.shtml": "关于2024年国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20240905_10761311.shtml": "关于2024年中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20240530_10758158.shtml": "关于2024年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20240425_10753715.shtml": "关于2024年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20240321_5736604.shtml": "关于2024年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20240131_5735213.shtml": "关于2024年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20231226_5733939.shtml": "关于上海证券交易所2024年部分节假日休市安排的通知",
+  "/disclosure/announcement/general/c/c_20230920_5726863.shtml": "关于2023年中秋节、国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20230615_5722605.shtml": "关于2023年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20230421_5720474.shtml": "关于2023年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20230323_5718457.shtml": "关于2023年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20230113_5715141.shtml": "关于2023年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20221227_5714458.shtml": "关于上海证券交易所2023年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20220922_5709385.shtml": "关于2022年国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20220901_5707975.shtml": "关于2022年中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20220526_5702578.shtml": "关于2022年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20220420_5701149.shtml": "关于2022年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20220324_5700190.shtml": "关于2022年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20220120_5688118.shtml": "关于2022年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20211220_5662606.shtml": "关于上海证券交易所2022年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20210923_5595625.shtml": "关于2021年国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20210909_5585128.shtml": "关于2021年中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20210603_5481611.shtml": "关于2021年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20210421_5386919.shtml": "关于2021年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20210325_5348355.shtml": "关于2021年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20210204_5317499.shtml": "关于2021年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20201224_5286949.shtml": "关于上海证券交易所2021年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20200917_5220000.shtml": "关于2020年国庆节、中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20200611_5123178.shtml": "关于2020年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20200416_5040105.shtml": "关于2020年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20200319_5013162.shtml": "关于2020年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20200115_4985019.shtml": "关于2020年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20191220_4969627.shtml": "关于上海证券交易所2020年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20190919_4917419.shtml": "关于2019年国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20190903_4909639.shtml": "关于2019年中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20190528_4827252.shtml": "关于2019年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20190418_4771364.shtml": "关于调整2019年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20190326_4745520.shtml": "关于2019年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20190124_4714710.shtml": "关于2019年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20181220_4696473.shtml": "关于上海证券交易所2019年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20180919_4646933.shtml": "关于2018年国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20180912_4643051.shtml": "关于2018年中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20180606_4567900.shtml": "关于2018年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20180417_4504591.shtml": "关于2018年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20180320_4477161.shtml": "关于2018年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20180208_4461288.shtml": "关于2018年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20171222_4438363.shtml": "关于上海证券交易所2018年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20170921_4392795.shtml": "关于2017年国庆节、中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20170518_4312827.shtml": "关于2017年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20170419_4277955.shtml": "关于2017年劳动节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20170322_4255091.shtml": "关于2017年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20170112_4227374.shtml": "关于2017年春节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20161222_4218613.shtml": "关于上海证券交易所2017年全年休市安排的通知",
+  "/disclosure/announcement/general/c/c_20160922_4180466.shtml": "关于2016年国庆节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20160906_4174153.shtml": "关于2016年中秋节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20160519_4116157.shtml": "关于2016年端午节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20160317_4059388.shtml": "关于2016年清明节休市安排的公告",
+  "/disclosure/announcement/general/c/c_20160122_4039127.shtml": "关于2016年春节休市安排的公告"
+ },
+ "annual_notices": {
+  "/disclosure/announcement/general/c/c_20251222_10802507.shtml": "关于上海证券交易所2026年部分节假日休市安排的通知",
+  "/disclosure/announcement/general/c/c_20241223_10767108.shtml": "关于上海证券交易所2025年部分节假日休市安排的通知",
+  "/disclosure/announcement/general/c/c_20231226_5733939.shtml": "关于上海证券交易所2024年部分节假日休市安排的通知"
+ }
+}
