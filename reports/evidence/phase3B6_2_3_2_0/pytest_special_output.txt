@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 32 items
+
+tests/test_3b6_2_3_2_0_evidence.py::test_seven_pdfs_parsed PASSED        [  3%]
+tests/test_3b6_2_3_2_0_evidence.py::test_pdf_text_matches_recorded_chars PASSED [  6%]
+tests/test_3b6_2_3_2_0_evidence.py::test_pdf_source_sha_unchanged PASSED [  9%]
+tests/test_3b6_2_3_2_0_evidence.py::test_000300_has_total_return_formula PASSED [ 12%]
+tests/test_3b6_2_3_2_0_evidence.py::test_000300_declares_price_index_no_adjust PASSED [ 15%]
+tests/test_3b6_2_3_2_0_evidence.py::test_simple_pdfs_lack_total_return_rule PASSED [ 18%]
+tests/test_3b6_2_3_2_0_evidence.py::test_000905_000906_same_content PASSED [ 21%]
+tests/test_3b6_2_3_2_0_evidence.py::test_base_dates_confirmed_from_pdf PASSED [ 25%]
+tests/test_3b6_2_3_2_0_evidence.py::test_evidence_levels_defined PASSED  [ 28%]
+tests/test_3b6_2_3_2_0_evidence.py::test_only_one_level_a PASSED         [ 31%]
+tests/test_3b6_2_3_2_0_evidence.py::test_level_a_belongs_to_h00300 PASSED [ 34%]
+tests/test_3b6_2_3_2_0_evidence.py::test_download_not_equal_level_a PASSED [ 37%]
+tests/test_3b6_2_3_2_0_evidence.py::test_no_evidence_claimed_unread PASSED [ 40%]
+tests/test_3b6_2_3_2_0_evidence.py::test_bond_hk_basis_not_inferred PASSED [ 43%]
+tests/test_3b6_2_3_2_0_evidence.py::test_missing_pdf_not_claimed_absent PASSED [ 46%]
+tests/test_3b6_2_3_2_0_evidence.py::test_twelve_candidates PASSED        [ 50%]
+tests/test_3b6_2_3_2_0_evidence.py::test_all_have_eight_evidence_items PASSED [ 53%]
+tests/test_3b6_2_3_2_0_evidence.py::test_all_levels_valid PASSED         [ 56%]
+tests/test_3b6_2_3_2_0_evidence.py::test_tier_unchanged PASSED           [ 59%]
+tests/test_3b6_2_3_2_0_evidence.py::test_no_t4_no_t5 PASSED              [ 62%]
+tests/test_3b6_2_3_2_0_evidence.py::test_h20184_still_t1 PASSED          [ 65%]
+tests/test_3b6_2_3_2_0_evidence.py::test_tier_distribution_unchanged PASSED [ 68%]
+tests/test_3b6_2_3_2_0_evidence.py::test_grade_and_continuity_unchanged PASSED [ 71%]
+tests/test_3b6_2_3_2_0_evidence.py::test_database_protected PASSED       [ 75%]
+tests/test_3b6_2_3_2_0_evidence.py::test_evidence_34_unchanged PASSED    [ 78%]
+tests/test_3b6_2_3_2_0_evidence.py::test_gates_closed PASSED             [ 81%]
+tests/test_3b6_2_3_2_0_evidence.py::test_baseline_recorded PASSED        [ 84%]
+tests/test_3b6_2_3_2_0_evidence.py::test_self_check_all_pass PASSED      [ 87%]
+tests/test_3b6_2_3_2_0_evidence.py::test_manifest_complete PASSED        [ 90%]
+tests/test_3b6_2_3_2_0_evidence.py::test_evidence_for_real_call PASSED   [ 93%]
+tests/test_3b6_2_3_2_0_evidence.py::test_count_levels PASSED             [ 96%]
+tests/test_3b6_2_3_2_0_evidence.py::test_no_vacuous_assertion PASSED     [100%]
+
+============================= 32 passed in 5.68s ==============================

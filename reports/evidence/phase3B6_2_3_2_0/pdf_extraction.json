@@ -1,0 +1,65 @@
+{
+ "000016": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_000016.pdf",
+  "pdf_sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df",
+  "pages": 2,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_000016.txt",
+  "text_sha256": "1a8e08e9f77d265ce73bb6a5ebe00db646fea3725992f7c99a05c1ed2d9c929c",
+  "chars": 842,
+  "first_line": "2020年12月更新 | 版本号V1.1"
+ },
+ "000300": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_000300.pdf",
+  "pdf_sha256": "de6491e03e5d57ecf1aca104b1412543643a59e387a5343c9bd21ecbbdeba5b6",
+  "pages": 16,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_000300.txt",
+  "text_sha256": "c8a7f970c70b51b613976c82cde1ba98d609c158bb9750c9dbcf27cb4f16c1e7",
+  "chars": 8299,
+  "first_line": "沪深 指数编制方案"
+ },
+ "000905": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_000905.pdf",
+  "pdf_sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+  "pages": 3,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_000905.txt",
+  "text_sha256": "6d2e091c2d1452c2ffa0212e38b5b3750eb1549648451a09ce598db1b1cadc5e",
+  "chars": 1312,
+  "first_line": "2022年5月更新 | 版本号V1.2"
+ },
+ "000906": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_000906.pdf",
+  "pdf_sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+  "pages": 3,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_000906.txt",
+  "text_sha256": "6d2e091c2d1452c2ffa0212e38b5b3750eb1549648451a09ce598db1b1cadc5e",
+  "chars": 1312,
+  "first_line": "2022年5月更新 | 版本号V1.2"
+ },
+ "000922": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_000922.pdf",
+  "pdf_sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991",
+  "pages": 3,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_000922.txt",
+  "text_sha256": "34092703bb06d059bebfdc8d9ad9dc26e1b45a9ad5ec17a129d7814ee920a2d5",
+  "chars": 1084,
+  "first_line": "2022年10月 | 版本号V1.2"
+ },
+ "000942": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_000942.pdf",
+  "pdf_sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba",
+  "pages": 3,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_000942.txt",
+  "text_sha256": "042b3f2211b248a09eeb1eb0b3de798d1db240f946753266d52f7e7d44b96667",
+  "chars": 1142,
+  "first_line": "2022年5月更新 | 版本号V1.3"
+ },
+ "H30184": {
+  "source_pdf": "reports/evidence/phase3B6_2_3_1_3/methodology_H30184.pdf",
+  "pdf_sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7",
+  "pages": 2,
+  "text_file": "reports/evidence/phase3B6_2_3_2_0/methodology_H30184.txt",
+  "text_sha256": "bca5cba2213b09dabb5ffcd34421903f74d6e33700e48771a6d4beb026c32226",
+  "chars": 832,
+  "first_line": "2024年11月 | 版本号V1.2"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "phase": "3B-6.2.3.2.0",
+ "generated_at": "2026-11-30T14:36:38",
+ "note": "本轮不下载新行情；新增 7 份 PDF 提取文本 + 提取记录；引用原 7 份官方 PDF（SHA256 未变）",
+ "pdf_parsing_tool": "pdfplumber",
+ "file_count": 15,
+ "files": {
+  "reports/evidence/phase3B6_2_3_2_0/methodology_000016.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "000016",
+   "bytes": 2224,
+   "sha256": "1a8e08e9f77d265ce73bb6a5ebe00db646fea3725992f7c99a05c1ed2d9c929c",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_000016.pdf",
+   "derived_pdf_sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/methodology_000300.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "000300",
+   "bytes": 19751,
+   "sha256": "c8a7f970c70b51b613976c82cde1ba98d609c158bb9750c9dbcf27cb4f16c1e7",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_000300.pdf",
+   "derived_pdf_sha256": "de6491e03e5d57ecf1aca104b1412543643a59e387a5343c9bd21ecbbdeba5b6"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/methodology_000905.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "000905",
+   "bytes": 3092,
+   "sha256": "6d2e091c2d1452c2ffa0212e38b5b3750eb1549648451a09ce598db1b1cadc5e",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_000905.pdf",
+   "derived_pdf_sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/methodology_000906.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "000906",
+   "bytes": 3092,
+   "sha256": "6d2e091c2d1452c2ffa0212e38b5b3750eb1549648451a09ce598db1b1cadc5e",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_000906.pdf",
+   "derived_pdf_sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/methodology_000922.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "000922",
+   "bytes": 2874,
+   "sha256": "34092703bb06d059bebfdc8d9ad9dc26e1b45a9ad5ec17a129d7814ee920a2d5",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_000922.pdf",
+   "derived_pdf_sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/methodology_000942.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "000942",
+   "bytes": 2632,
+   "sha256": "042b3f2211b248a09eeb1eb0b3de798d1db240f946753266d52f7e7d44b96667",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_000942.pdf",
+   "derived_pdf_sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/methodology_H30184.txt": {
+   "kind": "pdf_extracted_text",
+   "subject": "H30184",
+   "bytes": 2117,
+   "sha256": "bca5cba2213b09dabb5ffcd34421903f74d6e33700e48771a6d4beb026c32226",
+   "derived_from": "reports/evidence/phase3B6_2_3_1_3/methodology_H30184.pdf",
+   "derived_pdf_sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7"
+  },
+  "reports/evidence/phase3B6_2_3_2_0/pdf_extraction.json": {
+   "kind": "extraction_record",
+   "bytes": 2988,
+   "sha256": "a15e2e03b31a264f3e563564ed5b2adbaacd76901f0e7021dc8a641e53bef56a"
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_000016.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "000016",
+   "bytes": 138004,
+   "sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df",
+   "unchanged": true
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_000300.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "000300",
+   "bytes": 1184619,
+   "sha256": "de6491e03e5d57ecf1aca104b1412543643a59e387a5343c9bd21ecbbdeba5b6",
+   "unchanged": true
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_000905.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "000905",
+   "bytes": 185201,
+   "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+   "unchanged": true
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_000906.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "000906",
+   "bytes": 185201,
+   "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+   "unchanged": true
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_000922.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "000922",
+   "bytes": 1137267,
+   "sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991",
+   "unchanged": true
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_000942.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "000942",
+   "bytes": 145567,
+   "sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba",
+   "unchanged": true
+  },
+  "reports/evidence/phase3B6_2_3_1_3/methodology_H30184.pdf": {
+   "kind": "official_pdf_source",
+   "subject": "H30184",
+   "bytes": 457088,
+   "sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7",
+   "unchanged": true
+  }
+ }
+}
