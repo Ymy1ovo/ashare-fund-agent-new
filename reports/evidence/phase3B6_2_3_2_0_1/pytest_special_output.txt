@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/test_3b6_2_3_2_0_1_traceability.py::test_all_non_d_have_source_fields PASSED [  3%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_incomplete_count_zero PASSED [  6%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_non_d_count_matches PASSED [ 10%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_all_file_evidence_have_real_sha PASSED [ 13%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_synthetic_has_experiment_sha PASSED [ 16%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_a_level_requires_two_parts PASSED [ 20%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_a_level_identity_verified PASSED [ 23%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_a_level_rule_has_formula_line PASSED [ 26%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_only_h00300_has_a PASSED  [ 30%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_c_level_marked_name_only PASSED [ 33%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_c_level_not_upgraded PASSED [ 36%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_bond_hk_still_d PASSED    [ 40%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_synthetic_traceable_to_experiment PASSED [ 43%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_synthetic_not_claimed_official PASSED [ 46%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_calendar_audit_exists PASSED [ 50%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_calendar_files_sha_consistent PASSED [ 53%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_official_calendar_zero PASSED [ 56%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_no_calendar_no_upgrade PASSED [ 60%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_tier_unchanged PASSED     [ 63%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_no_t4_t5 PASSED           [ 66%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_grade_distribution_unchanged PASSED [ 70%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_gates_closed PASSED       [ 73%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_database_unchanged PASSED [ 76%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_34_evidence_unchanged PASSED [ 80%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_7_pdfs_unchanged PASSED   [ 83%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_twelve_candidates PASSED  [ 86%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_baseline_recorded PASSED  [ 90%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_self_check_all_pass PASSED [ 93%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_old_matrix_preserved PASSED [ 96%]
+tests/test_3b6_2_3_2_0_1_traceability.py::test_no_vacuous_assertion PASSED [100%]
+
+============================= 30 passed in 6.38s ==============================

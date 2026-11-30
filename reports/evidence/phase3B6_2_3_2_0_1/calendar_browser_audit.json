@@ -1,0 +1,87 @@
+{
+ "phase": "3B-6.2.3.2.0.1",
+ "generated_at": "2026-11-30T14:46:42",
+ "method": "Edge headless --dump-dom（真实浏览器渲染后 DOM）",
+ "edge_path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "browser_automation_library": {
+  "playwright": "MISSING",
+  "selenium": "MISSING",
+  "fallback": "Edge headless --dump-dom"
+ },
+ "attempts": [
+  {
+   "target": "上交所债券/休市安排",
+   "market": "bond",
+   "candidates": [
+    "H00012",
+    "N00012"
+   ],
+   "url": "https://www.sse.com.cn/disclosure/dealinstruc/closed/",
+   "result": "PARTIAL_SUCCESS",
+   "detail": "Edge headless 渲染成功（149,372B DOM）；提取到 7 行休市安排表格；但**仅覆盖单一年度**（元旦 1月1日为星期四 → 2015 年），且页面生成时间为 2023-06-05；**不是历史全区间日历，也不是债券市场专用日历**",
+   "files": [
+    "sse_closed_dom.html",
+    "sse_closed_schedule.json"
+   ],
+   "usable_for_history": false,
+   "reason": "只覆盖单年，无法核验 2004-2026 全区间"
+  },
+  {
+   "target": "上交所债券交易数据 API",
+   "market": "bond",
+   "urls_tried": [
+    "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_GPLB_MCJS_SSZQ_ALL_L",
+    "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_GPLB_MCJS_ZZQ_L",
+    "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_SCSJ_JYRL_L",
+    "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_XXPL_JYRL_L"
+   ],
+   "result": "FAIL",
+   "detail": "全部返回 HTTP 200 但 data=null（sqlId 不正确，需精确参数）",
+   "usable_for_history": false
+  },
+  {
+   "target": "港交所交易日历",
+   "market": "hk",
+   "candidates": [
+    "H20930"
+   ],
+   "urls_tried": [
+    "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours?sc_lang=en",
+    "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Calendar?sc_lang=en",
+    "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Calendar/2024-Trading-Calendar.pdf",
+    "https://www.hkex.com.hk/News/Market-Communications/Exchange-Holidays?sc_lang=en"
+   ],
+   "result": "FAIL",
+   "detail": "Trading Hours 页渲染成功（373,060B）但**无日历数据**（Trading Calendar 0 次、Holiday 0 次、PDF 链接 0 个）；Trading Calendar 页与 PDF 均返回 404",
+   "files": [
+    "hkex_trading_hours_dom.html"
+   ],
+   "usable_for_history": false
+  },
+  {
+   "target": "中证指数官方日历",
+   "market": "stock",
+   "candidates": [
+    "9 个股票候选"
+   ],
+   "urls_tried": [
+    "https://www.csindex.com.cn/csindex-home/calendar",
+    "https://www.csindex.com.cn/csindex-home/calendar/trade-date",
+    "https://www.csindex.com.cn/csindex-home/common/calendar"
+   ],
+   "result": "FAIL",
+   "detail": "全部 404（Whitelabel Error Page）",
+   "files": [
+    "csindex_calendar_404.html"
+   ],
+   "usable_for_history": false
+  }
+ ],
+ "conclusion": {
+  "official_calendar_obtained": 0,
+  "partial_data_obtained": 1,
+  "partial_is_usable": false,
+  "reason": "上交所休市安排仅覆盖单一年度，**不能证明 2004-2026 历史全区间**；债券市场日历与港股日历**均未取得**",
+  "continuity_status_unchanged": true
+ }
+}
