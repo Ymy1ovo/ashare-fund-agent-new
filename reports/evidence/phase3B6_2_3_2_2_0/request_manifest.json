@@ -1,0 +1,1164 @@
+{
+ "phase": "3B-6.2.3.2.2.0",
+ "captured_at": "2026-12-01T15:39:03",
+ "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+ "requests": [
+  {
+   "tag": "full_H00300",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:39:03",
+   "http_status": 200,
+   "bytes": 1869117,
+   "sha256": "16afe0d262d2a411f7f073222b3853db7ca5dacd3716b1aafb9b1cf5d05f2929",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00300.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H00016",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00016&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:39:46",
+   "http_status": 200,
+   "bytes": 1913657,
+   "sha256": "33567b60f26301b81071f96b5528bc95fe6c7ffebc302d734a6009ca9809eaab",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00016.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5565,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00016"
+   ],
+   "returned_names": [
+    "上证50全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H00905",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:40:04",
+   "http_status": 200,
+   "bytes": 1960216,
+   "sha256": "ce5510a62095d3c40d21419e643900ba58ecdf05937bd3caeabc8be37bdab641",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00905.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00905"
+   ],
+   "returned_names": [
+    "中证小盘500全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H00906",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00906&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:40:53",
+   "http_status": 200,
+   "bytes": 1886254,
+   "sha256": "2789c592cf3a8f1dc30de0172f7a342ef5c9191256f35f214d3c7aad5fa76e2e",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00906.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00906"
+   ],
+   "returned_names": [
+    "中证800全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H00922",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00922&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:41:06",
+   "http_status": 200,
+   "bytes": 1941829,
+   "sha256": "fdb91785c13627ecf0308e627d3df670973ed7673c4b36722117bd22bf3611dd",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00922.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00922"
+   ],
+   "returned_names": [
+    "中证红利全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H00942",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00942&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:41:33",
+   "http_status": 200,
+   "bytes": 2079731,
+   "sha256": "21fad987b22a02e0c014002af04ec8c59f9d6e54a10601bc72ba277a97b09bb5",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00942.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00942"
+   ],
+   "returned_names": [
+    "中证内地消费主题全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H20184",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20184&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:41:41",
+   "http_status": 200,
+   "bytes": 2383304,
+   "sha256": "bfa94ccde1a0b63ec6499d24a632b06e94fd86f2017651162cf46031daf3ff5c",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20184.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5322,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H20184"
+   ],
+   "returned_names": [
+    "中证全指半导体产品与设备全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H20539",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20539&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:41:53",
+   "http_status": 200,
+   "bytes": 1615934,
+   "sha256": "32a128fd457dcffbcf9ce3c23c633ed8e2a4a9815dc84d37961482ea4098522e",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20539.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 4352,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H20539"
+   ],
+   "returned_names": [
+    "中证白酒全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_399997CNY02",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=399997CNY02&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:42:00",
+   "http_status": 200,
+   "bytes": 1654077,
+   "sha256": "54a31dd36421b750cb1a8e132edcac1678f85d7c137ed2edffef3cad9620f662",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_399997CNY02.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 4351,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "399997CNY02"
+   ],
+   "returned_names": [
+    "中证白酒净收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H00012",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00012&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:42:08",
+   "http_status": 200,
+   "bytes": 1286539,
+   "sha256": "2b83670ffdc88c636cdef36cbd94571acb739aabc2e88687622753563fad9e7e",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00012.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 3378,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00012"
+   ],
+   "returned_names": [
+    "上证国债指数(净价)"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_N00012",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=N00012&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:42:12",
+   "http_status": 200,
+   "bytes": 1369197,
+   "sha256": "dfddee918c78e47f354de69c6841049037edfefe85351402ba1c6a7f62d4e3fc",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_N00012.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 3378,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "N00012"
+   ],
+   "returned_names": [
+    "上证国债指数(利息及再投资)"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "full_H20930",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20930&startDate=20040101&endDate=20261231",
+   "request_time": "2026-12-01T15:42:14",
+   "http_status": 200,
+   "bytes": 1211643,
+   "sha256": "8132b8db13f247dfe491d10e9dea400f6b807a7aa83983efc6b6face4e29136e",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20930.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 3005,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H20930"
+   ],
+   "returned_names": [
+    "中证港股通综合全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "basic_H00300",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00300",
+   "request_time": "2026-12-01T15:42:19",
+   "http_status": 200,
+   "bytes": 779,
+   "sha256": "4a2c782da6c6465f7896c164e384135669c4a98c1f80ad0e8b4e11d4878099b7",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00300.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H00016",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00016",
+   "request_time": "2026-12-01T15:42:21",
+   "http_status": 200,
+   "bytes": 793,
+   "sha256": "e2052cd2fab60c0f5362b47b273aea0bed566bcb6dde5c8b6f298f2d73572914",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00016.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00016"
+   ],
+   "returned_names": [
+    "上证50全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H00905",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00905",
+   "request_time": "2026-12-01T15:42:22",
+   "http_status": 200,
+   "bytes": 812,
+   "sha256": "b1ac3733e668f0bb3c88f70f79ba66f0862703ce0fcad0438451220295a27395",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00905.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00905"
+   ],
+   "returned_names": [
+    "中证小盘500全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H00906",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00906",
+   "request_time": "2026-12-01T15:42:23",
+   "http_status": 200,
+   "bytes": 797,
+   "sha256": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00906.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00906"
+   ],
+   "returned_names": [
+    "中证800全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H00922",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00922",
+   "request_time": "2026-12-01T15:42:23",
+   "http_status": 200,
+   "bytes": 804,
+   "sha256": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00922.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00922"
+   ],
+   "returned_names": [
+    "中证红利全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H00942",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00942",
+   "request_time": "2026-12-01T15:42:24",
+   "http_status": 200,
+   "bytes": 837,
+   "sha256": "7498475b391917e6eb53377958a716f89b3f2380138a8213fdb7ae112fde3f47",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00942.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00942"
+   ],
+   "returned_names": [
+    "中证内地消费主题全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H20184",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20184",
+   "request_time": "2026-12-01T15:42:24",
+   "http_status": 200,
+   "bytes": 891,
+   "sha256": "dc3f32265597505e22374f63e2ca889958e70efde052ea7f7bfdff1d5a1331cc",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H20184.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H20184"
+   ],
+   "returned_names": [
+    "中证全指半导体产品与设备全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H20539",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20539",
+   "request_time": "2026-12-01T15:42:25",
+   "http_status": 200,
+   "bytes": 810,
+   "sha256": "18907a63f4b6ab209e517727a19948b14649e1c378c309d77a1e214a6d985bb5",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H20539.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H20539"
+   ],
+   "returned_names": [
+    "中证白酒全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_399997CNY02",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/399997CNY02",
+   "request_time": "2026-12-01T15:42:25",
+   "http_status": 200,
+   "bytes": 812,
+   "sha256": "900d51e827626ec68aef7ff06b839c6f57eb5982e0049b5c527adf03092a1b5a",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_399997CNY02.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "399997CNY02"
+   ],
+   "returned_names": [
+    "中证白酒净收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H00012",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00012",
+   "request_time": "2026-12-01T15:42:26",
+   "http_status": 200,
+   "bytes": 824,
+   "sha256": "7db12d476e572bf6e89219f31fe8b79d4aded423f1cbe4c7940f782fa74f769a",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H00012.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H00012"
+   ],
+   "returned_names": [
+    "上证国债指数(净价)"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_N00012",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/N00012",
+   "request_time": "2026-12-01T15:42:27",
+   "http_status": 200,
+   "bytes": 850,
+   "sha256": "12625ae7ce88ceba8dc5cdb6d5308083d25ecbc19313a553e4d4b2fc601a325d",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_N00012.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "N00012"
+   ],
+   "returned_names": [
+    "上证国债指数(利息及再投资)"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "basic_H20930",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20930",
+   "request_time": "2026-12-01T15:42:27",
+   "http_status": 200,
+   "bytes": 836,
+   "sha256": "faffba0d41b7dbb450edd6f72137e63950a907136739b3e76c138744517a28a0",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/basic_H20930.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 1,
+   "ok": true,
+   "returned_codes": [
+    "H20930"
+   ],
+   "returned_names": [
+    "中证港股通综合全收益指数"
+   ],
+   "shape": "object"
+  },
+  {
+   "tag": "fill_start_holiday",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20050101&endDate=20050110",
+   "request_time": "2026-12-01T15:42:28",
+   "http_status": 200,
+   "bytes": 1734,
+   "sha256": "07cf5ed77b70d7d2c25841f891c03b3229a79ec0b1627bb0a06903c0dec149c7",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/fill_start_holiday.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 5,
+   "first_date": "20050101",
+   "last_date": "20050107",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "fill_inner_holiday",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20041220&endDate=20050110",
+   "request_time": "2026-12-01T15:42:28",
+   "http_status": 200,
+   "bytes": 2068,
+   "sha256": "542a99eb246b5645c1fb57ba89737b3901dee7c30855ebd298c002742c13a384",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/fill_inner_holiday.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 6,
+   "first_date": "20041220",
+   "last_date": "20050107",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "fill_2024_newyear",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240101&endDate=20240110",
+   "request_time": "2026-12-01T15:42:29",
+   "http_status": 200,
+   "bytes": 2905,
+   "sha256": "8a1420813abc5ac39571eba9280649714d7f626cc982bc63abed91c7b69d7fd0",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/fill_2024_newyear.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 8,
+   "first_date": "20240101",
+   "last_date": "20240110",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "fill_2024_workday",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240102&endDate=20240110",
+   "request_time": "2026-12-01T15:42:29",
+   "http_status": 200,
+   "bytes": 2549,
+   "sha256": "ec0af927525a099eef4522e308ab95843a8d9dcc9af10ae086069a6b99b27cee",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/fill_2024_workday.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 7,
+   "first_date": "20240102",
+   "last_date": "20240110",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "fill_weekend_sat",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240302&endDate=20240306",
+   "request_time": "2026-12-01T15:42:30",
+   "http_status": 200,
+   "bytes": 1474,
+   "sha256": "55a002d943df71f4783371337d2364adea4dab4ed2ab92688bacd0a7741a59c1",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/fill_weekend_sat.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 4,
+   "first_date": "20240302",
+   "last_date": "20240306",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "fill_2018_duanwu",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20180615&endDate=20180622",
+   "request_time": "2026-12-01T15:42:30",
+   "http_status": 200,
+   "bytes": 2167,
+   "sha256": "94f006f4f94f0f47f0cfee98b1a3681241cb4a4c569468965f991b10c14bbb08",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/fill_2018_duanwu.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 6,
+   "first_date": "20180615",
+   "last_date": "20180622",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2004",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20040101&endDate=20041231",
+   "request_time": "2026-12-01T15:42:31",
+   "http_status": 200,
+   "bytes": 55,
+   "sha256": "8309cff714d5f872cea03bfa413b0270b30b5db6545e99d9dd2b59bc489344eb",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2004.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 0,
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2005",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20050101&endDate=20051231",
+   "request_time": "2026-12-01T15:42:31",
+   "http_status": 200,
+   "bytes": 81703,
+   "sha256": "a823aeccf0588d0fdd05d176efe462fd9ebae34bb6d81736fc0f52574cc62271",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2005.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 243,
+   "first_date": "20050101",
+   "last_date": "20051230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2006",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20060101&endDate=20061231",
+   "request_time": "2026-12-01T15:42:32",
+   "http_status": 200,
+   "bytes": 81567,
+   "sha256": "c57c1ba3fa86d1ea17cd03b474c8785b74d182e118d3cde05760db4f872543b2",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2006.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 242,
+   "first_date": "20060101",
+   "last_date": "20061229",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2007",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20070101&endDate=20071231",
+   "request_time": "2026-12-01T15:42:32",
+   "http_status": 200,
+   "bytes": 81921,
+   "sha256": "b399cd8b84e8b13d1e79a36d1265a1f4ccf4aa38102f0d9c831b9ea8c80f5099",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2007.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 243,
+   "first_date": "20070101",
+   "last_date": "20071228",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2008",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20080101&endDate=20081231",
+   "request_time": "2026-12-01T15:42:33",
+   "http_status": 200,
+   "bytes": 82940,
+   "sha256": "5e77a0bd7377d4fdbb0a8adf76d0f5e368ab84dc2a39bc49334340f4e46c89a0",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2008.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 246,
+   "first_date": "20080101",
+   "last_date": "20081230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2009",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20090101&endDate=20091231",
+   "request_time": "2026-12-01T15:42:33",
+   "http_status": 200,
+   "bytes": 82956,
+   "sha256": "bf0a61a87f3bedceb49b44778cf806a4c92ddff28214e577c740ea39c6bfdbeb",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2009.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 244,
+   "first_date": "20090101",
+   "last_date": "20091230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2010",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20100101&endDate=20101231",
+   "request_time": "2026-12-01T15:42:33",
+   "http_status": 200,
+   "bytes": 84792,
+   "sha256": "5c121077fcd065c483e6ec6c55308eb778b04f201879829e3401142d4d1f5bb8",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2010.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 242,
+   "first_date": "20100101",
+   "last_date": "20101230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2011",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20110101&endDate=20111231",
+   "request_time": "2026-12-01T15:42:34",
+   "http_status": 200,
+   "bytes": 85870,
+   "sha256": "f2478e19adcda6aeed59bee9031b35e906c1796a9111c9607ad968cca1a7a393",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2011.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 245,
+   "first_date": "20110101",
+   "last_date": "20111230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2012",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20120101&endDate=20121231",
+   "request_time": "2026-12-01T15:42:34",
+   "http_status": 200,
+   "bytes": 85773,
+   "sha256": "a88f27c23e3e49e47f89d93487a2991e320db5a36f02da769ca4805f71839f12",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2012.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 244,
+   "first_date": "20120101",
+   "last_date": "20121231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2013",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20130101&endDate=20131231",
+   "request_time": "2026-12-01T15:42:35",
+   "http_status": 200,
+   "bytes": 84380,
+   "sha256": "7d76f1f15cb13bcaedd714be470ee7f1efdaac4afd2cd19a79f968d722be0d66",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2013.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 239,
+   "first_date": "20130101",
+   "last_date": "20131231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2014",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20140101&endDate=20141231",
+   "request_time": "2026-12-01T15:42:35",
+   "http_status": 200,
+   "bytes": 86948,
+   "sha256": "51c731214754bdb91ea9dbe9231247cf51e6c3c6dc092bd5ce3f56dffd79d977",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2014.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 246,
+   "first_date": "20140101",
+   "last_date": "20141231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2015",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20150101&endDate=20151231",
+   "request_time": "2026-12-01T15:42:35",
+   "http_status": 200,
+   "bytes": 87375,
+   "sha256": "e6a33614a1c0c69f40c374833c01277d4a9b64fca3d131649d6198e1e20b6b3a",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2015.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 245,
+   "first_date": "20150101",
+   "last_date": "20151231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2016",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20160101&endDate=20161231",
+   "request_time": "2026-12-01T15:42:36",
+   "http_status": 200,
+   "bytes": 86967,
+   "sha256": "4488e9f4bee42bfc4804d763079b5608d2e4f9611857bd2a21b853b9e09f03cc",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2016.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 245,
+   "first_date": "20160101",
+   "last_date": "20161230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2017",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20170101&endDate=20171231",
+   "request_time": "2026-12-01T15:42:36",
+   "http_status": 200,
+   "bytes": 87004,
+   "sha256": "c857ff4f62000245db81c8b19c7918d1a8cc290ee98290aaaf6e2b8b678b570d",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2017.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 245,
+   "first_date": "20170101",
+   "last_date": "20171229",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2018",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20180101&endDate=20181231",
+   "request_time": "2026-12-01T15:42:37",
+   "http_status": 200,
+   "bytes": 86919,
+   "sha256": "ed9e75d0016828a022e4bfabdbcdbb53b093a183e0d5a19548f551a4e73390e8",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2018.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 245,
+   "first_date": "20180101",
+   "last_date": "20181228",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2019",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20190101&endDate=20191231",
+   "request_time": "2026-12-01T15:42:37",
+   "http_status": 200,
+   "bytes": 87064,
+   "sha256": "f26d0fbd3f7dc73ad499ab9139f4f8de2f09b464949174a3e222e683909b6ef0",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2019.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 245,
+   "first_date": "20190101",
+   "last_date": "20191231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2020",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20200101&endDate=20201231",
+   "request_time": "2026-12-01T15:42:37",
+   "http_status": 200,
+   "bytes": 86939,
+   "sha256": "4490750cde81d86e0a046afd1d08490320f29191575b0e69766fed810f867894",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2020.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 244,
+   "first_date": "20200101",
+   "last_date": "20201231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2021",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20210101&endDate=20211231",
+   "request_time": "2026-12-01T15:42:38",
+   "http_status": 200,
+   "bytes": 87664,
+   "sha256": "e8d5a233493dc4cb5041a09d4f6599558a030f4b51dbfb4b88b667ddb7a2af6c",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2021.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 244,
+   "first_date": "20210101",
+   "last_date": "20211231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2022",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20220101&endDate=20221231",
+   "request_time": "2026-12-01T15:42:38",
+   "http_status": 200,
+   "bytes": 88696,
+   "sha256": "41f3680a103c191f732a6bca8b8791ee3ffb13528635e2dfa6dd2ff16f8560b0",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2022.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 243,
+   "first_date": "20220101",
+   "last_date": "20221230",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2023",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20230101&endDate=20231231",
+   "request_time": "2026-12-01T15:42:39",
+   "http_status": 200,
+   "bytes": 86755,
+   "sha256": "c7fa5f4d9c1e685f052f1c40f434ec09e7ddc6fe1345925e59948cd7ce797e2a",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2023.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 243,
+   "first_date": "20230101",
+   "last_date": "20231229",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2024",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240101&endDate=20241231",
+   "request_time": "2026-12-01T15:42:39",
+   "http_status": 200,
+   "bytes": 86587,
+   "sha256": "b02ac43e448f33db851371f50290dbbb826c3c5c16eebfe485b2b46740619ed7",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2024.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 243,
+   "first_date": "20240101",
+   "last_date": "20241231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2025",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20250101&endDate=20251231",
+   "request_time": "2026-12-01T15:42:40",
+   "http_status": 200,
+   "bytes": 86960,
+   "sha256": "4318ca6854dbae047118f8f05b19190661666645bc3894f211adb39be4e3e6ed",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2025.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 244,
+   "first_date": "20250101",
+   "last_date": "20251231",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "year_H00300_2026",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20260101&endDate=20261231",
+   "request_time": "2026-12-01T15:42:40",
+   "http_status": 200,
+   "bytes": 78488,
+   "sha256": "64681e1022e9c7d1ae170eb8831ccdbfc84c02c4e750d11a725a8c8b7610092b",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/year_H00300_2026.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 220,
+   "first_date": "20260101",
+   "last_date": "20261130",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "page_1",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240101&endDate=20240131&pageNum=1&pageSize=5",
+   "request_time": "2026-12-01T15:42:41",
+   "http_status": 200,
+   "bytes": 8247,
+   "sha256": "575dc2f070960a7091ae82b17f72f84bf51096fc4fb08d6b94ad945ec35e1f74",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/page_1.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 23,
+   "first_date": "20240101",
+   "last_date": "20240131",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "page_2",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240101&endDate=20240131&pageNum=2&pageSize=5",
+   "request_time": "2026-12-01T15:42:41",
+   "http_status": 200,
+   "bytes": 8247,
+   "sha256": "575dc2f070960a7091ae82b17f72f84bf51096fc4fb08d6b94ad945ec35e1f74",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/page_2.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 23,
+   "first_date": "20240101",
+   "last_date": "20240131",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  },
+  {
+   "tag": "page_3",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240101&endDate=20240131&pageNum=3&pageSize=5",
+   "request_time": "2026-12-01T15:42:42",
+   "http_status": 200,
+   "bytes": 8247,
+   "sha256": "575dc2f070960a7091ae82b17f72f84bf51096fc4fb08d6b94ad945ec35e1f74",
+   "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/page_3.json",
+   "api_code": "200",
+   "api_msg": "Success",
+   "record_count": 23,
+   "first_date": "20240101",
+   "last_date": "20240131",
+   "returned_codes": [
+    "H00300"
+   ],
+   "returned_names": [
+    "沪深300全收益指数"
+   ],
+   "ok": true
+  }
+ ],
+ "failures": []
+}

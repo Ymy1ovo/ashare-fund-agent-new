@@ -1,0 +1,895 @@
+{
+ "phase": "3B-6.2.3.2.2.0",
+ "purpose": "重点日期抽样核验",
+ "note": "数据来源为已保存的官方接口原始响应；未查询到的日期标 unknown",
+ "samples": [
+  {
+   "date": "20040101",
+   "description": "疑似合成行情日期（12 条 suspected_synthetic）",
+   "candidates": {
+    "399997CNY02": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": 0.0,
+     "trading_vol": 51460448.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 100.0,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00016": {
+     "status": "published",
+     "has_record": true,
+     "close": 1011.35,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00300": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00905": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00906": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00922": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H00942": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H20184": {
+     "status": "published",
+     "has_record": true,
+     "close": 994.47,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 22824.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H20539": {
+     "status": "published",
+     "has_record": true,
+     "close": 1000.0,
+     "change": null,
+     "change_pct": 0.0,
+     "trading_vol": 51460448.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "H20930": {
+     "status": "published",
+     "has_record": true,
+     "close": 3000.0,
+     "change": null,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    },
+    "N00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 100.0,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": true,
+     "caveat": "startDate 填充行，数值复制自次日，不能作为真实发布证据"
+    }
+   },
+   "summary": {
+    "published": 12,
+    "unknown": 0,
+    "start_padding": 12
+   }
+  },
+  {
+   "date": "20180618",
+   "description": "疑似休市占位日期（8 条 suspected_market_closed_placeholder）",
+   "candidates": {
+    "399997CNY02": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00016": {
+     "status": "published",
+     "has_record": true,
+     "close": 3616.55,
+     "change": 0.8,
+     "change_pct": 0.02,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00300": {
+     "status": "published",
+     "has_record": true,
+     "close": 4614.35,
+     "change": 0.58,
+     "change_pct": 0.01,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00905": {
+     "status": "published",
+     "has_record": true,
+     "close": 6060.55,
+     "change": 0.64,
+     "change_pct": 0.01,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00906": {
+     "status": "published",
+     "has_record": true,
+     "close": 4906.05,
+     "change": 0.59,
+     "change_pct": 0.01,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00922": {
+     "status": "published",
+     "has_record": true,
+     "close": 6475.67,
+     "change": 0.0,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00942": {
+     "status": "published",
+     "has_record": true,
+     "close": 10721.51,
+     "change": 0.0,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20184": {
+     "status": "published",
+     "has_record": true,
+     "close": 3422.74,
+     "change": 0.0,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20539": {
+     "status": "published",
+     "has_record": true,
+     "close": 8059.48,
+     "change": 0.0,
+     "change_pct": 0.0,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20930": {
+     "status": "published",
+     "has_record": true,
+     "close": 4312.17,
+     "change": 1.05,
+     "change_pct": 0.02,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "N00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    }
+   },
+   "summary": {
+    "published": 9,
+    "unknown": 3,
+    "start_padding": 0
+   }
+  },
+  {
+   "date": "20240302",
+   "description": "典型周末（周六）",
+   "candidates": {
+    "399997CNY02": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00016": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00300": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00905": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00906": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00922": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00942": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20184": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20539": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20930": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "N00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    }
+   },
+   "summary": {
+    "published": 0,
+    "unknown": 12,
+    "start_padding": 0
+   }
+  },
+  {
+   "date": "20240101",
+   "description": "法定节假日（元旦，周一休市）",
+   "candidates": {
+    "399997CNY02": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00016": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00300": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00905": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00906": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00922": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00942": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20184": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20539": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20930": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "N00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    }
+   },
+   "summary": {
+    "published": 0,
+    "unknown": 12,
+    "start_padding": 0
+   }
+  },
+  {
+   "date": "20240102",
+   "description": "SSE/SZSE 均开市的普通交易日",
+   "candidates": {
+    "399997CNY02": {
+     "status": "published",
+     "has_record": true,
+     "close": 15253.58,
+     "change": -504.05,
+     "change_pct": -3.2,
+     "trading_vol": 132050052.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 104.65,
+     "change": -0.01,
+     "change_pct": -0.01,
+     "trading_vol": 442502450.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00016": {
+     "status": "published",
+     "has_record": true,
+     "close": 3634.97,
+     "change": -53.83,
+     "change_pct": -1.46,
+     "trading_vol": 3137547742.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00300": {
+     "status": "published",
+     "has_record": true,
+     "close": 4709.92,
+     "change": -62.25,
+     "change_pct": -1.3,
+     "trading_vol": 11618072550.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00905": {
+     "status": "published",
+     "has_record": true,
+     "close": 6471.93,
+     "change": -23.66,
+     "change_pct": -0.36,
+     "trading_vol": 9296474658.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00906": {
+     "status": "published",
+     "has_record": true,
+     "close": 5062.96,
+     "change": -53.81,
+     "change_pct": -1.05,
+     "trading_vol": 20914547208.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00922": {
+     "status": "published",
+     "has_record": true,
+     "close": 9447.69,
+     "change": 96.57,
+     "change_pct": 1.03,
+     "trading_vol": 4150372692.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00942": {
+     "status": "published",
+     "has_record": true,
+     "close": 13585.15,
+     "change": -266.32,
+     "change_pct": -1.92,
+     "trading_vol": 725359461.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20184": {
+     "status": "published",
+     "has_record": true,
+     "close": 5305.09,
+     "change": -99.69,
+     "change_pct": -1.84,
+     "trading_vol": 466880797.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20539": {
+     "status": "published",
+     "has_record": true,
+     "close": 15644.68,
+     "change": -516.98,
+     "change_pct": -3.2,
+     "trading_vol": 132050052.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20930": {
+     "status": "published",
+     "has_record": true,
+     "close": 3266.65,
+     "change": -43.94,
+     "change_pct": -1.33,
+     "trading_vol": 6859303241.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "N00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 145.71,
+     "change": 0.05,
+     "change_pct": 0.03,
+     "trading_vol": 442502450.0,
+     "is_start_padding": false,
+     "caveat": null
+    }
+   },
+   "summary": {
+    "published": 12,
+    "unknown": 0,
+    "start_padding": 0
+   }
+  },
+  {
+   "date": "20240621",
+   "description": "普通交易日（年中）",
+   "candidates": {
+    "399997CNY02": {
+     "status": "published",
+     "has_record": true,
+     "close": 13685.65,
+     "change": -241.9,
+     "change_pct": -1.74,
+     "trading_vol": 116842759.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 107.1,
+     "change": -0.01,
+     "change_pct": -0.01,
+     "trading_vol": 183054270.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00016": {
+     "status": "published",
+     "has_record": true,
+     "close": 3834.0,
+     "change": -14.27,
+     "change_pct": -0.37,
+     "trading_vol": 3320203909.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00300": {
+     "status": "published",
+     "has_record": true,
+     "close": 4907.3,
+     "change": -9.58,
+     "change_pct": -0.19,
+     "trading_vol": 10918661542.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00905": {
+     "status": "published",
+     "has_record": true,
+     "close": 6174.57,
+     "change": 11.7,
+     "change_pct": 0.19,
+     "trading_vol": 8383890705.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00906": {
+     "status": "published",
+     "has_record": true,
+     "close": 5154.64,
+     "change": -5.02,
+     "change_pct": -0.1,
+     "trading_vol": 19302552247.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00922": {
+     "status": "published",
+     "has_record": true,
+     "close": 10425.87,
+     "change": 4.62,
+     "change_pct": 0.04,
+     "trading_vol": 3518805866.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00942": {
+     "status": "published",
+     "has_record": true,
+     "close": 13840.18,
+     "change": -102.69,
+     "change_pct": -0.74,
+     "trading_vol": 758111325.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20184": {
+     "status": "published",
+     "has_record": true,
+     "close": 5072.76,
+     "change": 9.42,
+     "change_pct": 0.19,
+     "trading_vol": 1316557308.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20539": {
+     "status": "published",
+     "has_record": true,
+     "close": 14046.83,
+     "change": -247.35,
+     "change_pct": -1.73,
+     "trading_vol": 116842759.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20930": {
+     "status": "published",
+     "has_record": true,
+     "close": 3568.31,
+     "change": -52.78,
+     "change_pct": -1.46,
+     "trading_vol": 12248893245.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "N00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 147.71,
+     "change": 0.01,
+     "change_pct": 0.01,
+     "trading_vol": 183054270.0,
+     "is_start_padding": false,
+     "caveat": null
+    }
+   },
+   "summary": {
+    "published": 12,
+    "unknown": 0,
+    "start_padding": 0
+   }
+  },
+  {
+   "date": "20050104",
+   "description": "原始行情覆盖起点附近（首个真实交易日）",
+   "candidates": {
+    "399997CNY02": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H00016": {
+     "status": "published",
+     "has_record": true,
+     "close": 835.13,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00300": {
+     "status": "published",
+     "has_record": true,
+     "close": 982.79,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00905": {
+     "status": "published",
+     "has_record": true,
+     "close": 986.93,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 1329187122.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00906": {
+     "status": "published",
+     "has_record": true,
+     "close": 983.9,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 5761164540.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00922": {
+     "status": "published",
+     "has_record": true,
+     "close": 981.56,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00942": {
+     "status": "published",
+     "has_record": true,
+     "close": 986.11,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 0.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20184": {
+     "status": "published",
+     "has_record": true,
+     "close": 994.47,
+     "change": null,
+     "change_pct": null,
+     "trading_vol": 22824.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20539": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "H20930": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    },
+    "N00012": {
+     "status": "unknown",
+     "reason": "接口该区间未返回此日期；无缺失语义，不得判定未发布",
+     "has_record": false
+    }
+   },
+   "summary": {
+    "published": 7,
+    "unknown": 5,
+    "start_padding": 0
+   }
+  },
+  {
+   "date": "20261130",
+   "description": "原始行情覆盖终点附近",
+   "candidates": {
+    "399997CNY02": {
+     "status": "published",
+     "has_record": true,
+     "close": 9213.8,
+     "change": 18.2,
+     "change_pct": 0.2,
+     "trading_vol": 198568969.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 109.81,
+     "change": 0.12,
+     "change_pct": 0.11,
+     "trading_vol": 1078322320.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00016": {
+     "status": "published",
+     "has_record": true,
+     "close": 4971.91,
+     "change": 28.31,
+     "change_pct": 0.57,
+     "trading_vol": 6943585539.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00300": {
+     "status": "published",
+     "has_record": true,
+     "close": 6198.22,
+     "change": 77.83,
+     "change_pct": 1.27,
+     "trading_vol": 27342426688.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00905": {
+     "status": "published",
+     "has_record": true,
+     "close": 8259.07,
+     "change": 326.7,
+     "change_pct": 4.12,
+     "trading_vol": 19151108369.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00906": {
+     "status": "published",
+     "has_record": true,
+     "close": 6613.25,
+     "change": 129.62,
+     "change_pct": 2.0,
+     "trading_vol": 46493535057.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00922": {
+     "status": "published",
+     "has_record": true,
+     "close": 11929.46,
+     "change": -35.72,
+     "change_pct": -0.3,
+     "trading_vol": 8475073596.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H00942": {
+     "status": "published",
+     "has_record": true,
+     "close": 13328.52,
+     "change": 61.88,
+     "change_pct": 0.47,
+     "trading_vol": 1527519699.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20184": {
+     "status": "published",
+     "has_record": true,
+     "close": 11825.19,
+     "change": 796.76,
+     "change_pct": 7.22,
+     "trading_vol": 3262037694.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20539": {
+     "status": "published",
+     "has_record": true,
+     "close": 9556.96,
+     "change": 18.88,
+     "change_pct": 0.2,
+     "trading_vol": 198568969.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "H20930": {
+     "status": "published",
+     "has_record": true,
+     "close": 4776.94,
+     "change": 52.79,
+     "change_pct": 1.12,
+     "trading_vol": 18046395540.0,
+     "is_start_padding": false,
+     "caveat": null
+    },
+    "N00012": {
+     "status": "published",
+     "has_record": true,
+     "close": 157.17,
+     "change": 0.03,
+     "change_pct": 0.02,
+     "trading_vol": 1078322320.0,
+     "is_start_padding": false,
+     "caveat": null
+    }
+   },
+   "summary": {
+    "published": 12,
+    "unknown": 0,
+    "start_padding": 0
+   }
+  }
+ ]
+}
