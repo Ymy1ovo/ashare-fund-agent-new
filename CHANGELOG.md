@@ -1,5 +1,96 @@
 # 变更日志
 
+## 2026-12-01 — 阶段3B-6.2.3.2.2.0.2 发布状态修正报告版本标识与起点填充检测收口
+
+**两件事：旧报告打上 `SUPERSEDED` 标记；起点填充检测从 3 字段放宽为 7 字段全量严格比较。
+不重新抓取任何官方原始证据，不修改任何业务表。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `51695559382ffd0edc21fdc9fdc8879f8ec799f0` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、旧报告版本标识**
+
+`reports/phase3B6_2_3_2_2_0_publication_calendar_audit.md` **保留不删除**，
+在最顶部加 `SUPERSEDED` 横幅，并在 7 处原结论位置加内联失效标记：
+
+| 已失效的旧结论 | 现状 |
+| --- | --- |
+| 历史行情记录可以作为 `published` 证据 | 失效：记录存在 ≠ 实际发布 |
+| 12 只候选统一评为 B 级 | 失效：改为来源 A / 记录 A / 实际发布状态 D |
+| 有官方历史行情记录即可判定发布 | 失效：需官方逐日实际发布证据，当前 0 条 |
+| `published` 与 `unknown` 可可靠区分 | 失效：实际发布状态全部 `unknown` |
+
+指向新报告：`reports/phase3B6_2_3_2_2_0_1_publication_semantics_fix.md`。
+
+**仍然有效的部分**：官方无独立发布日历端点（404）、`startDate` 起点填充、
+`publishDate` 前存在回溯数据、分页参数被忽略、接口无缺失语义——这些事实性发现未被推翻。
+
+`reports/phase3B6_2_3_2_2_0_publication_calendar_audit.json` 新增 `report_status` 块
+（`status` / `marker` / `superseded_by` / `invalidated_conclusions` / `still_valid_findings`）。
+
+**二、起点填充检测强化**
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| 比较字段 | `close` / `change` / `tradingVol`（3 个） | `open` / `high` / `low` / `close` / `change` / `changePct` / `tradingVol`（7 个） |
+| 输出 | 二值 `detected` | 三态 `status`：`confirmed_start_padding` / `not_confirmed` / `insufficient_fields` |
+| 缺失字段 | `None == None` 视为一致 | `missing` / `unparseable` → `insufficient_fields` |
+| 一侧 null 一侧有值 | 不检查 | `different` → `not_confirmed` |
+| 证据说明 | 无 | `evidence` + `field_comparison` 逐字段明细 |
+| `strip_padding()` | 剔除 `detected=True` | **只剔除 `confirmed_start_padding`** |
+
+**三组已验证案例继续通过**
+
+| 案例 | 起点 | 复制自 | 判定 |
+| --- | --- | --- | --- |
+| 2005 元旦 | `20050101` | `20050104` | `confirmed_start_padding` |
+| 2024 元旦 | `20240101` | `20240102` | `confirmed_start_padding` |
+| 2024 周六 | `20240302` | `20240304` | `confirmed_start_padding` |
+| 真实交易日（对照） | `20240102` | — | `not_confirmed`（不误判） |
+
+**12 只候选重新审计：剔除数量未变，仍是每只 1 条共 12 条。**
+
+原因：这 12 条的 `open` / `high` / `low` 在首条与次条**两侧同为 `null`**，
+`change` 多数两侧同为 `null` 或同为同一个值，**没有任何一条出现一侧 null 一侧有值或数值不等**。
+按新规则仍满足「7 字段全部一致 + 至少 1 个实值一致」。**是能力升级，不是结果变化。**
+
+**三、新增文件**
+
+| 文件 | 说明 |
+| --- | --- |
+| `scripts/regenerate_3b6_2_3_2_2_0_2_padding_audit.py` | 重算审计 JSON（只读已保存原始响应，不联网） |
+| `tests/test_3b6_2_3_2_2_0_2_padding_and_supersede.py` | 专项测试 |
+| `reports/phase3B6_2_3_2_2_0_2_padding_and_supersede_fix.md` | 本轮报告 |
+
+**四、语义门禁（未改变）**
+
+- 12 只指数实际逐日发布状态全部 `unknown`；
+- `published` / `confirmed_not_published` 均无证据支撑；
+- T4 / T5 仍为 0；
+- `ready_for_research_analysis=true`，其余三门禁 `false`。
+
+**五、测试结果（同一最终 HEAD）**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（9 个文件） | **302 passed / 0 failed / 0 skipped** |
+| **全量 `pytest`** | **3,483 passed / 0 failed / 0 skipped** |
+
+`collected 3483 items` 与 `3483 passed` 一致（3,434 + 49）。
+
+**六、数据保护**
+
+SSE 1,096 / SZSE 8,034 / `market_calendar_day` 9,130 / `cal_source` 7 /
+`index_publication_calendar` 0 / `tr_index_daily_raw` 55,942 / `index_daily` 50,603 /
+指纹 `dbbd07c1…f1e61f6` / `integrity_check=ok` / `foreign_key_check=0` 全部未变；
+56 份官方响应未重新抓取，SHA 全部不变。
+
+---
+
 ## 2026-12-01 — 阶段3B-6.2.3.2.2.0.1 指数历史行情记录与实际发布状态语义分离修复
 
 **修正上一轮逻辑错误：官方历史行情记录存在 ≠ 实际发布。

@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collected 302 items
+
+tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [  8%]
+............................                                             [ 17%]
+tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 28%]
+...                                                                      [ 29%]
+tests\test_3b6_2_3_2_2_0_2_padding_and_supersede.py .................... [ 36%]
+.............................                                            [ 45%]
+tests\test_3b6_2_3_2_1_calendar.py ..........................            [ 54%]
+tests\test_3b6_2_3_2_1_1_calendar_fix.py ............................    [ 63%]
+tests\test_3b6_2_3_2_1_2_calendar_full.py ............................   [ 72%]
+tests\test_3b6_2_3_2_1_2_1_sse_crossyear.py ............................ [ 82%]
+..                                                                       [ 82%]
+tests\test_3b6_2_3_2_1_2_1_1_evidence_basis.py ......................... [ 91%]
+...                                                                      [ 92%]
+tests\test_3b6_2_3_2_1_2_1_2_migration_rollback.py ..................... [ 99%]
+...                                                                      [100%]
+
+============================ 302 passed in 49.35s =============================

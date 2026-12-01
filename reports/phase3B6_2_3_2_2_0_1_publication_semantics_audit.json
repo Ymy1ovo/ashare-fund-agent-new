@@ -211,10 +211,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20081231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20081231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2015-01-21",
@@ -256,7 +281,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -305,7 +331,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00012",
@@ -317,10 +344,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20121231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20121231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2018-01-02",
@@ -362,7 +414,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -411,7 +464,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00016",
@@ -423,10 +477,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20040102",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20040102 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2004-01-02",
@@ -468,7 +547,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -521,7 +601,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00300",
@@ -533,10 +614,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20041231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2005-04-08",
@@ -578,7 +684,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -629,7 +736,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00905",
@@ -641,10 +749,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20041231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2007-01-15",
@@ -686,7 +819,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -737,7 +871,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00906",
@@ -749,10 +884,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20041231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2007-01-15",
@@ -794,7 +954,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -845,7 +1006,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00922",
@@ -857,10 +1019,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20041231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2008-05-26",
@@ -902,7 +1089,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -953,7 +1141,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H00942",
@@ -965,10 +1154,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20041231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2009-10-28",
@@ -1010,7 +1224,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -1061,7 +1276,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H20184",
@@ -1073,10 +1289,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20050104",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20050104 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2013-07-15",
@@ -1118,7 +1359,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -1168,7 +1410,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H20539",
@@ -1180,10 +1423,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20081231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20081231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2015-01-21",
@@ -1225,7 +1493,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -1275,7 +1544,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "H20930",
@@ -1287,10 +1557,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20141114",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20141114 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2017-01-16",
@@ -1332,7 +1627,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -1385,7 +1681,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   },
   {
    "tr_code": "N00012",
@@ -1397,10 +1694,35 @@
    "first_date": "20040101",
    "last_date": "20261130",
    "start_padding": {
+    "status": "confirmed_start_padding",
     "detected": true,
     "padding_date": "20040101",
     "copied_from": "20121231",
-    "identical": true
+    "identical": true,
+    "fields_compared": [
+     "open",
+     "high",
+     "low",
+     "close",
+     "change",
+     "changePct",
+     "tradingVol"
+    ],
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "evidence": "首条 20040101 与次条 20121231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
    },
    "publish_boundary": {
     "publish_date": "2018-01-02",
@@ -1442,7 +1764,8 @@
      "该记录在当日已对外提供",
      "该记录不是事后回溯计算或补录",
      "tradeDate 是实际发布时间"
-    ]
+    ],
+    "start_padding_status": "confirmed_start_padding"
    },
    "actual_publication_status": {
     "state": "unknown",
@@ -1491,7 +1814,8 @@
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）",
     "未取得官方逐日实际发布记录或发布时间"
-   ]
+   ],
+   "start_padding_detected": true
   }
  ],
  "data_protection": {
@@ -1521,5 +1845,369 @@
   "fingerprint_unchanged": true,
   "integrity_ok": true,
   "fk_zero": true
+ },
+ "start_padding_recheck": {
+  "phase": "3B-6.2.3.2.2.0.2",
+  "generated_at": "2026-12-01T16:52:34",
+  "fields_compared": [
+   "open",
+   "high",
+   "low",
+   "close",
+   "change",
+   "changePct",
+   "tradingVol"
+  ],
+  "rule": "首条与次条 7 个关键字段全部一致才判 confirmed_start_padding；任一字段不同 → not_confirmed；字段缺失/无法解析/全为 null → insufficient_fields",
+  "cases": {
+   "verified_cases": [
+    {
+     "tag": "fill_start_holiday",
+     "expected_padding_date": "20050101",
+     "expected_copied_from": "20050104",
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20050101",
+     "copied_from": "20050104",
+     "passed": true
+    },
+    {
+     "tag": "fill_2024_newyear",
+     "expected_padding_date": "20240101",
+     "expected_copied_from": "20240102",
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20240101",
+     "copied_from": "20240102",
+     "passed": true
+    },
+    {
+     "tag": "fill_weekend_sat",
+     "expected_padding_date": "20240302",
+     "expected_copied_from": "20240304",
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20240302",
+     "copied_from": "20240304",
+     "passed": true
+    }
+   ],
+   "negative_case": {
+    "tag": "fill_2024_workday",
+    "expected_first_date": "20240102",
+    "status": "not_confirmed",
+    "detected": false,
+    "passed": true
+   }
+  },
+  "candidates": [
+   {
+    "tr_code": "399997CNY02",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20081231",
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 4351,
+    "record_count_after_strip": 4350,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20081231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00012",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20121231",
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 3378,
+    "record_count_after_strip": 3377,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20121231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00016",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20040102",
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5565,
+    "record_count_after_strip": 5564,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20040102 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00300",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5323,
+    "record_count_after_strip": 5322,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00905",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5323,
+    "record_count_after_strip": 5322,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00906",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5323,
+    "record_count_after_strip": 5322,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00922",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5323,
+    "record_count_after_strip": 5322,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H00942",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5323,
+    "record_count_after_strip": 5322,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H20184",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20050104",
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 5322,
+    "record_count_after_strip": 5321,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20050104 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H20539",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20081231",
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 4352,
+    "record_count_after_strip": 4351,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20081231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "H20930",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20141114",
+    "equal_fields": [
+     "close",
+     "changePct",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 3005,
+    "record_count_after_strip": 3004,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20141114 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充"
+   },
+   {
+    "tr_code": "N00012",
+    "status": "confirmed_start_padding",
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20121231",
+    "equal_fields": [
+     "close",
+     "tradingVol"
+    ],
+    "null_matched_fields": [
+     "open",
+     "high",
+     "low",
+     "change",
+     "changePct"
+    ],
+    "different_fields": [],
+    "missing_fields": [],
+    "unparseable_fields": [],
+    "raw_record_count": 3378,
+    "record_count_after_strip": 3377,
+    "stripped_rows": 1,
+    "evidence": "首条 20040101 与次条 20121231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充"
+   }
+  ],
+  "no_refetch": true,
+  "summary": {
+   "confirmed": 12,
+   "not_confirmed": 0,
+   "insufficient_fields": 0,
+   "total_stripped_rows": 12
+  }
  }
 }

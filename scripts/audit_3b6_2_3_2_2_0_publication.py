@@ -118,26 +118,173 @@ def parse_basic(tag: str) -> dict:
 
 
 # ---------------------------------------------------------------- 起点填充
+# 判定起点填充时必须逐字段比较的**完整行情关键字段**（7 个）。
+KEY_PADDING_FIELDS = (
+    "open", "high", "low", "close", "change", "changePct", "tradingVol",
+)
+
+# 起点填充检测结果三分（不得把「未确认」「证据不足」当作「已确认填充」）
+PADDING_STATUSES = (
+    "confirmed_start_padding",
+    "not_confirmed",
+    "insufficient_fields",
+)
+
+_UNPARSEABLE = object()
+
+
+def _numeric(value):
+    """把字段值规范化为 float；无法解析或类型异常返回 _UNPARSEABLE。"""
+    if isinstance(value, bool):            # bool 是 int 子类，按类型异常处理
+        return _UNPARSEABLE
+    if isinstance(value, (int, float)):
+        f = float(value)
+        return _UNPARSEABLE if f != f else f   # NaN 不可比较
+    if isinstance(value, str):
+        s = value.strip()
+        if not s:
+            return _UNPARSEABLE
+        try:
+            f = float(s)
+        except ValueError:
+            return _UNPARSEABLE
+        return _UNPARSEABLE if f != f else f
+    return _UNPARSEABLE
+
+
+def _compare_field(first: dict, second: dict, field: str) -> tuple:
+    """比较单个关键字段，返回 ``(判定, 首条原值, 次条原值)``。
+
+    判定取值：
+
+    - ``equal``：两侧均可解析为数值且相等
+    - ``equal_null``：两侧**同时为 null**（该字段本身无值，不构成数值一致证据）
+    - ``different``：两侧不等，**或一侧 null 另一侧有值**（不得放过）
+    - ``missing``：任一侧缺少该字段
+    - ``unparseable``：任一侧类型异常/无法解析
+    """
+    if field not in first or field not in second:
+        return "missing", first.get(field), second.get(field)
+    a, b = first.get(field), second.get(field)
+    if a is None and b is None:
+        return "equal_null", a, b
+    if a is None or b is None:
+        return "different", a, b
+    na, nb = _numeric(a), _numeric(b)
+    if na is _UNPARSEABLE or nb is _UNPARSEABLE:
+        return "unparseable", a, b
+    return ("equal" if na == nb else "different"), a, b
+
+
 def detect_start_padding(rows: list[dict]) -> dict:
-    """检测 startDate 填充：首条与前一条真实记录数值完全一致。"""
+    """检测 startDate 起点填充：首条与次条**全部 7 个关键字段**一致才确认。
+
+    比较字段：``open`` / ``high`` / ``low`` / ``close`` / ``change`` /
+    ``changePct`` / ``tradingVol``。
+
+    判定规则（严格）：
+
+    - 任一字段 ``different`` → ``not_confirmed``（不得判定为已确认填充）
+    - 任一字段 ``missing`` / ``unparseable`` → ``insufficient_fields``
+      （字段缺失或类型异常时**不得降低门槛**去判 confirmed）
+    - 没有任何字段取得实值一致（全部为两侧 null）→ ``insufficient_fields``
+    - 其余（7 个字段全部一致，且至少一个字段有实值）→
+      ``confirmed_start_padding``
+    """
     if len(rows) < 2:
-        return {"detected": False, "reason": "记录不足 2 条"}
+        return {
+            "status": "insufficient_fields",
+            "detected": False,
+            "padding_date": None,
+            "copied_from": None,
+            "identical": False,
+            "fields_compared": list(KEY_PADDING_FIELDS),
+            "field_comparison": {},
+            "equal_fields": [],
+            "null_matched_fields": [],
+            "different_fields": [],
+            "missing_fields": [],
+            "unparseable_fields": [],
+            "evidence": "记录不足 2 条，无法比较首条与次条的关键字段",
+            "reason": "记录不足 2 条",
+        }
+
     a, b = rows[0], rows[1]
-    same = (a.get("close") == b.get("close")
-            and a.get("change") == b.get("change")
-            and a.get("tradingVol") == b.get("tradingVol"))
+    comparison = {}
+    buckets = {"equal": [], "equal_null": [], "different": [],
+               "missing": [], "unparseable": []}
+    for field in KEY_PADDING_FIELDS:
+        verdict, va, vb = _compare_field(a, b, field)
+        buckets[verdict].append(field)
+        comparison[field] = {
+            "verdict": verdict,
+            "first_value": va,
+            "second_value": vb,
+        }
+
+    first_date = a.get("tradeDate")
+    second_date = b.get("tradeDate")
+
+    if buckets["different"]:
+        status = "not_confirmed"
+        evidence = (
+            f"首条 {first_date} 与次条 {second_date} 在 "
+            f"{', '.join(buckets['different'])} 上不一致，"
+            f"7 个关键字段未全部相同，不得判定为起点填充")
+        reason = "关键字段存在差异：" + ", ".join(buckets["different"])
+    elif buckets["missing"] or buckets["unparseable"]:
+        status = "insufficient_fields"
+        bad = buckets["missing"] + buckets["unparseable"]
+        evidence = (
+            f"首条 {first_date} 与次条 {second_date} 的 "
+            f"{', '.join(bad)} 字段缺失或无法解析，"
+            f"无法完成 7 个关键字段的全量比较，证据不足，不得判定为已确认填充")
+        reason = "关键字段缺失/无法解析：" + ", ".join(bad)
+    elif not buckets["equal"]:
+        status = "insufficient_fields"
+        evidence = (
+            f"首条 {first_date} 与次条 {second_date} 的 7 个关键字段"
+            f"全部为 null，没有任何可比较的实值一致证据")
+        reason = "7 个关键字段全部为 null"
+    else:
+        status = "confirmed_start_padding"
+        nulls = buckets["equal_null"]
+        evidence = (
+            f"首条 {first_date} 与次条 {second_date} 的 7 个关键字段全部一致："
+            f"实值一致 {', '.join(buckets['equal'])}"
+            + (f"；两侧同为 null {', '.join(nulls)}" if nulls else "")
+            + "，判定为 startDate 起点填充")
+        reason = "7 个关键字段全部一致"
+
     return {
-        "detected": same,
-        "padding_date": a.get("tradeDate") if same else None,
-        "copied_from": b.get("tradeDate") if same else None,
-        "identical": same,
+        "status": status,
+        "detected": status == "confirmed_start_padding",
+        "padding_date": first_date if status == "confirmed_start_padding"
+        else None,
+        "copied_from": second_date if status == "confirmed_start_padding"
+        else None,
+        "identical": not buckets["different"],
+        "fields_compared": list(KEY_PADDING_FIELDS),
+        "field_comparison": comparison,
+        "equal_fields": buckets["equal"],
+        "null_matched_fields": buckets["equal_null"],
+        "different_fields": buckets["different"],
+        "missing_fields": buckets["missing"],
+        "unparseable_fields": buckets["unparseable"],
+        "evidence": evidence,
+        "reason": reason,
     }
 
 
-def strip_padding(rows: list[dict]) -> list[dict]:
-    """去掉首条填充记录（仅当检测到填充时）。"""
-    info = detect_start_padding(rows)
-    return rows[1:] if info["detected"] else rows
+def strip_padding(rows: list[dict], info: dict | None = None) -> list[dict]:
+    """**仅**剔除 ``confirmed_start_padding`` 的首条记录。
+
+    ``not_confirmed`` / ``insufficient_fields`` 一律原样保留，不得剔除。
+    """
+    info = info if info is not None else detect_start_padding(rows)
+    if info.get("status") == "confirmed_start_padding":
+        return rows[1:]
+    return list(rows)
 
 
 # ---------------------------------------------------------------- 分页完整性
@@ -291,7 +438,7 @@ def audit_candidate(code: str) -> dict:
     boundary = publish_boundary(history, basic)
 
     rows = history["rows"]
-    real_rows = strip_padding(rows)
+    real_rows = strip_padding(rows, pad)
 
     # 维度 1：来源真实性
     source_auth = {
@@ -312,6 +459,7 @@ def audit_candidate(code: str) -> dict:
         "record_count": len(real_rows),
         "raw_record_count": len(rows),
         "start_padding_rows": len(rows) - len(real_rows),
+        "start_padding_status": pad["status"],
         "first_real_date": real_rows[0]["tradeDate"] if real_rows else None,
         "last_real_date": real_rows[-1]["tradeDate"] if real_rows else None,
         "reproducible": True,
