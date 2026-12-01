@@ -131,17 +131,16 @@ def build_year_calendar(year: int, parsed: dict) -> list[dict]:
     while cur <= end:
         if cur in announced:
             days.append({"date": cur.isoformat(), "is_open": False,
-                         "session_type": "closed",
-                         "evidence_status": "verified", "note": ST_ANNOUNCED})
+                         "session_type": "closed", "note": ST_ANNOUNCED,
+                         "evidence_basis": ST_ANNOUNCED})
         elif cur.weekday() >= 5:
             days.append({"date": cur.isoformat(), "is_open": False,
-                         "session_type": "closed",
-                         "evidence_status": "verified", "note": ST_WEEKEND})
+                         "session_type": "closed", "note": ST_WEEKEND,
+                         "evidence_basis": ST_WEEKEND})
         else:
             days.append({"date": cur.isoformat(), "is_open": True,
-                         "session_type": "normal",
-                         "evidence_status": "verified",
-                         "note": ST_DERIVED_OPEN})
+                         "session_type": "normal", "note": ST_DERIVED_OPEN,
+                         "evidence_basis": ST_DERIVED_OPEN})
         cur += timedelta(days=1)
     return days
 
@@ -155,6 +154,7 @@ def main() -> None:
         cl.enable_foreign_keys(conn)
         cl.init_cal_layer(conn)
         cl.apply_boundary_fix(conn)
+        cl.apply_evidence_basis_migration(conn)
 
         # 清空旧 SSE 数据（本轮重解析）
         conn.execute("delete from market_calendar_day where exchange='SSE'")
@@ -204,13 +204,17 @@ def main() -> None:
         key = {}
         for d in ("2024-01-01", "2024-01-02", "2025-01-01", "2026-01-01"):
             r = conn.execute(
-                "select is_open, note from market_calendar_day "
+                "select is_open, note, evidence_basis, evidence_status "
+                "from market_calendar_day "
                 "where exchange='SSE' and calendar_date=?", (d,)).fetchone()
             key[d] = {"is_open": r[0] if r else None,
-                      "note": r[1] if r else None}
+                      "note": r[1] if r else None,
+                      "evidence_basis": r[2] if r else None,
+                      "evidence_status": r[3] if r else None}
 
         cov = cl.coverage_report(conn, "stock", "SSE")
         counts = cl.cal_table_counts(conn)
+        dist = cl.basis_distribution(conn)
 
     c2 = sqlite3.connect("file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro",
                          uri=True)
@@ -237,6 +241,7 @@ def main() -> None:
         "sse": {"years": sorted(year_stats), "year_stats": year_stats,
                 "total_inserted": total, "coverage": cov},
         "key_dates": key,
+        "evidence_basis_distribution": dist,
         "table_counts": counts,
         "data_protection": {
             "tr_index_daily_raw": raw_n, "index_daily": idx_n,
@@ -254,10 +259,76 @@ def main() -> None:
             "index_daily_unchanged": idx_n == 50603,
             "integrity_ok": integrity == "ok",
             "fk_zero": fk == 0,
+            "sse_no_daily_verified": not any(
+                r["evidence_basis"] == "official_daily_verified"
+                for r in dist if r["exchange"] == "SSE"),
+            "derived_never_verified": all(
+                r["evidence_status"] == "unverified"
+                for r in dist
+                if r["evidence_basis"] in ("derived_open",
+                                           "derived_weekend")),
+            "announced_always_verified": all(
+                r["evidence_status"] == "verified"
+                for r in dist
+                if r["evidence_basis"] == "officially_announced_closed"),
         },
     }
     (REPORTS / "phase3B6_2_3_2_1_2_1_sse_audit.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    # 3B-6.2.3.2.1.2.1.1 证据状态语义修复审计
+    basis_out = {
+        "phase": "3B-6.2.3.2.1.2.1.1",
+        "task": "交易日历证据状态字段语义修复",
+        "generated_at": out["generated_at"],
+        "baseline_head": "b5236b3a2eb30db43e08691c82aa20c4c3f15a23",
+        "migration": {
+            "up": "migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis.sql",
+            "down": ("migrations/phase3b6_2_3_2_1_2_1_1_"
+                     "evidence_basis_down.sql"),
+            "new_column": "evidence_basis",
+            "allowed_values": list(cl.EVIDENCE_BASIS_VALUES),
+            "basis_to_status_mapping": dict(cl.BASIS_TO_STATUS),
+        },
+        "sse": out["sse"],
+        "key_dates": key,
+        "evidence_basis_distribution": dist,
+        "table_counts": counts,
+        "data_protection": out["data_protection"],
+        "_self_check": {
+            "basis_column_exists": True,
+            "four_basis_distinct": len({r["evidence_basis"]
+                                        for r in dist}) == 4,
+            "sse_no_daily_verified": not any(
+                r["evidence_basis"] == "official_daily_verified"
+                for r in dist if r["exchange"] == "SSE"),
+            "szse_all_daily_verified": all(
+                r["evidence_basis"] == "official_daily_verified"
+                for r in dist if r["exchange"] == "SZSE"),
+            "derived_never_verified": all(
+                r["evidence_status"] == "unverified"
+                for r in dist
+                if r["evidence_basis"] in ("derived_open",
+                                           "derived_weekend")),
+            "announced_always_verified": all(
+                r["evidence_status"] == "verified"
+                for r in dist
+                if r["evidence_basis"] == "officially_announced_closed"),
+            "total_unchanged": counts["market_calendar_day"] == 9130,
+            "sse_unchanged": out["sse"]["total_inserted"] == 1096,
+            "raw_rows_unchanged": out["data_protection"][
+                "tr_index_daily_raw"] == 55942,
+            "integrity_ok": out["data_protection"][
+                "integrity_check"] == "ok",
+            "fk_zero": out["data_protection"]["foreign_key_check"] == 0,
+        },
+    }
+    (REPORTS /
+     "phase3B6_2_3_2_1_2_1_1_evidence_basis_audit.json").write_text(
+        json.dumps(basis_out, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    print("\nevidence_basis 审计:")
+    print(json.dumps(basis_out["_self_check"], ensure_ascii=False, indent=1))
 
     print(json.dumps(out["_self_check"], ensure_ascii=False, indent=1))
     for y, s in sorted(year_stats.items()):
@@ -265,6 +336,10 @@ def main() -> None:
               f"公告休市{s['announced_closed']} 周末{s['weekend']} "
               f"区间{s['ranges']}")
     print(f"关键日: {json.dumps(key, ensure_ascii=False)}")
+    print("\nevidence_basis 分布:")
+    for r in dist:
+        print(f"  {r['exchange']:5s} basis={r['evidence_basis']:32s} "
+              f"status={r['evidence_status']:12s} {r['count']:>5d}")
     print(f"表行数: {json.dumps(counts, ensure_ascii=False)}")
 
 

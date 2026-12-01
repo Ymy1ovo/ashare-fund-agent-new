@@ -53,21 +53,55 @@
  "key_dates": {
   "2024-01-01": {
    "is_open": 0,
-   "note": "officially_announced_closed"
+   "note": "officially_announced_closed",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified"
   },
   "2024-01-02": {
    "is_open": 1,
-   "note": "derived_open"
+   "note": "derived_open",
+   "evidence_basis": "derived_open",
+   "evidence_status": "unverified"
   },
   "2025-01-01": {
    "is_open": 0,
-   "note": "officially_announced_closed"
+   "note": "officially_announced_closed",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified"
   },
   "2026-01-01": {
    "is_open": 0,
-   "note": "officially_announced_closed"
+   "note": "officially_announced_closed",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified"
   }
  },
+ "evidence_basis_distribution": [
+  {
+   "exchange": "SSE",
+   "evidence_basis": "derived_open",
+   "evidence_status": "unverified",
+   "count": 727
+  },
+  {
+   "exchange": "SSE",
+   "evidence_basis": "derived_weekend",
+   "evidence_status": "unverified",
+   "count": 267
+  },
+  {
+   "exchange": "SSE",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified",
+   "count": 102
+  },
+  {
+   "exchange": "SZSE",
+   "evidence_basis": "official_daily_verified",
+   "evidence_status": "verified",
+   "count": 8034
+  }
+ ],
  "table_counts": {
   "cal_source": 7,
   "market_calendar_day": 9130,
@@ -90,6 +124,9 @@
   "raw_rows_unchanged": true,
   "index_daily_unchanged": true,
   "integrity_ok": true,
-  "fk_zero": true
+  "fk_zero": true,
+  "sse_no_daily_verified": true,
+  "derived_never_verified": true,
+  "announced_always_verified": true
  }
 }

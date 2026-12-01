@@ -1,0 +1,150 @@
+{
+ "phase": "3B-6.2.3.2.1.2.1.1",
+ "task": "交易日历证据状态字段语义修复",
+ "generated_at": "2026-11-30T16:59:22",
+ "baseline_head": "b5236b3a2eb30db43e08691c82aa20c4c3f15a23",
+ "migration": {
+  "up": "migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis.sql",
+  "down": "migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis_down.sql",
+  "new_column": "evidence_basis",
+  "allowed_values": [
+   "officially_announced_closed",
+   "derived_weekend",
+   "derived_open",
+   "official_daily_verified",
+   "unknown"
+  ],
+  "basis_to_status_mapping": {
+   "officially_announced_closed": "verified",
+   "official_daily_verified": "verified",
+   "derived_weekend": "unverified",
+   "derived_open": "unverified",
+   "unknown": "unknown"
+  }
+ },
+ "sse": {
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "year_stats": {
+   "2024": {
+    "days": 366,
+    "open": 242,
+    "announced_closed": 34,
+    "weekend": 90,
+    "ranges": 6,
+    "singles": 12
+   },
+   "2025": {
+    "days": 365,
+    "open": 243,
+    "announced_closed": 31,
+    "weekend": 91,
+    "ranges": 5,
+    "singles": 9
+   },
+   "2026": {
+    "days": 365,
+    "open": 242,
+    "announced_closed": 37,
+    "weekend": 86,
+    "ranges": 7,
+    "singles": 11
+   }
+  },
+  "total_inserted": 1096,
+  "coverage": {
+   "market": "stock",
+   "exchange": "SSE",
+   "days": 1096,
+   "coverage_start": "2024-01-01",
+   "coverage_end": "2026-12-31",
+   "years_covered": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "years_missing": [],
+   "is_continuous": true
+  }
+ },
+ "key_dates": {
+  "2024-01-01": {
+   "is_open": 0,
+   "note": "officially_announced_closed",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified"
+  },
+  "2024-01-02": {
+   "is_open": 1,
+   "note": "derived_open",
+   "evidence_basis": "derived_open",
+   "evidence_status": "unverified"
+  },
+  "2025-01-01": {
+   "is_open": 0,
+   "note": "officially_announced_closed",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified"
+  },
+  "2026-01-01": {
+   "is_open": 0,
+   "note": "officially_announced_closed",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified"
+  }
+ },
+ "evidence_basis_distribution": [
+  {
+   "exchange": "SSE",
+   "evidence_basis": "derived_open",
+   "evidence_status": "unverified",
+   "count": 727
+  },
+  {
+   "exchange": "SSE",
+   "evidence_basis": "derived_weekend",
+   "evidence_status": "unverified",
+   "count": 267
+  },
+  {
+   "exchange": "SSE",
+   "evidence_basis": "officially_announced_closed",
+   "evidence_status": "verified",
+   "count": 102
+  },
+  {
+   "exchange": "SZSE",
+   "evidence_basis": "official_daily_verified",
+   "evidence_status": "verified",
+   "count": 8034
+  }
+ ],
+ "table_counts": {
+  "cal_source": 7,
+  "market_calendar_day": 9130,
+  "index_publication_calendar": 0
+ },
+ "data_protection": {
+  "tr_index_daily_raw": 55942,
+  "index_daily": 50603,
+  "index_daily_fingerprint": "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6",
+  "integrity_check": "ok",
+  "foreign_key_check": 0
+ },
+ "_self_check": {
+  "basis_column_exists": true,
+  "four_basis_distinct": true,
+  "sse_no_daily_verified": true,
+  "szse_all_daily_verified": true,
+  "derived_never_verified": true,
+  "announced_always_verified": true,
+  "total_unchanged": true,
+  "sse_unchanged": true,
+  "raw_rows_unchanged": true,
+  "integrity_ok": true,
+  "fk_zero": true
+ }
+}

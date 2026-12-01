@@ -27,6 +27,26 @@ CAL_TABLES = ("cal_source", "market_calendar_day",
 MARKETS = ("stock", "bond", "hk", "exchange_common")
 EVIDENCE_LEVELS = ("A", "B", "C", "D")
 SESSION_TYPES = ("normal", "half_day", "closed", "special")
+# 细粒度证据基准（3B-6.2.3.2.1.2.1.1）
+EVIDENCE_BASIS_VALUES = (
+    "officially_announced_closed",
+    "derived_weekend",
+    "derived_open",
+    "official_daily_verified",
+    "unknown",
+)
+# basis -> 粗粒度 evidence_status 的强制映射
+BASIS_TO_STATUS = {
+    "officially_announced_closed": "verified",
+    "official_daily_verified": "verified",
+    "derived_weekend": "unverified",
+    "derived_open": "unverified",
+    "unknown": "unknown",
+}
+MIGRATION_BASIS_UP = (ROOT / "migrations"
+                      / "phase3b6_2_3_2_1_2_1_1_evidence_basis.sql")
+MIGRATION_BASIS_DOWN = (ROOT / "migrations"
+                        / "phase3b6_2_3_2_1_2_1_1_evidence_basis_down.sql")
 FIX_MIGRATION_UP = (ROOT / "migrations"
                     / "phase3b6_2_3_2_1_1_calendar_fix.sql")
 FIX_MIGRATION_DOWN = (ROOT / "migrations"
@@ -65,6 +85,23 @@ def validate_is_open(value) -> int:
     raise ValueError(f"is_open 非法类型/值：{value!r}（仅接受 True/False/1/0）")
 
 
+def validate_evidence_basis(value) -> str:
+    """严格校验 evidence_basis。"""
+    if value is None:
+        return "unknown"
+    if value not in EVIDENCE_BASIS_VALUES:
+        raise ValueError(
+            f"evidence_basis 非法：{value!r}"
+            f"（仅允许 {EVIDENCE_BASIS_VALUES}）")
+    return value
+
+
+def basis_to_status(basis: str) -> str:
+    """由 evidence_basis 推导粗粒度 evidence_status。"""
+    validate_evidence_basis(basis)
+    return BASIS_TO_STATUS[basis]
+
+
 def validate_session_type(value) -> str:
     """严格校验 session_type。"""
     if value is None:
@@ -89,9 +126,18 @@ def enable_foreign_keys(conn: sqlite3.Connection) -> None:
 
 
 def init_cal_layer(conn: sqlite3.Connection) -> dict:
-    """建表（幂等）。"""
+    """建表（幂等）。
+
+    建表后自动应用 ``evidence_basis`` 增量迁移，保证新建库与
+    已迁移库结构一致（迁移本身幂等，重复调用无副作用）。
+    """
     enable_foreign_keys(conn)
     conn.executescript(MIGRATION_UP.read_text(encoding="utf-8"))
+    # 新库需要补齐 3B-6.2.3.2.1.2.1.1 新增列
+    cols = [r[1] for r in conn.execute(
+        "pragma table_info(market_calendar_day)")]
+    if cols and "evidence_basis" not in cols:
+        conn.executescript(MIGRATION_BASIS_UP.read_text(encoding="utf-8"))
     return cal_table_counts(conn)
 
 
@@ -155,14 +201,16 @@ def insert_calendar_days(conn: sqlite3.Connection, market: str,
         date_v = validate_date(d["date"])
         open_v = validate_is_open(d["is_open"])
         sess_v = validate_session_type(d.get("session_type"))
+        basis_v = validate_evidence_basis(d.get("evidence_basis"))
+        # 粗粒度状态由 basis 强制决定，**不允许调用方自行声明**
+        status_v = basis_to_status(basis_v)
         cur = conn.execute(
             "insert or ignore into market_calendar_day "
             "(market, exchange, calendar_date, is_open, session_type, "
-            "holiday_name, source_id, evidence_status, note) "
-            "values (?,?,?,?,?,?,?,?,?)",
+            "holiday_name, source_id, evidence_status, note, evidence_basis) "
+            "values (?,?,?,?,?,?,?,?,?,?)",
             (market, exchange, date_v, open_v, sess_v, d.get("holiday_name"),
-             source_id, d.get("evidence_status", "unknown"),
-             d.get("note")))
+             source_id, status_v, d.get("note"), basis_v))
         if cur.rowcount:
             inserted += 1
         else:
@@ -259,3 +307,37 @@ def rollback_boundary_fix(conn: sqlite3.Connection) -> dict:
     enable_foreign_keys(conn)
     conn.executescript(FIX_MIGRATION_DOWN.read_text(encoding="utf-8"))
     return {"rolled_back": True}
+
+
+def apply_evidence_basis_migration(conn: sqlite3.Connection) -> dict:
+    """应用 evidence_basis 迁移（幂等）。"""
+    enable_foreign_keys(conn)
+    cols = [r[1] for r in conn.execute(
+        "pragma table_info(market_calendar_day)")]
+    if not cols:
+        return {"applied": False, "reason": "表不存在"}
+    if "evidence_basis" in cols:
+        return {"applied": False, "reason": "已迁移"}
+    conn.executescript(MIGRATION_BASIS_UP.read_text(encoding="utf-8"))
+    return {"applied": True}
+
+
+def rollback_evidence_basis_migration(conn: sqlite3.Connection) -> dict:
+    enable_foreign_keys(conn)
+    cols = [r[1] for r in conn.execute(
+        "pragma table_info(market_calendar_day)")]
+    if "evidence_basis" not in cols:
+        return {"rolled_back": False, "reason": "无需回滚"}
+    conn.executescript(MIGRATION_BASIS_DOWN.read_text(encoding="utf-8"))
+    return {"rolled_back": True}
+
+
+def basis_distribution(conn: sqlite3.Connection) -> dict:
+    """返回 (exchange, basis, status) -> count 的分布。"""
+    rows = conn.execute(
+        "select exchange, evidence_basis, evidence_status, count(*) "
+        "from market_calendar_day "
+        "group by exchange, evidence_basis, evidence_status "
+        "order by exchange, evidence_basis").fetchall()
+    return [{"exchange": r[0], "evidence_basis": r[1],
+             "evidence_status": r[2], "count": r[3]} for r in rows]

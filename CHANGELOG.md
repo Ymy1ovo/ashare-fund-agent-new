@@ -1,5 +1,172 @@
 # 变更日志
 
+## 2026-12-01 — 阶段3B-6.2.3.2.1.2.1.1 交易日历证据状态字段语义修复
+
+**新增 `evidence_basis` 细粒度字段；推导数据不再伪装成官方逐日确认。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `b5236b3a2eb30db43e08691c82aa20c4c3f15a23` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、问题**
+
+`market_calendar_day` 的 `evidence_status` **全部为 `verified`**（9,130 条），
+但其中 SSE 的 `derived_open`（727 条）和 `derived_weekend`（267 条）
+**只是规则推导，非官方逐日确认**。
+
+**二、方案：新增 `evidence_basis` 字段**
+
+```sql
+ALTER TABLE market_calendar_day
+    ADD COLUMN evidence_basis TEXT NOT NULL DEFAULT 'unknown'
+    CHECK (evidence_basis IN (
+        'officially_announced_closed', 'derived_weekend',
+        'derived_open', 'official_daily_verified', 'unknown'));
+```
+
+**双层语义映射（强制）**：
+
+| `evidence_basis` | `evidence_status` | 含义 |
+| --- | --- | --- |
+| `officially_announced_closed` | **`verified`** | 官方通知明确列出休市 |
+| `official_daily_verified` | **`verified`** | 官方逐日接口确认 |
+| `derived_weekend` | **`unverified`** | 按星期规则推导 |
+| `derived_open` | **`unverified`** | 按年度安排+周末推导 |
+| `unknown` | **`unknown`** | 无证据 |
+
+**设计理由**：保留 `evidence_status` 为粗粒度兼容既有查询，
+新增 `evidence_basis` 为细粒度溯源；两字段由 `basis_to_status()` **强制绑定**，
+调用方不得自行声明 `evidence_status`。
+
+**三、四种 evidence_basis 数据库实际数量**
+
+| `evidence_basis` | SSE | SZSE | 合计 | `evidence_status` |
+| --- | ---: | ---: | ---: | --- |
+| `officially_announced_closed` | **102** | 0 | **102** | `verified` |
+| `official_daily_verified` | **0** | **8,034** | **8,034** | `verified` |
+| `derived_weekend` | **267** | 0 | **267** | `unverified` |
+| `derived_open` | **727** | 0 | **727** | `unverified` |
+| `unknown` | 0 | 0 | **0** | `unknown` |
+| **合计** | **1,096** | **8,034** | **9,130** | — |
+
+**四项关键验证**：
+
+| 断言 | 结果 |
+| --- | --- |
+| SSE `official_daily_verified` 数量 | **0** ✅ |
+| SZSE 全部 `official_daily_verified` | **8,034** ✅ |
+| `derived_*` 出现 `verified` | **0** ✅ |
+| `officially_announced_closed` 非 `verified` | **0** ✅ |
+
+**四、迁移设计**
+
+| 文件 | 用途 |
+| --- | --- |
+| `migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis.sql` | UP |
+| `migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis_down.sql` | DOWN |
+
+**UP 流程**：ADD COLUMN（带 CHECK）→ 按 exchange+note 回填四类 basis →
+强制同步 evidence_status → 建索引。
+
+**DOWN 流程**：删索引 → `evidence_status` 恢复为 `verified` →
+DROP COLUMN。
+
+**幂等与完整性**：
+
+| 验证 | 结果 |
+| --- | --- |
+| UP 后 9,130 条 | ✅ |
+| DOWN 后 9,130 条（列已删） | ✅ |
+| 再次 UP 后 9,130 条 | ✅ |
+| SSE 1,096 / SZSE 8,034 全程不变 | ✅ |
+| SSE 开市 727 / SZSE 开市 5,343 全程不变 | ✅ |
+| 其他业务表受影响 | **0** ✅ |
+
+**未删除数据库、未重建整个数据库。**
+
+**五、代码修复**
+
+`app/fund/calendar_layer.py` 新增：
+
+| 函数/常量 | 用途 |
+| --- | --- |
+| `EVIDENCE_BASIS_VALUES` | 5 个合法值 |
+| `BASIS_TO_STATUS` | basis → status 强制映射 |
+| `validate_evidence_basis()` | 严格校验 |
+| `basis_to_status()` | 推导 status |
+| `apply_evidence_basis_migration()` | UP（幂等） |
+| `rollback_evidence_basis_migration()` | DOWN |
+| `basis_distribution()` | 分布统计 |
+
+**关键改动**：`insert_calendar_days()` 不再接受调用方传入
+`evidence_status`，由 `evidence_basis` **强制推导**。
+
+**其他脚本**：
+
+- `build_3b6_2_3_2_1_2_1_sse.py`：每日写入对应 basis，启动时应用迁移
+- `build_3b6_2_3_2_1_1_calendar_import.py`：SZSE 写 `official_daily_verified`
+- `build_3b6_2_3_2_1_2_sse.py`（1.2 首版）：**标记为已废弃，不得执行**
+
+**六、下游代码检查**
+
+| 结论 | 说明 |
+| --- | --- |
+| 无下游把 `evidence_status='verified'` 用于收益/回测判定 | 仅 `corporate_actions.py` 有同名但**独立**字段（不同表） |
+| 日历层 `evidence_status` 只被测试与审计读取 | 无业务逻辑依赖 |
+| **未发现将 derived 当作 verified 使用的下游代码** | ✅ |
+
+**七、数据保护**
+
+| 项 | 值 | 结果 |
+| --- | --- | --- |
+| SSE / SZSE / 合计 | **1,096 / 8,034 / 9,130** | ✅ |
+| `cal_source` | **7 条** | ✅ |
+| `index_publication_calendar` | **0 条** | ✅ |
+| `tr_index_daily_raw` | **55,942** | ✅ |
+| `index_daily` | **50,603** | ✅ |
+| `index_daily` 指纹 | `dbbd07c1…` | ✅ |
+| `H20184` 零值 | **`0.0`** | ✅ |
+| 深交所 264 份 SHA | **不变** | ✅ |
+| 原有 34 份证据 SHA | **不变** | ✅ |
+| `integrity_check` / `foreign_key_check` | **ok / 0** | ✅ |
+
+**八、测试结果**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（5 个日历文件） | **140 passed / 0 failed / 0 skipped / 30.03s** |
+| 全量测试 | 3293 → **3321**（**+28**）/ 1,111.09s |
+
+`collected 3321 items` 与 `3321 passed` 一致；两份日志来自同一最终 HEAD。
+
+**九、门禁（不变）**
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**十、新增文件**
+
+- `migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis.sql`（UP）
+- `migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis_down.sql`（DOWN）
+- `tests/test_3b6_2_3_2_1_2_1_1_evidence_basis.py`：**28 项**专项测试
+- `reports/phase3B6_2_3_2_1_2_1_1_evidence_basis_fix.md`
+- `reports/phase3B6_2_3_2_1_2_1_1_evidence_basis_audit.json`
+- `reports/evidence/phase3B6_2_3_2_1_2_1_1/`（2 份 pytest 日志）
+
+**十一、边界**
+
+窄范围字段语义修复，未重构日历系统、未修改行情数据、
+未删除任何日历记录、未扩大任务范围。
+
+---
+
 ## 2026-12-01 — 阶段3B-6.2.3.2.1.2.1 上交所跨年假期解析与逐日交叉验证修复
 
 **修复跨年区间倒置缺陷；SSE 与 SZSE 三年 1,096 天逐日零差异。**

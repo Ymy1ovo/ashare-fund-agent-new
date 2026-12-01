@@ -75,7 +75,7 @@ def main() -> None:
                     "date": r["jyrq"],
                     "is_open": r["jybz"] == "1",
                     "session_type": "normal",
-                    "evidence_status": "verified",
+                    "evidence_basis": "official_daily_verified",
                     "note": f"szse jybz={r['jybz']} zrxh={r.get('zrxh')}",
                 })
         res = cl.insert_calendar_days(
