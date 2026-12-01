@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from datetime import date
 from pathlib import Path
@@ -134,21 +135,28 @@ _UNPARSEABLE = object()
 
 
 def _numeric(value):
-    """把字段值规范化为 float；无法解析或类型异常返回 _UNPARSEABLE。"""
+    """把字段值规范化为 float；无法解析、类型异常或**非有限值**返回 _UNPARSEABLE。
+
+    非有限值包含 NaN、正无穷、负无穷——它们不是可比对的行情数值，
+    一律按「无法解析」处理，不得参与相等判定。
+    """
     if isinstance(value, bool):            # bool 是 int 子类，按类型异常处理
         return _UNPARSEABLE
     if isinstance(value, (int, float)):
-        f = float(value)
-        return _UNPARSEABLE if f != f else f   # NaN 不可比较
+        try:
+            f = float(value)
+        except (ValueError, TypeError, OverflowError):
+            return _UNPARSEABLE
+        return f if math.isfinite(f) else _UNPARSEABLE
     if isinstance(value, str):
         s = value.strip()
         if not s:
             return _UNPARSEABLE
         try:
             f = float(s)
-        except ValueError:
+        except (ValueError, TypeError, OverflowError):
             return _UNPARSEABLE
-        return _UNPARSEABLE if f != f else f
+        return f if math.isfinite(f) else _UNPARSEABLE
     return _UNPARSEABLE
 
 

@@ -1,5 +1,128 @@
 # 变更日志
 
+## 2026-12-01 — 阶段3B-6.2.3.2.2.0.3 起点填充数值比较非有限值边界修复
+
+**只修一个函数：`_numeric()` 对非有限值的处理。7 字段检测、三态判定、
+`strip_padding()` 逻辑一行未动。不重新抓取任何官方数据。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `d29507b85657bbcabe08a26ea0bcc0c4411b19d3` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、缺陷**
+
+修复前只判 `f != f`（即只排除 NaN）：
+
+```python
+if isinstance(value, (int, float)):
+    f = float(value)
+    return _UNPARSEABLE if f != f else f   # 只排除 NaN
+```
+
+| 缺陷 | 后果 |
+| --- | --- |
+| 只判 NaN | 正无穷、负无穷被当作**有效数值** |
+| `float(10**400)` 未捕获 `OverflowError` | 直接抛异常崩溃 |
+| `float()` 的 `TypeError` 未捕获 | 异常输入崩溃 |
+
+**实测旧实现的行为**：
+
+| 输入 | 旧实现判定 | 应有判定 |
+| --- | --- | --- |
+| 两侧 `close = inf` | **`confirmed_start_padding`** ← 错误 | `insufficient_fields` |
+| 两侧 `close = -inf` | **`confirmed_start_padding`** ← 错误 | `insufficient_fields` |
+| 一侧 `close = "inf"` 一侧有限值 | `not_confirmed` | `insufficient_fields` |
+| 两侧 `tradingVol = 10**400` | **抛 `OverflowError` 崩溃** | `insufficient_fields` |
+
+核心风险：两侧都是 `inf` 时 `inf == inf` 为 `True`，旧实现会把一条**根本不可比的
+记录**判定为「已确认的起点填充」。
+
+**二、修复**
+
+| 修复点 | 实现 |
+| --- | --- |
+| 数值有效性 | `math.isfinite(f)` 取代 `f != f` |
+| NaN / +inf / -inf | 全部返回 `_UNPARSEABLE` |
+| 溢出整数 | 捕获 `OverflowError` → `_UNPARSEABLE` |
+| 类型异常 | 捕获 `TypeError` → `_UNPARSEABLE` |
+| 解析失败 | 捕获 `ValueError` → `_UNPARSEABLE` |
+
+**未改变**：`KEY_PADDING_FIELDS`（7 字段）、`detect_start_padding()` 三态判定、
+`_compare_field()` 五种判定、`strip_padding()` 只剔 `confirmed_start_padding`、
+`bool` 按类型异常处理、两侧同为 `null` → `equal_null`。
+
+非有限值走 `unparseable` 分支，最终落到 `insufficient_fields`——
+与「字段缺失」同一条路径，**不新增第四种状态**。
+
+**三、修复后行为**
+
+| 输入 | 结果 |
+| --- | --- |
+| `"inf"` / `"-inf"` / `"Inf"` / `"INF"` / `"+inf"` / `"infinity"` | `_UNPARSEABLE` |
+| `"nan"` / `"NaN"` / `"-nan"` | `_UNPARSEABLE` |
+| `"1e400"` / `"-1e400"` / `"1e1000"` | `_UNPARSEABLE` |
+| `float("inf")` / `float("-inf")` / `float("nan")` | `_UNPARSEABLE` |
+| `10**400` / `-(10**400)` | `_UNPARSEABLE`（不崩溃） |
+| `1e308` / `1.7976931348623157e308` | **正常数值**（有限极值不误杀） |
+| `1` / `2.5` / `"1.5"` / `" 2 "` / `"-3"` / `"1e3"` | 正常数值 |
+
+| 七字段场景 | 判定 |
+| --- | --- |
+| 两侧 `close = inf` | **`insufficient_fields`**（旧为 `confirmed_start_padding`） |
+| 两侧 `close = -inf` | **`insufficient_fields`** |
+| 两侧 `close = nan` | **`insufficient_fields`** |
+| 一侧 `inf` 一侧有限值 | `insufficient_fields` |
+| 7 字段全为 `inf` | `insufficient_fields`，`unparseable_fields` 含全部 7 项 |
+| 两侧 `tradingVol = 10**400` | `insufficient_fields`（不再崩溃） |
+| 7 字段全为有限且相同 | **`confirmed_start_padding`**（正常路径未收紧过度） |
+
+**四、真实数据结果不变**
+
+12 只候选：`confirmed_start_padding` **12** / `not_confirmed` 0 /
+`insufficient_fields` 0 / **剔除总数 12**，与上一轮完全一致。
+`padding_date` 全为 `20040101`，`copied_from` 与 `start_padding_recheck` 逐条相符。
+
+三组已验证案例（`20050101→20050104`、`20240101→20240102`、
+`20240302→20240304`）继续通过；真实交易日起点 `20240102` 仍为 `not_confirmed`。
+
+对 12 只候选全部 53,000+ 条真实行情记录的 7 个关键字段扫描，
+**非有限值数量为 0**——本次修复不改变任何真实数据判定。
+
+**五、新增文件**
+
+| 文件 | 说明 |
+| --- | --- |
+| `tests/test_3b6_2_3_2_2_0_3_nonfinite_boundary.py` | 新增 67 项专项测试 |
+| `reports/phase3B6_2_3_2_2_0_3_nonfinite_boundary_fix.md` | 本轮报告 |
+
+**六、测试结果（同一最终 HEAD）**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（10 个文件） | **369 passed / 0 failed / 0 skipped** |
+| **全量 `pytest`** | **3,550 passed / 0 failed / 0 skipped** |
+
+`collected 3550 items` 与 `3550 passed` 一致（3,483 + 67）。
+
+**七、语义门禁（未改变）**
+
+- 12 只指数实际逐日发布状态全部 `unknown`；
+- `published` / `confirmed_not_published` 均无证据支撑；
+- T4 / T5 仍为 0；
+- `ready_for_research_analysis=true`，其余三门禁 `false`。
+
+**八、数据保护**
+
+SSE 1,096 / SZSE 8,034 / `market_calendar_day` 9,130 / `cal_source` 7 /
+`index_publication_calendar` 0 / `tr_index_daily_raw` 55,942 / `index_daily` 50,603 /
+指纹 `dbbd07c1…f1e61f6` / `integrity_check=ok` / `foreign_key_check=0` 全部未变；
+56 份官方响应、264 份深交所响应、34 份原有证据 SHA 全部不变。
+
+---
+
 ## 2026-12-01 — 阶段3B-6.2.3.2.2.0.2 发布状态修正报告版本标识与起点填充检测收口
 
 **两件事：旧报告打上 `SUPERSEDED` 标记；起点填充检测从 3 字段放宽为 7 字段全量严格比较。
