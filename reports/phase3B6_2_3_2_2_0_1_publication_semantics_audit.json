@@ -1,0 +1,1525 @@
+{
+ "phase": "3B-6.2.3.2.2.0.1",
+ "task": "指数历史行情记录与实际发布状态语义分离修复",
+ "generated_at": "2026-12-01T16:14:52",
+ "baseline_head": "1e941e5350f95b3f6dc3b54963ba2a7f5d85c7e8",
+ "previous_phase": "3B-6.2.3.2.2.0",
+ "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+ "evidence_dir": "reports/evidence/phase3B6_2_3_2_2_0",
+ "semantic_separation": {
+  "three_independent_dimensions": [
+   {
+    "dimension": "source_authenticity",
+    "question": "来源是否真实、可复现、可核验？",
+    "levels": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "dimension": "record_observation",
+    "question": "官方接口当前是否存在该日期的历史行情记录？",
+    "states": [
+     "official_historical_record_observed",
+     "no_record_in_response",
+     "not_applicable"
+    ]
+   },
+   {
+    "dimension": "actual_publication_status",
+    "question": "该指数在该日是否实际对外发布？",
+    "states": [
+     "published",
+     "confirmed_not_published",
+     "unknown"
+    ]
+   }
+  ],
+  "rule": "三个维度**不可互相替代**，不得用单一综合等级掩盖差异"
+ },
+ "summary": {
+  "official_independent_calendar": {
+   "exists": false,
+   "evidence": [
+    "GET /csindex-home/indexInfo/trade-calendar -> HTTP 404",
+    "GET /csindex-home/indexInfo/publish-calendar -> HTTP 404",
+    "官方站点仅有指数基本信息与历史行情两个接口，无发布日历端点"
+   ],
+   "conclusion": "中证指数官方未提供独立的'指数实际发布日历'数据源"
+  },
+  "official_history_api": {
+   "exists": true,
+   "url_template": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode={code}&startDate={YYYYMMDD}&endDate={YYYYMMDD}",
+   "method": "GET",
+   "auth": "无（公开）",
+   "returns": [
+    "tradeDate",
+    "indexCode",
+    "indexNameCnAll",
+    "indexNameCn",
+    "indexNameEnAll",
+    "indexNameEn",
+    "open",
+    "high",
+    "low",
+    "close",
+    "change",
+    "changePct",
+    "tradingVol"
+   ],
+   "supports_date_range": true,
+   "supports_pagination": false,
+   "pagination_note": "pageNum/pageSize 被忽略；pageNum=1/2/3 返回完全相同数据",
+   "max_span_observed": "2004-01-01~2026-12-31 单次 5,323 条无截断",
+   "date_field": "tradeDate",
+   "date_field_semantics": "**交易日**，不是实际发布时间；原报告曾据此判定 published，本轮已修正"
+  },
+  "semantic_correction": {
+   "previous_error": "3B-6.2.3.2.2.0 把排除起点填充后的历史行情记录视为 published 证据",
+   "why_wrong": [
+    "tradeDate 只是行情日期，不是实际发布时间",
+    "记录可能是事后回溯计算或补录",
+    "即使 tradeDate >= publishDate，也不能证明当日已对外发布"
+   ],
+   "corrected_rule": {
+    "published": "必须有官方明确逐日实际发布证据",
+    "confirmed_not_published": "必须有官方明确未发布证据",
+    "unknown": "其余全部（默认）"
+   },
+   "historical_record_kept_as": "official_historical_record_observed（独立维度）"
+  },
+  "gap_semantics": {
+   "can_prove_not_published": false,
+   "reason": [
+    "接口无'未发布'语义字段",
+    "区间内缺失某日期只说明接口无该日记录",
+    "单次全量与分段返回日期集合不一致"
+   ],
+   "conclusion": "接口缺某日数据 **不能** 作为 confirmed_not_published 的证据"
+  },
+  "synthetic_row_discovery": {
+   "type": "startDate_padding",
+   "description": "startDate 非真实交易日时，接口复制下一条真实记录填充，伪造与次日完全相同的行情",
+   "verified_cases": [
+    {
+     "start": "20050101",
+     "end": "20050110",
+     "padding_row": "20050101",
+     "copied_from": "20050104",
+     "identical_values": true
+    },
+    {
+     "start": "20240101",
+     "end": "20240110",
+     "padding_row": "20240101",
+     "copied_from": "20240102",
+     "identical_values": true
+    },
+    {
+     "start": "20240302",
+     "end": "20240306",
+     "padding_row": "20240302",
+     "copied_from": "20240304",
+     "identical_values": true
+    }
+   ],
+   "control_case": {
+    "start": "20240102",
+    "note": "真实交易日起点，无填充"
+   },
+   "in_range_case": {
+    "start": "20041220",
+    "end": "20050110",
+    "note": "2005-01-01 在区间内部不返回，证明仅作用于 startDate"
+   },
+   "rule": "起点填充行**不计入** official_historical_record_observed"
+  },
+  "publishdate_boundary": {
+   "field": "publishDate（index-basic-info 接口）",
+   "usage": "index_level_publish_start_boundary_only",
+   "may_derive_daily_state": false,
+   "prohibited_interpretations": [
+    "tradeDate >= publishDate  →  published",
+    "发布日之后每个交易日  →  published",
+    "publishDate 之前的数据  →  实际发布记录"
+   ],
+   "conclusion": "publishDate 仅表示指数整体发布起始边界；12 只指数全部存在发布日之前的回溯数据，这些数据不构成任何日期的实际发布证据"
+  },
+  "exchange_calendar_vs_index": {
+   "test": "H00300 逐年对比接口日期 vs 深交所开市日（2005-2026）",
+   "mismatch_count": 1,
+   "mismatches": [
+    {
+     "date": "20180618",
+     "szse_is_open": false,
+     "api_returned": true,
+     "api_row": {
+      "close": 4614.35,
+      "change": 0.58,
+      "tradingVol": 0.0
+     },
+     "interpretation": "接口在交易所休市日返回 vol=0 记录，不能证明当天实际发布过"
+    }
+   ],
+   "conclusion": "交易所开市 ≠ 指数发布；交易所休市也不必然无记录；不得用交易日历生成指数发布日历"
+  },
+  "pagination_integrity": {
+   "single_full_range": 5323,
+   "year_by_year_sum": 5340,
+   "identical": false,
+   "only_in_single": [
+    "20040101",
+    "20041231",
+    "20081231",
+    "20091231",
+    "20101231"
+   ],
+   "only_in_segments_sample": [
+    "20050101",
+    "20060101",
+    "20070101"
+   ],
+   "has_true_pagination": false,
+   "conclusion": "无传统分页，但存在起点填充，不同切分方式返回不同日期集合"
+  },
+  "publication_status_availability": {
+   "published": {
+    "supported": false,
+    "reason": "未取得任何官方逐日实际发布证据（发布时间/发布记录/发布日志）"
+   },
+   "confirmed_not_published": {
+    "supported": false,
+    "reason": "未取得任何官方明确未发布证据；接口无缺失语义"
+   },
+   "unknown": {
+    "supported": true,
+    "reason": "默认状态，适用于全部 12 只候选的全部日期"
+   },
+   "conclusion": "12 只候选的实际逐日发布状态 **均不能** 根据当前证据确定，全部为 unknown"
+  }
+ },
+ "candidates": [
+  {
+   "tr_code": "399997CNY02",
+   "official_code": "399997CNY02",
+   "official_full_name": "中证白酒净收益指数",
+   "basic_date": "2008-12-31",
+   "publish_date": "2015-01-21",
+   "record_count": 4351,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20081231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2015-01-21",
+    "basic_date": "2008-12-31",
+    "rows_before_publish": 1470,
+    "rows_after_publish": 2881,
+    "rows_before_basic": 1,
+    "first_after_publish": "20150121",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 4350,
+    "raw_record_count": 4351,
+    "start_padding_rows": 1,
+    "first_real_date": "20081231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "中证白酒净收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=399997CNY02&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:42:00",
+    "http_status": 200,
+    "sha256": "54a31dd36421b750cb1a8e132edcac1678f85d7c137ed2edffef3cad9620f662",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_399997CNY02.json",
+    "record_count": 4351,
+    "returned_codes": [
+     "399997CNY02"
+    ],
+    "returned_names": [
+     "中证白酒净收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 1,
+    "sample": [
+     "20040101"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00012",
+   "official_code": "H00012",
+   "official_full_name": "上证国债指数(净价)",
+   "basic_date": "2012-12-31",
+   "publish_date": "2018-01-02",
+   "record_count": 3378,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20121231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2018-01-02",
+    "basic_date": "2012-12-31",
+    "rows_before_publish": 1217,
+    "rows_after_publish": 2161,
+    "rows_before_basic": 1,
+    "first_after_publish": "20180102",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 3377,
+    "raw_record_count": 3378,
+    "start_padding_rows": 1,
+    "first_real_date": "20121231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "bond",
+   "official_short_name": "国债指数(净)",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00012&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:42:08",
+    "http_status": 200,
+    "sha256": "2b83670ffdc88c636cdef36cbd94571acb739aabc2e88687622753563fad9e7e",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00012.json",
+    "record_count": 3378,
+    "returned_codes": [
+     "H00012"
+    ],
+    "returned_names": [
+     "上证国债指数(净价)"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 1,
+    "sample": [
+     "20040101"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00016",
+   "official_code": "H00016",
+   "official_full_name": "上证50全收益指数",
+   "basic_date": "2003-12-31",
+   "publish_date": "2004-01-02",
+   "record_count": 5565,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20040102",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2004-01-02",
+    "basic_date": "2003-12-31",
+    "rows_before_publish": 1,
+    "rows_after_publish": 5564,
+    "rows_before_basic": 0,
+    "first_after_publish": "20040102",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5564,
+    "raw_record_count": 5565,
+    "start_padding_rows": 1,
+    "first_real_date": "20040102",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "50收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00016&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:39:46",
+    "http_status": 200,
+    "sha256": "33567b60f26301b81071f96b5528bc95fe6c7ffebc302d734a6009ca9809eaab",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00016.json",
+    "record_count": 5565,
+    "returned_codes": [
+     "H00016"
+    ],
+    "returned_names": [
+     "上证50全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 245,
+    "sample": [
+     "20040101",
+     "20040102",
+     "20040105",
+     "20040106",
+     "20040107"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00300",
+   "official_code": "H00300",
+   "official_full_name": "沪深300全收益指数",
+   "basic_date": "2004-12-31",
+   "publish_date": "2005-04-08",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2005-04-08",
+    "basic_date": "2004-12-31",
+    "rows_before_publish": 63,
+    "rows_after_publish": 5260,
+    "rows_before_basic": 1,
+    "first_after_publish": "20050408",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "300收益",
+   "publish_channel": "指数通",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:39:03",
+    "http_status": 200,
+    "sha256": "16afe0d262d2a411f7f073222b3853db7ca5dacd3716b1aafb9b1cf5d05f2929",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00300.json",
+    "record_count": 5323,
+    "returned_codes": [
+     "H00300"
+    ],
+    "returned_names": [
+     "沪深300全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 3,
+    "sample": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00905",
+   "official_code": "H00905",
+   "official_full_name": "中证小盘500全收益指数",
+   "basic_date": "2004-12-31",
+   "publish_date": "2007-01-15",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2007-01-15",
+    "basic_date": "2004-12-31",
+    "rows_before_publish": 492,
+    "rows_after_publish": 4831,
+    "rows_before_basic": 1,
+    "first_after_publish": "20070115",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "500收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:40:04",
+    "http_status": 200,
+    "sha256": "ce5510a62095d3c40d21419e643900ba58ecdf05937bd3caeabc8be37bdab641",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00905.json",
+    "record_count": 5323,
+    "returned_codes": [
+     "H00905"
+    ],
+    "returned_names": [
+     "中证小盘500全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 3,
+    "sample": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00906",
+   "official_code": "H00906",
+   "official_full_name": "中证800全收益指数",
+   "basic_date": "2004-12-31",
+   "publish_date": "2007-01-15",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2007-01-15",
+    "basic_date": "2004-12-31",
+    "rows_before_publish": 492,
+    "rows_after_publish": 4831,
+    "rows_before_basic": 1,
+    "first_after_publish": "20070115",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "800收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00906&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:40:53",
+    "http_status": 200,
+    "sha256": "2789c592cf3a8f1dc30de0172f7a342ef5c9191256f35f214d3c7aad5fa76e2e",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00906.json",
+    "record_count": 5323,
+    "returned_codes": [
+     "H00906"
+    ],
+    "returned_names": [
+     "中证800全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 3,
+    "sample": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00922",
+   "official_code": "H00922",
+   "official_full_name": "中证红利全收益指数",
+   "basic_date": "2004-12-31",
+   "publish_date": "2008-05-26",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2008-05-26",
+    "basic_date": "2004-12-31",
+    "rows_before_publish": 822,
+    "rows_after_publish": 4501,
+    "rows_before_basic": 1,
+    "first_after_publish": "20080526",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "中红收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00922&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:41:06",
+    "http_status": 200,
+    "sha256": "fdb91785c13627ecf0308e627d3df670973ed7673c4b36722117bd22bf3611dd",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00922.json",
+    "record_count": 5323,
+    "returned_codes": [
+     "H00922"
+    ],
+    "returned_names": [
+     "中证红利全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 3,
+    "sample": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H00942",
+   "official_code": "H00942",
+   "official_full_name": "中证内地消费主题全收益指数",
+   "basic_date": "2004-12-31",
+   "publish_date": "2009-10-28",
+   "record_count": 5323,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20041231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2009-10-28",
+    "basic_date": "2004-12-31",
+    "rows_before_publish": 1170,
+    "rows_after_publish": 4153,
+    "rows_before_basic": 1,
+    "first_after_publish": "20091028",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "内地消收",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00942&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:41:33",
+    "http_status": 200,
+    "sha256": "21fad987b22a02e0c014002af04ec8c59f9d6e54a10601bc72ba277a97b09bb5",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00942.json",
+    "record_count": 5323,
+    "returned_codes": [
+     "H00942"
+    ],
+    "returned_names": [
+     "中证内地消费主题全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 3,
+    "sample": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H20184",
+   "official_code": "H20184",
+   "official_full_name": "中证全指半导体产品与设备全收益指数",
+   "basic_date": "2004-12-31",
+   "publish_date": "2013-07-15",
+   "record_count": 5322,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20050104",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2013-07-15",
+    "basic_date": "2004-12-31",
+    "rows_before_publish": 2068,
+    "rows_after_publish": 3254,
+    "rows_before_basic": 1,
+    "first_after_publish": "20130715",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5321,
+    "raw_record_count": 5322,
+    "start_padding_rows": 1,
+    "first_real_date": "20050104",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "半导体全收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20184&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:41:41",
+    "http_status": 200,
+    "sha256": "bfa94ccde1a0b63ec6499d24a632b06e94fd86f2017651162cf46031daf3ff5c",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20184.json",
+    "record_count": 5322,
+    "returned_codes": [
+     "H20184"
+    ],
+    "returned_names": [
+     "中证全指半导体产品与设备全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 2,
+    "sample": [
+     "20040101",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H20539",
+   "official_code": "H20539",
+   "official_full_name": "中证白酒全收益指数",
+   "basic_date": "2008-12-31",
+   "publish_date": "2015-01-21",
+   "record_count": 4352,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20081231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2015-01-21",
+    "basic_date": "2008-12-31",
+    "rows_before_publish": 1470,
+    "rows_after_publish": 2882,
+    "rows_before_basic": 1,
+    "first_after_publish": "20150121",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 4351,
+    "raw_record_count": 4352,
+    "start_padding_rows": 1,
+    "first_real_date": "20081231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "stock",
+   "official_short_name": "中证白酒全收益",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20539&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:41:53",
+    "http_status": 200,
+    "sha256": "32a128fd457dcffbcf9ce3c23c633ed8e2a4a9815dc84d37961482ea4098522e",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20539.json",
+    "record_count": 4352,
+    "returned_codes": [
+     "H20539"
+    ],
+    "returned_names": [
+     "中证白酒全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 2,
+    "sample": [
+     "20040101",
+     "20180618"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "H20930",
+   "official_code": "H20930",
+   "official_full_name": "中证港股通综合全收益指数",
+   "basic_date": "2014-11-14",
+   "publish_date": "2017-01-16",
+   "record_count": 3005,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20141114",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2017-01-16",
+    "basic_date": "2014-11-14",
+    "rows_before_publish": 566,
+    "rows_after_publish": 2439,
+    "rows_before_basic": 1,
+    "first_after_publish": "20170116",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 3004,
+    "raw_record_count": 3005,
+    "start_padding_rows": 1,
+    "first_real_date": "20141114",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "hk",
+   "official_short_name": "港股综合(全)",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20930&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:42:14",
+    "http_status": 200,
+    "sha256": "8132b8db13f247dfe491d10e9dea400f6b807a7aa83983efc6b6face4e29136e",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20930.json",
+    "record_count": 3005,
+    "returned_codes": [
+     "H20930"
+    ],
+    "returned_names": [
+     "中证港股通综合全收益指数"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 140,
+    "sample": [
+     "20040101",
+     "20150101",
+     "20150102",
+     "20150218",
+     "20150219"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  },
+  {
+   "tr_code": "N00012",
+   "official_code": "N00012",
+   "official_full_name": "上证国债指数(利息及再投资)",
+   "basic_date": "2012-12-31",
+   "publish_date": "2018-01-02",
+   "record_count": 3378,
+   "first_date": "20040101",
+   "last_date": "20261130",
+   "start_padding": {
+    "detected": true,
+    "padding_date": "20040101",
+    "copied_from": "20121231",
+    "identical": true
+   },
+   "publish_boundary": {
+    "publish_date": "2018-01-02",
+    "basic_date": "2012-12-31",
+    "rows_before_publish": 1217,
+    "rows_after_publish": 2161,
+    "rows_before_basic": 1,
+    "first_after_publish": "20180102",
+    "has_backfilled_history": true,
+    "usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_state": false,
+    "note": "publishDate 仅表示指数整体发布的起始边界。**不得**把 tradeDate >= publishDate 解释为 published，**不得**把发布日之后的交易日自动标记为 published。publishDate 之前的数据为回溯计算结果，同样不能作为当年实际发布的证据。"
+   },
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 3377,
+    "raw_record_count": 3378,
+    "start_padding_rows": 1,
+    "first_real_date": "20121231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "market_group": "bond",
+   "official_short_name": "国债指数(利)",
+   "publish_channel": "数据服务平台",
+   "history_api": {
+    "available": true,
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=N00012&startDate=20040101&endDate=20261231",
+    "request_time": "2026-12-01T15:42:12",
+    "http_status": 200,
+    "sha256": "dfddee918c78e47f354de69c6841049037edfefe85351402ba1c6a7f62d4e3fc",
+    "evidence_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_N00012.json",
+    "record_count": 3378,
+    "returned_codes": [
+     "N00012"
+    ],
+    "returned_names": [
+     "上证国债指数(利息及再投资)"
+    ],
+    "date_field": "tradeDate",
+    "supports_pagination": false
+   },
+   "api_rows_on_exchange_closed_days": {
+    "count": 1,
+    "sample": [
+     "20040101"
+    ],
+    "semantics": "unknown（不得据此判定实际发布）"
+   },
+   "limitations": [
+    "tradeDate 是交易日，不是实际发布时间",
+    "publishDate 之前存在回溯计算数据",
+    "startDate 填充会伪造行情，已剔除",
+    "接口无缺失语义，缺日期不能判定未发布",
+    "无独立发布日历端点（404 已验证）",
+    "未取得官方逐日实际发布记录或发布时间"
+   ]
+  }
+ ],
+ "data_protection": {
+  "market_calendar_day": 9130,
+  "sse_days": 1096,
+  "szse_days": 8034,
+  "cal_source": 7,
+  "index_publication_calendar": 0,
+  "tr_index_daily_raw": 55942,
+  "index_daily": 50603,
+  "index_daily_fingerprint": "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6",
+  "integrity_check": "ok",
+  "foreign_key_check": 0
+ },
+ "_self_check": {
+  "twelve_candidates": true,
+  "all_status_unknown": true,
+  "none_published": true,
+  "all_records_observed": true,
+  "publishdate_not_derivable": true,
+  "no_daily_state_determinable": true,
+  "three_dimensions_present": true,
+  "publication_calendar_still_zero": true,
+  "market_calendar_unchanged": true,
+  "raw_unchanged": true,
+  "index_daily_unchanged": true,
+  "fingerprint_unchanged": true,
+  "integrity_ok": true,
+  "fk_zero": true
+ }
+}

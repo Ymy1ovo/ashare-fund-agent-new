@@ -170,34 +170,43 @@ def test_gap_needs_all_three():
 
 
 def test_missing_date_defaults_to_unknown():
-    r = au.judge_publication_state(has_official_record=False,
-                                   has_absence_proof=False)
+    # 3B-6.2.3.2.2.0.1：判定只接受直接证据，记录缺失不是参数
+    r = au.judge_publication_state(actual_publication_evidence=False,
+                                   official_absence_evidence=False)
     assert r["state"] == "unknown"
     assert r["state"] != "confirmed_not_published"
 
 
 def test_unknown_never_upgrades():
-    """无论 gap_reason 怎么写，都不升级为终态。"""
+    """无论 reason 怎么写，无直接证据都不升级为终态。"""
     for reason in (None, "接口无数据", "可能是节假日", "未知"):
-        r = au.judge_publication_state(has_official_record=False,
-                                       has_absence_proof=False,
-                                       gap_reason=reason)
+        r = au.judge_publication_state(actual_publication_evidence=False,
+                                       official_absence_evidence=False,
+                                       reason=reason)
         assert r["state"] == "unknown"
 
 
 def test_published_requires_record():
-    r = au.judge_publication_state(has_official_record=True,
-                                   has_absence_proof=False)
-    assert r["state"] == "published"
+    """3B-6.2.3.2.2.0.1 起：仅有历史行情记录 **不足以** 判 published。"""
+    # 记录存在（独立维度）
+    obs = au.judge_record_observation(record_in_response=True)
+    assert obs["observation"] == "official_historical_record_observed"
+    # 但实际发布状态仍为 unknown
+    r = au.judge_publication_state(actual_publication_evidence=False,
+                                   official_absence_evidence=False)
+    assert r["state"] == "unknown"
+    # 只有直接发布证据才 published
+    assert au.judge_publication_state(
+        actual_publication_evidence=True)["state"] == "published"
 
 
 def test_confirmed_requires_absence_proof():
-    r = au.judge_publication_state(has_official_record=False,
-                                   has_absence_proof=True)
+    r = au.judge_publication_state(actual_publication_evidence=False,
+                                   official_absence_evidence=True)
     assert r["state"] == "confirmed_not_published"
-    # 两个都为真时 published 优先（有记录即发布）
-    r2 = au.judge_publication_state(has_official_record=True,
-                                    has_absence_proof=True)
+    # 两个直接证据都为真时 published 优先
+    r2 = au.judge_publication_state(actual_publication_evidence=True,
+                                    official_absence_evidence=True)
     assert r2["state"] == "published"
 
 
@@ -299,7 +308,10 @@ def test_audit_all_runs_on_every_candidate():
     assert len(res) == 12
     for r in res:
         assert r["record_count"] > 0
-        assert r["evidence_level"] == "B"
+        # 3B-6.2.3.2.2.0.1：单一综合等级已废弃，改为三维度
+        dims = r["evidence_level_by_dimension"]
+        assert dims["source_authenticity"] == "A"
+        assert dims["actual_publication_status"] == "D"
 
 
 # ============================================================ 10. 数据层隔离

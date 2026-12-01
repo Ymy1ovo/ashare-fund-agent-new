@@ -129,6 +129,21 @@
    ],
    "explanation": "单次全量把 startDate=20040101 填充进结果；按年分段则每年 startDate=YYYY0101 各填充一次（22 个元旦），因此分段比单次多 22 条、少 5 条年末日期",
    "conclusion": "接口**不存在传统分页**，但**存在起点填充**，导致不同请求切分方式返回不同日期集合。无法通过任何请求方式获得'纯真实'的完整日期集合"
+  },
+  "publication_status_availability": {
+   "published": {
+    "supported": false,
+    "reason": "未取得任何官方逐日实际发布证据（发布时间/发布记录/发布日志）"
+   },
+   "confirmed_not_published": {
+    "supported": false,
+    "reason": "未取得任何官方明确未发布证据；接口无缺失语义"
+   },
+   "unknown": {
+    "supported": true,
+    "reason": "默认状态，适用于全部 12 只候选的全部日期"
+   },
+   "conclusion": "12 只候选的实际逐日发布状态 **均不能** 根据当前证据确定，全部为 unknown"
   }
  },
  "candidates": [
@@ -186,12 +201,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -199,7 +213,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 4350,
+    "raw_record_count": 4351,
+    "start_padding_rows": 1,
+    "first_real_date": "20081231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00012",
@@ -255,12 +314,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -268,7 +326,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 3377,
+    "raw_record_count": 3378,
+    "start_padding_rows": 1,
+    "first_real_date": "20121231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00016",
@@ -328,12 +431,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -341,7 +443,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5564,
+    "raw_record_count": 5565,
+    "start_padding_rows": 1,
+    "first_real_date": "20040102",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00300",
@@ -399,12 +546,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -412,7 +558,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00905",
@@ -470,12 +661,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -483,7 +673,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00906",
@@ -541,12 +776,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -554,7 +788,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00922",
@@ -612,12 +891,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -625,7 +903,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H00942",
@@ -683,12 +1006,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -696,7 +1018,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5322,
+    "raw_record_count": 5323,
+    "start_padding_rows": 1,
+    "first_real_date": "20041231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H20184",
@@ -753,12 +1120,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -766,7 +1132,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 5321,
+    "raw_record_count": 5322,
+    "start_padding_rows": 1,
+    "first_real_date": "20050104",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H20539",
@@ -823,12 +1234,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -836,7 +1246,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 4351,
+    "raw_record_count": 4352,
+    "start_padding_rows": 1,
+    "first_real_date": "20081231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "H20930",
@@ -896,12 +1351,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -909,7 +1363,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 3004,
+    "raw_record_count": 3005,
+    "start_padding_rows": 1,
+    "first_real_date": "20141114",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   },
   {
    "tr_code": "N00012",
@@ -965,12 +1464,11 @@
     ],
     "semantics": "unknown（不得据此判定实际发布）"
    },
-   "evidence_level": "B",
    "evidence_level_reason": "官方接口真实、可复现、SHA 可核验（A 级来源），但接口语义不足以证明'实际发布'（日期字段=交易日而非发布日，存在起点填充、无缺失语义），故发布日历维度评为 B",
    "publication_status_support": {
-    "published": "支持（有官方行情记录）",
+    "published": "不支持（无官方逐日实际发布证据）",
     "confirmed_not_published": "不支持（接口无缺失语义）",
-    "unknown": "默认状态"
+    "unknown": "适用（全部日期）"
    },
    "limitations": [
     "接口 date 字段是 tradeDate（交易日），非'实际发布日'",
@@ -978,7 +1476,52 @@
     "startDate 填充会伪造行情，需按请求起点过滤",
     "接口无缺失语义，缺日期不能判定未发布",
     "无独立发布日历端点（404 已验证）"
-   ]
+   ],
+   "source_authenticity": {
+    "level": "A",
+    "basis": [
+     "官方域名 www.csindex.com.cn",
+     "接口可复现（原始响应已保存）",
+     "响应 SHA256 已记录并核验",
+     "返回 indexCode / indexNameCnAll 与候选一致"
+    ],
+    "note": "来源真实性 A 级，**不代表**实际发布状态可确定"
+   },
+   "record_observation": {
+    "observed": true,
+    "state": "official_historical_record_observed",
+    "record_count": 3377,
+    "raw_record_count": 3378,
+    "start_padding_rows": 1,
+    "first_real_date": "20121231",
+    "last_real_date": "20261130",
+    "reproducible": true,
+    "proves": [
+     "官方接口当前存在该日期的历史行情记录",
+     "该记录可从原始响应复核"
+    ],
+    "does_not_prove": [
+     "该指数在该日实际发布",
+     "该记录在当日已对外提供",
+     "该记录不是事后回溯计算或补录",
+     "tradeDate 是实际发布时间"
+    ]
+   },
+   "actual_publication_status": {
+    "state": "unknown",
+    "reason": "未取得官方逐日实际发布记录/发布时间/可核验发布日志；历史行情记录与 tradeDate 不足以支撑 published",
+    "evidence_required": "official_daily_publication_record",
+    "daily_state_determinable": false,
+    "per_date_state": "unknown（全部日期）"
+   },
+   "evidence_level_by_dimension": {
+    "source_authenticity": "A",
+    "record_observation": "A",
+    "actual_publication_status": "D",
+    "explanation": "来源与记录观察均有官方原始响应支撑（A），但实际发布状态无任何直接证据（D），不得用一个综合等级掩盖"
+   },
+   "evidence_level_deprecated": "B",
+   "evidence_level_note": "单一综合等级已废弃，见 evidence_level_by_dimension 三维度"
   }
  ],
  "data_protection": {
@@ -1006,6 +1549,24 @@
   "index_daily_unchanged": true,
   "fingerprint_unchanged": true,
   "integrity_ok": true,
-  "fk_zero": true
+  "fk_zero": true,
+  "all_candidates_unknown": true,
+  "no_published_claim": true
+ },
+ "semantic_correction": {
+  "corrected_in": "3B-6.2.3.2.2.0.1",
+  "previous_error": "本文件曾把排除起点填充后的历史行情记录视为 published 证据，这是错误的",
+  "why_wrong": [
+   "tradeDate 是行情日期，不是实际发布时间",
+   "记录可能是事后回溯计算或补录",
+   "tradeDate >= publishDate 不能证明当日已对外发布"
+  ],
+  "corrected_rule": {
+   "published": "必须有官方明确逐日实际发布证据（当前：无）",
+   "confirmed_not_published": "必须有官方明确未发布证据（当前：无）",
+   "unknown": "默认状态（12 只候选全部日期均为此状态）"
+  },
+  "record_observation_kept_unchanged": true,
+  "see_also": "reports/phase3B6_2_3_2_2_0_1_publication_semantics_audit.json"
  }
 }

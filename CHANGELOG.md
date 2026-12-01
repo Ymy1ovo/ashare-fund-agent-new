@@ -1,5 +1,184 @@
 # 变更日志
 
+## 2026-12-01 — 阶段3B-6.2.3.2.2.0.1 指数历史行情记录与实际发布状态语义分离修复
+
+**修正上一轮逻辑错误：官方历史行情记录存在 ≠ 实际发布。
+12 只候选实际逐日发布状态全部 `unknown`。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `1e941e5350f95b3f6dc3b54963ba2a7f5d85c7e8` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、上一轮的错误**
+
+旧实现：
+
+```python
+if has_official_record:
+    return {"state": "published"}      # ← 错误
+```
+
+把「排除起点填充后的官方历史行情记录」当成 `published` 证据。
+
+**为什么错**：
+
+| 错误假设 | 实际情况 |
+| --- | --- |
+| `tradeDate` 是实际发布时间 | `tradeDate` 只是**行情日期** |
+| 有记录 = 当天发布过 | 记录可能是**事后回溯计算或补录** |
+| `tradeDate >= publishDate` 就可信 | 发布日之后的数据同样可能是补录 |
+
+**最直接反证**：H20184 基日 2004-12-31、发布日 2013-07-15，
+接口返回 2004 年起 **2,068 条**——这些数据 2013 年前物理上不可能存在。
+
+**二、修复：三个维度严格分离**
+
+| 维度 | 回答的问题 | 取值 |
+| --- | --- | --- |
+| **来源真实性** | 来源是否真实、可复现、可核验？ | A / B / C / D |
+| **历史行情记录存在性** | 官方接口当前是否有该日期记录？ | `official_historical_record_observed` / `no_record_in_response` / `not_applicable` |
+| **实际发布状态** | 该指数在该日是否实际对外发布？ | `published` / `confirmed_not_published` / `unknown` |
+
+> **三维度不可互相替代，不得用单一综合等级掩盖差异。**
+
+**新判定函数**：
+
+```python
+def judge_publication_state(*, actual_publication_evidence=False,
+                            official_absence_evidence=False, reason=None):
+    if actual_publication_evidence:  return {"state": "published"}
+    if official_absence_evidence:    return {"state": "confirmed_not_published"}
+    return {"state": "unknown"}
+```
+
+**签名变化**：
+
+| 旧签名 | 新签名 |
+| --- | --- |
+| `has_official_record` | **已删除**（不再是判定依据） |
+| `has_absence_proof` | 改为 `official_absence_evidence` |
+| — | 新增 `actual_publication_evidence`（唯一 published 入口） |
+
+**新增独立函数** `judge_record_observation()`，返回 `observation` /
+`record_reproducible` / `does_not_prove`（固定三条：不证明实际发布、
+不证明当日已对外提供、不证明不是事后回溯补录）。
+
+**起点填充行被排除**：`is_start_padding=True` → `not_applicable`，
+`record_count` 已剔除（5,323 → 5,322）。
+
+**三、`publishDate` 的边界**
+
+```python
+"usage": "index_level_publish_start_boundary_only",
+"may_derive_daily_state": False,
+```
+
+**明确禁止的三种推导**：`tradeDate >= publishDate → published`、
+发布日之后每个交易日 → `published`、`publishDate` 之前的数据 → 实际发布记录。
+
+**实测反证（12 只全部有发布前数据）**：
+
+| 代码 | 发布日期 | 发布前记录数 |
+| --- | --- | ---: |
+| H20184 | 2013-07-15 | **2,068** |
+| H20539 / 399997CNY02 | 2015-01-21 | **各 1,470** |
+| H00012 / N00012 | 2018-01-02 | **各 1,217** |
+| H00942 | 2009-10-28 | **1,170** |
+| H00922 | 2008-05-26 | **822** |
+| H20930 | 2017-01-16 | **566** |
+| H00905 / H00906 | 2007-01-15 | **各 492** |
+| H00300 | 2005-04-08 | **63** |
+| H00016 | 2004-01-02 | **1** |
+
+**四、12 只候选三维度结果**
+
+全部 12 只：来源 **A** / 记录观察 `official_historical_record_observed` /
+实际发布状态 **`unknown`**。
+
+| 维度 | 等级 | 依据 |
+| --- | --- | --- |
+| 来源真实性 | **A** | 官方域名、可复现、SHA256 已核验、代码名称匹配 |
+| 历史行情记录存在性 | **A** | 56 份原始响应全部可复核 |
+| **实际发布状态** | **D** | 无任何官方逐日发布证据 |
+
+> **原报告用单一「B 级」掩盖了三个维度的巨大差异，本轮已拆分。**
+
+**五、六个必须明确的结论**
+
+| # | 结论 |
+| ---: | --- |
+| 1 | **官方历史行情记录存在，不等于实际发布** |
+| 2 | **`tradeDate` 不是实际发布时间** |
+| 3 | **`publishDate` 不能证明发布日之后每天都实际发布** |
+| 4 | **当前没有取得足以证明逐日实际发布的官方证据** |
+| 5 | **当前没有取得足以证明逐日未发布的官方证据** |
+| 6 | **因此 12 只候选的实际逐日发布状态均不能根据当前证据确定** |
+
+**六、发布状态可用性**
+
+| 状态 | 是否支持 | 原因 |
+| --- | --- | --- |
+| `published` | **不支持** | 无任何官方逐日实际发布证据 |
+| `confirmed_not_published` | **不支持** | 无官方明确未发布证据；接口无缺失语义 |
+| `unknown` | **支持** | 默认状态，适用于全部日期 |
+
+**七、上一轮证据全部保留**
+
+56 份原始响应 SHA256 不变、请求清单保留、日期抽样保留、
+历史行情记录保留为独立维度证据、来源真实性仍 A 级未降低、
+起点填充发现保留并明确排除、回溯数据发现保留并明确排除、
+交易所日历对照发现保留。
+
+**未重新抓取任何证据文件**（无损坏）。
+
+**八、数据保护**
+
+| 项 | 值 | 结果 |
+| --- | --- | --- |
+| SSE / SZSE / 合计 | **1,096 / 8,034 / 9,130** | ✅ |
+| `cal_source` / `index_publication_calendar` | **7 / 0** | ✅ |
+| `tr_index_daily_raw` / `index_daily` | **55,942 / 50,603** | ✅ |
+| `index_daily` 指纹 | `dbbd07c1…` | ✅ |
+| `H20184` 零值 | **`0.0`** | ✅ |
+| 深交所 264 份 / 原有 34 份 / **本轮 56 份 SHA** | **全部不变** | ✅ |
+| `integrity_check` / `foreign_key_check` | **ok / 0** | ✅ |
+
+**九、测试结果**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（8 个日历/审计文件） | **253 passed / 0 failed / 0 skipped / 49.40s** |
+| 全量测试 | 3399 → **3434**（**+35**）/ 1,069.45s |
+
+**十、门禁（不变）**
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**十一、新增/修改文件**
+
+- `scripts/audit_3b6_2_3_2_2_0_publication.py`（重写状态判定为三维度）
+- `tests/test_3b6_2_3_2_2_0_1_semantics.py`：**35 项**专项测试
+- `tests/test_3b6_2_3_2_2_0_publication_audit.py`（5 项旧测试同步修正语义）
+- `reports/phase3B6_2_3_2_2_0_1_publication_semantics_fix.md`
+- `reports/phase3B6_2_3_2_2_0_1_publication_semantics_audit.json`
+- `reports/phase3B6_2_3_2_2_0_publication_calendar_audit.json`（同步修正）
+- `reports/evidence/phase3B6_2_3_2_2_0_1/`（2 份 pytest 日志）
+
+**十二、边界**
+
+未建设正式发布日历、未写入 `index_publication_calendar`、
+未重新抓取证据、未修改行情数据、未降低来源真实性等级、未扩大任务范围。
+
+---
+
 ## 2026-12-01 — 阶段3B-6.2.3.2.2.0 中证指数实际发布日历官方数据源可行性审计
 
 **官方无独立发布日历；历史行情可支撑 `published`，但不能支撑 `confirmed_not_published`。
