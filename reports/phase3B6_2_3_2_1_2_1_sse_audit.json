@@ -1,0 +1,95 @@
+{
+ "phase": "3B-6.2.3.2.1.2.1",
+ "generated_at": "2026-11-30T16:59:22",
+ "baseline_head": "62272d56eef727ff4838de9e11642b6e8dfa5c03",
+ "sse": {
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "year_stats": {
+   "2024": {
+    "days": 366,
+    "open": 242,
+    "announced_closed": 34,
+    "weekend": 90,
+    "ranges": 6,
+    "singles": 12
+   },
+   "2025": {
+    "days": 365,
+    "open": 243,
+    "announced_closed": 31,
+    "weekend": 91,
+    "ranges": 5,
+    "singles": 9
+   },
+   "2026": {
+    "days": 365,
+    "open": 242,
+    "announced_closed": 37,
+    "weekend": 86,
+    "ranges": 7,
+    "singles": 11
+   }
+  },
+  "total_inserted": 1096,
+  "coverage": {
+   "market": "stock",
+   "exchange": "SSE",
+   "days": 1096,
+   "coverage_start": "2024-01-01",
+   "coverage_end": "2026-12-31",
+   "years_covered": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "years_missing": [],
+   "is_continuous": true
+  }
+ },
+ "key_dates": {
+  "2024-01-01": {
+   "is_open": 0,
+   "note": "officially_announced_closed"
+  },
+  "2024-01-02": {
+   "is_open": 1,
+   "note": "derived_open"
+  },
+  "2025-01-01": {
+   "is_open": 0,
+   "note": "officially_announced_closed"
+  },
+  "2026-01-01": {
+   "is_open": 0,
+   "note": "officially_announced_closed"
+  }
+ },
+ "table_counts": {
+  "cal_source": 7,
+  "market_calendar_day": 9130,
+  "index_publication_calendar": 0
+ },
+ "data_protection": {
+  "tr_index_daily_raw": 55942,
+  "index_daily": 50603,
+  "index_daily_fingerprint": "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6",
+  "integrity_check": "ok",
+  "foreign_key_check": 0
+ },
+ "_self_check": {
+  "three_years": true,
+  "sse_total_1096": true,
+  "2024_01_01_closed": true,
+  "2024_01_02_open": true,
+  "2025_01_01_closed": true,
+  "2026_01_01_closed": true,
+  "raw_rows_unchanged": true,
+  "index_daily_unchanged": true,
+  "integrity_ok": true,
+  "fk_zero": true
+ }
+}
