@@ -309,8 +309,43 @@ def rollback_boundary_fix(conn: sqlite3.Connection) -> dict:
     return {"rolled_back": True}
 
 
+def _run_atomic_script(conn: sqlite3.Connection, sql: str) -> None:
+    """在单一事务内执行 DDL+DML 脚本，失败整体回滚。
+
+    SQLite 支持事务性 DDL，因此 ``ALTER TABLE`` 与 ``UPDATE`` 可同事务。
+    失败时不会留下半迁移状态。
+    """
+    # DROP COLUMN 需要重建表，走临时文件；本机临时目录偶发不可写，
+    # 强制使用内存临时存储（PRAGMA 不影响持久化数据）。
+    conn.execute("PRAGMA temp_store = MEMORY")
+    conn.execute("SAVEPOINT mig_atomic")
+    try:
+        for stmt in _split_sql(sql):
+            conn.execute(stmt)
+    except Exception:
+        conn.execute("ROLLBACK TO mig_atomic")
+        conn.execute("RELEASE mig_atomic")
+        raise
+    conn.execute("RELEASE mig_atomic")
+
+
+def _split_sql(sql: str) -> list[str]:
+    """按分号切分 SQL，跳过纯注释块与空语句。"""
+    import re as _re
+    # 去掉整行注释
+    lines = [ln for ln in sql.splitlines()
+             if not ln.strip().startswith("--")]
+    body = "\n".join(lines)
+    out = []
+    for chunk in body.split(";"):
+        s = chunk.strip()
+        if s:
+            out.append(s)
+    return out
+
+
 def apply_evidence_basis_migration(conn: sqlite3.Connection) -> dict:
-    """应用 evidence_basis 迁移（幂等）。"""
+    """应用 evidence_basis 迁移（幂等 + 原子）。"""
     enable_foreign_keys(conn)
     cols = [r[1] for r in conn.execute(
         "pragma table_info(market_calendar_day)")]
@@ -318,17 +353,24 @@ def apply_evidence_basis_migration(conn: sqlite3.Connection) -> dict:
         return {"applied": False, "reason": "表不存在"}
     if "evidence_basis" in cols:
         return {"applied": False, "reason": "已迁移"}
-    conn.executescript(MIGRATION_BASIS_UP.read_text(encoding="utf-8"))
+    _run_atomic_script(conn, MIGRATION_BASIS_UP.read_text(encoding="utf-8"))
     return {"applied": True}
 
 
 def rollback_evidence_basis_migration(conn: sqlite3.Connection) -> dict:
+    """回滚 evidence_basis 迁移（幂等 + 原子）。
+
+    **只按 evidence_basis → evidence_status 映射降级，不做无条件升级。**
+    列不存在时直接返回，连续调用两次不抛异常。
+    """
     enable_foreign_keys(conn)
     cols = [r[1] for r in conn.execute(
         "pragma table_info(market_calendar_day)")]
+    if not cols:
+        return {"rolled_back": False, "reason": "表不存在"}
     if "evidence_basis" not in cols:
-        return {"rolled_back": False, "reason": "无需回滚"}
-    conn.executescript(MIGRATION_BASIS_DOWN.read_text(encoding="utf-8"))
+        return {"rolled_back": False, "reason": "无需回滚（列已不存在）"}
+    _run_atomic_script(conn, MIGRATION_BASIS_DOWN.read_text(encoding="utf-8"))
     return {"rolled_back": True}
 
 

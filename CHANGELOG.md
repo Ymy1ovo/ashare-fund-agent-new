@@ -1,5 +1,160 @@
 # 变更日志
 
+## 2026-12-01 — 阶段3B-6.2.3.2.1.2.1.2 迁移回滚语义修复与最终封板
+
+**删除无条件 `SET evidence_status='verified'`；回滚只降级，不提升证据等级。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `bf4ee97626472e4126582521ed2e4bb65dd1f8ab` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、修复前的问题**
+
+旧版 DOWN SQL：
+
+```sql
+DROP INDEX IF EXISTS idx_mcd_basis;
+UPDATE market_calendar_day SET evidence_status = 'verified';   -- 无条件
+ALTER TABLE market_calendar_day DROP COLUMN evidence_basis;
+```
+
+**缺陷**：无条件 UPDATE 会把 994 条 `derived_*`（原本 `unverified`）
+和任何 `unknown` 记录**一并升级为 `verified`**，违反证据等级不得自动提升的原则。
+
+**二、修复后的 DOWN 迁移**
+
+**映射规则（与 UP 严格对称）**：
+
+| `evidence_basis` | 回滚后 `evidence_status` |
+| --- | --- |
+| `officially_announced_closed` | **`verified`** |
+| `official_daily_verified` | **`verified`** |
+| `derived_weekend` | **`unverified`** |
+| `derived_open` | **`unverified`** |
+| `unknown` | **`unknown`** |
+
+**新 SQL 结构**：5 条带 `WHERE evidence_basis=...` 的 UPDATE 完成映射，
+**然后**才 `DROP COLUMN evidence_basis`。
+
+**修复前后对比（真实数据库）**：
+
+| 阶段 | `verified` | `unverified` | `unknown` |
+| --- | ---: | ---: | ---: |
+| **修复前 DOWN** | **9,130**（全部） | 0 | 0 |
+| **修复后 DOWN** | **8,136** | **994** | 0 |
+
+**三、Python 调用链修复**
+
+**原子性**：新增 `_run_atomic_script()`，用 `SAVEPOINT` + 逐条执行 +
+`ROLLBACK TO` 保证失败不留半迁移状态；同时设置
+`PRAGMA temp_store = MEMORY`（`DROP COLUMN` 需重建临时表，本机临时目录偶发不可写）。
+
+**幂等**：
+
+| 函数 | 重复调用 |
+| --- | --- |
+| `apply_evidence_basis_migration()` | 第二次返回 `applied=False, reason=已迁移` |
+| `rollback_evidence_basis_migration()` | 第二次返回 `rolled_back=False, reason=无需回滚` |
+
+**连续两次 DOWN / 两次 UP 均不抛异常。**
+
+**四、检查项核对（7 项）**
+
+| # | 检查项 | 结果 |
+| ---: | --- | --- |
+| 1 | UP 是否因默认值误判等级 | **否**（`DEFAULT 'unknown'` + 精确回填 + 保护条件） |
+| 2 | DOWN 是否先映射再删字段 | **是** ✅ |
+| 3 | Python 回滚与 SQL 是否一致 | **是**（同一 SQL 文件） |
+| 4 | 新库与旧库枚举是否一致 | **是**（`init_cal_layer` 自动补列） |
+| 5 | CHECK 约束是否覆盖全部合法值 | **是**（5 个值全在约束内） |
+| 6 | 是否有脚本绕过统一插入函数 | **否**（`evidence_status` 由 basis 强制推导） |
+| 7 | 是否有旧代码把 derived 当 verified 用 | **否**（1.2 首版已标记废弃） |
+
+**五、DOWN→UP 的不可逆性限制（如实记录）**
+
+**限制**：DOWN 删除 `evidence_basis` 列后，该字段信息无法从数据库结构恢复。
+
+**实际行为**：DOWN→UP 时通过 `note` 字段重新回填。
+
+| 来源 | note 含线索 | DOWN→UP 能否恢复 |
+| --- | --- | --- |
+| SSE | **是**（`note` = basis 值） | **可以**（间接恢复） |
+| SZSE | **是**（`note LIKE 'szse jybz=%'`） | **可以**（间接恢复） |
+| 其他 | **否** | **不能，落为 `unknown`** |
+
+**关键保证**：即使 note 不含线索，DOWN→UP 也**不会把 `unknown` 猜成其他值**
+——UP 所有回填语句都带 `AND evidence_basis='unknown'` 保护且需 note 精确匹配。
+
+**已用合成库验证**：`note='no_evidence'` 的记录 DOWN→UP 后仍为 `unknown`。
+
+**未通过猜测星期、交易所或日期恢复原始分类。**
+
+**未采用备份表方案的理由**：新增备份表需双写+清理策略，扩大本轮范围；
+当前 note 覆盖 100%，暂不需要。若未来 note 不再携带线索，再评估。
+
+**六、测试结果**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（6 个日历文件，含 21 项回滚测试） | **164 passed / 0 failed / 0 skipped / 34.73s** |
+| 全量测试 | 3321 → **3345**（**+24**）/ 1,053.46s |
+
+`collected 3345 items` 与 `3345 passed` 一致；两份日志来自同一最终 HEAD。
+
+**一次网络 flaky 的如实记录**：首次全量出现 `1 failed, 3343 passed, 1 skipped`，
+失败项为 `tests/test_3b6_2_3_0_official_evidence.py::test_api_name_mismatch_fails`
+（`api_name_identity_verified` 为 False）。诊断为**中证官网 API 网络抖动**：
+该测试依赖真实网络请求，本轮未修改该文件（最后修改于 `015a552`），
+单独重复运行 3 次全部通过，重跑全量后 `3345 passed / 0 failed`。
+**未加 skip、未降低断言、未删除测试。**
+
+**新增 21 项回滚测试**覆盖：五种映射、列删除、行数与各交易所计数不变、
+is_open/calendar_date/source_id/note 不被修改、DOWN→UP 不升级 unknown 与 derived、
+两次 DOWN / 两次 UP 幂等、失败不留半迁移、其他业务表不受影响、
+正式库状态正确、**静态检查 DOWN SQL 无无条件升级**。
+
+**七、数据保护**
+
+| 项 | 值 | 结果 |
+| --- | --- | --- |
+| SSE / SZSE / 合计 | **1,096 / 8,034 / 9,130** | ✅ |
+| `cal_source` / `index_publication_calendar` | **7 / 0** | ✅ |
+| `tr_index_daily_raw` / `index_daily` | **55,942 / 50,603** | ✅ |
+| `index_daily` 指纹 | `dbbd07c1…` | ✅ |
+| `H20184` 零值 | **`0.0`** | ✅ |
+| 深交所 264 份 SHA / 原有 34 份证据 SHA | **不变** | ✅ |
+| `integrity_check` / `foreign_key_check` | **ok / 0** | ✅ |
+
+**迁移实验全部在数据库副本上进行，正式库未做破坏性操作。**
+
+**八、门禁（不变）**
+
+| 门禁 | 值 |
+| --- | --- |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**九、新增文件**
+
+- `tests/test_3b6_2_3_2_1_2_1_2_migration_rollback.py`：**24 项**专项测试
+- `reports/phase3B6_2_3_2_1_2_1_2_migration_rollback_fix.md`
+- `reports/evidence/phase3B6_2_3_2_1_2_1_2/`（2 份 pytest 日志）
+
+**修改**：`migrations/phase3b6_2_3_2_1_2_1_1_evidence_basis_down.sql`（语义修复）、
+`app/fund/calendar_layer.py`（原子执行 + 幂等）。
+
+**十、边界**
+
+只处理迁移回滚语义，未重构日历系统、未修改行情数据、
+未扩大任务范围、未在正式库做破坏性实验。
+
+---
+
 ## 2026-12-01 — 阶段3B-6.2.3.2.1.2.1.1 交易日历证据状态字段语义修复
 
 **新增 `evidence_basis` 细粒度字段；推导数据不再伪装成官方逐日确认。**
