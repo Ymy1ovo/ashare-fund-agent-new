@@ -1,0 +1,333 @@
+{
+ "phase": "3B-6.2.3.4.0",
+ "generated_at": "2026-12-02T11:37:03",
+ "baseline_head": "9470bef2b14ab0ea279997dd61fdc5a9d83fb249",
+ "evidence_dir": "reports/evidence/phase3B6_2_3_4_0/",
+ "file_count": 5,
+ "files": [
+  {
+   "fund_code": "110020",
+   "kind": "current_contract",
+   "evidence_level": "L1",
+   "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/110020_contract_current.pdf",
+   "bytes": 1312189,
+   "sha256": "3337f27acec001064d453d4451ca2dea10b210be0b92dabec5c6508a26224942",
+   "document_publish_date": "2026-11-30",
+   "clause_page": 40
+  },
+  {
+   "fund_code": "161725",
+   "kind": "current_contract",
+   "evidence_level": "L2",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225693956.PDF",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161725_contract_current.pdf",
+   "bytes": 428475,
+   "sha256": "4b16be20caed7ebd5ab4b74cc9eebc4e1da5d046204db836c350e5c93d532d27",
+   "document_publish_date": "2026-11-28",
+   "clause_page": 52
+  },
+  {
+   "fund_code": "110022",
+   "kind": "current_contract",
+   "evidence_level": "L1",
+   "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/110022_contract_current.pdf",
+   "bytes": 1000796,
+   "sha256": "fe4a25f04f28903226c8106ee3d255f093efd1a4a32d27822a3695e3a8dfbc25",
+   "document_publish_date": "2026-11-30",
+   "clause_page": 48
+  },
+  {
+   "fund_code": "161005",
+   "kind": "current_contract",
+   "evidence_level": "L2",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225692994.PDF",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161005_contract_current.pdf",
+   "bytes": 1573072,
+   "sha256": "a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5",
+   "document_publish_date": "2026-11-30",
+   "clause_page": 55
+  },
+  {
+   "fund_code": "012346",
+   "kind": "current_contract",
+   "evidence_level": "L1",
+   "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260821/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/012346_contract_current.pdf",
+   "bytes": 1214530,
+   "sha256": "f9d0eeff17205d7090b25cde7d0fa16888eb05a2d1f185ca2ec0adff61400bdc",
+   "document_publish_date": "2026-08-21",
+   "clause_page": 54
+  }
+ ],
+ "search_records": [
+  {
+   "fund_code": "000051",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "110020",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    },
+    {
+     "channel": "efunds_official",
+     "ok": true,
+     "error": null,
+     "contracts": 11,
+     "prospectuses": 42
+    }
+   ],
+   "result": "obtained",
+   "not_obtained_reason": null
+  },
+  {
+   "fund_code": "161725",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": true,
+     "error": null,
+     "announcement_count": 180,
+     "contracts": 10,
+     "prospectuses": 13,
+     "amendments": 24
+    }
+   ],
+   "result": "obtained",
+   "not_obtained_reason": null
+  },
+  {
+   "fund_code": "007300",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "000478",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "000961",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "050002",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "001052",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "001548",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "110022",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    },
+    {
+     "channel": "efunds_official",
+     "ok": true,
+     "error": null,
+     "contracts": 7,
+     "prospectuses": 54
+    }
+   ],
+   "result": "obtained",
+   "not_obtained_reason": null
+  },
+  {
+   "fund_code": "161005",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": true,
+     "error": null,
+     "announcement_count": 180,
+     "contracts": 6,
+     "prospectuses": 20,
+     "amendments": 8
+    }
+   ],
+   "result": "obtained",
+   "not_obtained_reason": null
+  },
+  {
+   "fund_code": "001938",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "012346",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    },
+    {
+     "channel": "efunds_official",
+     "ok": true,
+     "error": null,
+     "contracts": 3,
+     "prospectuses": 10
+    }
+   ],
+   "result": "obtained",
+   "not_obtained_reason": null
+  },
+  {
+   "fund_code": "012344",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  },
+  {
+   "fund_code": "519066",
+   "channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "result": "not_obtained",
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**"
+  }
+ ],
+ "channels_attempted": {
+  "cninfo": "巨潮资讯网（证监会指定信息披露网站，L2）",
+  "efunds_official": "易方达基金管理有限公司官网（L1）",
+  "manager_homepages": "华夏/天弘/博时/中欧/嘉实/汇添富/建信/国联安 官网首页已连通，未提供可编程检索接口"
+ },
+ "note": "检索失败不等于官方不存在该文件；巨潮基金频道仅收录 LOF/封闭式/ETF 等场内品种"
+}

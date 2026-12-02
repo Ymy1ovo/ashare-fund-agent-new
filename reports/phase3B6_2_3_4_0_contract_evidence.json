@@ -1,0 +1,2272 @@
+{
+ "phase": "3B-6.2.3.4.0",
+ "task": "15条复合基准的官方合同证据获取与历史变更审计",
+ "generated_at": "2026-12-02T11:37:03",
+ "baseline_head": "9470bef2b14ab0ea279997dd61fdc5a9d83fb249",
+ "read_only": true,
+ "no_db_write": true,
+ "evidence_levels": {
+  "L1": "基金管理人官方网站/自有渠道原始文件",
+  "L2": "法定信息披露平台等权威转载（含巨潮资讯）",
+  "L3": "第三方平台（仅交叉核对，不得升级为L1）",
+  "L4": "无法核验材料"
+ },
+ "funds": [
+  {
+   "fund_code": "000051",
+   "fund_name": "华夏沪深300ETF联接",
+   "fund_full_name": "华夏沪深300交易型开放式指数证券投资基金联接基金",
+   "fund_company": "华夏基金管理有限公司",
+   "composite_id": 16,
+   "benchmark_raw_text_db": "沪深300指数收益率×95%＋1%（指年收益率，评价时应按期间折算）",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：fixed_rate(fixed_rate)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 16,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000300",
+      "component_label": "沪深300",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "fixed_rate",
+      "index_code": null,
+      "component_label": "fixed_rate",
+      "weight": 0.01,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "固定年化收益率成分：**不是资产权重**，评价时须按期间折算，不能与指数权重相加为 1",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "固定年化收益率被记为 weight=0.0100，这是期间折算的收益加项而非资产权重",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 0.96,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2009-07-10"
+  },
+  {
+   "fund_code": "110020",
+   "fund_name": "易方达沪深300ETF联接",
+   "fund_full_name": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金",
+   "fund_company": "易方达基金管理有限公司",
+   "composite_id": 17,
+   "benchmark_raw_text_db": "沪深300指数收益率×95%+活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    },
+    {
+     "channel": "efunds_official",
+     "ok": true,
+     "error": null,
+     "contracts": 11,
+     "prospectuses": 42
+    }
+   ],
+   "current_contract": {
+    "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+    "date": "2026-11-30",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+    "evidence_level": "L1",
+    "publisher": "易方达基金管理有限公司官网",
+    "archive": {
+     "tag": "110020_contract_current",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "bytes": 1312189,
+     "sha256": "3337f27acec001064d453d4451ca2dea10b210be0b92dabec5c6508a26224942",
+     "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/110020_contract_current.pdf",
+     "saved_at": "2026-12-02T11:36:18",
+     "magic": "%PDF-1.5",
+     "download_ok": true
+    },
+    "clause_page": 40,
+    "clause_text": "(六)业绩比较基准沪深 300 指数收益率×95%+活期存款利率(税后)×5%。"
+   },
+   "current_prospectus": {
+    "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金更新的招募说明书",
+    "date": "2026-11-30",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E6%9B%B4%E6%96%B0%E7%9A%84%E6%8B%9B%E5%8B%9F%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf",
+    "evidence_level": "L1",
+    "publisher": "易方达基金管理有限公司官网"
+   },
+   "history_contracts": [
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2025-03-19",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20250319/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2024-12-12",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20241212/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2021-03-30",
+     "url": "https://cdn.efunds.com.cn/owch/data/notice/20210330/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2020-10-14",
+     "url": "https://cdn.efunds.com.cn/owch/data/notice/20201014/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2019-12-31",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20191231/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2019-05-24",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20190523/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2019-04-24",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20190423/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2018-03-22",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20180321/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2015-01-31",
+     "url": "https://cdn.efunds.com.cn/owch/data/2015/01/20150130193854_0_b.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金基金合同",
+     "date": "2013-09-18",
+     "url": "https://cdn.efunds.com.cn/owch/data/2013/09/20130918104247_0_3.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    }
+   ],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "normalized_match",
+    "reason": "百分数完全一致且库内文本是合同原文的子串，仅标点/空格/乘号写法不同，语义相同",
+    "can_upgrade": true
+   },
+   "components": {
+    "composite_id": 17,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000300",
+      "component_label": "沪深300",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": "2026-11-30",
+   "announcement_date": "2026-11-30",
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L1",
+   "contract_verified": true,
+   "not_obtained_reason": null,
+   "evidence_level_basis": "由当前合同文件的来源渠道决定（巨潮=L2 权威转载，管理人官网=L1 原始）；不因文件名相同或另有多版本而升级",
+   "l1_document_count": 11,
+   "l2_document_count": 0,
+   "contract_file": {
+    "tag": "110020_contract_current",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B2%AA%E6%B7%B1300%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%8F%91%E8%B5%B7%E5%BC%8F%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E8%81%94%E6%8E%A5%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+    "bytes": 1312189,
+    "sha256": "3337f27acec001064d453d4451ca2dea10b210be0b92dabec5c6508a26224942",
+    "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/110020_contract_current.pdf",
+    "saved_at": "2026-12-02T11:36:18",
+    "magic": "%PDF-1.5",
+    "download_ok": true
+   },
+   "clause_extraction": {
+    "page": 40,
+    "clause_text": "(六)业绩比较基准沪深 300 指数收益率×95%+活期存款利率(税后)×5%。",
+    "marker_line": "(六)业绩比较基准",
+    "ok": true
+   },
+   "established_date": "2009-08-26"
+  },
+  {
+   "fund_code": "161725",
+   "fund_name": "招商中证白酒指数(LOF)",
+   "fund_full_name": "招商中证白酒指数证券投资基金",
+   "fund_company": "招商基金管理有限公司",
+   "composite_id": 18,
+   "benchmark_raw_text_db": "中证白酒指数收益率×95%+活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": true,
+     "error": null,
+     "announcement_count": 180,
+     "contracts": 10,
+     "prospectuses": 13,
+     "amendments": 24
+    }
+   ],
+   "current_contract": {
+    "title": "招商中证白酒指数证券投资基金基金合同（2026年11月30日修订）",
+    "date": "2026-11-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225693956.PDF",
+    "evidence_level": "L2",
+    "publisher": "巨潮资讯网（证监会指定信息披露网站）",
+    "archive": {
+     "tag": "161725_contract_current",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225693956.PDF",
+     "bytes": 428475,
+     "sha256": "4b16be20caed7ebd5ab4b74cc9eebc4e1da5d046204db836c350e5c93d532d27",
+     "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161725_contract_current.pdf",
+     "saved_at": "2026-12-02T11:36:26",
+     "magic": "%PDF-1.7",
+     "download_ok": true
+    },
+    "clause_page": 52,
+    "clause_text": "中证白酒指数收益率×95％＋金融机构人民币活期存款基准利率（税后）×5%"
+   },
+   "current_prospectus": {
+    "title": "招商中证白酒指数证券投资基金更新的招募说明书（二零二六年第二号）",
+    "date": "2026-11-30",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225694348.PDF",
+    "evidence_level": "L2",
+    "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+   },
+   "history_contracts": [
+    {
+     "title": "招商基金管理有限公司关于旗下部分基金增加T类基金份额并修订基金合同等法律文件的公告",
+     "date": "2026-11-28",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225693955.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商中证白酒指数证券投资基金基金合同（2025年3月21日修订）",
+     "date": "2025-03-20",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222843411.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于招商基金管理有限公司旗下部分指数基金指数使用费调整为基金管理人承担并修订基金合同的公告",
+     "date": "2025-03-20",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222843409.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商中证白酒指数证券投资基金基金合同（2023年7月10日修订）",
+     "date": "2023-07-10",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217255852.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "基金合同（修订后）",
+     "date": "2021-05-18",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-05-18/1209995127.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "基金合同（修订后）",
+     "date": "2021-03-31",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-03-31/1209487154.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于修订旗下部分公募基金基金合同的公告",
+     "date": "2021-03-31",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-03-31/1209487153.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "基金合同（修订后）",
+     "date": "2021-02-09",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-02-09/1209258159.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于修订基金合同的公告",
+     "date": "2021-02-09",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-02-09/1209258158.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    }
+   ],
+   "amendments": [
+    {
+     "title": "招商中证白酒指数证券投资基金托管协议（2026年11月30日修订）",
+     "date": "2026-11-28",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225693957.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-12-31",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-12-31/1224911222.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-11-27",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-11-27/1224829228.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-09-24",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-09-24/1224677658.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-08-26",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-08-26/1224569723.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-08-23",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-08-23/1224560593.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-06-27",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-06-27/1223999624.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-06-19",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-06-19/1223911440.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-05-30",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-05-30/1223719260.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2025-05-20",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-05-20/1223589363.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商中证白酒指数证券投资基金托管协议（2025年3月21日修订）",
+     "date": "2025-03-20",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222843410.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2023-12-30",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-12-30/1218771629.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2023-09-28",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-09-28/1217971242.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2023-08-30",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-08-30/1217699572.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于调低旗下部分基金费率并修订基金合同的公告",
+     "date": "2023-07-10",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217255853.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商中证白酒指数证券投资基金托管协议（2023年7月10日修订）",
+     "date": "2023-07-10",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217255851.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2023-06-22",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-06-22/1217119042.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2022-07-30",
+     "url": "https://static.cninfo.com.cn/finalpage/2022-07-30/1214176379.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "招商基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2021-09-25",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-09-25/1211146518.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于高级管理人员变更的公告",
+     "date": "2021-06-05",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-06-05/1210167797.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "托管协议（修订后）",
+     "date": "2021-05-18",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-05-18/1209995128.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于高级管理人员变更的公告",
+     "date": "2021-03-06",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-03-06/1209346583.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "托管协议（修订后）",
+     "date": "2021-02-09",
+     "url": "https://static.cninfo.com.cn/finalpage/2021-02-09/1209258160.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于转型后基金名称变更的公告",
+     "date": "2020-12-31",
+     "url": "https://static.cninfo.com.cn/finalpage/2020-12-31/1209021610.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    }
+   ],
+   "benchmark_text_comparison": {
+    "result": "semantic_difference",
+    "reason": "百分数一致但成分名称或表述不同，需人工复核",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 18,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "399997",
+      "component_label": "中证白酒",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": "2026-11-28",
+   "announcement_date": "2026-11-28",
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L2",
+   "contract_verified": true,
+   "not_obtained_reason": null,
+   "evidence_level_basis": "由当前合同文件的来源渠道决定（巨潮=L2 权威转载，管理人官网=L1 原始）；不因文件名相同或另有多版本而升级",
+   "l1_document_count": 0,
+   "l2_document_count": 10,
+   "contract_file": {
+    "tag": "161725_contract_current",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225693956.PDF",
+    "bytes": 428475,
+    "sha256": "4b16be20caed7ebd5ab4b74cc9eebc4e1da5d046204db836c350e5c93d532d27",
+    "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161725_contract_current.pdf",
+    "saved_at": "2026-12-02T11:36:26",
+    "magic": "%PDF-1.7",
+    "download_ok": true
+   },
+   "clause_extraction": {
+    "page": 52,
+    "clause_text": "中证白酒指数收益率×95％＋金融机构人民币活期存款基准利率（税后）×5%",
+    "marker_line": "2、业绩比较基准",
+    "ok": true
+   },
+   "established_date": "2015-05-27"
+  },
+  {
+   "fund_code": "007300",
+   "fund_name": "国联安中证半导体ETF联接",
+   "fund_full_name": "国联安中证全指半导体产品与设备交易型开放式指数证券投资基金联接基金",
+   "fund_company": "国联安基金管理有限公司",
+   "composite_id": 19,
+   "benchmark_raw_text_db": "中证全指半导体产品与设备指数收益率×95%+银行活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 19,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "H30184",
+      "component_label": "中证全指半导体",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2019-06-26"
+  },
+  {
+   "fund_code": "000478",
+   "fund_name": "建信中证500指数增强",
+   "fund_full_name": "建信中证500指数增强型证券投资基金",
+   "fund_company": "建信基金管理有限责任公司",
+   "composite_id": 20,
+   "benchmark_raw_text_db": "中证500指数收益率×95%+银行活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 20,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000905",
+      "component_label": "中证500",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2014-01-27"
+  },
+  {
+   "fund_code": "000961",
+   "fund_name": "天弘沪深300ETF联接",
+   "fund_full_name": "天弘沪深300交易型开放式指数证券投资基金联接基金",
+   "fund_company": "天弘基金管理有限公司",
+   "composite_id": 21,
+   "benchmark_raw_text_db": "沪深300指数收益率×95%+银行活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 21,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000300",
+      "component_label": "沪深300",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2015-01-20"
+  },
+  {
+   "fund_code": "050002",
+   "fund_name": "博时裕富沪深300指数",
+   "fund_full_name": "博时裕富沪深300指数证券投资基金",
+   "fund_company": "博时基金管理有限公司",
+   "composite_id": 22,
+   "benchmark_raw_text_db": "沪深300指数收益率×95%+银行活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 22,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000300",
+      "component_label": "沪深300",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2003-08-26"
+  },
+  {
+   "fund_code": "001052",
+   "fund_name": "华夏中证500ETF联接",
+   "fund_full_name": "华夏中证500交易型开放式指数证券投资基金联接基金",
+   "fund_company": "华夏基金管理有限公司",
+   "composite_id": 23,
+   "benchmark_raw_text_db": "中证500指数收益率×95%+银行活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 23,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000905",
+      "component_label": "中证500",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2015-05-05"
+  },
+  {
+   "fund_code": "001548",
+   "fund_name": "天弘上证50ETF联接",
+   "fund_full_name": "天弘上证50交易型开放式指数证券投资基金联接基金",
+   "fund_company": "天弘基金管理有限公司",
+   "composite_id": 24,
+   "benchmark_raw_text_db": "上证50指数收益率×95%+银行活期存款利率(税后)×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 24,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000016",
+      "component_label": "上证50",
+      "weight": 0.95,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2015-07-16"
+  },
+  {
+   "fund_code": "110022",
+   "fund_name": "易方达消费行业股票",
+   "fund_full_name": "易方达消费行业股票型证券投资基金",
+   "fund_company": "易方达基金管理有限公司",
+   "composite_id": 25,
+   "benchmark_raw_text_db": "中证内地消费主题指数收益率×85%+中债总指数收益率×15%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：中债总(bond_index)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    },
+    {
+     "channel": "efunds_official",
+     "ok": true,
+     "error": null,
+     "contracts": 7,
+     "prospectuses": 54
+    }
+   ],
+   "current_contract": {
+    "title": "易方达消费行业股票型证券投资基金基金合同",
+    "date": "2026-11-30",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+    "evidence_level": "L1",
+    "publisher": "易方达基金管理有限公司官网",
+    "archive": {
+     "tag": "110022_contract_current",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "bytes": 1000796,
+     "sha256": "fe4a25f04f28903226c8106ee3d255f093efd1a4a32d27822a3695e3a8dfbc25",
+     "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/110022_contract_current.pdf",
+     "saved_at": "2026-12-02T11:36:35",
+     "magic": "%PDF-1.5",
+     "download_ok": true
+    },
+    "clause_page": 48,
+    "clause_text": "（五）业绩比较基准中证内地消费主题指数收益率×85%+中债总指数收益率×15%"
+   },
+   "current_prospectus": {
+    "title": "易方达消费行业股票型证券投资基金更新的招募说明书",
+    "date": "2026-11-30",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E6%9B%B4%E6%96%B0%E7%9A%84%E6%8B%9B%E5%8B%9F%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf",
+    "evidence_level": "L1",
+    "publisher": "易方达基金管理有限公司官网"
+   },
+   "history_contracts": [
+    {
+     "title": "易方达消费行业股票型证券投资基金基金合同",
+     "date": "2023-07-08",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20230708/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达消费行业股票型证券投资基金基金合同",
+     "date": "2020-10-15",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20201015/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达消费行业股票型证券投资基金基金合同",
+     "date": "2020-07-11",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20200711/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达消费行业股票型证券投资基金基金合同",
+     "date": "2019-12-31",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20191231/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达消费行业股票型证券投资基金基金合同",
+     "date": "2018-03-22",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20180321/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达消费行业股票型证券投资基金基金合同",
+     "date": "2010-07-20",
+     "url": "https://cdn.efunds.com.cn/owch/data/2010/11/20101116141348_0_hetong.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    }
+   ],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "normalized_match",
+    "reason": "百分数完全一致且库内文本是合同原文的子串，仅标点/空格/乘号写法不同，语义相同",
+    "can_upgrade": true
+   },
+   "components": {
+    "composite_id": 25,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000942",
+      "component_label": "中证内地消费主题",
+      "weight": 0.85,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "bond_index",
+      "index_code": null,
+      "component_label": "中债总",
+      "weight": 0.15,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "债券指数成分：须区分净价/全价/财富指数口径，不得混用；且不得因名称相似自行认定代码",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "指数成分未映射到官方代码",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": "2026-11-30",
+   "announcement_date": "2026-11-30",
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L1",
+   "contract_verified": true,
+   "not_obtained_reason": null,
+   "evidence_level_basis": "由当前合同文件的来源渠道决定（巨潮=L2 权威转载，管理人官网=L1 原始）；不因文件名相同或另有多版本而升级",
+   "l1_document_count": 7,
+   "l2_document_count": 0,
+   "contract_file": {
+    "tag": "110022_contract_current",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20261130/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B6%88%E8%B4%B9%E8%A1%8C%E4%B8%9A%E8%82%A1%E7%A5%A8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+    "bytes": 1000796,
+    "sha256": "fe4a25f04f28903226c8106ee3d255f093efd1a4a32d27822a3695e3a8dfbc25",
+    "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/110022_contract_current.pdf",
+    "saved_at": "2026-12-02T11:36:35",
+    "magic": "%PDF-1.5",
+    "download_ok": true
+   },
+   "clause_extraction": {
+    "page": 48,
+    "clause_text": "（五）业绩比较基准中证内地消费主题指数收益率×85%+中债总指数收益率×15%",
+    "marker_line": "（五）业绩比较基准",
+    "ok": true
+   },
+   "established_date": "2010-08-20"
+  },
+  {
+   "fund_code": "161005",
+   "fund_name": "富国天惠成长混合(LOF)",
+   "fund_full_name": "富国天惠精选成长混合型证券投资基金(LOF)",
+   "fund_company": "富国基金管理有限公司",
+   "composite_id": 26,
+   "benchmark_raw_text_db": "沪深300指数收益率×70%+中债综合全价指数收益率×25%+同业存款利率×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "2 个成分无可用收益序列：中债综合全价(bond_index), cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": true,
+     "error": null,
+     "announcement_count": 180,
+     "contracts": 6,
+     "prospectuses": 20,
+     "amendments": 8
+    }
+   ],
+   "current_contract": {
+    "title": "富国天惠精选成长混合型证券投资基金（LOF）基金合同",
+    "date": "2026-11-30",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225692994.PDF",
+    "evidence_level": "L2",
+    "publisher": "巨潮资讯网（证监会指定信息披露网站）",
+    "archive": {
+     "tag": "161005_contract_current",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225692994.PDF",
+     "bytes": 1573072,
+     "sha256": "a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5",
+     "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161005_contract_current.pdf",
+     "saved_at": "2026-12-02T11:36:43",
+     "magic": "%PDF-1.7",
+     "download_ok": true
+    },
+    "clause_page": 55,
+    "clause_text": "沪深300 指数收益率*90%+中债-国债总全价（1-3 年）指数收益率*5%+同业存款利率*5%"
+   },
+   "current_prospectus": {
+    "title": "富国天惠精选成长混合型证券投资基金（LOF）招募说明书（更新）(2026年第2号)",
+    "date": "2026-11-30",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225692996.PDF",
+    "evidence_level": "L2",
+    "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+   },
+   "history_contracts": [
+    {
+     "title": "富国天惠精选成长混合型证券投资基金（LOF）基金合同",
+     "date": "2026-10-31",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225650213.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于旗下部分基金调整业绩比较基准并修订基金合同等法律文件的公告",
+     "date": "2026-10-31",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225650168.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国天惠精选成长混合型证券投资基金（LOF）基金合同",
+     "date": "2024-11-18",
+     "url": "https://static.cninfo.com.cn/finalpage/2024-11-18/1221741886.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国天惠精选成长混合型证券投资基金（LOF）基金合同",
+     "date": "2023-07-10",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217247977.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于根据《公开募集证券投资基金信息披露管理办法》修订旗下公募基金基金合同的公告",
+     "date": "2020-01-20",
+     "url": "https://static.cninfo.com.cn/finalpage/2020-01-20/1207264825.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    }
+   ],
+   "amendments": [
+    {
+     "title": "富国基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2026-08-08",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-08-08/1225465055.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2026-06-27",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-06-27/1225392177.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于公司主要股东变更的公告",
+     "date": "2025-03-18",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-03-18/1222821421.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于变更主要股东事项获得中国证券监督管理委员会批复的公告",
+     "date": "2025-01-21",
+     "url": "https://static.cninfo.com.cn/finalpage/2025-01-21/1222380226.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于富国天惠精选成长混合型证券投资基金（LOF）增加D类基金份额并相应修订基金合同及托管协议的公告",
+     "date": "2024-11-18",
+     "url": "https://static.cninfo.com.cn/finalpage/2024-11-18/1221741889.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于高级管理人员变更的公告",
+     "date": "2023-11-23",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-11-23/1218409009.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "富国基金管理有限公司关于调低旗下部分基金费率并修订基金合同等事项的公告",
+     "date": "2023-07-10",
+     "url": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217247946.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    },
+    {
+     "title": "关于旗下由中国工商银行股份有限公司托管的部分基金投资范围增加存托凭证、增加C类基金份额并相应修订基金合同及托管协议的公告",
+     "date": "2020-12-26",
+     "url": "https://static.cninfo.com.cn/finalpage/2020-12-26/1208996683.PDF",
+     "evidence_level": "L2",
+     "publisher": "巨潮资讯网（证监会指定信息披露网站）"
+    }
+   ],
+   "benchmark_text_comparison": {
+    "result": "semantic_difference",
+    "reason": "百分数（权重/利率）不一致：库内=['25%', '5%', '70%'] 合同=['5%', '90%']，属实质语义差异，不得降级为格式差异",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 26,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000300",
+      "component_label": "沪深300",
+      "weight": 0.7,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "bond_index",
+      "index_code": null,
+      "component_label": "中债综合全价",
+      "weight": 0.25,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "债券指数成分：须区分净价/全价/财富指数口径，不得混用；且不得因名称相似自行认定代码",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "指数成分未映射到官方代码",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 3,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": "2026-11-30",
+   "announcement_date": "2026-11-30",
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L2",
+   "contract_verified": true,
+   "not_obtained_reason": null,
+   "evidence_level_basis": "由当前合同文件的来源渠道决定（巨潮=L2 权威转载，管理人官网=L1 原始）；不因文件名相同或另有多版本而升级",
+   "l1_document_count": 0,
+   "l2_document_count": 6,
+   "contract_file": {
+    "tag": "161005_contract_current",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225692994.PDF",
+    "bytes": 1573072,
+    "sha256": "a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5",
+    "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161005_contract_current.pdf",
+    "saved_at": "2026-12-02T11:36:43",
+    "magic": "%PDF-1.7",
+    "download_ok": true
+   },
+   "clause_extraction": {
+    "page": 55,
+    "clause_text": "沪深300 指数收益率*90%+中债-国债总全价（1-3 年）指数收益率*5%+同业存款利率*5%",
+    "marker_line": "十一、业绩比较基准",
+    "ok": true
+   },
+   "established_date": "2005-11-16"
+  },
+  {
+   "fund_code": "001938",
+   "fund_name": "中欧时代先锋",
+   "fund_full_name": "中欧时代先锋股票型发起式证券投资基金",
+   "fund_company": "中欧基金管理公司",
+   "composite_id": 27,
+   "benchmark_raw_text_db": "中证500指数收益率×90%+中证综合债券指数收益率×10%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：中证综合债券(bond_index)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 27,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000905",
+      "component_label": "中证500",
+      "weight": 0.9,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "bond_index",
+      "index_code": null,
+      "component_label": "中证综合债券",
+      "weight": 0.1,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "债券指数成分：须区分净价/全价/财富指数口径，不得混用；且不得因名称相似自行认定代码",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "指数成分未映射到官方代码",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 2,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2015-11-03"
+  },
+  {
+   "fund_code": "012346",
+   "fund_name": "易方达港股通成长混合",
+   "fund_full_name": "易方达港股通成长混合型证券投资基金",
+   "fund_company": "易方达基金管理有限公司",
+   "composite_id": 28,
+   "benchmark_raw_text_db": "中证港股通综合指数(人民币)收益率×75%+中证500指数收益率×10%+中债-总全价(总值)指数收益率×15%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：中债-总全价(bond_index)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    },
+    {
+     "channel": "efunds_official",
+     "ok": true,
+     "error": null,
+     "contracts": 3,
+     "prospectuses": 10
+    }
+   ],
+   "current_contract": {
+    "title": "易方达港股通成长混合型证券投资基金基金合同",
+    "date": "2026-08-21",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260821/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+    "evidence_level": "L1",
+    "publisher": "易方达基金管理有限公司官网",
+    "archive": {
+     "tag": "012346_contract_current",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260821/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "bytes": 1214530,
+     "sha256": "f9d0eeff17205d7090b25cde7d0fa16888eb05a2d1f185ca2ec0adff61400bdc",
+     "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/012346_contract_current.pdf",
+     "saved_at": "2026-12-02T11:36:51",
+     "magic": "%PDF-1.5",
+     "download_ok": true
+    },
+    "clause_page": 54,
+    "clause_text": "中证港股通综合指数（人民币）收益率×75%+中证500 指数收益率×10%+中债-总全价（总值）指数收益率×15%"
+   },
+   "current_prospectus": {
+    "title": "易方达港股通成长混合型证券投资基金更新的招募说明书",
+    "date": "2026-09-28",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260928/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E6%9B%B4%E6%96%B0%E7%9A%84%E6%8B%9B%E5%8B%9F%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf",
+    "evidence_level": "L1",
+    "publisher": "易方达基金管理有限公司官网"
+   },
+   "history_contracts": [
+    {
+     "title": "易方达港股通成长混合型证券投资基金基金合同",
+     "date": "2023-07-08",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20230708/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    },
+    {
+     "title": "易方达港股通成长混合型证券投资基金基金合同",
+     "date": "2021-07-22",
+     "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20210722/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+     "evidence_level": "L1",
+     "publisher": "易方达基金管理有限公司官网"
+    }
+   ],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "normalized_match",
+    "reason": "仅全半角/空格/标点差异，归一化后一致；语义相同",
+    "can_upgrade": true
+   },
+   "components": {
+    "composite_id": 28,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "930930",
+      "component_label": "中证港股通综合",
+      "weight": 0.75,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "index",
+      "index_code": "000905",
+      "component_label": "中证500",
+      "weight": 0.1,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "bond_index",
+      "index_code": null,
+      "component_label": "中债-总全价",
+      "weight": 0.15,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "债券指数成分：须区分净价/全价/财富指数口径，不得混用；且不得因名称相似自行认定代码",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "指数成分未映射到官方代码",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 3,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": "2026-08-21",
+   "announcement_date": "2026-08-21",
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L1",
+   "contract_verified": true,
+   "not_obtained_reason": null,
+   "evidence_level_basis": "由当前合同文件的来源渠道决定（巨潮=L2 权威转载，管理人官网=L1 原始）；不因文件名相同或另有多版本而升级",
+   "l1_document_count": 3,
+   "l2_document_count": 0,
+   "contract_file": {
+    "tag": "012346_contract_current",
+    "url": "https://cdn.efunds.com.cn/owch/data/bulletin/20260821/%E6%98%93%E6%96%B9%E8%BE%BE%E6%B8%AF%E8%82%A1%E9%80%9A%E6%88%90%E9%95%BF%E6%B7%B7%E5%90%88%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E5%90%88%E5%90%8C.pdf",
+    "bytes": 1214530,
+    "sha256": "f9d0eeff17205d7090b25cde7d0fa16888eb05a2d1f185ca2ec0adff61400bdc",
+    "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/012346_contract_current.pdf",
+    "saved_at": "2026-12-02T11:36:51",
+    "magic": "%PDF-1.5",
+    "download_ok": true
+   },
+   "clause_extraction": {
+    "page": 54,
+    "clause_text": "中证港股通综合指数（人民币）收益率×75%+中证500 指数收益率×10%+中债-总全价（总值）指数收益率×15%",
+    "marker_line": "五、业绩比较基准",
+    "ok": true
+   },
+   "established_date": "2021-08-31"
+  },
+  {
+   "fund_code": "012344",
+   "fund_name": "嘉实领先优势混合",
+   "fund_full_name": "嘉实领先优势混合型证券投资基金",
+   "fund_company": "嘉实基金管理有限公司",
+   "composite_id": 29,
+   "benchmark_raw_text_db": "沪深300指数收益率×60%+恒生指数收益率（人民币计价）×30%+中债综合财富指数收益率×10%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个指数成分未映射到代码：恒生指数；2 个成分无可用收益序列：恒生指数(index), 中债综合财富(bond_index)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 29,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000300",
+      "component_label": "沪深300",
+      "weight": 0.6,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "index",
+      "index_code": null,
+      "component_label": "恒生指数",
+      "weight": 0.3,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "指数成分未映射到官方代码",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "bond_index",
+      "index_code": null,
+      "component_label": "中债综合财富",
+      "weight": 0.1,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "债券指数成分：须区分净价/全价/财富指数口径，不得混用；且不得因名称相似自行认定代码",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "指数成分未映射到官方代码",
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 3,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2021-06-09"
+  },
+  {
+   "fund_code": "519066",
+   "fund_name": "汇添富蓝筹稳健混合",
+   "fund_full_name": "汇添富蓝筹稳健灵活配置混合型证券投资基金",
+   "fund_company": "汇添富基金公司",
+   "composite_id": 30,
+   "benchmark_raw_text_db": "中证800指数收益率×70%+上证国债指数收益率×25%+活期存款基准利率×5%",
+   "db_evidence_source": "platform",
+   "db_is_complete": false,
+   "db_is_reproducible": false,
+   "db_missing_reason": "1 个成分无可用收益序列：cash(cash)",
+   "searched_channels": [
+    {
+     "channel": "cninfo",
+     "ok": false,
+     "error": "巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；该基金为场外品种，未取得 orgId，无法按基金检索",
+     "announcement_count": 0,
+     "contracts": 0,
+     "prospectuses": 0,
+     "amendments": 0
+    }
+   ],
+   "current_contract": null,
+   "current_prospectus": null,
+   "history_contracts": [],
+   "amendments": [],
+   "benchmark_text_comparison": {
+    "result": "unverified",
+    "reason": "未取得含业绩比较基准条款的官方原始文件",
+    "can_upgrade": false
+   },
+   "components": {
+    "composite_id": 30,
+    "components": [
+     {
+      "component_type": "index",
+      "index_code": "000906",
+      "component_label": "中证800",
+      "weight": 0.7,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "index",
+      "index_code": "000012",
+      "component_label": "上证国债",
+      "weight": 0.25,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": true,
+      "rule": "股票指数成分：须确认官方指数代码与名称，不得仅凭名称相似认定",
+      "index_code_confirmed": true,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     },
+     {
+      "component_type": "cash",
+      "index_code": null,
+      "component_label": "cash",
+      "weight": 0.05,
+      "weight_evidence": "来自库内 benchmark 文字中的百分比",
+      "weight_effective_from": null,
+      "weight_effective_to": null,
+      "data_available": false,
+      "rule": "现金/存款利率成分：须区分活期存款利率(税后)、银行活期存款利率(税后)、活期存款基准利率、同业存款利率，四者不得混用",
+      "index_code_confirmed": false,
+      "weight_official_evidence": false,
+      "historical_weight_evidence": false,
+      "issues": [
+       "该成分无可用收益序列",
+       "权重生效起始日缺失（unknown）",
+       "权重生效结束日缺失（对当前版本为至今）",
+       "权重证据仅来自库内文本，非官方合同原文"
+      ]
+     }
+    ],
+    "component_count": 3,
+    "weight_sum": 1.0,
+    "weight_sum_note": "权重合计仅反映库内文本数值之和；含 fixed_rate/cash 时**不能**据此判定资产权重完整性",
+    "all_codes_confirmed": false,
+    "all_weights_official": false,
+    "all_historical_weights_known": false
+   },
+   "document_publish_date": null,
+   "announcement_date": null,
+   "effective_date": null,
+   "date_fields_note": "document_publish_date / announcement_date / effective_date 严格分列；公告日不等于生效日",
+   "evidence_evidence_level": "L4",
+   "contract_verified": false,
+   "not_obtained_reason": "巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，该基金为场外品种未在巨潮收录；管理人官网未提供可编程检索接口（本轮已尝试直连首页）。已检索渠道见 searched_channels，**不等于官方不存在该文件**",
+   "l1_document_count": 0,
+   "l2_document_count": 0,
+   "contract_file": null,
+   "clause_extraction": {
+    "ok": false,
+    "error": "无当前合同文件"
+   },
+   "established_date": "2008-07-08"
+  }
+ ],
+ "summary": {
+  "total_funds": 15,
+  "current_contract_obtained": 5,
+  "current_prospectus_obtained": 5,
+  "history_contract_versions_obtained": 5,
+  "benchmark_change_announcements_found": 2,
+  "benchmark_text_exact_match": 0,
+  "benchmark_text_normalized_match": 3,
+  "benchmark_text_semantic_difference": 2,
+  "benchmark_text_historical_version_difference": 0,
+  "benchmark_text_unverified": 10,
+  "all_current_components_verified": 0,
+  "all_current_weights_verified": 0,
+  "historical_weights_and_periods_verified": 0,
+  "still_not_reproducible": 15,
+  "evidence_level_distribution": {
+   "L1": 3,
+   "L2": 2,
+   "L3": 0,
+   "L4": 10
+  },
+  "contract_verified_count": 5,
+  "not_obtained_count": 10,
+  "no_upgrade_note": "本轮仅建设证据。即使取得合同也不自动升级基准可用性；可复现仍需同时满足成分识别、官方权重、口径确认、历史数据可用、公式规则明确、历史权重区间可追溯、历史时点可用性有证据"
+ },
+ "gates": {
+  "benchmark_fully_reproducible": false,
+  "ready_for_backtest": false,
+  "ready_for_formal_ranking": false,
+  "ready_for_3b6_2_3_1_series_build": false,
+  "ready_for_research_analysis": true,
+  "note": "本轮只建设合同证据，不开放回测/正式排名/超额收益评价"
+ },
+ "data_protection": {
+  "before": {
+   "benchmark_composite": 15,
+   "benchmark_composite_component": 34,
+   "fund_master": 120,
+   "index_daily": 50603,
+   "tr_index_daily_raw": 55942,
+   "market_calendar_day": 9130,
+   "index_publication_calendar": 0,
+   "integrity_check": "ok",
+   "foreign_key_check": 0,
+   "benchmark_composite_fingerprint": "ef9858d621a3bb926d1db9c9c0df32771df226b1073c39c50f1185579f0ef821"
+  },
+  "after": {
+   "benchmark_composite": 15,
+   "benchmark_composite_component": 34,
+   "fund_master": 120,
+   "index_daily": 50603,
+   "tr_index_daily_raw": 55942,
+   "market_calendar_day": 9130,
+   "index_publication_calendar": 0,
+   "integrity_check": "ok",
+   "foreign_key_check": 0,
+   "benchmark_composite_fingerprint": "ef9858d621a3bb926d1db9c9c0df32771df226b1073c39c50f1185579f0ef821"
+  },
+  "unchanged": true
+ }
+}
