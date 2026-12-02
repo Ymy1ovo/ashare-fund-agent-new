@@ -1,7 +1,7 @@
 {
  "phase": "3B-6.2.3.3",
- "generated_at": "2026-12-02T09:32:30",
- "baseline_head": "2b157f7717b90fcde4645ca98907b516526f3746",
+ "generated_at": "2026-12-02T10:28:14",
+ "baseline_head": "6e97e5ef43ac9aae96f4f25c140851bc323d3e67",
  "evidence_dir": "reports/evidence/phase3B6_2_3_2_2_0",
  "no_refetch": true,
  "no_refetch_note": "本轮为研究与审计任务，复用 3B-6.2.3.2.2.0 已保存的 56 份官方原始响应，未发起任何网络请求",

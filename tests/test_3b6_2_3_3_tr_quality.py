@@ -26,7 +26,7 @@ MATRIX_JSON = REPORTS / "phase3B6_2_3_3_candidate_matrix.json"
 EVID_MANIFEST = REPORTS / "phase3B6_2_3_3_evidence_manifest.json"
 DB = ROOT / "data" / "fund_agent.db"
 
-BASELINE_HEAD = "2b157f7717b90fcde4645ca98907b516526f3746"
+BASELINE_HEAD = "6e97e5ef43ac9aae96f4f25c140851bc323d3e67"
 EXPECTED_FINGERPRINT = (
     "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6")
 
@@ -222,23 +222,32 @@ def test_h20184_zero_value_kept_in_database():
 
 
 def test_zero_close_blocks_return():
+    """零值当日阻断，且零值不作为次日有效前值（锚点重置）。"""
     rows = [{"tradeDate": "20240102", "close": 1.0},
             {"tradeDate": "20240103", "close": 0.0},
-            {"tradeDate": "20240104", "close": 1.2}]
+            {"tradeDate": "20240104", "close": 1.2},
+            {"tradeDate": "20240105", "close": 1.3}]
     r = q.compute_returns(rows, "X", "gross_total_return")
     dates = {x["date"] for x in r["returns"]}
     assert "20240103" not in dates, "零值不得参与收益率计算"
     assert "20240104" not in dates, "零值次日收益率必须阻断"
     assert r["block_reason_counts"].get("invalid_current_value", 0) >= 1
-    assert r["block_reason_counts"].get("invalid_previous_value", 0) >= 1
+    # 之后恢复：1.3 / 1.2 - 1
+    assert "20240105" in dates
+    got = next(x for x in r["returns"] if x["date"] == "20240105")
+    assert got["prev_date"] == "20240104"
 
 
 def test_negative_close_blocks_return():
     rows = [{"tradeDate": "20240102", "close": -5.0},
-            {"tradeDate": "20240103", "close": 1.0}]
+            {"tradeDate": "20240103", "close": 1.0},
+            {"tradeDate": "20240104", "close": 1.1}]
     r = q.compute_returns(rows, "X", "gross_total_return")
-    assert r["returns"] == []
-    assert r["block_reason_counts"].get("invalid_previous_value") == 1
+    dates = {x["date"] for x in r["returns"]}
+    assert "20240103" not in dates
+    assert r["block_reason_counts"].get("invalid_previous_value", 0) >= 1
+    # 负值后续能恢复
+    assert "20240104" in dates
 
 
 # ============================================================ 5. NaN / 无穷 / 零 / 负
@@ -353,11 +362,19 @@ def test_unknown_basis_blocks_whole_series():
 
 
 def test_all_real_returns_independently_verified(audited):
+    """仅对允许真实计算的候选校验独立验证（Q3 及以上）。"""
+    checked = 0
     for code, a in audited.items():
-        iv = a["return_calculation"]["independent_verification"]
+        rc = a["return_calculation"]
+        if not rc["allowed_real_calculation"]:
+            assert rc["return_count"] == 0, code
+            continue
+        iv = rc["independent_verification"]
         assert iv["verified"] is True, code
         assert iv["checked"] > 0, code
         assert iv["mismatches"] == [], code
+        checked += 1
+    assert checked == 3, "预期 3 只 Q3 允许受限计算"
 
 
 def test_returns_never_cross_gap_in_real_data(audited):
@@ -613,7 +630,7 @@ def test_grade_no_upgrade_from_tests(audited):
         assert g["grade"] in q.QUALITY_GRADES
         assert "正式回测" in g["forbidden_usage"]
         assert "正式排名" in g["forbidden_usage"]
-        assert "收益序列构建（series_build）" in g["forbidden_usage"]
+        assert "正式收益率序列（formal_return_series）" in g["forbidden_usage"]
 
 
 def test_grade_downgrade_on_bad_structure():

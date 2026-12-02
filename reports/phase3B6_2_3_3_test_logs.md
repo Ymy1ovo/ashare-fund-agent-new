@@ -1,6 +1,7 @@
 # 阶段3B-6.2.3.3 测试日志说明
 
-**基线 HEAD**：`2b157f7717b90fcde4645ca98907b516526f3746`
+**基线 HEAD**：`6e97e5ef43ac9aae96f4f25c140851bc323d3e67`
+**本轮修订**：3B-6.2.3.3.1
 **日志目录**：`reports/evidence/phase3B6_2_3_3/`
 
 ---
@@ -22,17 +23,49 @@
 
 | 日志文件 | 内容 | 结果 |
 | --- | --- | --- |
-| `pytest_special_output.txt` | 本轮专项测试（`-v` 逐项） | **83 passed** |
-| `pytest_related_output.txt` | 相关历史测试（11 个文件） | **452 passed** |
-| `pytest_full_output.txt` | 全量 pytest | **3,633 passed** |
+| `pytest_special_3b6_2_3_3_output.txt` | 3B-6.2.3.3 专项（83 项） | **83 passed** |
+| `pytest_special_3b6_2_3_3_1_output.txt` | 3B-6.2.3.3.1 专项（56 项） | **56 passed** |
+| `pytest_related_output.txt` | 相关历史测试（12 个文件，508 项） | **508 passed** |
+| `pytest_full_output.txt` | 全量 pytest | **3,689 passed** |
 
 三份日志均为**完整原始输出**，未截断、未只保留汇总数字。
 
 ---
 
-## 3. 专项测试统计（83 项）
+## 3. 专项测试统计
 
-### 3.1 数量与状态
+### 3.0 两轮专项合计
+
+| 轮次 | 文件 | 数量 | 结果 |
+| --- | --- | ---: | --- |
+| 3B-6.2.3.3 | `test_3b6_2_3_3_tr_quality.py` | 83 | **83 passed** |
+| 3B-6.2.3.3.1 | `test_3b6_2_3_3_1_semantics_fix.py` | **56** | **56 passed** |
+
+### 3.0.1 本轮（3B-6.2.3.3.1）15 项要求覆盖
+
+| # | 任务要求 | 对应测试 | 结果 |
+| ---: | --- | --- | --- |
+| 1 | 占位行前值污染 | `test_A_placeholder_does_not_pollute_next_day`、`test_A_placeholder_close_never_used_as_prev` | ✅ |
+| 2 | None/NaN/inf 占位行 | `test_BCD_placeholder_with_bad_close_still_recognized`(6 参数)、`test_placeholder_none_not_reported_as_invalid_value` | ✅ |
+| 3 | 连续占位行 | `test_F_consecutive_placeholders`、`test_F_consecutive_then_recover` | ✅ |
+| 4 | 占位行之后恢复计算 | `test_A_...`、`test_E_long_gap_around_placeholder`、`test_G_only_one_record_after_placeholder` | ✅ |
+| 5 | 起点填充行不参与计算 | `test_start_padding_never_contributes_return`、`test_start_padding_row_never_used_as_prev` | ✅ |
+| 6 | H20184 Q1 不做收益率计算 | `test_H20184_Q1_no_real_return_calculation`、`test_Q2_no_real_return_calculation` | ✅ |
+| 7 | Q1 不计算累计与年化 | `test_Q1_no_cumulative_or_annualized` | ✅ |
+| 8 | Q2 诊断与正式序列严格区分 | `test_Q2_permissions_do_not_include_research_calc`、`test_no_formal_return_series_anywhere` | ✅ |
+| 9 | 发布前回溯数据被排除 | `test_backfilled_history_excluded_when_requested`、`test_Q3_restricted_calculation_excludes_backfill`、`test_Q3_range_start_after_publish_date` | ✅ |
+| 10 | 发布日后仍不取得 PIT 资格 | `test_post_publish_still_pit_unknown` | ✅ |
+| 11 | 矩阵权限与执行一致 | `test_matrix_status_matches_execution`、`test_matrix_h20184_blocked_not_computable`、`test_matrix_summary_counts` | ✅ |
+| 12 | Q 等级正反向测试 | `test_grade_q1_forbids_real_calc`、`test_grade_q2_forbids_formal_series`、`test_grade_q3_restricted_not_backtest`、`test_grade_q0_no_permissions`、`test_grade_all_forbid_backtest` | ✅ |
+| 13 | 数据库只读保护 | `test_database_unchanged`、`test_index_daily_fingerprint` | ✅ |
+| 14 | 原始证据 SHA 保护 | `test_evidence_sha_unchanged` | ✅ |
+| 15 | 原有门禁保持关闭 | `test_gates_closed`、`test_t4_t5_zero`、`test_all_publication_unknown`、`test_all_pit_unknown` | ✅ |
+
+额外新增锚点隔离测试 5 项（`test_anchor_isolation_*`）。
+
+## 3.1 3B-6.2.3.3 专项统计（83 项）
+
+### 3.2 数量与状态
 
 | 项 | 值 |
 | --- | --- |
@@ -44,7 +77,7 @@
 | warning | **0** |
 | 耗时 | 28.32s |
 
-### 3.2 任务要求 16 项覆盖对照
+### 3.3 任务要求 16 项覆盖对照
 
 | # | 任务要求 | 对应测试 | 结果 |
 | ---: | --- | --- | --- |
@@ -67,7 +100,7 @@
 
 **16 项要求全部覆盖，无遗漏。**
 
-### 3.3 测试真实性说明
+### 3.4 测试真实性说明
 
 测试**真实调用判定函数、真实读取原始响应、真实查询只读数据库**：
 
@@ -84,12 +117,13 @@
 
 ---
 
-## 4. 相关历史测试（452 项）
+## 4. 相关历史测试（508 项）
 
 覆盖 11 个文件，确保本阶段未破坏已封板逻辑：
 
 | 文件 | 涉及 |
 | --- | --- |
+| `test_3b6_2_3_3_1_semantics_fix.py` | 本轮专项（56 项） |
 | `test_3b6_2_3_2_2_0_publication_audit.py` | 发布日历审计 |
 | `test_3b6_2_3_2_2_0_1_semantics.py` | 语义分离 |
 | `test_3b6_2_3_2_2_0_2_padding_and_supersede.py` | 填充检测收口 |
@@ -102,28 +136,28 @@
 | `test_3b6_2_3_2_1_2_1_2_migration_rollback.py` | 迁移回滚 |
 | `test_3b6_2_3_3_tr_quality.py` | 本轮专项 |
 
-**结果：452 passed / 0 failed / 0 skipped / 109.36s。**
+**结果：508 passed / 0 failed / 0 skipped / 106.41s。**
 
 ---
 
-## 5. 全量测试（3,633 项）
+## 5. 全量测试（3,689 项）
 
 | 项 | 值 |
 | --- | --- |
-| `collected` | **3,633 items** |
-| 通过 | **3,633** |
+| `collected` | **3,689 items** |
+| 通过 | **3,689** |
 | 失败 | **0** |
 | 跳过 | **0** |
 | warning | **1** |
-| 耗时 | **1,257.77s（20m57s）** |
+| 耗时 | **1,240.88s（20m40s）** |
 
 ### 5.1 数量核对
 
 ```
-上一阶段全量 3,550 + 本轮新增 83 = 3,633  ✅
+3B-6.2.3.3 全量 3,633 + 本轮新增 56 = 3,689  ✅
 ```
 
-`collected 3633 items` 与 `3633 passed` 一致。
+`collected 3689 items` 与 `3689 passed` 一致。
 
 ### 5.2 warning 详情
 

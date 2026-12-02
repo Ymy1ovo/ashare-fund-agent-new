@@ -1,6 +1,7 @@
 # 阶段3B-6.2.3.3 数据保护与 SHA256 核验报告
 
-**基线 HEAD**：`2b157f7717b90fcde4645ca98907b516526f3746`
+**基线 HEAD**：`6e97e5ef43ac9aae96f4f25c140851bc323d3e67`
+**本轮修订**：3B-6.2.3.3.1
 **核验时间**：本阶段审计脚本运行时刻（见 `candidate_matrix.json` 的 `generated_at`）
 
 ---
@@ -98,6 +99,22 @@ dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6
 
 ---
 
+## 3.5 本轮（3B-6.2.3.3.1）的写入行为
+
+| 操作类型 | 次数 | 说明 |
+| --- | ---: | --- |
+| 网络请求 | **0** | 复用已有原始响应 |
+| 数据库写 | **0** | 全部 `mode=ro` 只读 |
+| 原始证据修改 | **0** | SHA256 复查一致 |
+| 业务表结构变更 | **0** | 无迁移 |
+| `H20184` 零值修改 | **0** | 仍为 0.0 |
+
+**本轮新增只读函数** `verify_placeholder_anchor_isolation()`，
+仅做内存态诊断计算，不落盘、不入库。
+
+**本轮未修改任何已封板文件**（`app/fund/calendar_layer.py`、
+`scripts/audit_3b6_2_3_2_2_0_publication.py`、全部历史报告均原样保留）。
+
 ## 4. 本阶段新增文件（不覆盖任何既有文件）
 
 | 文件 | 类型 |
@@ -105,6 +122,7 @@ dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6
 | `app/fund/research/tr_history_quality.py` | 新增只读模块 |
 | `scripts/audit_3b6_2_3_3_tr_quality.py` | 新增审计脚本 |
 | `tests/test_3b6_2_3_3_tr_quality.py` | 新增专项测试（83 项） |
+| `tests/test_3b6_2_3_3_1_semantics_fix.py` | 新增专项测试（3B-6.2.3.3.1，56 项） |
 | `reports/phase3B6_2_3_3_design.md` | 新增 |
 | `reports/phase3B6_2_3_3_data_quality_report.md` | 新增 |
 | `reports/phase3B6_2_3_3_return_calculation_report.md` | 新增 |

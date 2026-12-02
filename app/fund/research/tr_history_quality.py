@@ -102,13 +102,16 @@ _METHODOLOGY_DOCUMENTED = {
 
 # 收益率计算阻断原因
 RETURN_BLOCK_REASONS = (
-    "no_previous_value",        # 首日无前值
-    "gap_exceeded",             # 跨缺口
-    "invalid_previous_value",   # 前值非正/非有限
-    "invalid_current_value",    # 当期非正/非有限
-    "excluded_start_padding",   # 起点填充行
-    "excluded_placeholder",     # 疑似休市占位行
-    "unknown_return_basis",     # 收益口径未知
+    "no_previous_value",                # 首日无前值
+    "gap_exceeded",                     # 跨缺口
+    "invalid_previous_value",           # 前值非正/非有限
+    "invalid_current_value",            # 当期非正/非有限
+    "excluded_start_padding",           # 起点填充行
+    "excluded_placeholder",             # 疑似休市占位行
+    "excluded_backfilled_history",      # 发布日之前的回溯历史
+    "anchor_reset_after_excluded_row",  # 剔除行之后强制重置锚点
+    "unknown_return_basis",             # 收益口径未知
+    "blocked_by_quality_grade",         # Q 等级禁止真实数据数值计算
 )
 
 # 收益率计算的最大允许跨期自然日数（超过则阻断，不跨缺口计算）
@@ -539,16 +542,29 @@ def classify_known_anomalies(rows, code):
     zero_close = [r.get("tradeDate") for r in rows
                   if _finite(r.get("close")) is not None
                   and _finite(r.get("close")) <= 0]
+    # 2018-06-18 是 A 股端午休市日；数据库登记了 8 条 suspected 占位行。
+    # 港股通综合指数 H20930 当日有记录且 vol=0，但数据库未标占位
+    # （港股当日开市，可能为正常记录）——本模块如实分列，不擅自定性。
     placeholder = []
+    placeholder_like_untagged = []
     for r in rows:
         d = r.get("tradeDate")
         if d == "20180618":
-            placeholder.append({
+            item = {
                 "date": d,
                 "close": r.get("close"),
                 "tradingVol": r.get("tradingVol"),
                 "change": r.get("change"),
-            })
+            }
+            if code == "H20930":
+                placeholder_like_untagged.append({
+                    **item,
+                    "reason": ("港股通综合指数，标注市场为港股；"
+                               "数据库登记为 normal_unverified 而非占位行；"
+                               "A 股当日休市但港股开市，成因未证实"),
+                })
+            else:
+                placeholder.append(item)
     return {
         "start_padding": pad,
         "start_padding_status": pad["status"],
@@ -556,6 +572,13 @@ def classify_known_anomalies(rows, code):
         "zero_or_negative_close_dates": zero_close,
         "placeholder_20180618": placeholder,
         "has_placeholder_20180618": bool(placeholder),
+        "placeholder_like_20180618_untagged": placeholder_like_untagged,
+        "has_placeholder_like_untagged": bool(placeholder_like_untagged),
+        "placeholder_note": (
+            "数据库登记 8 条 suspected_market_closed_placeholder；"
+            "H20930 在 20180618 有 vol=0 记录但登记为 normal_unverified，"
+            "本模块如实分列不擅自定性；"
+            "两类疑点均不参与计算结果，原值保留"),
         "first_date": dates[0] if dates else None,
         "last_date": dates[-1] if dates else None,
         "note": ("起点填充、休市占位、非正收盘三类疑点全部保留原值，"
@@ -630,11 +653,20 @@ def classify_return_basis_group(basis):
     return "unknown"
 
 
+# 收益率计算的三层权限（严格区分，不得混用）
+CALCULATION_SCOPES = (
+    "diagnostic_calculation",     # 仅内部验证计算链路与阻断行为
+    "research_calculation",       # 满足质量门槛后的受限研究计算
+    "formal_return_series",       # 正式准入后生成（本阶段禁止）
+)
+
+
 def compute_returns(rows, code, return_basis, padding_status=None,
-                    placeholder_dates=None):
+                    placeholder_dates=None, *, scope="diagnostic_calculation",
+                    publish_date=None, exclude_backfilled=False):
     """按相邻有效交易日计算日收益率，**跨缺口与异常值一律阻断**。
 
-    阻断规则（任一命中即不计算该日收益率，并记录原因）：
+    阻段规则（任一命中即不计算该日收益率，并记录原因）：
 
     - 首日无前值 → ``no_previous_value``
     - 跨期自然日数 > ``MAX_GAP_DAYS_FOR_RETURN`` → ``gap_exceeded``
@@ -642,12 +674,22 @@ def compute_returns(rows, code, return_basis, padding_status=None,
       ``invalid_current_value``
     - 收益口径未知 → 整体不计算（``unknown_return_basis``）
 
+    **占位行与填充行的前值语义（本轮修复重点）**：
+
+    - 占位行**先于**任何数值判断识别（即使 close 为 None/NaN/inf）；
+    - 占位行当天不生成收益率；
+    - 占位行**不成为后续收益率的有效前值**，遇到占位行立即重置锚点；
+    - 占位行之后的第一条正常记录同样阻断（``anchor_reset_after_excluded_row``），
+      不得用占位行收盘价计算，也不得跨过占位行拼接前后价格；
+    - 之后连续有效记录重新建立锚点，恢复正常计算。
+
     **不插值、不补齐、不回填、不合成。**
     """
     if return_basis == "unknown":
         return {
             "tr_code": code,
             "return_basis": return_basis,
+            "scope": scope,
             "computable": False,
             "block_reason": "unknown_return_basis",
             "returns": [],
@@ -656,31 +698,82 @@ def compute_returns(rows, code, return_basis, padding_status=None,
         }
 
     placeholder_dates = set(placeholder_dates or ())
+    # 起点填充行同样不得参与任何正式计算
+    padding_dates = set()
+    if padding_status == "confirmed_start_padding" and rows:
+        padding_dates.add(rows[0].get("tradeDate"))
+
+    pub = (publish_date or "").replace("-", "")
+    backfilled_dates = set()
+    if exclude_backfilled and pub:
+        backfilled_dates = {r.get("tradeDate") for r in rows
+                            if r.get("tradeDate")
+                            and r.get("tradeDate") < pub}
+
     parsed = [(r.get("tradeDate"), _parse_date(r.get("tradeDate")),
                _finite(r.get("close"))) for r in rows]
 
     returns = []
     blocked = []
     prev = None
+    # 前值是否因无效值被作废（区分「从未有过前值」与「前值被作废」）
+    prev_missing = False
+    # 是否刚跳过占位行/填充行，需要强制重置锚点
+    reset_pending = False
+
     for d, p, c in parsed:
-        if prev is None:
-            blocked.append({"date": d, "reason": "no_previous_value"})
-            prev = (d, p, c) if (p is not None and c is not None) else None
+        # ---- 1. 占位行优先识别，先于任何数值判断
+        if d in placeholder_dates:
+            blocked.append({"date": d, "reason": "excluded_placeholder"})
+            prev = None            # 占位行绝不成为前值
+            prev_missing = False   # 不是「值无效」，是「被剔除」
+            reset_pending = True   # 下一条不得使用占位行计算
             continue
-        pd, pp, pc = prev
+        # ---- 2. 起点填充行同样优先识别
+        if d in padding_dates:
+            blocked.append({"date": d, "reason": "excluded_start_padding"})
+            prev = None
+            reset_pending = True
+            continue
+        # ---- 3. 回溯历史（发布日之前）按需排除
+        if d in backfilled_dates:
+            blocked.append({"date": d, "reason": "excluded_backfilled_history"})
+            prev = None
+            reset_pending = True
+            continue
+
+        if reset_pending:
+            blocked.append({"date": d,
+                            "reason": "anchor_reset_after_excluded_row"})
+            # 本条记录本身有效，可以作为后续记录的前值
+            prev = (d, p, c) if (p is not None and c is not None
+                                 and c > 0) else None
+            prev_missing = prev is None
+            reset_pending = False
+            continue
+
+        # 当期值有效性优先判定（无效值本身即阻断原因，不报 no_previous_value）
         if p is None or c is None:
             blocked.append({"date": d, "reason": "invalid_current_value"})
-            continue
-        if pc is None or pc <= 0:
-            blocked.append({"date": d, "reason": "invalid_previous_value"})
-            prev = (d, p, c)
+            prev = None
+            prev_missing = True
             continue
         if c <= 0:
             blocked.append({"date": d, "reason": "invalid_current_value"})
-            prev = (d, p, c)
+            prev = None
+            prev_missing = True
             continue
-        if d in placeholder_dates:
-            blocked.append({"date": d, "reason": "excluded_placeholder"})
+        if prev is None:
+            blocked.append({"date": d,
+                            "reason": ("invalid_previous_value"
+                                       if prev_missing
+                                       else "no_previous_value")})
+            prev = (d, p, c)
+            prev_missing = False
+            continue
+        pd, pp, pc = prev
+        if pc is None or pc <= 0:
+            blocked.append({"date": d, "reason": "invalid_previous_value"})
             prev = (d, p, c)
             continue
         if pp is None:
@@ -703,26 +796,24 @@ def compute_returns(rows, code, return_basis, padding_status=None,
         })
         prev = (d, p, c)
 
-    if padding_status == "confirmed_start_padding" and returns:
-        first = returns[0]
-        if first["prev_date"] == rows[0].get("tradeDate"):
-            returns.pop(0)
-            blocked.append({"date": first["date"],
-                            "reason": "excluded_start_padding"})
-
     return {
         "tr_code": code,
         "return_basis": return_basis,
+        "scope": scope,
         "computable": True,
         "formula": "ret_t = close_t / close_{t-1} - 1",
         "max_gap_days": MAX_GAP_DAYS_FOR_RETURN,
+        "exclude_backfilled": exclude_backfilled,
+        "publish_date": publish_date,
+        "backfilled_excluded_count": len(backfilled_dates),
         "return_count": len(returns),
         "blocked_count": len(blocked),
         "returns": returns,
         "blocked_days": blocked,
         "block_reason_counts": _count_reasons(blocked),
         "note": ("日收益率只使用相邻有效交易日收盘点位；"
-                 "跨缺口、零值、占位行一律阻断，不做任何插值"),
+                 "跨缺口、零值、占位行、填充行、回溯历史一律阻断，"
+                 "占位行与填充行不作为任何后续收益率的前值；不做任何插值"),
     }
 
 
@@ -877,7 +968,10 @@ def evaluate_quality_grade(*, source, structure, ohlc, gaps, anomalies,
     checks["grade_at_least_Q1"] = True
     checks["start_padding_resolved"] = known.get("start_padding_status") in (
         "confirmed_start_padding", "not_confirmed")
-    unresolved_placeholder = known.get("has_placeholder_20180618", False)
+    # 未定性的疑似占位行同样构成未解决疑点（保守：不确定即不放行）
+    unresolved_placeholder = (known.get("has_placeholder_20180618", False)
+                              or known.get("has_placeholder_like_untagged",
+                                           False))
     checks["unresolved_placeholder_rows"] = unresolved_placeholder
     unreviewed_gaps = bool(gap_attr and gap_attr.get("has_unexplained_gap"))
     checks["gaps_fully_attributed"] = not unreviewed_gaps
@@ -970,32 +1064,95 @@ def _grade_result(grade, checks, failed_required, triggered_forbidden,
     }
 
 
+# 四层权限：结构诊断 / 诊断性收益率 / 受限研究收益率 / 正式收益率序列
+PERMISSION_LEVELS = (
+    "structure_diagnosis",       # 结构层只读检查
+    "diagnostic_calculation",    # 诊断性数值计算（仅验证链路与阻断）
+    "research_calculation",      # 受限研究收益率计算（需范围过滤）
+    "formal_return_series",      # 正式收益率序列（本阶段禁止）
+    "formal_backtest",           # 正式回测（本阶段禁止）
+)
+
+
+def allowed_permissions(grade):
+    """按 Q 等级返回允许的权限集合（严格递增）。"""
+    if grade == "Q0":
+        return []
+    if grade == "Q1":
+        # Q1 只允许看原始响应，不允许任何真实数值计算
+        return ["structure_diagnosis"]
+    if grade == "Q2":
+        # Q2 允许结构诊断 + 合成数据诊断性计算，但不得对真实数据算收益率
+        return ["structure_diagnosis", "synthetic_diagnostic_only"]
+    if grade == "Q3":
+        return ["structure_diagnosis", "diagnostic_calculation",
+                "research_calculation_restricted"]
+    return ["structure_diagnosis", "diagnostic_calculation",
+            "research_calculation_restricted", "formal_review_application"]
+
+
 def _allowed_usage(grade):
     if grade == "Q0":
         return ["无（原始数据不可用）"]
     if grade == "Q1":
-        return ["仅可查看原始响应", "不得用于任何数值计算"]
+        return [
+            "仅可查看原始响应与结构层诊断",
+            "**禁止**对真实历史数据做任何数值计算（含收益率、累计、年化）",
+            "如需验证阻断逻辑，只能使用独立合成测试数据",
+        ]
     if grade == "Q2":
-        return ["可做结构层描述性检查", "不得生成正式收益率序列"]
+        return [
+            "结构层描述性检查得以进行",
+            "如需验证收益率链路，只能使用独立合成测试数据",
+            "**不得**对真实历史数据生成收益率，更不得称之为研究收益率",
+        ]
     if grade == "Q3":
-        return ["受限描述性研究（单指数、口径明确、无跨缺口拼接）",
-                "可做数据质量诊断"]
-    return ["受限描述性研究", "可申请正式研究准入评审（需人工批准）"]
+        return [
+            "受限描述性研究：仅允许经**发布日范围过滤**的当前快照描述",
+            "可做数据质量诊断",
+            "**不得**把诊断性计算结果当作正式收益率序列",
+        ]
+    return [
+        "受限描述性研究",
+        "可申请正式研究准入评审（需人工批准，且仍需历史时点证据）",
+    ]
 
 
 def _forbidden_usage(grade):
-    base = ["正式回测", "正式排名", "收益序列构建（series_build）",
-            "跨口径指数比较", "把历史行情记录当作实际发布证据"]
+    base = [
+        "正式回测",
+        "正式排名",
+        "正式收益率序列（formal_return_series）",
+        "跨口径指数比较",
+        "把历史行情记录当作实际发布证据",
+        "把发布日之前的回溯历史用于任何研究计算",
+    ]
+    if grade in ("Q0", "Q1"):
+        base.append("对真实历史数据做任何数值计算")
+    if grade == "Q2":
+        base.append("对真实历史数据生成收益率并称为研究收益率")
     if grade == "Q3":
+        base.append("未经范围过滤就把全历史当作可研究区间")
         base.append("未经人工批准的正式研究准入")
-    if grade in ("Q0", "Q1", "Q2"):
-        base.append("任何收益率计算与对外发布")
+    if grade == "Q4":
+        base.append("未经人工批准的正式研究准入")
     return base
 
 
 # ---------------------------------------------------------------- 单候选总审计
 def audit_candidate(code, manifest=None):
-    """单候选完整审计。全部结论可从原始 JSON 重新计算。"""
+    """单候选完整审计。全部结论可从原始 JSON 重新计算。
+
+    **计算权限严格分级**（本轮修复重点）：
+
+    1. 先算 Q 等级（只依赖结构层与口径层，不依赖收益率数值）；
+    2. 按等级决定允许的计算层级：
+       - Q0/Q1：**不**对真实数据做任何收益率计算，``status = blocked_by_quality_grade``
+       - Q2：**不**对真实数据算收益率，仅提供合成数据诊断能力
+       - Q3：允许受限研究计算，但必须做发布日范围过滤
+       - Q4：本阶段不可达
+    3. 无论哪级，都**不生成** ``formal_return_series``。
+    """
     manifest = manifest if manifest is not None else load_manifest()
     rows, _ = load_rows(code, manifest)
     basic, _ = load_basic(code, manifest)
@@ -1009,19 +1166,113 @@ def audit_candidate(code, manifest=None):
     gap_attr = attribute_gaps(rows, basic.get("basicDate"),
                               known["start_padding_status"])
     basis = resolve_return_basis(code, basic)
+    pit = point_in_time_assessment(code, manifest)
 
     placeholder_dates = [p["date"] for p in known["placeholder_20180618"]]
-    returns = compute_returns(rows, code, basis["return_basis"],
-                              padding_status=known["start_padding_status"],
-                              placeholder_dates=placeholder_dates)
-    independent = verify_returns_independently(returns.get("returns", []))
-    cumulative = compute_cumulative(returns.get("returns", []))
-    annualized = compute_annualized(returns.get("returns", []))
-    pit = point_in_time_assessment(code, manifest)
+    # 未定性的疑似占位行同样剔除（保守处理：不确定即不算）
+    placeholder_dates += [p["date"]
+                          for p in known["placeholder_like_20180618_untagged"]]
+
+    # ---- 先算等级（不依赖收益率数值）
     grade = evaluate_quality_grade(
         source=source, structure=structure, ohlc=ohlc, gaps=gaps,
-        anomalies=anomalies, known=known, basis=basis, returns=returns,
+        anomalies=anomalies, known=known, basis=basis,
+        returns={"computable": basis["return_basis"] != "unknown",
+                 "block_reason_counts": {}},
         pit=pit, gap_attr=gap_attr)
+    g = grade["grade"]
+
+    # ---- 按等级决定计算权限
+    if g in ("Q0", "Q1"):
+        scope = "diagnostic_calculation"
+        allowed_real_calc = False
+        blocked_reason = "blocked_by_quality_grade"
+    elif g == "Q2":
+        scope = "diagnostic_calculation"
+        allowed_real_calc = False
+        blocked_reason = "blocked_by_quality_grade"
+    elif g == "Q3":
+        scope = "research_calculation"
+        allowed_real_calc = True
+        blocked_reason = None
+    else:
+        scope = "research_calculation"
+        allowed_real_calc = True
+        blocked_reason = None
+
+    publish_date = basic.get("publishDate")
+
+    if allowed_real_calc:
+        calc = compute_returns(
+            rows, code, basis["return_basis"],
+            padding_status=known["start_padding_status"],
+            placeholder_dates=placeholder_dates,
+            scope=scope, publish_date=publish_date,
+            exclude_backfilled=True)
+        independent = verify_returns_independently(calc.get("returns", []))
+        cumulative = compute_cumulative(calc.get("returns", []))
+        annualized = compute_annualized(calc.get("returns", []))
+        return_calculation = {
+            "status": "computable_restricted",
+            "scope": scope,
+            "allowed_real_calculation": True,
+            "computable": True,
+            "return_basis": calc.get("return_basis"),
+            "return_count": calc.get("return_count", 0),
+            "blocked_count": calc.get("blocked_count", 0),
+            "block_reason_counts": calc.get("block_reason_counts", {}),
+            "blocked_days": calc.get("blocked_days", []),
+            "formula": calc.get("formula"),
+            "max_gap_days": MAX_GAP_DAYS_FOR_RETURN,
+            "exclude_backfilled": True,
+            "backfilled_excluded_count": calc.get(
+                "backfilled_excluded_count", 0),
+            "range_applied": _range_applied(rows, publish_date, calc),
+            "independent_verification": independent,
+            "cumulative_point_count": len(cumulative),
+            "cumulative_return": (cumulative[-1]["cum"] if cumulative
+                                  else None),
+            "annualized_return": annualized,
+            "is_formal_return_series": False,
+            "note": calc.get("note"),
+        }
+    else:
+        # Q0/Q1/Q2：绝不对真实数据做数值计算
+        return_calculation = {
+            "status": blocked_reason,
+            "scope": scope,
+            "allowed_real_calculation": False,
+            "computable": False,
+            "return_basis": basis["return_basis"],
+            "return_count": 0,
+            "blocked_count": 0,
+            "block_reason_counts": {},
+            "blocked_days": [],
+            "formula": None,
+            "max_gap_days": MAX_GAP_DAYS_FOR_RETURN,
+            "exclude_backfilled": True,
+            "backfilled_excluded_count": 0,
+            "range_applied": None,
+            "independent_verification": {
+                "verified": False, "checked": 0, "mismatches": [],
+                "reason": "该等级禁止对真实数据做数值计算"},
+            "cumulative_point_count": 0,
+            "cumulative_return": None,
+            "annualized_return": None,
+            "is_formal_return_series": False,
+            "block_reason": blocked_reason,
+            "note": ("该指数质量等级禁止对真实历史数据做任何收益率、"
+                     "累计或年化计算；如需验证阻断逻辑，"
+                     "只能使用独立合成测试数据。"
+                     "原始零值/占位/填充疑点全部保留，不修复不插值"),
+        }
+
+    # ---- 回溯历史使用边界（独立维度，与发布状态无关）
+    backfill = _backfilled_history_usage(rows, basic, code)
+
+    # ---- 剔除行前值隔离诊断核查（仅诊断语义，不产出正式序列）
+    anchor_isolation = verify_placeholder_anchor_isolation(
+        rows, placeholder_dates, known["start_padding_status"])
 
     return {
         "tr_code": code,
@@ -1033,28 +1284,78 @@ def audit_candidate(code, manifest=None):
         "anomalies": anomalies,
         "known_anomalies": known,
         "return_basis": basis,
-        "return_calculation": {
-            "computable": returns.get("computable"),
-            "return_basis": returns.get("return_basis"),
-            "return_count": returns.get("return_count", 0),
-            "blocked_count": returns.get("blocked_count", 0),
-            "block_reason_counts": returns.get("block_reason_counts", {}),
-            "formula": returns.get("formula"),
-            "max_gap_days": MAX_GAP_DAYS_FOR_RETURN,
-            "independent_verification": independent,
-            "cumulative_point_count": len(cumulative),
-            "annualized_return": annualized,
-            "note": returns.get("note"),
-            "block_reason": returns.get("block_reason"),
-        },
+        "backfilled_history": backfill,
+        "anchor_isolation": anchor_isolation,
+        "return_calculation": return_calculation,
         "point_in_time": pit,
         "quality_grade": grade,
+        "permissions": {
+            "grade": g,
+            "allowed_permissions": allowed_permissions(g),
+            "allowed_usage": _allowed_usage(g),
+            "forbidden_usage": _forbidden_usage(g),
+            "diagnostic_calculation_allowed": (
+                "diagnostic_calculation" in allowed_permissions(g)),
+            "real_data_calculation_allowed": allowed_real_calc,
+            "formal_return_series_allowed": False,
+            "formal_backtest_allowed": False,
+        },
         "actual_publication_status": "unknown",
         "publication_status_note": (
             "沿用 3B-6.2.3.2.2.0.1 结论：历史行情记录存在 ≠ 实际发布；"
             "本模块不判定实际发布状态"),
         "return_basis_group": classify_return_basis_group(
             basis["return_basis"]),
+    }
+
+
+def _range_applied(rows, publish_date, calc):
+    """受限研究计算实际使用的起止日期与范围说明。"""
+    pub = (publish_date or "").replace("-", "")
+    if not calc.get("returns"):
+        return None
+    return {
+        "publish_date": publish_date,
+        "range_start": calc["returns"][0]["prev_date"],
+        "range_end": calc["returns"][-1]["date"],
+        "excludes_before_publish_date": True,
+        "rows_before_publish_date_excluded": sum(
+            1 for r in rows
+            if pub and r.get("tradeDate") and r.get("tradeDate") < pub),
+        "note": ("仅使用发布日之后的当前快照数据；"
+                 "发布日之前的回溯历史已排除；"
+                 "历史时点可用性仍为 unknown，不得用于历史回测"),
+    }
+
+
+def _backfilled_history_usage(rows, basic, code):
+    """发布日之前回溯历史的独立使用边界记录。"""
+    publish_date = basic.get("publishDate")
+    pub = (publish_date or "").replace("-", "")
+    before = [r.get("tradeDate") for r in rows
+              if pub and r.get("tradeDate") and r.get("tradeDate") < pub]
+    after = [r.get("tradeDate") for r in rows
+             if pub and r.get("tradeDate") and r.get("tradeDate") >= pub]
+    return {
+        "tr_code": code,
+        "publish_date": publish_date,
+        "rows_before_publish_date": len(before),
+        "rows_on_or_after_publish_date": len(after),
+        "has_backfilled_history": len(before) > 0,
+        "backfilled_history_usage": (
+            "**禁止**进入研究收益率、累计收益率、年化收益率计算；"
+            "**禁止**用于策略研究、排名、回测；"
+            "原始记录保留不删除；"
+            "不得推断其历史可用时间"
+        ) if before else "不适用（无发布日之前记录）",
+        "post_publish_history_usage": (
+            "可用于受限描述性研究（仅 Q3 及以上）；"
+            "**历史时点可用性仍为 unknown**，"
+            "不得因位于发布日之后而升级回测准入"
+        ) if after else "不适用（无发布日之后记录）",
+        "backfill_complete": bool(pub),
+        "note": ("发布日之前的记录可能是事后回溯编制、补录或修订；"
+                 "当前能从官方接口取得**不等于**当时已经存在"),
     }
 
 
@@ -1070,6 +1371,8 @@ def build_candidate_matrix(manifest=None):
     matrix = []
     for a in audited:
         g = a["quality_grade"]
+        rc = a["return_calculation"]
+        bf = a["backfilled_history"]
         matrix.append({
             "tr_code": a["tr_code"],
             "official_full_name": a["source_authenticity"][
@@ -1100,23 +1403,50 @@ def build_candidate_matrix(manifest=None):
             "return_basis_cn": a["return_basis"]["return_basis_cn"],
             "return_basis_evidence_level": a["return_basis"]["evidence_level"],
             "return_basis_group": a["return_basis_group"],
-            "return_calculation_status": (
-                "computable" if a["return_calculation"]["computable"]
-                else "blocked"),
-            "return_count": a["return_calculation"]["return_count"],
+            "return_calculation_status": rc["status"],
+            "scope": rc["scope"],
+            "real_data_calculation_allowed": rc[
+                "allowed_real_calculation"],
+            "return_count": rc["return_count"],
+            "backfilled_history": {
+                "publish_date": bf["publish_date"],
+                "rows_before_publish_date": bf["rows_before_publish_date"],
+                "rows_on_or_after_publish_date": bf[
+                    "rows_on_or_after_publish_date"],
+                "has_backfilled_history": bf["has_backfilled_history"],
+                "backfilled_history_usage": bf["backfilled_history_usage"],
+                "post_publish_history_usage": bf["post_publish_history_usage"],
+            },
+            "anchor_isolation": {
+                "isolated": a["anchor_isolation"]["isolated"],
+                "excluded_row_count": a["anchor_isolation"][
+                    "excluded_row_count"],
+                "violations": a["anchor_isolation"]["violations"],
+            },
             "point_in_time_availability": a["point_in_time"][
                 "point_in_time_status"],
             "actual_publication_status": "unknown",
             "quality_grade": g["grade"],
             "quality_grade_name": g["grade_name"],
-            "allowed_usage": g["allowed_usage"],
-            "forbidden_usage": g["forbidden_usage"],
+            "allowed_usage": a["permissions"]["allowed_usage"],
+            "forbidden_usage": a["permissions"]["forbidden_usage"],
+            "allowed_permissions": a["permissions"]["allowed_permissions"],
+            "formal_return_series_allowed": False,
+            "formal_backtest_allowed": False,
             "unresolved_issues": _unresolved_issues(a),
         })
     return {
         "phase": "3B-6.2.3.3",
-        "baseline_head": "2b157f7717b90fcde4645ca98907b516526f3746",
+        "baseline_head": "6e97e5ef43ac9aae96f4f25c140851bc323d3e67",
         "candidates": matrix,
+        "semantics": {
+            "calculation_scopes": list(CALCULATION_SCOPES),
+            "permission_levels": list(PERMISSION_LEVELS),
+            "note": ("diagnostic_calculation 仅用于验证计算链路与阻断行为，"
+                     "不代表数据可用于研究；research_calculation 仅对 Q3 及以上"
+                     "开放且必须排除发布日之前的回溯历史；"
+                     "formal_return_series 本阶段全部禁止"),
+        },
         "summary": _matrix_summary(matrix),
     }
 
@@ -1155,9 +1485,25 @@ def _matrix_summary(matrix):
         "actual_publication_unknown": sum(
             1 for c in matrix
             if c["actual_publication_status"] == "unknown"),
-        "computable_returns": sum(
+        "computable_returns_restricted": sum(
             1 for c in matrix
-            if c["return_calculation_status"] == "computable"),
+            if c["return_calculation_status"] == "computable_restricted"),
+        "blocked_by_quality_grade": sum(
+            1 for c in matrix
+            if c["return_calculation_status"] == "blocked_by_quality_grade"),
+        "real_data_calculation_allowed": sum(
+            1 for c in matrix if c["real_data_calculation_allowed"]),
+        "formal_return_series_allowed": 0,
+        "rows_before_publish_date_total": sum(
+            c["backfilled_history"]["rows_before_publish_date"]
+            for c in matrix),
+        "candidates_with_backfilled_history": sum(
+            1 for c in matrix
+            if c["backfilled_history"]["has_backfilled_history"]),
+        "anchor_isolation_all_clean": all(
+            c["anchor_isolation"]["isolated"] for c in matrix),
+        "anchor_violations_total": sum(
+            len(c["anchor_isolation"]["violations"]) for c in matrix),
         "gates": {
             "ready_for_research_analysis": True,
             "ready_for_backtest": False,
@@ -1272,4 +1618,66 @@ def attribute_gaps(rows, basic_date, padding_status=None):
         "note": ("缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；"
                  "**不得**把 no_records_on_open_days 直接解释为指数未发布，"
                  "也不得把交易所休市当作指数发布日历"),
+    }
+
+
+def verify_placeholder_anchor_isolation(rows, placeholder_dates,
+                                        padding_status=None):
+    """**诊断性**核查：占位行/填充行的收盘价是否曾成为任何收益率的前值。
+
+    本函数只在 ``diagnostic_calculation`` 语义下运行，
+    用于验证阻断机制正确性，**不产出正式收益率序列**，
+    也不代表该指数具备研究计算资格。
+
+    判定方式：跑一次诊断计算，然后检查：
+    1. 占位行/填充行本身不在 returns 中；
+    2. 没有任何 returns 以占位行/填充行为 prev_date；
+    3. 紧随其后的那一日也不在 returns 中。
+    """
+    placeholder_dates = set(placeholder_dates or ())
+    padding_dates = set()
+    if padding_status == "confirmed_start_padding" and rows:
+        padding_dates.add(rows[0].get("tradeDate"))
+    excluded = placeholder_dates | padding_dates
+
+    diag = compute_returns(
+        rows, "diagnostic", "gross_total_return",
+        padding_status=padding_status,
+        placeholder_dates=list(placeholder_dates),
+        scope="diagnostic_calculation")
+
+    ret_dates = {x["date"] for x in diag["returns"]}
+    prev_dates = {x["prev_date"] for x in diag["returns"]}
+    blocked = {b["date"]: b["reason"] for b in diag["blocked_days"]}
+
+    # 找出每条剔除行后面紧跟的那条记录
+    order = [r.get("tradeDate") for r in rows]
+    after_excluded = []
+    for i, d in enumerate(order):
+        if d in excluded and i + 1 < len(order):
+            after_excluded.append(order[i + 1])
+
+    violations = []
+    for d in excluded:
+        if d in ret_dates:
+            violations.append({"date": d, "violation": "剔除行自身产生了收益率"})
+        if d in prev_dates:
+            violations.append({"date": d, "violation": "剔除行被用作前值"})
+    for d in after_excluded:
+        if d in ret_dates:
+            violations.append({"date": d,
+                               "violation": "剔除行次日仍产生了收益率"})
+
+    return {
+        "diagnostic_only": True,
+        "scope": "diagnostic_calculation",
+        "placeholder_dates": sorted(placeholder_dates),
+        "padding_dates": sorted(padding_dates),
+        "excluded_row_count": len(excluded),
+        "after_excluded_dates": after_excluded,
+        "diagnostic_return_count": diag["return_count"],
+        "violations": violations,
+        "isolated": not violations,
+        "note": ("仅为诊断核查，用于证明剔除行的收盘价未被用作任何前值；"
+                 "不代表该指数可做研究计算或生成正式收益率序列"),
     }

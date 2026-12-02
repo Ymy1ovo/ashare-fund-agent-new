@@ -23,7 +23,7 @@ OUT_JSON = REPORTS / "phase3B6_2_3_3_candidate_matrix.json"
 OUT_MANIFEST = REPORTS / "phase3B6_2_3_3_evidence_manifest.json"
 DB = ROOT / "data" / "fund_agent.db"
 
-BASELINE_HEAD = "2b157f7717b90fcde4645ca98907b516526f3746"
+BASELINE_HEAD = "6e97e5ef43ac9aae96f4f25c140851bc323d3e67"
 
 # 数据保护基线
 EXPECTED = {
@@ -192,6 +192,9 @@ def main() -> int:
             "return_calculation": a["return_calculation"],
             "point_in_time": a["point_in_time"],
             "quality_grade": a["quality_grade"],
+            "backfilled_history": a["backfilled_history"],
+            "anchor_isolation": a["anchor_isolation"],
+            "permissions": a["permissions"],
             "cross_interval": q.cross_interval_consistency(code, manifest),
         }
 
@@ -207,6 +210,7 @@ def main() -> int:
         "previous_phase": "3B-6.2.3.2.2.0.3",
         "no_refetch": True,
         "candidates": matrix["candidates"],
+        "semantics": matrix["semantics"],
         "summary": matrix["summary"],
         "detail": detail,
         "data_protection": protection,
@@ -234,8 +238,22 @@ def main() -> int:
             "no_nonfinite_values": all(
                 not d["structure_quality"]["has_nonfinite_values"]
                 for d in detail.values()),
-            "all_returns_independently_verified": all(
+            "all_allowed_returns_independently_verified": all(
                 d["return_calculation"]["independent_verification"]["verified"]
+                for d in detail.values()
+                if d["return_calculation"]["allowed_real_calculation"]),
+            "no_real_calc_on_blocked_grades": all(
+                d["return_calculation"]["return_count"] == 0
+                for d in detail.values()
+                if not d["return_calculation"]["allowed_real_calculation"]),
+            "no_formal_return_series": all(
+                d["return_calculation"]["is_formal_return_series"] is False
+                for d in detail.values()),
+            "backfilled_history_excluded": all(
+                d["return_calculation"]["exclude_backfilled"] is True
+                for d in detail.values()),
+            "anchor_isolation_all_clean": all(
+                d["anchor_isolation"]["isolated"]
                 for d in detail.values()),
             "all_publication_status_unknown": all(
                 c["actual_publication_status"] == "unknown"

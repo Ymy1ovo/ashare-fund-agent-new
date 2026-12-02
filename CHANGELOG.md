@@ -1,5 +1,168 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.3.1 收益率前值污染、回溯数据使用边界与Q等级语义修复
+
+**验收修复：修复占位行前值污染、统一Q等级与计算权限语义、
+明确发布前回溯历史使用边界。不重新抓取数据，不修改业务表。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `6e97e5ef43ac9aae96f4f25c140851bc323d3e67` |
+| 上一阶段 | 3B-6.2.3.3（全收益指数历史行情质量与可计算性研究） |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、修复1：占位行污染次日收益率**
+
+修复前 `compute_returns()` 遇到占位行时只阻断当天收益率，却仍把占位行赋给
+`prev`，导致次日用占位行收盘价计算收益率。另外占位识别排在 close 校验之后，
+占位行 close=None 时会先命中 `invalid_current_value` 而不是 `excluded_placeholder`。
+
+修复：
+
+| 项 | 修复后 |
+| --- | --- |
+| 识别顺序 | 占位行/填充行**先于**任何数值判断识别（None/NaN/±inf 都能识别） |
+| 当天 | 不生成收益率 |
+| 前值 | 占位行**不成为任何后续收益率的前值**，遇到即重置锚点 |
+| 次日 | 强制阻断，原因 `anchor_reset_after_excluded_row` |
+| 之后 | 连续有效记录重新建立锚点，恢复正常计算 |
+| 起点填充行 | 适用同一规则 |
+
+新增 `verify_placeholder_anchor_isolation()` 诊断核查：跑一次诊断计算后验证
+剔除行从未出现在 `returns` 的 `date` 或 `prev_date` 中，剔除行次日也不在
+`returns` 中。**21 条剔除行（8 已标占位 + 1 未标疑似 + 12 填充）全部隔离，
+违规 0。**
+
+**二、修复2：Q1/Q2 语义与实际行为矛盾**
+
+修复前 Q1 的 `H20184` 在等级计算前就被调用 `compute_returns()` 并产出 5,311 条
+结果，与「Q1 不得用于任何数值计算」自相矛盾；Q2 文案也写「不得生成正式收益率
+序列」但代码同样内部计算。
+
+修复：先算等级，再按等级决定计算权限。
+
+| Q 级 | 真实数据数值计算 | `return_count` | 状态 |
+| --- | --- | ---: | --- |
+| Q0 / Q1 | **禁止** | **0** | `blocked_by_quality_grade` |
+| Q2 | **禁止** | **0** | `blocked_by_quality_grade` |
+| Q3 | 允许（受限，须排除发布日前回溯） | 2,156～2,876 | `computable_restricted` |
+| Q4 | 不可达 | — | — |
+
+新增三层概念：`diagnostic_calculation`（合成数据验证链路）/
+`research_calculation`（Q3 及以上受限研究）/ `formal_return_series`
+（正式准入，**本阶段全部禁止**）。
+
+实际结果：**3 只 Q3 允许受限计算，9 只 `blocked_by_quality_grade`，
+`formal_return_series_allowed = 0`。**
+
+**三、修复3：发布前回溯历史使用边界**
+
+每只指数新增 5 个字段：`publish_date`、`rows_before_publish_date`、
+`has_backfilled_history`、`backfilled_history_usage`、
+`post_publish_history_usage`。
+
+| 区间 | 用途 |
+| --- | --- |
+| 发布日**之前** | **禁止**进入研究收益率/累计/年化；禁止策略研究、排名、回测；原始记录保留；不推断历史可用时间 |
+| 发布日**之后** | 可用于受限描述性研究（Q3+）；**历史时点仍 unknown**，不因位于发布日后而升级回测准入 |
+
+Q3 受限计算强制 `exclude_backfilled=True`，实际排除回溯记录：
+`399997CNY02` 1,470 条 / `H00012` 1,217 条 / `N00012` 1,217 条，
+并在 `range_applied` 中记录实际使用起止日期。
+
+**四、新发现：H20930 在 20180618 有未标占位记录**
+
+2018-06-18 实际有 **9 只指数**有记录，数据库只登记了 8 条
+`suspected_market_closed_placeholder`。第 9 条是 `H20930`
+（中证港股通综合全收益指数），`close=4312.17`、`tradingVol=0.0`，
+但数据库登记为 `normal_unverified`。
+
+成因：该指数标注市场为**港股**，当日港股开市，记录本身可能是正常的；
+但 `vol=0` 与另外 8 条占位行特征一致。
+
+处理：**如实分列不擅自定性**——既不把这条定性为占位行，也不定性为正常记录；
+**保守剔除**（不确定即不算，不作为任何前值）；**保持 Q2**（未定性占位疑点同样
+构成未解决疑点，不因此升级到 Q3）。数据库登记状态**未修改**。
+
+**五、收益率统计重新核验**
+
+| 检查项 | 结果 |
+| --- | --- |
+| H20184 真实数据收益率计算 | **0 条**（Q1 禁止） |
+| 8 条 `20180618` 占位行污染次日 | **已阻断**，违规 0 |
+| 12 条起点填充行参与正式计算 | **否** |
+| 发布日前 11,048 条进入研究计算 | **否**（Q3 已排除 3,904 条） |
+| 跨缺口阻断 | 仍然阻断（>10 自然日） |
+| 零值/负值/NaN/±inf 阻断 | 仍然阻断 |
+| 税前全收益/税后净收益/债券净价/债券含息隔离 | 仍然隔离 |
+| H00300 公式套用到其他指数 | **禁止**（`may_apply_000300_formula=False`） |
+| 正式收益率序列 | **未生成** |
+| 数据库写入 | **0 次** |
+
+**六、Q 等级规则修订**
+
+| Q 级 | 允许权限 | 禁止 |
+| --- | --- | --- |
+| Q0 | 无 | 一切 |
+| Q1 | `structure_diagnosis` | 对真实数据做任何数值计算 |
+| Q2 | `structure_diagnosis` | 对真实数据生成收益率并称为研究收益率 |
+| Q3 | `+ research_calculation`（需发布日范围过滤） | 正式序列、回测、排名、未过滤全历史 |
+| Q4 | 可申请准入评审 | 仍需历史时点直接证据 |
+
+Q1=1（H20184）/ Q2=8 / Q3=3 / Q4=0，构成与上一阶段一致，未因修复而变动。
+
+**七、新增文件**
+
+| 文件 | 说明 |
+| --- | --- |
+| `tests/test_3b6_2_3_3_1_semantics_fix.py` | 新增专项测试（56 项） |
+| `reports/evidence/phase3B6_2_3_3_1/pytest_special_output.txt` | 专项日志 |
+| `reports/evidence/phase3B6_2_3_3_1/pytest_related_output.txt` | 相关历史测试日志 |
+| `reports/evidence/phase3B6_2_3_3_1/pytest_full_output.txt` | 全量日志 |
+
+另有 5 份报告更新：`design`、`data_quality`、`return_calculation`、
+`point_in_time`、`candidate_matrix`（md + json）、`data_protection`、`test_logs`。
+
+**八、测试结果（同一最终 HEAD）**
+
+| 项目 | 结果 |
+| --- | --- |
+| 本轮专项（56 项） | **56 passed / 0 failed / 0 skipped** |
+| 相关历史测试（12 个文件） | **508 passed / 0 failed / 0 skipped** |
+| **全量 `pytest`** | **3,689 passed / 0 failed / 0 skipped / 1 warning** |
+
+测试环境：Python 3.11.2、pytest 9.2.0、win32。
+`collected 3689 items` 与 `3689 passed` 一致（3,633 + 56）。
+唯一 warning：`StarletteDeprecationWarning`（fastapi testclient 的 httpx 弃用提示，与本轮无关）。
+
+**九、不可突破的历史结论（原样保留）**
+
+12 只实际逐日发布状态全部 `unknown`；12 只历史时点可用性全部 `unknown`；
+T4=0、T5=0；历史行情记录存在 ≠ 实际发布；`tradeDate` 不是发布时间；
+`publishDate` 不能证明逐日发布；交易所日历不能替代指数发布日历；
+12 条起点填充与 8 条已标占位及疑点全部保留；
+`H20184` `2013-06-28` close=0.0 原值保留且未插值；
+历史修订机制未证明；历史时点可用性未证明。
+
+**十、数据保护**
+
+`tr_index_daily_raw` 55,942 / `index_daily` 50,603 /
+`market_calendar_day` 9,130 / `index_publication_calendar` 0 / `cal_source` 7
+全部未变；`index_daily` 指纹 `dbbd07c1…f1e61f6` 一致；
+354 份证据 SHA 全部通过；`integrity_check=ok`；`foreign_key_check=0`；
+网络请求 0 次；数据库写入 0 次。
+
+**十一、门禁（全部不变）**
+
+- `ready_for_research_analysis` = **true**
+- `ready_for_backtest` = **false**
+- `ready_for_formal_ranking` = **false**
+- `ready_for_3b6_2_3_1_series_build` = **false**
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.3 全收益指数历史行情质量与可计算性研究
 
 **本阶段是研究与审计任务：建立历史行情质量分级（Q0–Q4）与收益率可计算性验证，
