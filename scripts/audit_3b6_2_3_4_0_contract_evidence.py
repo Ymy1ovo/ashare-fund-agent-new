@@ -25,7 +25,12 @@ EVID = REPORTS / "evidence" / "phase3B6_2_3_4_0"
 RAW = EVID / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
-BASELINE_HEAD = "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
+# 阶段3B-6.2.3.4.0 最初基线（证据获取原始起点）
+PHASE_START_BASELINE = "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
+# 本轮 3B-6.2.3.4.0.2 修复的基线
+FIX_BASELINE_HEAD = "dd3d9aa604eef2ba96154c5bede1ee8b9978c24c"
+# 兼容既有字段名（JSON 的 baseline_head 语义为「本阶段最初基线」）
+BASELINE_HEAD = PHASE_START_BASELINE
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
@@ -138,6 +143,9 @@ def cninfo_announcements(fund_code, org_id, max_pages=6):
                 "title": title,
                 "date": (datetime.fromtimestamp(ts / 1000).strftime("%Y-%m-%d")
                          if ts else None),
+                # 巨潮 announcementTime = 平台公告披露时间
+                "date_role": "announcement_disclosed",
+                "date_source": "cninfo.announcementTime",
                 "adjunct": a.get("adjunctUrl"),
                 "sec_code": a.get("secCode"),
                 "sec_name": re.sub(r"<[^>]+>", "", a.get("secName") or ""),
@@ -166,6 +174,9 @@ def efunds_query(full_name, catalog):
         out.append({
             "title": re.sub(r"<[^>]+>", "", x.get("title") or ""),
             "date": (x.get("publishDate") or "")[:10] or None,
+            # 官网 publishDate = 文件（合同/招募书）自身披露日期
+            "date_role": "file_disclosed",
+            "date_source": "efunds.publishDate",
             "url": x.get("url") or x.get("filePath"),
         })
     return out
@@ -212,6 +223,51 @@ _ARCHIVE_INDEX = {}
 _ARCHIVE_SEQ = {}
 
 
+NOTICE_KINDS = ("benchmark_change_notice", "general_amendment_notice")
+FILE_KINDS = ("current_contract", "current_prospectus", "history_contract",
+              "prospectus_version", "custody_agreement")
+
+
+def resolve_dates(kind, doc):
+    """按文件类型把来源日期分配到正确字段，绝不互相复制。
+
+    规则：
+    - 公告类：来源若是巨潮 announcementTime（公告披露时间），
+      则 annocument_date 填该日期，document_publish_date 保持 None
+      （不把公告披露日当文件自身发布日）。
+    - 合同/招募说明书/托管协议类：来源若是官网 publishDate（文件披露日），
+      则 document_publish_date 填该日期，announcement_date 保持 None。
+    - effective_date 一律 None：未从正文确认生效时间，不推断。
+    """
+    raw = doc.get("date")
+    role = doc.get("date_role")
+    origin = doc.get("date_source")
+    d_pub = d_ann = d_eff = None
+    notes = []
+
+    if kind in NOTICE_KINDS:
+        # 公告：披露时间归 announcement_date
+        if raw and role == "announcement_disclosed":
+            d_ann = raw
+            notes.append("公告披露日取自 %s（announcementTime）" % origin)
+        elif raw:
+            d_ann = raw
+            notes.append("公告披露日取自 %s（未标注语义，按公告披露处理）"
+                         % (origin or "来源列表"))
+        notes.append("document_publish_date 留空：公告披露日不等于文件自身发布日")
+    elif kind in FILE_KINDS:
+        # 合同/招募书/托管协议：披露日归 document_publish_date
+        if raw:
+            d_pub = raw
+            notes.append("文件披露日取自 %s（publishDate）" % (origin or "来源列表"))
+        notes.append("announcement_date 留空：文件自身披露日不等于公告披露日")
+    else:
+        notes.append("未知文件类型，日期字段一律留空")
+
+    notes.append("effective_date 一律 null：未从正文确认生效时间，不推断")
+    return d_pub, d_ann, d_eff, "；".join(notes)
+
+
 def archive_document(fund_code, kind, doc, *, index=None):
     """下载并归档一份文件，自动去重与编号。
 
@@ -225,6 +281,7 @@ def archive_document(fund_code, kind, doc, *, index=None):
     tag = "%s_%s_%02d" % (fund_code, kind, seq)
 
     url = doc.get("url")
+    d_pub, d_ann, d_eff, d_note = resolve_dates(kind, doc)
     rec = {
         "fund_code": fund_code,
         "document_kind": kind,
@@ -232,9 +289,13 @@ def archive_document(fund_code, kind, doc, *, index=None):
         "evidence_level": doc.get("evidence_level"),
         "publisher": doc.get("publisher"),
         "url": url,
-        "document_publish_date": doc.get("date"),
-        "announcement_date": doc.get("announcement_date"),
-        "effective_date": doc.get("effective_date"),
+        "document_publish_date": d_pub,
+        "announcement_date": d_ann,
+        "effective_date": d_eff,
+        "date_field_note": d_note,
+        "source_date_raw": doc.get("date"),
+        "source_date_role": doc.get("date_role"),
+        "source_date_origin": doc.get("date_source"),
         "clause_page": doc.get("clause_page"),
         "raw_file": None,
         "bytes": None,
@@ -337,6 +398,22 @@ IRRELEVANT_KEYS = ("高级管理人员", "董事长", "总经理", "基金经理
                    "个人养老金", "税收", "风险等级")
 
 
+CUSTODY_KEYS = ("托管协议",)
+
+
+def is_custody_agreement(title):
+    """托管协议本体：是独立法律文件，**不是公告**。
+
+    标题形如「XX基金托管协议（2026年11月30日修订）」，
+    不含「的公告」「关于」，因此不得计入公告类。
+    """
+    if not title or "托管协议" not in title:
+        return False
+    if "公告" in title or title.startswith("关于"):
+        return False
+    return True
+
+
 def is_general_amendment(title):
     """是否为**与基金合同/法律文件直接相关**的修订公告。
 
@@ -360,7 +437,8 @@ def search_contracts_cninfo(fund_code, org_id, max_pages=6):
            "searched_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
            "ok": False, "error": None,
            "announcement_count": 0, "contracts": [], "prospectuses": [],
-           "amendments": [], "benchmark_change_notices": []}
+           "amendments": [], "benchmark_change_notices": [],
+           "custody_agreements": []}
     if not org_id:
         rec["error"] = ("巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；"
                         "该基金为场外品种，未取得 orgId，无法按基金检索")
@@ -384,6 +462,9 @@ def search_contracts_cninfo(fund_code, org_id, max_pages=6):
         elif is_benchmark_change_notice(a["title"]):
             item["notice_type"] = "benchmark_change"
             rec["benchmark_change_notices"].append(item)
+        elif is_custody_agreement(a["title"]):
+            item["notice_type"] = "custody_agreement"
+            rec["custody_agreements"].append(item)
         elif is_general_amendment(a["title"]):
             item["notice_type"] = "general_amendment"
             rec["amendments"].append(item)
@@ -756,6 +837,7 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
         "prospectus_versions": [],
         "benchmark_change_notices": [],
         "general_amendment_notices": [],
+        "custody_agreements": [],
         # 归档后
         "archived_documents": [],
         "benchmark_text_comparison": None,
@@ -812,6 +894,7 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
         rec["prospectus_versions"] = prospectuses[1:]
     rec["benchmark_change_notices"] = cn["benchmark_change_notices"]
     rec["general_amendment_notices"] = cn["amendments"]
+    rec["custody_agreements"] = cn["custody_agreements"]
 
     if not contracts:
         rec["not_obtained_reason"] = (
@@ -847,28 +930,38 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
         r = archive_document(code, "general_amendment_notice", d)
         d["archive"] = r
         archived.append(r)
+    for d in rec["custody_agreements"]:
+        r = archive_document(code, "custody_agreement", d)
+        d["archive"] = r
+        archived.append(r)
     rec["archived_documents"] = archived
 
-    # ---- 日期：只有真实证据才填，绝不互相复制
-    if rec["current_contract"]:
-        # 合同文件自身发布日
-        rec["document_publish_date"] = rec["current_contract"].get("date")
-    # announcement_date：仅当公告原文明确披露日期时填；
-    # 巨潮/官网检索结果里的 date 是**披露日期**，
-    # 但合同本体不是公告，因此不能拿它充当 announcement_date。
+    # ---- 日期：按文件类型分配，绝不互相复制
+    cur_arch = next((r for r in archived
+                     if r["document_kind"] == "current_contract"), None)
+    rec["document_publish_date"] = (
+        cur_arch["document_publish_date"] if cur_arch else None)
+    # 基金层级的 announcement_date 仅在有公告披露日时才有意义，
+    # 单条公告的披露日记录在各自 archived_documents 里
     rec["announcement_date"] = None
-    # effective_date：需文件正文明确说明生效时间，本轮未确认
     rec["effective_date"] = None
     rec["date_evidence"] = {
         "document_publish_date": (
-            "取自检索结果的披露日期（巨潮/官网列表页标注）"
-            if rec["document_publish_date"] else "未取得合同文件，unknown"),
+            "取自当前合同的文件披露日期（官网 publishDate / 巨潮列表）"
+            if rec["document_publish_date"]
+            else "未取得合同文件，unknown"),
         "announcement_date": (
-            "unknown：合同本体不是公告，未取得独立公告原文的披露日期，"
-            "不得用合同发布日期替代"),
+            "基金层级留空；逐份公告的披露日见 archived_documents"
+            "中 document_kind 为公告的记录"),
         "effective_date": (
-            "unknown：未从文件正文确认条款生效时间，不得用公告日期替代"),
+            "unknown：未从正文确认条款生效时间，不得用公告日期替代"),
     }
+    rec["notice_dates"] = [
+        {"document_kind": r["document_kind"], "title": r["title"],
+         "announcement_date": r["announcement_date"],
+         "document_publish_date": r["document_publish_date"],
+         "effective_date": r["effective_date"]}
+        for r in archived if r["document_kind"] in NOTICE_KINDS]
 
     # ---- 成分核验
     rec["components"] = audit_components(comp["composite_id"], comp_rows)
@@ -953,6 +1046,7 @@ def summarize(funds):
     pros_v = _kind_stats(funds, "prospectus_version")
     bc = _kind_stats(funds, "benchmark_change_notice")
     ga = _kind_stats(funds, "general_amendment_notice")
+    cu = _kind_stats(funds, "custody_agreement")
 
     all_docs = [d for f in funds for d in f.get("archived_documents", [])]
     all_ok = [d for d in all_docs if d["download_ok"]]
@@ -1000,6 +1094,37 @@ def summarize(funds):
             bc["archived_count"] + ga["archived_count"]),
         "amendment_sha_verified_count": (
             bc["sha_verified_count"] + ga["sha_verified_count"]),
+
+        # ---- 托管协议（独立法律文件，不是公告）
+        "funds_with_custody_agreements": cu["funds_with_any"],
+        "custody_agreement_document_count": cu["document_count"],
+        "custody_agreement_archived_count": cu["archived_count"],
+        "custody_agreement_sha_verified_count": cu["sha_verified_count"],
+        "custody_agreement_note": (
+            "托管协议是独立法律文件本体，标题不含「的公告」「关于」，"
+            "不得计入公告类；本轮已从 general_amendment_notice 中分离"),
+
+        # ---- 日期字段统计
+        "notices_with_announcement_date": sum(
+            1 for f in funds for d in f.get("archived_documents", [])
+            if d["document_kind"] in ("benchmark_change_notice",
+                                      "general_amendment_notice")
+            and d.get("announcement_date")),
+        "notices_without_announcement_date": sum(
+            1 for f in funds for d in f.get("archived_documents", [])
+            if d["document_kind"] in ("benchmark_change_notice",
+                                      "general_amendment_notice")
+            and not d.get("announcement_date")),
+        "files_with_document_publish_date": sum(
+            1 for f in funds for d in f.get("archived_documents", [])
+            if d.get("document_publish_date")),
+        "any_effective_date_filled": sum(
+            1 for f in funds for d in f.get("archived_documents", [])
+            if d.get("effective_date")),
+        "date_semantics_note": (
+            "公告披露日进 announcement_date，文件披露日进 "
+            "document_publish_date，二者不互相复制；"
+            "effective_date 未从正文确认前一律 null"),
         "benchmark_change_notice_note": (
             "仅标题明确含『业绩比较基准』或『标的指数/基准指数变更』才计入；"
             "仅含『修订』『变更』的一律归入一般合同修订，不得自动认定为"
@@ -1101,11 +1226,17 @@ def main():
     diff = compare_snapshots(before, after)
 
     doc = {
-        "phase": "3B-6.2.3.4.0.1",
+        "phase": "3B-6.2.3.4.0.2",
         "task": ("15条复合基准的官方合同证据获取与历史变更审计"
                  "（归档完整性、统计口径与日期语义修复）"),
         "generated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
-        "baseline_head": BASELINE_HEAD,
+        "baseline_head": PHASE_START_BASELINE,
+        "phase_start_baseline": PHASE_START_BASELINE,
+        "fix_baseline_head": FIX_BASELINE_HEAD,
+        "baseline_note": (
+            "两个基线严格分开：phase_start_baseline 是本阶段（3B-6.2.3.4.0）"
+            "证据获取的最初起点；fix_baseline_head 是本轮 3B-6.2.3.4.0.2 "
+            "日期语义修复的起点；二者不是同一个提交"),
         "read_only": True,
         "no_db_write": True,
         "evidence_levels": {
@@ -1200,9 +1331,10 @@ def build_manifest(doc):
     } for f in doc["funds"]]
 
     return {
-        "phase": "3B-6.2.3.4.0.1",
+        "phase": "3B-6.2.3.4.0.2",
         "generated_at": doc["generated_at"],
-        "baseline_head": BASELINE_HEAD,
+        "phase_start_baseline": PHASE_START_BASELINE,
+        "fix_baseline_head": FIX_BASELINE_HEAD,
         "evidence_dir": "reports/evidence/phase3B6_2_3_4_0/raw/",
         "file_count": len(ok_files),
         "file_record_count": len(files),
@@ -1262,7 +1394,8 @@ def write_markdown(doc, manifest):
     L = []
     A = L.append
     A("# 阶段3B-6.2.3.4.0.1 复合基准官方合同证据审计\n")
-    A("**基线 HEAD**：`%s`" % BASELINE_HEAD)
+    A("**本阶段最初基线**：`%s`" % PHASE_START_BASELINE)
+    A("**本轮修复基线**：`%s`" % FIX_BASELINE_HEAD)
     A("**生成时间**：%s" % doc["generated_at"])
     A("**证据目录**：`reports/evidence/phase3B6_2_3_4_0/raw/`\n")
     A("> 本轮只建设证据，不开放回测、正式排名或正式超额收益评价。\n")
@@ -1312,7 +1445,31 @@ def write_markdown(doc, manifest):
     A("| 公告已归档 | — | %d |" % s["amendment_archived_count"])
     A("| 公告 SHA 通过 | — | %d |" % s["amendment_sha_verified_count"])
     A("")
+    A("#### 托管协议（独立法律文件，非公告）\n")
+    A("| 项目 | 基金数 | 文件数 | 已归档 | SHA 通过 |")
+    A("| --- | ---: | ---: | ---: | ---: |")
+    A("| 托管协议本体 | %d | %d | %d | %d |" % (
+        s["funds_with_custody_agreements"],
+        s["custody_agreement_document_count"],
+        s["custody_agreement_archived_count"],
+        s["custody_agreement_sha_verified_count"]))
+    A("")
+    A("> %s" % s["custody_agreement_note"])
+    A("")
     A("> %s" % s["benchmark_change_notice_note"])
+    A("")
+    A("### 1.3.1 日期字段统计\n")
+    A("| 项目 | 值 |")
+    A("| --- | ---: |")
+    A("| 公告已填 announcement_date | %d |"
+      % s["notices_with_announcement_date"])
+    A("| 公告未填 announcement_date | %d |"
+      % s["notices_without_announcement_date"])
+    A("| 文件已填 document_publish_date | %d |"
+      % s["files_with_document_publish_date"])
+    A("| 已填 effective_date | **%d** |" % s["any_effective_date_filled"])
+    A("")
+    A("> %s" % s["date_semantics_note"])
     A("")
     A("### 1.4 归档总览\n")
     A("| 项目 | 值 |")
@@ -1341,10 +1498,10 @@ def write_markdown(doc, manifest):
     A("")
     A("---\n")
     A("## 2. 逐只结果\n")
-    A("| # | 代码 | 名称 | 等级 | 当前合同 | 招募书 | 历史合同 | 基准变更公告 | 一般修订 | 条款比对 |")
-    A("| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- |")
+    A("| # | 代码 | 名称 | 等级 | 当前合同 | 招募书 | 历史合同 | 基准变更 | 一般修订 | 托管协议 | 条款比对 |")
+    A("| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |")
     for i, f in enumerate(doc["funds"], 1):
-        A("| %d | `%s` | %s | %s | %s | %s | %d | %d | %d | `%s` |" % (
+        A("| %d | `%s` | %s | %s | %s | %s | %d | %d | %d | %d | `%s` |" % (
             i, f["fund_code"], f["fund_name"],
             f["evidence_evidence_level"],
             "✅" if f["current_contract"] else "❌",
@@ -1352,6 +1509,7 @@ def write_markdown(doc, manifest):
             len(f["history_contracts"]),
             len(f["benchmark_change_notices"]),
             len(f["general_amendment_notices"]),
+            len(f.get("custody_agreements") or []),
             f["benchmark_text_comparison"]["result"]))
     A("")
     A("---\n")
@@ -1367,19 +1525,27 @@ def write_markdown(doc, manifest):
         A("- **合同原文**：`%s`" % (cc.get("clause_text") or "（未提取到）"))
         A("- **文件**：%s（第 %s 页）" % (cc["title"], cc.get("clause_page")))
         A("- **document_publish_date**：%s" % f["document_publish_date"])
-        A("- **announcement_date**：`unknown`（未取得独立公告原文披露日）")
+        A("- **announcement_date**：`unknown`（合同文件不填公告披露日）")
         A("- **effective_date**：`unknown`（未从正文确认生效时间）")
         A("- **比对结果**：`%s` — %s" % (cmp_["result"], cmp_["reason"]))
         A("")
     A("---\n")
-    A("## 4. 日期语义\n")
-    A("| 字段 | 含义 | 本轮填写规则 |")
-    A("| --- | --- | --- |")
-    A("| `document_publish_date` | 文件自身发布日期 | 有合同则取检索披露日 |")
-    A("| `announcement_date` | 公告实际披露日期 | **仅公告原文明确时填，本轮全 null** |")
-    A("| `effective_date` | 条款正式生效日期 | **仅正文明确时填，本轮全 null** |")
+    A("## 4. 日期语义（按文件类型区分）\n")
+    A("| 文件类型 | `document_publish_date` | `announcement_date` | `effective_date` |")
+    A("| --- | --- | --- | --- |")
+    A("| 公告（基准变更/一般修订） | **留空**（公告披露日不是文件发布日） | **填入**巨潮 `announcementTime` | 留空 |")
+    A("| 合同/招募说明书/托管协议 | **填入**官网 `publishDate` | **留空** | 留空 |")
     A("")
-    A("> 三者不得互相自动填充；公告日不等于生效日；历史版本逐份记录自己的日期。")
+    A("| 统计 | 值 |")
+    A("| --- | ---: |")
+    A("| 公告填了 announcement_date | %d |" % s["notices_with_announcement_date"])
+    A("| 文件填了 document_publish_date | %d |"
+      % s["files_with_document_publish_date"])
+    A("| 填了 effective_date | **%d**（全空） |" % s["any_effective_date_filled"])
+    A("")
+    A("> 公告披露日进 `announcement_date`，文件披露日进 `document_publish_date`，"
+      "**二者不互相复制**；")
+    A("> `effective_date` 未从正文确认前一律 null。")
     A("")
     A("---\n")
     A("## 5. 未取得合同的基金\n")
@@ -1422,7 +1588,8 @@ def write_protection_report(doc, verify):
     L = []
     A = L.append
     A("# 阶段3B-6.2.3.4.0.1 数据保护与归档完整性报告\n")
-    A("**基线 HEAD**：`%s`" % BASELINE_HEAD)
+    A("**本阶段最初基线**：`%s`" % PHASE_START_BASELINE)
+    A("**本轮修复基线**：`%s`" % FIX_BASELINE_HEAD)
     A("**生成时间**：%s\n" % doc["generated_at"])
     A("---\n")
     A("## 1. 数据库前后指纹\n")

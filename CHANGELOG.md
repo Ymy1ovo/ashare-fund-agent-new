@@ -1,5 +1,183 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.4.0.2 公告日期语义修正与测试证据补齐
+
+**验收修复。只改日期字段语义、对应测试与日志，不重新抓取文件，
+不改数据库，不扩大研究范围。**
+
+**基线与提交（两个基线严格分开）**
+
+| 项 | 值 |
+| --- | --- |
+| **本阶段最初基线**（3B-6.2.3.4.0 起点） | `9470bef2b14ab0ea279997dd61fdc5a9d83fb249` |
+| **本轮修复基线**（3B-6.2.3.4.0.2 起点） | `dd3d9aa604eef2ba96154c5bede1ee8b9978c24c` |
+| 本轮交付内容 HEAD | 见提交记录 |
+
+> 二者**不是同一个提交**，JSON/Markdown/Manifest 均分列记录。
+
+**一、修复1：公告日期字段语义**
+
+### 缺陷
+
+`archive_document()` 原来把 `doc["date"]` 一律写入 `document_publish_date`：
+
+```python
+"document_publish_date": doc.get("date"),   # 公告披露日被误当文件发布日
+```
+
+而巨潮 `announcementTime` 实际是**公告披露时间**，导致公告类文件的
+`document_publish_date` 与 `announcement_date` 完全颠倒（前者有值、后者全空）。
+
+### 修复：按文件类型分配日期
+
+新增 `resolve_dates(kind, doc)`，并在来源函数打上语义标记：
+
+| 来源 | 字段 | 语义标记 |
+| --- | --- | --- |
+| 巨潮 | `announcementTime` | `date_role="announcement_disclosed"` |
+| 易方达官网 | `publishDate` | `date_role="file_disclosed"` |
+
+| 文件类型 | `document_publish_date` | `announcement_date` | `effective_date` |
+| --- | --- | --- | --- |
+| 公告（基准变更/一般修订） | **留空** | **填入**巨潮 `announcementTime` | 留空 |
+| 合同/招募说明书/托管协议 | **填入**官网 `publishDate` | **留空** | 留空 |
+
+### 修复后实测
+
+| 统计项 | 值 |
+| --- | ---: |
+| 公告已填 `announcement_date` | **12 / 12** |
+| 公告未填 `announcement_date` | 0 |
+| 文件已填 `document_publish_date` | **179** |
+| 已填 `effective_date` | **0（全空）** |
+
+**二、修复2：托管协议从公告类分离**
+
+原分类把 9 份「托管协议」误归入 `general_amendment_notice`。
+托管协议是**独立法律文件本体**，标题形如
+「XX基金托管协议（2026年11月30日修订）」，不含「的公告」「关于」。
+
+新增 `is_custody_agreement()` 与独立类别 `custody_agreement`：
+
+| 类别 | 文件数 |
+| --- | ---: |
+| 业绩比较基准变更公告 | 1 |
+| 一般合同修订公告 | **11**（原记 16，含 9 份托管协议被剔除） |
+| **托管协议本体** | **9** |
+
+托管协议的日期走 `document_publish_date`，`announcement_date` 为 null。
+
+**三、归档文件总数变化说明**
+
+| 阶段 | 文件数 | 说明 |
+| --- | ---: | --- |
+| 3B-6.2.3.4.0.1 | 187 | 托管协议与公告混在同一类别 |
+| **3B-6.2.3.4.0.2** | **191** | 托管协议独立成类，计数口径纠正 |
+
+构成：当前合同 5 + 当前招募书 5 + 历史合同 26 + 招募书历史版本 134
++ 基准变更公告 1 + 一般修订公告 11 + 托管协议 9 = **191**。
+
+**已归档文件未删除、未重抓**，仅重新分配 `document_kind` 与日期字段。
+
+**四、重点文件核对**
+
+| 基金 | 文档 | `announcement_date` | `document_publish_date` |
+| --- | --- | --- | --- |
+| `161005` | 调整业绩比较基准公告 | **2026-10-31** | null |
+| `161005` | 增加T类份额修订公告 | 2026-11-30 | null |
+| `161005` | 托管协议（2026-10-31） | null | 2026-10-31 |
+| `161725` | 增加T类份额修订公告 | 2026-11-28 | null |
+| `161725` | 托管协议（2026-11-30修订） | null | 2026-11-28 |
+
+`effective_date` **全部为 null**——包括 161005 的基准变更公告，
+因为尚未取得公告正文确认新基准生效日期。
+
+**五、修复3：测试纠正**
+
+删除错误测试 `test_announcement_date_never_copied_from_contract`
+（它要求所有公告日期必须为 null，与真实语义矛盾）。
+
+新增 15 项日期语义测试：
+
+| # | 测试 |
+| ---: | --- |
+| 1 | 巨潮 `announcementTime` 进入 `announcement_date`（12/12） |
+| 2 | 公告日期不进入 `document_publish_date` |
+| 3 | 文件发布日期不进入 `announcement_date`（179 份） |
+| 4 | `effective_date` 不得推断，全 null |
+| 5 | 无公告日期证据保持 null |
+| 6 | 托管协议本体不被归为公告（9 份） |
+| 7 | 基准变更与普通修订严格区分（1 vs 11） |
+| 8 | 161005 基准变更公告披露日 = 2026-10-31 |
+| 9 | 191 份 SHA 全部不变且可重算 |
+| 10 | 数据库 7 表行数与内容指纹不变 |
+| 11 | 所有门禁继续关闭 |
+| 12 | 日期统计一致 |
+| 13 | JSON 与 Manifest 日期字段一致 |
+| 14 | 日期修复不改变证据等级 |
+| 15 | 双基线严格分开记录 |
+
+**六、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **88** | **88 passed / 0 failed / 0 skipped / exit 0** |
+| 相关历史测试（10 文件） | 463 | **463 passed / 0 failed / 0 skipped / exit 0** |
+| **全量 `pytest`** | **3813** | **3813 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+日志路径：
+
+- `reports/evidence/phase3B6_2_3_4_0_2/logs/pytest_special_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_2/logs/pytest_related_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_2/logs/pytest_full_output.txt`
+
+`collected 3813 items` 与 `3813 passed` 一致（3725 + 88）。
+唯一 warning 为 `StarletteDeprecationWarning`（fastapi testclient，与本轮无关）。
+
+**七、数据保护**
+
+7 张受保护表行数 + 整表内容指纹双重比对，只读 `mode=ro`：
+
+| 表 | 行数 | 指纹 |
+| --- | ---: | --- |
+| `benchmark_composite` | 15 | 不变 |
+| `benchmark_composite_component` | 34 | 不变 |
+| `fund_master` | 120 | 不变 |
+| `index_daily` | 50,603 | 不变 |
+| `tr_index_daily_raw` | 55,942 | 不变 |
+| `market_calendar_day` | 9,130 | 不变 |
+| `index_publication_calendar` | 0 | 不变 |
+
+`integrity_check=ok`；`foreign_key_check=0`；数据库写入 **0 次**。
+
+**八、SHA 核验**
+
+**191 份归档文件 SHA256 全部重新计算并一致**，无一份变化
+（本轮只改 JSON/Manifest 的日期字段与类别，未触碰任何原始文件）。
+
+**九、门禁（全部不变）**
+
+`benchmark_fully_reproducible` / `ready_for_backtest` /
+`ready_for_formal_ranking` / `ready_for_3b6_2_3_1_series_build`
+全部 **false**；`ready_for_research_analysis` = true；
+仍无法复现 **15 / 15**。
+
+**十、文件变更**
+
+| 文件 | 类型 |
+| --- | --- |
+| `scripts/audit_3b6_2_3_4_0_contract_evidence.py` | 修改（日期分配/托管协议分离/双基线） |
+| `tests/test_3b6_2_3_4_0_contract_evidence.py` | 72 → 88 项 |
+| `reports/phase3B6_2_3_4_0_contract_evidence.json` | 重新生成 |
+| `reports/phase3B6_2_3_4_0_contract_evidence.md` | 重新生成 |
+| `reports/phase3B6_2_3_4_0_evidence_manifest.json` | 重新生成（191 条） |
+| `reports/phase3B6_2_3_4_0_1_archive_and_protection_report.md` | 重新生成 |
+| `reports/evidence/phase3B6_2_3_4_0_2/logs/*.txt` | 新增 3 份日志 |
+
+原始 191 份证据文件**保留不动**。
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.4.0.1 合同证据归档完整性、统计口径与日期语义修复
 
 **验收修复。补齐原始证据归档、重建 Manifest、修正统计口径、

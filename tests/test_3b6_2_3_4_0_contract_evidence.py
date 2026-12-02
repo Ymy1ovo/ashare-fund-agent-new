@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ MANIFEST = REPORTS / "phase3B6_2_3_4_0_evidence_manifest.json"
 DB = ROOT / "data" / "fund_agent.db"
 
 BASELINE_HEAD = "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
+FIX_BASELINE = "dd3d9aa604eef2ba96154c5bede1ee8b9978c24c"
 FIFTEEN = ("000051", "110020", "161725", "007300", "000478", "000961",
            "050002", "001052", "001548", "110022", "161005", "001938",
            "012346", "012344", "519066")
@@ -92,7 +94,7 @@ def test_sha256_recomputable(by_code):
             got = hashlib.sha256(p.read_bytes()).hexdigest()
             assert got == d["sha256"], (code, d["raw_file"])
             n += 1
-    assert n == 187
+    assert n == 191
 
 
 def test_archived_pdfs_are_real_pdf(by_code):
@@ -152,13 +154,7 @@ def test_effective_date_never_inferred(doc):
         assert f["effective_date"] is None, f["fund_code"]
 
 
-def test_announcement_date_never_copied_from_contract(doc):
-    """合同发布日期不得自动填充公告日期。"""
-    for f in doc["funds"]:
-        assert f["announcement_date"] is None, f["fund_code"]
-        if f["document_publish_date"] is not None:
-            assert f["announcement_date"] != f["document_publish_date"], \
-                f["fund_code"]
+
 
 
 # ---------------------------------------------------------------- 5. 权重
@@ -418,7 +414,16 @@ def test_manifest_records_failures(manifest):
 
 
 def test_baseline_recorded(doc):
-    assert doc["baseline_head"] == BASELINE_HEAD
+    """双基线严格分开记录，不得混为同一个。"""
+    assert doc["phase_start_baseline"] == BASELINE_HEAD
+    assert doc["fix_baseline_head"] == FIX_BASELINE
+    assert doc["phase_start_baseline"] != doc["fix_baseline_head"]
+    assert "不是同一个提交" in doc["baseline_note"]
+
+
+def test_manifest_carries_both_baselines(manifest):
+    assert manifest["phase_start_baseline"] == BASELINE_HEAD
+    assert manifest["fix_baseline_head"] == FIX_BASELINE
 
 
 def test_archive_verification_ok(doc):
@@ -489,7 +494,7 @@ def test_3_history_contracts_all_archived(by_code):
 def test_4_notices_all_archived(by_code):
     n = (len(_docs(by_code, "benchmark_change_notice"))
          + len(_docs(by_code, "general_amendment_notice")))
-    assert n == 17
+    assert n == 12
     for d in (_docs(by_code, "benchmark_change_notice")
               + _docs(by_code, "general_amendment_notice")):
         assert d["download_ok"] is True
@@ -540,7 +545,7 @@ def test_9_history_stats_are_file_counts(doc, by_code):
 def test_10_amendment_stats_are_notice_counts(doc):
     """10. 公告统计是公告数量，不是基金数量。"""
     s = doc["summary"]
-    assert s["amendment_notice_candidate_count"] == 17
+    assert s["amendment_notice_candidate_count"] == 12
     assert s["amendment_notice_candidate_count"] != s["funds_with_amendment_notices"]
     assert s["funds_with_amendment_notices"] == 2
 
@@ -549,7 +554,7 @@ def test_11_benchmark_change_separate_from_general(doc):
     """11. 基准变更公告与普通合同修订公告分开。"""
     s = doc["summary"]
     assert s["benchmark_change_announcement_count"] == 1
-    assert s["general_contract_amendment_count"] == 16
+    assert s["general_contract_amendment_count"] == 11
     assert (s["benchmark_change_announcement_count"]
             + s["general_contract_amendment_count"]
             == s["amendment_notice_candidate_count"])
@@ -572,9 +577,20 @@ def test_benchmark_change_not_auto_detected_from_words():
 
 
 def test_12_contract_date_not_copied_to_announcement(doc):
-    """12. 合同发布日期不得自动填充公告日期。"""
+    """12. 合同发布日期不得自动填充公告日期。
+
+    合同类文件的 announcement_date 必须为空；
+    公告类文件的 document_publish_date 必须为空。
+    """
     for f in doc["funds"]:
-        assert f["announcement_date"] is None, f["fund_code"]
+        for d in f["archived_documents"]:
+            if d["document_kind"] in ("benchmark_change_notice",
+                                      "general_amendment_notice"):
+                assert d["document_publish_date"] is None, \
+                    (f["fund_code"], d["title"][:40])
+            else:
+                assert d["announcement_date"] is None, \
+                    (f["fund_code"], d["title"][:40])
 
 
 def test_13_announcement_not_copied_to_effective(doc):
@@ -699,7 +715,7 @@ def test_23_gates_still_closed(doc):
 def test_document_kind_whitelist(doc):
     allowed = {"current_contract", "current_prospectus", "history_contract",
                "prospectus_version", "benchmark_change_notice",
-               "general_amendment_notice"}
+               "general_amendment_notice", "custody_agreement"}
     for f in doc["funds"]:
         for d in f["archived_documents"]:
             assert d["document_kind"] in allowed
@@ -712,3 +728,165 @@ def test_file_type_from_magic_not_url(by_code):
         head = p.read_bytes()[:5]
         assert head == b"%PDF-"
         assert d["file_type"] == "pdf"
+
+
+# ============================================================ 3B-6.2.3.4.0.2 日期语义
+def _notice_docs(by_code):
+    return [d for f in by_code.values() for d in f["archived_documents"]
+            if d["document_kind"] in ("benchmark_change_notice",
+                                      "general_amendment_notice")]
+
+
+def _file_docs(by_code):
+    return [d for f in by_code.values() for d in f["archived_documents"]
+            if d["document_kind"] not in ("benchmark_change_notice",
+                                          "general_amendment_notice")]
+
+
+def test_cninfo_announcement_time_goes_to_announcement_date(by_code):
+    """1. 巨潮公告的 announcementTime 进入 announcement_date。"""
+    n = 0
+    for d in _notice_docs(by_code):
+        assert d["announcement_date"], d["title"][:40]
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["announcement_date"])
+        n += 1
+    assert n == 12
+
+
+def test_announcement_date_not_in_document_publish_date(by_code):
+    """2. 公告日期不自动进入 document_publish_date。"""
+    for d in _notice_docs(by_code):
+        assert d["document_publish_date"] is None, d["title"][:40]
+
+
+def test_contract_file_date_not_in_announcement_date(by_code):
+    """3. 合同/招募书/托管协议的发布日不进入 announcement_date。"""
+    n = 0
+    for d in _file_docs(by_code):
+        assert d["announcement_date"] is None, d["title"][:40]
+        if d["document_publish_date"]:
+            n += 1
+    assert n == 179
+
+
+def test_effective_date_never_inferred_anywhere(by_code):
+    """4. effective_date 不得自动推断，全部为 null。"""
+    for f in by_code.values():
+        for d in f["archived_documents"]:
+            assert d["effective_date"] is None, d["title"][:40]
+
+
+def test_no_announcement_date_evidence_keeps_null(doc):
+    """5. 无公告日期证据时保持 null（合同类全为 null）。"""
+    for f in doc["funds"]:
+        for d in f["archived_documents"]:
+            if d["document_kind"] in ("benchmark_change_notice",
+                                      "general_amendment_notice"):
+                continue
+            assert d["announcement_date"] is None
+
+
+def test_custody_agreement_not_classified_as_notice(by_code):
+    """6. 托管协议本体不得被归类为公告。"""
+    cu = [d for f in by_code.values() for d in f["archived_documents"]
+          if d["document_kind"] == "custody_agreement"]
+    assert len(cu) == 9
+    for d in cu:
+        assert "托管协议" in d["title"]
+        assert not d["title"].startswith("关于")
+        assert d["title"].count("的公告") == 0
+        # 托管协议是文件类，日期进 document_publish_date
+        assert d["announcement_date"] is None
+
+
+def test_is_custody_agreement_function():
+    assert A.is_custody_agreement("XX基金托管协议（2026年11月30日修订）") is True
+    assert A.is_custody_agreement("关于修订基金合同的公告") is False
+    assert A.is_custody_agreement("XX基金托管协议更新公告") is False
+
+
+def test_benchmark_change_vs_general_strictly_separated(by_code):
+    """7. 基准变更公告与普通合同修订公告严格区分。"""
+    bc = [d for f in by_code.values() for d in f["archived_documents"]
+          if d["document_kind"] == "benchmark_change_notice"]
+    ga = [d for f in by_code.values() for d in f["archived_documents"]
+          if d["document_kind"] == "general_amendment_notice"]
+    assert len(bc) == 1 and len(ga) == 11
+    for d in bc:
+        assert "业绩比较基准" in d["title"]
+    for d in ga:
+        assert "业绩比较基准" not in d["title"]
+
+
+def test_161005_benchmark_change_notice_date(by_code):
+    """8. 161005 基准变更公告披露日期为 2026-10-31。"""
+    bc = [d for d in by_code["161005"]["archived_documents"]
+          if d["document_kind"] == "benchmark_change_notice"]
+    assert len(bc) == 1
+    assert bc[0]["announcement_date"] == "2026-10-31"
+    assert "调整业绩比较基准" in bc[0]["title"]
+
+
+def test_161005_general_amendment_date(by_code):
+    """161005 的 2026-11-30 一般修订公告日期正确。"""
+    ga = [d for d in by_code["161005"]["archived_documents"]
+          if d["document_kind"] == "general_amendment_notice"]
+    dates = [d["announcement_date"] for d in ga]
+    assert "2026-11-30" in dates
+
+
+def test_all_191_sha_unchanged(by_code):
+    """9. 191 份文件 SHA 全部不变且可重算。"""
+    n = 0
+    for f in by_code.values():
+        for d in f["archived_documents"]:
+            got = hashlib.sha256((ROOT / d["raw_file"]).read_bytes()).hexdigest()
+            assert got == d["sha256"], d["raw_file"]
+            n += 1
+    assert n == 191
+
+
+def test_database_unchanged_after_date_fix(doc):
+    """10. 数据库不变。"""
+    d = doc["data_protection"]
+    assert d["unchanged"] is True
+    assert d["differences"] == []
+    for t in d["protected_tables"]:
+        assert d["before"]["tables"][t]["content_sha256"] == \
+            d["after"]["tables"][t]["content_sha256"], t
+
+
+def test_gates_closed_after_date_fix(doc):
+    """11. 所有门禁继续关闭。"""
+    g = doc["gates"]
+    assert g["benchmark_fully_reproducible"] is False
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["ready_for_3b6_2_3_1_series_build"] is False
+
+
+def test_date_stats_consistent(doc):
+    s = doc["summary"]
+    assert s["notices_with_announcement_date"] == 12
+    assert s["notices_without_announcement_date"] == 0
+    assert s["files_with_document_publish_date"] == 179
+    assert s["any_effective_date_filled"] == 0
+
+
+def test_manifest_and_json_date_fields_match(doc, manifest):
+    """JSON 与 Manifest 的日期字段必须一致。"""
+    j = {}
+    for f in doc["funds"]:
+        for d in f["archived_documents"]:
+            j[d["raw_file"]] = (d["document_publish_date"],
+                                d["announcement_date"], d["effective_date"])
+    for x in manifest["files"]:
+        assert x["raw_file"] in j, x["raw_file"]
+        assert (x["document_publish_date"], x["announcement_date"],
+                x["effective_date"]) == j[x["raw_file"]]
+
+
+def test_evidence_level_unchanged_by_date_fix(doc):
+    """日期修复不得改变证据等级。"""
+    lv = doc["summary"]["evidence_level_distribution"]
+    assert lv["L1"] == 3 and lv["L2"] == 2 and lv["L4"] == 10
