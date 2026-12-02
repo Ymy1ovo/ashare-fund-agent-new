@@ -1,0 +1,6577 @@
+{
+ "phase": "3B-6.2.3.3",
+ "task": "全收益指数历史行情质量与可计算性研究",
+ "generated_at": "2026-12-02T09:32:30",
+ "baseline_head": "2b157f7717b90fcde4645ca98907b516526f3746",
+ "previous_phase": "3B-6.2.3.2.2.0.3",
+ "no_refetch": true,
+ "candidates": [
+  {
+   "tr_code": "399997CNY02",
+   "official_full_name": "中证白酒净收益指数",
+   "official_full_name_en": "CSI Liquor Net Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 1826,
+    "long_gap_count": 5,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20081231",
+      "gap_count": 1,
+      "total_calendar_days": 1826
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": false,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "net_total_return",
+   "return_basis_cn": "净收益指数（税后现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_net",
+   "return_calculation_status": "computable",
+   "return_count": 4345,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q3",
+   "quality_grade_name": "数据质量和计算口径通过，可用于受限描述性研究",
+   "allowed_usage": [
+    "受限描述性研究（单指数、口径明确、无跨缺口拼接）",
+    "可做数据质量诊断"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "未经人工批准的正式研究准入"
+   ],
+   "unresolved_issues": [
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00012",
+   "official_full_name": "上证国债指数(净价)",
+   "official_full_name_en": "SSE Government Bond Index(clean price)",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 3287,
+    "long_gap_count": 5,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20121231",
+      "gap_count": 1,
+      "total_calendar_days": 3287
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": false,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "bond_clean_price",
+   "return_basis_cn": "债券净价指数（不含应计利息）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "bond",
+   "return_calculation_status": "computable",
+   "return_count": 3372,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q3",
+   "quality_grade_name": "数据质量和计算口径通过，可用于受限描述性研究",
+   "allowed_usage": [
+    "受限描述性研究（单指数、口径明确、无跨缺口拼接）",
+    "可做数据质量诊断"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "未经人工批准的正式研究准入"
+   ],
+   "unresolved_issues": [
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00016",
+   "official_full_name": "上证50全收益指数",
+   "official_full_name_en": "SSE 50 Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 13,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040116",
+      "to": "20040129",
+      "gap_count": 1,
+      "total_calendar_days": 13
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5555,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00300",
+   "official_full_name": "沪深300全收益指数",
+   "official_full_name_en": "CSI 300 Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 365,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_methodology_document",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5314,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00905",
+   "official_full_name": "中证小盘500全收益指数",
+   "official_full_name_en": "CSI Smallcap 500 Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 365,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5314,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00906",
+   "official_full_name": "中证800全收益指数",
+   "official_full_name_en": "CSI 800 Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 365,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5314,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00922",
+   "official_full_name": "中证红利全收益指数",
+   "official_full_name_en": "CSI Dividend Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 365,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5314,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H00942",
+   "official_full_name": "中证内地消费主题全收益指数",
+   "official_full_name_en": "CSI China Mainland Consumer Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 365,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5314,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H20184",
+   "official_full_name": "中证全指半导体产品与设备全收益指数",
+   "official_full_name_en": "CSI All Share Semiconductors & Semiconductor Equipment Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "fail",
+   "continuity": {
+    "max_gap_days": 369,
+    "long_gap_count": 7,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20050104",
+      "gap_count": 1,
+      "total_calendar_days": 369
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 1,
+    "price_jump_count": 1,
+    "zero_or_negative_close": [
+     "20130628"
+    ],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 5311,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q1",
+   "quality_grade_name": "原始数据存在，但关键质量问题未解决",
+   "allowed_usage": [
+    "仅可查看原始响应",
+    "不得用于任何数值计算"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在非正收盘值，未插值未修正，保持 suspect",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H20539",
+   "official_full_name": "中证白酒全收益指数",
+   "official_full_name_en": "CSI Liquor Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 1826,
+    "long_gap_count": 5,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20081231",
+      "gap_count": 1,
+      "total_calendar_days": 1826
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 4345,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "H20930",
+   "official_full_name": "中证港股通综合全收益指数",
+   "official_full_name_en": "CSI HK Connect Composite Total Return Index",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 3970,
+    "long_gap_count": 1,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20141114",
+      "gap_count": 1,
+      "total_calendar_days": 3970
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": true,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "gross_total_return",
+   "return_basis_cn": "全收益指数（税前现金红利再投资）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "equity_total_return_gross",
+   "return_calculation_status": "computable",
+   "return_count": 3002,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q2",
+   "quality_grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+   "allowed_usage": [
+    "可做结构层描述性检查",
+    "不得生成正式收益率序列"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "任何收益率计算与对外发布"
+   ],
+   "unresolved_issues": [
+    "2018-06-18 疑似休市占位行未解决（无官方日历证据）",
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  },
+  {
+   "tr_code": "N00012",
+   "official_full_name": "上证国债指数(利息及再投资)",
+   "official_full_name_en": "SSE Government Bond Index(Interest and Reinvestment)",
+   "source_authenticity": "A",
+   "structure_quality": "pass",
+   "continuity": {
+    "max_gap_days": 3287,
+    "long_gap_count": 5,
+    "gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20121231",
+      "gap_count": 1,
+      "total_calendar_days": 3287
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ]
+   },
+   "anomalies": {
+    "extreme_return_count": 0,
+    "price_jump_count": 0,
+    "zero_or_negative_close": [],
+    "placeholder_20180618": false,
+    "start_padding_status": "confirmed_start_padding"
+   },
+   "return_basis": "bond_interest_reinvestment",
+   "return_basis_cn": "债券利息再投资指数（财富类）",
+   "return_basis_evidence_level": "official_index_full_name",
+   "return_basis_group": "bond",
+   "return_calculation_status": "computable",
+   "return_count": 3372,
+   "point_in_time_availability": "unknown",
+   "actual_publication_status": "unknown",
+   "quality_grade": "Q3",
+   "quality_grade_name": "数据质量和计算口径通过，可用于受限描述性研究",
+   "allowed_usage": [
+    "受限描述性研究（单指数、口径明确、无跨缺口拼接）",
+    "可做数据质量诊断"
+   ],
+   "forbidden_usage": [
+    "正式回测",
+    "正式排名",
+    "收益序列构建（series_build）",
+    "跨口径指数比较",
+    "把历史行情记录当作实际发布证据",
+    "未经人工批准的正式研究准入"
+   ],
+   "unresolved_issues": [
+    "存在跨期 >10 自然日的缺口，收益率已阻断",
+    "历史时点可用性无法证明",
+    "收益口径仅有名称层证据，无官方公式明文",
+    "实际逐日发布状态仍为 unknown",
+    "历史修订机制未证明"
+   ]
+  }
+ ],
+ "summary": {
+  "total_candidates": 12,
+  "quality_grade_distribution": {
+   "Q3": 3,
+   "Q2": 8,
+   "Q1": 1
+  },
+  "return_basis_distribution": {
+   "net_total_return": 1,
+   "bond_clean_price": 1,
+   "gross_total_return": 9,
+   "bond_interest_reinvestment": 1
+  },
+  "point_in_time_unknown": 12,
+  "actual_publication_unknown": 12,
+  "computable_returns": 12,
+  "gates": {
+   "ready_for_research_analysis": true,
+   "ready_for_backtest": false,
+   "ready_for_formal_ranking": false,
+   "ready_for_3b6_2_3_1_series_build": false
+  },
+  "tier_distribution": {
+   "T4": 0,
+   "T5": 0
+  },
+  "grade_rule": "等级由显式规则计算：Q0 数据不可用 / Q1 结构硬缺陷 / Q2 连续性与占位未解决 / Q3 口径与可计算性通过 / Q4 需历史时点可用性直接证据",
+  "no_grade_upgrade_from_tests": true
+ },
+ "detail": {
+  "399997CNY02": {
+   "source_authenticity": {
+    "tr_code": "399997CNY02",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_399997CNY02.json",
+    "sha256": "54a31dd36421b750cb1a8e132edcac1678f85d7c137ed2edffef3cad9620f662",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:42:00",
+    "record_count": 4351,
+    "basic_sha256": "900d51e827626ec68aef7ff06b839c6f57eb5982e0049b5c527adf03092a1b5a",
+    "official_code": "399997CNY02",
+    "official_full_name": "中证白酒净收益指数",
+    "official_full_name_en": "CSI Liquor Net Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2008-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2015-01-21",
+    "currency": "人民币",
+    "returned_codes": [
+     "399997CNY02"
+    ],
+    "returned_names": [
+     "中证白酒净收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 4351,
+    "valid_date_count": 4351,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 4351,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 4351
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 4350,
+    "max_gap_days": 1826,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20081231",
+     "calendar_days": 1826
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20081231",
+      "calendar_days": 1826
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20081231",
+      "gap_count": 1,
+      "total_calendar_days": 1826
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 5,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 4
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20081231",
+      "calendar_days": 1826,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 4350,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 0,
+    "trading_vol_zero_dates": [],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20081231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 51460448.0,
+       "second_value": 51460448.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "changePct",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20081231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [],
+    "has_placeholder_20180618": false,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "399997CNY02",
+    "return_basis": "net_total_return",
+    "return_basis_cn": "净收益指数（税后现金红利再投资）",
+    "official_full_name_cn": "中证白酒净收益指数",
+    "official_full_name_en": "CSI Liquor Net Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI Liquor Net Total Return Index",
+      "supports": "net_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "net_total_return",
+    "return_count": 4345,
+    "blocked_count": 6,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 5
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 4345,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 4345,
+    "annualized_return": 0.14488248678196092,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "399997CNY02",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:42:00",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2015-01-21",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 1470,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q3",
+    "grade_name": "数据质量和计算口径通过，可用于受限描述性研究",
+    "meaning": "可计算受限的描述性统计，**不代表**可回测、可排名、可构建收益序列",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": false,
+     "gaps_fully_attributed": true,
+     "grade_at_least_Q2": true,
+     "return_basis_known": true,
+     "return_series_computable": true,
+     "no_blocking_anomaly": true,
+     "grade_at_least_Q3": true,
+     "point_in_time_proven": false,
+     "no_lookahead_risk": false
+    },
+    "failed_required_conditions": [
+     "point_in_time_proven",
+     "no_lookahead_risk"
+    ],
+    "triggered_forbidden_conditions": [
+     "point_in_time_unknown"
+    ],
+    "next_grade": "Q4",
+    "next_grade_blockers": [
+     "point_in_time_proven",
+     "no_lookahead_risk"
+    ],
+    "next_grade_forbidden_blockers": [
+     "point_in_time_unknown"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "受限描述性研究（单指数、口径明确、无跨缺口拼接）",
+     "可做数据质量诊断"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "未经人工批准的正式研究准入"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "399997CNY02",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H00012": {
+   "source_authenticity": {
+    "tr_code": "H00012",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00012.json",
+    "sha256": "2b83670ffdc88c636cdef36cbd94571acb739aabc2e88687622753563fad9e7e",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:42:08",
+    "record_count": 3378,
+    "basic_sha256": "7db12d476e572bf6e89219f31fe8b79d4aded423f1cbe4c7940f782fa74f769a",
+    "official_code": "H00012",
+    "official_full_name": "上证国债指数(净价)",
+    "official_full_name_en": "SSE Government Bond Index(clean price)",
+    "index_type": "bond",
+    "basic_date": "2012-12-31",
+    "basic_index": 100.0,
+    "publish_date": "2018-01-02",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00012"
+    ],
+    "returned_names": [
+     "上证国债指数(净价)"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 3378,
+    "valid_date_count": 3378,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 3378,
+    "field_present_counts": {
+     "open": 778,
+     "high": 778,
+     "low": 778,
+     "close": 3378
+    },
+    "open_high_low_absent_entirely": false,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 3377,
+    "max_gap_days": 3287,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20121231",
+     "calendar_days": 3287
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20121231",
+      "calendar_days": 3287
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20121231",
+      "gap_count": 1,
+      "total_calendar_days": 3287
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 5,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 4
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20121231",
+      "calendar_days": 3287,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 3377,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 2,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20121231"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20121231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 100.0,
+       "second_value": 100.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change",
+      "changePct"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20121231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [],
+    "has_placeholder_20180618": false,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00012",
+    "return_basis": "bond_clean_price",
+    "return_basis_cn": "债券净价指数（不含应计利息）",
+    "official_full_name_cn": "上证国债指数(净价)",
+    "official_full_name_en": "SSE Government Bond Index(clean price)",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "SSE Government Bond Index(clean price)",
+      "supports": "bond_clean_price"
+     },
+     {
+      "level": "official_methodology_document",
+      "source": "reports/evidence/phase3B6_2_3_0/index_methodology/000012_factsheet.pdf",
+      "section": "衍生指数",
+      "value": "指数单张列明 000012 的税后指数代码为 `--`（不存在）",
+      "supports": "bond_clean_price",
+      "note": "官方指数单张确认 000012 无税后版本；`clean price` 为净价口径，不含应计利息"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "bond_clean_price",
+    "return_count": 3372,
+    "blocked_count": 6,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 5
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 3372,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 3372,
+    "annualized_return": 0.006950658828188017,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00012",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:42:08",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2018-01-02",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 1217,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q3",
+    "grade_name": "数据质量和计算口径通过，可用于受限描述性研究",
+    "meaning": "可计算受限的描述性统计，**不代表**可回测、可排名、可构建收益序列",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": false,
+     "gaps_fully_attributed": true,
+     "grade_at_least_Q2": true,
+     "return_basis_known": true,
+     "return_series_computable": true,
+     "no_blocking_anomaly": true,
+     "grade_at_least_Q3": true,
+     "point_in_time_proven": false,
+     "no_lookahead_risk": false
+    },
+    "failed_required_conditions": [
+     "point_in_time_proven",
+     "no_lookahead_risk"
+    ],
+    "triggered_forbidden_conditions": [
+     "point_in_time_unknown"
+    ],
+    "next_grade": "Q4",
+    "next_grade_blockers": [
+     "point_in_time_proven",
+     "no_lookahead_risk"
+    ],
+    "next_grade_forbidden_blockers": [
+     "point_in_time_unknown"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "受限描述性研究（单指数、口径明确、无跨缺口拼接）",
+     "可做数据质量诊断"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "未经人工批准的正式研究准入"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00012",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H00016": {
+   "source_authenticity": {
+    "tr_code": "H00016",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00016.json",
+    "sha256": "33567b60f26301b81071f96b5528bc95fe6c7ffebc302d734a6009ca9809eaab",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:39:46",
+    "record_count": 5565,
+    "basic_sha256": "e2052cd2fab60c0f5362b47b273aea0bed566bcb6dde5c8b6f298f2d73572914",
+    "official_code": "H00016",
+    "official_full_name": "上证50全收益指数",
+    "official_full_name_en": "SSE 50 Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2003-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2004-01-02",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00016"
+    ],
+    "returned_names": [
+     "上证50全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5565,
+    "valid_date_count": 5565,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 5565,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 5565
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5564,
+    "max_gap_days": 13,
+    "max_gap": {
+     "prev": "20040116",
+     "next": "20040129",
+     "calendar_days": 13
+    },
+    "long_gaps": [
+     {
+      "prev": "20040116",
+      "next": "20040129",
+      "calendar_days": 13
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040116",
+      "to": "20040129",
+      "gap_count": 1,
+      "total_calendar_days": 13
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "holiday_closure": 7
+    },
+    "gaps": [
+     {
+      "prev": "20040116",
+      "next": "20040129",
+      "calendar_days": 13,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5564,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 1408,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20040102",
+     "20040105",
+     "20040106",
+     "20040107",
+     "20040108",
+     "20040109",
+     "20040112",
+     "20040113",
+     "20040114",
+     "20040115",
+     "20040116",
+     "20040129",
+     "20040130",
+     "20040202",
+     "20040203",
+     "20040204",
+     "20040205",
+     "20040206",
+     "20040209",
+     "20040210",
+     "20040211",
+     "20040212",
+     "20040213",
+     "20040216",
+     "20040217",
+     "20040218",
+     "20040219",
+     "20040220",
+     "20040223",
+     "20040224",
+     "20040225",
+     "20040226",
+     "20040227",
+     "20040301",
+     "20040302",
+     "20040303",
+     "20040304",
+     "20040305",
+     "20040308",
+     "20040309",
+     "20040310",
+     "20040311",
+     "20040312",
+     "20040315",
+     "20040316",
+     "20040317",
+     "20040318",
+     "20040319",
+     "20040322"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20040102",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1011.35,
+       "second_value": 1011.35
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change",
+      "changePct"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20040102 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 3616.55,
+      "tradingVol": 0.0,
+      "change": 0.8
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00016",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "上证50全收益指数",
+    "official_full_name_en": "SSE 50 Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "SSE 50 Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5555,
+    "blocked_count": 10,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "excluded_placeholder": 1,
+     "excluded_start_padding": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5555,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5555,
+    "annualized_return": 0.07638714463041651,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00016",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:39:46",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2004-01-02",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 1,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00016",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H00300": {
+   "source_authenticity": {
+    "tr_code": "H00300",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00300.json",
+    "sha256": "16afe0d262d2a411f7f073222b3853db7ca5dacd3716b1aafb9b1cf5d05f2929",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:39:03",
+    "record_count": 5323,
+    "basic_sha256": "4a2c782da6c6465f7896c164e384135669c4a98c1f80ad0e8b4e11d4878099b7",
+    "official_code": "H00300",
+    "official_full_name": "沪深300全收益指数",
+    "official_full_name_en": "CSI 300 Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2004-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2005-04-08",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00300"
+    ],
+    "returned_names": [
+     "沪深300全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5323,
+    "valid_date_count": 5323,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 5323,
+    "field_present_counts": {
+     "open": 345,
+     "high": 345,
+     "low": 345,
+     "close": 5323
+    },
+    "open_high_low_absent_entirely": false,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5322,
+    "max_gap_days": 365,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20041231",
+     "calendar_days": 365
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 6
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5322,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 1166,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20041231",
+     "20050104",
+     "20050105",
+     "20050106",
+     "20050107",
+     "20050110",
+     "20050111",
+     "20050112",
+     "20050113",
+     "20050114",
+     "20050117",
+     "20050118",
+     "20050119",
+     "20050120",
+     "20050121",
+     "20050124",
+     "20050125",
+     "20050126",
+     "20050127",
+     "20050128",
+     "20050131",
+     "20050201",
+     "20050202",
+     "20050203",
+     "20050204",
+     "20050216",
+     "20050217",
+     "20050218",
+     "20050221",
+     "20050222",
+     "20050223",
+     "20050224",
+     "20050225",
+     "20050228",
+     "20050301",
+     "20050302",
+     "20050303",
+     "20050304",
+     "20050307",
+     "20050308",
+     "20050309",
+     "20050310",
+     "20050311",
+     "20050314",
+     "20050315",
+     "20050316",
+     "20050317",
+     "20050318",
+     "20050321"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20041231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "changePct",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 4614.35,
+      "tradingVol": 0.0,
+      "change": 0.58
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00300",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "沪深300全收益指数",
+    "official_full_name_en": "CSI 300 Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI 300 Total Return Index",
+      "supports": "gross_total_return"
+     },
+     {
+      "level": "official_methodology_document",
+      "source": "reports/evidence/phase3B6_2_3_0/index_methodology/000300_Index_Methodology_cn.pdf",
+      "section": "4.6 全收益指数和净收益指数",
+      "value": "T日全收益指数 = T-1日全收益指数收盘点位 × 调整后市值/T-1调整后市值；样本税前现金红利再投资",
+      "supports": "gross_total_return",
+      "note": "官方编制方案明文：全收益使用**税前**现金红利，净收益使用**税后**现金红利，两者不得混淆"
+     }
+    ],
+    "evidence_level": "official_methodology_document",
+    "has_official_formula_document": true,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5314,
+    "blocked_count": 9,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5314,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5314,
+    "annualized_return": 0.09201751752667042,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00300",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:39:03",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2005-04-08",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 63,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00300",
+    "segment_requests_available": true,
+    "checked": true,
+    "segment_count": 23,
+    "full_dates": 5323,
+    "segment_dates": 5340,
+    "identical": false,
+    "only_in_full": [
+     "20040101",
+     "20041231",
+     "20081231",
+     "20091231",
+     "20101231"
+    ],
+    "only_in_segment": [
+     "20050101",
+     "20060101",
+     "20070101",
+     "20080101",
+     "20090101",
+     "20100101",
+     "20110101",
+     "20120101",
+     "20130101",
+     "20140101",
+     "20150101",
+     "20160101",
+     "20170101",
+     "20180101",
+     "20190101",
+     "20200101",
+     "20210101",
+     "20220101",
+     "20230101",
+     "20240101",
+     "20250101",
+     "20260101"
+    ],
+    "value_conflicts": [],
+    "intra_segment_conflicts": [],
+    "no_value_conflict": true,
+    "explanation": "差异全部来自 startDate 起点填充与 endDate 截断边界，不是同一天的两套数值。**没有任何日期出现数值冲突**，但不同切分方式会得到不同日期集合——因此不存在任何请求方式能获得「纯真实」的完整日期集合"
+   }
+  },
+  "H00905": {
+   "source_authenticity": {
+    "tr_code": "H00905",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00905.json",
+    "sha256": "ce5510a62095d3c40d21419e643900ba58ecdf05937bd3caeabc8be37bdab641",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:40:04",
+    "record_count": 5323,
+    "basic_sha256": "b1ac3733e668f0bb3c88f70f79ba66f0862703ce0fcad0438451220295a27395",
+    "official_code": "H00905",
+    "official_full_name": "中证小盘500全收益指数",
+    "official_full_name_en": "CSI Smallcap 500 Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2004-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2007-01-15",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00905"
+    ],
+    "returned_names": [
+     "中证小盘500全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5323,
+    "valid_date_count": 5323,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 5323,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 5323
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5322,
+    "max_gap_days": 365,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20041231",
+     "calendar_days": 365
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 6
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5322,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 3,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20041231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "changePct",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 6060.55,
+      "tradingVol": 0.0,
+      "change": 0.64
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00905",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证小盘500全收益指数",
+    "official_full_name_en": "CSI Smallcap 500 Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI Smallcap 500 Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5314,
+    "blocked_count": 9,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5314,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5314,
+    "annualized_return": 0.10805832808666338,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00905",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:40:04",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2007-01-15",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 492,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00905",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H00906": {
+   "source_authenticity": {
+    "tr_code": "H00906",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00906.json",
+    "sha256": "2789c592cf3a8f1dc30de0172f7a342ef5c9191256f35f214d3c7aad5fa76e2e",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:40:53",
+    "record_count": 5323,
+    "basic_sha256": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d",
+    "official_code": "H00906",
+    "official_full_name": "中证800全收益指数",
+    "official_full_name_en": "CSI 800 Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2004-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2007-01-15",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00906"
+    ],
+    "returned_names": [
+     "中证800全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5323,
+    "valid_date_count": 5323,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 5323,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 5323
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5322,
+    "max_gap_days": 365,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20041231",
+     "calendar_days": 365
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 6
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5322,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 3,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20041231",
+     "20180618"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20041231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "changePct",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 4906.05,
+      "tradingVol": 0.0,
+      "change": 0.59
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00906",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证800全收益指数",
+    "official_full_name_en": "CSI 800 Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI 800 Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5314,
+    "blocked_count": 9,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5314,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5314,
+    "annualized_return": 0.09563790614084411,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00906",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:40:53",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2007-01-15",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 492,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00906",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H00922": {
+   "source_authenticity": {
+    "tr_code": "H00922",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00922.json",
+    "sha256": "fdb91785c13627ecf0308e627d3df670973ed7673c4b36722117bd22bf3611dd",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:41:06",
+    "record_count": 5323,
+    "basic_sha256": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e",
+    "official_code": "H00922",
+    "official_full_name": "中证红利全收益指数",
+    "official_full_name_en": "CSI Dividend Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2004-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2008-05-26",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00922"
+    ],
+    "returned_names": [
+     "中证红利全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5323,
+    "valid_date_count": 5323,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 5323,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 5323
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5322,
+    "max_gap_days": 365,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20041231",
+     "calendar_days": 365
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 6
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5322,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 1166,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20041231",
+     "20050104",
+     "20050105",
+     "20050106",
+     "20050107",
+     "20050110",
+     "20050111",
+     "20050112",
+     "20050113",
+     "20050114",
+     "20050117",
+     "20050118",
+     "20050119",
+     "20050120",
+     "20050121",
+     "20050124",
+     "20050125",
+     "20050126",
+     "20050127",
+     "20050128",
+     "20050131",
+     "20050201",
+     "20050202",
+     "20050203",
+     "20050204",
+     "20050216",
+     "20050217",
+     "20050218",
+     "20050221",
+     "20050222",
+     "20050223",
+     "20050224",
+     "20050225",
+     "20050228",
+     "20050301",
+     "20050302",
+     "20050303",
+     "20050304",
+     "20050307",
+     "20050308",
+     "20050309",
+     "20050310",
+     "20050311",
+     "20050314",
+     "20050315",
+     "20050316",
+     "20050317",
+     "20050318",
+     "20050321"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20041231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change",
+      "changePct"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 6475.67,
+      "tradingVol": 0.0,
+      "change": 0.0
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00922",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证红利全收益指数",
+    "official_full_name_en": "CSI Dividend Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI Dividend Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5314,
+    "blocked_count": 9,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5314,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5314,
+    "annualized_return": 0.1263364179293256,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00922",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:41:06",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2008-05-26",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 822,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00922",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H00942": {
+   "source_authenticity": {
+    "tr_code": "H00942",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H00942.json",
+    "sha256": "21fad987b22a02e0c014002af04ec8c59f9d6e54a10601bc72ba277a97b09bb5",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:41:33",
+    "record_count": 5323,
+    "basic_sha256": "7498475b391917e6eb53377958a716f89b3f2380138a8213fdb7ae112fde3f47",
+    "official_code": "H00942",
+    "official_full_name": "中证内地消费主题全收益指数",
+    "official_full_name_en": "CSI China Mainland Consumer Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2004-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2009-10-28",
+    "currency": "人民币",
+    "returned_codes": [
+     "H00942"
+    ],
+    "returned_names": [
+     "中证内地消费主题全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5323,
+    "valid_date_count": 5323,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 5323,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 5323
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5322,
+    "max_gap_days": 365,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20041231",
+     "calendar_days": 365
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "gap_count": 1,
+      "total_calendar_days": 365
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 6
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20041231",
+      "calendar_days": 365,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5322,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 1166,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20041231",
+     "20050104",
+     "20050105",
+     "20050106",
+     "20050107",
+     "20050110",
+     "20050111",
+     "20050112",
+     "20050113",
+     "20050114",
+     "20050117",
+     "20050118",
+     "20050119",
+     "20050120",
+     "20050121",
+     "20050124",
+     "20050125",
+     "20050126",
+     "20050127",
+     "20050128",
+     "20050131",
+     "20050201",
+     "20050202",
+     "20050203",
+     "20050204",
+     "20050216",
+     "20050217",
+     "20050218",
+     "20050221",
+     "20050222",
+     "20050223",
+     "20050224",
+     "20050225",
+     "20050228",
+     "20050301",
+     "20050302",
+     "20050303",
+     "20050304",
+     "20050307",
+     "20050308",
+     "20050309",
+     "20050310",
+     "20050311",
+     "20050314",
+     "20050315",
+     "20050316",
+     "20050317",
+     "20050318",
+     "20050321"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20041231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change",
+      "changePct"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20041231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 10721.51,
+      "tradingVol": 0.0,
+      "change": 0.0
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H00942",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证内地消费主题全收益指数",
+    "official_full_name_en": "CSI China Mainland Consumer Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI China Mainland Consumer Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5314,
+    "blocked_count": 9,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5314,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5314,
+    "annualized_return": 0.13416604637179996,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H00942",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:41:33",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2009-10-28",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 1170,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H00942",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H20184": {
+   "source_authenticity": {
+    "tr_code": "H20184",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20184.json",
+    "sha256": "bfa94ccde1a0b63ec6499d24a632b06e94fd86f2017651162cf46031daf3ff5c",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:41:41",
+    "record_count": 5322,
+    "basic_sha256": "dc3f32265597505e22374f63e2ca889958e70efde052ea7f7bfdff1d5a1331cc",
+    "official_code": "H20184",
+    "official_full_name": "中证全指半导体产品与设备全收益指数",
+    "official_full_name_en": "CSI All Share Semiconductors & Semiconductor Equipment Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2004-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2013-07-15",
+    "currency": "人民币",
+    "returned_codes": [
+     "H20184"
+    ],
+    "returned_names": [
+     "中证全指半导体产品与设备全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 5322,
+    "valid_date_count": 5322,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [
+     "20130628"
+    ],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": false,
+    "structure_ok": false
+   },
+   "ohlc_completeness": {
+    "record_count": 5322,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 5322
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 5321,
+    "max_gap_days": 369,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20050104",
+     "calendar_days": 369
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20050104",
+      "calendar_days": 369
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20050104",
+      "gap_count": 1,
+      "total_calendar_days": 369
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "gap_count": 1,
+      "total_calendar_days": 12
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 7,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 6
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20050104",
+      "calendar_days": 369,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20050204",
+      "next": "20050216",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20060125",
+      "next": "20060206",
+      "calendar_days": 12,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 5320,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [
+     {
+      "date": "20130628",
+      "prev_date": "20130627",
+      "ret": -1.0
+     }
+    ],
+    "extreme_return_count": 1,
+    "price_jumps": [
+     {
+      "date": "20130628",
+      "prev_date": "20130627",
+      "ret": -1.0
+     }
+    ],
+    "price_jump_count": 1,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 1,
+    "trading_vol_zero_dates": [
+     "20180618"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20050104",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 994.47,
+       "second_value": 994.47
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 22824.0,
+       "second_value": 22824.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change",
+      "changePct"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20050104 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [
+     "20130628"
+    ],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 3422.74,
+      "tradingVol": 0.0,
+      "change": 0.0
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H20184",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证全指半导体产品与设备全收益指数",
+    "official_full_name_en": "CSI All Share Semiconductors & Semiconductor Equipment Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI All Share Semiconductors & Semiconductor Equipment Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 5311,
+    "blocked_count": 11,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 7,
+     "invalid_current_value": 1,
+     "invalid_previous_value": 1,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 5311,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 5311,
+    "annualized_return": 0.12535833765577897,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H20184",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:41:41",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2013-07-15",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 2068,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q1",
+    "grade_name": "原始数据存在，但关键质量问题未解决",
+    "meaning": "结构层存在硬性缺陷（重复/倒序/非有限/非正收盘），无法用于任何计算",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": false,
+     "grade_at_least_Q1": false
+    },
+    "failed_required_conditions": [
+     "all_close_positive"
+    ],
+    "triggered_forbidden_conditions": [],
+    "next_grade": "Q2",
+    "next_grade_blockers": [
+     "start_padding_resolved"
+    ],
+    "next_grade_forbidden_blockers": [],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "仅可查看原始响应",
+     "不得用于任何数值计算"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H20184",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H20539": {
+   "source_authenticity": {
+    "tr_code": "H20539",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20539.json",
+    "sha256": "32a128fd457dcffbcf9ce3c23c633ed8e2a4a9815dc84d37961482ea4098522e",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:41:53",
+    "record_count": 4352,
+    "basic_sha256": "18907a63f4b6ab209e517727a19948b14649e1c378c309d77a1e214a6d985bb5",
+    "official_code": "H20539",
+    "official_full_name": "中证白酒全收益指数",
+    "official_full_name_en": "CSI Liquor Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2008-12-31",
+    "basic_index": 1000.0,
+    "publish_date": "2015-01-21",
+    "currency": "人民币",
+    "returned_codes": [
+     "H20539"
+    ],
+    "returned_names": [
+     "中证白酒全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 4352,
+    "valid_date_count": 4352,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 4352,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 4352
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 4351,
+    "max_gap_days": 1826,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20081231",
+     "calendar_days": 1826
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20081231",
+      "calendar_days": 1826
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20081231",
+      "gap_count": 1,
+      "total_calendar_days": 1826
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 5,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 4
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20081231",
+      "calendar_days": 1826,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 4351,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 1,
+    "trading_vol_zero_dates": [
+     "20180618"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20081231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 1000.0,
+       "second_value": 1000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 51460448.0,
+       "second_value": 51460448.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "changePct",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20081231 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 8059.48,
+      "tradingVol": 0.0,
+      "change": 0.0
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H20539",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证白酒全收益指数",
+    "official_full_name_en": "CSI Liquor Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI Liquor Total Return Index",
+      "supports": "gross_total_return"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 4345,
+    "blocked_count": 7,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 5,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 4345,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 4345,
+    "annualized_return": 0.14731311595306584,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H20539",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:41:53",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2015-01-21",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 1470,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H20539",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "H20930": {
+   "source_authenticity": {
+    "tr_code": "H20930",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_H20930.json",
+    "sha256": "8132b8db13f247dfe491d10e9dea400f6b807a7aa83983efc6b6face4e29136e",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:42:14",
+    "record_count": 3005,
+    "basic_sha256": "faffba0d41b7dbb450edd6f72137e63950a907136739b3e76c138744517a28a0",
+    "official_code": "H20930",
+    "official_full_name": "中证港股通综合全收益指数",
+    "official_full_name_en": "CSI HK Connect Composite Total Return Index",
+    "index_type": "stock",
+    "basic_date": "2014-11-14",
+    "basic_index": 3000.0,
+    "publish_date": "2017-01-16",
+    "currency": "港元",
+    "returned_codes": [
+     "H20930"
+    ],
+    "returned_names": [
+     "中证港股通综合全收益指数"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 3005,
+    "valid_date_count": 3005,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 3005,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 3005
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 3004,
+    "max_gap_days": 3970,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20141114",
+     "calendar_days": 3970
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20141114",
+      "calendar_days": 3970
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20141114",
+      "gap_count": 1,
+      "total_calendar_days": 3970
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 1,
+    "kind_distribution": {
+     "start_padding_induced": 1
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20141114",
+      "calendar_days": 3970,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 3004,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 42,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20141114",
+     "20141225",
+     "20141226",
+     "20150101",
+     "20150219",
+     "20150220",
+     "20150403",
+     "20150406",
+     "20150407",
+     "20150501",
+     "20150525",
+     "20150701",
+     "20150903",
+     "20150928",
+     "20151001",
+     "20151021",
+     "20151225",
+     "20160101",
+     "20160208",
+     "20160209",
+     "20160210",
+     "20160325",
+     "20160328",
+     "20160404",
+     "20160502",
+     "20160609",
+     "20160701",
+     "20160916",
+     "20161010",
+     "20161021",
+     "20161226",
+     "20161227",
+     "20170823",
+     "20180618",
+     "20181225",
+     "20201013",
+     "20211013",
+     "20230717",
+     "20230901",
+     "20230908",
+     "20240906"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20141114",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 3000.0,
+       "second_value": 3000.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "changePct",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20141114 的 7 个关键字段全部一致：实值一致 close, changePct, tradingVol；两侧同为 null open, high, low, change，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [
+     {
+      "date": "20180618",
+      "close": 4312.17,
+      "tradingVol": 0.0,
+      "change": 1.05
+     }
+    ],
+    "has_placeholder_20180618": true,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "H20930",
+    "return_basis": "gross_total_return",
+    "return_basis_cn": "全收益指数（税前现金红利再投资）",
+    "official_full_name_cn": "中证港股通综合全收益指数",
+    "official_full_name_en": "CSI HK Connect Composite Total Return Index",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "CSI HK Connect Composite Total Return Index",
+      "supports": "gross_total_return"
+     },
+     {
+      "level": "official_methodology_document",
+      "source": "reports/evidence/phase3B6_2_3_0/index_methodology/930930_factsheet.pdf",
+      "section": "衍生指数",
+      "value": "指数单张列明 H20930 为 930930 的全收益指数代码",
+      "supports": "gross_total_return",
+      "note": "官方指数单张确认 H20930 是 930930 的**全收益**版本，但单张未给出计算公式明文"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "gross_total_return",
+    "return_count": 3002,
+    "blocked_count": 3,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 1,
+     "excluded_placeholder": 1
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 3002,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 3002,
+    "annualized_return": 0.03980095624744817,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "H20930",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:42:14",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2017-01-16",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 566,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q2",
+    "grade_name": "结构质量通过，但连续性或异常问题未完全解决",
+    "meaning": "结构可用，但仍有未解决的占位行/缺口/异常，不能进入计算口径环节",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": true,
+     "gaps_fully_attributed": true
+    },
+    "failed_required_conditions": [],
+    "triggered_forbidden_conditions": [
+     "unresolved_placeholder_rows"
+    ],
+    "next_grade": "Q3",
+    "next_grade_blockers": [
+     "return_basis_known",
+     "return_series_computable",
+     "no_blocking_anomaly"
+    ],
+    "next_grade_forbidden_blockers": [
+     "unresolved_placeholder_rows"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "可做结构层描述性检查",
+     "不得生成正式收益率序列"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "任何收益率计算与对外发布"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "H20930",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  },
+  "N00012": {
+   "source_authenticity": {
+    "tr_code": "N00012",
+    "raw_exists": true,
+    "raw_file": "reports/evidence/phase3B6_2_3_2_2_0/raw/full_N00012.json",
+    "sha256": "dfddee918c78e47f354de69c6841049037edfefe85351402ba1c6a7f62d4e3fc",
+    "sha256_verified": true,
+    "http_status": 200,
+    "request_time": "2026-12-01T15:42:12",
+    "record_count": 3378,
+    "basic_sha256": "12625ae7ce88ceba8dc5cdb6d5308083d25ecbc19313a553e4d4b2fc601a325d",
+    "official_code": "N00012",
+    "official_full_name": "上证国债指数(利息及再投资)",
+    "official_full_name_en": "SSE Government Bond Index(Interest and Reinvestment)",
+    "index_type": "bond",
+    "basic_date": "2012-12-31",
+    "basic_index": 100.0,
+    "publish_date": "2018-01-02",
+    "currency": "人民币",
+    "returned_codes": [
+     "N00012"
+    ],
+    "returned_names": [
+     "上证国债指数(利息及再投资)"
+    ],
+    "code_mapping_consistent": true,
+    "contract_fields_present": true,
+    "missing_contract_fields": [],
+    "field_type_anomalies": [],
+    "reproducible": true,
+    "reproducible_note": "同一原始响应可由 SHA256 复核；解析结果可从该 JSON 重新生成"
+   },
+   "structure_quality": {
+    "record_count": 3378,
+    "valid_date_count": 3378,
+    "invalid_date_count": 0,
+    "duplicate_dates": [],
+    "has_duplicate_dates": false,
+    "dates_ascending": true,
+    "descending_pairs": [],
+    "nonfinite_values": [],
+    "has_nonfinite_values": false,
+    "zero_close_dates": [],
+    "negative_close_dates": [],
+    "null_close_dates": [],
+    "all_close_positive": true,
+    "structure_ok": true
+   },
+   "ohlc_completeness": {
+    "record_count": 3378,
+    "field_present_counts": {
+     "open": 0,
+     "high": 0,
+     "low": 0,
+     "close": 3378
+    },
+    "open_high_low_absent_entirely": true,
+    "close_always_present": true,
+    "note": "open/high/low 在该接口早期区间本就不返回（null），属于接口字段覆盖范围差异，**不得**判定为数据缺失缺陷；收益率计算只依赖 close，不依赖 open/high/low"
+   },
+   "gaps": {
+    "gap_count": 3377,
+    "max_gap_days": 3287,
+    "max_gap": {
+     "prev": "20040101",
+     "next": "20121231",
+     "calendar_days": 3287
+    },
+    "long_gaps": [
+     {
+      "prev": "20040101",
+      "next": "20121231",
+      "calendar_days": 3287
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11
+     }
+    ],
+    "consecutive_gap_runs": [
+     {
+      "from": "20040101",
+      "to": "20121231",
+      "gap_count": 1,
+      "total_calendar_days": 3287
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "gap_count": 1,
+      "total_calendar_days": 11
+     }
+    ],
+    "note": "缺口统计只说明相邻记录之间的自然日跨度，**不得**解释为指数未发布；周末与法定节假日不构成异常"
+   },
+   "gap_attribution": {
+    "long_gap_count": 5,
+    "kind_distribution": {
+     "start_padding_induced": 1,
+     "holiday_closure": 4
+    },
+    "gaps": [
+     {
+      "prev": "20040101",
+      "next": "20121231",
+      "calendar_days": 3287,
+      "kind": "start_padding_induced",
+      "detail": "缺口起点 20040101 是 startsDate 起点填充行，不是真实记录；该跨度由填充机制造成，不是数据缺口",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20200123",
+      "next": "20200203",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20230928",
+      "next": "20231009",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20240208",
+      "next": "20240219",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     },
+     {
+      "prev": "20260213",
+      "next": "20260224",
+      "calendar_days": 11,
+      "kind": "holiday_closure",
+      "detail": "区间内交易所全部休市（法定长假），不构成异常",
+      "exchange_open_days_inside": 0,
+      "needs_manual_review": false
+     }
+    ],
+    "unexplained_gaps": [],
+    "has_unexplained_gap": false,
+    "note": "缺口归因只回答「这段跨度是否由交易所休市或基日之前造成」；**不得**把 no_records_on_open_days 直接解释为指数未发布，也不得把交易所休市当作指数发布日历"
+   },
+   "anomalies": {
+    "return_count": 3377,
+    "extreme_return_threshold": 0.2,
+    "extreme_returns": [],
+    "extreme_return_count": 0,
+    "price_jumps": [],
+    "price_jump_count": 0,
+    "trading_vol_available": true,
+    "trading_vol_zero_count": 2,
+    "trading_vol_zero_dates": [
+     "20040101",
+     "20121231"
+    ],
+    "trading_vol_negative_dates": [],
+    "note": "极端收益与价格跳变**不等于**数据错误；指数编制方案调整、成分股变更、除数修正均可能产生合理跳变，必须保留解释空间，不得自动修正"
+   },
+   "known_anomalies": {
+    "start_padding": {
+     "status": "confirmed_start_padding",
+     "detected": true,
+     "padding_date": "20040101",
+     "copied_from": "20121231",
+     "identical": true,
+     "fields_compared": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol"
+     ],
+     "field_comparison": {
+      "open": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "high": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "low": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "close": {
+       "verdict": "equal",
+       "first_value": 100.0,
+       "second_value": 100.0
+      },
+      "change": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "changePct": {
+       "verdict": "equal_null",
+       "first_value": null,
+       "second_value": null
+      },
+      "tradingVol": {
+       "verdict": "equal",
+       "first_value": 0.0,
+       "second_value": 0.0
+      }
+     },
+     "equal_fields": [
+      "close",
+      "tradingVol"
+     ],
+     "null_matched_fields": [
+      "open",
+      "high",
+      "low",
+      "change",
+      "changePct"
+     ],
+     "different_fields": [],
+     "missing_fields": [],
+     "unparseable_fields": [],
+     "evidence": "首条 20040101 与次条 20121231 的 7 个关键字段全部一致：实值一致 close, tradingVol；两侧同为 null open, high, low, change, changePct，判定为 startDate 起点填充",
+     "reason": "7 个关键字段全部一致"
+    },
+    "start_padding_status": "confirmed_start_padding",
+    "start_padding_detected": true,
+    "zero_or_negative_close_dates": [],
+    "placeholder_20180618": [],
+    "has_placeholder_20180618": false,
+    "first_date": "20040101",
+    "last_date": "20261130",
+    "note": "起点填充、休市占位、非正收盘三类疑点全部保留原值，不插值、不补齐、不回填、不修正"
+   },
+   "return_basis": {
+    "tr_code": "N00012",
+    "return_basis": "bond_interest_reinvestment",
+    "return_basis_cn": "债券利息再投资指数（财富类）",
+    "official_full_name_cn": "上证国债指数(利息及再投资)",
+    "official_full_name_en": "SSE Government Bond Index(Interest and Reinvestment)",
+    "evidence": [
+     {
+      "level": "official_index_full_name",
+      "source": "csindex index-basic-info 接口 indexFullNameEn 字段",
+      "value": "SSE Government Bond Index(Interest and Reinvestment)",
+      "supports": "bond_interest_reinvestment"
+     }
+    ],
+    "evidence_level": "official_index_full_name",
+    "has_official_formula_document": false,
+    "may_apply_000300_formula": false,
+    "note": "**不得**仅凭代码相似套用 000300 的全收益/净收益公式；每只指数必须有自身的口径证据"
+   },
+   "return_calculation": {
+    "computable": true,
+    "return_basis": "bond_interest_reinvestment",
+    "return_count": 3372,
+    "blocked_count": 6,
+    "block_reason_counts": {
+     "no_previous_value": 1,
+     "gap_exceeded": 5
+    },
+    "formula": "ret_t = close_t / close_{t-1} - 1",
+    "max_gap_days": 10,
+    "independent_verification": {
+     "verified": true,
+     "checked": 3372,
+     "mismatches": [],
+     "method": "(close_t - close_{t-1}) / close_{t-1} 与 close_t/close_{t-1}-1 互校"
+    },
+    "cumulative_point_count": 3372,
+    "annualized_return": 0.034092077955545586,
+    "note": "日收益率只使用相邻有效交易日收盘点位；跨缺口、零值、占位行一律阻断，不做任何插值",
+    "block_reason": null
+   },
+   "point_in_time": {
+    "tr_code": "N00012",
+    "point_in_time_proven": false,
+    "point_in_time_status": "unknown",
+    "capture_time": "2026-12-01T15:42:12",
+    "capture_note": "该时间点是**本轮抓取**原始响应的时间，不是历史数据的当时可用时间",
+    "publish_date": "2018-01-02",
+    "publish_date_usage": "index_level_publish_start_boundary_only",
+    "may_derive_daily_availability": false,
+    "rows_before_publish_date": 1217,
+    "has_backfilled_history": true,
+    "questions": {
+     "may_be_backcalculated": "unknown",
+     "may_be_backfilled": "unknown",
+     "may_be_revised": "unknown",
+     "was_available_at_the_time": "unknown",
+     "historical_snapshot_available": "unknown",
+     "can_reconstruct_what_researcher_saw": "unknown",
+     "may_cause_lookahead_bias": "unknown"
+    },
+    "evidence_gaps": [
+     "无历史快照（历史版本原始响应）",
+     "无官方逐日发布时间记录",
+     "无历史修订记录 / 修订公告",
+     "无接口历史版本留痕"
+    ],
+    "conclusion": "**无法证明 point-in-time availability**。当前接口返回的历史行情只能证明「今天能取到该记录」，不能证明「当时已可获得」、不能证明「未曾被修订」、也不能排除事后回溯计算。任何基于该数据的回测都存在未来数据泄漏风险",
+    "lookahead_risk": "unquantified",
+    "blocks_Q4": true
+   },
+   "quality_grade": {
+    "grade": "Q3",
+    "grade_name": "数据质量和计算口径通过，可用于受限描述性研究",
+    "meaning": "可计算受限的描述性统计，**不代表**可回测、可排名、可构建收益序列",
+    "checks": {
+     "raw_exists": true,
+     "sha256_verified": true,
+     "parseable": true,
+     "no_duplicate_dates": true,
+     "dates_ascending": true,
+     "no_nonfinite_values": true,
+     "all_close_positive": true,
+     "grade_at_least_Q1": true,
+     "start_padding_resolved": true,
+     "unresolved_placeholder_rows": false,
+     "gaps_fully_attributed": true,
+     "grade_at_least_Q2": true,
+     "return_basis_known": true,
+     "return_series_computable": true,
+     "no_blocking_anomaly": true,
+     "grade_at_least_Q3": true,
+     "point_in_time_proven": false,
+     "no_lookahead_risk": false
+    },
+    "failed_required_conditions": [
+     "point_in_time_proven",
+     "no_lookahead_risk"
+    ],
+    "triggered_forbidden_conditions": [
+     "point_in_time_unknown"
+    ],
+    "next_grade": "Q4",
+    "next_grade_blockers": [
+     "point_in_time_proven",
+     "no_lookahead_risk"
+    ],
+    "next_grade_forbidden_blockers": [
+     "point_in_time_unknown"
+    ],
+    "is_max_grade": false,
+    "allowed_usage": [
+     "受限描述性研究（单指数、口径明确、无跨缺口拼接）",
+     "可做数据质量诊断"
+    ],
+    "forbidden_usage": [
+     "正式回测",
+     "正式排名",
+     "收益序列构建（series_build）",
+     "跨口径指数比较",
+     "把历史行情记录当作实际发布证据",
+     "未经人工批准的正式研究准入"
+    ],
+    "upgrade_note": "等级由显式规则计算得出，**不得**因为测试通过而升级；**不得**因为数据质量通过而推导实际发布状态；**不得**因为计算出收益率就允许回测"
+   },
+   "cross_interval": {
+    "tr_code": "N00012",
+    "segment_requests_available": false,
+    "checked": false,
+    "reason": "该候选仅有单次全量请求，无不同区间可比对；不构成缺陷，但也不能据此声称跨区间一致"
+   }
+  }
+ },
+ "data_protection": {
+  "snapshot": {
+   "tr_index_daily_raw": 55942,
+   "index_daily": 50603,
+   "market_calendar_day": 9130,
+   "index_publication_calendar": 0,
+   "cal_source": 7,
+   "SSE": 1096,
+   "SZSE": 8034,
+   "H20184_20130628_close": 0.0,
+   "integrity_check": "ok",
+   "foreign_key_check": 0,
+   "index_daily_fingerprint": "dbbd07c1339e99f27b0aeadb43eb56848776dbbad97f3fb7b9748bbd2f1e61f6",
+   "evidence_basis": {
+    "derived_open": 727,
+    "derived_weekend": 267,
+    "official_daily_verified": 8034,
+    "officially_announced_closed": 102
+   }
+  },
+  "differences": {},
+  "protected": true,
+  "evidence": {
+   "checked": 354,
+   "bad": [],
+   "groups": {
+    "official_56": {
+     "checked": 56,
+     "bad": []
+    },
+    "szse_264": {
+     "checked": 264,
+     "bad": []
+    },
+    "original_34": {
+     "checked": 34,
+     "bad": []
+    }
+   },
+   "all_ok": true
+  }
+ },
+ "evidence_manifest": "reports/phase3B6_2_3_3_evidence_manifest.json",
+ "immutable_conclusions": {
+  "actual_publication_status": "unknown（12 只全部）",
+  "T4": 0,
+  "T5": 0,
+  "tradeDate_is_not_publish_time": true,
+  "publishDate_cannot_derive_daily_state": true,
+  "exchange_calendar_cannot_replace_index_calendar": true,
+  "historical_record_exists_is_not_actual_publication": true,
+  "historical_revision_mechanism_not_proven": true,
+  "point_in_time_availability_not_proven": true,
+  "start_padding_rows": 12,
+  "suspected_placeholder_rows": 8,
+  "H20184_20130628_close_kept": 0.0
+ },
+ "_self_check": {
+  "twelve_candidates_audited": true,
+  "all_shas_verified": true,
+  "no_duplicate_dates": true,
+  "no_nonfinite_values": true,
+  "all_returns_independently_verified": true,
+  "all_publication_status_unknown": true,
+  "all_point_in_time_unknown": true,
+  "no_candidate_reached_Q4": true,
+  "gates_unchanged": true,
+  "data_protected": true
+ }
+}
