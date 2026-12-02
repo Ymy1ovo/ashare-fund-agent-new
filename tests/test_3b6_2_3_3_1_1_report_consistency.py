@@ -299,3 +299,191 @@ def test_no_vacuous_assertion():
         e = node.test
         if isinstance(e, ast.Constant) and e.value is True:
             raise AssertionError(f"恒真断言于第 {node.lineno} 行")
+
+
+# ============================================================ 阻断统计一致性
+BLOCK_REASONS = ("excluded_backfilled_history", "excluded_start_padding",
+                 "anchor_reset_after_excluded_row", "gap_exceeded")
+
+# 逐只期望值（由矩阵 detail 实测得出，测试会与 JSON 实际值对账）
+EXPECTED_PER_CODE = {
+    "399997CNY02": {"excluded_backfilled_history": 1469,
+                    "excluded_start_padding": 1,
+                    "anchor_reset_after_excluded_row": 1,
+                    "gap_exceeded": 4},
+    "H00012": {"excluded_backfilled_history": 1216,
+               "excluded_start_padding": 1,
+               "anchor_reset_after_excluded_row": 1,
+               "gap_exceeded": 4},
+    "N00012": {"excluded_backfilled_history": 1216,
+               "excluded_start_padding": 1,
+               "anchor_reset_after_excluded_row": 1,
+               "gap_exceeded": 4},
+}
+EXPECTED_TOTAL = {"excluded_backfilled_history": 3901,
+                  "excluded_start_padding": 3,
+                  "anchor_reset_after_excluded_row": 3,
+                  "gap_exceeded": 12}
+EXPECTED_BLOCK_TOTAL = 3919
+
+
+def _block_counts(detail: dict, code: str) -> dict:
+    return detail[code]["return_calculation"]["block_reason_counts"]
+
+
+def test_block_counts_read_from_real_json(detail):
+    """阻断统计必须从 JSON 真实字段读取，且 3 只都有非空计数。"""
+    for code in Q3_CODES:
+        bc = _block_counts(detail, code)
+        assert bc, f"{code} 的 block_reason_counts 为空"
+        for r in BLOCK_REASONS:
+            assert r in bc, f"{code} 缺少阻断原因 {r}"
+
+
+def test_block_counts_per_code_match(detail):
+    """逐只核验四种阻断原因的数值。"""
+    for code in Q3_CODES:
+        bc = _block_counts(detail, code)
+        for r in BLOCK_REASONS:
+            assert bc[r] == EXPECTED_PER_CODE[code][r], (
+                f"{code}.{r} 期望 {EXPECTED_PER_CODE[code][r]}，"
+                f"实际 {bc[r]}")
+
+
+def test_block_counts_sum_match(detail):
+    """汇总核验 3,901 / 3 / 3 / 12。"""
+    total = {r: 0 for r in BLOCK_REASONS}
+    for code in Q3_CODES:
+        bc = _block_counts(detail, code)
+        for r in BLOCK_REASONS:
+            total[r] += bc[r]
+    for r in BLOCK_REASONS:
+        assert total[r] == EXPECTED_TOTAL[r], (
+            f"{r} 汇总期望 {EXPECTED_TOTAL[r]}，实际 {total[r]}")
+
+
+def test_block_total_is_3919(detail):
+    """阻断总计必须为 3,919。"""
+    total = 0
+    for code in Q3_CODES:
+        total += sum(_block_counts(detail, code).values())
+    assert total == EXPECTED_BLOCK_TOTAL, f"阻断总计 {total} ≠ 3,919"
+
+
+def test_blocked_nine_have_empty_counts(detail):
+    """9 只 Q1/Q2 不得有阻断计数（它们根本没进入计算）。"""
+    for code in BLOCKED_CODES:
+        bc = _block_counts(detail, code)
+        assert bc == {}, f"{code} 不应有阻断计数，实际 {bc}"
+
+
+def test_report_4_3_matches_json(ret_md, detail):
+    """报告第 4.3 节的数字必须与 JSON 真实统计一致。"""
+    # 定位 4.3 节
+    i = ret_md.index("### 4.3 阻断明细")
+    j = ret_md.index("### 4.4", i)
+    sec = ret_md[i:j]
+
+    # 4.3 必须出现正确的汇总数字
+    for r, v in EXPECTED_TOTAL.items():
+        assert f"{v:,}" in sec or str(v) in sec, (
+            f"4.3 节缺少 {r} 的正确值 {v:,}")
+    assert "3,919" in sec, "4.3 节缺少阻断总计 3,919"
+
+    # 必须不得出现错误的 3,902
+    assert "3,902" not in sec, "4.3 节仍含错误数字 3,902"
+
+    # 逐只明细也要在 4.3 中出现
+    for code in Q3_CODES:
+        assert code in sec, f"4.3 节缺少逐只明细 {code}"
+        bc = _block_counts(detail, code)
+        for r in BLOCK_REASONS:
+            assert f"{bc[r]:,}" in sec or str(bc[r]) in sec, (
+                f"4.3 节缺少 {code}.{r} = {bc[r]}")
+
+
+def test_report_4_3_declares_scope(ret_md):
+    """4.3 节必须声明统计范围仅为 3 只 Q3。"""
+    i = ret_md.index("### 4.3 阻断明细")
+    j = ret_md.index("### 4.4", i)
+    sec = ret_md[i:j]
+    assert "3 只" in sec or "三只" in sec
+    assert "Q3" in sec
+    for code in Q3_CODES:
+        assert code in sec
+
+
+def test_report_4_3_explains_padding_distinction(ret_md):
+    """4.3 节必须说明起点填充与回溯历史的分类区别（防重复计数）。"""
+    i = ret_md.index("### 4.3 阻断明细")
+    j = ret_md.index("### 4.4", i)
+    sec = ret_md[i:j]
+    assert "3,904" in sec, "4.3 应说明 4.4 的 3,904 来源"
+    assert "起点填充行" in sec
+    assert "不重复计入" in sec or "单独归入" in sec
+
+
+def test_backfilled_equals_total_minus_padding(detail):
+    """excluded_backfilled_history = 发布日前排除总数 − 起点填充行数。"""
+    # 发布日前排除总数（4.4 节口径）：从 candidates 的 rows_before_publish 取
+    rows_before = 0
+    for code in Q3_CODES:
+        br = detail[code].get("backfilled_history") or {}
+        n = br.get("rows_before_publish_date")
+        if n is None:
+            n = br.get("rows_before_publish_date_excluded")
+        assert n is not None, f"{code} 缺少发布日前排除数"
+        rows_before += n
+    assert rows_before == 3904, f"发布日前排除总数 {rows_before} ≠ 3,904"
+
+    padding = sum(_block_counts(detail, c)["excluded_start_padding"]
+                  for c in Q3_CODES)
+    assert padding == 3
+
+    backfilled = sum(_block_counts(detail, c)["excluded_backfilled_history"]
+                     for c in Q3_CODES)
+    assert backfilled == rows_before - padding, (
+        f"{backfilled} ≠ {rows_before} − {padding}")
+
+
+def test_changelog_block_stats_consistent(matrix):
+    """CHANGELOG 中的阻断统计必须与 JSON 一致。"""
+    t = CHANGELOG.read_text(encoding="utf-8")
+    assert "3,919" in t
+    assert "3,901" in t
+    # 3,902 只允许出现在「修正说明」里（说明改了哪个错误），
+    # 不允许作为生效统计值出现
+    for line in t.splitlines():
+        if "3,902" in line:
+            ok = any(k in line for k in ("修正", "错误", "→", "已修复",
+                                          "不得", "残留", "原写", "导致"))
+            assert ok, f"CHANGELOG 出现未加说明的 3,902：{line.strip()}"
+
+
+def test_no_stale_3902_in_reports(matrix):
+    """三份报告文件中不得残留错误的 3,902（含修正说明也不允许）。"""
+    for f in (RETURN_MD, DESIGN_MD, MATRIX_MD):
+        t = f.read_text(encoding="utf-8")
+        assert "3,902" not in t, f"{f.name} 仍含错误数字 3,902"
+
+
+def test_report_4_3_value_is_3901(ret_md):
+    """报告 4.3 的 excluded_backfilled_history 生效值必须是 3,901。"""
+    i = ret_md.index("### 4.3 阻断明细")
+    j = ret_md.index("### 4.4", i)
+    sec = ret_md[i:j]
+    # 汇总行必须是 3,901
+    assert "| `excluded_backfilled_history` | **3,901** |" in sec
+    # 合计行必须是 3,919
+    assert "| **合计** | **3,919** |" in sec
+
+
+def test_matrix_json_unchanged_by_this_round():
+    """本轮不得修改 JSON 矩阵的真实计算结果。"""
+    m = json.loads(MATRIX_JSON.read_text(encoding="utf-8"))
+    total = 0
+    for code in Q3_CODES:
+        bc = m["detail"][code]["return_calculation"]["block_reason_counts"]
+        assert bc == EXPECTED_PER_CODE[code]
+        total += sum(bc.values())
+    assert total == EXPECTED_BLOCK_TOTAL

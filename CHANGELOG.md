@@ -1,5 +1,129 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.3.1.1.1 Q3收益率阻断统计与机器可读矩阵一致性修复
+
+**修正报告 4.3 节 `excluded_backfilled_history` 3,902 → 3,901，阻断总计保持 3,919。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `b0388597a77557e37c4ca710e47666564dc196db` |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、修复内容**
+
+报告 `phase3B6_2_3_3_return_calculation_report.md` 第 4.3 节原写
+`excluded_backfilled_history = 3,902`，导致表格合计实为 3,920 次，
+与矩阵 JSON 和 CHANGELOG 的 3,919 不一致。
+
+**修正为 3,901，合计 3,919。**
+
+**二、真实数据（从矩阵 JSON 读取，非硬编码）**
+
+数据路径：`reports/phase3B6_2_3_3_candidate_matrix.json`
+→ `detail.<代码>.return_calculation.block_reason_counts`
+
+| 代码 | `excluded_backfilled_history` | `excluded_start_padding` | `anchor_reset_after_excluded_row` | `gap_exceeded` |
+| --- | ---: | ---: | ---: | ---: |
+| `399997CNY02` | 1,469 | 1 | 1 | 4 |
+| `H00012` | 1,216 | 1 | 1 | 4 |
+| `N00012` | 1,216 | 1 | 1 | 4 |
+| **合计** | **3,901** | **3** | **3** | **12** |
+
+**阻断总计 = 3,901 + 3 + 3 + 12 = 3,919 次。**
+
+**三、分类口径（本轮重点澄清）**
+
+| 口径 | 数值 | 含义 |
+| --- | ---: | --- |
+| 4.4 节「排除回溯条数」 | **3,904** | 发布日前被排除的**原始记录总数**（1,470 + 1,217 + 1,217） |
+| 其中起点填充行 | **3** | 每只 1 条，单独归入 `excluded_start_padding` |
+| `excluded_backfilled_history` | **3,901** | = 3,904 − 3，**不重复计入**填充行 |
+
+> **不得把 3,904 直接写成 `excluded_backfilled_history`。**
+
+**四、报告 4.3 节增强**
+
+- 明确声明统计范围仅为 **3 只 Q3** 允许受限计算的指数；
+- 标注数据来源 JSON 路径；
+- 新增**逐只明细表**（1,469 / 1,216 / 1,216 等）；
+- 新增合计行 **3,919**；
+- 新增「分类口径（易错点）」说明块，解释 3,904 与 3,901 的关系。
+
+**五、其他文件核查**
+
+| 文件 | 是否存在同类错误 | 结果 |
+| --- | --- | --- |
+| `phase3B6_2_3_3_return_calculation_report.md` | **有**（4.3 节 3,902） | **已修复** |
+| `phase3B6_2_3_3_design.md` | 无 | ✅ |
+| `phase3B6_2_3_3_candidate_matrix.md` | 无 | ✅ |
+| `CHANGELOG.md` | 无（原本就是 3,901） | ✅ |
+
+**六、独立验证口径保持不变**
+
+| 项 | 值 |
+| --- | --- |
+| 3 只 Q3 真实数据互校 | **7,188 条，mismatch = 0** |
+| 9 只 Q1/Q2 参与互校 | **checked = 0**（权限阻断，非失败） |
+| 合成测试冒充真实验证 | **否**（已明确区分） |
+
+**七、新增测试（13 项）**
+
+| 测试 | 覆盖 |
+| --- | --- |
+| `test_block_counts_read_from_real_json` | 从真实 JSON 字段读取，非硬编码 |
+| `test_block_counts_per_code_match` | 逐只核验四类数值 |
+| `test_block_counts_sum_match` | 汇总 3,901 / 3 / 3 / 12 |
+| `test_block_total_is_3919` | 阻断总计 3,919 |
+| `test_blocked_nine_have_empty_counts` | 9 只 Q1/Q2 无阻断计数 |
+| `test_report_4_3_matches_json` | 报告 4.3 与 JSON 一致 |
+| `test_report_4_3_declares_scope` | 4.3 声明仅 3 只 Q3 |
+| `test_report_4_3_explains_padding_distinction` | 说明填充与回溯分类区别 |
+| `test_backfilled_equals_total_minus_padding` | 3,901 = 3,904 − 3 |
+| `test_changelog_block_stats_consistent` | CHANGELOG 一致 |
+| `test_no_stale_3902_in_reports` | 三份报告无残留 3,902 |
+| `test_report_4_3_value_is_3901` | 4.3 生效值必须是 3,901 |
+| `test_matrix_json_unchanged_by_this_round` | 本轮未改 JSON 计算结果 |
+
+**关键设计**：`test_report_4_3_matches_json` 直接解析报告文本并与
+JSON 实际值对账，若将来报告数字被改动而 JSON 未变，测试立即失败。
+
+**八、测试结果**
+
+| 项目 | 结果 |
+| --- | --- |
+| 专项测试（3 个文件） | **176 passed / 0 failed / 0 skipped / 45.26s** |
+| 其中一致性测试 | **37 passed**（原 24 + 新增 13） |
+
+**执行命令**：
+
+```
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest \
+  tests/test_3b6_2_3_3_1_1_report_consistency.py \
+  tests/test_3b6_2_3_3_1_semantics_fix.py \
+  tests/test_3b6_2_3_3_tr_quality.py -v
+```
+
+**日志路径**：`reports/evidence/phase3B6_2_3_3_1_1_1/pytest_special_output.txt`
+
+**九、未改动项（保持不变）**
+
+| 项 | 值 |
+| --- | --- |
+| Q1 / Q2 / Q3 / Q4 | **1 / 8 / 3 / 0** |
+| 实际发布状态 | **12 只全部 unknown** |
+| 历史时点可用性 | **12 只全部 unknown** |
+| T4 / T5 | **0 / 0** |
+| `ready_for_research_analysis` | **true** |
+| `ready_for_backtest` | **false** |
+| `ready_for_formal_ranking` | **false** |
+| `ready_for_3b6_2_3_1_series_build` | **false** |
+
+**未修改任何业务代码、收益率算法、JSON 计算结果、数据库或原始证据。**
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.3.1.1 收益率报告独立验证统计口径修正
 
 **文档事实一致性修复。只改报告与测试，不改业务代码、不重算真实数据、

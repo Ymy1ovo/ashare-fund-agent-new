@@ -242,13 +242,38 @@ ret = (close_t - close_{t-1}) / close_{t-1}
 
 ### 4.3 阻断明细（仅对 3 只允许受限计算的指数）
 
+**统计范围**：本节全部数字仅统计 **3 只 Q3 允许受限计算的指数**
+（`399997CNY02`、`H00012`、`N00012`），不含 9 只 Q1/Q2。
+
+数据来源：`reports/phase3B6_2_3_3_candidate_matrix.json` 中
+`detail.<代码>.return_calculation.block_reason_counts`。
+
 | 阻断原因 | 触发次数 | 说明 |
 | --- | ---: | --- |
-| `excluded_backfilled_history` | 3,902 | 发布日之前的回溯历史全部排除 |
+| `excluded_backfilled_history` | **3,901** | 发布日之前的回溯历史全部排除 |
 | `excluded_start_padding` | 3 | 每只 1 条起点填充行 |
 | `anchor_reset_after_excluded_row` | 3 | 填充行之后锚点重置 |
 | `gap_exceeded` | 12 | 跨期 > 10 自然日 |
 | `no_previous_value` | 0 | 首条已被填充行/回溯排除覆盖 |
+| **合计** | **3,919** | — |
+
+**逐只明细**：
+
+| 代码 | `excluded_backfilled_history` | `excluded_start_padding` | `anchor_reset_after_excluded_row` | `gap_exceeded` |
+| --- | ---: | ---: | ---: | ---: |
+| `399997CNY02` | 1,469 | 1 | 1 | 4 |
+| `H00012` | 1,216 | 1 | 1 | 4 |
+| `N00012` | 1,216 | 1 | 1 | 4 |
+| **合计** | **3,901** | **3** | **3** | **12** |
+
+> **分类口径（易错点）**：4.4 节「排除回溯条数」为 1,470 / 1,217 / 1,217，
+> 合计 **3,904**。这是**发布日前被排除的原始记录总数**，其中已包含
+> 每只 1 条起点填充行（3 条）。起点填充行在 `block_reason_counts` 中被
+> **单独归入 `excluded_start_padding`**，不重复计入
+> `excluded_backfilled_history`。
+>
+> 因此 `excluded_backfilled_history = 3,904 − 3 = 3,901`，
+> **不得**把 3,904 直接写成 `excluded_backfilled_history`。
 
 健康度校验：`anchor_isolation.isolated = True`（12 只全部），
 `anchor_violations_total = 0`，即 8 条已标占位行 + 1 条未标疑似 +
