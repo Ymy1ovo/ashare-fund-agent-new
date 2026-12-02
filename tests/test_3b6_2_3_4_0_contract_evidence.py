@@ -766,7 +766,8 @@ def test_contract_file_date_not_in_announcement_date(by_code):
         assert d["announcement_date"] is None, d["title"][:40]
         if d["document_publish_date"]:
             n += 1
-    assert n == 179
+    # 仅 file_disclosed 来源可填 document_publish_date
+    assert n == 127
 
 
 def test_effective_date_never_inferred_anywhere(by_code):
@@ -868,9 +869,9 @@ def test_gates_closed_after_date_fix(doc):
 def test_date_stats_consistent(doc):
     s = doc["summary"]
     assert s["notices_with_announcement_date"] == 12
-    assert s["notices_without_announcement_date"] == 0
-    assert s["files_with_document_publish_date"] == 179
+    assert s["files_with_document_publish_date"] == 127
     assert s["any_effective_date_filled"] == 0
+    assert s["files_missing_date_marker"] == 0
 
 
 def test_manifest_and_json_date_fields_match(doc, manifest):
@@ -890,3 +891,172 @@ def test_evidence_level_unchanged_by_date_fix(doc):
     """日期修复不得改变证据等级。"""
     lv = doc["summary"]["evidence_level_distribution"]
     assert lv["L1"] == 3 and lv["L2"] == 2 and lv["L4"] == 10
+
+
+# ============================================================ 3B-6.2.3.4.0.3 来源标记
+def test_12_notices_have_source_date_role(by_code):
+    """1. 所有12条公告均保存正确的 source_date_role。"""
+    nd = _notice_docs(by_code)
+    assert len(nd) == 12
+    for d in nd:
+        assert d["source_date_role"] == "announcement_disclosed", d["title"][:40]
+
+
+def test_12_notices_have_source_date_origin(by_code):
+    """2. 所有12条公告均保存正确的 source_date_origin。"""
+    for d in _notice_docs(by_code):
+        assert d["source_date_origin"] == "cninfo.announcementTime", d["title"][:40]
+
+
+def test_custody_source_date_traceable(by_code):
+    """3. 9份托管协议的来源日期角色和来源字段均可追溯。"""
+    cu = [d for f in by_code.values() for d in f["archived_documents"]
+          if d["document_kind"] == "custody_agreement"]
+    assert len(cu) == 9
+    for d in cu:
+        assert d["source_date_role"] == "announcement_disclosed"
+        assert d["source_date_origin"] == "cninfo.announcementTime"
+        assert d["source_date_raw"], d["title"][:40]
+
+
+def test_efunds_source_date_traceable(by_code):
+    """4. 易方达官网文件的来源日期角色和来源字段均可追溯。"""
+    ef = [d for f in by_code.values() for d in f["archived_documents"]
+          if "efunds" in (d.get("url") or "")]
+    assert len(ef) == 127
+    for d in ef:
+        assert d["source_date_role"] == "file_disclosed", d["title"][:40]
+        assert d["source_date_origin"] == "efunds.publishDate"
+
+
+def test_no_marker_lost_in_conversion(doc):
+    """5. 中间转换不得丢失日期来源标记。"""
+    assert doc["summary"]["files_missing_date_marker"] == 0
+    for f in doc["funds"]:
+        for d in f["archived_documents"]:
+            assert d["source_date_role"] in ("announcement_disclosed",
+                                             "file_disclosed"), d["title"][:40]
+            assert d["source_date_origin"] in ("cninfo.announcementTime",
+                                               "efunds.publishDate")
+
+
+def test_custody_announcement_date_not_used_as_publish_date(by_code):
+    """6. 托管协议不得把公告披露日冒充文件发布日期。"""
+    cu = [d for f in by_code.values() for d in f["archived_documents"]
+          if d["document_kind"] == "custody_agreement"]
+    for d in cu:
+        # 来源是 announcement_disclosed，两个字段都必须为空
+        assert d["document_publish_date"] is None, d["title"][:40]
+        assert d["announcement_date"] is None, d["title"][:40]
+        # 原始值仍然保留以便追溯
+        assert d["source_date_raw"], d["title"][:40]
+        assert "不冒充文件自身发布日期" in (d.get("date_field_note") or "") or \
+            "不冒充" in (d.get("own_date_evidence") or "") or \
+            "均留空" in (d.get("date_field_note") or "")
+
+
+def test_custody_pdf_has_no_own_signing_date(by_code):
+    """托管协议正文核验：未发现明确的签署/发布日期。"""
+    cu = [d for f in by_code.values() for d in f["archived_documents"]
+          if d["document_kind"] == "custody_agreement"]
+    for d in cu:
+        probe = d.get("own_date_probe") or {}
+        assert probe.get("found") is False, d["title"][:40]
+
+
+def test_161005_benchmark_notice_dates():
+    """7. 161005 基准变更公告日期字段仍然正确。"""
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    x = [i for i in m["files"] if i["fund_code"] == "161005"
+         and i["document_kind"] == "benchmark_change_notice"][0]
+    assert x["announcement_date"] == "2026-10-31"
+    assert x["document_publish_date"] is None
+    assert x["effective_date"] is None
+    assert x["source_date_role"] == "announcement_disclosed"
+    assert x["source_date_origin"] == "cninfo.announcementTime"
+
+
+def test_161725_six_notices_dates(by_code):
+    """8. 161725 六条公告日期保持正确。"""
+    nd = [d for d in by_code["161725"]["archived_documents"]
+          if d["document_kind"] == "general_amendment_notice"]
+    assert len(nd) == 6
+    for d in nd:
+        assert d["announcement_date"], d["title"][:40]
+        assert d["document_publish_date"] is None
+        assert d["source_date_role"] == "announcement_disclosed"
+    dates = sorted(d["announcement_date"] for d in nd)
+    assert dates[0] == "2021-02-09"
+    assert dates[-1] == "2026-11-28"
+
+
+def test_json_md_manifest_date_consistent(doc, manifest):
+    """9. JSON、Manifest 日期字段一致（Markdown 由同源生成）。"""
+    j = {}
+    for f in doc["funds"]:
+        for d in f["archived_documents"]:
+            j[d["raw_file"]] = (
+                d["document_publish_date"], d["announcement_date"],
+                d["effective_date"], d.get("source_date_role"),
+                d.get("source_date_origin"))
+    for x in manifest["files"]:
+        assert (x["document_publish_date"], x["announcement_date"],
+                x["effective_date"], x["source_date_role"],
+                x["source_date_origin"]) == j[x["raw_file"]], x["raw_file"]
+
+
+def test_manifest_records_source_date_raw(manifest):
+    """10. Manifest 记录日期来源原始值、角色与来源字段。"""
+    for x in manifest["files"]:
+        assert "source_date_raw" in x
+        assert "source_date_role" in x
+        assert "source_date_origin" in x
+    n = sum(1 for x in manifest["files"] if x["source_date_raw"])
+    assert n == 191
+
+
+def test_191_sha_unchanged_3403(by_code):
+    """11. 191份原始文件 SHA256 全部不变。"""
+    n = 0
+    for f in by_code.values():
+        for d in f["archived_documents"]:
+            got = hashlib.sha256((ROOT / d["raw_file"]).read_bytes()).hexdigest()
+            assert got == d["sha256"], d["raw_file"]
+            n += 1
+    assert n == 191
+
+
+def test_db_7_tables_unchanged_3403(doc):
+    """12. 七张保护表行数与内容指纹全部不变。"""
+    d = doc["data_protection"]
+    assert d["unchanged"] is True
+    assert d["differences"] == []
+    assert len(d["protected_tables"]) == 7
+    for t in d["protected_tables"]:
+        b = d["before"]["tables"][t]
+        a = d["after"]["tables"][t]
+        assert b["row_count"] == a["row_count"], t
+        assert b["content_sha256"] == a["content_sha256"], t
+    assert d["before"]["integrity_check"] == "ok"
+    assert d["before"]["foreign_key_check"] == 0
+
+
+def test_gates_closed_3403(doc):
+    """13. 所有门禁保持关闭。"""
+    g = doc["gates"]
+    assert g["ready_for_research_analysis"] is True
+    assert g["benchmark_fully_reproducible"] is False
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["ready_for_3b6_2_3_1_series_build"] is False
+
+
+def test_role_stats_consistent(doc):
+    """来源角色统计与逐条明细一致。"""
+    st = doc["summary"]["source_date_role_stats"]
+    assert st["file_disclosed"]["count"] == 127
+    assert st["file_disclosed"]["with_document_publish_date"] == 127
+    assert st["file_disclosed"]["with_announcement_date"] == 0
+    assert st["announcement_disclosed"]["count"] == 64
+    assert st["announcement_disclosed"]["with_document_publish_date"] == 0
+    assert st["announcement_disclosed"]["with_announcement_date"] == 12

@@ -39,8 +39,9 @@ data/cache/
 data/backups/
 
 # ---- 运行产物与临时文件 ----
-logs/
-logs/*.log
+# 只忽略仓库根目录的 logs/，不误伤 reports/evidence/**/logs/ 下的测试证据
+/logs/
+/logs/*.log
 dist/
 *.zip
 *.tar.gz
@@ -130,3 +131,7 @@ data/replay_manifest_*.json
 
 # 临时测试目录（防误提交）
 tmp*/
+
+# ---- 测试证据日志必须入库（阶段验收要求）----
+!reports/evidence/**/logs/
+!reports/evidence/**/logs/*.txt

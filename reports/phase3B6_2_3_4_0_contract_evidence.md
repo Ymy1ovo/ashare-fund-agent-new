@@ -2,7 +2,7 @@
 
 **本阶段最初基线**：`9470bef2b14ab0ea279997dd61fdc5a9d83fb249`
 **本轮修复基线**：`dd3d9aa604eef2ba96154c5bede1ee8b9978c24c`
-**生成时间**：2026-12-02T14:13:19
+**生成时间**：2026-12-02T15:04:44
 **证据目录**：`reports/evidence/phase3B6_2_3_4_0/raw/`
 
 > 本轮只建设证据，不开放回测、正式排名或正式超额收益评价。
@@ -46,14 +46,19 @@
 
 > 仅标题明确含『业绩比较基准』或『标的指数/基准指数变更』才计入；仅含『修订』『变更』的一律归入一般合同修订，不得自动认定为业绩比较基准变更
 
-### 1.3.1 日期字段统计
+### 1.3.1 日期来源标记统计
+
+| 来源角色 | 文件数 | document_publish_date | announcement_date | effective_date |
+| --- | ---: | ---: | ---: | ---: |
+| `file_disclosed` | 127 | 127 | 0 | 0 |
+| `announcement_disclosed` | 64 | 0 | 12 | 0 |
 
 | 项目 | 值 |
 | --- | ---: |
 | 公告已填 announcement_date | 12 |
-| 公告未填 announcement_date | 0 |
-| 文件已填 document_publish_date | 179 |
+| 文件已填 document_publish_date | 127 |
 | 已填 effective_date | **0** |
+| 来源标记缺失（unknown） | **0** |
 
 > 公告披露日进 announcement_date，文件披露日进 document_publish_date，二者不互相复制；effective_date 未从正文确认前一律 null
 
@@ -123,7 +128,7 @@
 - **库内第三方文本**：`中证白酒指数收益率×95%+活期存款利率(税后)×5%`
 - **合同原文**：`中证白酒指数收益率×95％＋金融机构人民币活期存款基准利率（税后）×5%`
 - **文件**：招商中证白酒指数证券投资基金基金合同（2026年11月30日修订）（第 52 页）
-- **document_publish_date**：2026-11-28
+- **document_publish_date**：None
 - **announcement_date**：`unknown`（合同文件不填公告披露日）
 - **effective_date**：`unknown`（未从正文确认生效时间）
 - **比对结果**：`semantic_difference` — 百分数一致但成分名称或表述不同，需人工复核
@@ -143,7 +148,7 @@
 - **库内第三方文本**：`沪深300指数收益率×70%+中债综合全价指数收益率×25%+同业存款利率×5%`
 - **合同原文**：`沪深300 指数收益率*90%+中债-国债总全价（1-3 年）指数收益率*5%+同业存款利率*5%`
 - **文件**：富国天惠精选成长混合型证券投资基金（LOF）基金合同（第 55 页）
-- **document_publish_date**：2026-11-30
+- **document_publish_date**：None
 - **announcement_date**：`unknown`（合同文件不填公告披露日）
 - **effective_date**：`unknown`（未从正文确认生效时间）
 - **比对结果**：`semantic_difference` — 百分数（权重/利率）不一致：库内=['25%', '5%', '70%'] 合同=['5%', '90%']，属实质语义差异，不得降级为格式差异
@@ -160,17 +165,24 @@
 
 ---
 
-## 4. 日期语义（按文件类型区分）
+## 4. 日期语义（按**来源标记**区分，不靠文件类型推断）
 
-| 文件类型 | `document_publish_date` | `announcement_date` | `effective_date` |
-| --- | --- | --- | --- |
-| 公告（基准变更/一般修订） | **留空**（公告披露日不是文件发布日） | **填入**巨潮 `announcementTime` | 留空 |
-| 合同/招募说明书/托管协议 | **填入**官网 `publishDate` | **留空** | 留空 |
+| 来源标记 | 含义 | 落到哪个字段 |
+| --- | --- | --- |
+| `announcement_disclosed` + `cninfo.announcementTime` | 巨潮平台公告披露时间 | 仅 `announcement_date`（公告类） |
+| `file_disclosed` + `efunds.publishDate` | 官网文件自身披露日期 | 仅 `document_publish_date`（文件类） |
+| 无标记 | 来源语义 unknown | **两个字段都不填**，只留 `source_date_raw` |
+
+**关键规则**：
+
+1. 托管协议若来源为 `announcementTime`，该日期只证明平台披露时间，**不证明协议自身发布日期**，因此 `document_publish_date` 留空；
+2. 已对 9 份托管协议做正文核验：首页与末 4 页内**未出现**明确的协议签署日期/发布日期表述，文中日期为法规生效日与指数基日等干扰项；
+3. `effective_date` 全部为 null。
 
 | 统计 | 值 |
 | --- | ---: |
 | 公告填了 announcement_date | 12 |
-| 文件填了 document_publish_date | 179 |
+| 文件填了 document_publish_date | 127 |
 | 填了 effective_date | **0**（全空） |
 
 > 公告披露日进 `announcement_date`，文件披露日进 `document_publish_date`，**二者不互相复制**；

@@ -1,5 +1,177 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.4.0.3 日期来源标记传递修复与完整测试日志归档
+
+**验收修复。只修日期来源标记传递、托管协议日期语义核实、对应测试与日志归档。
+不重抓 191 份文件，不改数据库，不改门禁。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮修复基线 | `6ecaba6396069bbcbbf7eda1bf581b1fc2427812` |
+| 本轮交付内容 HEAD | 见提交记录 |
+
+**一、问题1：日期来源标记在转换中丢失**
+
+### 根因（两处，同一类错误）
+
+数据源函数已正确打标，但**下一层构造 `item` 时没有复制**：
+
+```python
+# cninfo_announcements() 已产出 date_role/date_source
+# 但 search_contracts_cninfo() 只复制了 title/date/url：
+item = {"title": a["title"], "date": a["date"],
+        "url": cninfo_pdf_url(a["adjunct"]), ...}   # 标记丢失
+```
+
+`search_contracts_efunds()` 存在同样问题。
+
+### 修复
+
+两处均补齐标记传递：
+
+| 来源 | 传递的标记 |
+| --- | --- |
+| `search_contracts_cninfo()` | `date_role`、`date_source` |
+| `search_contracts_efunds()` | `date_role`、`date_source` |
+
+### 修复前后对比
+
+| 指标 | 修复前 | 修复后 |
+| --- | ---: | ---: |
+| `source_date_role` 为 null | **191** | **0** |
+| `announcement_disclosed` | 0 | **64** |
+| `file_disclosed` | 0 | **127** |
+
+**不再依靠文件类型推断来源语义**，`resolve_dates()` 改为严格依赖标记：
+
+| 来源标记 | 落到哪个字段 |
+| --- | --- |
+| `announcement_disclosed` | 仅公告类填 `announcement_date` |
+| `file_disclosed` | 仅文件类填 `document_publish_date` |
+| 无标记 | 两个字段都不填，只留 `source_date_raw` |
+
+**二、问题2：托管协议日期语义核实**
+
+9 份托管协议的来源**全部是巨潮 `announcementTime`**（`announcement_disclosed`）。
+该字段只证明平台披露时间，**不能证明协议自身的发布日期**。
+
+### 正文核验结果
+
+对 9 份托管协议 PDF 逐个做正文扫描（首页 + 末 4 页，签署日期固定出现在文末）：
+
+| 项 | 结果 |
+| --- | --- |
+| 发现明确「签署日期/签订日期」 | **0 / 9** |
+| 文中的日期性质 | 法规生效日（2002-12-27）、指数基日（1983-10-31）等**干扰项** |
+| `document_publish_date` | **全部 null** |
+| `announcement_date` | **全部 null**（不因归类为法律文件而误填） |
+| `source_date_raw` | **全部保留**（可追溯） |
+
+新增 `probe_document_own_date()` 做正文核验；只认「签署日期」「签订日期」
+等明确表述，并用 `NOISE_DATE_CONTEXT` 排除法规生效日与指数基日。
+
+**三、修复后日期字段全貌**
+
+| 文档类型 | 份数 | `document_publish_date` | `announcement_date` | `effective_date` |
+| --- | ---: | ---: | ---: | ---: |
+| 当前合同 | 5 | 3 | 0 | 0 |
+| 当前招募说明书 | 5 | 3 | 0 | 0 |
+| 历史合同 | 26 | 18 | 0 | 0 |
+| 招募说明书历史版本 | 134 | 103 | 0 | 0 |
+| 业绩比较基准变更公告 | 1 | 0 | 1 | 0 |
+| 一般合同修订公告 | 11 | 0 | 11 | 0 |
+| 托管协议 | 9 | **0** | **0** | 0 |
+| **合计** | **191** | **127** | **12** | **0** |
+
+按来源角色：
+
+| 角色 | 文件数 | 填 pub_date | 填 ann_date | 填 eff_date |
+| --- | ---: | ---: | ---: | ---: |
+| `file_disclosed`（易方达官网） | 127 | **127** | 0 | 0 |
+| `announcement_disclosed`（巨潮） | 64 | **0** | 12 | 0 |
+
+**关键**：`announcement_disclosed` 的 64 份文件里，`document_publish_date`
+**一份都没有被填充**——彻底杜绝公告披露日冒充文件发布日期。
+
+**四、修复3：`.gitignore` 会吞掉测试证据日志**
+
+第 42 行 `logs/` 会匹配**任意层级**的 `logs/` 目录，
+导致 `reports/evidence/**/logs/*.txt` 全部被排除，日志无法入库。
+
+修复：
+
+| 修改 | 说明 |
+| --- | --- |
+| `logs/` → `/logs/` | 只忽略仓库根目录 |
+| `logs/*.log` → `/logs/*.log` | 同上 |
+| 追加 `!reports/evidence/**/logs/` | 证据日志例外 |
+| 追加 `!reports/evidence/**/logs/*.txt` | 文件级例外 |
+
+已用 `git check-ignore` 验证例外生效。
+
+**五、测试**
+
+### 新增 13 项（按任务逐条）
+
+| # | 测试 |
+| ---: | --- |
+| 1 | 12 条公告均有正确 `source_date_role` |
+| 2 | 12 条公告均有正确 `source_date_origin` |
+| 3 | 9 份托管协议来源角色与来源字段可追溯 |
+| 4 | 127 份易方达文件来源角色与来源字段可追溯 |
+| 5 | 中间转换不丢失来源标记（`missing_marker == 0`） |
+| 6 | 托管协议不把公告披露日冒充文件发布日期 |
+| 7 | 161005 基准变更公告 = 2026-10-31 / null / null |
+| 8 | 161725 六条公告日期正确（2021-02-09 ~ 2026-11-28） |
+| 9 | JSON 与 Manifest 日期字段一致 |
+| 10 | Manifest 记录 `source_date_raw`/`role`/`origin` |
+| 11 | 191 份 SHA 全部不变 |
+| 12 | 七张保护表行数与内容指纹不变 |
+| 13 | 所有门禁保持关闭 |
+
+另加 2 项：托管协议正文无自身签署日期、来源角色统计与明细一致。
+
+### 结果
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **103** | **103 passed / 0 failed / 0 skipped / exit 0** |
+| 相关历史（10 文件） | 463 | **463 passed / exit 0** |
+| **全量 `pytest`** | **3829** | **3829 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+日志（均含 COMMAND / CWD / HEAD / 时间戳 / EXIT_CODE / 完整原始输出）：
+
+- `reports/evidence/phase3B6_2_3_4_0_3/logs/pytest_special_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_3/logs/pytest_related_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_3/logs/pytest_full_output.txt`
+
+`collected 3829 items` 与 `3829 passed` 一致（3726 + 103）。
+唯一 warning 为 `StarletteDeprecationWarning`（fastapi testclient，与本轮无关）。
+
+**六、数据保护**
+
+七张受保护表行数 + 整表内容指纹双重比对，只读 `mode=ro`：
+
+`benchmark_composite` 15 / `benchmark_composite_component` 34 /
+`fund_master` 120 / `index_daily` 50,603 / `tr_index_daily_raw` 55,942 /
+`market_calendar_day` 9,130 / `index_publication_calendar` 0
+
+全部不变；`integrity_check=ok`；`foreign_key_check=0`；数据库写入 **0 次**。
+
+**七、SHA 核验**
+
+**191 份归档文件 SHA256 全部重新计算一致**，本轮未触碰任何原始文件。
+
+**八、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`；
+仍无法复现 **15 / 15**。
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.4.0.2 公告日期语义修正与测试证据补齐
 
 **验收修复。只改日期字段语义、对应测试与日志，不重新抓取文件，

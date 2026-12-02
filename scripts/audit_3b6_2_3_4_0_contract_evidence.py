@@ -228,16 +228,78 @@ FILE_KINDS = ("current_contract", "current_prospectus", "history_contract",
               "prospectus_version", "custody_agreement")
 
 
-def resolve_dates(kind, doc):
-    """按文件类型把来源日期分配到正确字段，绝不互相复制。
+SIGNING_MARKERS = ("签署日期", "签订日期", "签署日", "本协议签署",
+                   "协议签署日", "签订于", "本协议于")
+# 干扰项：法律法规生效日、指数基日等，不是协议签署日
+NOISE_DATE_CONTEXT = ("证券投资基金法", "基金法", "自公布之日起施行",
+                      "施行", "基日", "发布之日")
 
-    规则：
-    - 公告类：来源若是巨潮 announcementTime（公告披露时间），
-      则 annocument_date 填该日期，document_publish_date 保持 None
-      （不把公告披露日当文件自身发布日）。
-    - 合同/招募说明书/托管协议类：来源若是官网 publishDate（文件披露日），
-      则 document_publish_date 填该日期，announcement_date 保持 None。
-    - effective_date 一律 None：未从正文确认生效时间，不推断。
+
+# 只扫首末若干页：协议/合同的签署日期一律出现在结尾或首页
+PROBE_MAX_PAGES = 4
+
+
+def probe_document_own_date(pdf_path):
+    """检查文件正文是否明确写出**文件自身**的签署/发布日期。
+
+    只认「签署日期」「签订日期」等明确表述；
+    只扫首页与末页（签署日期固定在文末），避免全文扫描过慢。
+    不把法律法规生效日、指数基日误认为文件发布日期。
+    """
+    try:
+        import pdfplumber
+    except ImportError:
+        return {"ok": False, "found": False, "reason": "pdfplumber 不可用"}
+    path = Path(pdf_path)
+    if not path.exists():
+        return {"ok": False, "found": False, "reason": "文件不存在"}
+    try:
+        with pdfplumber.open(str(path)) as pdf:
+            n = len(pdf.pages)
+            idxs = list(range(min(PROBE_MAX_PAGES, n)))
+            if n > PROBE_MAX_PAGES:
+                tail = list(range(max(0, n - PROBE_MAX_PAGES), n))
+                idxs = sorted(set(idxs + tail))
+            targets = [(i + 1, pdf.pages[i].extract_text() or "") for i in idxs]
+        for pno, txt in targets:
+            for mk in SIGNING_MARKERS:
+                pos = txt.find(mk)
+                if pos < 0:
+                    continue
+                seg = txt[pos:pos + 120]
+                if any(x in seg for x in NOISE_DATE_CONTEXT):
+                    continue
+                mt = re.search(
+                    r"((?:19|20)\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日",
+                    seg)
+                if mt:
+                    y, m, d = mt.groups()
+                    return {
+                        "ok": True, "found": True,
+                        "date": "%04d-%02d-%02d" % (int(y), int(m), int(d)),
+                        "page": pno,
+                        "evidence": seg.strip()[:100],
+                        "marker": mk,
+                        "pages_scanned": len(targets),
+                    }
+        return {
+            "ok": True, "found": False,
+            "pages_scanned": len(targets),
+            "reason": ("首页与末 %d 页内未出现明确的协议签署日期/发布日期表述；"
+                       "文中的日期为法律法规生效日或指数基日等干扰项"
+                       % PROBE_MAX_PAGES),
+        }
+    except Exception as exc:
+        return {"ok": False, "found": False,
+                "reason": "%s: %s" % (type(exc).__name__, exc)}
+
+
+def resolve_dates(kind, doc):
+    """按文件类型 + **来源标记**分配日期，绝不互相复制、绝不伪造来源。
+
+    严格依赖 doc 中的 date_role / date_source：
+    - 有标记：按标记决定归入 announcement_date 还是 document_publish_date；
+    - 无标记：来源语义 unknown，日期不落到任何具体字段，只保留原值待查。
     """
     raw = doc.get("date")
     role = doc.get("date_role")
@@ -245,22 +307,33 @@ def resolve_dates(kind, doc):
     d_pub = d_ann = d_eff = None
     notes = []
 
+    known_role = role in ("announcement_disclosed", "file_disclosed")
+
     if kind in NOTICE_KINDS:
-        # 公告：披露时间归 announcement_date
-        if raw and role == "announcement_disclosed":
+        if known_role and role == "announcement_disclosed":
             d_ann = raw
-            notes.append("公告披露日取自 %s（announcementTime）" % origin)
+            notes.append("公告披露日取自 %s（%s）" % (origin, role))
+        elif known_role and role == "file_disclosed":
+            # 公告类却标成文件披露日，语义冲突，不擅自归一
+            notes.append("来源标记为 file_disclosed，与公告类不符，"
+                         "日期不落入字段，记 unknown")
         elif raw:
-            d_ann = raw
-            notes.append("公告披露日取自 %s（未标注语义，按公告披露处理）"
-                         % (origin or "来源列表"))
+            notes.append("来源语义 unknown（无 date_role/date_source），"
+                         "不把该日期当作公告披露日")
         notes.append("document_publish_date 留空：公告披露日不等于文件自身发布日")
     elif kind in FILE_KINDS:
-        # 合同/招募书/托管协议：披露日归 document_publish_date
-        if raw:
+        if known_role and role == "file_disclosed":
             d_pub = raw
-            notes.append("文件披露日取自 %s（publishDate）" % (origin or "来源列表"))
-        notes.append("announcement_date 留空：文件自身披露日不等于公告披露日")
+            notes.append("文件披露日取自 %s（%s）" % (origin, role))
+        elif known_role and role == "announcement_disclosed":
+            # 关键：公告平台披露时间不能冒充协议/合同自身发布日期
+            notes.append("来源为 announcement_disclosed（%s），"
+                         "仅证明平台披露时间，**不冒充文件自身发布日期**，"
+                         "document_publish_date 与 announcement_date 均留空"
+                         % origin)
+        elif raw:
+            notes.append("来源语义 unknown（无 date_role/date_source），"
+                         "不把该日期当作文件发布日期")
     else:
         notes.append("未知文件类型，日期字段一律留空")
 
@@ -322,6 +395,46 @@ def archive_document(fund_code, kind, doc, *, index=None):
         "file_type": saved["file_type"],
         "download_ok": True,
     })
+
+    # 文件正文核验：只有正文明确写出签署/发布日期才算文件自身发布日
+    if kind in FILE_KINDS and saved["file_type"] == "pdf":
+        probe = probe_document_own_date(ROOT / saved["raw_file"])
+        rec["own_date_probe"] = probe
+        if probe.get("found"):
+            # 正文有明确日期：这是文件自身发布日的最强证据
+            rec["document_publish_date"] = probe["date"]
+            rec["own_date_evidence"] = "正文第 %d 页「%s」明确写出" % (
+                probe["page"], probe["marker"])
+        else:
+            # 正文无明确日期：若来源是公告披露时间，不得冒充文件发布日期
+            if rec.get("source_date_role") == "announcement_disclosed":
+                rec["document_publish_date"] = None
+                rec["own_date_evidence"] = (
+                    "正文无明确签署/发布日期（%s）；来源仅为巨潮披露时间，"
+                    "不冒充文件自身发布日期"
+                    % probe.get("reason", "未找到"))
+            elif rec.get("source_date_role") == "file_disclosed":
+                # 官网 publishDate 是可信的文件披露日，可保留
+                rec["own_date_evidence"] = (
+                    "正文无明确日期，保留官网 publishDate（file_disclosed）")
+    else:
+        rec["own_date_probe"] = {
+            "ok": False, "found": False,
+            "reason": "非文件类或非 PDF，未做正文核验"}
+
+    # 重新解析：让日期字段与正文核验结果一致
+    d_pub2, d_ann2, d_eff2, _n2 = resolve_dates(kind, doc)
+    if kind in FILE_KINDS:
+        rec["document_publish_date"] = (
+            rec["document_publish_date"]
+            if rec.get("own_date_probe", {}).get("found")
+            or rec.get("source_date_role") == "file_disclosed"
+            else None)
+        rec["announcement_date"] = None
+    else:
+        rec["announcement_date"] = d_ann2
+        rec["document_publish_date"] = None
+    rec["effective_date"] = None
     # 去重：同 SHA 已归档则记录来源关系（但仍保留独立文件与记录）
     prev = _ARCHIVE_INDEX.get(saved["sha256"])
     if prev and prev != tag:
@@ -452,6 +565,9 @@ def search_contracts_cninfo(fund_code, org_id, max_pages=6):
     rec["announcement_count"] = len(anns)
     for a in anns:
         item = {"title": a["title"], "date": a["date"],
+                # 来源日期语义必须逐层传递，不得在此处丢失
+                "date_role": a.get("date_role"),
+                "date_source": a.get("date_source"),
                 "url": cninfo_pdf_url(a["adjunct"]),
                 "evidence_level": "L2",
                 "publisher": "巨潮资讯网（证监会指定信息披露网站）"}
@@ -484,6 +600,9 @@ def search_contracts_efunds(full_name):
             for r in rows:
                 rec[kind].append({
                     "title": r["title"], "date": r["date"], "url": r["url"],
+                    # 来源日期语义必须逐层传递
+                    "date_role": r.get("date_role"),
+                    "date_source": r.get("date_source"),
                     "evidence_level": "L1",
                     "publisher": "易方达基金管理有限公司官网",
                 })
@@ -1022,6 +1141,25 @@ def _sha_matches_disk(doc):
     return sha256_bytes(path.read_bytes()) == doc["sha256"]
 
 
+def _role_stats(funds):
+    """按 source_date_role 汇总各字段填写情况。"""
+    out = {}
+    for f in funds:
+        for d in f.get("archived_documents", []):
+            role = d.get("source_date_role") or "unknown"
+            st = out.setdefault(role, {
+                "count": 0, "with_document_publish_date": 0,
+                "with_announcement_date": 0, "with_effective_date": 0})
+            st["count"] += 1
+            if d.get("document_publish_date"):
+                st["with_document_publish_date"] += 1
+            if d.get("announcement_date"):
+                st["with_announcement_date"] += 1
+            if d.get("effective_date"):
+                st["with_effective_date"] += 1
+    return out
+
+
 def summarize(funds):
     """所有统计从逐只明细自动汇总，禁止手工填写。
 
@@ -1121,6 +1259,14 @@ def summarize(funds):
         "any_effective_date_filled": sum(
             1 for f in funds for d in f.get("archived_documents", [])
             if d.get("effective_date")),
+        # ---- 日期来源标记统计（按 role 分组）
+        "source_date_role_stats": _role_stats(funds),
+        "files_missing_date_marker": sum(
+            1 for f in funds for d in f.get("archived_documents", [])
+            if not d.get("source_date_role")),
+        "files_with_own_date_probe_found": sum(
+            1 for f in funds for d in f.get("archived_documents", [])
+            if (d.get("own_date_probe") or {}).get("found")),
         "date_semantics_note": (
             "公告披露日进 announcement_date，文件披露日进 "
             "document_publish_date，二者不互相复制；"
@@ -1308,6 +1454,11 @@ def build_manifest(doc):
                 "document_publish_date": d["document_publish_date"],
                 "announcement_date": d["announcement_date"],
                 "effective_date": d["effective_date"],
+                # 日期来源可追溯：原始值 + 语义角色 + 来源字段
+                "source_date_raw": d.get("source_date_raw"),
+                "source_date_role": d.get("source_date_role"),
+                "source_date_origin": d.get("source_date_origin"),
+                "date_field_note": d.get("date_field_note"),
                 "clause_page": d["clause_page"],
                 "download_ok": d["download_ok"],
                 "download_error": d.get("download_error"),
@@ -1458,16 +1609,25 @@ def write_markdown(doc, manifest):
     A("")
     A("> %s" % s["benchmark_change_notice_note"])
     A("")
-    A("### 1.3.1 日期字段统计\n")
+    A("### 1.3.1 日期来源标记统计\n")
+    A("| 来源角色 | 文件数 | document_publish_date | announcement_date | effective_date |")
+    A("| --- | ---: | ---: | ---: | ---: |")
+    for role in ("file_disclosed", "announcement_disclosed", "unknown"):
+        st = s["source_date_role_stats"].get(role)
+        if not st:
+            continue
+        A("| `%s` | %d | %d | %d | %d |" % (
+            role, st["count"], st["with_document_publish_date"],
+            st["with_announcement_date"], st["with_effective_date"]))
+    A("")
     A("| 项目 | 值 |")
     A("| --- | ---: |")
     A("| 公告已填 announcement_date | %d |"
       % s["notices_with_announcement_date"])
-    A("| 公告未填 announcement_date | %d |"
-      % s["notices_without_announcement_date"])
     A("| 文件已填 document_publish_date | %d |"
       % s["files_with_document_publish_date"])
     A("| 已填 effective_date | **%d** |" % s["any_effective_date_filled"])
+    A("| 来源标记缺失（unknown） | **%d** |" % s["files_missing_date_marker"])
     A("")
     A("> %s" % s["date_semantics_note"])
     A("")
@@ -1530,11 +1690,20 @@ def write_markdown(doc, manifest):
         A("- **比对结果**：`%s` — %s" % (cmp_["result"], cmp_["reason"]))
         A("")
     A("---\n")
-    A("## 4. 日期语义（按文件类型区分）\n")
-    A("| 文件类型 | `document_publish_date` | `announcement_date` | `effective_date` |")
-    A("| --- | --- | --- | --- |")
-    A("| 公告（基准变更/一般修订） | **留空**（公告披露日不是文件发布日） | **填入**巨潮 `announcementTime` | 留空 |")
-    A("| 合同/招募说明书/托管协议 | **填入**官网 `publishDate` | **留空** | 留空 |")
+    A("## 4. 日期语义（按**来源标记**区分，不靠文件类型推断）\n")
+    A("| 来源标记 | 含义 | 落到哪个字段 |")
+    A("| --- | --- | --- |")
+    A("| `announcement_disclosed` + `cninfo.announcementTime` | 巨潮平台公告披露时间 | 仅 `announcement_date`（公告类） |")
+    A("| `file_disclosed` + `efunds.publishDate` | 官网文件自身披露日期 | 仅 `document_publish_date`（文件类） |")
+    A("| 无标记 | 来源语义 unknown | **两个字段都不填**，只留 `source_date_raw` |")
+    A("")
+    A("**关键规则**：")
+    A("")
+    A("1. 托管协议若来源为 `announcementTime`，该日期只证明平台披露时间，"
+      "**不证明协议自身发布日期**，因此 `document_publish_date` 留空；")
+    A("2. 已对 9 份托管协议做正文核验：首页与末 4 页内**未出现**明确的"
+      "协议签署日期/发布日期表述，文中日期为法规生效日与指数基日等干扰项；")
+    A("3. `effective_date` 全部为 null。")
     A("")
     A("| 统计 | 值 |")
     A("| --- | ---: |")
