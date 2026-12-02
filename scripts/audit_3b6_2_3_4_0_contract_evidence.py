@@ -25,10 +25,16 @@ EVID = REPORTS / "evidence" / "phase3B6_2_3_4_0"
 RAW = EVID / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
+# 最终证据阶段编号（本报告与 manifest 统一标记）
+FINAL_EVIDENCE_PHASE = "3B-6.2.3.4.0.3"
 # 阶段3B-6.2.3.4.0 最初基线（证据获取原始起点）
 PHASE_START_BASELINE = "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
-# 本轮 3B-6.2.3.4.0.2 修复的基线
-FIX_BASELINE_HEAD = "dd3d9aa604eef2ba96154c5bede1ee8b9978c24c"
+# 3B-6.2.3.4.0.3 本轮修复的输入基线（日期语义与来源标记修复的起点）
+FIX_BASELINE_HEAD = "6ecaba6396069bbcbbf7eda1bf581b1fc2427812"
+# 本次元数据校正任务的输入 HEAD（3B-6.2.3.4.0.4），与上面两者都不同
+METADATA_FIX_INPUT_HEAD = "37a2f135d7251ee5ae6837d9ed93167d037f6305"
+# 当前任务编号
+CURRENT_TASK = "3B-6.2.3.4.0.4"
 # 兼容既有字段名（JSON 的 baseline_head 语义为「本阶段最初基线」）
 BASELINE_HEAD = PHASE_START_BASELINE
 
@@ -1372,9 +1378,19 @@ def main():
     diff = compare_snapshots(before, after)
 
     doc = {
-        "phase": "3B-6.2.3.4.0.2",
+        "phase": FINAL_EVIDENCE_PHASE,
         "task": ("15条复合基准的官方合同证据获取与历史变更审计"
                  "（归档完整性、统计口径与日期语义修复）"),
+        "current_task": CURRENT_TASK,
+        "metadata_fix_note": (
+            "本轮 %s 仅修正报告阶段编号与基线元数据，"
+            "未重新抓取数据、未改动业务逻辑、未修改数据库、"
+            "未改动 191 份原始文件与任何日期字段" % CURRENT_TASK),
+        "metadata_fix_input_head": METADATA_FIX_INPUT_HEAD,
+        "metadata_fix_input_head_note": (
+            "这是**元数据校正任务的输入 HEAD**（%s），"
+            "与 fix_baseline_head（3B-6.2.3.4.0.3 的修复输入基线）"
+            "是两个不同的提交，不得混用" % CURRENT_TASK),
         "generated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
         "baseline_head": PHASE_START_BASELINE,
         "phase_start_baseline": PHASE_START_BASELINE,
@@ -1482,10 +1498,12 @@ def build_manifest(doc):
     } for f in doc["funds"]]
 
     return {
-        "phase": "3B-6.2.3.4.0.2",
+        "phase": FINAL_EVIDENCE_PHASE,
         "generated_at": doc["generated_at"],
         "phase_start_baseline": PHASE_START_BASELINE,
         "fix_baseline_head": FIX_BASELINE_HEAD,
+        "current_task": CURRENT_TASK,
+        "metadata_fix_input_head": METADATA_FIX_INPUT_HEAD,
         "evidence_dir": "reports/evidence/phase3B6_2_3_4_0/raw/",
         "file_count": len(ok_files),
         "file_record_count": len(files),
@@ -1545,9 +1563,17 @@ def write_markdown(doc, manifest):
     L = []
     A = L.append
     A("# 阶段3B-6.2.3.4.0.1 复合基准官方合同证据审计\n")
-    A("**本阶段最初基线**：`%s`" % PHASE_START_BASELINE)
-    A("**本轮修复基线**：`%s`" % FIX_BASELINE_HEAD)
+    A("**阶段编号**：`%s`" % FINAL_EVIDENCE_PHASE)
+    A("**阶段最初基线**：`%s`" % PHASE_START_BASELINE)
+    A("**3B-6.2.3.4.0.3 修复基线**：`%s`" % FIX_BASELINE_HEAD)
+    A("**本次元数据校正输入 HEAD**：`%s`（%s）"
+      % (METADATA_FIX_INPUT_HEAD, CURRENT_TASK))
     A("**生成时间**：%s" % doc["generated_at"])
+    A("")
+    A("> 三个基线互不相同：阶段最初基线 → 3B-6.2.3.4.0.3 修复基线 → "
+      "本次元数据校正输入 HEAD。")
+    A("> 本轮 %s 仅修正阶段编号与元数据，**未重新抓取数据、"
+      "未改动任何日期字段或业务逻辑**。" % CURRENT_TASK)
     A("**证据目录**：`reports/evidence/phase3B6_2_3_4_0/raw/`\n")
     A("> 本轮只建设证据，不开放回测、正式排名或正式超额收益评价。\n")
     A("---\n")
@@ -1757,8 +1783,11 @@ def write_protection_report(doc, verify):
     L = []
     A = L.append
     A("# 阶段3B-6.2.3.4.0.1 数据保护与归档完整性报告\n")
-    A("**本阶段最初基线**：`%s`" % PHASE_START_BASELINE)
-    A("**本轮修复基线**：`%s`" % FIX_BASELINE_HEAD)
+    A("**阶段编号**：`%s`" % FINAL_EVIDENCE_PHASE)
+    A("**阶段最初基线**：`%s`" % PHASE_START_BASELINE)
+    A("**3B-6.2.3.4.0.3 修复基线**：`%s`" % FIX_BASELINE_HEAD)
+    A("**本次元数据校正输入 HEAD**：`%s`（%s）"
+      % (METADATA_FIX_INPUT_HEAD, CURRENT_TASK))
     A("**生成时间**：%s\n" % doc["generated_at"])
     A("---\n")
     A("## 1. 数据库前后指纹\n")

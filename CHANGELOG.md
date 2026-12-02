@@ -1,5 +1,123 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.4.0.4 最终审计报告阶段编号与修复基线元数据校正
+
+**纯元数据校正。不重新执行数据抓取，不修改业务逻辑、数据库、
+191 份原始文件、SHA、日期字段或测试结果。**
+
+**三个基线（互不相同，严格分列）**
+
+| 角色 | HEAD |
+| --- | --- |
+| 阶段最初基线（3B-6.2.3.4.0 起点） | `9470bef2b14ab0ea279997dd61fdc5a9d83fb249` |
+| 3B-6.2.3.4.0.3 修复输入基线 | `6ecaba6396069bbcbbf7eda1bf581b1fc2427812` |
+| 本次元数据校正输入 HEAD（3B-6.2.3.4.0.4） | `37a2f135d7251ee5ae6837d9ed93167d037f6305` |
+
+> 三者不是同一个提交，JSON / Manifest / Markdown / 保护报告均分开记录。
+
+**一、修正的错误元数据**
+
+| 项 | 修正前 | 修正后 |
+| --- | --- | --- |
+| JSON `phase` | `3B-6.2.3.4.0.2` | **`3B-6.2.3.4.0.3`** |
+| Manifest `phase` | `3B-6.2.3.4.0.2` | **`3B-6.2.3.4.0.3`** |
+| `fix_baseline_head` | `dd3d9aa…`（0.2 的基线） | **`6ecaba6…`**（0.3 的基线） |
+| `metadata_fix_input_head` | 不存在 | **`37a2f13…`**（新增字段） |
+| `current_task` | 不存在 | **`3B-6.2.3.4.0.4`**（新增字段） |
+
+脚本常量同步修正：
+
+```python
+FINAL_EVIDENCE_PHASE = "3B-6.2.3.4.0.3"
+PHASE_START_BASELINE = "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
+FIX_BASELINE_HEAD    = "6ecaba6396069bbcbbf7eda1bf581b1fc2427812"
+METADATA_FIX_INPUT_HEAD = "37a2f135d7251ee5ae6837d9ed93167d037f6305"
+CURRENT_TASK = "3B-6.2.3.4.0.4"
+```
+
+**二、新增元数据字段**
+
+| 字段 | 说明 |
+| --- | --- |
+| `current_task` | 当前任务编号 `3B-6.2.3.4.0.4` |
+| `metadata_fix_input_head` | 本次元数据校正的输入 HEAD |
+| `metadata_fix_input_head_note` | 明确「与 fix_baseline_head 是两个不同提交，不得混用」 |
+| `metadata_fix_note` | 声明本轮未重抓数据、未改数据库、未改 191 份文件与日期字段 |
+
+**三、数据零变更验证**
+
+重跑审计脚本后，与修正前逐字段对比：
+
+| 对比项 | 结果 |
+| --- | --- |
+| Manifest 记录数 | 191 → 191 |
+| `raw_file` 集合 | 完全相同 |
+| 191 条记录字段差异（sha256/bytes/file_type/三个日期字段/来源标记/title/url/等级/类别） | **0** |
+| 合同证据 JSON 归档记录数 | 191 → 191 |
+| 逐文件 SHA + 日期 + 来源标记差异 | **0** |
+| 缺失记录 | **0** |
+
+**所有数据字段零改动**，本轮只改 `phase` 与基线元数据。
+
+**四、保持不变（与当前 HEAD 完全一致）**
+
+| 项 | 值 |
+| --- | --- |
+| 原始文件 | **191 份** |
+| SHA256 | **191 份全部重新计算一致** |
+| 日期字段分布 | pub=127 / ann=12 / eff=0 |
+| 来源角色 | `file_disclosed` 127 / `announcement_disclosed` 64 |
+| 托管协议正文核验 | 9 份均未发现自身签署日期 |
+| 七张保护表 | 行数 + 整表内容指纹全部不变 |
+| 准入门禁 | 全部关闭 |
+
+**五、测试**
+
+新增 11 项元数据一致性测试：
+
+| # | 测试 |
+| ---: | --- |
+| 1 | JSON 与 Manifest 的 phase 一致且为 3B-6.2.3.4.0.3 |
+| 2 | `phase_start_baseline` 正确 |
+| 3 | `fix_baseline_head` 正确（且不再是 dd3d9aa） |
+| 4 | `metadata_fix_input_head` 单独记录，不与 fix 基线混淆 |
+| 5 | Markdown 与 JSON/Manifest 阶段信息一致 |
+| 5b | 保护报告同样记录三个基线 |
+| 6 | 191 份归档记录数量不变 |
+| 7 | SHA 与日期字段不变（127/12/0） |
+| 8 | 七张数据库保护表不变 |
+| 9 | 所有门禁仍然关闭 |
+| 附 | 元数据修复说明声明不改数据；`current_task` 已记录 |
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **115** | **115 passed / 0 failed / 0 skipped / exit 0** |
+| 相关历史（10 文件） | 463 | **463 passed / exit 0** |
+| **全量 `pytest`** | **3841** | **3841 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+日志（含 COMMAND / CWD / HEAD / 时间戳 / EXIT_CODE / 完整原始输出）：
+
+- `reports/evidence/phase3B6_2_3_4_0_4/logs/pytest_special_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_4/logs/pytest_related_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_4/logs/pytest_full_output.txt`
+
+`collected 3841 items` 与 `3841 passed` 一致（3726 + 115）。
+唯一 warning 为 `StarletteDeprecationWarning`（fastapi testclient，与本轮无关）。
+
+**六、历史报告未被篡改**
+
+`CHANGELOG.md` 中 3B-6.2.3.4.0 / .1 / .2 / .3 各轮条目**原样保留**，
+其记录的当时基线（如 0.2 轮的 `dd3d9aa`）仍是历史事实，不作回改。
+本轮只新增条目说明元数据校正。
+
+**七、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`；
+仍无法复现 **15 / 15**。
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.4.0.3 日期来源标记传递修复与完整测试日志归档
 
 **验收修复。只修日期来源标记传递、托管协议日期语义核实、对应测试与日志归档。

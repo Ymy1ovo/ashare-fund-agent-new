@@ -24,7 +24,10 @@ MANIFEST = REPORTS / "phase3B6_2_3_4_0_evidence_manifest.json"
 DB = ROOT / "data" / "fund_agent.db"
 
 BASELINE_HEAD = "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
-FIX_BASELINE = "dd3d9aa604eef2ba96154c5bede1ee8b9978c24c"
+FIX_BASELINE = "6ecaba6396069bbcbbf7eda1bf581b1fc2427812"
+META_INPUT_HEAD = "37a2f135d7251ee5ae6837d9ed93167d037f6305"
+FINAL_PHASE = "3B-6.2.3.4.0.3"
+CURRENT_TASK = "3B-6.2.3.4.0.4"
 FIFTEEN = ("000051", "110020", "161725", "007300", "000478", "000961",
            "050002", "001052", "001548", "110022", "161005", "001938",
            "012346", "012344", "519066")
@@ -414,16 +417,19 @@ def test_manifest_records_failures(manifest):
 
 
 def test_baseline_recorded(doc):
-    """双基线严格分开记录，不得混为同一个。"""
+    """三基线严格分开记录，不得混为同一个。"""
     assert doc["phase_start_baseline"] == BASELINE_HEAD
     assert doc["fix_baseline_head"] == FIX_BASELINE
-    assert doc["phase_start_baseline"] != doc["fix_baseline_head"]
-    assert "不是同一个提交" in doc["baseline_note"]
+    assert doc["metadata_fix_input_head"] == META_INPUT_HEAD
+    vals = {doc["phase_start_baseline"], doc["fix_baseline_head"],
+            doc["metadata_fix_input_head"]}
+    assert len(vals) == 3, "三个基线必须是三个不同提交"
 
 
 def test_manifest_carries_both_baselines(manifest):
     assert manifest["phase_start_baseline"] == BASELINE_HEAD
     assert manifest["fix_baseline_head"] == FIX_BASELINE
+    assert manifest["metadata_fix_input_head"] == META_INPUT_HEAD
 
 
 def test_archive_verification_ok(doc):
@@ -1060,3 +1066,121 @@ def test_role_stats_consistent(doc):
     assert st["announcement_disclosed"]["count"] == 64
     assert st["announcement_disclosed"]["with_document_publish_date"] == 0
     assert st["announcement_disclosed"]["with_announcement_date"] == 12
+
+
+# ============================================================ 3B-6.2.3.4.0.4 元数据
+def test_1_json_manifest_phase_consistent(doc, manifest):
+    """1. JSON 和 Manifest 的 phase 一致。"""
+    assert doc["phase"] == manifest["phase"] == FINAL_PHASE
+    assert doc["phase"] == "3B-6.2.3.4.0.3"
+    assert doc["phase"] != "3B-6.2.3.4.0.2"
+
+
+def test_2_phase_start_baseline_correct(doc, manifest):
+    """2. phase_start_baseline 正确。"""
+    assert doc["phase_start_baseline"] == \
+        "9470bef2b14ab0ea279997dd61fdc5a9d83fb249"
+    assert manifest["phase_start_baseline"] == doc["phase_start_baseline"]
+    assert doc["baseline_head"] == doc["phase_start_baseline"]
+
+
+def test_3_fix_baseline_head_correct(doc, manifest):
+    """3. fix_baseline_head 正确。"""
+    assert doc["fix_baseline_head"] == \
+        "6ecaba6396069bbcbbf7eda1bf581b1fc2427812"
+    assert manifest["fix_baseline_head"] == doc["fix_baseline_head"]
+    # 不得再用旧的 dd3d9aa
+    assert doc["fix_baseline_head"] != "dd3d9aa604eef2ba96154c5bede1ee8b9978c24c"
+
+
+def test_4_metadata_input_head_separate(doc, manifest):
+    """4. 元数据校正输入 HEAD 单独记录，不与 fix_baseline_head 混淆。"""
+    assert doc["metadata_fix_input_head"] == META_INPUT_HEAD
+    assert manifest["metadata_fix_input_head"] == META_INPUT_HEAD
+    assert doc["metadata_fix_input_head"] != doc["fix_baseline_head"]
+    assert doc["metadata_fix_input_head"] != doc["phase_start_baseline"]
+    assert "不得混用" in doc["metadata_fix_input_head_note"]
+
+
+def test_5_markdown_consistent_with_json(doc):
+    """5. Markdown 报告与 JSON、Manifest 阶段信息一致。"""
+    md = MD_DOC.read_text(encoding="utf-8")
+    assert FINAL_PHASE in md
+    assert "9470bef2b14ab0ea279997dd61fdc5a9d83fb249" in md
+    assert FIX_BASELINE in md
+    assert META_INPUT_HEAD in md
+    assert CURRENT_TASK in md
+
+
+def test_5b_protection_report_consistent(doc):
+    """保护报告同样记录三个基线。"""
+    p = REPORTS / "phase3B6_2_3_4_0_1_archive_and_protection_report.md"
+    t = p.read_text(encoding="utf-8")
+    assert FINAL_PHASE in t
+    assert "9470bef2b14ab0ea279997dd61fdc5a9d83fb249" in t
+    assert FIX_BASELINE in t
+    assert META_INPUT_HEAD in t
+
+
+def test_6_archive_count_unchanged(doc, manifest):
+    """6. 191 份归档记录数量不变。"""
+    assert manifest["file_count"] == 191
+    assert manifest["file_record_count"] == 191
+    n = sum(len(f["archived_documents"]) for f in doc["funds"])
+    assert n == 191
+    disk = [x for x in (EVID / "raw").glob("*") if x.is_file()]
+    assert len(disk) == 191
+
+
+def test_7_sha_and_dates_unchanged(by_code, manifest):
+    """7. SHA 及日期字段不变。"""
+    n = 0
+    for f in by_code.values():
+        for d in f["archived_documents"]:
+            got = hashlib.sha256((ROOT / d["raw_file"]).read_bytes()).hexdigest()
+            assert got == d["sha256"], d["raw_file"]
+            n += 1
+    assert n == 191
+    # 日期字段分布不变
+    pub = sum(1 for x in manifest["files"] if x["document_publish_date"])
+    ann = sum(1 for x in manifest["files"] if x["announcement_date"])
+    eff = sum(1 for x in manifest["files"] if x["effective_date"])
+    assert (pub, ann, eff) == (127, 12, 0)
+
+
+def test_8_db_tables_unchanged(doc):
+    """8. 七张数据库保护表不变。"""
+    d = doc["data_protection"]
+    assert d["unchanged"] is True
+    assert d["differences"] == []
+    assert len(d["protected_tables"]) == 7
+    for t in d["protected_tables"]:
+        assert d["before"]["tables"][t]["row_count"] == \
+            d["after"]["tables"][t]["row_count"], t
+        assert d["before"]["tables"][t]["content_sha256"] == \
+            d["after"]["tables"][t]["content_sha256"], t
+
+
+def test_9_gates_closed(doc):
+    """9. 所有门禁仍然关闭。"""
+    g = doc["gates"]
+    assert g["ready_for_research_analysis"] is True
+    assert g["benchmark_fully_reproducible"] is False
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["ready_for_3b6_2_3_1_series_build"] is False
+    assert doc["summary"]["still_not_reproducible"] == 15
+
+
+def test_metadata_fix_note_declares_scope(doc):
+    """元数据修复说明必须声明不改数据。"""
+    note = doc["metadata_fix_note"]
+    assert CURRENT_TASK in note
+    assert "未重新抓取数据" in note
+    assert "未修改数据库" in note
+    assert "191 份原始文件" in note
+
+
+def test_current_task_recorded(doc, manifest):
+    assert doc["current_task"] == CURRENT_TASK
+    assert manifest["current_task"] == CURRENT_TASK
