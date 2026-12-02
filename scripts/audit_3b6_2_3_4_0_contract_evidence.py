@@ -176,33 +176,182 @@ def sha256_bytes(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def _sniff_type(data):
+    """按文件头判断真实类型，不凭 URL 后缀臆断。"""
+    if data[:5] == b"%PDF-":
+        return "pdf"
+    head = data[:400].decode("latin-1", "ignore").lower()
+    if "<html" in head or "<!doctype html" in head:
+        return "html"
+    return "binary"
+
+
 def save_raw(tag, url, data, *, referer=None):
-    """保存原始文件并返回归档记录。"""
+    """保存原始文件并返回归档记录（类型按文件头判定）。"""
     RAW.mkdir(parents=True, exist_ok=True)
-    ext = ".pdf" if url.lower().endswith(".pdf") or "PDF" in url.upper() else ".bin"
-    path = RAW / f"{tag}{ext}"
+    ftype = _sniff_type(data)
+    ext = {"pdf": ".pdf", "html": ".html", "binary": ".bin"}[ftype]
+    path = RAW / (tag + ext)
     path.write_bytes(data)
     return {
         "tag": tag,
         "url": url,
         "bytes": len(data),
         "sha256": sha256_bytes(data),
+        "file_type": ftype,
         "raw_file": str(path.relative_to(ROOT)).replace("\\", "/"),
         "saved_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
         "magic": data[:8].decode("latin-1", "ignore"),
+        "download_ok": True,
     }
+
+
+# 归档去重表：sha256 -> 首次出现的 {fund_code, kind}
+_ARCHIVE_INDEX = {}
+# 每只基金每个类别的计数器
+_ARCHIVE_SEQ = {}
+
+
+def archive_document(fund_code, kind, doc, *, index=None):
+    """下载并归档一份文件，自动去重与编号。
+
+    返回归档记录；下载失败保留真实失败记录，不伪造。
+    """
+    if index is None:
+        index = len(_ARCHIVE_INDEX)
+    key = (fund_code, kind)
+    _ARCHIVE_SEQ[key] = _ARCHIVE_SEQ.get(key, 0) + 1
+    seq = _ARCHIVE_SEQ[key]
+    tag = "%s_%s_%02d" % (fund_code, kind, seq)
+
+    url = doc.get("url")
+    rec = {
+        "fund_code": fund_code,
+        "document_kind": kind,
+        "title": doc.get("title"),
+        "evidence_level": doc.get("evidence_level"),
+        "publisher": doc.get("publisher"),
+        "url": url,
+        "document_publish_date": doc.get("date"),
+        "announcement_date": doc.get("announcement_date"),
+        "effective_date": doc.get("effective_date"),
+        "clause_page": doc.get("clause_page"),
+        "raw_file": None,
+        "bytes": None,
+        "sha256": None,
+        "file_type": None,
+        "download_ok": False,
+        "download_error": None,
+        "dedup_of": None,
+    }
+    if not url:
+        rec["download_error"] = "无可用下载 URL"
+        return rec
+    try:
+        data = _get(url, referer=(CNINFO_REFERER if "cninfo" in url else None))
+        saved = save_raw(tag, url, data)
+    except Exception as exc:
+        rec["download_error"] = "%s: %s" % (type(exc).__name__, exc)
+        return rec
+
+    rec.update({
+        "raw_file": saved["raw_file"],
+        "bytes": saved["bytes"],
+        "sha256": saved["sha256"],
+        "file_type": saved["file_type"],
+        "download_ok": True,
+    })
+    # 去重：同 SHA 已归档则记录来源关系（但仍保留独立文件与记录）
+    prev = _ARCHIVE_INDEX.get(saved["sha256"])
+    if prev and prev != tag:
+        rec["dedup_of"] = prev["tag"]
+        rec["dedup_note"] = ("与 %s/%s 的 %s 内容相同（同 SHA256），"
+                             "已各自独立归档以便逐只追溯"
+                             % (prev["fund_code"], prev["document_kind"],
+                                prev["tag"]))
+    else:
+        _ARCHIVE_INDEX[saved["sha256"]] = {
+            "tag": tag, "fund_code": fund_code, "document_kind": kind}
+    return rec
 
 
 CONTRACT_KEYS = ("基金合同",)
 PROSPECTUS_KEYS = ("招募说明书",)
+# 这些是「讲某件事的公告」，不是合同/招募说明书本体
+ANNOUNCEMENT_MARKERS = ("的公告", "公告)", "公告）", "提示性公告",
+                        "澄清公告", "关于", "说明")
 SKIP_WORDS = ("托管协议", "季度报告", "年度报告", "中期报告", "资料概要",
-              "风险提示", "分红", "费率", "上市交易", "估值")
+              "风险提示", "分红", "费率", "上市交易", "估值", "销售机构",
+              "申购", "赎回", "限购", "暂停")
+
+# 明确指向业绩比较基准变更的强证据词
+BENCHMARK_CHANGE_KEYS = ("业绩比较基准", "比较基准变更", "基准指数变更",
+                         "标的指数变更", "变更业绩比较基准")
+# 一般合同/法律文件修订
+GENERAL_AMEND_KEYS = ("修订基金合同", "修改基金合同", "基金合同修订",
+                      "法律文件", "持有人大会", "增加", "调整", "费率",
+                      "指数使用费")
 
 
-def _is_doc(title, keys):
+def is_document(title, keys):
+    """判断是否为文件本体（合同/招募说明书），而非关于它的公告。"""
     if not any(k in title for k in keys):
         return False
-    return not any(s in title for s in SKIP_WORDS)
+    if any(s in title for s in SKIP_WORDS):
+        return False
+    # 「……的公告」「关于……」是公告不是本体
+    if "公告" in title:
+        return False
+    if title.startswith("关于"):
+        return False
+    return True
+
+
+def is_amendment_notice(title):
+    """是否为修订/变更类公告（含托管协议等法律文件）。"""
+    if not title:
+        return False
+    if any(k in title for k in ("公告", "通知", "说明")):
+        return True
+    if any(k in title for k in ("修订", "变更", "持有人大会")):
+        return True
+    return False
+
+
+def is_benchmark_change_notice(title):
+    """是否**明确**属于业绩比较基准变更。
+
+    严格：只有标题里出现「业绩比较基准」或「标的指数变更/基准指数变更」
+    才算。仅含「修订」「变更」的一律不算——不得自动认定。
+    """
+    if not title:
+        return False
+    return any(k in title for k in BENCHMARK_CHANGE_KEYS)
+
+
+# 与基金合同/招募说明书无关的公告，一律排除
+IRRELEVANT_KEYS = ("高级管理人员", "董事长", "总经理", "基金经理变更",
+                   "人事", "督察长", "住所", "办公地址", "客服", "汇款",
+                   "销售机构", "申购", "赎回", "限购", "暂停", "费率优惠",
+                   "最低限额", "估值", "分红", "份额净值", "持有人数量",
+                   "个人养老金", "税收", "风险等级")
+
+
+def is_general_amendment(title):
+    """是否为**与基金合同/法律文件直接相关**的修订公告。
+
+    严格：仅含「修订」「变更」不足以认定——
+    高管变更、销售机构调整、限购等都不属于合同修订。
+    """
+    if not is_amendment_notice(title):
+        return False
+    if is_benchmark_change_notice(title):
+        return False
+    if any(k in title for k in IRRELEVANT_KEYS):
+        return False
+    # 必须明确指向合同/法律文件/招募说明书的修订
+    return any(k in title for k in
+               ("基金合同", "法律文件", "招募说明书", "托管协议"))
 
 
 def search_contracts_cninfo(fund_code, org_id, max_pages=6):
@@ -211,7 +360,7 @@ def search_contracts_cninfo(fund_code, org_id, max_pages=6):
            "searched_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
            "ok": False, "error": None,
            "announcement_count": 0, "contracts": [], "prospectuses": [],
-           "amendments": []}
+           "amendments": [], "benchmark_change_notices": []}
     if not org_id:
         rec["error"] = ("巨潮资产频道仅收录 LOF/封闭式/ETF 等场内品种；"
                         "该基金为场外品种，未取得 orgId，无法按基金检索")
@@ -228,12 +377,15 @@ def search_contracts_cninfo(fund_code, org_id, max_pages=6):
                 "url": cninfo_pdf_url(a["adjunct"]),
                 "evidence_level": "L2",
                 "publisher": "巨潮资讯网（证监会指定信息披露网站）"}
-        if _is_doc(a["title"], CONTRACT_KEYS):
+        if is_document(a["title"], CONTRACT_KEYS):
             rec["contracts"].append(item)
-        elif _is_doc(a["title"], PROSPECTUS_KEYS):
+        elif is_document(a["title"], PROSPECTUS_KEYS):
             rec["prospectuses"].append(item)
-        elif any(k in a["title"] for k in
-                 ("修订", "变更", "持有人大会", "业绩比较基准")):
+        elif is_benchmark_change_notice(a["title"]):
+            item["notice_type"] = "benchmark_change"
+            rec["benchmark_change_notices"].append(item)
+        elif is_general_amendment(a["title"]):
+            item["notice_type"] = "general_amendment"
             rec["amendments"].append(item)
     return rec
 
@@ -271,6 +423,87 @@ def normalize_text(s):
     t = t.replace("、", ",").replace("；", ";").replace("：", ":")
     t = re.sub(r"\s+", "", t)
     return t
+
+
+BENCHMARK_MARKERS = ("业绩比较基准", "基金的业绩比较基准")
+
+
+def _clean_line(t):
+    """压缩空白。"""
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _clause_score(text):
+    """候选条款打分：同时含乘号权重与百分比者为高。"""
+    score = 0
+    if re.search(r"[×*]\s*\d+(?:\.\d+)?\s*%", text):
+        score += 3
+    if "%" in text or "％" in text:
+        score += 1
+    if "指数" in text:
+        score += 1
+    if "利率" in text:
+        score += 1
+    if len(text) > 200:
+        score -= 2
+    return score
+
+
+def extract_benchmark_clause(pdf_path):
+    """从合同 PDF 提取业绩比较基准条款原文与页码。
+
+    合同条款常跨行，必须把标记行起若干行合并成完整条款，
+    否则会截成半句造成假的语义差异。
+    """
+    try:
+        import pdfplumber
+    except ImportError:
+        return {"ok": False, "error": "pdfplumber 不可用"}
+    if not Path(pdf_path).exists():
+        return {"ok": False, "error": "文件不存在"}
+    best = None
+    try:
+        with pdfplumber.open(str(pdf_path)) as pdf:
+            for i, pg in enumerate(pdf.pages):
+                t = pg.extract_text() or ""
+                if not any(m in t for m in BENCHMARK_MARKERS):
+                    continue
+                lines = [_clean_line(x) for x in t.splitlines()]
+                lines = [x for x in lines
+                         if x and not re.fullmatch(r"\d{1,4}", x)]
+                for idx, line in enumerate(lines):
+                    if not any(m in line for m in BENCHMARK_MARKERS):
+                        continue
+                    buf = []
+                    for cand in lines[idx: idx + 8]:
+                        buf.append(cand)
+                        joined = "".join(buf)
+                        pct = re.findall(r"\d+(?:\.\d+)?\s*[%％]", joined)
+                        if len(pct) >= 2:
+                            break
+                        if cand != lines[idx] and re.match(
+                                r"^[（(]?[一二三四五六七八九十\d]+[）)、.]",
+                                cand):
+                            break
+                    joined = "".join(buf).strip()
+                    joined = re.sub(r"^[^：:]*[：:]", "", joined, count=1)
+                    sc = _clause_score(joined)
+                    if best is None or sc > best["score"]:
+                        best = {"score": sc, "page": i + 1,
+                                "clause_text": joined,
+                                "marker_line": line.strip()}
+        if best and best["score"] >= 4:
+            best.pop("score", None)
+            best["ok"] = True
+            return best
+        if best:
+            out = {k: v for k, v in best.items() if k != "score"}
+            out["ok"] = False
+            out["error"] = "候选条款得分不足，未能可靠定位完整条款"
+            return out
+        return {"ok": False, "error": "未找到业绩比较基准条款"}
+    except Exception as exc:
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
 
 def _strip_page_noise(text):
@@ -441,32 +674,69 @@ def read_composites():
         conn.close()
 
 
+PROTECTED_TABLES = (
+    "benchmark_composite",
+    "benchmark_composite_component",
+    "fund_master",
+    "index_daily",
+    "tr_index_daily_raw",
+    "market_calendar_day",
+    "index_publication_calendar",
+)
+
+
+def _table_fingerprint(conn, table):
+    """对整表做内容指纹（所有列按稳定顺序），不只比行数。"""
+    cols = [r[1] for r in conn.execute("pragma table_info(%s)" % table)]
+    order = ", ".join(cols)
+    h = hashlib.sha256()
+    n = 0
+    for row in conn.execute("select %s from %s order by %s"
+                            % (order, table, order)):
+        h.update(("%s\n" % "|".join("" if v is None else str(v)
+                                    for v in row)).encode())
+        n += 1
+    return {"row_count": n, "content_sha256": h.hexdigest(), "columns": cols}
+
+
 def db_snapshot():
-    """只读快照：用于前后指纹一致性核对。"""
+    """只读快照：行数 + 内容指纹，用于前后一致性核对。"""
     conn = sqlite3.connect("file:%s?mode=ro" % DB.as_posix(), uri=True)
     try:
-        out = {}
-        for t in ("benchmark_composite", "benchmark_composite_component",
-                  "fund_master", "index_daily", "tr_index_daily_raw",
-                  "market_calendar_day", "index_publication_calendar"):
-            out[t] = conn.execute("select count(*) from %s" % t).fetchone()[0]
-        out["integrity_check"] = conn.execute("pragma integrity_check").fetchone()[0]
+        out = {"tables": {}}
+        for t in PROTECTED_TABLES:
+            out["tables"][t] = _table_fingerprint(conn, t)
+        out["integrity_check"] = conn.execute(
+            "pragma integrity_check").fetchone()[0]
         out["foreign_key_check"] = len(
             conn.execute("pragma foreign_key_check").fetchall())
-        h = hashlib.sha256()
-        for r in conn.execute(
-                "select composite_id, benchmark_raw_text, evidence_source, "
-                "is_complete, is_reproducible from benchmark_composite "
-                "order by composite_id"):
-            h.update(("%s|%s|%s|%s|%s\n" % r).encode())
-        out["benchmark_composite_fingerprint"] = h.hexdigest()
         return out
     finally:
         conn.close()
 
 
+def compare_snapshots(before, after):
+    """逐表比对行数与内容指纹。"""
+    diffs = []
+    for t in PROTECTED_TABLES:
+        b = before["tables"][t]
+        a = after["tables"][t]
+        if b["row_count"] != a["row_count"]:
+            diffs.append({"table": t, "field": "row_count",
+                          "before": b["row_count"], "after": a["row_count"]})
+        if b["content_sha256"] != a["content_sha256"]:
+            diffs.append({"table": t, "field": "content_sha256",
+                          "before": b["content_sha256"],
+                          "after": a["content_sha256"]})
+    for k in ("integrity_check", "foreign_key_check"):
+        if before[k] != after[k]:
+            diffs.append({"table": "_db", "field": k,
+                          "before": before[k], "after": after[k]})
+    return {"identical": not diffs, "differences": diffs}
+
+
 def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
-    """单基金完整审计。"""
+    """单基金完整审计。所有取得的文件逐份真实归档。"""
     rec = {
         "fund_code": code,
         "fund_name": name,
@@ -479,30 +749,39 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
         "db_is_reproducible": comp["is_reproducible"],
         "db_missing_reason": comp["missing_reason"],
         "searched_channels": [],
+        # 文件类
         "current_contract": None,
         "current_prospectus": None,
         "history_contracts": [],
-        "amendments": [],
+        "prospectus_versions": [],
+        "benchmark_change_notices": [],
+        "general_amendment_notices": [],
+        # 归档后
+        "archived_documents": [],
         "benchmark_text_comparison": None,
         "components": None,
+        # 日期严格分列
         "document_publish_date": None,
         "announcement_date": None,
         "effective_date": None,
-        "date_fields_note": ("document_publish_date / announcement_date / "
-                             "effective_date 严格分列；公告日不等于生效日"),
+        "date_fields_note": (
+            "document_publish_date（文件自身发布日）/ announcement_date"
+            "（公告实际披露日）/ effective_date（条款正式生效日）严格分列；"
+            "公告日不等于生效日；无证据一律 null 标 unknown"),
         "evidence_evidence_level": "L4",
         "contract_verified": False,
         "not_obtained_reason": None,
     }
 
-    # 渠道1：巨潮（L2 权威转载）
+    # 渠道1：巨潮（L2 权威转载，不得升级为 L1）
     cn = search_contracts_cninfo(code, org_id)
     rec["searched_channels"].append({
         "channel": "cninfo", "ok": cn["ok"], "error": cn["error"],
         "announcement_count": cn["announcement_count"],
         "contracts": len(cn["contracts"]),
         "prospectuses": len(cn["prospectuses"]),
-        "amendments": len(cn["amendments"]),
+        "general_amendments": len(cn["amendments"]),
+        "benchmark_change_notices": len(cn["benchmark_change_notices"]),
     })
 
     # 渠道2：易方达官网（L1 管理人自有）
@@ -515,7 +794,6 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
             "prospectuses": len(ef["prospectuses"]),
         })
 
-    # 汇总候选
     contracts = list(cn["contracts"]) + (ef["contracts"] if ef else [])
     prospectuses = list(cn["prospectuses"]) + (ef["prospectuses"] if ef else [])
     contracts.sort(key=lambda x: (x.get("date") or ""), reverse=True)
@@ -525,22 +803,15 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
         rec["current_contract"] = contracts[0]
         rec["history_contracts"] = contracts[1:]
         rec["contract_verified"] = True
-        # 等级取当前合同的文件级等级；不得因存在更高等级渠道而整体升级
         rec["evidence_evidence_level"] = contracts[0]["evidence_level"]
         rec["evidence_level_basis"] = (
-            "由当前合同文件的来源渠道决定（巨潮=L2 权威转载，"
-            "管理人官网=L1 原始）；不因文件名相同或另有多版本而升级")
-        rec["document_publish_date"] = contracts[0]["date"]
-        rec["announcement_date"] = contracts[0]["date"]
-        # 生效日期需文件正文确认，此处不推断
-        rec["effective_date"] = None
+            "由当前合同文件的**原始发布渠道**决定（管理人官网=L1，"
+            "巨潮=法定披露平台转载=L2）；转载平台权威不构成 L1")
     if prospectuses:
         rec["current_prospectus"] = prospectuses[0]
-    l1_docs = [c for c in contracts if c["evidence_level"] == "L1"]
-    rec["l1_document_count"] = len(l1_docs)
-    rec["l2_document_count"] = len(
-        [c for c in contracts if c["evidence_level"] == "L2"])
-    rec["amendments"] = cn["amendments"]
+        rec["prospectus_versions"] = prospectuses[1:]
+    rec["benchmark_change_notices"] = cn["benchmark_change_notices"]
+    rec["general_amendment_notices"] = cn["amendments"]
 
     if not contracts:
         rec["not_obtained_reason"] = (
@@ -549,138 +820,120 @@ def audit_fund(code, name, full_name, company, org_id, comp, comp_rows):
             "管理人官网未提供可编程检索接口（本轮已尝试直连首页）。"
             "已检索渠道见 searched_channels，**不等于官方不存在该文件**")
 
-    # 成分核验
+    # ---- 逐份真实归档（当前合同/招募书/历史合同/公告）
+    archived = []
+    if rec["current_contract"]:
+        r = archive_document(code, "current_contract", rec["current_contract"])
+        rec["current_contract"]["archive"] = r
+        archived.append(r)
+    if rec["current_prospectus"]:
+        r = archive_document(code, "current_prospectus",
+                             rec["current_prospectus"])
+        rec["current_prospectus"]["archive"] = r
+        archived.append(r)
+    for i, d in enumerate(rec["history_contracts"], 1):
+        r = archive_document(code, "history_contract", d)
+        d["archive"] = r
+        archived.append(r)
+    for i, d in enumerate(rec["prospectus_versions"], 1):
+        r = archive_document(code, "prospectus_version", d)
+        d["archive"] = r
+        archived.append(r)
+    for d in rec["benchmark_change_notices"]:
+        r = archive_document(code, "benchmark_change_notice", d)
+        d["archive"] = r
+        archived.append(r)
+    for d in rec["general_amendment_notices"]:
+        r = archive_document(code, "general_amendment_notice", d)
+        d["archive"] = r
+        archived.append(r)
+    rec["archived_documents"] = archived
+
+    # ---- 日期：只有真实证据才填，绝不互相复制
+    if rec["current_contract"]:
+        # 合同文件自身发布日
+        rec["document_publish_date"] = rec["current_contract"].get("date")
+    # announcement_date：仅当公告原文明确披露日期时填；
+    # 巨潮/官网检索结果里的 date 是**披露日期**，
+    # 但合同本体不是公告，因此不能拿它充当 announcement_date。
+    rec["announcement_date"] = None
+    # effective_date：需文件正文明确说明生效时间，本轮未确认
+    rec["effective_date"] = None
+    rec["date_evidence"] = {
+        "document_publish_date": (
+            "取自检索结果的披露日期（巨潮/官网列表页标注）"
+            if rec["document_publish_date"] else "未取得合同文件，unknown"),
+        "announcement_date": (
+            "unknown：合同本体不是公告，未取得独立公告原文的披露日期，"
+            "不得用合同发布日期替代"),
+        "effective_date": (
+            "unknown：未从文件正文确认条款生效时间，不得用公告日期替代"),
+    }
+
+    # ---- 成分核验
     rec["components"] = audit_components(comp["composite_id"], comp_rows)
 
-    # 下载当前合同并提取业绩比较基准条款原文
-    rec["contract_file"] = None
+    # ---- 基准条款提取与比对
     clause_text = None
-    if rec["current_contract"]:
-        cur = rec["current_contract"]
-        tag = "%s_contract_current" % code
-        arch = download_and_archive(tag, cur["url"])
-        rec["contract_file"] = arch
-        cur["archive"] = arch
-        if arch.get("download_ok"):
-            ext = extract_benchmark_clause(ROOT / arch["raw_file"])
-            rec["clause_extraction"] = ext
-            if ext.get("ok"):
-                clause_text = ext["clause_text"]
-                cur["clause_page"] = ext["page"]
-                cur["clause_text"] = clause_text
-        else:
-            rec["clause_extraction"] = {
-                "ok": False, "error": arch.get("error")}
+    cf = next((r for r in archived
+               if r["document_kind"] == "current_contract"
+               and r["download_ok"]), None)
+    rec["contract_file"] = cf
+    if cf:
+        ext = extract_benchmark_clause(ROOT / cf["raw_file"])
+        rec["clause_extraction"] = ext
+        if ext.get("ok"):
+            clause_text = ext["clause_text"]
+            rec["current_contract"]["clause_page"] = ext["page"]
+            rec["current_contract"]["clause_text"] = clause_text
+            cf["clause_page"] = ext["page"]
     else:
-        rec["clause_extraction"] = {"ok": False, "error": "无当前合同文件"}
+        rec["clause_extraction"] = {
+            "ok": False,
+            "error": ("未取得当前合同文件" if not rec["current_contract"]
+                      else "合同文件下载失败")}
 
-    # 基准条款比对：仅有原文时才可能 match；否则 unverified
     rec["benchmark_text_comparison"] = classify_benchmark_text(
         comp["benchmark_raw_text"], clause_text)
     return rec
 
 
-# ---------------------------------------------------------------- PDF 条款提取
-BENCHMARK_MARKERS = ("业绩比较基准", "基金的业绩比较基准")
+def _kind_stats(funds, kind):
+    """按文件类型统计：文件数 / 去重数 / 归档数 / SHA 通过数。
 
-
-def _clean_line(t):
-    """去掉 PDF 页码等孤立数字行。"""
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
-
-
-def _clause_score(text):
-    """给候选条款打分：含 ×/* 百分比且含「指数」或「利率」者为高。"""
-    score = 0
-    if re.search(r"[×*]\s*\d+(?:\.\d+)?\s*%", text):
-        score += 3
-    if "%" in text:
-        score += 1
-    if "指数" in text:
-        score += 1
-    if "利率" in text:
-        score += 1
-    # 惩罚：像段落说明而非条款（出现过长的句子）
-    if len(text) > 160:
-        score -= 2
-    return score
-
-
-def extract_benchmark_clause(pdf_path):
-    """从合同 PDF 提取业绩比较基准条款原文与页码。
-
-    合同条款经常跨行换行，必须把「业绩比较基准」前后若干行合并成完整条款，
-    否则会截断成半句造成假的语义差异。
+    全部从逐只明细的 archived_documents 自动汇总。
     """
-    try:
-        import pdfplumber
-    except ImportError:
-        return {"ok": False, "error": "pdfplumber 不可用"}
-    if not Path(pdf_path).exists():
-        return {"ok": False, "error": "文件不存在"}
-    best = None
-    try:
-        with pdfplumber.open(str(pdf_path)) as pdf:
-            for i, pg in enumerate(pdf.pages):
-                t = pg.extract_text() or ""
-                if not any(m in t for m in BENCHMARK_MARKERS):
-                    continue
-                lines = [_clean_line(x) for x in t.splitlines()]
-                lines = [x for x in lines
-                         if x and not re.fullmatch(r"\d{1,4}", x)]
-                for idx, line in enumerate(lines):
-                    if not any(m in line for m in BENCHMARK_MARKERS):
-                        continue
-                    # 从标记行起，向后累积直到条款完整（含至少两个百分数
-                    # 或遇到明显的说明性小标题）
-                    buf = []
-                    for cand in lines[idx: idx + 8]:
-                        buf.append(cand)
-                        joined = "".join(buf)
-                        pct = re.findall(r"\d+(?:\.\d+)?\s*%", joined)
-                        if len(pct) >= 2:
-                            break
-                        if cand != lines[idx] and re.match(
-                                r"^[（(]?[一二三四五六七八九十\d]+[）)、.]",
-                                cand):
-                            break
-                    joined = "".join(buf).strip()
-                    joined = re.sub(r"^[^：:]*[：:]", "", joined, count=1)
-                    sc = _clause_score(joined)
-                    if best is None or sc > best["score"]:
-                        best = {"score": sc, "page": i + 1,
-                                "clause_text": joined,
-                                "marker_line": line.strip()}
-        if best and best["score"] >= 4:
-            best.pop("score", None)
-            best["ok"] = True
-            return best
-        if best:
-            out = {k: v for k, v in best.items() if k != "score"}
-            out["ok"] = False
-            out["error"] = "候选条款得分不足，未能可靠定位完整条款"
-            return out
-        return {"ok": False, "error": "未找到业绩比较基准条款"}
-    except Exception as exc:
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+    docs = [d for f in funds for d in f.get("archived_documents", [])
+            if d["document_kind"] == kind]
+    shas = [d["sha256"] for d in docs if d["download_ok"]]
+    return {
+        "document_count": len(docs),
+        "unique_file_count": len(set(shas)),
+        "archived_count": sum(1 for d in docs if d["download_ok"]),
+        "sha_verified_count": sum(
+            1 for d in docs
+            if d["download_ok"] and _sha_matches_disk(d)),
+        "funds_with_any": sum(
+            1 for f in funds
+            if any(d["document_kind"] == kind
+                   for d in f.get("archived_documents", []))),
+        "duplicate_count": sum(
+            1 for d in docs if d.get("dedup_of")),
+    }
 
 
-def download_and_archive(tag, url):
-    """下载并归档原始文件。失败时如实返回，不伪造。"""
-    try:
-        data = _get(url, referer=CNINFO_REFERER if "cninfo" in url else None)
-        rec = save_raw(tag, url, data)
-        rec["download_ok"] = True
-        return rec
-    except Exception as exc:
-        return {"tag": tag, "url": url, "download_ok": False,
-                "error": f"{type(exc).__name__}: {exc}"}
+def _sha_matches_disk(doc):
+    path = ROOT / doc["raw_file"] if doc.get("raw_file") else None
+    if not path or not path.exists():
+        return False
+    return sha256_bytes(path.read_bytes()) == doc["sha256"]
 
 
-# ---------------------------------------------------------------- 汇总
 def summarize(funds):
-    """所有统计从逐只明细自动汇总，禁止手工填写。"""
+    """所有统计从逐只明细自动汇总，禁止手工填写。
+
+    每个维度同时给出「基金覆盖数」与「文件数量」，不得混为一个数字。
+    """
     def cnt(pred):
         return sum(1 for f in funds if pred(f))
 
@@ -694,35 +947,100 @@ def summarize(funds):
         if c:
             cmp_[c["result"]] += 1
 
-    with_contract = cnt(lambda f: f["current_contract"] is not None)
-    with_pros = cnt(lambda f: f["current_prospectus"] is not None)
-    with_history = cnt(lambda f: len(f["history_contracts"]) > 0)
-    with_amend = cnt(lambda f: len(f["amendments"]) > 0)
+    cur_c = _kind_stats(funds, "current_contract")
+    cur_p = _kind_stats(funds, "current_prospectus")
+    hist = _kind_stats(funds, "history_contract")
+    pros_v = _kind_stats(funds, "prospectus_version")
+    bc = _kind_stats(funds, "benchmark_change_notice")
+    ga = _kind_stats(funds, "general_amendment_notice")
 
-    all_codes = cnt(lambda f: f["components"]["all_codes_confirmed"])
-    all_weights = cnt(lambda f: f["components"]["all_weights_official"])
-    all_hist_w = cnt(lambda f: f["components"]["all_historical_weights_known"])
-    reproducible = cnt(lambda f: f["db_is_reproducible"])
+    all_docs = [d for f in funds for d in f.get("archived_documents", [])]
+    all_ok = [d for d in all_docs if d["download_ok"]]
 
     return {
         "total_funds": len(funds),
-        "current_contract_obtained": with_contract,
-        "current_prospectus_obtained": with_pros,
-        "history_contract_versions_obtained": with_history,
-        "benchmark_change_announcements_found": with_amend,
+
+        # ---- 当前合同
+        "funds_with_current_contract": cur_c["funds_with_any"],
+        "current_contract_document_count": cur_c["document_count"],
+        "current_contract_archived_count": cur_c["archived_count"],
+        "current_contract_sha_verified_count": cur_c["sha_verified_count"],
+
+        # ---- 当前招募说明书
+        "funds_with_current_prospectus": cur_p["funds_with_any"],
+        "current_prospectus_document_count": cur_p["document_count"],
+        "current_prospectus_archived_count": cur_p["archived_count"],
+        "current_prospectus_sha_verified_count": cur_p["sha_verified_count"],
+
+        # ---- 招募说明书历史版本
+        "funds_with_prospectus_versions": pros_v["funds_with_any"],
+        "prospectus_version_document_count": pros_v["document_count"],
+        "prospectus_version_unique_file_count": pros_v["unique_file_count"],
+        "prospectus_version_archived_count": pros_v["archived_count"],
+        "prospectus_version_sha_verified_count": pros_v["sha_verified_count"],
+
+        # ---- 历史合同（文件数量，不是基金数量）
+        "funds_with_history_contracts": hist["funds_with_any"],
+        "history_contract_document_count": hist["document_count"],
+        "history_contract_unique_file_count": hist["unique_file_count"],
+        "history_contract_archived_count": hist["archived_count"],
+        "history_contract_sha_verified_count": hist["sha_verified_count"],
+
+        # ---- 基准变更公告（严格：须标题/正文明确指向基准）
+        "funds_with_amendment_notices": cnt(
+            lambda f: bool(f.get("benchmark_change_notices")
+                           or f.get("general_amendment_notices"))),
+        "amendment_notice_candidate_count": (
+            bc["document_count"] + ga["document_count"]),
+        "benchmark_change_announcement_count": bc["document_count"],
+        "funds_with_benchmark_change_notices": bc["funds_with_any"],
+        "general_contract_amendment_count": ga["document_count"],
+        "funds_with_general_amendments": ga["funds_with_any"],
+        "amendment_archived_count": (
+            bc["archived_count"] + ga["archived_count"]),
+        "amendment_sha_verified_count": (
+            bc["sha_verified_count"] + ga["sha_verified_count"]),
+        "benchmark_change_notice_note": (
+            "仅标题明确含『业绩比较基准』或『标的指数/基准指数变更』才计入；"
+            "仅含『修订』『变更』的一律归入一般合同修订，不得自动认定为"
+            "业绩比较基准变更"),
+
+        # ---- 条款比对
         "benchmark_text_exact_match": cmp_["exact_match"],
         "benchmark_text_normalized_match": cmp_["normalized_match"],
         "benchmark_text_semantic_difference": cmp_["semantic_difference"],
         "benchmark_text_historical_version_difference":
             cmp_["historical_version_difference"],
         "benchmark_text_unverified": cmp_["unverified"],
-        "all_current_components_verified": all_codes,
-        "all_current_weights_verified": all_weights,
-        "historical_weights_and_periods_verified": all_hist_w,
-        "still_not_reproducible": len(funds) - reproducible,
+
+        # ---- 成分与权重
+        "all_current_components_verified": cnt(
+            lambda f: f["components"]["all_codes_confirmed"]),
+        "all_current_weights_verified": cnt(
+            lambda f: f["components"]["all_weights_official"]),
+        "historical_weights_and_periods_verified": cnt(
+            lambda f: f["components"]["all_historical_weights_known"]),
+
+        # ---- 可复现与等级
+        "still_not_reproducible": cnt(lambda f: not f["db_is_reproducible"]),
         "evidence_level_distribution": lvl,
         "contract_verified_count": cnt(lambda f: f["contract_verified"]),
         "not_obtained_count": cnt(lambda f: f["not_obtained_reason"]),
+
+        # ---- 归档总览
+        "archived_document_total": len(all_docs),
+        "archived_document_ok": len(all_ok),
+        "archived_document_failed": len(all_docs) - len(all_ok),
+        "archived_sha_verified_total": sum(
+            1 for d in all_ok if _sha_matches_disk(d)),
+        "duplicate_document_count": sum(
+            1 for d in all_ok if d.get("dedup_of")),
+        "failed_download_records": [
+            {"fund_code": d["fund_code"], "document_kind": d["document_kind"],
+             "title": d.get("title"), "url": d.get("url"),
+             "error": d.get("download_error")}
+            for d in all_docs if not d["download_ok"]],
+
         "no_upgrade_note": (
             "本轮仅建设证据。即使取得合同也不自动升级基准可用性；"
             "可复现仍需同时满足成分识别、官方权重、口径确认、"
@@ -747,10 +1065,17 @@ def main():
     comps, comp_rows, masters = read_composites()
     before = db_snapshot()
 
+    # 清空旧归档，避免残留文件导致 manifest 与磁盘不一致
+    if RAW.exists():
+        for old in RAW.glob("*"):
+            if old.is_file():
+                old.unlink()
     RAW.mkdir(parents=True, exist_ok=True)
+    _ARCHIVE_INDEX.clear()
+    _ARCHIVE_SEQ.clear()
+
     funds_out = []
     for code, name, full, company, org in FUNDS:
-        # benchmark_name 形如 "000051 华夏沪深300ETF联接"，按代码前缀定位
         cid = next((k for k, v in comps.items()
                     if (v["benchmark_name"] or "").startswith(code)), None)
         comp = comps.get(cid) if cid is not None else None
@@ -767,15 +1092,18 @@ def main():
         rec["fund_company"] = m.get("fund_company") or company
         rec["established_date"] = m.get("established_date")
         funds_out.append(rec)
-        print("[%s] contract=%s level=%s components=%d"
-              % (code, rec["current_contract"] is not None,
-                 rec["evidence_evidence_level"],
-                 rec["components"]["component_count"] if rec["components"] else 0))
+        ok = sum(1 for d in rec["archived_documents"] if d["download_ok"])
+        print("[%s] docs=%d archived=%d level=%s"
+              % (code, len(rec["archived_documents"]), ok,
+                 rec["evidence_evidence_level"]))
 
     after = db_snapshot()
+    diff = compare_snapshots(before, after)
+
     doc = {
-        "phase": "3B-6.2.3.4.0",
-        "task": "15条复合基准的官方合同证据获取与历史变更审计",
+        "phase": "3B-6.2.3.4.0.1",
+        "task": ("15条复合基准的官方合同证据获取与历史变更审计"
+                 "（归档完整性、统计口径与日期语义修复）"),
         "generated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
         "baseline_head": BASELINE_HEAD,
         "read_only": True,
@@ -786,117 +1114,245 @@ def main():
             "L3": "第三方平台（仅交叉核对，不得升级为L1）",
             "L4": "无法核验材料",
         },
+        "date_semantics": {
+            "document_publish_date": "合同或招募说明书自身的发布日期",
+            "announcement_date": "相关公告实际披露日期",
+            "effective_date": "合同条款或新基准正式生效日期",
+            "rule": ("三者不得互相自动填充；无证据一律 null 并标 unknown；"
+                     "公告日不等于生效日；历史版本逐份记录自己的日期"),
+        },
         "funds": funds_out,
         "summary": summarize(funds_out),
         "gates": gate_status(),
         "data_protection": {
             "before": before,
             "after": after,
-            "unchanged": before == after,
+            "unchanged": diff["identical"],
+            "differences": diff["differences"],
+            "protected_tables": list(PROTECTED_TABLES),
+            "note": "行数与整表内容指纹均比对；只读连接 mode=ro",
         },
     }
+    doc["summary"]["data_protection_unchanged"] = diff["identical"]
+
+    manifest = build_manifest(doc)
+    verify = verify_archive(doc, manifest)
+    doc["archive_verification"] = verify
+
     (REPORTS / "phase3B6_2_3_4_0_contract_evidence.json").write_text(
         json.dumps(doc, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8", newline="\n")
-
-    manifest = build_manifest(doc)
     (REPORTS / "phase3B6_2_3_4_0_evidence_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8", newline="\n")
     write_markdown(doc, manifest)
+    write_protection_report(doc, verify)
 
     print("\nsummary:", json.dumps(doc["summary"], ensure_ascii=False, indent=1))
-    print("evidence files:", manifest["file_count"])
-    print("data protection unchanged:", doc["data_protection"]["unchanged"])
+    print("\nmanifest file_count:", manifest["file_count"])
+    print("archive verify ok:", verify["ok"], "| problems:",
+          len(verify["problems"]))
+    print("data protection unchanged:", diff["identical"])
     return 0
 
 
 
+
 def build_manifest(doc):
-    """证据清单：逐文件 SHA256 + 检索失败记录。"""
+    """证据清单：全部归档文件逐条记录 + 检索失败记录。"""
     files = []
     for f in doc["funds"]:
-        cf = f.get("contract_file")
-        if cf and cf.get("download_ok"):
+        for d in f.get("archived_documents", []):
             files.append({
-                "fund_code": f["fund_code"],
-                "kind": "current_contract",
-                "evidence_level": f["evidence_evidence_level"],
-                "url": cf["url"],
-                "raw_file": cf["raw_file"],
-                "bytes": cf["bytes"],
-                "sha256": cf["sha256"],
-                "document_publish_date": f["document_publish_date"],
-                "clause_page": (f.get("current_contract") or {}).get(
-                    "clause_page"),
+                "fund_code": d["fund_code"],
+                "document_kind": d["document_kind"],
+                "title": d["title"],
+                "evidence_level": d["evidence_level"],
+                "publisher": d["publisher"],
+                "url": d["url"],
+                "raw_file": d["raw_file"],
+                "bytes": d["bytes"],
+                "sha256": d["sha256"],
+                "file_type": d["file_type"],
+                "document_publish_date": d["document_publish_date"],
+                "announcement_date": d["announcement_date"],
+                "effective_date": d["effective_date"],
+                "clause_page": d["clause_page"],
+                "download_ok": d["download_ok"],
+                "download_error": d.get("download_error"),
+                "dedup_of": d.get("dedup_of"),
+                "dedup_note": d.get("dedup_note"),
             })
+
+    ok_files = [x for x in files if x["download_ok"]]
+    shas = [x["sha256"] for x in ok_files]
+    dup_groups = {}
+    for x in ok_files:
+        if x.get("dedup_of"):
+            dup_groups.setdefault(x["dedup_of"], []).append(
+                "%s/%s" % (x["fund_code"], x["document_kind"]))
+
     searches = [{
         "fund_code": f["fund_code"],
         "channels": f["searched_channels"],
         "result": ("obtained" if f["current_contract"] else "not_obtained"),
         "not_obtained_reason": f["not_obtained_reason"],
     } for f in doc["funds"]]
+
     return {
-        "phase": "3B-6.2.3.4.0",
+        "phase": "3B-6.2.3.4.0.1",
         "generated_at": doc["generated_at"],
         "baseline_head": BASELINE_HEAD,
-        "evidence_dir": "reports/evidence/phase3B6_2_3_4_0/",
-        "file_count": len(files),
+        "evidence_dir": "reports/evidence/phase3B6_2_3_4_0/raw/",
+        "file_count": len(ok_files),
+        "file_record_count": len(files),
+        "unique_sha_count": len(set(shas)),
+        "manifest_matches_disk": all(
+            (ROOT / x["raw_file"]).exists() for x in ok_files),
         "files": files,
+        "duplicate_groups": dup_groups,
         "search_records": searches,
         "channels_attempted": {
-            "cninfo": "巨潮资讯网（证监会指定信息披露网站，L2）",
-            "efunds_official": "易方达基金管理有限公司官网（L1）",
+            "cninfo": "巨潮资讯网（证监会指定信息披露网站，L2 转载）",
+            "efunds_official": "易方达基金管理有限公司官网（L1 原始）",
             "manager_homepages": ("华夏/天弘/博时/中欧/嘉实/汇添富/建信/国联安 "
                                   "官网首页已连通，未提供可编程检索接口"),
         },
         "note": ("检索失败不等于官方不存在该文件；"
-                 "巨潮基金频道仅收录 LOF/封闭式/ETF 等场内品种"),
+                 "巨潮基金频道仅收录 LOF/封闭式/ETF 等场内品种；"
+                 "同一 SHA256 出现在多只基金时不合并归档，"
+                 "各自保留独立文件以便逐只追溯，并在 dedup_of 标注关系"),
+    }
+
+
+def verify_archive(doc, manifest):
+    """归档完整性核验：文件存在、SHA 可重算、数量一致。"""
+    problems = []
+    for x in manifest["files"]:
+        if not x["download_ok"]:
+            continue
+        path = ROOT / x["raw_file"] if x["raw_file"] else None
+        if not path or not path.exists():
+            problems.append({"fund_code": x["fund_code"],
+                             "issue": "raw_file 不存在",
+                             "raw_file": x["raw_file"]})
+            continue
+        got = sha256_bytes(path.read_bytes())
+        if got != x["sha256"]:
+            problems.append({"fund_code": x["fund_code"],
+                             "issue": "SHA256 不一致",
+                             "expected": x["sha256"], "actual": got})
+    on_disk = sorted(p.name for p in RAW.glob("*") if p.is_file()) \
+        if RAW.exists() else []
+    referenced = sorted({(ROOT / x["raw_file"]).name
+                         for x in manifest["files"] if x["download_ok"]})
+    orphan = [n for n in on_disk if n not in referenced]
+    return {
+        "manifest_file_count": manifest["file_count"],
+        "disk_file_count": len(on_disk),
+        "referenced_file_count": len(referenced),
+        "unreferenced_on_disk": orphan,
+        "problems": problems,
+        "ok": not problems and not orphan,
     }
 
 
 def write_markdown(doc, manifest):
     s = doc["summary"]
-    lines = []
-    A = lines.append
-    A("# 阶段3B-6.2.3.4.0 复合基准官方合同证据审计\n")
+    L = []
+    A = L.append
+    A("# 阶段3B-6.2.3.4.0.1 复合基准官方合同证据审计\n")
     A("**基线 HEAD**：`%s`" % BASELINE_HEAD)
     A("**生成时间**：%s" % doc["generated_at"])
-    A("**证据目录**：`reports/evidence/phase3B6_2_3_4_0/`\n")
+    A("**证据目录**：`reports/evidence/phase3B6_2_3_4_0/raw/`\n")
     A("> 本轮只建设证据，不开放回测、正式排名或正式超额收益评价。\n")
     A("---\n")
-    A("## 1. 汇总统计\n")
-    A("| # | 统计项 | 数量 |")
-    A("| ---: | --- | ---: |")
-    A("| 1 | 取得当前合同 | **%d / 15** |" % s["current_contract_obtained"])
-    A("| 2 | 取得招募说明书 | %d / 15 |" % s["current_prospectus_obtained"])
-    A("| 3 | 取得历史合同版本 | %d / 15 |" % s["history_contract_versions_obtained"])
-    A("| 4 | 找到基准变更相关公告 | %d / 15 |" % s["benchmark_change_announcements_found"])
-    A("| 5 | 基准条款完全一致 exact_match | %d |" % s["benchmark_text_exact_match"])
-    A("| 6 | 仅格式一致 normalized_match | %d |" % s["benchmark_text_normalized_match"])
-    A("| 7 | 存在语义差异 semantic_difference | %d |" % s["benchmark_text_semantic_difference"])
-    A("| 8 | 能核实全部当前成分 | %d |" % s["all_current_components_verified"])
-    A("| 9 | 能核实全部当前权重 | %d |" % s["all_current_weights_verified"])
-    A("| 10 | 能核实历史权重及生效区间 | %d |" % s["historical_weights_and_periods_verified"])
-    A("| 11 | 仍然无法复现 | **%d / 15** |" % s["still_not_reproducible"])
-    A("| 12 | 未取得合同（保持 L4） | %d |" % s["not_obtained_count"])
+    A("## 1. 汇总统计（基金覆盖数 / 文件数量 分列）\n")
+    A("### 1.1 当前文件\n")
+    A("| 项目 | 基金数 | 文件数 | 已归档 | SHA 通过 |")
+    A("| --- | ---: | ---: | ---: | ---: |")
+    A("| 当前合同 | %d | %d | %d | %d |" % (
+        s["funds_with_current_contract"],
+        s["current_contract_document_count"],
+        s["current_contract_archived_count"],
+        s["current_contract_sha_verified_count"]))
+    A("| 当前招募说明书 | %d | %d | %d | %d |" % (
+        s["funds_with_current_prospectus"],
+        s["current_prospectus_document_count"],
+        s["current_prospectus_archived_count"],
+        s["current_prospectus_sha_verified_count"]))
+    A("")
+    A("### 1.2 历史版本\n")
+    A("| 项目 | 基金数 | 文件数 | 去重数 | 已归档 | SHA 通过 |")
+    A("| --- | ---: | ---: | ---: | ---: | ---: |")
+    A("| 历史合同 | %d | %d | %d | %d | %d |" % (
+        s["funds_with_history_contracts"],
+        s["history_contract_document_count"],
+        s["history_contract_unique_file_count"],
+        s["history_contract_archived_count"],
+        s["history_contract_sha_verified_count"]))
+    A("| 招募说明书历史版本 | %d | %d | %d | %d | %d |" % (
+        s["funds_with_prospectus_versions"],
+        s["prospectus_version_document_count"],
+        s["prospectus_version_unique_file_count"],
+        s["prospectus_version_archived_count"],
+        s["prospectus_version_sha_verified_count"]))
+    A("")
+    A("### 1.3 公告\n")
+    A("| 项目 | 基金数 | 文件数 |")
+    A("| --- | ---: | ---: |")
+    A("| 有相关公告的基金 | %d | — |" % s["funds_with_amendment_notices"])
+    A("| 公告候选总数 | — | %d |" % s["amendment_notice_candidate_count"])
+    A("| **业绩比较基准变更公告** | %d | **%d** |" % (
+        s["funds_with_benchmark_change_notices"],
+        s["benchmark_change_announcement_count"]))
+    A("| 一般合同修订公告 | %d | %d |" % (
+        s["funds_with_general_amendments"],
+        s["general_contract_amendment_count"]))
+    A("| 公告已归档 | — | %d |" % s["amendment_archived_count"])
+    A("| 公告 SHA 通过 | — | %d |" % s["amendment_sha_verified_count"])
+    A("")
+    A("> %s" % s["benchmark_change_notice_note"])
+    A("")
+    A("### 1.4 归档总览\n")
+    A("| 项目 | 值 |")
+    A("| --- | ---: |")
+    A("| 归档文件记录总数 | %d |" % s["archived_document_total"])
+    A("| 归档成功 | %d |" % s["archived_document_ok"])
+    A("| 下载失败 | %d |" % s["archived_document_failed"])
+    A("| SHA 重新计算通过 | %d |" % s["archived_sha_verified_total"])
+    A("| 内容重复（同 SHA）记录 | %d |" % s["duplicate_document_count"])
+    A("")
+    A("### 1.5 条款比对与成分\n")
+    A("| 项目 | 数量 |")
+    A("| --- | ---: |")
+    A("| exact_match | %d |" % s["benchmark_text_exact_match"])
+    A("| normalized_match | %d |" % s["benchmark_text_normalized_match"])
+    A("| semantic_difference | %d |" % s["benchmark_text_semantic_difference"])
+    A("| unverified | %d |" % s["benchmark_text_unverified"])
+    A("| 能核实全部当前成分 | %d / 15 |" % s["all_current_components_verified"])
+    A("| 能核实全部当前权重 | %d / 15 |" % s["all_current_weights_verified"])
+    A("| 能核实历史权重及生效区间 | %d / 15 |"
+      % s["historical_weights_and_periods_verified"])
+    A("| 仍然无法复现 | **%d / 15** |" % s["still_not_reproducible"])
     A("")
     A("证据等级分布：" + "，".join(
         "%s = %d" % (k, v) for k, v in s["evidence_level_distribution"].items()))
     A("")
     A("---\n")
     A("## 2. 逐只结果\n")
-    A("| # | 代码 | 名称 | 等级 | 当前合同 | 条款比对 | 成分 | 权重官方 | 管理人 |")
-    A("| ---: | --- | --- | --- | --- | --- | ---: | --- | --- |")
+    A("| # | 代码 | 名称 | 等级 | 当前合同 | 招募书 | 历史合同 | 基准变更公告 | 一般修订 | 条款比对 |")
+    A("| ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- |")
     for i, f in enumerate(doc["funds"], 1):
-        c = f["benchmark_text_comparison"]["result"]
-        A("| %d | `%s` | %s | %s | %s | `%s` | %d | %s | %s |" % (
+        A("| %d | `%s` | %s | %s | %s | %s | %d | %d | %d | `%s` |" % (
             i, f["fund_code"], f["fund_name"],
             f["evidence_evidence_level"],
             "✅" if f["current_contract"] else "❌",
-            c, f["components"]["component_count"],
-            "✅" if f["components"]["all_weights_official"] else "❌",
-            f["fund_company"]))
+            "✅" if f["current_prospectus"] else "❌",
+            len(f["history_contracts"]),
+            len(f["benchmark_change_notices"]),
+            len(f["general_amendment_notices"]),
+            f["benchmark_text_comparison"]["result"]))
     A("")
     A("---\n")
     A("## 3. 基准条款比对明细\n")
@@ -910,12 +1366,23 @@ def write_markdown(doc, manifest):
         A("- **库内第三方文本**：`%s`" % f["benchmark_raw_text_db"])
         A("- **合同原文**：`%s`" % (cc.get("clause_text") or "（未提取到）"))
         A("- **文件**：%s（第 %s 页）" % (cc["title"], cc.get("clause_page")))
-        A("- **发布日期**：%s" % f["document_publish_date"])
-        A("- **生效日期**：unknown（需文件正文确认，未推断）")
+        A("- **document_publish_date**：%s" % f["document_publish_date"])
+        A("- **announcement_date**：`unknown`（未取得独立公告原文披露日）")
+        A("- **effective_date**：`unknown`（未从正文确认生效时间）")
         A("- **比对结果**：`%s` — %s" % (cmp_["result"], cmp_["reason"]))
         A("")
     A("---\n")
-    A("## 4. 未取得合同的 10 只（保持 L4）\n")
+    A("## 4. 日期语义\n")
+    A("| 字段 | 含义 | 本轮填写规则 |")
+    A("| --- | --- | --- |")
+    A("| `document_publish_date` | 文件自身发布日期 | 有合同则取检索披露日 |")
+    A("| `announcement_date` | 公告实际披露日期 | **仅公告原文明确时填，本轮全 null** |")
+    A("| `effective_date` | 条款正式生效日期 | **仅正文明确时填，本轮全 null** |")
+    A("")
+    A("> 三者不得互相自动填充；公告日不等于生效日；历史版本逐份记录自己的日期。")
+    A("")
+    A("---\n")
+    A("## 5. 未取得合同的基金\n")
     A("| # | 代码 | 名称 | 未取得原因 |")
     A("| ---: | --- | --- | --- |")
     n = 0
@@ -927,19 +1394,8 @@ def write_markdown(doc, manifest):
                                         f["not_obtained_reason"]))
     A("")
     A("> **检索失败不等于官方不存在该文件。**")
-    A("> 巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种，")
-    A("> 场外开放式基金未在该频道收录；管理人官网虽可访问但未提供可编程检索接口。")
-    A("")
-    A("---\n")
-    A("## 5. 日期字段严格分列\n")
-    A("| 字段 | 含义 | 本轮状态 |")
-    A("| --- | --- | --- |")
-    A("| `document_publish_date` | 文件本身的发布/修订日期 | 5 只已取得 |")
-    A("| `announcement_date` | 公告披露日期 | 5 只已取得 |")
-    A("| `effective_date` | 新基准生效日期 | **0 只（全部 unknown）** |")
-    A("")
-    A("> 公告发布日期**不能**自动等于合同生效日期；")
-    A("> 本轮未从文件正文确认生效日，因此全部保持 unknown。")
+    A("> 巨潮资讯基金频道仅收录 LOF/封闭式/ETF 等场内品种；")
+    A("> 管理人官网可访问但未提供可编程检索接口。")
     A("")
     A("---\n")
     A("## 6. 门禁（全部不变）\n")
@@ -953,17 +1409,115 @@ def write_markdown(doc, manifest):
     A("")
     A("---\n")
     A("## 7. 数据保护\n")
-    d = doc["data_protection"]
-    A("前后快照一致：**%s**" % d["unchanged"])
-    A("")
-    A("| 表 | 行数 |")
-    A("| --- | ---: |")
-    for k, v in d["before"].items():
-        if isinstance(v, int):
-            A("| `%s` | %d |" % (k, v))
+    A("行数与整表内容指纹前后一致：**%s**" % doc["data_protection"]["unchanged"])
     A("")
     (REPORTS / "phase3B6_2_3_4_0_contract_evidence.md").write_text(
-        "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        "\n".join(L) + "\n", encoding="utf-8", newline="\n")
+
+
+def write_protection_report(doc, verify):
+    """数据库前后指纹保护报告 + 归档完整性核验报告。"""
+    d = doc["data_protection"]
+    b, a = d["before"], d["after"]
+    L = []
+    A = L.append
+    A("# 阶段3B-6.2.3.4.0.1 数据保护与归档完整性报告\n")
+    A("**基线 HEAD**：`%s`" % BASELINE_HEAD)
+    A("**生成时间**：%s\n" % doc["generated_at"])
+    A("---\n")
+    A("## 1. 数据库前后指纹\n")
+    A("只读连接 `mode=ro`；行数与**整表内容指纹**双重比对。\n")
+    A("| 表 | 变化前行数 | 变化后行数 | 行数一致 | 内容指纹一致 |")
+    A("| --- | ---: | ---: | --- | --- |")
+    for t in d["protected_tables"]:
+        bt, at = b["tables"][t], a["tables"][t]
+        A("| `%s` | %d | %d | %s | %s |" % (
+            t, bt["row_count"], at["row_count"],
+            "✅" if bt["row_count"] == at["row_count"] else "❌",
+            "✅" if bt["content_sha256"] == at["content_sha256"] else "❌"))
+    A("")
+    A("| 检查项 | 变化前 | 变化后 |")
+    A("| --- | --- | --- |")
+    A("| `integrity_check` | %s | %s |" % (b["integrity_check"],
+                                            a["integrity_check"]))
+    A("| `foreign_key_check` | %d | %d |" % (b["foreign_key_check"],
+                                             a["foreign_key_check"]))
+    A("")
+    A("**全部一致**：%s" % ("是" if d["unchanged"] else "**否**"))
+    if d["differences"]:
+        A("")
+        A("差异明细：")
+        for x in d["differences"]:
+            A("- `%s.%s`：%s → %s" % (x["table"], x["field"],
+                                      x["before"], x["after"]))
+    A("")
+    A("### 1.1 内容指纹\n")
+    A("| 表 | SHA256 |")
+    A("| --- | --- |")
+    for t in d["protected_tables"]:
+        A("| `%s` | `%s` |" % (t, b["tables"][t]["content_sha256"]))
+    A("")
+    A("---\n")
+    A("## 2. 归档完整性核验\n")
+    A("| 检查项 | 值 |")
+    A("| --- | ---: |")
+    A("| Manifest 记录文件数 | %d |" % verify["manifest_file_count"])
+    A("| 磁盘实际文件数 | %d |" % verify["disk_file_count"])
+    A("| Manifest 引用文件数 | %d |" % verify["referenced_file_count"])
+    A("| 磁盘上未被引用的文件 | %d |" % len(verify["unreferenced_on_disk"]))
+    A("| SHA 核验问题 | %d |" % len(verify["problems"]))
+    A("| **总体结论** | **%s** |" % ("通过" if verify["ok"] else "不通过"))
+    A("")
+    if verify["unreferenced_on_disk"]:
+        A("未被引用的文件：")
+        for n in verify["unreferenced_on_disk"]:
+            A("- `%s`" % n)
+        A("")
+    if verify["problems"]:
+        A("问题明细：")
+        for x in verify["problems"]:
+            A("- `%s` %s（%s）" % (x.get("fund_code"), x["issue"],
+                                   x.get("raw_file") or x.get("expected")))
+        A("")
+    s = doc["summary"]
+    A("---\n")
+    A("## 3. 归档统计\n")
+    A("| 类别 | 文件数 | 去重数 | 已归档 | SHA 通过 |")
+    A("| --- | ---: | ---: | ---: | ---: |")
+    A("| 当前合同 | %d | — | %d | %d |" % (
+        s["current_contract_document_count"],
+        s["current_contract_archived_count"],
+        s["current_contract_sha_verified_count"]))
+    A("| 当前招募说明书 | %d | — | %d | %d |" % (
+        s["current_prospectus_document_count"],
+        s["current_prospectus_archived_count"],
+        s["current_prospectus_sha_verified_count"]))
+    A("| 招募说明书历史版本 | %d | %d | %d | %d |" % (
+        s["prospectus_version_document_count"],
+        s["prospectus_version_unique_file_count"],
+        s["prospectus_version_archived_count"],
+        s["prospectus_version_sha_verified_count"]))
+    A("| 历史合同 | %d | %d | %d | %d |" % (
+        s["history_contract_document_count"],
+        s["history_contract_unique_file_count"],
+        s["history_contract_archived_count"],
+        s["history_contract_sha_verified_count"]))
+    A("| 基准变更公告 | %d | — | — | %d |" % (
+        s["benchmark_change_announcement_count"],
+        s["amendment_sha_verified_count"]))
+    A("| 一般合同修订公告 | %d | — | — | — |" % (
+        s["general_contract_amendment_count"]))
+    A("| **合计归档文件** | **%d** | **%d** | **%d** | **%d** |" % (
+        s["archived_document_total"], s["archived_document_ok"],
+        s["archived_document_ok"], s["archived_sha_verified_total"]))
+    A("")
+    A("去重文件数（同 SHA 视为同一内容）：**%d**，"
+      "其中标注了重复关系的记录 **%d** 条。"
+      % (s["archived_document_ok"] - s["duplicate_document_count"],
+         s["duplicate_document_count"]))
+    A("")
+    (REPORTS / "phase3B6_2_3_4_0_1_archive_and_protection_report.md").write_text(
+        "\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

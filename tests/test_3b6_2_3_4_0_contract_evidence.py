@@ -76,20 +76,23 @@ def test_l1_evidence_has_file_url_sha(by_code):
         assert cf.get("sha256"), code
         assert cf.get("raw_file"), code
         assert (ROOT / cf["raw_file"]).exists(), code
+        assert cf.get("bytes") and cf["bytes"] > 0, code
+        assert cf.get("file_type") == "pdf", code
 
 
 def test_sha256_recomputable(by_code):
-    """SHA256 可重新计算核对。"""
+    """所有归档文件的 SHA256 均可重新计算核对。"""
     n = 0
     for code, f in by_code.items():
-        cf = f.get("contract_file") or {}
-        if not cf.get("download_ok"):
-            continue
-        p = ROOT / cf["raw_file"]
-        got = hashlib.sha256(p.read_bytes()).hexdigest()
-        assert got == cf["sha256"], code
-        n += 1
-    assert n == 5
+        for d in f["archived_documents"]:
+            if not d["download_ok"]:
+                continue
+            p = ROOT / d["raw_file"]
+            assert p.exists(), (code, d["raw_file"])
+            got = hashlib.sha256(p.read_bytes()).hexdigest()
+            assert got == d["sha256"], (code, d["raw_file"])
+            n += 1
+    assert n == 187
 
 
 def test_archived_pdfs_are_real_pdf(by_code):
@@ -149,6 +152,15 @@ def test_effective_date_never_inferred(doc):
         assert f["effective_date"] is None, f["fund_code"]
 
 
+def test_announcement_date_never_copied_from_contract(doc):
+    """合同发布日期不得自动填充公告日期。"""
+    for f in doc["funds"]:
+        assert f["announcement_date"] is None, f["fund_code"]
+        if f["document_publish_date"] is not None:
+            assert f["announcement_date"] != f["document_publish_date"], \
+                f["fund_code"]
+
+
 # ---------------------------------------------------------------- 5. 权重
 def test_historical_weight_never_filled(by_code):
     """历史权重缺失不得自动填充。"""
@@ -205,6 +217,10 @@ def test_current_and_history_distinguished(by_code):
         assert "history_contracts" in f
         if f["current_contract"] and f["history_contracts"]:
             assert f["current_contract"] is not f["history_contracts"][0]
+            # 当前合同不得出现在历史合同列表中（按 URL 判重）
+            cur_url = f["current_contract"]["url"]
+            for h in f["history_contracts"]:
+                assert h["url"] != cur_url, code
 
 
 def test_no_claim_of_historical_reproduction(doc):
@@ -284,7 +300,7 @@ def test_summary_auto_aggregated(doc):
     s = doc["summary"]
     funds = doc["funds"]
     assert s["total_funds"] == len(funds)
-    assert s["current_contract_obtained"] == sum(
+    assert s["funds_with_current_contract"] == sum(
         1 for f in funds if f["current_contract"])
     assert s["still_not_reproducible"] == sum(
         1 for f in funds if not f["db_is_reproducible"])
@@ -298,9 +314,18 @@ def test_summary_auto_aggregated(doc):
 
 def test_summary_has_all_required_stats(doc):
     s = doc["summary"]
-    for k in ("current_contract_obtained", "current_prospectus_obtained",
-              "history_contract_versions_obtained",
-              "benchmark_change_announcements_found",
+    for k in ("funds_with_current_contract", "funds_with_current_prospectus",
+              "funds_with_history_contracts",
+              "history_contract_document_count",
+              "history_contract_unique_file_count",
+              "history_contract_archived_count",
+              "history_contract_sha_verified_count",
+              "funds_with_amendment_notices",
+              "amendment_notice_candidate_count",
+              "benchmark_change_announcement_count",
+              "general_contract_amendment_count",
+              "amendment_archived_count", "amendment_sha_verified_count",
+              "archived_document_total", "archived_document_ok",
               "benchmark_text_exact_match",
               "benchmark_text_normalized_match",
               "benchmark_text_semantic_difference",
@@ -331,7 +356,12 @@ def test_no_fund_reached_reproducible(doc):
 def test_data_protection_unchanged(doc):
     d = doc["data_protection"]
     assert d["unchanged"] is True
-    assert d["before"] == d["after"]
+    assert d["differences"] == []
+    for t in d["protected_tables"]:
+        b = d["before"]["tables"][t]
+        a = d["after"]["tables"][t]
+        assert b["row_count"] == a["row_count"], t
+        assert b["content_sha256"] == a["content_sha256"], t
 
 
 def test_database_readonly_fingerprint(doc):
@@ -344,14 +374,12 @@ def test_database_readonly_fingerprint(doc):
         ).fetchone()[0] == 34
         assert conn.execute("pragma integrity_check").fetchone()[0] == "ok"
         assert len(conn.execute("pragma foreign_key_check").fetchall()) == 0
-        h = hashlib.sha256()
-        for r in conn.execute(
-                "select composite_id, benchmark_raw_text, evidence_source, "
-                "is_complete, is_reproducible from benchmark_composite "
-                "order by composite_id"):
-            h.update(("%s|%s|%s|%s|%s\n" % r).encode())
-        assert h.hexdigest() == doc["data_protection"][
-            "before"]["benchmark_composite_fingerprint"]
+        assert conn.execute("select count(*) from index_daily"
+                            ).fetchone()[0] == 50603
+        assert conn.execute("select count(*) from tr_index_daily_raw"
+                            ).fetchone()[0] == 55942
+        assert conn.execute("select count(*) from market_calendar_day"
+                            ).fetchone()[0] == 9130
     finally:
         conn.close()
 
@@ -393,6 +421,23 @@ def test_baseline_recorded(doc):
     assert doc["baseline_head"] == BASELINE_HEAD
 
 
+def test_archive_verification_ok(doc):
+    v = doc["archive_verification"]
+    assert v["ok"] is True
+    assert v["problems"] == []
+    assert v["unreferenced_on_disk"] == []
+    assert v["manifest_file_count"] == v["disk_file_count"]
+
+
+def test_no_failed_download_silently_passed(doc):
+    """下载失败必须如实记录，不得伪造成功。"""
+    for d in doc["summary"]["failed_download_records"]:
+        assert d["error"], d
+    n_bad = sum(1 for f in doc["funds"]
+                for x in f["archived_documents"] if not x["download_ok"])
+    assert n_bad == doc["summary"]["archived_document_failed"]
+
+
 def test_report_markdown_exists():
     t = MD_DOC.read_text(encoding="utf-8")
     assert "5 / 15" in t
@@ -408,3 +453,262 @@ def test_no_vacuous_assertion():
         e = node.test
         if isinstance(e, ast.Constant) and e.value is True:
             raise AssertionError(f"恒真断言于第 {node.lineno} 行")
+
+
+# ============================================================ 3B-6.2.3.4.0.1 新增
+def _docs(by_code, kind):
+    return [d for f in by_code.values()
+            for d in f["archived_documents"] if d["document_kind"] == kind]
+
+
+def test_1_current_contracts_all_archived(by_code):
+    """1. 所有已取得的当前合同均有归档文件。"""
+    docs = _docs(by_code, "current_contract")
+    assert len(docs) == 5
+    for d in docs:
+        assert d["download_ok"] is True, d["fund_code"]
+        assert (ROOT / d["raw_file"]).exists(), d["fund_code"]
+
+
+def test_2_current_prospectuses_all_archived(by_code):
+    docs = _docs(by_code, "current_prospectus")
+    assert len(docs) == 5
+    for d in docs:
+        assert d["download_ok"] is True, d["fund_code"]
+        assert (ROOT / d["raw_file"]).exists(), d["fund_code"]
+
+
+def test_3_history_contracts_all_archived(by_code):
+    docs = _docs(by_code, "history_contract")
+    assert len(docs) == 26
+    for d in docs:
+        assert d["download_ok"] is True, d["fund_code"]
+        assert (ROOT / d["raw_file"]).exists(), d["fund_code"]
+
+
+def test_4_notices_all_archived(by_code):
+    n = (len(_docs(by_code, "benchmark_change_notice"))
+         + len(_docs(by_code, "general_amendment_notice")))
+    assert n == 17
+    for d in (_docs(by_code, "benchmark_change_notice")
+              + _docs(by_code, "general_amendment_notice")):
+        assert d["download_ok"] is True
+
+
+def test_5_all_archives_sha_recomputable(doc):
+    total = 0
+    for f in doc["funds"]:
+        for d in f["archived_documents"]:
+            if not d["download_ok"]:
+                continue
+            got = hashlib.sha256((ROOT / d["raw_file"]).read_bytes()).hexdigest()
+            assert got == d["sha256"]
+            total += 1
+    assert total == doc["summary"]["archived_document_ok"]
+
+
+def test_6_manifest_count_equals_actual(manifest, doc):
+    assert manifest["file_count"] == manifest["file_record_count"]
+    assert manifest["file_count"] == doc["summary"]["archived_document_ok"]
+    disk = [p for p in (EVID / "raw").glob("*") if p.is_file()]
+    assert len(disk) == manifest["file_count"]
+
+
+def test_7_manifest_no_phantom_files(manifest):
+    for x in manifest["files"]:
+        if not x["download_ok"]:
+            continue
+        assert (ROOT / x["raw_file"]).exists(), x["raw_file"]
+
+
+def test_8_dedup_stats_correct(manifest):
+    shas = [x["sha256"] for x in manifest["files"] if x["download_ok"]]
+    assert manifest["unique_sha_count"] == len(set(shas))
+    assert manifest["unique_sha_count"] >= 1
+
+
+def test_9_history_stats_are_file_counts(doc, by_code):
+    """9. 历史合同统计是文件数量，不是基金数量。"""
+    s = doc["summary"]
+    n_funds = sum(1 for f in by_code.values() if f["history_contracts"])
+    n_files = sum(len(f["history_contracts"]) for f in by_code.values())
+    assert s["funds_with_history_contracts"] == n_funds == 5
+    assert s["history_contract_document_count"] == n_files == 26
+    assert s["history_contract_document_count"] != s["funds_with_history_contracts"]
+
+
+def test_10_amendment_stats_are_notice_counts(doc):
+    """10. 公告统计是公告数量，不是基金数量。"""
+    s = doc["summary"]
+    assert s["amendment_notice_candidate_count"] == 17
+    assert s["amendment_notice_candidate_count"] != s["funds_with_amendment_notices"]
+    assert s["funds_with_amendment_notices"] == 2
+
+
+def test_11_benchmark_change_separate_from_general(doc):
+    """11. 基准变更公告与普通合同修订公告分开。"""
+    s = doc["summary"]
+    assert s["benchmark_change_announcement_count"] == 1
+    assert s["general_contract_amendment_count"] == 16
+    assert (s["benchmark_change_announcement_count"]
+            + s["general_contract_amendment_count"]
+            == s["amendment_notice_candidate_count"])
+    bc = _docs({f["fund_code"]: f for f in doc["funds"]},
+               "benchmark_change_notice")
+    for d in bc:
+        assert "业绩比较基准" in d["title"]
+
+
+def test_benchmark_change_not_auto_detected_from_words():
+    """仅含「修订」「变更」不得自动认定为业绩比较基准变更。"""
+    assert A.is_benchmark_change_notice(
+        "关于调整业绩比较基准并修订基金合同的公告") is True
+    assert A.is_benchmark_change_notice(
+        "关于旗下部分基金增加T类基金份额并修订基金合同的公告") is False
+    assert A.is_benchmark_change_notice(
+        "关于高级管理人员变更的公告") is False
+    assert A.is_benchmark_change_notice(
+        "关于调低旗下部分基金费率并修订基金合同的公告") is False
+
+
+def test_12_contract_date_not_copied_to_announcement(doc):
+    """12. 合同发布日期不得自动填充公告日期。"""
+    for f in doc["funds"]:
+        assert f["announcement_date"] is None, f["fund_code"]
+
+
+def test_13_announcement_not_copied_to_effective(doc):
+    """13. 公告日期不得自动填充生效日期。"""
+    for f in doc["funds"]:
+        assert f["effective_date"] is None, f["fund_code"]
+
+
+def test_date_semantics_declared(doc):
+    ds = doc["date_semantics"]
+    for k in ("document_publish_date", "announcement_date", "effective_date"):
+        assert k in ds
+    assert "不得互相自动填充" in ds["rule"]
+
+
+def test_14_history_independent_of_current(by_code):
+    """14. 历史合同版本与当前合同独立。"""
+    for code, f in by_code.items():
+        cur = f["current_contract"]
+        if not cur:
+            continue
+        assert cur["url"] not in [h["url"] for h in f["history_contracts"]]
+        for h in f["history_contracts"]:
+            assert h["title"] != cur["title"] or h["url"] != cur["url"]
+
+
+def test_15_no_level_upgrade_from_tests(doc):
+    """15. L1/L2 不因测试通过而升级。"""
+    for f in doc["funds"]:
+        lvl = f["evidence_evidence_level"]
+        if f["current_contract"] is None:
+            assert lvl == "L4"
+        assert lvl in A.EVIDENCE_LEVELS
+
+
+def test_cninfo_never_l1(doc):
+    """巨潮转载平台权威不等于 L1。"""
+    for f in doc["funds"]:
+        cc = f["current_contract"]
+        if not cc:
+            continue
+        if "cninfo" in (cc.get("url") or ""):
+            assert cc["evidence_level"] == "L2", f["fund_code"]
+            assert f["evidence_evidence_level"] == "L2", f["fund_code"]
+
+
+def test_16_unobtained_not_marked_archived(by_code):
+    """16. 未取得文件不得标记归档成功。"""
+    for code, f in by_code.items():
+        if f["current_contract"] is None:
+            assert f["archived_documents"] == []
+            assert f["contract_verified"] is False
+            assert f["evidence_evidence_level"] == "L4"
+
+
+def test_17_fuguo_weight_difference_preserved(by_code):
+    """17. 原有 161005 权重差异仍然保留。"""
+    f = by_code["161005"]
+    assert "70%" in f["benchmark_raw_text_db"]
+    assert "25%" in f["benchmark_raw_text_db"]
+    c = f["benchmark_text_comparison"]
+    assert c["result"] == "semantic_difference"
+    assert c["can_upgrade"] is False
+    assert "90%" in (f["current_contract"] or {}).get("clause_text", "")
+
+
+def test_18_zhongzheng_cash_semantics_preserved(by_code):
+    """18. 原有 161725 现金利率语义差异仍然保留。"""
+    f = by_code["161725"]
+    assert "活期存款利率" in f["benchmark_raw_text_db"]
+    c = f["benchmark_text_comparison"]
+    assert c["result"] == "semantic_difference"
+    assert c["can_upgrade"] is False
+
+
+def test_19_fixed_rate_not_weight(by_code):
+    """19. 000051 固定年化收益率不得变成资产权重。"""
+    f = by_code["000051"]
+    fr = [c for c in f["components"]["components"]
+          if c["component_type"] == "fixed_rate"]
+    assert len(fr) == 1
+    assert fr[0]["weight"] == 0.01
+    assert any("而非资产权重" in i for i in fr[0]["issues"])
+
+
+def test_20_hsi_code_not_guessed(by_code):
+    """20. 012344 未确认指数代码不得推断。"""
+    f = by_code["012344"]
+    hs = [c for c in f["components"]["components"]
+          if c["component_label"] == "恒生指数"]
+    assert hs[0]["index_code"] is None
+    assert hs[0]["index_code_confirmed"] is False
+
+
+def test_21_fifteen_funds_retained(doc):
+    """21. 15 只基金仍全部保留。"""
+    assert len(doc["funds"]) == 15
+    assert {f["fund_code"] for f in doc["funds"]} == set(FIFTEEN)
+
+
+def test_22_protected_data_unchanged(doc):
+    """22. 数据库所有受保护数据保持不变。"""
+    d = doc["data_protection"]
+    assert d["unchanged"] is True
+    assert d["differences"] == []
+    assert set(d["protected_tables"]) == {
+        "benchmark_composite", "benchmark_composite_component",
+        "fund_master", "index_daily", "tr_index_daily_raw",
+        "market_calendar_day", "index_publication_calendar"}
+
+
+def test_23_gates_still_closed(doc):
+    """23. 所有准入门禁保持关闭。"""
+    g = doc["gates"]
+    assert g["benchmark_fully_reproducible"] is False
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["ready_for_3b6_2_3_1_series_build"] is False
+    assert doc["summary"]["still_not_reproducible"] == 15
+
+
+def test_document_kind_whitelist(doc):
+    allowed = {"current_contract", "current_prospectus", "history_contract",
+               "prospectus_version", "benchmark_change_notice",
+               "general_amendment_notice"}
+    for f in doc["funds"]:
+        for d in f["archived_documents"]:
+            assert d["document_kind"] in allowed
+
+
+def test_file_type_from_magic_not_url(by_code):
+    """文件类型按文件头判定，不凭 URL 后缀。"""
+    for d in _docs(by_code, "current_contract"):
+        p = ROOT / d["raw_file"]
+        head = p.read_bytes()[:5]
+        assert head == b"%PDF-"
+        assert d["file_type"] == "pdf"

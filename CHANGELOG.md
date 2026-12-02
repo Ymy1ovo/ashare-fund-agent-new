@@ -1,5 +1,217 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.4.0.1 合同证据归档完整性、统计口径与日期语义修复
+
+**验收修复。补齐原始证据归档、重建 Manifest、修正统计口径、
+严格分离日期语义。不扩大研究范围，不改数据库，不开放门禁。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `bbdce3abbc5f761ef2ada6f68b4f07e953bb509e` |
+| 上一阶段 | 3B-6.2.3.4.0（15条复合基准合同证据获取） |
+| 本轮交付内容 HEAD | 见提交记录 |
+
+**一、修复1：补齐原始证据归档**
+
+上一版只归档 5 份当前合同 PDF，其余仅存 URL。本轮改为**逐份真实下载归档**。
+
+| 文档类型 | 文件数 | 已归档 | SHA 通过 |
+| --- | ---: | ---: | ---: |
+| 当前合同 | 5 | 5 | 5 |
+| 当前招募说明书 | 5 | 5 | 5 |
+| 历史合同版本 | **26** | 26 | 26 |
+| 招募说明书历史版本 | **134** | 134 | 134 |
+| 业绩比较基准变更公告 | **1** | 1 | 1 |
+| 一般合同修订公告 | **16** | 16 | 16 |
+| **合计** | **187** | **187** | **187** |
+
+- 归档目录 `reports/evidence/phase3B6_2_3_4_0/raw/`，共 **259.32 MB**；
+- 每份记录 `fund_code / document_kind / title / evidence_level / publisher /
+  url / raw_file / bytes / sha256 / file_type / document_publish_date /
+  announcement_date / effective_date / clause_page / download_ok`；
+- 文件类型按**文件头**判定（`%PDF-`），不凭 URL 后缀臆断；
+- 下载失败 0 条；若失败会保留真实 `download_error`，不伪造。
+
+**二、修复2：重建完整 Manifest**
+
+`phase3B6_2_3_4_0_evidence_manifest.json` 从 5 条扩展到 **187 条**。
+
+| 检查项 | 结果 |
+| --- | --- |
+| `file_count` | 187 |
+| `file_record_count` | 187 |
+| `unique_sha_count` | 187 |
+| `manifest_matches_disk` | **true** |
+| 磁盘实际文件数 | 187 |
+| 未被引用的残留文件 | **0** |
+| SHA 核验问题 | **0** |
+
+去重关系：同一 SHA256 若出现在多只基金，**不合并归档**（各自保留独立文件
+便于逐只追溯），并在 `dedup_of` + `dedup_note` 标注来源。本轮 187 份
+SHA 全不相同，无重复记录。
+
+**三、修复3：修正汇总统计口径**
+
+原实现的严重错误：
+
+```python
+with_history = cnt(lambda f: len(f["history_contracts"]) > 0)
+with_amend   = cnt(lambda f: len(f["amendments"]) > 0)
+```
+
+`cnt` 数的是**基金数量**，却输出为「历史合同版本数」「基准变更公告数」。
+
+本轮拆成**基金覆盖数**与**文件数量**两个维度：
+
+### 历史合同
+
+| 统计项 | 值 |
+| --- | ---: |
+| `funds_with_history_contracts` | 5 |
+| `history_contract_document_count` | **26** |
+| `history_contract_unique_file_count` | 26 |
+| `history_contract_archived_count` | 26 |
+| `history_contract_sha_verified_count` | 26 |
+
+### 公告
+
+| 统计项 | 值 |
+| --- | ---: |
+| `funds_with_amendment_notices` | 2 |
+| `amendment_notice_candidate_count` | **17** |
+| `benchmark_change_announcement_count` | **1** |
+| `general_contract_amendment_count` | **16** |
+| `amendment_archived_count` | 17 |
+| `amendment_sha_verified_count` | 17 |
+
+### 招募说明书
+
+| 统计项 | 值 |
+| --- | ---: |
+| `funds_with_prospectus_versions` | 5 |
+| `prospectus_version_document_count` | 134 |
+| `prospectus_version_unique_file_count` | 134 |
+| `prospectus_version_archived_count` | 134 |
+| `prospectus_version_sha_verified_count` | 134 |
+
+**基准变更公告严格判定**：只有标题明确含「业绩比较基准」或
+「标的指数/基准指数变更」才计入。仅含「修订」「变更」的一律归入一般修订。
+
+上一版把 84 条「高管变更」「销售机构调整」「限购」等无关公告
+误算为合同修订，本轮收紧后修正为 16 条真实合同/法律文件修订。
+
+**四、修复4：日期语义严格分离**
+
+原错误代码：
+
+```python
+rec["announcement_date"] = contracts[0]["date"]   # 合同发布日直接当公告日
+```
+
+本轮修正：
+
+| 字段 | 本轮规则 | 结果 |
+| --- | --- | --- |
+| `document_publish_date` | 合同文件自身发布日 | 5 只已取得 |
+| `announcement_date` | **仅公告原文明确时填** | **全 null（unknown）** |
+| `effective_date` | **仅正文明确生效时间时填** | **全 null（unknown）** |
+
+理由：合同本体不是公告，检索列表页的日期是**文件披露日**，
+不能充当独立公告的披露日；生效日期需正文确认，公告日不能自动等于生效日。
+
+新增测试 `test_announcement_date_never_copied_from_contract`、
+`test_13_announcement_not_copied_to_effective` 确保三者不会互相填充。
+
+**五、修复5：文档分类纠错**
+
+原分类存在两处错误：
+
+1. `is_document("...关于...并修订基金合同等法律文件的公告")` 返回 True
+   → 「关于修订合同的公告」被当成合同本体，混入 `history_contracts`；
+2. `托管协议` 未在合同跳过词中过滤，混入 `amendments`。
+
+修正：`is_document()` 排除含「公告」或以「关于」开头的标题；
+新增 `benchmark_change_notice` / `general_amendment_notice` 两个独立类别；
+新增 `IRRELEVANT_KEYS` 排除高管变更、销售机构、限购、估值等无关公告。
+
+**六、新发现：161005 存在基准变更公告，且能解释条款差异**
+
+| 项 | 内容 |
+| --- | --- |
+| 公告标题 | 富国基金管理有限公司关于旗下部分基金**调整业绩比较基准**并修订基金合同等法律文件的公告 |
+| 公告日期 | 2026-10-31 |
+| 对应基金 | `161005` 富国天惠成长混合(LOF) |
+| 意义 | **该基金确实发生过基准变更**，与库内文本（70%+25%）和现合同（90%+5%）的差异一致 |
+
+但**变更前后各自的生效区间仍然 unknown**：未取得变更公告正文确认
+新基准生效日期，也未取得变更前的历史合同版本。
+
+**七、逐只文件关联（15 只全部可追溯）**
+
+| 代码 | 当前合同 | 招募书 | 历史合同 | 基准变更 | 一般修订 |
+| --- | --- | --- | ---: | ---: | ---: |
+| `110020` | L1 | ✅ | 10 | 0 | 0 |
+| `110022` | L1 | ✅ | 6 | 0 | 0 |
+| `012346` | L1 | ✅ | 2 | 0 | 0 |
+| `161725` | L2 | ✅ | 9 | 0 | 11 |
+| `161005` | L2 | ✅ | 5 | **1** | 5 |
+| 其余 10 只 | L4 | ❌ | 0 | 0 | 0 |
+
+**八、测试结果**
+
+| 项目 | 结果 |
+| --- | --- |
+| 本轮专项 | **72 passed / 0 failed / 0 skipped / exit 0** |
+| 日志 | `reports/evidence/phase3B6_2_3_4_0/logs/pytest_special_output.txt` |
+| 命令 | `.venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_0_contract_evidence.py -v` |
+
+新增 23 项按任务逐条覆盖：当前合同归档、招募书归档、历史合同归档、
+公告归档、SHA 可重算、Manifest 数量一致、无幽灵文件、去重统计、
+历史合同统计是文件数、公告统计是公告数、基准变更与普通修订分离、
+合同日期不填公告日、公告日不填生效日、历史与当前独立、等级不升级、
+未取得不标记归档、161005 权重差异保留、161725 现金语义保留、
+000051 固定收益率不是权重、012344 代码不推断、15 只全保留、
+数据不变、门禁全关。
+
+**九、数据保护**
+
+行数 + **整表内容指纹**双重比对，只读连接 `mode=ro`：
+
+| 表 | 行数一致 | 内容指纹一致 |
+| --- | --- | --- |
+| `benchmark_composite` | ✅ 15 | ✅ |
+| `benchmark_composite_component` | ✅ 34 | ✅ |
+| `fund_master` | ✅ 120 | ✅ |
+| `index_daily` | ✅ 50,603 | ✅ |
+| `tr_index_daily_raw` | ✅ 55,942 | ✅ |
+| `market_calendar_day` | ✅ 9,130 | ✅ |
+| `index_publication_calendar` | ✅ 0 | ✅ |
+
+`integrity_check=ok`；`foreign_key_check=0`；数据库写入 **0 次**。
+
+**十、门禁（全部不变）**
+
+`benchmark_fully_reproducible` / `ready_for_backtest` /
+`ready_for_formal_ranking` / `ready_for_3b6_2_3_1_series_build`
+全部 **false**；`ready_for_research_analysis` = true；
+仍然无法复现 **15 / 15**。
+
+**十一、新增/更新文件**
+
+| 文件 | 说明 |
+| --- | --- |
+| `reports/evidence/phase3B6_2_3_4_0/raw/` | **187 份原始文件（259.32 MB）** |
+| `reports/phase3B6_2_3_4_0_contract_evidence.json` | 重建（逐只逐文件逐成分） |
+| `reports/phase3B6_2_3_4_0_contract_evidence.md` | 重建 |
+| `reports/phase3B6_2_3_4_0_evidence_manifest.json` | 重建（187 条） |
+| `reports/phase3B6_2_3_4_0_1_archive_and_protection_report.md` | 新增（指纹+归档核验） |
+| `scripts/audit_3b6_2_3_4_0_contract_evidence.py` | 重写归档/统计/日期逻辑 |
+| `tests/test_3b6_2_3_4_0_contract_evidence.py` | 44 → 72 项 |
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.4.0 15条复合基准的官方合同证据获取与历史变更审计
 
 **合同证据建设阶段。只读审计，不修改数据库、不改业务逻辑、
