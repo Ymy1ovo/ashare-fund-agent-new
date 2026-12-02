@@ -1,5 +1,141 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.3.1.1 收益率报告独立验证统计口径修正
+
+**文档事实一致性修复。只改报告与测试，不改业务代码、不重算真实数据、
+不重抓数据、不改数据库。**
+
+**基线与提交**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮任务基线 HEAD | `2f57889deebef1a06166a0a8cffd80abd3c282d9` |
+| 上一阶段 | 3B-6.2.3.3.1（前值污染 / 回溯边界 / Q 等级语义修复） |
+| 本轮交付内容 HEAD | 见提交记录（最终 HEAD 以 `git rev-parse HEAD` 为准） |
+
+**一、发现的问题**
+
+`reports/phase3B6_2_3_3_return_calculation_report.md` 第 2.4 / 4.1 节
+仍保留旧结论「12 只全部 `verified = True`，mismatch = 0」，
+与 3B-6.2.3.3.1 收紧后的计算权限自相矛盾。
+
+**二、实际计算权限（不变）**
+
+| Q 级 | 数量 | 真实数据收益率计算 | 状态 |
+| --- | ---: | --- | --- |
+| Q1 | 1（`H20184`） | 禁止 | `blocked_by_quality_grade` |
+| Q2 | 8 | 禁止 | `blocked_by_quality_grade` |
+| Q3 | 3 | 允许（受限） | `computable_restricted` |
+| Q4 | 0 | — | — |
+| 正式收益率序列 | 0 | 禁止 | — |
+
+**三、修正内容**
+
+### 3.1 独立数值验证统计口径
+
+| 项目 | 修正前（错误） | 修正后 |
+| --- | --- | --- |
+| 参与验证数量 | 「12 只全部」 | **3 只**（仅 Q3） |
+| 互校条数 | 未区分 | **7,188 条**（2,876 + 2,156 + 2,156） |
+| 9 只 Q1/Q2 | 归入「全部通过」 | **未参与验证，`checked = 0`** |
+| 性质 | 混为「验证通过」 | **权限阻断，非验证失败** |
+
+### 3.2 逐只验证状态
+
+| 代码 | Q 级 | 参与验证 | 互校条数 | 结果 |
+| --- | --- | --- | ---: | --- |
+| `399997CNY02` | Q3 | 是 | 2,876 | mismatch = 0 |
+| `H00012` | Q3 | 是 | 2,156 | mismatch = 0 |
+| `N00012` | Q3 | 是 | 2,156 | mismatch = 0 |
+| `H20184` | Q1 | **否** | **0** | 权限阻断 |
+| `H00016`/`H00300`/`H00905`/`H00906`/`H00922`/`H00942`/`H20539`/`H20930` | Q2 | **否** | **0** | 权限阻断 |
+
+### 3.3 合成数据与真实数据严格分开
+
+新增 §2.4.2「合成数据验证的边界」：
+
+| 验证对象 | 证明什么 | 不证明什么 |
+| --- | --- | --- |
+| 合成测试数据 | 计算逻辑、阻断逻辑正确 | **不证明**真实指数数据可信 |
+| 3 只 Q3 真实数据 | 这 3 只链路数值自洽 | 不证明其余 9 只 |
+| 9 只 Q1/Q2 | 无（权限阻断） | 任何数值结论 |
+
+**合成测试不得冒充真实指数数据验证。**
+
+### 3.4 阻断统计同步修正
+
+原「阻断总计 87 次」（12 只旧口径）改为
+**仅 3 只 Q3 允许计算者合计 3,919 次**：
+`excluded_backfilled_history` 3,901、`gap_exceeded` 12、
+`excluded_start_padding` 3、`anchor_reset_after_excluded_row` 3。
+
+9 只 Q1/Q2 因权限阻断 `return_count = 0`，不产生阻断记录。
+
+**四、修改文件**
+
+| 文件 | 类型 |
+| --- | --- |
+| `reports/phase3B6_2_3_3_return_calculation_report.md` | 修改（§2.4 重写 + §2.4.1/2.4.2 新增 + §4.3 补口径说明 + 结论表） |
+| `reports/phase3B6_2_3_3_design.md` | 修改（§5.4 统计口径） |
+| `CHANGELOG.md` | 修改（3B-6.2.3.3 段旧结论划线标注失效；3B-6.2.3.3.1 段阻断统计改正） |
+| `tests/test_3b6_2_3_3_1_1_report_consistency.py` | 新增（24 项一致性测试） |
+| `reports/evidence/phase3B6_2_3_3_1_1/pytest_special_output.txt` | 新增（专项日志） |
+
+**未修改任何业务代码。** `app/fund/research/tr_history_quality.py`、
+`scripts/audit_3b6_2_3_3_tr_quality.py` 零改动。
+
+**五、一致性测试（24 项）**
+
+| # | 校验点 | 测试 |
+| ---: | --- | --- |
+| 1 | 只有 3 只真实数据结果参与验证统计 | `test_only_three_q3_participate_in_verification` |
+| 2 | 3 只 Q3 全部通过，共 7,188 条，mismatch = 0 | `test_q3_all_verified_mismatch_zero` |
+| 3 | 9 只阻断对象不计入验证通过数 | `test_nine_blocked_not_counted_as_verified` |
+| 4 | 阻断是权限问题非验证失败 | `test_blocked_reason_is_permission_not_failure` |
+| 5 | 报告不再声称 12 只全部完成验证 | `test_report_no_longer_claims_twelve_verified` |
+| 6 | 报告写明 3 只参与 / 9 只未参与 | `test_report_states_three_participated` / `test_report_states_nine_not_verified` |
+| 7 | 合成与真实验证分开表述 | `test_report_separates_synthetic_from_real` |
+| 8 | design 文档使用新口径 | `test_design_doc_uses_new_scope` |
+| 9 | CHANGELOG 旧表述已标注失效 | `test_changelog_no_bare_twelve_claim` |
+| 10 | Q 等级与计算权限统计一致 | `test_grade_and_permission_stats_consistent` |
+| 11 | 无 Q4 | `test_no_q4` |
+| 12 | 候选矩阵人读版与 JSON 一致 | `test_matrix_md_consistent` |
+| 13 | 未生成正式收益率序列 | `test_no_formal_series_anywhere` |
+| 14 | 实际发布状态 12 只全 unknown | `test_publication_status_unknown` |
+| 15 | 历史时点可用性 12 只全 unknown | `test_point_in_time_unknown` |
+| 16 | T4/T5 = 0 | `test_t4_t5_zero` |
+| 17 | 门禁全关闭 | `test_gates_closed` |
+| 18 | 数据库不变 | `test_database_unchanged` / `test_index_daily_fingerprint` |
+| 19 | 354 份证据 SHA 不变 | `test_354_evidence_unchanged` |
+
+**六、测试结果**
+
+| 项目 | 结果 |
+| --- | --- |
+| 本轮专项（24 项） | **24 passed / 0 failed / 0 skipped** |
+| 全量 `pytest` | **未重新执行**（按任务要求，本轮为纯文档修复，无需重跑全部历史测试） |
+
+**七、状态保持（全部不变）**
+
+- Q1 = 1、Q2 = 8、Q3 = 3、Q4 = 0；
+- 实际发布状态 12 只全部 `unknown`；
+- 历史时点可用性 12 只全部 `unknown`；
+- T4 = 0、T5 = 0；
+- `ready_for_research_analysis` = true；
+- `ready_for_backtest` = false；
+- `ready_for_formal_ranking` = false；
+- `ready_for_3b6_2_3_1_series_build` = false。
+
+**八、数据保护**
+
+`tr_index_daily_raw` 55,942 / `index_daily` 50,603 /
+`market_calendar_day` 9,130 / `index_publication_calendar` 0 全部未变；
+`index_daily` 指纹 `dbbd07c1…f1e61f6` 一致；`H20184` 零值仍为 0.0；
+354 份证据 SHA 全部通过；`integrity_check=ok`；`foreign_key_check=0`；
+网络请求 0 次；数据库写入 0 次。
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.3.1 收益率前值污染、回溯数据使用边界与Q等级语义修复
 
 **验收修复：修复占位行前值污染、统一Q等级与计算权限语义、
@@ -267,11 +403,15 @@ OHLC 完整性：`H00012` 778/3378、`H00300` 345/5323 提供 open/high/low，
 
 **独立数值验证**：每条收益率用 `close_t/close_{t-1}-1` 与
 `(close_t-close_{t-1})/close_{t-1}` 两条算式互校，容差 1e-12。
-**12 只全部 `verified = True`，mismatch = 0。**
+~~**12 只全部 `verified = True`，mismatch = 0。**~~ ⚠️ **该结论已失效**：
+3B-6.2.3.3.1 收紧计算权限后，仅 **3 只 Q3** 发生真实数据计算（共 7,188 条互校，
+mismatch = 0）；**9 只 Q1/Q2 因权限阻断未参与验证（checked = 0）**。
+本节其余内容保留原样，正确统计口径见 3B-6.2.3.3.1.1 章节。
 
-阻断总计 87 次：`no_previous_value` 12、`gap_exceeded` 64、
-`excluded_placeholder` 8、`excluded_start_padding` 1、
-`invalid_current_value` 1、`invalid_previous_value` 1。
+阻断统计（仅 3 只 Q3 允许计算者）：合计 **3,919 次**——
+`excluded_backfilled_history` 3,901、`gap_exceeded` 12、
+`excluded_start_padding` 3、`anchor_reset_after_excluded_row` 3。
+（9 只 Q1/Q2 因权限阻断，`return_count = 0`，不产生阻断记录。）
 
 **本阶段不生成任何正式收益率序列**，收益率仅在内存中用于验证计算链路。
 

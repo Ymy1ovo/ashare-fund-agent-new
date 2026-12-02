@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 24 items
+
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_only_three_q3_participate_in_verification PASSED [  4%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_q3_all_verified_mismatch_zero PASSED [  8%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_nine_blocked_not_counted_as_verified PASSED [ 12%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_blocked_reason_is_permission_not_failure PASSED [ 16%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_report_no_longer_claims_twelve_verified PASSED [ 20%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_report_states_three_participated PASSED [ 25%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_report_states_nine_not_verified PASSED [ 29%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_report_separates_synthetic_from_real PASSED [ 33%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_design_doc_uses_new_scope PASSED [ 37%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_changelog_no_bare_twelve_claim PASSED [ 41%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_changelog_stale_claim_is_struck_through PASSED [ 45%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_grade_and_permission_stats_consistent PASSED [ 50%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_no_q4 PASSED        [ 54%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_matrix_md_consistent PASSED [ 58%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_no_formal_series_anywhere PASSED [ 62%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_publication_status_unknown PASSED [ 66%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_point_in_time_unknown PASSED [ 70%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_t4_t5_zero PASSED   [ 75%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_gates_closed PASSED [ 79%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_database_unchanged PASSED [ 83%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_index_daily_fingerprint PASSED [ 87%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_354_evidence_unchanged PASSED [ 91%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_baseline_recorded PASSED [ 95%]
+tests/test_3b6_2_3_3_1_1_report_consistency.py::test_no_vacuous_assertion PASSED [100%]
+
+============================= 24 passed in 5.60s ==============================
