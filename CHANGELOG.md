@@ -1,5 +1,99 @@
 # 变更日志
 
+## 2026-12-02 — 阶段3B-6.2.3.4.0.5 最终报告标题一致性修正
+
+**纯文档标题修正。只改两份 Markdown 的第一行标题，不重跑审计脚本，
+不动 JSON/Manifest、日期、来源标记、基线、数据库、原始文件或 SHA，
+不改 CHANGELOG 历史记录，不改业务代码。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 本轮修复基线 | `a83a40f01e72b2a52383cef09c51fd1dc2f196e5` |
+| 本轮交付内容 HEAD | 见提交记录 |
+
+**一、修正的两处标题**
+
+| 文件 | 修正前 | 修正后 |
+| --- | --- | --- |
+| `phase3B6_2_3_4_0_contract_evidence.md` | `# 阶段3B-6.2.3.4.0.1 复合基准官方合同证据审计` | `# 阶段3B-6.2.3.4.0.3 复合基准官方合同证据审计` |
+| `phase3B6_2_3_4_0_1_archive_and_protection_report.md` | `# 阶段3B-6.2.3.4.0.1 数据保护与归档完整性报告` | `# 阶段3B-6.2.3.4.0.3 数据保护与归档完整性报告` |
+
+**修正依据**：两份报告正文的 `阶段编号` 字段在 3B-6.2.3.4.0.4 已统一为
+`3B-6.2.3.4.0.3`，但第一行标题一直停留在 `0.1`，与正文自相矛盾。
+
+**二、改动范围精确核对**
+
+`git diff --stat` 结果：
+
+```
+reports/phase3B6_2_3_4_0_1_archive_and_protection_report.md | 2 +-
+reports/phase3B6_2_3_4_0_contract_evidence.md               | 2 +-
+2 files changed, 2 insertions(+), 2 deletions(-)
+```
+
+`git diff -U0` 显示两处均为**单行替换**，正文、表格、数值、日期全部未动。
+
+**三、未执行的操作（严格限制）**
+
+| 项 | 状态 |
+| --- | --- |
+| 重跑审计脚本 | **未执行**（避免覆盖已正确的 JSON/Manifest） |
+| 修改 JSON | 未执行 |
+| 修改 Manifest | 未执行 |
+| 修改日期字段 | 未执行 |
+| 修改来源标记 | 未执行 |
+| 修改基线字段 | 未执行 |
+| 修改数据库 | 未执行 |
+| 修改 191 份原始文件 | 未执行 |
+| 修改 SHA | 未执行 |
+| 修改 CHANGELOG 历史条目 | 未执行 |
+| 修改业务代码 | 未执行 |
+
+**四、新增测试（2 项）**
+
+| # | 测试 | 断言 |
+| ---: | --- | --- |
+| 1 | `test_evidence_report_title_is_final_phase` | 第一行 == `# 阶段3B-6.2.3.4.0.3 复合基准官方合同证据审计`，且不含 `3B-6.2.3.4.0.1` |
+| 2 | `test_protection_report_title_is_final_phase` | 第一行 == `# 阶段3B-6.2.3.4.0.3 数据保护与归档完整性报告`，且不含 `3B-6.2.3.4.0.1` |
+
+**五、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **117** | **117 passed / 0 failed / 0 skipped / exit 0** |
+| 相关历史（10 文件） | 463 | **463 passed / exit 0** |
+| **全量 `pytest`** | **3843** | **3843 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+日志（含 COMMAND / CWD / HEAD / 时间戳 / EXIT_CODE / 完整原始输出）：
+
+- `reports/evidence/phase3B6_2_3_4_0_5/logs/pytest_special_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_5/logs/pytest_related_output.txt`
+- `reports/evidence/phase3B6_2_3_4_0_5/logs/pytest_full_output.txt`
+
+`collected 3843 items` 与 `3843 passed` 一致（3726 + 117）。
+唯一 warning 为 `StarletteDeprecationWarning`（fastapi testclient，与本轮无关）。
+
+**六、保持不变**
+
+| 项 | 值 |
+| --- | --- |
+| JSON / Manifest | 完全未改（本轮未重跑脚本） |
+| 191 份原始文件与 SHA256 | 完全未改 |
+| 日期字段分布 | pub=127 / ann=12 / eff=0 |
+| 来源角色 | `file_disclosed` 127 / `announcement_disclosed` 64 |
+| 七张数据库保护表 | 完全未改 |
+| 三个基线字段 | 完全未改 |
+
+**七、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`；
+仍无法复现 **15 / 15**。
+
+---
+
 ## 2026-12-02 — 阶段3B-6.2.3.4.0.4 最终审计报告阶段编号与修复基线元数据校正
 
 **纯元数据校正。不重新执行数据抓取，不修改业务逻辑、数据库、

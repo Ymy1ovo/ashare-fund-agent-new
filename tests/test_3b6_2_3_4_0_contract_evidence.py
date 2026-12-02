@@ -1184,3 +1184,24 @@ def test_metadata_fix_note_declares_scope(doc):
 def test_current_task_recorded(doc, manifest):
     assert doc["current_task"] == CURRENT_TASK
     assert manifest["current_task"] == CURRENT_TASK
+
+
+# ============================================================ 3B-6.2.3.4.0.5 标题一致性
+PROTECTION_MD = (REPORTS
+                 / "phase3B6_2_3_4_0_1_archive_and_protection_report.md")
+
+
+def test_evidence_report_title_is_final_phase():
+    """1. 合同证据报告标题必须为 3B-6.2.3.4.0.3。"""
+    first = MD_DOC.read_text(encoding="utf-8").splitlines()[0]
+    assert first == "# 阶段3B-6.2.3.4.0.3 复合基准官方合同证据审计"
+    assert "3B-6.2.3.4.0.1" not in first
+    assert FINAL_PHASE in first
+
+
+def test_protection_report_title_is_final_phase():
+    """2. 数据保护报告标题必须为 3B-6.2.3.4.0.3。"""
+    first = PROTECTION_MD.read_text(encoding="utf-8").splitlines()[0]
+    assert first == "# 阶段3B-6.2.3.4.0.3 数据保护与归档完整性报告"
+    assert "3B-6.2.3.4.0.1" not in first
+    assert FINAL_PHASE in first
