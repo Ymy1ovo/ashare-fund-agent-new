@@ -1,0 +1,48 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_1_0_benchmark_clause.py -v
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+01b20db276086c7ffae2023da3b6ae3cb601c8db
+=== START 2026-12-02T18:02:01.553454 ===
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_1_all_fifteen_present PASSED [  3%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_2_every_fund_has_audit_status PASSED [  7%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_3_verified_versions_have_source_file PASSED [ 10%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_4_verified_versions_have_sha PASSED [ 14%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_5_verified_versions_have_page PASSED [ 17%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_6_quote_not_empty PASSED [ 21%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_7_weight_null_when_no_evidence PASSED [ 25%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_8_effective_date_null_when_no_evidence PASSED [ 28%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_9_fixed_rate_not_weight PASSED [ 32%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_10_cash_rate_variants_not_merged PASSED [ 35%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_11_price_and_total_return_not_mixed PASSED [ 39%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_12_current_weight_not_backfilled PASSED [ 42%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_13_announcement_not_effective_date PASSED [ 46%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_14_161005_weight_difference_preserved PASSED [ 50%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_14b_161005_change_notice_extracted PASSED [ 53%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_15_161725_cash_semantics_preserved PASSED [ 57%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_16_000051_fixed_rate_identified PASSED [ 60%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_17_levels_not_upgraded PASSED [ 64%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_18_no_date_inference_in_timeline PASSED [ 67%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_18b_timeline_never_complete_without_dates PASSED [ 71%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_19_191_raw_sha_unchanged PASSED [ 75%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_20_previous_stage_files_unchanged PASSED [ 78%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_21_db_tables_unchanged PASSED [ 82%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_22_gates_unchanged PASSED [ 85%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_all_required_outputs_exist PASSED [ 89%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_manifest_counts_match PASSED [ 92%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_input_head_recorded PASSED [ 96%]
+tests/test_3b6_2_3_4_1_0_benchmark_clause.py::test_no_vacuous_assertion PASSED [100%]
+
+============================= 28 passed in 2.45s ==============================
+
+=== EXIT_CODE=0 ===
+=== END 2026-12-02T18:02:05.080090 ===
