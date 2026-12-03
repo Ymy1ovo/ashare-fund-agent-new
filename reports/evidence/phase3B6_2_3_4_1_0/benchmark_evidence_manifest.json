@@ -1,9 +1,10 @@
 {
  "phase": "3B-6.2.3.4.1.0",
- "generated_at": "2026-12-02T17:58:35",
- "input_head": "01b20db276086c7ffae2023da3b6ae3cb601c8db",
+ "generated_at": "2026-12-03T11:52:32",
+ "input_head": "7f1564b167ec29409c5452af4d05a98607a50d68",
  "document_count": 191,
  "documents_with_clause": 167,
+ "image_review_counts": {},
  "files": [
   {
    "fund_code": "110020",
@@ -15,11 +16,14 @@
    "sha256": "3337f27acec001064d453d4451ca2dea10b210be0b92dabec5c6508a26224942",
    "document_publish_date": "2026-11-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 40,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -31,11 +35,14 @@
    "sha256": "00bb510b2932b0cda39a1b23c688d171cc37741e560278dcf5d1881e3056c95f",
    "document_publish_date": "2026-11-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 57,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -47,11 +54,14 @@
    "sha256": "80bb2aa2b003bf9a9b8cff813979e09176ab0f73f2eb6db914ff146851de2ff4",
    "document_publish_date": "2025-03-19",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 39,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -63,11 +73,14 @@
    "sha256": "b628eabf46192155f9eb37abe3c0bea485fad344765d8089b79773306c7ec1a6",
    "document_publish_date": "2024-12-12",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 39,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -79,11 +92,14 @@
    "sha256": "3dd69fe337f388e52ae53eb8c3fec3b3bbafd69ea79a3e389e5a14bda6a64bb6",
    "document_publish_date": "2021-03-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 39,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -95,11 +111,14 @@
    "sha256": "b8507262d64fe7e2737b22d02d3ee85b6512efa8a16ee7a3c7f73e1c33e068b6",
    "document_publish_date": "2020-10-14",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 38,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -111,11 +130,14 @@
    "sha256": "26e4722fb15b868fb25be7cf49de2a19b70c24f3f0fc795577e05f95d71a93ea",
    "document_publish_date": "2019-12-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 38,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -127,11 +149,14 @@
    "sha256": "cf8e6fbab3f0895bb49375de7604ed1c37036751cabe559e0fc04bb317adc44b",
    "document_publish_date": "2019-05-24",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 39,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -143,11 +168,14 @@
    "sha256": "03b92af008c479afaf92974cb10e00a875d7d355a597f0bd480c4ba9faf5cd2e",
    "document_publish_date": "2019-04-24",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 39,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -159,11 +187,14 @@
    "sha256": "9fa21115e5a69c634159849dcea77f58ae4d36188c42245374adf19e5245b291",
    "document_publish_date": "2018-03-22",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 38,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -175,11 +206,14 @@
    "sha256": "1461a57e3e4fa05ac69b73dd7690f64e3ca41f01cdf8ecec0dfaae54d126704f",
    "document_publish_date": "2015-01-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 37,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -191,11 +225,14 @@
    "sha256": "9d1ec514839efbea1fdb12e31c262c4d3adfefdd054eef9f2de116eed455034e",
    "document_publish_date": "2013-09-18",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 37,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -207,11 +244,14 @@
    "sha256": "b3fbbedf9b61bb034129a2f7d9b2c229fa504d9f3cef4f57a5b6c65dd869a825",
    "document_publish_date": "2026-01-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -223,11 +263,14 @@
    "sha256": "757abe8591aad81cc5057cb7f7a860d6e85bc910118e3b743a1f3db991ad4a8b",
    "document_publish_date": "2025-03-21",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 55,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -239,11 +282,14 @@
    "sha256": "1789fe0c13f504b3573b7941fe618200e43b7bcb71f192ad5bdd915944e8c0fc",
    "document_publish_date": "2025-02-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 55,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -255,11 +301,14 @@
    "sha256": "7cd8499a741c834e31ccdb7b5c54ebb59da53c1c570ecfd006abdf0b3273acc4",
    "document_publish_date": "2024-12-12",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 55,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -271,11 +320,14 @@
    "sha256": "260c0bc4a6e90415d356536f74ec75dcfafeed20cbb0dbbbb42c57ce72ec2371",
    "document_publish_date": "2024-12-07",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -287,11 +339,14 @@
    "sha256": "c6af9356b89d3b17b65f11000cb9f3f780302b6332bb0fd79fc3ff4e3f5d36e9",
    "document_publish_date": "2024-03-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 51,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -303,11 +358,14 @@
    "sha256": "b6ca6caaec36cc8fc3f085e37a4f661674cf60b4c8bd3c76a7d79649f4a1142a",
    "document_publish_date": "2023-04-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 50,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -319,11 +377,14 @@
    "sha256": "2603846fd7631f76758ccfbcd5d56b259bc6ecfb11629a63fe785e51bb9d26fa",
    "document_publish_date": "2022-12-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -335,11 +396,14 @@
    "sha256": "1246f23a590cd061caf0222a80253b68ea92d3e2cd8cab634a54390e26f6cbbb",
    "document_publish_date": "2022-05-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -351,11 +415,14 @@
    "sha256": "9ab2a3409080decb72ccdaf47043d50e590734d7ab35176d49e2f519760ed184",
    "document_publish_date": "2021-06-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 124,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -367,11 +434,14 @@
    "sha256": "0d246c099397fa7d5f57f3ec00335f2d62349a426806482fcb51d81bb41f64fc",
    "document_publish_date": "2021-04-06",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 124,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -383,11 +453,14 @@
    "sha256": "abb802be8841a29f1592acd02d68501a52eba460da2c1afa6ba8f44856b3b41c",
    "document_publish_date": "2020-10-19",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 122,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -399,11 +472,14 @@
    "sha256": "786113a11d5d3b084fc29ee6df20f5ab74bbc86c0b69d239d054c50023ce5453",
    "document_publish_date": "2020-07-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 87,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -415,11 +491,14 @@
    "sha256": "2fc26cbc78b0045f1877d566e85a4e7ac505ccfe0506d62e194dc8e79485e188",
    "document_publish_date": "2020-07-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 122,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -431,11 +510,14 @@
    "sha256": "cd9a23d9f59fee4acf4878ca58ccb4bf5e7c313aad9c0429f185fe5107e92b70",
    "document_publish_date": "2020-03-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 80,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -447,11 +529,14 @@
    "sha256": "ca45251bebdb3a7d4dffd8d24b603fdfbf5b575bb8f61f707d389f5364a6a647",
    "document_publish_date": "2020-03-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 115,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -463,11 +548,14 @@
    "sha256": "31988f43f910852d001b4cf077bef00d9780947ca3919979058e5c383d85d5a3",
    "document_publish_date": "2020-01-18",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 80,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -479,11 +567,14 @@
    "sha256": "50d8a231b9afe5e184106111614f15e6a3a4e19b8a2b49d63f6ee6e1b58ad258",
    "document_publish_date": "2020-01-18",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 116,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -495,11 +586,14 @@
    "sha256": "2b4a15fcf49608d901e520765d40631fff8cf9a0ea649b8aff54726289c87e4d",
    "document_publish_date": "2020-01-03",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 75,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -511,11 +605,14 @@
    "sha256": "536a09b1fe7d82281e237b60838c5736513c2cd41aa1000c7bccaa7fd521a4b7",
    "document_publish_date": "2020-01-03",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 110,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -527,11 +624,14 @@
    "sha256": "b4b736bb755e8f46bb3f094d081970dadfffcdb9257ad152e281ad1cd56da3b2",
    "document_publish_date": "2019-04-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 74,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -543,11 +643,14 @@
    "sha256": "970403b36bfe986c5145bb225151bced12ac4bd9871b03603035d93783a800bf",
    "document_publish_date": "2019-04-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 111,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -559,11 +662,14 @@
    "sha256": "ce670fea3e23b2b47b678d829e6aadae83fba6719087e96df035c6f3ffbb0404",
    "document_publish_date": "2018-10-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 72,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -575,11 +681,14 @@
    "sha256": "944b8fe1395c53d4a6cabf70da99d8774ac14babf7d95a624eb54d2992c452ee",
    "document_publish_date": "2018-10-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 107,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -591,11 +700,14 @@
    "sha256": "f3944e734f1b198c6c6672717c2407722903cb967b8266f911251346f37593d5",
    "document_publish_date": "2018-04-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 70,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -607,11 +719,14 @@
    "sha256": "be35014024454954a6ab1b7cb24ebe90399e0343f2aa284daa47d55345c9298c",
    "document_publish_date": "2018-04-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 105,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -623,11 +738,14 @@
    "sha256": "3b4a2525714daf888076bcae3853b5cae4c9e86095345279aa9db11f6515dddc",
    "document_publish_date": "2017-11-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 68,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -639,11 +757,14 @@
    "sha256": "cd2739a37bf4242946826d56754be6f6887435448585199fc153407af22a085e",
    "document_publish_date": "2017-11-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 102,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -655,11 +776,14 @@
    "sha256": "0df1f662ebcb3cc07d2cd6b495971eabd5de381ba42aab4927efd1b6b0b19b5b",
    "document_publish_date": "2017-04-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 67,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -671,11 +795,14 @@
    "sha256": "d0abb564b0024d658da45960963c82f7733ff4c50d960258b2f02877e7d1c0d3",
    "document_publish_date": "2017-04-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 99,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -687,11 +814,14 @@
    "sha256": "848c15ede14dfdbbb7fd9e1b76fec1264f086ba968220940d66a44e40deb1ba8",
    "document_publish_date": "2016-11-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 63,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -703,11 +833,14 @@
    "sha256": "b7dbab7a5a9bb09a9b6a1f46c5ce65a136305a0de87658b6534b1371335b2868",
    "document_publish_date": "2016-11-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 96,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -719,11 +852,14 @@
    "sha256": "dd50542f3d0b5cfac0cfdb91127034d81dc00679d74709916f6a6c57d79e9f17",
    "document_publish_date": "2016-04-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 58,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -735,11 +871,14 @@
    "sha256": "d2c69e775c00dbdf06200f86f860401c1f757233265159c99f34bc855d02f790",
    "document_publish_date": "2016-04-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 90,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -751,11 +890,14 @@
    "sha256": "e5bf81ad8c39a60297002658608a42abff04902e0fa7e54b877fb69799937265",
    "document_publish_date": "2015-04-17",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 95,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -767,11 +909,14 @@
    "sha256": "c0698785b337474a7e6ba10420c903f6d4d209aec4f27ed0ec4a6e369b0a945f",
    "document_publish_date": "2015-04-17",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 61,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -783,11 +928,14 @@
    "sha256": "9f27f108c55ded338e3909309b9d8e18ff923d09750728e77095e088a2d4451c",
    "document_publish_date": "2014-10-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 90,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -799,11 +947,14 @@
    "sha256": "614c136f97ff75fe8ceaed3a698489965f29b751dabdd14222d29e5a0293c1f8",
    "document_publish_date": "2014-10-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 57,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -815,11 +966,14 @@
    "sha256": "ae1c534d29fe2ed0179e8230eb7388a819acdad27bb121ed3e109d4d3f8d7287",
    "document_publish_date": "2014-04-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 85,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -831,11 +985,14 @@
    "sha256": "275e7ac7ccb39e96906d89bf2cbaf512b0e4096eb98bd2c47412d21cfdb5ba79",
    "document_publish_date": "2014-04-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 51,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110020",
@@ -847,11 +1004,14 @@
    "sha256": "85ca0df6a185afc8e9c35d8ad8cf9244bfbf9c885a97a2d96b88ba3648f8e6c2",
    "document_publish_date": "2013-09-18",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 78,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -863,11 +1023,14 @@
    "sha256": "4b16be20caed7ebd5ab4b74cc9eebc4e1da5d046204db836c350e5c93d532d27",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -879,11 +1042,14 @@
    "sha256": "6c17e5f12666a9fb79bba10adebe63f2eb80a143de3241a4e721f437dfcaedff",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 43,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -895,11 +1061,14 @@
    "sha256": "364f716c9928dfd3ce12b2331b2a514bd6906228a55d1919a6867a7cc643a248",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -911,11 +1080,14 @@
    "sha256": "fc5922b6daca57d79114c9bab661353e3f9694c993d237ba3b4a2d09226f24fb",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -927,11 +1099,14 @@
    "sha256": "6764f23e97998271d553e130d773d8e7b0bded85d448f5dfa4466380afdd7426",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -943,11 +1118,14 @@
    "sha256": "d0037b6ac96583f5f66283ee429e948ef977392f50ad9689cc6358b52905e89a",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 50,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -959,11 +1137,14 @@
    "sha256": "7fdde9d8d6bf78ac01ded3586ec86faa81a0e233685e22fee385d18a38742bec",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 50,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -975,11 +1156,14 @@
    "sha256": "d29c9c99a925991829d041d71ab76e8cdce671159633a92211f27cc4d1c96944",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 42,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -991,11 +1175,14 @@
    "sha256": "ec90766fdf1849598209309f79d1ee70c91191b712e4c486b39fe366f9446ca7",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 43,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1007,11 +1194,14 @@
    "sha256": "746290ef672c5339b6708db349d181dd06d273d866dd4b84bdcc9c38896d0f46",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 44,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1023,11 +1213,14 @@
    "sha256": "ab0bcc385df38a485edafbc00d73d47486b294a021e0922ed010d979da484289",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 44,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1039,11 +1232,14 @@
    "sha256": "eff4081fdc4490f1644becdbe0630696573c12a4ac489ad8b240cd6b0739ab62",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 80,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1055,11 +1251,14 @@
    "sha256": "7105d97cc6b7cab7d4d8afa50a646ce50fefc1aff3d5e5292d530726cb441b6d",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 80,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1071,11 +1270,14 @@
    "sha256": "eb76043842ba22e13a878a7325f0c4ad43be10147ecf451760f52b6d92d646ba",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 79,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1087,11 +1289,14 @@
    "sha256": "bbee9187f648438cc63714a666468ffbb42849159fb372e4150fc7b0737f1705",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 66,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1103,11 +1308,14 @@
    "sha256": "5f78c63030eb81807fd20477b018ea095ae17fc1d04fef59d0340f925d595c12",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 60,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1119,11 +1327,14 @@
    "sha256": "5260c787d68273398361d2a7cf2296daf201d29d40ff788ef16f1694edc4a672",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 57,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1135,11 +1346,14 @@
    "sha256": "f3eaad2c0eb9aafa8a9e08c4bb2f1d476ad568cda2b46607fb9becb739b8f8b1",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 57,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1151,11 +1365,14 @@
    "sha256": "0ee35bec4e2ae84d916f7f1c23a0fa9bbc21c212018269c0317658a982bdc424",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 57,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1167,11 +1384,14 @@
    "sha256": "b33b00a4ba675dbfdac7333e2600e535b0a735f405730213cc873cabdf028a77",
    "document_publish_date": null,
    "announcement_date": "2026-11-28",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_required",
+   "image_review_reason": "未能定位候选页面，需人工全篇复核",
+   "image_pages_rendered": 0,
+   "ocr_available": false
   },
   {
    "fund_code": "161725",
@@ -1183,11 +1403,14 @@
    "sha256": "3e00e54e4a7a60d8211cfdd41227fa9ed3e3519bb4ff417c374562e2982eabbe",
    "document_publish_date": null,
    "announcement_date": "2025-03-20",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "text_layer_sparse",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；1 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 1 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 1,
+   "ocr_available": false
   },
   {
    "fund_code": "161725",
@@ -1199,11 +1422,14 @@
    "sha256": "15a6bbc3246e2000b93639960db514535e9f947f54a13fee49964b4f7bebfff4",
    "document_publish_date": null,
    "announcement_date": "2023-07-10",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_required",
+   "image_review_reason": "未能定位候选页面，需人工全篇复核",
+   "image_pages_rendered": 0,
+   "ocr_available": false
   },
   {
    "fund_code": "161725",
@@ -1215,11 +1441,14 @@
    "sha256": "f5551bd71da8146479503466db76877531487421b7735be60338e3c2adfc4455",
    "document_publish_date": null,
    "announcement_date": "2021-05-18",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 2,
+   "ocr_available": false
   },
   {
    "fund_code": "161725",
@@ -1231,11 +1460,14 @@
    "sha256": "10209c44c9be795d4d7ec4b8dd9d64fe60db1d81209ea5c22bad596f8752c424",
    "document_publish_date": null,
    "announcement_date": "2021-03-31",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_required",
+   "image_review_reason": "未能定位候选页面，需人工全篇复核",
+   "image_pages_rendered": 0,
+   "ocr_available": false
   },
   {
    "fund_code": "161725",
@@ -1247,11 +1479,14 @@
    "sha256": "7ab30c64e5c6357ea3dc8b8f045c882c9a2bd9f599fa4c39754546de0771b698",
    "document_publish_date": null,
    "announcement_date": "2021-02-09",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 2,
+   "ocr_available": false
   },
   {
    "fund_code": "161725",
@@ -1263,11 +1498,14 @@
    "sha256": "73e3ff7485350795cfd8aa97f4ee1430dff71ae0fc86033359dfe9743c935478",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1279,11 +1517,14 @@
    "sha256": "477705c21dc9802d7a94dde36d536acdf918652297bdbebf39604e72f48f05aa",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1295,11 +1536,14 @@
    "sha256": "9a6bebf787bf685432d75dab8ef9e0f0fbf5ce3c8f281a804e1701d32362cc62",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1311,11 +1555,14 @@
    "sha256": "6788138af3073b158d953a05f47a010135e23343d35e83182a5b60c703560d78",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161725",
@@ -1327,11 +1574,14 @@
    "sha256": "0356290ba97def8d9aca2cc1e206ee72fd1ecc1f1dbef53a2917f9314bdb6ce2",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1343,11 +1593,14 @@
    "sha256": "fe4a25f04f28903226c8106ee3d255f093efd1a4a32d27822a3695e3a8dfbc25",
    "document_publish_date": "2026-11-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 48,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1359,11 +1612,14 @@
    "sha256": "59076f71f66c295799030298314dae2bbf0c158269990119f3b37c3a72157554",
    "document_publish_date": "2026-11-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 51,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1375,11 +1631,14 @@
    "sha256": "e679b433528a8aed8a43212d4cdcb645a56c8f3d793f007e2bceb899dd00b5a9",
    "document_publish_date": "2023-07-08",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 46,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1391,11 +1650,14 @@
    "sha256": "a5f20a71ef84ade9b92d17be6d087dab4d18c0527cb5b7d5ef86ee836afca42e",
    "document_publish_date": "2020-10-15",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 45,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1407,11 +1669,14 @@
    "sha256": "dc26eacfda9b1ccc38a0106da765fd1347862ab85626ea991073c6c34ef451bb",
    "document_publish_date": "2020-07-11",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 45,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1423,11 +1688,14 @@
    "sha256": "06e40974302f0af97c640c66740faa2685cda0f04ddd988ea79ce80154a0e5d7",
    "document_publish_date": "2019-12-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 46,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1439,11 +1707,14 @@
    "sha256": "95fbfa2861cb66b5c675ad16e327685f9f64f29b15dbfbd9f824485296330d68",
    "document_publish_date": "2018-03-22",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 45,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1455,11 +1726,14 @@
    "sha256": "61b333339866d1d64c45fb0470abb556b6486a868274a19b714e7933c2aff129",
    "document_publish_date": "2010-07-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 45,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1471,11 +1745,14 @@
    "sha256": "749d31ed94d9b0f700ef4a8c64c174b536a0f11bb8e9a1a78dbd4351d98bd129",
    "document_publish_date": "2026-01-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 49,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1487,11 +1764,14 @@
    "sha256": "ac2284ba6d8b5fe8aa006b56bb63b55421fb68eb561bd297462ce3f7646c0494",
    "document_publish_date": "2025-04-16",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 48,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1503,11 +1783,14 @@
    "sha256": "2af15ef87bf9f7d86dca523710dcdb2ae87c82e2a077f470636f1d489b673e8c",
    "document_publish_date": "2025-02-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 50,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1519,11 +1802,14 @@
    "sha256": "2f65882909d2337b62e637c910d8948770b58d2200daf65b3422fedd7765da14",
    "document_publish_date": "2024-03-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 48,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1535,11 +1821,14 @@
    "sha256": "5d27eee4bbea76e38b9f9b5155b4c504ce8ae78d9c9fca3b3b921376564c7a46",
    "document_publish_date": "2023-07-11",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 49,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1551,11 +1840,14 @@
    "sha256": "a417d84773bf85eca829a78943d4dd0d976cb3a8c5a245b0162f9847298742da",
    "document_publish_date": "2023-04-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 49,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1567,11 +1859,14 @@
    "sha256": "92b720776a202e815248d23be357d1dd1df9493abda615473254f59db1eb02a0",
    "document_publish_date": "2022-05-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 49,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1583,11 +1878,14 @@
    "sha256": "79e094a5f3d902dd6277bb100af878a3ca9b27094a9522b466ee94e7513bdc6f",
    "document_publish_date": "2021-07-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 124,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1599,11 +1897,14 @@
    "sha256": "d56728cb3316e737793fd83f39942fea576723476dd944f2ad59f7ac717c92fa",
    "document_publish_date": "2021-01-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 113,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1615,11 +1916,14 @@
    "sha256": "8858ce45051f7bcd07cfc3fc214e19b36cea17d6b2b725e30664517da8a54546",
    "document_publish_date": "2020-10-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 117,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1631,11 +1935,14 @@
    "sha256": "2243a396f24fd8d3361956bc3e9716a788e651571befe06e9c158fd8b53c5c6a",
    "document_publish_date": "2020-07-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 81,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1647,11 +1954,14 @@
    "sha256": "644e16a82c197b37a8a1445e76c51b0b4df136923dfc1683c8fcddebe7a45779",
    "document_publish_date": "2020-07-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 116,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1663,11 +1973,14 @@
    "sha256": "32a1d24da83161ab19ee83cdebb0ed83336b001de5dd4250cd730641aa8c87e4",
    "document_publish_date": "2020-07-15",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 81,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1679,11 +1992,14 @@
    "sha256": "f7177347913158d385e806ffdd86b5866002c228449b0de0f4e9eca1852e70b0",
    "document_publish_date": "2020-07-15",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 114,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1695,11 +2011,14 @@
    "sha256": "5cf7d6bd2490b0d66e241931a580afc33dd59cd92383a63216564c0be2c88c38",
    "document_publish_date": "2020-01-03",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 80,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1711,11 +2030,14 @@
    "sha256": "61b043986304b66174a784d90b4b61634648eb37e31f7c1ea6716fac8aac0714",
    "document_publish_date": "2020-01-03",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 113,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1727,11 +2049,14 @@
    "sha256": "a4f88404a0097bfd8deccd6db25fad91d44d96b1876f159af622d34d8f817312",
    "document_publish_date": "2019-09-24",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 79,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1743,11 +2068,14 @@
    "sha256": "f4912e534dd70814f3927a21d5a3a1c83bc53febd07d0376a0b0b4163ae93066",
    "document_publish_date": "2019-09-24",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 113,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1759,11 +2087,14 @@
    "sha256": "78c74a8383f1c36e21e27b3d6d53340b633f645aa8db4d4e1dbe8c0cc1b08944",
    "document_publish_date": "2019-04-05",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 78,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1775,11 +2106,14 @@
    "sha256": "dc5abfe9f307427918c9f8ea1078b52f3c923d67d89bfdcd139a055a387dcd7c",
    "document_publish_date": "2019-04-05",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 112,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1791,11 +2125,14 @@
    "sha256": "07ff88f00e46594eefb21e5b3439086149c099f20054baddc4b3fc781be33323",
    "document_publish_date": "2018-09-22",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 75,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1807,11 +2144,14 @@
    "sha256": "becd30a9cb838e4c4f4c440b715df6d5036f4247d5381d1c67bfef316b67be6b",
    "document_publish_date": "2018-09-22",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 109,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1823,11 +2163,14 @@
    "sha256": "06e2d90f948df37cb5ee0517136ed662b958d65810441436923e1e8669e195f2",
    "document_publish_date": "2018-03-27",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 72,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1839,11 +2182,14 @@
    "sha256": "38e176d49392d1530b8e7caf5aef2182f7dc9f6d00c5df63088b1e1ed10343fb",
    "document_publish_date": "2018-03-27",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 104,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1855,11 +2201,14 @@
    "sha256": "d5e13b8fa196e497e13f72a1546310ac91129ec5b92f30ace6c71a2966c40f0f",
    "document_publish_date": "2017-09-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 70,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1871,11 +2220,14 @@
    "sha256": "1a6788ce8649ade5b5f652f1efa3b7f9b710d689eac199b789832e34e6d5a4d6",
    "document_publish_date": "2017-09-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 102,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1887,11 +2239,14 @@
    "sha256": "5e470eb4f45c34f1469033a227eb0db54e4750e179e4d5ce3a57e0f579fb20c2",
    "document_publish_date": "2017-04-06",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 67,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1903,11 +2258,14 @@
    "sha256": "21a874b07a690c506f2626d2a9414fd9557ccac46721062a9ad41264d07f45d3",
    "document_publish_date": "2017-04-06",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 98,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1919,11 +2277,14 @@
    "sha256": "387d172d6b14c7de2296ec5558251adeb78813792ac99e47bdf358d6108dcd46",
    "document_publish_date": "2016-09-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 64,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1935,11 +2296,14 @@
    "sha256": "78d4cfa9e7300ea6f267f2abe584c1691be8b266e95088c560419a80a21570cb",
    "document_publish_date": "2016-09-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 96,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1951,11 +2315,14 @@
    "sha256": "07981b944d7dfe0d306d41a9328a2e386e2a16e14543e5a8993cfde498720586",
    "document_publish_date": "2016-04-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 59,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1967,11 +2334,14 @@
    "sha256": "064ed2d5b7b0bfaf4389157a5f014d763b8ac9d6e0fb4301093b12693af892c4",
    "document_publish_date": "2016-04-01",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 90,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1983,11 +2353,14 @@
    "sha256": "65a41c2914a1d97896cc3755772c9ae5e5160cacc7d798d06da42421686241be",
    "document_publish_date": "2015-09-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 105,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -1999,11 +2372,14 @@
    "sha256": "4a76a58cea1ed92664d3f42ff22f55527bd6e0b58f8eba0dc9c0b02a1317ba8f",
    "document_publish_date": "2015-09-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 64,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2015,11 +2391,14 @@
    "sha256": "a95437a00a7d74558890e29102d47ea5fb00862e4290b3257bb358e0b774d087",
    "document_publish_date": "2015-04-03",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 60,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2031,11 +2410,14 @@
    "sha256": "999ea731c1d7224093901ac2825ca97ab4fd4dd6dc933cd8702377c2d4f35681",
    "document_publish_date": "2015-04-03",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 101,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2047,11 +2429,14 @@
    "sha256": "d26cfe2e5c0a78c7cd783dc96c119a9a8098d138697e9b550e2c2b1554286107",
    "document_publish_date": "2014-09-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 97,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2063,11 +2448,14 @@
    "sha256": "4b6ad243d790c0a696a8180e4e6e977b8b2d02617e5b9e1e8867c8b03e96681d",
    "document_publish_date": "2014-09-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 57,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2079,11 +2467,14 @@
    "sha256": "99d7bf87b25f9569ef73523c50250f23f4659a4d82f20fb6274f76938e49debc",
    "document_publish_date": "2014-04-02",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 89,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2095,11 +2486,14 @@
    "sha256": "2ec4bc121245e6bf5b02ab8aafb24bb8c57a856da7d1cac3ec6cf89dd91bd644",
    "document_publish_date": "2014-04-02",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 49,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2111,11 +2505,14 @@
    "sha256": "5837d2702b8175b7d40ebd90ff2b5584511574f239cdd5bf81b23241b3d503fc",
    "document_publish_date": "2013-09-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 85,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2127,11 +2524,14 @@
    "sha256": "90a112bcbc13d4da64ed67ec5bf4167dd1a39c79511e51b22a16a3e83acacb86",
    "document_publish_date": "2013-09-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 1 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 1,
+   "ocr_available": false
   },
   {
    "fund_code": "110022",
@@ -2143,11 +2543,14 @@
    "sha256": "30e4accd5f8aa419a0e3d7d11090543c3afa9ae120c3f4ad7e359611bb028bd4",
    "document_publish_date": "2013-03-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 78,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2159,11 +2562,14 @@
    "sha256": "ea88afb141e051201f278abd83dcf5d349f44a9c657cac83f5d163c03592e106",
    "document_publish_date": "2013-03-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 2,
+   "ocr_available": false
   },
   {
    "fund_code": "110022",
@@ -2175,11 +2581,14 @@
    "sha256": "582144ab9b62ea63b6cc2c93acbecc391203c0880f51031a31174bd0b8df1970",
    "document_publish_date": "2012-09-18",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 78,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2191,11 +2600,14 @@
    "sha256": "ac5dc202a05fbc3e20ac18bc147e4729117546e31be4d81fbb0e4fbbbac02bec",
    "document_publish_date": "2012-09-18",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 41,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2207,11 +2619,14 @@
    "sha256": "021b066089d95dd812e70040d0977b3008b843dc68929d5addbaa521ec8af233",
    "document_publish_date": "2012-03-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 2,
+   "ocr_available": false
   },
   {
    "fund_code": "110022",
@@ -2223,11 +2638,14 @@
    "sha256": "0ce48ac86e7ad39c3ba669358b2e8c797864607599920138075d224ea0ba0f89",
    "document_publish_date": "2012-03-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 76,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2239,11 +2657,14 @@
    "sha256": "bce4cc279d35068e39562ecec8edfbe864657d99979a3cc7555f7b3cd8d4571a",
    "document_publish_date": "2011-09-19",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 74,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2255,11 +2676,14 @@
    "sha256": "ab27c51344f8e6aa38e995f13e6dbd5c550270bb801812a6d1fba533101cf1b0",
    "document_publish_date": "2011-09-19",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 39,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2271,11 +2695,14 @@
    "sha256": "ecad49d01460ea36974b047e466856c91213f4818dbba6c88d092a5f323b68b9",
    "document_publish_date": "2011-06-02",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 71,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "110022",
@@ -2287,11 +2714,14 @@
    "sha256": "09d0c2024fb4cd84bed492fe25cdd174db25b7114762e6e7b2d9aac45d93377c",
    "document_publish_date": "2011-06-02",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 2,
+   "ocr_available": false
   },
   {
    "fund_code": "110022",
@@ -2303,11 +2733,14 @@
    "sha256": "f7c9925082df4ff5fee0f94699cafa4db6623f8945c17b5a62b959ad4c60a596",
    "document_publish_date": "2010-07-20",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 44,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2319,11 +2752,14 @@
    "sha256": "a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 55,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2335,11 +2771,14 @@
    "sha256": "aded29ca10feb96d213a2e8059312b6a00d26a3aeffdbee6aca0b0c278c1d2cd",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 104,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2351,11 +2790,14 @@
    "sha256": "c4c67d135aeac27af6f8f475785a1028dc3608d72f5d15404686ef5888a44b7e",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2367,11 +2809,14 @@
    "sha256": "bc7101069881f9ca78d2152b3234caaa2f21f5004cc1611a8f734deae270dfbb",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2383,11 +2828,14 @@
    "sha256": "d74ce372c2674622c5f003b0d42d09cea0e39f15a4b28324fda843be6fe9e5b9",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2399,11 +2847,14 @@
    "sha256": "32dad677bfea7ef5e41a66f2bdc3fab33bb9c6c55892fbf5700b0ff9e9673baa",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 104,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2415,11 +2866,14 @@
    "sha256": "61b0171a5c1fa58f913a1ecae9cdfe5e14f4babed0cc9f96a1e080bfd492930b",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 107,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2431,11 +2885,14 @@
    "sha256": "31b711f3b8c3757b5ef253ce4e50b7327577336e944e075ce9d02dde93a1fc67",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 107,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2447,11 +2904,14 @@
    "sha256": "f02e25cc31fcabe5bc2f64e6841de6cedbebb5203687696cea9ec02c20e9c092",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 103,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2463,11 +2923,14 @@
    "sha256": "cd5e705d31f8771c1caed8f3bce7e3343238ab85dffc89aed4a6695a76534aee",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 104,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2479,11 +2942,14 @@
    "sha256": "fef730275eb937a79ff2260ba445c397889ff2c0e8c70d7e01f886a1af921649",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 105,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2495,11 +2961,14 @@
    "sha256": "cef6bdc94f40c28ad988cc8ba22a2bd152681c60e64e24e4fef462b1c602481d",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 104,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2511,11 +2980,14 @@
    "sha256": "13385c29807f70cd38ab7a81de77f400ea3d2a666c165bb4f681695086ce1ec8",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 102,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2527,11 +2999,14 @@
    "sha256": "d2fb1b46ea1f6105266747b5ec4522aa425b5c60c8034e4764fd636c3116f441",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 92,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2543,11 +3018,14 @@
    "sha256": "0338a5e6e0e1abe2f2aef4f7a6ce258cbbb0bceeacab00c1cf0eb3e9394bd9a7",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 53,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2559,11 +3037,14 @@
    "sha256": "eba55ade67976600fef5f782239c5f9e70353bee8a50bb74271d5ad2b2db05db",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 91,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2575,11 +3056,14 @@
    "sha256": "3af20b9038e484b6b0a1c2e7b5e4bd0bb26f75145a2516bc2efb03c3b72d4106",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2591,11 +3075,14 @@
    "sha256": "43a8392c0544075e7e2fac08009a4c2dc71ec4919a0f1b405b2e70fcd21693b1",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 90,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2607,11 +3094,14 @@
    "sha256": "55015ef1e45a65bcceadfd77c02989a26d0cc589d5fcce7dcfe0d7cd4043a23a",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2623,11 +3113,14 @@
    "sha256": "54b9b1abd34af47c23f488e31fbd10ac591eb95a6ddae7d1d51b7e8339e525f8",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 90,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2639,11 +3132,14 @@
    "sha256": "28464b365552b44f4a153583e966e5e697a1e64ae178ed4e7eed41c73d4e9201",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 50,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2655,11 +3151,14 @@
    "sha256": "4b05c7f18faeaff4adbd6722bb8cd10cdb6dcab5310eab5d691af70467eb7202",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 88,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2671,11 +3170,14 @@
    "sha256": "d64c56979262ef6d1578770d376fc9608126ac5a4e58c93aa0bb254d7d522baf",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 48,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2687,11 +3189,14 @@
    "sha256": "afcfe34d80e4cd2026331266505fca23ce9c70221a566aa6c2ecca87e2374251",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 88,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2703,11 +3208,14 @@
    "sha256": "71a41fff5da3dc68f83bd25f6ece4feb1e5c321f26708938b5457200d0c5c94a",
    "document_publish_date": null,
    "announcement_date": "2026-10-31",
-   "effective_date": null,
    "clause_page": 16,
-   "extraction_status": "change_notice_narrative_located",
-   "extraction_notes": "形态为逐只说明，明确写出权重变化，可直接引用",
-   "has_clause": true
+   "extraction_status": "change_notice_row_located",
+   "extraction_notes": "形态为逐只说明，明确写出权重变化，可直接引用；原文为表格，原/新基准列边界需人工复核",
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2719,11 +3227,14 @@
    "sha256": "3a41f4ef2f9f17132a57c41ae3948a1abae242eb9ea8cb3e47ad6afbab767ea5",
    "document_publish_date": null,
    "announcement_date": "2026-11-30",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_required",
+   "image_review_reason": "未能定位候选页面，需人工全篇复核",
+   "image_pages_rendered": 0,
+   "ocr_available": false
   },
   {
    "fund_code": "161005",
@@ -2735,11 +3246,14 @@
    "sha256": "06c092b6bf169995925fd8e140da4786a5b284fe05c4878cfa1a715c13c66544",
    "document_publish_date": null,
    "announcement_date": "2024-11-18",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_required",
+   "image_review_reason": "未能定位候选页面，需人工全篇复核",
+   "image_pages_rendered": 0,
+   "ocr_available": false
   },
   {
    "fund_code": "161005",
@@ -2751,11 +3265,14 @@
    "sha256": "154fd8cb25e3d066ab5c97b1353516ffb9321238828a1c5521d633a47d60a88a",
    "document_publish_date": null,
    "announcement_date": "2023-07-10",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_required",
+   "image_review_reason": "未能定位候选页面，需人工全篇复核",
+   "image_pages_rendered": 0,
+   "ocr_available": false
   },
   {
    "fund_code": "161005",
@@ -2767,11 +3284,14 @@
    "sha256": "d054380004a05fd507fb7b66df3e40e1ef3e8f6b1aec5fe18bb3debab1d723af",
    "document_publish_date": null,
    "announcement_date": "2020-12-26",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "no_clause_in_text_layer",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；0 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 6 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 6,
+   "ocr_available": false
   },
   {
    "fund_code": "161005",
@@ -2783,11 +3303,14 @@
    "sha256": "1a382ff908b4daabc696c91a012ba0f08ea9505bfa91e596d1bc1bc8e317ecb7",
    "document_publish_date": null,
    "announcement_date": "2020-01-20",
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "text_layer_sparse",
    "extraction_notes": "文本层未定位到**含权重的**业绩比较基准条款（仅有章节标题或段落描述不算条款）；3 页文本过少，可能为扫描件",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": "image_review_ocr_unavailable",
+   "image_review_reason": "已渲染 6 页，但环境无可用 OCR 组件，需人工复核图像",
+   "image_pages_rendered": 6,
+   "ocr_available": false
   },
   {
    "fund_code": "161005",
@@ -2799,11 +3322,14 @@
    "sha256": "76f018cfacdfdf690b3274a55e8a07ef1e67f59e7b234c4ef49aa51273c69c44",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2815,11 +3341,14 @@
    "sha256": "df26c4e68d9f37479d8ed3e1fcc42f4119c70ec02322b11b75c766f8a125dd36",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2831,11 +3360,14 @@
    "sha256": "a9f923208d5fc66971d1b694c10bc0a68f98b4be2ec54c15c7f60cefe0749701",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "161005",
@@ -2847,11 +3379,14 @@
    "sha256": "557fb7ec95b998dca6ad8c88f8de3eb56e6f59763ee3a94556771c27c32003d7",
    "document_publish_date": null,
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": null,
    "extraction_status": "skipped_by_document_type",
    "extraction_notes": "托管协议不载业绩比较基准条款，按文件类型跳过正文提取",
-   "has_clause": false
+   "has_clause": false,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2863,11 +3398,14 @@
    "sha256": "f9d0eeff17205d7090b25cde7d0fa16888eb05a2d1f185ca2ec0adff61400bdc",
    "document_publish_date": "2026-08-21",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 2 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2879,11 +3417,14 @@
    "sha256": "33903bb16b18933e958546acc1e053401fe9263065d8e9b2acb7d1f7714ea718",
    "document_publish_date": "2026-09-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2895,11 +3436,14 @@
    "sha256": "61e60400728f21d575bcfd44bef50d905f3c355c57db90c4715b190ac5cab856",
    "document_publish_date": "2023-07-08",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2911,11 +3455,14 @@
    "sha256": "c6921ed0dbaf7e4bb24ab4522914a0a00ba3508fbd5a17d7a4efa750fb745fe3",
    "document_publish_date": "2021-07-22",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 54,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2927,11 +3474,14 @@
    "sha256": "12cf6f77e9cb29f6aa142b1deb62581c1ff4d167244e6360dc94517c8bbbac10",
    "document_publish_date": "2026-09-21",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 3 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2943,11 +3493,14 @@
    "sha256": "0b08c7710893d2e43d55012513bcc22772a1055d7943f8d5e6975eb52067f9dd",
    "document_publish_date": "2026-02-28",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2959,11 +3512,14 @@
    "sha256": "cf221d72b58f6482bd341d14938be76641538a968d835e4b184d01cdd555de9d",
    "document_publish_date": "2025-04-07",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 52,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2975,11 +3531,14 @@
    "sha256": "643ca16c0c0b5d08305119be37721e72cb3f1d03cb305b64bf0c87894a77b015",
    "document_publish_date": "2024-12-07",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 53,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -2991,11 +3550,14 @@
    "sha256": "21e5e4f8143a702265af571eabaf48904add72f45ba8669fb74c5c0ae98226b3",
    "document_publish_date": "2024-04-30",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 53,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -3007,11 +3569,14 @@
    "sha256": "99a53b3da3046863e6fab2366d5b226a4111ebe757843d45bb773c5276ee3f31",
    "document_publish_date": "2023-07-11",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 53,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -3023,11 +3588,14 @@
    "sha256": "35f60687c1c03991e50237200840f80c47022b40c51d04267b06de7b84d5aeda",
    "document_publish_date": "2023-05-31",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 53,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -3039,11 +3607,14 @@
    "sha256": "72f984136f283fe98316f53354359660739c5c5bc6a281012dd31aa46126c8f1",
    "document_publish_date": "2022-06-29",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 53,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   },
   {
    "fund_code": "012346",
@@ -3055,12 +3626,15 @@
    "sha256": "464bf37dbc44bd2feee7d755e9c7c94b3bb331e4202ec4bc84e5b9e163c41b0a",
    "document_publish_date": "2021-07-22",
    "announcement_date": null,
-   "effective_date": null,
    "clause_page": 51,
    "extraction_status": "text_extracted",
    "extraction_notes": "文本层提取成功，共 1 处候选，取最高分",
-   "has_clause": true
+   "has_clause": true,
+   "image_review_status": null,
+   "image_review_reason": null,
+   "image_pages_rendered": 0,
+   "ocr_available": null
   }
  ],
- "note": "逐份记录提取状态；skipped_by_document_type 表示该文件类型不载基准条款（托管协议）；not_pdf 表示非 PDF 未提取"
+ "note": "逐份记录提取与图像复核状态；skipped_by_document_type 表示该类型不载基准条款（托管协议）；image_review_required 表示已渲染但需人工看图，未假装完成"
 }

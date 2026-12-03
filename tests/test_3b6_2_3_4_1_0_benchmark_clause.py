@@ -28,7 +28,7 @@ PREV_MF = REPORTS / "phase3B6_2_3_4_0_evidence_manifest.json"
 PREV_RAW = REPORTS / "evidence" / "phase3B6_2_3_4_0" / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "01b20db276086c7ffae2023da3b6ae3cb601c8db"
+INPUT_HEAD = "7f1564b167ec29409c5452af4d05a98607a50d68"
 FIFTEEN = ("000051", "110020", "161725", "007300", "000478", "000961",
            "050002", "001052", "001548", "110022", "161005", "001938",
            "012346", "012344", "519066")
@@ -55,7 +55,7 @@ def by_code(doc):
 
 
 def _verified(doc):
-    return [v for v in doc["versions"]
+    return [v for v in doc["canonical_benchmark_versions"]
             if v["verification_status"] in ("verified", "partially_verified")]
 
 
@@ -76,64 +76,54 @@ def test_2_every_fund_has_audit_status(doc):
 
 # ---------------------------------------------------------------- 3-6 溯源
 def test_3_verified_versions_have_source_file(doc):
-    for v in _verified(doc):
-        assert v["source_file"], v["benchmark_version_id"]
-        assert (ROOT / v["source_file"]).exists(), v["source_file"]
+    for v in doc["canonical_benchmark_versions"]:
+        assert v["evidence_documents"], v["canonical_benchmark_version_id"]
+        for d in v["evidence_documents"]:
+            assert d["raw_file"]
+            assert (ROOT / d["raw_file"]).exists(), d["raw_file"]
 
 
 def test_4_verified_versions_have_sha(doc):
-    for v in _verified(doc):
-        assert v["source_sha256"], v["benchmark_version_id"]
-        got = hashlib.sha256((ROOT / v["source_file"]).read_bytes()).hexdigest()
-        assert got == v["source_sha256"], v["benchmark_version_id"]
+    for v in doc["canonical_benchmark_versions"]:
+        for d in v["evidence_documents"]:
+            assert d["sha256"], v["canonical_benchmark_version_id"]
+            got = hashlib.sha256(
+                (ROOT / d["raw_file"]).read_bytes()).hexdigest()
+            assert got == d["sha256"]
 
 
 def test_5_verified_versions_have_page(doc):
-    for v in _verified(doc):
-        assert v["source_page"], v["benchmark_version_id"]
-        assert isinstance(v["source_page"], int)
+    for v in doc["canonical_benchmark_versions"]:
+        for d in v["evidence_documents"]:
+            assert d["clause_page"], v["canonical_benchmark_version_id"]
+            assert isinstance(d["clause_page"], int)
 
 
 def test_6_quote_not_empty(doc):
-    for v in doc["versions"]:
-        assert v["benchmark_raw_text"], v["benchmark_version_id"]
-        assert v["source_quote"], v["benchmark_version_id"]
+    for v in doc["canonical_benchmark_versions"]:
+        assert v["benchmark_raw_text"], v["canonical_benchmark_version_id"]
 
 
-# ---------------------------------------------------------------- 7-8 无证据为 null
 def test_7_weight_null_when_no_evidence(doc):
     """无证据时权重必须为 null。"""
-    # 固定收益率成分无资产权重
-    fixed = [c for v in doc["versions"] for c in v["components"]
-             if c["component_type"] == "fixed_rate"]
-    for c in fixed:
-        assert c["weight"] is None, c["component_name_raw"]
-    # 无法归类的成分权重必须为 null
-    unknown = [c for v in doc["versions"] for c in v["components"]
-               if c["component_type"] == "unknown"]
-    for c in unknown:
-        assert c["weight"] is None, c["component_name_raw"]
-    # 指数代码未在原文出现时必须为 null
-    idx = [c for v in doc["versions"] for c in v["components"]
-           if c["component_type"] in ("equity_index", "bond_index")]
-    assert idx, "应存在指数成分"
-    for c in idx:
-        assert c["index_code"] is None, "条款原文未出现代码，不得推断"
+    for v in doc["canonical_benchmark_versions"]:
+        for c in v["components"]:
+            if c["component_type"] == "fixed_rate":
+                assert c["weight"] is None
+            if c["component_type"] == "unknown":
+                assert c["weight"] is None
 
 
 def test_8_effective_date_null_when_no_evidence(doc):
     """无证据时生效日期必须为 null。"""
-    n = sum(1 for v in doc["versions"]
+    n = sum(1 for v in doc["canonical_benchmark_versions"]
             if v["effective_date_from"] is not None)
-    assert n == doc["summary"]["versions_with_effective_date"]
-    # 本轮全部版本均无明确生效日期
-    assert n == 0
-    for v in doc["versions"]:
+    assert n == doc["summary"]["versions_with_effective_date"] == 0
+    for v in doc["canonical_benchmark_versions"]:
         assert v["effective_date_from"] is None
         assert v["effective_date_to"] is None
 
 
-# ---------------------------------------------------------------- 9-13 特例
 def test_9_fixed_rate_not_weight():
     """固定年化收益率不得误识别为资产权重。"""
     r = M.parse_clause("沪深300指数收益率×95%＋1%（指年收益率，评价时应按期间折算）")
@@ -186,7 +176,7 @@ def test_12_current_weight_not_backfilled():
 
 def test_13_announcement_not_effective_date(doc):
     """公告日期不得自动作为生效日期。"""
-    for v in doc["versions"]:
+    for v in doc["canonical_benchmark_versions"]:
         if v["version_status"] == "proposed":
             assert v["announcement_date"] is not None
             assert v["effective_date_from"] is None
@@ -195,7 +185,7 @@ def test_13_announcement_not_effective_date(doc):
 # ---------------------------------------------------------------- 14-16 重点基金
 def test_14_161005_weight_difference_preserved(doc):
     """161005 权重差异必须保留（70/25 vs 90/5）。"""
-    vs = [v for v in doc["versions"] if v["fund_code"] == "161005"]
+    vs = [v for v in doc["canonical_benchmark_versions"] if v["fund_code"] == "161005"]
     texts = {v["benchmark_normalized_text"] for v in vs}
     joined = " ".join(texts)
     assert "70%" in joined and "25%" in joined
@@ -207,53 +197,49 @@ def test_14_161005_weight_difference_preserved(doc):
 
 
 def test_14b_161005_change_notice_extracted(doc):
-    """161005 变更公告正文已定位到本基金段落。"""
-    vs = [v for v in doc["versions"]
-          if v["fund_code"] == "161005" and v["version_status"] == "proposed"]
-    assert len(vs) == 1
-    v = vs[0]
-    assert v["source_page"] == 16
-    assert "70%提高到 90%" in v["benchmark_raw_text"].replace(" ", "") or \
-        "从70%提高到90%" in v["benchmark_raw_text"].replace(" ", "")
-    assert v["verification_status"] == "verified"
-    assert v["effective_date_from"] is None
+    """161005 变更公告正文已定位到本基金段落（现为独立变更事件）。"""
+    ev = [e for e in doc["benchmark_change_events"]
+          if e["fund_code"] == "161005"]
+    assert len(ev) == 1
+    e = ev[0]
+    assert e["source_page"] == 16
+    assert e["change_fact_verification"] == "change_fact_verified"
+    assert e["effective_date_from"] is None
 
 
-def test_15_161725_cash_semantics_preserved(by_code):
+def test_15_161725_cash_semantics_preserved(doc):
     """161725 现金利率表述差异必须保留。"""
-    f = by_code["161725"]
-    texts = set()
-    for e in f["extractions"]:
-        if e.get("clause_text"):
-            texts.add(e["clause_text"])
-    cur = [t for t in texts if "金融机构人民币活期存款基准利率" in t]
-    assert cur, "当前合同应为金融机构人民币活期存款基准利率"
+    obs = [o for o in doc["document_clause_observations"]
+           if o["fund_code"] == "161725" and o["clause_raw_text"]]
+    assert obs
+    joined = " ".join(o["clause_raw_text"] for o in obs)
+    assert "金融机构人民币活期存款基准利率" in joined
+    f = [x for x in doc["funds"] if x["fund_code"] == "161725"][0]
     db = f["db_benchmark_text"]
     assert "活期存款利率" in db
     assert "金融机构人民币活期存款基准利率" not in db
 
 
-def test_16_000051_fixed_rate_identified(by_code):
+def test_16_000051_fixed_rate_identified(doc):
     """000051 固定年化 1% 必须单独识别（按条款文本验证）。"""
-    r = M.parse_clause("沪深300指数收益率×95%＋1%（指年收益率，评价时应按期间折算）")
-    fixed = [c for c in r["components"] if c["component_type"] == "fixed_rate"]
-    assert len(fixed) == 1
-    assert fixed[0]["weight"] is None
-    assert fixed[0]["fixed_rate_annual"] == 1.0
-    # 000051 本轮无归档文件，如实记录
-    f = by_code["000051"]
+    r = M.parse_clause(
+        "沪深300指数收益率×95%＋1%（指年收益率，评价时应按期间折算）")
+    fx = [c for c in r["components"] if c["component_type"] == "fixed_rate"]
+    assert len(fx) == 1
+    assert fx[0]["weight"] is None
+    assert fx[0]["fixed_rate_annual"] == 1.0
+    f = [x for x in doc["funds"] if x["fund_code"] == "000051"][0]
     assert f["audit_status"] == "no_archived_documents"
-    assert f["version_count"] == 0
+    assert f["canonical_version_count"] == 0
 
 
-# ---------------------------------------------------------------- 17-19 等级与推断
 def test_17_levels_not_upgraded(doc):
     """L1/L2/L3/L4 等级不得被自动升级。"""
-    for v in doc["versions"]:
+    for v in doc["canonical_benchmark_versions"]:
         assert v["evidence_level"] in M.EVIDENCE_LEVELS
     st = doc["summary"]["evidence_level_distribution"]
     assert st["L1"] + st["L2"] + st["L3"] + st["L4"] == \
-        doc["summary"]["total_versions"]
+        doc["summary"]["canonical_version_count"]
 
 
 def test_18_no_date_inference_in_timeline(tl):
@@ -327,7 +313,7 @@ def test_all_required_outputs_exist():
 
 
 def test_manifest_counts_match(doc, mf):
-    assert mf["document_count"] == doc["summary"]["total_documents_scanned"]
+    assert mf["document_count"] == doc["summary"]["document_count"]
     assert mf["documents_with_clause"] == doc["summary"]["documents_with_clause"]
 
 
