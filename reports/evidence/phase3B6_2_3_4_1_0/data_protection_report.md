@@ -45,6 +45,54 @@
 | 修改封板报告 | **0** |
 
 
+
+---
+
+## 3. 扫描件图像复核明细（页面级可追溯）
+
+**统计（由 files 中真实状态动态计算，非硬编码）：**
+
+| 状态 | 文件数 |
+| --- | ---: |
+| `image_review_found_clause` | 0 |
+| `image_review_required` | 6 |
+| `image_review_ocr_unavailable` | 9 |
+| `image_review_failed` | 0 |
+| **触发图像复核合计** | **15** |
+| 未触发图像复核 | 176 |
+| **实际渲染页数合计** | **24** |
+
+**逐文件明细：**
+
+| 文件 | 状态 | 渲染页数 | 页码 | 说明 |
+| --- | --- | ---: | --- | --- |
+| `161725_general_amendment_notice_01.pdf` | `image_review_required` | 0 | — | 未能定位候选页面，需人工全篇复核 |
+| `161725_general_amendment_notice_02.pdf` | `image_review_ocr_unavailable` | 1 | 3 | 已渲染 1 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `161725_general_amendment_notice_03.pdf` | `image_review_required` | 0 | — | 未能定位候选页面，需人工全篇复核 |
+| `161725_general_amendment_notice_04.pdf` | `image_review_ocr_unavailable` | 2 | 13、14 | 已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `161725_general_amendment_notice_05.pdf` | `image_review_required` | 0 | — | 未能定位候选页面，需人工全篇复核 |
+| `161725_general_amendment_notice_06.pdf` | `image_review_ocr_unavailable` | 2 | 1、3 | 已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `110022_prospectus_version_42.pdf` | `image_review_ocr_unavailable` | 1 | 42 | 已渲染 1 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `110022_prospectus_version_44.pdf` | `image_review_ocr_unavailable` | 2 | 37、38 | 已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `110022_prospectus_version_47.pdf` | `image_review_ocr_unavailable` | 2 | 36、41 | 已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `110022_prospectus_version_52.pdf` | `image_review_ocr_unavailable` | 2 | 34、38 | 已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `161005_general_amendment_notice_01.pdf` | `image_review_required` | 0 | — | 未能定位候选页面，需人工全篇复核 |
+| `161005_general_amendment_notice_02.pdf` | `image_review_required` | 0 | — | 未能定位候选页面，需人工全篇复核 |
+| `161005_general_amendment_notice_03.pdf` | `image_review_required` | 0 | — | 未能定位候选页面，需人工全篇复核 |
+| `161005_general_amendment_notice_04.pdf` | `image_review_ocr_unavailable` | 6 | 1、2、8、11、12、13 | 已渲染 6 页，但环境无可用 OCR 组件，需人工复核图像 |
+| `161005_general_amendment_notice_05.pdf` | `image_review_ocr_unavailable` | 6 | 372、2260、2261、2574、2575、2596 | 已渲染 6 页，但环境无可用 OCR 组件，需人工复核图像 |
+
+**页面级证据：**每页在 Manifest 的 `image_pages` 中记录
+`page_number` / `image_path` / `image_sha256` / `render_status` / `image_bytes` / `pdf_total_pages`。
+所有 `image_path` 均指向已提交的 PNG，`image_sha256` 由磁盘文件实际计算。
+
+> **重要边界**：环境无 OCR 组件（未安装 pytesseract），
+> 15 份文件全部需要**人工看图复核**。
+> 没有任何一份被标为「复核完成」，
+> 不得把「已渲染图像」当作「已完成复核」。
+> `image_review_required` 的 6 份未能定位候选页（pages_rendered=0），
+> 需**人工全篇**复核，而非只看某几页。
+
 ---
 
 ## 4. 全量测试改写旧阶段 PDF 及还原记录

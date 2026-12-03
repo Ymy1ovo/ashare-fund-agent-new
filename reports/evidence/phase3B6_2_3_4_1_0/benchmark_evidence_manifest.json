@@ -4,7 +4,12 @@
  "input_head": "7f1564b167ec29409c5452af4d05a98607a50d68",
  "document_count": 191,
  "documents_with_clause": 167,
- "image_review_counts": {},
+ "image_review_counts": {
+  "image_review_required": 6,
+  "image_review_ocr_unavailable": 9,
+  "image_review_found_clause": 0,
+  "image_review_failed": 0
+ },
  "files": [
   {
    "fund_code": "110020",
@@ -23,7 +28,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -42,7 +48,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -61,7 +68,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -80,7 +88,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -99,7 +108,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -118,7 +128,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -137,7 +148,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -156,7 +168,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -175,7 +188,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -194,7 +208,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -213,7 +228,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -232,7 +248,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -251,7 +268,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -270,7 +288,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -289,7 +308,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -308,7 +328,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -327,7 +348,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -346,7 +368,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -365,7 +388,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -384,7 +408,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -403,7 +428,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -422,7 +448,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -441,7 +468,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -460,7 +488,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -479,7 +508,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -498,7 +528,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -517,7 +548,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -536,7 +568,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -555,7 +588,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -574,7 +608,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -593,7 +628,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -612,7 +648,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -631,7 +668,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -650,7 +688,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -669,7 +708,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -688,7 +728,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -707,7 +748,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -726,7 +768,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -745,7 +788,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -764,7 +808,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -783,7 +828,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -802,7 +848,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -821,7 +868,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -840,7 +888,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -859,7 +908,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -878,7 +928,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -897,7 +948,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -916,7 +968,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -935,7 +988,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -954,7 +1008,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -973,7 +1028,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -992,7 +1048,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110020",
@@ -1011,7 +1068,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1030,7 +1088,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1049,7 +1108,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1068,7 +1128,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1087,7 +1148,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1106,7 +1168,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1125,7 +1188,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1144,7 +1208,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1163,7 +1228,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1182,7 +1248,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1201,7 +1268,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1220,7 +1288,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1239,7 +1308,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1258,7 +1328,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1277,7 +1348,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1296,7 +1368,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1315,7 +1388,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1334,7 +1408,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1353,7 +1428,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1372,7 +1448,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1391,7 +1468,8 @@
    "image_review_status": "image_review_required",
    "image_review_reason": "未能定位候选页面，需人工全篇复核",
    "image_pages_rendered": 0,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1410,7 +1488,17 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 1 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 1,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 3,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161725_general_amendment_notice_02_p3.png",
+     "image_sha256": "a4e418dbb2a7bec0718b9477c343ba424343dfbb119f02b9591ae7636e229cf9",
+     "render_status": "rendered",
+     "image_bytes": 54113,
+     "pdf_total_pages": 4
+    }
+   ]
   },
   {
    "fund_code": "161725",
@@ -1429,7 +1517,8 @@
    "image_review_status": "image_review_required",
    "image_review_reason": "未能定位候选页面，需人工全篇复核",
    "image_pages_rendered": 0,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1448,7 +1537,25 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 2,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 13,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161725_general_amendment_notice_04_p13.png",
+     "image_sha256": "a9815015dcb5cc68631dbd89e8fe78f4d1a33ef9251614561d3083c69bb463d5",
+     "render_status": "rendered",
+     "image_bytes": 63608,
+     "pdf_total_pages": 16
+    },
+    {
+     "page_number": 14,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161725_general_amendment_notice_04_p14.png",
+     "image_sha256": "3209991a7488bcb77cfab5c764d5447c59e2ac16cf1cd30e0f7375b062223f42",
+     "render_status": "rendered",
+     "image_bytes": 54356,
+     "pdf_total_pages": 16
+    }
+   ]
   },
   {
    "fund_code": "161725",
@@ -1467,7 +1574,8 @@
    "image_review_status": "image_review_required",
    "image_review_reason": "未能定位候选页面，需人工全篇复核",
    "image_pages_rendered": 0,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1486,7 +1594,25 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 2,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 1,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161725_general_amendment_notice_06_p1.png",
+     "image_sha256": "785ec35074d286171f7c2b30f22b53eff545fddaa28b8f10112a4b480876ec8a",
+     "render_status": "rendered",
+     "image_bytes": 55633,
+     "pdf_total_pages": 6
+    },
+    {
+     "page_number": 3,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161725_general_amendment_notice_06_p3.png",
+     "image_sha256": "3611d82a08b37f0a937489303e1bbbe8a8872f8dfeaa1ec4eba2de6154777045",
+     "render_status": "rendered",
+     "image_bytes": 48489,
+     "pdf_total_pages": 6
+    }
+   ]
   },
   {
    "fund_code": "161725",
@@ -1505,7 +1631,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1524,7 +1651,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1543,7 +1671,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1562,7 +1691,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161725",
@@ -1581,7 +1711,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1600,7 +1731,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1619,7 +1751,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1638,7 +1771,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1657,7 +1791,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1676,7 +1811,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1695,7 +1831,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1714,7 +1851,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1733,7 +1871,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1752,7 +1891,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1771,7 +1911,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1790,7 +1931,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1809,7 +1951,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1828,7 +1971,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1847,7 +1991,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1866,7 +2011,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1885,7 +2031,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1904,7 +2051,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1923,7 +2071,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1942,7 +2091,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1961,7 +2111,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1980,7 +2131,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -1999,7 +2151,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2018,7 +2171,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2037,7 +2191,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2056,7 +2211,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2075,7 +2231,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2094,7 +2251,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2113,7 +2271,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2132,7 +2291,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2151,7 +2311,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2170,7 +2331,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2189,7 +2351,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2208,7 +2371,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2227,7 +2391,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2246,7 +2411,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2265,7 +2431,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2284,7 +2451,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2303,7 +2471,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2322,7 +2491,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2341,7 +2511,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2360,7 +2531,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2379,7 +2551,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2398,7 +2571,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2417,7 +2591,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2436,7 +2611,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2455,7 +2631,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2474,7 +2651,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2493,7 +2671,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2512,7 +2691,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2531,7 +2711,17 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 1 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 1,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 42,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_42_p42.png",
+     "image_sha256": "c6ba9e37eb9b4b1dc501b1d2e33660f8fe41f037c3baf3aca77e3172521c8fe2",
+     "render_status": "rendered",
+     "image_bytes": 30989,
+     "pdf_total_pages": 56
+    }
+   ]
   },
   {
    "fund_code": "110022",
@@ -2550,7 +2740,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2569,7 +2760,25 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 2,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 37,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_44_p37.png",
+     "image_sha256": "46a81bca32dc692eee0212a4a05a22e8461a43c4495a4b05ab6b26c43a6338f4",
+     "render_status": "rendered",
+     "image_bytes": 21605,
+     "pdf_total_pages": 51
+    },
+    {
+     "page_number": 38,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_44_p38.png",
+     "image_sha256": "6e412bdda0e4bf6fe7ee148b57fd7f13a286b663d12faaac0f698506aa93f00b",
+     "render_status": "rendered",
+     "image_bytes": 45145,
+     "pdf_total_pages": 51
+    }
+   ]
   },
   {
    "fund_code": "110022",
@@ -2588,7 +2797,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2607,7 +2817,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2626,7 +2837,25 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 2,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 36,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_47_p36.png",
+     "image_sha256": "00bc7f2006fcc1afe18f287217079c3776565228e5b53d24865191dbe32f70c8",
+     "render_status": "rendered",
+     "image_bytes": 28382,
+     "pdf_total_pages": 50
+    },
+    {
+     "page_number": 41,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_47_p41.png",
+     "image_sha256": "73f67835e16b2e18d8c525e8dbf26cad3ab5fdbd57e70a2e350673fe2a5504f0",
+     "render_status": "rendered",
+     "image_bytes": 43048,
+     "pdf_total_pages": 50
+    }
+   ]
   },
   {
    "fund_code": "110022",
@@ -2645,7 +2874,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2664,7 +2894,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2683,7 +2914,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2702,7 +2934,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "110022",
@@ -2721,7 +2954,25 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 2 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 2,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 34,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_52_p34.png",
+     "image_sha256": "97b905f7c2809385260755d92e9b60f1dd87d1dd363420b9437b510b60320bf7",
+     "render_status": "rendered",
+     "image_bytes": 40607,
+     "pdf_total_pages": 48
+    },
+    {
+     "page_number": 38,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/110022_prospectus_version_52_p38.png",
+     "image_sha256": "2886650ea4f38857d30ed3bd72d0280524487fc79db3b72d759c04ebbb9521d2",
+     "render_status": "rendered",
+     "image_bytes": 41634,
+     "pdf_total_pages": 48
+    }
+   ]
   },
   {
    "fund_code": "110022",
@@ -2740,7 +2991,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2759,7 +3011,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2778,7 +3031,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2797,7 +3051,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2816,7 +3071,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2835,7 +3091,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2854,7 +3111,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2873,7 +3131,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2892,7 +3151,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2911,7 +3171,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2930,7 +3191,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2949,7 +3211,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2968,7 +3231,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -2987,7 +3251,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3006,7 +3271,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3025,7 +3291,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3044,7 +3311,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3063,7 +3331,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3082,7 +3351,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3101,7 +3371,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3120,7 +3391,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3139,7 +3411,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3158,7 +3431,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3177,7 +3451,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3196,7 +3471,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3215,7 +3491,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3234,7 +3511,8 @@
    "image_review_status": "image_review_required",
    "image_review_reason": "未能定位候选页面，需人工全篇复核",
    "image_pages_rendered": 0,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3253,7 +3531,8 @@
    "image_review_status": "image_review_required",
    "image_review_reason": "未能定位候选页面，需人工全篇复核",
    "image_pages_rendered": 0,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3272,7 +3551,8 @@
    "image_review_status": "image_review_required",
    "image_review_reason": "未能定位候选页面，需人工全篇复核",
    "image_pages_rendered": 0,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3291,7 +3571,57 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 6 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 6,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 1,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_04_p1.png",
+     "image_sha256": "988c10afecb2d727a4e635e556d1b2c6576bd1f186bdde2e6734636c8287caf8",
+     "render_status": "rendered",
+     "image_bytes": 47376,
+     "pdf_total_pages": 134
+    },
+    {
+     "page_number": 2,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_04_p2.png",
+     "image_sha256": "42682b581cd11ea81a3fa25cf12517062c07e8edbfe5111e9969abbb4fd713b6",
+     "render_status": "rendered",
+     "image_bytes": 46349,
+     "pdf_total_pages": 134
+    },
+    {
+     "page_number": 8,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_04_p8.png",
+     "image_sha256": "16e02b1fbff2747affaef490e05b0bd6fcd59437a18e549e0a70aa1f5982ecc6",
+     "render_status": "rendered",
+     "image_bytes": 38735,
+     "pdf_total_pages": 134
+    },
+    {
+     "page_number": 11,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_04_p11.png",
+     "image_sha256": "2a44ca012f74d52edcb4e76f4a550ba60f76b79c636c0a60052a2fbaf8434875",
+     "render_status": "rendered",
+     "image_bytes": 32900,
+     "pdf_total_pages": 134
+    },
+    {
+     "page_number": 12,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_04_p12.png",
+     "image_sha256": "cde0ba3f611ad34fd95a617a51985654b4724e517d568d20b631e8db8f14871c",
+     "render_status": "rendered",
+     "image_bytes": 30676,
+     "pdf_total_pages": 134
+    },
+    {
+     "page_number": 13,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_04_p13.png",
+     "image_sha256": "75c5e3045e648c659ebb4997cc15845f1da6fae1bd147fb49e3fe96daf090127",
+     "render_status": "rendered",
+     "image_bytes": 47571,
+     "pdf_total_pages": 134
+    }
+   ]
   },
   {
    "fund_code": "161005",
@@ -3310,7 +3640,57 @@
    "image_review_status": "image_review_ocr_unavailable",
    "image_review_reason": "已渲染 6 页，但环境无可用 OCR 组件，需人工复核图像",
    "image_pages_rendered": 6,
-   "ocr_available": false
+   "ocr_available": false,
+   "image_pages": [
+    {
+     "page_number": 372,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_05_p372.png",
+     "image_sha256": "110073f761e3a31c02864180c41b982000f06ce68219ca745b557e99479f8ebb",
+     "render_status": "rendered",
+     "image_bytes": 46107,
+     "pdf_total_pages": 3161
+    },
+    {
+     "page_number": 2260,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_05_p2260.png",
+     "image_sha256": "025597442fa51e7324fb67aa61b0fa8ae2679f7ff835e87a9c1a26f9bad298a8",
+     "render_status": "rendered",
+     "image_bytes": 43065,
+     "pdf_total_pages": 3161
+    },
+    {
+     "page_number": 2261,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_05_p2261.png",
+     "image_sha256": "1576e3a218bf12d0398440f394c5bce38b0ae6c610b5d53424c65f9253ca4133",
+     "render_status": "rendered",
+     "image_bytes": 44124,
+     "pdf_total_pages": 3161
+    },
+    {
+     "page_number": 2574,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_05_p2574.png",
+     "image_sha256": "248394fd9e3777d1a7b753ee62ff60bfdaa5d626f7d0a0e7ed78f7408a98ca05",
+     "render_status": "rendered",
+     "image_bytes": 44287,
+     "pdf_total_pages": 3161
+    },
+    {
+     "page_number": 2575,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_05_p2575.png",
+     "image_sha256": "e6f63c93c5ef3ee7f7090d75367cfaedec4777c6544f785439d01a6a952137e5",
+     "render_status": "rendered",
+     "image_bytes": 49754,
+     "pdf_total_pages": 3161
+    },
+    {
+     "page_number": 2596,
+     "image_path": "reports/evidence/phase3B6_2_3_4_1_0/page_images/161005_general_amendment_notice_05_p2596.png",
+     "image_sha256": "dc243d839bb1ac26b9536fff568a1b790d01a31e68a20400e7874fb19e96db6a",
+     "render_status": "rendered",
+     "image_bytes": 42910,
+     "pdf_total_pages": 3161
+    }
+   ]
   },
   {
    "fund_code": "161005",
@@ -3329,7 +3709,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3348,7 +3729,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3367,7 +3749,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "161005",
@@ -3386,7 +3769,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3405,7 +3789,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3424,7 +3809,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3443,7 +3829,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3462,7 +3849,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3481,7 +3869,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3500,7 +3889,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3519,7 +3909,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3538,7 +3929,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3557,7 +3949,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3576,7 +3969,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3595,7 +3989,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3614,7 +4009,8 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   },
   {
    "fund_code": "012346",
@@ -3633,8 +4029,15 @@
    "image_review_status": null,
    "image_review_reason": null,
    "image_pages_rendered": 0,
-   "ocr_available": null
+   "ocr_available": null,
+   "image_pages": []
   }
  ],
- "note": "逐份记录提取与图像复核状态；skipped_by_document_type 表示该类型不载基准条款（托管协议）；image_review_required 表示已渲染但需人工看图，未假装完成"
+ "note": "逐份记录提取与图像复核状态；skipped_by_document_type 表示该类型不载基准条款（托管协议）；image_review_required 表示已渲染但需人工看图，未假装完成",
+ "image_review_summary": {
+  "triggered": 15,
+  "not_triggered": 176,
+  "total_pages_rendered": 24,
+  "note": "统计由 files 中真实 image_review_status 动态计算，非硬编码"
+ }
 }

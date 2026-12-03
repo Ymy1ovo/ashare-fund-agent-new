@@ -392,3 +392,183 @@ def test_no_vacuous_assertion():
         e = node.test
         if isinstance(e, ast.Constant) and e.value is True:
             raise AssertionError(f"恒真断言于第 {node.lineno} 行")
+
+
+# ============================================================ 3B-6.2.3.4.1.0.2
+IMG_DIR = EVID / "page_images"
+
+
+def test_27_image_review_counts_consistent(mf):
+    """1. Manifest 的 image_review_counts 与实际 files 统计一致。"""
+    real = {}
+    for f in mf["files"]:
+        st = f.get("image_review_status")
+        if st:
+            real[st] = real.get(st, 0) + 1
+    counts = mf["image_review_counts"]
+    for k in ("image_review_found_clause", "image_review_required",
+              "image_review_ocr_unavailable", "image_review_failed"):
+        assert counts.get(k, 0) == real.get(k, 0), k
+    assert sum(real.values()) == 15
+    assert mf["image_review_summary"]["triggered"] == 15
+    assert mf["image_review_summary"]["not_triggered"] == 176
+
+
+def test_28_fifteen_status_distribution(mf):
+    """2. 15 份待复核文件的状态分布正确。"""
+    triggered = [f for f in mf["files"] if f.get("image_review_status")]
+    assert len(triggered) == 15
+    st = {}
+    for f in triggered:
+        st[f["image_review_status"]] = st.get(f["image_review_status"], 0) + 1
+    assert st == {"image_review_required": 6,
+                  "image_review_ocr_unavailable": 9}
+
+
+def test_29_ocr_unavailable_has_real_png(mf):
+    """3. 9 份 image_review_ocr_unavailable 都有至少一张真实 PNG。"""
+    targets = [f for f in mf["files"]
+               if f["image_review_status"] == "image_review_ocr_unavailable"]
+    assert len(targets) == 9
+    for f in targets:
+        pages = f["image_pages"]
+        assert len(pages) >= 1, f["raw_file"]
+        for pg in pages:
+            p = ROOT / pg["image_path"]
+            assert p.exists(), pg["image_path"]
+            assert p.suffix == ".png"
+            assert p.stat().st_size > 0
+
+
+def test_30_required_status_recorded(mf):
+    """4. 6 份 image_review_required 状态真实记录。"""
+    targets = [f for f in mf["files"]
+               if f["image_review_status"] == "image_review_required"]
+    assert len(targets) == 6
+    for f in targets:
+        assert f["image_pages"] == []
+        assert f["image_pages_rendered"] == 0
+        assert f["image_review_reason"]
+        assert "人工" in f["image_review_reason"] or \
+            "复核" in f["image_review_reason"]
+
+
+def test_31_zero_page_no_fake_path(mf):
+    """5. 零渲染页文件不得伪造 image_path。"""
+    for f in mf["files"]:
+        if f["image_pages_rendered"] == 0:
+            assert f["image_pages"] == []
+            for pg in f["image_pages"]:
+                raise AssertionError("零渲染页不得有 image_path: %s"
+                                     % f["raw_file"])
+
+
+def test_32_every_image_path_exists(mf):
+    """6. 每个 image_path 实际存在。"""
+    n = 0
+    for f in mf["files"]:
+        for pg in f.get("image_pages") or []:
+            assert (ROOT / pg["image_path"]).is_file(), pg["image_path"]
+            n += 1
+    assert n == 24
+
+
+def test_33_image_sha_matches_disk(mf):
+    """7. 每个 image_sha256 与磁盘文件真实 SHA 一致。"""
+    n = 0
+    for f in mf["files"]:
+        for pg in f.get("image_pages") or []:
+            got = hashlib.sha256(
+                (ROOT / pg["image_path"]).read_bytes()).hexdigest()
+            assert got == pg["image_sha256"], pg["image_path"]
+            assert len(pg["image_sha256"]) == 64
+            n += 1
+    assert n == 24
+
+
+def test_34_pages_count_matches_array(mf):
+    """8. image_pages_rendered 与 image_pages 长度一致。"""
+    for f in mf["files"]:
+        assert f["image_pages_rendered"] == len(f["image_pages"]), \
+            f["raw_file"]
+
+
+def test_35_not_triggered_no_fake_path(mf):
+    """9. 176 份未触发图像复核的文件不得产生虚假图像路径。"""
+    nt = [f for f in mf["files"] if not f.get("image_review_status")]
+    assert len(nt) == 176
+    for f in nt:
+        assert f.get("image_pages") == []
+        assert f.get("image_pages_rendered", 0) == 0
+
+
+def test_36_none_marked_completed(mf):
+    """10. 不得把任何文件标记为人工复核完成。"""
+    finished = {"image_review_completed", "image_review_done",
+                "image_review_verified", "verified_by_human"}
+    for f in mf["files"]:
+        st = f.get("image_review_status")
+        assert st not in finished, f["raw_file"]
+        if st:
+            assert "完成" not in (f.get("image_review_reason") or "")
+
+
+def test_36b_png_set_matches_manifest(mf):
+    """磁盘 PNG 集合必须与 Manifest 引用集合完全一致（无残留、无虚构）。"""
+    used = {pg["image_path"] for f in mf["files"]
+            for pg in (f.get("image_pages") or [])}
+    disk = {str(p.relative_to(ROOT)).replace("\\", "/")
+            for p in IMG_DIR.glob("*.png")}
+    assert used == disk, {"多余": disk - used, "缺失": used - disk}
+    assert len(used) == 24
+
+
+def test_37_raw_sha_unchanged():
+    """11. 原始 191 份文件 SHA 不变。"""
+    prev = json.loads(PREV_MF.read_text(encoding="utf-8"))
+    files = [x for x in prev["files"] if x["download_ok"]]
+    assert len(files) == 191
+    for x in files:
+        got = hashlib.sha256((ROOT / x["raw_file"]).read_bytes()).hexdigest()
+        assert got == x["sha256"], x["raw_file"]
+
+
+def test_38_db_tables_unchanged(doc):
+    """12. 数据库七张保护表不变。"""
+    d = doc["data_protection"]
+    assert d["unchanged"] is True
+    assert d["differences"] == []
+    for t in d["protected_tables"]:
+        assert d["before"]["tables"][t]["row_count"] == \
+            d["after"]["tables"][t]["row_count"], t
+        assert d["before"]["tables"][t]["content_sha256"] == \
+            d["after"]["tables"][t]["content_sha256"], t
+
+
+def test_39_versions_and_event_unchanged(doc):
+    """13. 七个规范化版本和一个变更事件不变。"""
+    vs = doc["canonical_benchmark_versions"]
+    ev = doc["benchmark_change_events"]
+    assert len(vs) == 7
+    assert len(ev) == 1
+    assert len(doc["document_clause_observations"]) == 191
+    # 161005 仍是两个版本 + 一个事件
+    v5 = [v for v in vs if v["fund_code"] == "161005"]
+    assert len(v5) == 2
+    assert ev[0]["fund_code"] == "161005"
+    assert ev[0]["change_fact_verification"] == "change_fact_verified"
+    assert ev[0]["effective_date_from"] is None
+    # 权重未被改动
+    old = [v for v in v5 if any(c["weight"] == 0.7 for c in v["components"])]
+    new = [v for v in v5 if any(c["weight"] == 0.9 for c in v["components"])]
+    assert len(old) == 1 and len(new) == 1
+
+
+def test_40_gates_closed(doc):
+    """14. 所有门禁继续关闭。"""
+    g = doc["gates"]
+    assert g["ready_for_research_analysis"] is True
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["ready_for_3b6_2_3_1_series_build"] is False
+    assert g["benchmark_fully_reproducible"] is False

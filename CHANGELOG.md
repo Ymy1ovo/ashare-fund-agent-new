@@ -1,5 +1,178 @@
 # 变更日志
 
+## 2026-12-03 — 阶段3B-6.2.3.4.1.0.2 图像复核Manifest统计与页面证据追溯修正
+
+**窄范围验收修复。只改 Manifest、必要报告、测试与日志。
+不重跑审计脚本，不重新提取 PDF，不重新生成基准版本。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 输入 HEAD | `b984cfbe904fef8a60f3468e892452622cafd349` |
+
+**一、修复消Manifest统计**
+
+上一版 `image_review_counts` 被固定写成空对象 `{}`。
+本轮改为由 `files` 中真实 `image_review_status` **动态计算**：
+
+| 状态 | 文件数 |
+| --- | ---: |
+| `image_review_found_clause` | 0 |
+| `image_review_required` | **6** |
+| `image_review_ocr_unavailable` | **9** |
+| `image_review_failed` | 0 |
+| **触发图像复核合计** | **15** |
+| 未触发图像复核 | **176** |
+
+新增 `image_review_summary` 记录触发/未触发总数与实际渲染页数。
+
+**二、新增页面级证据追溯**
+
+每份触发复核的文件新增 `image_pages` 数组，逐页记录：
+
+| 字段 | 说明 |
+| --- | --- |
+| `page_number` | PDF 实际页码 |
+| `image_path` | 已提交的 PNG 相对路径 |
+| `image_sha256` | 对磁盘 PNG 实际计算 |
+| `render_status` | `rendered` |
+| `image_bytes` | 文件字节数 |
+| `pdf_total_pages` | 该 PDF 总页数（定位上下文） |
+
+**三、发现并清理一张未声明的残留图像**
+
+核对磁盘 PNG 与 Manifest 声明时发现：
+
+| 项 | 值 |
+| --- | --- |
+| 文件 | `page_images/110022_prospectus_version_42_p5.png` |
+| 大小 | 49,828 bytes |
+| 声明渲染页数 | 1 页（仅 `p42`） |
+| 磁盘实际 | 2 张（`p5`、`p42`） |
+
+`p5` 是早期手工测试渲染的残留，**不属于任何已声明证据**。
+本轮已删除该文件，使磁盘 PNG 集合与 Manifest 引用集合**完全一致**（24 张 = 24 条引用）。
+
+未把它写入 `image_pages` —— 不得虚构路径或把残留当证据。
+
+**四、页面统计**
+
+| 项目 | 值 |
+| --- | ---: |
+| 实际渲染页数合计 | **24** |
+| Manifest 引用页数 | **24** |
+| 磁盘 PNG 数量 | **24** |
+| PNG SHA256 校验通过 | **24 / 24** |
+
+逐文件分布：
+
+| 文件 | 状态 | 渲染页数 |
+| --- | --- | ---: |
+| `161725_general_amendment_notice_01` | required | 0 |
+| `161725_general_amendment_notice_02` | ocr_unavailable | 1 |
+| `161725_general_amendment_notice_03` | required | 0 |
+| `161725_general_amendment_notice_04` | ocr_unavailable | 2 |
+| `161725_general_amendment_notice_05` | required | 0 |
+| `161725_general_amendment_notice_06` | ocr_unavailable | 2 |
+| `110022_prospectus_version_42` | ocr_unavailable | 1 |
+| `110022_prospectus_version_44` | ocr_unavailable | 2 |
+| `110022_prospectus_version_47` | ocr_unavailable | 2 |
+| `110022_prospectus_version_52` | ocr_unavailable | 2 |
+| `161005_general_amendment_notice_01` | required | 0 |
+| `161005_general_amendment_notice_02` | required | 0 |
+| `161005_general_amendment_notice_03` | required | 0 |
+| `161005_general_amendment_notice_04` | ocr_unavailable | 6 |
+| `161005_general_amendment_notice_05` | ocr_unavailable | 6 |
+
+**五、边界保持不变**
+
+| 边界 | 状态 |
+| --- | --- |
+| 6 份 `image_review_required` 且 pages=0 | 明确记录**无法定位候选页，需人工全篇复核** |
+| 9 份 `ocr_unavailable` | 均有至少一张真实 PNG |
+| 标记为「复核完成」的文件 | **0 份** |
+| 未触发复核的 176 份 | `image_pages` 全为空，无虚假路径 |
+
+**环境无 OCR 组件**（未安装 pytesseract），因此所有图像都需**人工看图**。
+不得把「已渲染图像」当作「已完成复核」。
+
+**六、已通过成果保持不变**
+
+| 项 | 值 |
+| --- | ---: |
+| `document_clause_observations` | **191** |
+| `canonical_benchmark_versions` | **7** |
+| `benchmark_change_events` | **1** |
+| 审计基金 | 15 / 15 |
+| 161005 版本数 | 2（70%+25%+5% / 90%+5%+5%） |
+| 161005 变更事件生效日 | **仍为 null** |
+| 110020 / 110022 / 161725 | 各 **1** 个版本 |
+
+**七、数据保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 191 份原始文件 SHA | **全部不变** |
+| 基准版本 JSON / 时间线 | **未修改** |
+| 161005 变更事件、权重、成分 | **未修改** |
+| 七张数据库保护表 | **未修改** |
+| 业务代码 | **未修改** |
+| 网络请求 / 数据库写入 | **0 / 0** |
+
+**八、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`
+
+**九、测试**
+
+新增 15 项 Manifest 与页面追溯测试（编号 27-40）：
+
+| 覆盖点 | 说明 |
+| --- | --- |
+| 统计一致性 | counts 与 files 实际统计一致 |
+| 状态分布 | 15 份 = 6 required + 9 ocr_unavailable |
+| 真实 PNG | 9 份 ocr_unavailable 均有 PNG |
+| 零页不造假 | 零渲染页 `image_pages=[]` |
+| 路径存在 | 24 条引用全部存在 |
+| SHA 真实 | 24 条 SHA 与磁盘一致 |
+| 长度一致 | `image_pages_rendered == len(image_pages)` |
+| 176 份无虚路径 | 未触发者全为空 |
+| 无完成标记 | 0 份标记完成 |
+| 集合严格相等 | 磁盘 PNG == Manifest 引用 |
+| 保护项 | 191 SHA / 七表 / 7+1 / 门禁 |
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项（两文件） | **76** | **76 passed / 0 failed / 0 skipped / exit 0** |
+| 相关历史（11 文件） | 580 | **580 passed / exit 0** |
+| **全量 `pytest`** | **3919** | **3919 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+日志（含 COMMAND / CWD / HEAD / 时间戳 / EXIT_CODE / 完整原始输出）：
+
+- `reports/evidence/phase3B6_2_3_4_1_0/logs/pytest_special_output.txt`
+- `reports/evidence/phase3B6_2_3_4_1_0/logs/pytest_related_output.txt`
+- `reports/evidence/phase3B6_2_3_4_1_0/logs/pytest_full_output.txt`
+
+`collected 3919 items` 与 `3919 passed` 一致（3904 + 15）。
+唯一 warning 为 `StarletteDeprecationWarning`（与本轮无关）。
+
+**本轮改动范围核对（`git status`）**：
+
+| 文件 | 类型 |
+| --- | --- |
+| `benchmark_evidence_manifest.json` | 统计 + 页面追溯（本轮唯一 JSON 改动） |
+| `data_protection_report.md` | 新增图像复核明细段 |
+| `tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py` | 33 → 48 项 |
+| `CHANGELOG.md` | 新增本轮条目 |
+| `logs/*.txt` | 3 份日志 |
+| `page_images/110022_prospectus_version_42_p5.png` | **删除**（未声明残留） |
+
+`benchmark_clause_extraction.json` 与 `benchmark_version_timeline.json` **未被修改**，基准版本、时间线与变更事件保持原样。
+
+---
+
 ## 2026-12-03 — 阶段3B-6.2.3.4.1.0.1 基准版本去重、语义变更识别与扫描件复核修正
 
 **只读证据研究的验收修复。不重抓数据，不改数据库与业务逻辑，
