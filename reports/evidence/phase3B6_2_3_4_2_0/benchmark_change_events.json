@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.2.0.1",
- "generated_at": "2026-12-03T14:54:52",
- "input_head": "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5",
+ "phase": "3B-6.2.3.4.2.0.2",
+ "generated_at": "2026-12-03T15:36:13",
+ "input_head": "41498668365af4f6492ef0e2daf5d748c32813b7",
  "note": "变更事件独立于基准版本；verified 要求同时满足双版本+公告明确记载+明确生效日期",
  "event_count": 2,
  "events": [
@@ -25,10 +25,19 @@
    ],
    "verified_version_count": 0,
    "distinct_signature_count": 0,
-   "change_event_status": "verified",
+   "change_event_status": "partial_change_verified",
    "change_fact_verification": "change_fact_verified",
-   "timeline_verification": "timeline_verified",
-   "note": "公告正文第8页明确写出本基金调整前后基准与权重变化"
+   "timeline_verification": "timeline_partially_verified",
+   "note": "公告正文第8页明确写出本基金调整前后基准与权重变化",
+   "conditions": {
+    "two_distinct_versions": false,
+    "official_change_fact": true,
+    "explicit_effective_date": true
+   },
+   "change_scope": "partial_element_change",
+   "status_definition": "局部要素变更：公告证实变化事实与生效日期，但未取得变更前后完整基准",
+   "timeline_scope_note": "timeline_partially_verified 仅表示该局部要素变更事件的生效日期已由公告证实，**不代表**该基金完整基准版本时间线已建立",
+   "not_a_full_version_note": "本事件只证明基准要素发生更换及生效日期，公告未给出变更前后完整基准公式与全部权重，因此不构造完整版本，不计入完整基准版本变更统计"
   },
   {
    "change_event_id": "519066_ce01",
@@ -63,7 +72,20 @@
    "change_event_status": "verified",
    "change_fact_verification": "change_fact_verified",
    "timeline_verification": "timeline_verified",
-   "note": "公告第1页对照表 + 第8页本基金专属段落均明确写出调整前后基准与权重变化"
+   "note": "公告第1页对照表 + 第8页本基金专属段落均明确写出调整前后基准与权重变化",
+   "conditions": {
+    "two_distinct_versions": true,
+    "official_change_fact": true,
+    "explicit_effective_date": true
+   },
+   "change_scope": "full_benchmark_change",
+   "status_definition": "完整基准变更：双版本齐备 + 公告明确记载 + 明确生效日期"
   }
- ]
+ ],
+ "status_enum": {
+  "verified": "完整基准变更：双版本齐备 + 公告明确记载 + 明确生效日期",
+  "partial_change_verified": "局部要素变更：公告证实变化事实与生效日期，但未取得变更前后完整基准",
+  "potential_benchmark_change": "疑似变更：有版本差异或公告线索，但未被官方明确证实",
+  "unverified": "证据不足"
+ }
 }

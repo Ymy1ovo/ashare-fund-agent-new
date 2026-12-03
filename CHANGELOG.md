@@ -1,5 +1,156 @@
 # 变更日志
 
+## 2026-12-03 — 阶段3B-6.2.3.4.2.0.2 局部基准变更验证分级与版本生效日期关联修复
+
+**窄范围验收修复。不重抓原始文件，不改 12 份归档文件，不改数据库与封板产物。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 输入 HEAD | `41498668365af4f6492ef0e2daf5d748c32813b7` |
+
+**一、001938 事件状态修复（越级 verified → 局部验证）**
+
+**问题**：该事件 `verified_version_count=0`、`distinct_signature_count=0`，
+却标记为 `change_event_status=verified`，与报告规定的三条件冲突。
+
+**修复前后对照**：
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `change_event_status` | `verified`（越级） | **`partial_change_verified`** |
+| `change_scope` | 无 | **`partial_element_change`** |
+| `verified_version_count` | 0 | **0**（如实反映） |
+| `timeline_verification` | `timeline_verified`（含义不清） | **`timeline_partially_verified`** |
+| 变更事实 | `change_fact_verified` | **保留** |
+| 生效日期 | 2026-11-30 | **保留** |
+| 公告页码 | 12 | **保留** |
+| 文件 SHA | 已记录 | **保留** |
+| 要素变化 | 中证500→中证800 | **保留** |
+
+新增 `timeline_scope_note` 明确：
+
+> `timeline_partially_verified` 仅表示该**局部要素变更事件**的生效日期
+> 已由公告证实，**不代表**该基金完整基准版本时间线已建立。
+
+新增 `not_a_full_version_note` 明确：公告未给出变更前后完整基准公式与
+全部权重，因此**不构造完整版本**，不计入完整基准版本变更统计。
+
+**未虚构任何旧版或新版完整基准公式。**
+
+**二、519066 版本生效日期关联**
+
+**修复前后对照**：
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| 新版本 `effective_date_from` | null | **2026-07-27** |
+| 新版本 `linked_change_event_id` | 无 | **`519066_ce01`** |
+| 新版本 `date_verification` | 无 | **`verified`** |
+| 旧版本 `effective_date_to` | null | **null（保持不变）** |
+| 旧版本 `date_verification` | 无 | **`end_date_unavailable`** |
+
+**新版本生效日期证据链**（完整可追溯）：
+
+| 项 | 值 |
+| --- | --- |
+| 事件 ID | `519066_ce01` |
+| 来源文件 | `519066_current_contract_02.pdf` |
+| 文件 SHA256 | 与归档文件实际计算一致 |
+| 页码 | 1 |
+| 原文 | 「决定自 2026年7月27日起调整旗下部分基金的业绩比较基准」 |
+
+**旧版本结束日期为何保持 null**：公告只写出新基准自 2026-07-27 起生效，
+**未写出旧基准的结束日期**，因此**不得推断为 2026-07-26**，
+`effective_date_to` 保持 null 并在 `end_date_note` 中说明原因。
+
+**三、事件与版本关联**
+
+| 事件 | 关联版本数 | 语义签名数 | 关联版本 |
+| --- | ---: | ---: | --- |
+| `001938_ce01` | 0 | 0 | —（无完整版本，局部事件） |
+| `519066_ce01` | 2 | 2 | `519066_cv01`（新）、`519066_cv02`（旧） |
+
+两个版本均带 `linked_change_event_id=519066_ce01`，事件状态
+`verified` 与版本日期验证 `verified` 互相一致。
+
+**四、验证分级标准（本轮确立）**
+
+**完整 `verified` 必须同时满足三条件**：
+
+1. 同基金存在 ≥2 个语义不同的规范化版本
+2. 官方公告明确记载变更事实
+3. 公告写出明确生效日期
+
+缺第 1 条者 → `partial_change_verified`（局部要素变更）。
+新增 `conditions` 字段逐条记录三条件的满足情况，状态取自枚举
+`EVENT_STATUS`，不得自造。
+
+**五、统计口径（全部由明细动态复算）**
+
+| 项目 | 值 |
+| --- | ---: |
+| 变更事件总数 | **2** |
+| **完整 verified 事件** | **1**（519066） |
+| **局部 change_verified 事件** | **1**（001938） |
+| 已验证局部要素变更 | 1 |
+| 规范化版本 | 3 |
+| **有明确生效起始日期的版本** | **1** |
+| **有明确生效结束日期的版本** | **0** |
+| 有明确生效日期的事件 | 2 |
+| `timeline_verified` 事件 | 1 |
+| `timeline_partially_verified` 事件 | 1 |
+| 官方证据覆盖率 | 30% |
+
+**局部要素变更不计入完整基准版本变更统计**，两者分开统计。
+
+**六、数据保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 12 份归档文件 SHA | **全部不变** |
+| 191 份历史原始文件 | **聚合 SHA256 一致** |
+| 4.1.0 的 7 个版本 / 1 个 161005 事件 | **全部不变** |
+| 七张数据库保护表 | **行数 + 整表指纹不变** |
+| 数据库写入 | **0** |
+| 业务代码 | **未修改** |
+| 外部抓取 | **0** |
+
+**七、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`
+
+**八、测试**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项（三文件） | **65** | **65 passed / 0 failed / 0 skipped / exit 0** |
+| 相关历史（13 文件） | 656 | **656 passed / exit 0** |
+| **全量 `pytest`** | **3984** | **3984 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+新增 22 项测试覆盖：001938 不得完整 verified、局部事实保留、
+生效日期保留、不虚构完整版本、时间线范围显式说明；
+519066 新版本日期、证据链含 SHA 与原文、旧版本结束日 null、
+双版本独立签名不变、事件版本关联；Manifest/JSON/报告三处一致；
+12 份与 191 份 SHA、7+1 封板产物、七表、写入 0、门禁；
+恒真断言、空集合假通过、状态枚举、统计硬编码检查。
+
+日志（含 COMMAND / CWD / HEAD / START / END / DURATION / EXIT_CODE /
+完整输出）：
+
+- `reports/evidence/phase3B6_2_3_4_2_0/logs/pytest_special_output.txt`
+- `reports/evidence/phase3B6_2_3_4_2_0/logs/pytest_related_output.txt`
+- `reports/evidence/phase3B6_2_3_4_2_0/logs/pytest_full_output.txt`
+
+`collected 3984 items` 与 `3984 passed` 一致（3919 + 65）。
+唯一 warning 为 `StarletteDeprecationWarning`（与本轮无关）。
+
+**本轮改动范围**：`git status` 仅显示本阶段 4 个 JSON / 报告 + 3 份日志 + 2 个测试/脚本文件 + CHANGELOG，无任何原始文件或封板产物被修改。
+
+---
+
 ## 2026-12-03 — 阶段3B-6.2.3.4.2.0.1 基准条款拆分、历史变化识别与证据元数据修正
 
 **窄范围验收修复。不重抓原始文件，不改数据库，不改之前封板阶段的任何文件。**

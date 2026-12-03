@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.2.0.1",
- "generated_at": "2026-12-03T14:54:52",
- "input_head": "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5",
+ "phase": "3B-6.2.3.4.2.0.2",
+ "generated_at": "2026-12-03T15:36:13",
+ "input_head": "41498668365af4f6492ef0e2daf5d748c32813b7",
  "note": "按语义签名归并；同一基准的多个文件合并为一个版本",
  "version_count": 3,
  "versions": [
@@ -93,7 +93,8 @@
     }
    ],
    "effective_date_from": null,
-   "effective_date_to": null
+   "effective_date_to": null,
+   "date_verification": "no_evidence"
   },
   {
    "canonical_benchmark_version_id": "519066_cv01",
@@ -162,8 +163,23 @@
      "page_locator_status": "verified"
     }
    ],
-   "effective_date_from": null,
-   "effective_date_to": null
+   "effective_date_from": "2026-07-27",
+   "effective_date_to": null,
+   "effective_date_source_event": "519066_ce01",
+   "effective_date_origin": "99fund.pdf_p1_explicit",
+   "effective_date_quote": "决定自 2026年7月27日起调整旗下部分基金的业绩比较基准",
+   "effective_date_page": 1,
+   "effective_date_role": "benchmark_effective",
+   "linked_change_event_id": "519066_ce01",
+   "effective_date_evidence": {
+    "event_id": "519066_ce01",
+    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_contract_02.pdf",
+    "source_sha256": "a9b2a30b36067f5994af2ec29ef959703fce48178e1002367018b8ed52375e2d",
+    "source_page": 1,
+    "quote": "决定自 2026年7月27日起调整旗下部分基金的业绩比较基准",
+    "origin": "99fund.pdf_p1_explicit"
+   },
+   "date_verification": "verified"
   },
   {
    "canonical_benchmark_version_id": "519066_cv02",
@@ -213,7 +229,11 @@
     }
    ],
    "effective_date_from": null,
-   "effective_date_to": null
+   "effective_date_to": null,
+   "linked_change_event_id": "519066_ce01",
+   "date_verification": "end_date_unavailable",
+   "end_date_note": "公告只写出新基准自 2026-07-27 起生效，**未写出旧基准的结束日期**；不得推断为 2026-07-26，故 effective_date_to 保持 null"
   }
- ]
+ ],
+ "date_link_note": "版本生效日期必须引用官方公告事件；无原文明示的结束日期保持 null"
 }

@@ -25,7 +25,7 @@ PREV_RAW = REPORTS / "evidence" / "phase3B6_2_3_4_0" / "raw"
 PREV41 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5"
+INPUT_HEAD = "41498668365af4f6492ef0e2daf5d748c32813b7"
 TARGETS = {
     "000051": ("华夏沪深300ETF联接", "华夏基金管理有限公司"),
     "007300": ("国联安中证半导体ETF联接", "国联安基金管理有限公司"),

@@ -1,130 +1,130 @@
-# 阶段3B-6.2.3.4.2.0.1 基准条款拆分与证据元数据修正报告
+# 阶段3B-6.2.3.4.2.0.2 局部变更验证分级与版本生效日期关联报告
 
-**输入 HEAD**：`fd8b246b88ed3eae3480ff8112faf6d41ceb72e5`
-**生成时间**：2026-12-03T14:54:52
-> 本阶段为验收修复：修正成分拆分、历史版本识别、文件分类、
-> 日期语义、页码真实性与统计口径。未重抓原始文件，未改数据库。
+**输入 HEAD**：`41498668365af4f6492ef0e2daf5d748c32813b7`
+**生成时间**：2026-12-03T15:36:13
+> 本阶段为验收修复：区分「局部要素变更」与「完整基准变更」，
+> 并把已证实的生效日期关联到规范化版本。未重抓原始文件。
 
 ---
 
-## 1. 统计总览（全部由明细动态复算）
+## 1. 变更事件验证分级（本轮核心修正）
+
+**完整 `verified` 必须同时满足三个条件：**
+
+1. 同基金存在 ≥2 个语义不同的规范化版本
+2. 官方公告明确记载变更事实
+3. 公告写出明确生效日期
+
+缺第 1 条者，即使事实与生效日期都已证实，也只能是
+`partial_change_verified`（局部要素变更）。
+
+| 事件 | 基金 | 状态 | 变更范围 | 双版本 | 事实 | 生效日 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `001938_ce01` | `001938` | **`partial_change_verified`** | `partial_element_change` | ❌ | ✅ | ✅ |
+| `519066_ce01` | `519066` | **`verified`** | `full_benchmark_change` | ✅ | ✅ | ✅ |
+
+| 统计项 | 值 |
+| --- | ---: |
+| 变更事件总数 | **2** |
+| **完整 verified 事件** | **1** |
+| **局部 change_verified 事件** | **1** |
+| 已验证局部要素变更 | 1 |
+| 有明确生效日期的事件 | 2 |
+
+---
+
+## 2. 001938 事件状态修复
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `change_event_status` | `verified`（越级） | **`partial_change_verified`** |
+| `change_scope` | 无 | **`partial_element_change`** |
+| `verified_version_count` | 0 | **0**（如实反映无完整版本） |
+| `timeline_verification` | `timeline_verified`（含义不清） | **`timeline_partially_verified`** |
+| 变更事实 | `change_fact_verified` | **保留** `change_fact_verified` |
+| 生效日期 | 2026-11-30 | **保留** 2026-11-30 |
+| 公告页码 | 12 | **保留** 12 |
+| 文件 SHA | 已记录 | **保留** `3b011461cd7e4e8c` |
+
+**局部要素变更事实**：
+- 中证500指数 → 中证800指数
+
+> 本事件只证明基准要素发生更换及生效日期，公告未给出变更前后完整基准公式与全部权重，因此不构造完整版本，不计入完整基准版本变更统计
+
+> timeline_partially_verified 仅表示该局部要素变更事件的生效日期已由公告证实，**不代表**该基金完整基准版本时间线已建立
+
+---
+
+## 3. 519066 版本生效日期关联
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| 新版本 `effective_date_from` | null | **2026-07-27** |
+| 旧版本 `effective_date_to` | null | **null（保持）** |
+
+| 版本 | 状态 | eff_from | eff_to | 关联事件 | 日期验证 |
+| --- | --- | --- | --- | --- | --- |
+| `050002_cv01` | `current` | null | null | — | `no_evidence` |
+| `519066_cv01` | `current` | 2026-07-27 | null | 519066_ce01 | `verified` |
+| `519066_cv02` | `historical` | null | null | 519066_ce01 | `end_date_unavailable` |
+
+**新版本生效日期的证据链**：
+
+| 项 | 值 |
+| --- | --- |
+| 事件 ID | `519066_ce01` |
+| 来源文件 | `519066_current_contract_02.pdf` |
+| 文件 SHA256 | `a9b2a30b36067f5994af2ec29ef959703fce48178e1002367018b8ed52375e2d` |
+| 页码 | 1 |
+| 原文 | 决定自 2026年7月27日起调整旗下部分基金的业绩比较基准 |
+
+**旧版本结束日期为何保持 null**：
+
+> 公告只写出新基准自 2026-07-27 起生效，**未写出旧基准的结束日期**；不得推断为 2026-07-26，故 effective_date_to 保持 null
+
+---
+
+## 4. 事件与版本关联
+
+| 事件 | 关联版本数 | 关联版本 ID | 语义签名数 |
+| --- | ---: | --- | ---: |
+| `001938_ce01` | 0 | — | 0 |
+| `519066_ce01` | 2 | `519066_cv01`、`519066_cv02` | 2 |
+
+---
+
+## 5. 统计总览（明细动态复算）
 
 | 项目 | 值 |
 | --- | ---: |
-| 处理基金 | **10** |
-| 取得文件 | **3** |
-| 未取得文件 | **7** |
-| 可追溯条款 | **3** |
-| 仅官网页面 | **1** |
-| 归档文件 | **12** |
-| 基金合同 | **2** |
-| 现行招募书 | **2** |
-| 历史招募书 | **5** |
-| 托管协议 | **0** |
-| 基准变更公告 | **2** |
-| 一般修订公告 | **1** |
-| 条款记录 | **10** |
-| 规范化版本 | **3** |
-| 变更事件 | **2** |
-| 已验证事件 | **2** |
-| 有生效日文件 | **2** |
-| 页码已验证条款 | **4** |
-| 页码未核实条款 | **6** |
+| `total_funds` | **10** |
+| `funds_with_any_document` | **3** |
+| `funds_without_document` | **7** |
+| `funds_with_verified_clause` | **3** |
+| `documents_total` | **12** |
+| `current_contract_count` | **2** |
+| `current_prospectus_count` | **2** |
+| `historical_prospectus_count` | **5** |
+| `custody_agreement_count` | **0** |
+| `benchmark_change_notice_count` | **2** |
+| `general_amendment_notice_count` | **1** |
+| `clause_extracted_docs` | **10** |
+| `canonical_version_count` | **3** |
+| `change_event_count` | **2** |
+| `change_events_verified` | **1** |
+| `change_events_partial` | **1** |
+| `versions_with_effective_date_from` | **1** |
+| `versions_with_effective_date_to` | **0** |
+| `change_events_with_effective_date` | **2** |
+| `timeline_verified_event_count` | **1** |
+| `timeline_partial_event_count` | **1** |
+| `page_verified_clause_count` | **4** |
+| `page_unverified_clause_count` | **6** |
 | 官方证据覆盖率 | **30%** |
 
 ---
 
-## 2. 050002 成分拆分修复
-
-修复前：整段被归为单个 `cash_rate`，weight=0.95（错误）。
-
-修复后（6 份文件全部一致）：
-
-| 成分 | 类型 | 权重 | 指数代码 | 收益口径 |
-| --- | --- | ---: | --- | --- |
-| 95%的沪深300指数 | `equity_index` | **0.95** | null | unknown |
-| 5%的银行同业存款利率 | `cash_rate` | **0.05** | null | unknown |
-
-权重合计：**1.0**｜公式类型：`weighted_sum`｜成分数：2
-
-| 文件 | 成分数 | 权重和 | SHA256（前16） |
-| --- | ---: | ---: | --- |
-| 050002_current_contract_01.docx | 2 | 1.0 | `a3ebe6f6f0199156` |
-| 050002_current_prospectus_01.docx | 2 | 1.0 | `5556b276560207e3` |
-| 050002_current_prospectus_02.docx | 2 | 1.0 | `1a8e0d4e599a617a` |
-| 050002_current_prospectus_03.docx | 2 | 1.0 | `47995cfa6541cfbe` |
-| 050002_current_prospectus_04.docx | 2 | 1.0 | `be4586aaccb2cb26` |
-| 050002_current_prospectus_05.docx | 2 | 1.0 | `d24c189739ed4d9d` |
-
----
-
-## 3. 519066 历史基准变化
-
-**两个独立规范化版本**（未归并）：
-
-| 版本 | 状态 | 公式 | 权重和 | 支持文件 |
-| --- | --- | --- | ---: | ---: |
-| `519066_cv01` | `current` | 业绩比较基准 本基金业绩比较基准：中证 800 指数收益率*70%+上证国债指数收益率 *25%+活期存款基准利 | 1.0 | 2 |
-| `519066_cv02` | `historical` | 业绩比较基准 本基金业绩比较基准为：沪深 300 指数收益率×60%+上证国债指数收益率 ×40%。 66 | 1.0 | 1 |
-
-`semantic_change_detected` = **true**（同基金存在两个语义不同版本）
-
----
-
-## 4. 变更事件
-
-| 事件 | 基金 | 状态 | 公告页 | 要素变化 | 生效日期 |
-| --- | --- | --- | ---: | --- | --- |
-| `001938_ce01` | `001938` | `verified` | 12 | 中证500指数→中证800指数 | 2026-11-30 |
-| `519066_ce01` | `519066` | `verified` | 8 | 沪深300指数→中证800指数 | 2026-07-27 |
-
-> `verified` 要求同时满足：①同基金存在两个语义不同版本 ②公告明确记载
-> 本基金变更事实 ③公告写出明确生效日期。三者缺一不得升级。
-
----
-
-## 5. 文件分类修正
-
-| 文件 | 原分类 | 修正后 | 依据 |
-| --- | --- | --- | --- |
-| 001938_benchmark_change_notice_01.pdf | `benchmark_change_notice` | `benchmark_change_notice` | 原文标题为业绩比较基准调整公告 |
-| 519066_current_contract_02.pdf | `current_contract` | `benchmark_change_notice` | 原文标题为业绩比较基准调整公告 |
-
----
-
-## 6. 日期语义修正
-
-| 文件 | 文件发布日期 | 公告披露日 | 生效日期 | 生效日原文 |
-| --- | --- | --- | --- | --- |
-| 001938_benchmark_change_notice_01.pdf | null | 2026-10-30 | **2026-11-30** | 决定自 2026 年11 月 30 日起调整旗下部分基金的业绩比较基准 |
-| 519066_current_contract_02.pdf | null | 2026-06-26 | **2026-07-27** | 决定自 2026年7月27日起调整旗下部分基金的业绩比较基准 |
-
-> 公告正文未写明公告自身发布日期，故 `document_publish_date` 置 null；
-> 2026-10-30 为官网列表披露日期，记入 `announcement_date`。
-
----
-
-## 7. 页码真实性
-
-| 文件 | 类型 | 页码 | 定位状态 | 说明 |
-| --- | --- | ---: | --- | --- |
-| 050002_current_contract_01.docx | current_contract | null | `unavailable` | 环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf  |
-| 050002_current_prospectus_01.docx | current_prospectus | null | `unavailable` | 环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf  |
-| 050002_current_prospectus_02.docx | historical_prospectus | null | `unavailable` | 环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf  |
-| 050002_current_prospectus_03.docx | historical_prospectus | null | `unavailable` | 环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf  |
-| 050002_current_prospectus_04.docx | historical_prospectus | null | `unavailable` | 环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf  |
-| 050002_current_prospectus_05.docx | historical_prospectus | null | `unavailable` | 环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf  |
-| 519066_current_contract_01.pdf | current_contract | 62 | `verified` | 页内文本已核验 |
-| 519066_current_prospectus_01.pdf | current_prospectus | 67 | `verified` | 页内文本已核验 |
-| 519066_current_prospectus_02.pdf | historical_prospectus | 67 | `verified` | 页内文本已核验 |
-| 001938_benchmark_change_notice_01.pd | benchmark_change_notice | 12 | `verified` | 页内文本已核验 |
-
-> **DOCX 不再默认第 1 页**：环境无 DOCX→PDF 渲染工具，
-> 6 份 DOCX 页码一律 null，改记段落序号与文本偏移，标注页码未核实。
-
----
-
-## 8. 门禁
+## 6. 门禁
 
 | 门禁 | 值 |
 | --- | --- |
