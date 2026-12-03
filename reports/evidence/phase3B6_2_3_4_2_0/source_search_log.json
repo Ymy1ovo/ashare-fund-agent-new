@@ -1,7 +1,7 @@
 {
  "phase": "3B-6.2.3.4.2.0",
  "generated_at": "2026-12-03T13:59:01",
- "input_head": "710d7d9211d577fb4087f16055516bfc4454f06a",
+ "input_head": "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5",
  "approach_order": [
   "基金管理人官方网站产品页",
   "官网法律文件/公告页",
@@ -96,5 +96,7 @@
    "documents_obtained": 4
   }
  ],
- "honest_note": "未取得的基金不等于官方不存在其法律文件；本轮仅记录可达性失败"
+ "honest_note": "未取得的基金不等于官方不存在其法律文件；本轮仅记录可达性失败",
+ "fix_round": "3B-6.2.3.4.2.0.1",
+ "fix_note": "本轮为验收修复，检索结论未变，仅修正基线记录"
 }

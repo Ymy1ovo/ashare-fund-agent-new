@@ -1,8 +1,14 @@
 {
- "phase": "3B-6.2.3.4.2.0",
- "input_head": "710d7d9211d577fb4087f16055516bfc4454f06a",
- "note": "仅收录本轮新取得的文件；权重口径沿用 4.1.0 判定规则",
- "clause_count": 9,
+ "phase": "3B-6.2.3.4.2.0.1",
+ "generated_at": "2026-12-03T14:54:52",
+ "input_head": "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5",
+ "note": "每条条款均关联原始文件 SHA；PDF 页码经页内文本核验，DOCX 无可靠渲染工具故 source_page=null；001938 为公告要素变更型条款证据，不构造完整版本",
+ "clause_count": 10,
+ "fund_codes": [
+  "001938",
+  "050002",
+  "519066"
+ ],
  "clauses": [
   {
    "fund_code": "050002",
@@ -10,36 +16,57 @@
    "document_kind": "current_contract",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_contract_01.docx",
    "source_sha256": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
-   "source_page": 1,
    "document_publish_date": "2026-11-30",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准是 95% 的沪深 300 指数加 5% 的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召",
-   "benchmark_normalized_text": "业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召",
+   "benchmark_formula_text": "业绩比较基准是 95% 的沪深 300 指数加 5% 的银行同业存款利率",
+   "benchmark_normalized_text": "业绩比较基准是95%的沪深300指数加5%的银行同业存款利率",
    "components": [
     {
-     "component_name_raw": "业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "95%的沪深300指数",
      "weight": 0.95,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「同业存款利率」，保留原文，未与其他表述合并"
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
      ],
-     "cash_rate_label": "同业存款利率"
+     "component_type": "equity_index",
+     "return_type": "unknown"
+    },
+    {
+     "component_name_raw": "5%的银行同业存款利率",
+     "weight": 0.05,
+     "weight_unit": "ratio",
+     "index_code": null,
+     "notes": [
+      "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+     ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
+     "cash_rate_label": "银行同业存款利率"
     }
    ],
-   "component_count": 1,
+   "component_count": 2,
    "formula_type": "weighted_sum",
-   "asset_weight_sum": 0.95,
+   "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"cash_rate\", \"业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召\", null, 0.95, \"同业存款利率\", \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"cash_rate\", \"5%的银行同业存款\", 0.05, \"unknown\", \"银行同业存款利率\"], [\"equity_index\", \"95%的沪深300指数\", 0.95, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": null,
+   "page_locator_status": "unavailable",
+   "reason": "环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf / win32com），无法取得真实页码；真实页码尚未核实",
+   "docx_paragraph_index": 587,
+   "docx_paragraph_total": 926,
+   "docx_text_offset": 25653,
+   "docx_zip_entry": "word/document.xml",
+   "locator_method": "docx_paragraph_scan",
    "missing_evidence": [
-    "effective_date_from：文件未明确写出生效日期"
-   ]
+    "effective_date_from：文件未明确写出生效日期",
+    "真实页码未核实（DOCX 无法可靠渲染）"
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "050002",
@@ -47,36 +74,57 @@
    "document_kind": "current_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_01.docx",
    "source_sha256": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
-   "source_page": 1,
    "document_publish_date": "2026-09-30",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，除法律法规、监管机构另有规定或基金合同另有规定除外，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召集基金份额持有人大会进行表决。",
-   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
+   "benchmark_formula_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
+   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
    "components": [
     {
-     "component_name_raw": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "95%的沪深300指数",
      "weight": 0.95,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「同业存款利率」，保留原文，未与其他表述合并"
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
      ],
-     "cash_rate_label": "同业存款利率"
+     "component_type": "equity_index",
+     "return_type": "unknown"
+    },
+    {
+     "component_name_raw": "5%的银行同业存款利率",
+     "weight": 0.05,
+     "weight_unit": "ratio",
+     "index_code": null,
+     "notes": [
+      "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+     ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
+     "cash_rate_label": "银行同业存款利率"
     }
    ],
-   "component_count": 1,
+   "component_count": 2,
    "formula_type": "weighted_sum",
-   "asset_weight_sum": 0.95,
+   "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"cash_rate\", \"业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决\", null, 0.95, \"同业存款利率\", \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"cash_rate\", \"5%的银行同业存款\", 0.05, \"unknown\", \"银行同业存款利率\"], [\"equity_index\", \"95%的沪深300指数\", 0.95, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": null,
+   "page_locator_status": "unavailable",
+   "reason": "环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf / win32com），无法取得真实页码；真实页码尚未核实",
+   "docx_paragraph_index": 4796,
+   "docx_paragraph_total": 6261,
+   "docx_text_offset": 67120,
+   "docx_zip_entry": "word/document.xml",
+   "locator_method": "docx_paragraph_scan",
    "missing_evidence": [
-    "effective_date_from：文件未明确写出生效日期"
-   ]
+    "effective_date_from：文件未明确写出生效日期",
+    "真实页码未核实（DOCX 无法可靠渲染）"
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "050002",
@@ -84,36 +132,57 @@
    "document_kind": "historical_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_02.docx",
    "source_sha256": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
-   "source_page": 1,
    "document_publish_date": "2025-09-30",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，除法律法规、监管机构另有规定或基金合同另有规定除外，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召集基金份额持有人大会进行表决。",
-   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
+   "benchmark_formula_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
+   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
    "components": [
     {
-     "component_name_raw": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "95%的沪深300指数",
      "weight": 0.95,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「同业存款利率」，保留原文，未与其他表述合并"
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
      ],
-     "cash_rate_label": "同业存款利率"
+     "component_type": "equity_index",
+     "return_type": "unknown"
+    },
+    {
+     "component_name_raw": "5%的银行同业存款利率",
+     "weight": 0.05,
+     "weight_unit": "ratio",
+     "index_code": null,
+     "notes": [
+      "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+     ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
+     "cash_rate_label": "银行同业存款利率"
     }
    ],
-   "component_count": 1,
+   "component_count": 2,
    "formula_type": "weighted_sum",
-   "asset_weight_sum": 0.95,
+   "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"cash_rate\", \"业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决\", null, 0.95, \"同业存款利率\", \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"cash_rate\", \"5%的银行同业存款\", 0.05, \"unknown\", \"银行同业存款利率\"], [\"equity_index\", \"95%的沪深300指数\", 0.95, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": null,
+   "page_locator_status": "unavailable",
+   "reason": "环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf / win32com），无法取得真实页码；真实页码尚未核实",
+   "docx_paragraph_index": 4851,
+   "docx_paragraph_total": 6273,
+   "docx_text_offset": 68180,
+   "docx_zip_entry": "word/document.xml",
+   "locator_method": "docx_paragraph_scan",
    "missing_evidence": [
-    "effective_date_from：文件未明确写出生效日期"
-   ]
+    "effective_date_from：文件未明确写出生效日期",
+    "真实页码未核实（DOCX 无法可靠渲染）"
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "050002",
@@ -121,36 +190,57 @@
    "document_kind": "historical_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_03.docx",
    "source_sha256": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
-   "source_page": 1,
    "document_publish_date": "2025-04-29",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，除法律法规、监管机构另有规定或基金合同另有规定除外，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召集基金份额持有人大会进行表决。",
-   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
+   "benchmark_formula_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
+   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
    "components": [
     {
-     "component_name_raw": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "95%的沪深300指数",
      "weight": 0.95,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「同业存款利率」，保留原文，未与其他表述合并"
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
      ],
-     "cash_rate_label": "同业存款利率"
+     "component_type": "equity_index",
+     "return_type": "unknown"
+    },
+    {
+     "component_name_raw": "5%的银行同业存款利率",
+     "weight": 0.05,
+     "weight_unit": "ratio",
+     "index_code": null,
+     "notes": [
+      "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+     ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
+     "cash_rate_label": "银行同业存款利率"
     }
    ],
-   "component_count": 1,
+   "component_count": 2,
    "formula_type": "weighted_sum",
-   "asset_weight_sum": 0.95,
+   "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"cash_rate\", \"业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决\", null, 0.95, \"同业存款利率\", \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"cash_rate\", \"5%的银行同业存款\", 0.05, \"unknown\", \"银行同业存款利率\"], [\"equity_index\", \"95%的沪深300指数\", 0.95, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": null,
+   "page_locator_status": "unavailable",
+   "reason": "环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf / win32com），无法取得真实页码；真实页码尚未核实",
+   "docx_paragraph_index": 4857,
+   "docx_paragraph_total": 6155,
+   "docx_text_offset": 68327,
+   "docx_zip_entry": "word/document.xml",
+   "locator_method": "docx_paragraph_scan",
    "missing_evidence": [
-    "effective_date_from：文件未明确写出生效日期"
-   ]
+    "effective_date_from：文件未明确写出生效日期",
+    "真实页码未核实（DOCX 无法可靠渲染）"
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "050002",
@@ -158,36 +248,57 @@
    "document_kind": "historical_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_04.docx",
    "source_sha256": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
-   "source_page": 1,
    "document_publish_date": "2024-12-13",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，除法律法规、监管机构另有规定或基金合同另有规定除外，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召集基金份额持有人大会进行表决。",
-   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
+   "benchmark_formula_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
+   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
    "components": [
     {
-     "component_name_raw": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "95%的沪深300指数",
      "weight": 0.95,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「同业存款利率」，保留原文，未与其他表述合并"
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
      ],
-     "cash_rate_label": "同业存款利率"
+     "component_type": "equity_index",
+     "return_type": "unknown"
+    },
+    {
+     "component_name_raw": "5%的银行同业存款利率",
+     "weight": 0.05,
+     "weight_unit": "ratio",
+     "index_code": null,
+     "notes": [
+      "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+     ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
+     "cash_rate_label": "银行同业存款利率"
     }
    ],
-   "component_count": 1,
+   "component_count": 2,
    "formula_type": "weighted_sum",
-   "asset_weight_sum": 0.95,
+   "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"cash_rate\", \"业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决\", null, 0.95, \"同业存款利率\", \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"cash_rate\", \"5%的银行同业存款\", 0.05, \"unknown\", \"银行同业存款利率\"], [\"equity_index\", \"95%的沪深300指数\", 0.95, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": null,
+   "page_locator_status": "unavailable",
+   "reason": "环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf / win32com），无法取得真实页码；真实页码尚未核实",
+   "docx_paragraph_index": 4854,
+   "docx_paragraph_total": 6152,
+   "docx_text_offset": 68028,
+   "docx_zip_entry": "word/document.xml",
+   "locator_method": "docx_paragraph_scan",
    "missing_evidence": [
-    "effective_date_from：文件未明确写出生效日期"
-   ]
+    "effective_date_from：文件未明确写出生效日期",
+    "真实页码未核实（DOCX 无法可靠渲染）"
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "050002",
@@ -195,36 +306,57 @@
    "document_kind": "historical_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_05.docx",
    "source_sha256": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
-   "source_page": 1,
    "document_publish_date": "2024-09-30",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，除法律法规、监管机构另有规定或基金合同另有规定除外，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召集基金份额持有人大会进行表决。",
-   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
+   "benchmark_formula_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
+   "benchmark_normalized_text": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率",
    "components": [
     {
-     "component_name_raw": "业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决。",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "95%的沪深300指数",
      "weight": 0.95,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「同业存款利率」，保留原文，未与其他表述合并"
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
      ],
-     "cash_rate_label": "同业存款利率"
+     "component_type": "equity_index",
+     "return_type": "unknown"
+    },
+    {
+     "component_name_raw": "5%的银行同业存款利率",
+     "weight": 0.05,
+     "weight_unit": "ratio",
+     "index_code": null,
+     "notes": [
+      "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+     ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
+     "cash_rate_label": "银行同业存款利率"
     }
    ],
-   "component_count": 1,
+   "component_count": 2,
    "formula_type": "weighted_sum",
-   "asset_weight_sum": 0.95,
+   "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"cash_rate\", \"业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。未来若出现标的指数不符合要求(因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规,监管机构另有规定的情形除外),指数编制机构退出等情形,除法律法规,监管机构另有规定或基金合同另有规定除外,基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案,如更换基金标的指数,转换运作方式,与其他基金合并或者终止基金合同等,并在6个月内召集基金份额持有人大会进行表决\", null, 0.95, \"同业存款利率\", \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"cash_rate\", \"5%的银行同业存款\", 0.05, \"unknown\", \"银行同业存款利率\"], [\"equity_index\", \"95%的沪深300指数\", 0.95, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": null,
+   "page_locator_status": "unavailable",
+   "reason": "环境无 DOCX->PDF 渲染工具（无 LibreOffice / docx2pdf / win32com），无法取得真实页码；真实页码尚未核实",
+   "docx_paragraph_index": 4841,
+   "docx_paragraph_total": 6139,
+   "docx_text_offset": 66916,
+   "docx_zip_entry": "word/document.xml",
+   "locator_method": "docx_paragraph_scan",
    "missing_evidence": [
-    "effective_date_from：文件未明确写出生效日期"
-   ]
+    "effective_date_from：文件未明确写出生效日期",
+    "真实页码未核实（DOCX 无法可靠渲染）"
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "519066",
@@ -232,47 +364,47 @@
    "document_kind": "current_contract",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_contract_01.pdf",
    "source_sha256": "64c6fc6aa76df3c03648c5be97422e5c2f49b7c0ec98e017346eca09b7e814c0",
-   "source_page": 62,
    "document_publish_date": "2026-06-26",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准 本基金业绩比较基准：中证 800 指数收益率*70%+上证国债指数收益率 *25%+活期存款基准利率*5%。 1、业绩比较基准设定的原因 （1）基于基金投资范围以及预期投资的主要资产类别，本基金主要投资于 60",
-   "benchmark_normalized_text": "业绩比较基准本基金业绩比较基准：中证800指数收益率*70%+上证国债指数收益率*25%+活期存款基准利率*5%。1,业绩比较基准设定的原因(1)基于基金投资范围以及预期投资的主要资产类别,本基金主要投资于60",
+   "benchmark_formula_text": "业绩比较基准 本基金业绩比较基准：中证 800 指数收益率*70%+上证国债指数收益率 *25%+活期存款基准利率*5%",
+   "benchmark_normalized_text": "业绩比较基准本基金业绩比较基准：中证800指数收益率*70%+上证国债指数收益率*25%+活期存款基准利率*5%",
    "components": [
     {
-     "component_name_raw": "业绩比较基准本基金业绩比较基准：中证800指数收益率*70%",
-     "component_type": "equity_index",
-     "index_code": null,
+     "component_name_raw": "中证800指数收益率*70%",
      "weight": 0.7,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "股票指数名称未标明价格/全收益/净收益，保持 unknown，不按默认假设",
-      "条款原文未出现指数代码，不凭名称相似推断"
-     ]
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
+     ],
+     "component_type": "equity_index",
+     "return_type": "unknown"
     },
     {
      "component_name_raw": "上证国债指数收益率*25%",
-     "component_type": "bond_index",
-     "index_code": null,
      "weight": 0.25,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "债券指数未标明净价/全价/财富口径，保持 unknown",
-      "条款原文未出现指数代码，不凭名称相似推断"
-     ]
+      "债券指数未标明净价/全价/财富口径",
+      "条文未出现指数代码，不凭名称推断"
+     ],
+     "component_type": "bond_index",
+     "return_type": "unknown"
     },
     {
-     "component_name_raw": "活期存款基准利率*5%。1,业绩比较基准设定的原因(1)基于基金投资范围以及预期投资的主要资产类别,本基金主要投资于60",
-     "component_type": "cash_rate",
-     "index_code": null,
+     "component_name_raw": "活期存款基准利率*5%",
      "weight": 0.05,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「活期存款基准利率」，保留原文，未与其他表述合并"
+      "现金利率表述为「活期存款基准利率」，未与其他表述合并"
      ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
      "cash_rate_label": "活期存款基准利率"
     }
    ],
@@ -280,12 +412,15 @@
    "formula_type": "weighted_sum",
    "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"bond_index\", \"上证国债指数\", null, 0.25, null, \"unknown\", null, false], [\"cash_rate\", \"活期存款基准\", null, 0.05, \"活期存款基准利率\", \"unknown\", null, false], [\"equity_index\", \"业绩比较基准本基金业绩比较基准：中证800指数\", null, 0.7, null, \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"bond_index\", \"上证国债指数\", 0.25, \"unknown\", null], [\"cash_rate\", \"活期存款基准\", 0.05, \"unknown\", \"活期存款基准利率\"], [\"equity_index\", \"中证800指数\", 0.7, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": 62,
+   "page_locator_status": "verified",
+   "pdf_total_pages": 124,
    "missing_evidence": [
     "effective_date_from：文件未明确写出生效日期"
-   ]
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "519066",
@@ -293,47 +428,47 @@
    "document_kind": "current_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_prospectus_01.pdf",
    "source_sha256": "aed9155ec2b28c4b603f5550c132551844820ab8cdce00b4419bdab05783052d",
-   "source_page": 67,
    "document_publish_date": "2026-07-27",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准 本基金业绩比较基准：中证 800 指数收益率*70%+上证国债指数收益率 *25%+活期存款基准利率*5% 66",
+   "benchmark_formula_text": "业绩比较基准 本基金业绩比较基准：中证 800 指数收益率*70%+上证国债指数收益率 *25%+活期存款基准利率*5% 66",
    "benchmark_normalized_text": "业绩比较基准本基金业绩比较基准：中证800指数收益率*70%+上证国债指数收益率*25%+活期存款基准利率*5%66",
    "components": [
     {
-     "component_name_raw": "业绩比较基准本基金业绩比较基准：中证800指数收益率*70%",
-     "component_type": "equity_index",
-     "index_code": null,
+     "component_name_raw": "中证800指数收益率*70%",
      "weight": 0.7,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "股票指数名称未标明价格/全收益/净收益，保持 unknown，不按默认假设",
-      "条款原文未出现指数代码，不凭名称相似推断"
-     ]
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
+     ],
+     "component_type": "equity_index",
+     "return_type": "unknown"
     },
     {
      "component_name_raw": "上证国债指数收益率*25%",
-     "component_type": "bond_index",
-     "index_code": null,
      "weight": 0.25,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "债券指数未标明净价/全价/财富口径，保持 unknown",
-      "条款原文未出现指数代码，不凭名称相似推断"
-     ]
+      "债券指数未标明净价/全价/财富口径",
+      "条文未出现指数代码，不凭名称推断"
+     ],
+     "component_type": "bond_index",
+     "return_type": "unknown"
     },
     {
      "component_name_raw": "活期存款基准利率*5%66",
-     "component_type": "cash_rate",
-     "index_code": null,
      "weight": 0.05,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "现金利率表述为「活期存款基准利率」，保留原文，未与其他表述合并"
+      "现金利率表述为「活期存款基准利率」，未与其他表述合并"
      ],
+     "component_type": "cash_rate",
+     "return_type": "unknown",
      "cash_rate_label": "活期存款基准利率"
     }
    ],
@@ -341,12 +476,15 @@
    "formula_type": "weighted_sum",
    "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"bond_index\", \"上证国债指数\", null, 0.25, null, \"unknown\", null, false], [\"cash_rate\", \"活期存款基准\", null, 0.05, \"活期存款基准利率\", \"unknown\", null, false], [\"equity_index\", \"业绩比较基准本基金业绩比较基准：中证800指数\", null, 0.7, null, \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"bond_index\", \"上证国债指数\", 0.25, \"unknown\", null], [\"cash_rate\", \"活期存款基准\", 0.05, \"unknown\", \"活期存款基准利率\"], [\"equity_index\", \"中证800指数\", 0.7, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": 67,
+   "page_locator_status": "verified",
+   "pdf_total_pages": 161,
    "missing_evidence": [
     "effective_date_from：文件未明确写出生效日期"
-   ]
+   ],
+   "verification_status": "partially_verified"
   },
   {
    "fund_code": "519066",
@@ -354,49 +492,84 @@
    "document_kind": "historical_prospectus",
    "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_prospectus_02.pdf",
    "source_sha256": "0bc95e387378801355bc13dd9ebddc0532e16dbc20f37b9373c6edde06a3bc6d",
-   "source_page": 67,
    "document_publish_date": "2026-07-17",
    "announcement_date": null,
    "effective_date_from": null,
    "benchmark_raw_text": "业绩比较基准 本基金业绩比较基准为：沪深 300 指数收益率×60%+上证国债指数收益率 ×40%。 66",
-   "benchmark_normalized_text": "业绩比较基准本基金业绩比较基准为：沪深300指数收益率*60%+上证国债指数收益率*40%。66",
+   "benchmark_formula_text": "业绩比较基准 本基金业绩比较基准为：沪深 300 指数收益率×60%+上证国债指数收益率 ×40%",
+   "benchmark_normalized_text": "业绩比较基准本基金业绩比较基准为：沪深300指数收益率*60%+上证国债指数收益率*40%",
    "components": [
     {
-     "component_name_raw": "业绩比较基准本基金业绩比较基准为：沪深300指数收益率*60%",
-     "component_type": "equity_index",
-     "index_code": null,
+     "component_name_raw": "沪深300指数收益率*60%",
      "weight": 0.6,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "股票指数名称未标明价格/全收益/净收益，保持 unknown，不按默认假设",
-      "条款原文未出现指数代码，不凭名称相似推断"
-     ]
+      "未标明价格/全收益/净收益口径，保持 unknown",
+      "条文未出现指数代码，不凭名称推断"
+     ],
+     "component_type": "equity_index",
+     "return_type": "unknown"
     },
     {
-     "component_name_raw": "上证国债指数收益率*40%。66",
-     "component_type": "bond_index",
-     "index_code": null,
+     "component_name_raw": "上证国债指数收益率*40%",
      "weight": 0.4,
      "weight_unit": "ratio",
-     "return_type": "unknown",
+     "index_code": null,
      "notes": [
-      "债券指数未标明净价/全价/财富口径，保持 unknown",
-      "条款原文未出现指数代码，不凭名称相似推断"
-     ]
+      "债券指数未标明净价/全价/财富口径",
+      "条文未出现指数代码，不凭名称推断"
+     ],
+     "component_type": "bond_index",
+     "return_type": "unknown"
     }
    ],
    "component_count": 2,
    "formula_type": "weighted_sum",
    "asset_weight_sum": 1.0,
    "all_weights_known": true,
-   "semantic_signature": "{\"components\": [[\"bond_index\", \"上证国债指数\", null, 0.4, null, \"unknown\", null, false], [\"equity_index\", \"业绩比较基准本基金业绩比较基准为：沪深300指数\", null, 0.6, null, \"unknown\", null, false]], \"formula\": \"weighted_sum\"}",
+   "semantic_signature": "{\"components\": [[\"bond_index\", \"上证国债指数\", 0.4, \"unknown\", null], [\"equity_index\", \"沪深300指数\", 0.6, \"unknown\", null]], \"formula\": \"weighted_sum\"}",
    "evidence_level": "L1",
-   "verification_status": "partially_verified",
+   "source_page": 67,
+   "page_locator_status": "verified",
+   "pdf_total_pages": 159,
    "missing_evidence": [
     "effective_date_from：文件未明确写出生效日期"
-   ]
+   ],
+   "verification_status": "partially_verified"
+  },
+  {
+   "fund_code": "001938",
+   "fund_name": "中欧时代先锋",
+   "document_kind": "benchmark_change_notice",
+   "clause_evidence_type": "element_change_in_official_notice",
+   "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/001938_benchmark_change_notice_01.pdf",
+   "source_sha256": "3b011461cd7e4e8cfc355c2ead61565f9745efd32ef3aca0334d7e34e12e23f8",
+   "source_page": 12,
+   "page_locator_status": "verified",
+   "announcement_date": "2026-10-30",
+   "effective_date_from": "2026-11-30",
+   "effective_date_quote": "决定自 2026 年11 月 30 日起调整旗下部分基金的业绩比较基准",
+   "benchmark_raw_text": "十二、中欧时代先锋股票型发起式证券投资基金本基金更换A股股票部分的基准要素，以使新业绩比较基准代表性更强。本基金投资于时代先锋主题，主要投资受益于科技进步而产生的新兴产业。综合考虑基准指数与产品定位、投资风格与主题库的匹配度，同时兼顾考虑基准指数的表征性、认可度，以及指数市值覆盖、行业与个股分布等，本基金将A股股票部分的基准要素由中证500指数更换为中证800指数。中证800指数成份股覆盖了中证500和沪深300的所有成份股，综合反映沪深证券市场内大、中、小市值公司的整体状况。与原基准要素中证500指数相比，该指数具有市值覆盖大、中、小盘结合、行业分布相对更均衡等特征，与基金的投资风格等12",
+   "element_changes": [
+    {
+     "from": "中证500指数",
+     "to": "中证800指数"
+    }
+   ],
+   "components": [],
+   "component_count": 0,
+   "formula_type": "unknown",
+   "asset_weight_sum": null,
+   "all_weights_known": false,
+   "semantic_signature": null,
+   "evidence_level": "L1",
+   "verification_status": "verified",
+   "missing_evidence": [
+    "公告只写明A股股票部分基准要素由中证500更换为中证800，未给出变更后的完整基准公式与全部权重",
+    "因此不构造完整版本，只记录要素变更事实"
+   ],
+   "attribution_note": "条款归属经公告第12页「十二、中欧时代先锋股票型发起式证券投资基金」专属编号段落在原文中核验；该段只涉及本基金，未混入其他基金条款"
   }
- ],
- "excluded_note": "已剔除 2 条从多基金对照表误取的记录（001938 变更公告、519066 合同附件页1），其原文含其他基金条款，不作为本基金条款"
+ ]
 }

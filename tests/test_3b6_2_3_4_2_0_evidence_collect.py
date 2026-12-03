@@ -25,7 +25,7 @@ PREV_RAW = REPORTS / "evidence" / "phase3B6_2_3_4_0" / "raw"
 PREV41 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "710d7d9211d577fb4087f16055516bfc4454f06a"
+INPUT_HEAD = "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5"
 TARGETS = {
     "000051": ("华夏沪深300ETF联接", "华夏基金管理有限公司"),
     "007300": ("国联安中证半导体ETF联接", "国联安基金管理有限公司"),
@@ -116,19 +116,24 @@ def test_5_sha256_real_and_recheckable(mf):
 
 # ---------------------------------------------------------------- 6-8 条款与日期
 def test_6_clause_has_text_and_page(cl):
-    """6. 文件级基准条款具有原文和页码。"""
+    """6. 文件级基准条款具有原文；页码须真实或明确标注不可得。"""
     assert cl["clause_count"] == len(cl["clauses"])
     assert len(cl["clauses"]) >= 1
     for c in cl["clauses"]:
         assert c["benchmark_raw_text"].strip(), c["source_file"]
-        assert c["source_page"], c["source_file"]
-        assert isinstance(c["source_page"], int)
         assert c["source_sha256"], c["source_file"]
-        # 原文必须能在对应文件里核到
         assert (ROOT / c["source_file"]).is_file()
         got = hashlib.sha256(
             (ROOT / c["source_file"]).read_bytes()).hexdigest()
         assert got == c["source_sha256"]
+        # 页码：PDF 必须真实整数；DOCX 必须显式 null 且说明原因
+        if c["source_file"].endswith(".pdf"):
+            assert isinstance(c["source_page"], int), c["source_file"]
+            assert c["page_locator_status"] == "verified"
+        else:
+            assert c["source_page"] is None, c["source_file"]
+            assert c["page_locator_status"] == "unavailable"
+            assert c.get("reason")
 
 
 def test_7_date_semantics_separated(mf):
@@ -265,21 +270,26 @@ def test_16_manifest_counts_consistent(mf):
     assert s["documents_total"] == len(list(RAW.glob("*")))
     assert s["funds_with_any_document"] == \
         sum(1 for f in mf["funds"] if f["document_count"] > 0)
-    assert s["contract_count"] == \
-        sum(1 for d in mf["documents"] if d["document_kind"] == "current_contract")
-    assert s["change_notice_count"] == \
+    assert s["current_contract_count"] == \
+        sum(1 for d in mf["documents"]
+            if d["document_kind"] == "current_contract")
+    assert s["benchmark_change_notice_count"] == \
         sum(1 for d in mf["documents"]
             if d["document_kind"] == "benchmark_change_notice")
 
 
 def test_17_multi_fund_tables_not_misattributed(mf, cl):
-    """跨基金对照表不得被当作本基金条款。"""
-    used = {c["source_file"] for c in cl["clauses"]}
-    for d in mf["documents"]:
-        if d.get("clause_extraction_status") == "multi_fund_table_needs_review":
-            assert d["raw_file"] not in used, d["raw_file"]
-            assert d["clause_raw_text"] is None
-            assert d["verification_status"] == "needs_review"
+    """跨基金表格条款必须按本基金专属段落归属，不得整段照搬。"""
+    for c in cl["clauses"]:
+        if c.get("clause_evidence_type") == "element_change_in_official_notice":
+            # 必须定位到带序号的专属段落，且段落内只涉及本基金
+            assert c["source_page"], c["source_file"]
+            assert c["page_locator_status"] == "verified"
+            assert c["element_changes"], c["source_file"]
+    # 已修正的文件不再被误标为 current_contract
+    d = [x for x in mf["documents"]
+         if Path(x["raw_file"]).name == "519066_current_contract_02.pdf"][0]
+    assert d["document_kind"] != "current_contract"
 
 
 def test_18_input_head_recorded(mf, slog):

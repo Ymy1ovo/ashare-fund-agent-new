@@ -1,39 +1,63 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_2_0_evidence_collect.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_2_0_evidence_collect.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-710d7d9211d577fb4087f16055516bfc4454f06a
-=== START 2026-12-03T14:00:49.664511 ===
+fd8b246b88ed3eae3480ff8112faf6d41ceb72e5
+=== START 2026-12-03T14:58:01.647775 ===
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 19 items
+collecting ... collected 43 items
 
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_1_all_ten_have_search_record PASSED [  5%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_2_code_name_manager_match PASSED [ 10%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_3_archived_files_exist PASSED [ 15%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_4_file_header_and_type PASSED [ 21%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_5_sha256_real_and_recheckable PASSED [ 26%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_6_clause_has_text_and_page PASSED [ 31%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_7_date_semantics_separated PASSED [ 36%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_8_null_when_no_evidence PASSED [ 42%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_9_no_third_party_upgrade PASSED [ 47%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_10_previous_stage_not_overwritten PASSED [ 52%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_11_191_raw_sha_unchanged PASSED [ 57%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_12_seven_versions_and_event_unchanged PASSED [ 63%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_13_db_tables_unchanged PASSED [ 68%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_14_gates_closed PASSED [ 73%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_15_required_outputs_exist PASSED [ 78%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_16_manifest_counts_consistent PASSED [ 84%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_17_multi_fund_tables_not_misattributed PASSED [ 89%]
-tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_18_input_head_recorded PASSED [ 94%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_1_050002_split_into_two_components PASSED [  2%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_2_050002_weights_correct PASSED [  4%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_3_050002_no_inference_and_sha PASSED [  6%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_4_519066_two_distinct_versions PASSED [  9%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_5_519066_change_event_not_overreaching PASSED [ 11%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_5b_519066_effective_date_from_text PASSED [ 13%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_6_custody_agreement_classified_correctly PASSED [ 16%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_7_001938_clause_traceable PASSED [ 18%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_8_001938_date_semantics PASSED [ 20%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_9_001938_effective_date_has_text PASSED [ 23%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_10_docx_page_never_default_one PASSED [ 25%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_10b_pdf_pages_verified PASSED [ 27%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_11_manifest_clause_fund_set_consistent PASSED [ 30%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_12_kind_counts_match_files PASSED [ 32%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_13_twelve_raw_sha_unchanged PASSED [ 34%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_14_191_history_sha_unchanged PASSED [ 37%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_15_prev_versions_and_event_unchanged PASSED [ 39%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_16_db_tables_unchanged PASSED [ 41%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_17_db_write_zero PASSED [ 44%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_18_gates_closed PASSED [ 46%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_19_no_vacuous_assertion PASSED [ 48%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_19b_no_empty_collection_pass PASSED [ 51%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_19c_versions_signature_unique_per_fund PASSED [ 53%]
+tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py::test_19d_report_exists_and_mentions_counts PASSED [ 55%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_1_all_ten_have_search_record PASSED [ 58%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_2_code_name_manager_match PASSED [ 60%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_3_archived_files_exist PASSED [ 62%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_4_file_header_and_type PASSED [ 65%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_5_sha256_real_and_recheckable PASSED [ 67%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_6_clause_has_text_and_page PASSED [ 69%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_7_date_semantics_separated PASSED [ 72%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_8_null_when_no_evidence PASSED [ 74%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_9_no_third_party_upgrade PASSED [ 76%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_10_previous_stage_not_overwritten PASSED [ 79%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_11_191_raw_sha_unchanged PASSED [ 81%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_12_seven_versions_and_event_unchanged PASSED [ 83%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_13_db_tables_unchanged PASSED [ 86%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_14_gates_closed PASSED [ 88%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_15_required_outputs_exist PASSED [ 90%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_16_manifest_counts_consistent PASSED [ 93%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_17_multi_fund_tables_not_misattributed PASSED [ 95%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_18_input_head_recorded PASSED [ 97%]
 tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_19_no_vacuous_assertion PASSED [100%]
 
-============================= 19 passed in 30.15s =============================
+============================= 43 passed in 12.24s =============================
 
 === EXIT_CODE=0 ===
-=== END 2026-12-03T14:01:21.492969 ===
+=== END 2026-12-03T14:58:15.117347 ===

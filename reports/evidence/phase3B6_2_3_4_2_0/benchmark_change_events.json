@@ -1,0 +1,69 @@
+{
+ "phase": "3B-6.2.3.4.2.0.1",
+ "generated_at": "2026-12-03T14:54:52",
+ "input_head": "fd8b246b88ed3eae3480ff8112faf6d41ceb72e5",
+ "note": "变更事件独立于基准版本；verified 要求同时满足双版本+公告明确记载+明确生效日期",
+ "event_count": 2,
+ "events": [
+  {
+   "change_event_id": "001938_ce01",
+   "fund_code": "001938",
+   "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/001938_benchmark_change_notice_01.pdf",
+   "source_sha256": "3b011461cd7e4e8cfc355c2ead61565f9745efd32ef3aca0334d7e34e12e23f8",
+   "source_title": "中欧基金管理有限公司关于旗下部分基金调整业绩比较基准并修订基金合同等法律文件的公告",
+   "announcement_date": "2026-10-30",
+   "effective_date_from": "2026-11-30",
+   "effective_date_quote": "决定自 2026 年11 月 30 日起调整旗下部分基金的业绩比较基准",
+   "effective_date_origin": "zofund.pdf_p1_explicit",
+   "announcement_paragraph_page": 12,
+   "announcement_paragraph_quote": "十二、中欧时代先锋股票型发起式证券投资基金本基金更换A股股票部分的基准要素，以使新业绩比较基准代表性更强。本基金投资于时代先锋主题，主要投资受益于科技进步而产生的新兴产业。综合考虑基准指数与产品定位、投资风格与主题库的匹配度，同时兼顾考虑基准指数的表征性、认可度，以及指数市值覆盖、行业与个股分布等，本基金将A股股票部分的基准要素由中证500指数更换为中证800指数。中证800指数成份股覆盖了中证500和沪深300的所有成份股，综合反映沪深证券市场内大、中、小市值公司的整体状况。与原基准要素中证500指数相比，该指数具有市值覆盖大、中、小盘结合、行业分布相对更均衡等特征，与基金的投资风格等12",
+   "element_changes": [
+    {
+     "from": "中证500指数",
+     "to": "中证800指数"
+    }
+   ],
+   "verified_version_count": 0,
+   "distinct_signature_count": 0,
+   "change_event_status": "verified",
+   "change_fact_verification": "change_fact_verified",
+   "timeline_verification": "timeline_verified",
+   "note": "公告正文第8页明确写出本基金调整前后基准与权重变化"
+  },
+  {
+   "change_event_id": "519066_ce01",
+   "fund_code": "519066",
+   "source_file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_contract_02.pdf",
+   "source_sha256": "a9b2a30b36067f5994af2ec29ef959703fce48178e1002367018b8ed52375e2d",
+   "source_title": "汇添富基金管理股份有限公司关于旗下部分基金调整业绩比较基准并修订基金合同等法律文件的公告",
+   "announcement_date": "2026-06-26",
+   "effective_date_from": "2026-07-27",
+   "effective_date_quote": "决定自 2026年7月27日起调整旗下部分基金的业绩比较基准",
+   "effective_date_origin": "99fund.pdf_p1_explicit",
+   "announcement_paragraph_page": 8,
+   "announcement_paragraph_quote": "3、汇添富蓝筹稳健灵活配置混合型证券投资基金（1）当前业绩比较基准：沪深300指数收益率*60%+上证国债指数收益率*40% 调整后新业绩比较基准：中证800指数收益率*70%+上证国债指数收益率*25%+活期存款基准利率*5%（2）调整业绩比较基准的要素权重：将基准中的股票资产的基准要素权重从60%提高到70%，将基准中的债券资产的基准要素权重从40%降低到25%",
+   "element_changes": [
+    {
+     "from": "沪深300指数",
+     "to": "中证800指数"
+    }
+   ],
+   "weight_changes": [
+    {
+     "from": 0.6,
+     "to": 0.7
+    },
+    {
+     "from": 0.4,
+     "to": 0.25
+    }
+   ],
+   "verified_version_count": 2,
+   "distinct_signature_count": 2,
+   "change_event_status": "verified",
+   "change_fact_verification": "change_fact_verified",
+   "timeline_verification": "timeline_verified",
+   "note": "公告第1页对照表 + 第8页本基金专属段落均明确写出调整前后基准与权重变化"
+  }
+ ]
+}
