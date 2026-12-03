@@ -1,0 +1,386 @@
+{
+ "phase": "3B-6.2.3.4.3.0",
+ "input_head": "04d093aef574585c4365dc6eeb6421d667639cef",
+ "channels_evaluated": {
+  "amc_official": "管理人官网；3 家成功（博时/中欧/汇添富），5 家受限",
+  "cninfo": "基金频道不收录场外基金",
+  "eid.csrc.gov.cn": "按内部 fundId 索引，代码查询不可用"
+ },
+ "funds": [
+  {
+   "fund_code": "000051",
+   "fund_name": "华夏沪深300ETF联接",
+   "manager": "华夏基金管理有限公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "华夏基金官网产品页 https://www.chinaamc.com/fund/000051/index.shtml",
+     "outcome": "failed",
+     "failure_reason": "公告内容在 iframe 内动态加载，无可编程下载接口"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "110020",
+   "fund_name": "易方达沪深300ETF联接",
+   "manager": "易方达基金管理有限公司",
+   "documents_obtained": 53,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": null,
+     "outcome": "success",
+     "note": "已取得 53 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "161725",
+   "fund_name": "招商中证白酒指数(LOF)",
+   "manager": "招商基金管理有限公司",
+   "documents_obtained": 30,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": null,
+     "outcome": "success",
+     "note": "已取得 30 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "007300",
+   "fund_name": "国联安中证半导体ETF联接",
+   "manager": "国联安基金管理有限公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "国联安基金官网 https://www.gtja-allianz.com/",
+     "outcome": "failed",
+     "failure_reason": "站点连接失败"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "000478",
+   "fund_name": "建信中证500指数增强",
+   "manager": "建信基金管理有限责任公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "建信基金官网 https://www.ccbfund.cn/",
+     "outcome": "failed",
+     "failure_reason": "产品页需内部 ID，按基金代码构造返回 404"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "000961",
+   "fund_name": "天弘沪深300ETF联接",
+   "manager": "天弘基金管理有限公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "天弘基金官网产品页 https://www.thfund.com.cn/fundinfo/000961",
+     "outcome": "page_only",
+     "failure_reason": "法律文件接口未开放"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "050002",
+   "fund_name": "博时裕富沪深300指数",
+   "manager": "博时基金管理有限公司",
+   "documents_obtained": 6,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "博时基金官网法律文件页 https://www.bosera.com/column/index.do?classid=0002000200030004&fundCode=050002",
+     "outcome": "success",
+     "note": "已取得 6 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "001052",
+   "fund_name": "华夏中证500ETF联接",
+   "manager": "华夏基金管理有限公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "华夏基金官网（同上结构）",
+     "outcome": "failed",
+     "failure_reason": "与 000051 同站同结构，未定位到可下载接口"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "001548",
+   "fund_name": "天弘上证50ETF联接",
+   "manager": "天弘基金管理有限公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "天弘基金官网（同上结构）",
+     "outcome": "failed",
+     "failure_reason": "法律文件接口未开放"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "110022",
+   "fund_name": "易方达消费行业股票",
+   "manager": "易方达基金管理有限公司",
+   "documents_obtained": 61,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": null,
+     "outcome": "success",
+     "note": "已取得 61 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "161005",
+   "fund_name": "富国天惠成长混合(LOF)",
+   "manager": "富国基金管理有限公司",
+   "documents_obtained": 34,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": null,
+     "outcome": "success",
+     "note": "已取得 34 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "001938",
+   "fund_name": "中欧时代先锋",
+   "manager": "中欧基金管理公司",
+   "documents_obtained": 2,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "中欧基金官网产品页 https://www.zofund.com/fundDetail/001938/index.html",
+     "outcome": "success",
+     "note": "已取得 2 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "012346",
+   "fund_name": "易方达港股通成长混合",
+   "manager": "易方达基金管理有限公司",
+   "documents_obtained": 13,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": null,
+     "outcome": "success",
+     "note": "已取得 13 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  },
+  {
+   "fund_code": "012344",
+   "fund_name": "嘉实领先优势混合",
+   "manager": "嘉实基金管理有限公司",
+   "documents_obtained": 0,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "嘉实基金官网 https://www.jsfund.cn/main/fund/index.shtml",
+     "outcome": "failed",
+     "failure_reason": "产品页需内部 ID，按基金代码构造返回 404"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "本基金不应再重复上述已失败渠道；如要推进需人工介入"
+  },
+  {
+   "fund_code": "519066",
+   "fund_name": "汇添富蓝筹稳健混合",
+   "manager": "汇添富基金公司",
+   "documents_obtained": 4,
+   "attempts": [
+    {
+     "channel": "amc_official",
+     "portal": "汇添富官网公告页 https://www.99fund.com/main/products/pofund/519066/fundgg.shtml",
+     "outcome": "success",
+     "note": "已取得 4 份官方文件"
+    },
+    {
+     "channel": "cninfo",
+     "outcome": "not_applicable",
+     "failure_reason": "巨潮基金频道不收录场外开放式基金（110020 亦为 0 条）"
+    },
+    {
+     "channel": "eid.csrc.gov.cn",
+     "outcome": "not_applicable",
+     "failure_reason": "接口按内部 fundId 索引，按基金代码查询会返回其他基金，不可用"
+    }
+   ],
+   "avoid_repeat_note": "已成功渠道可继续使用"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_coverage.py -v
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+04d093aef574585c4365dc6eeb6421d667639cef
+=== START 2026-12-03T17:32:15.504791 ===
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_3b6_2_3_4_3_0_coverage.py::test_1_fifteen_funds_exact_and_unique PASSED [  4%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_2_every_fund_traceable PASSED [  9%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_3_document_count_is_not_version_count PASSED [ 14%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_4_no_third_party_as_official PASSED [ 19%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_5_partial_not_upgraded_to_complete PASSED [ 23%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_6_publish_date_not_effective_date PASSED [ 28%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_7_unknown_null_not_filled PASSED [ 33%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_8_191_history_sha_unchanged PASSED [ 38%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_9_12_new_files_sha_unchanged PASSED [ 42%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_10_seven_versions_unchanged PASSED [ 47%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_11_history_event_unchanged PASSED [ 52%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_12_db_tables_unchanged PASSED [ 57%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_13_manifest_and_report_consistent PASSED [ 61%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_14_all_funds_have_status PASSED [ 66%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_14b_priority_basis_present PASSED [ 71%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_14c_source_attempts_cover_all PASSED [ 76%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_14d_all_deliverables_exist PASSED [ 80%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_15_no_vacuous_assertion PASSED [ 85%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_15b_no_empty_collection_pass PASSED [ 90%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_15c_stats_dynamically_recomputed PASSED [ 95%]
+tests/test_3b6_2_3_4_3_0_coverage.py::test_15d_image_review_matches_source PASSED [100%]
+
+============================= 21 passed in 5.81s ==============================
+
+=== EXIT_CODE=0 ===
+=== END 2026-12-03T17:32:22.484059 ===
