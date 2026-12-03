@@ -1,0 +1,43 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py tests/test_3b6_2_3_3_1_semantics_fix.py tests/test_3b6_2_3_3_tr_quality.py tests/test_3b6_2_3_3_1_1_report_consistency.py tests/test_3b6_2_3_2_2_0_publication_audit.py tests/test_3b6_2_3_2_2_0_1_semantics.py tests/test_3b6_2_3_2_2_0_2_padding_and_supersede.py tests/test_3b6_2_3_2_2_0_3_nonfinite_boundary.py tests/test_3b6_2_3_2_1_calendar.py tests/test_3b6_2_3_2_1_1_calendar_fix.py tests/test_3b6_2_3_2_1_2_calendar_full.py
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+710d7d9211d577fb4087f16055516bfc4454f06a
+=== START 2026-12-03T14:01:21.604373 ===
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collected 656 items
+
+tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [  3%]
+......................                                                   [  7%]
+tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 11%]
+.                                                                        [ 11%]
+tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 15%]
+........................................................................ [ 26%]
+.................                                                        [ 29%]
+tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 34%]
+........................                                                 [ 37%]
+tests\test_3b6_2_3_3_tr_quality.py ..................................... [ 43%]
+..............................................                           [ 50%]
+tests\test_3b6_2_3_3_1_1_report_consistency.py ......................... [ 54%]
+............                                                             [ 56%]
+tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [ 60%]
+............................                                             [ 64%]
+tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 69%]
+...                                                                      [ 69%]
+tests\test_3b6_2_3_2_2_0_2_padding_and_supersede.py .................... [ 72%]
+.............................                                            [ 77%]
+tests\test_3b6_2_3_2_2_0_3_nonfinite_boundary.py ....................... [ 80%]
+............................................                             [ 87%]
+tests\test_3b6_2_3_2_1_calendar.py ..........................            [ 91%]
+tests\test_3b6_2_3_2_1_1_calendar_fix.py ............................    [ 95%]
+tests\test_3b6_2_3_2_1_2_calendar_full.py ............................   [100%]
+
+======================= 656 passed in 172.57s (0:02:52) =======================
+
+=== EXIT_CODE=0 ===
+=== END 2026-12-03T14:04:17.056326 ===

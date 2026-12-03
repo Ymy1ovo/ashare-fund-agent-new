@@ -1,0 +1,100 @@
+{
+ "phase": "3B-6.2.3.4.2.0",
+ "generated_at": "2026-12-03T13:59:01",
+ "input_head": "710d7d9211d577fb4087f16055516bfc4454f06a",
+ "approach_order": [
+  "基金管理人官方网站产品页",
+  "官网法律文件/公告页",
+  "官网 detail -> downloadFile 接口",
+  "证监会基金电子披露网站 eid.csrc.gov.cn（尝试）",
+  "巨潮资讯基金频道（尝试）"
+ ],
+ "channels_evaluated": {
+  "amc_official": "成功 3 家（博时/中欧/汇添富）；失败 5 家（华夏/天弘/嘉实/建信/国联安）",
+  "eid.csrc.gov.cn": "接口 fund_detail_search.do?cFundCode= 以内部 fundId 索引，按基金代码查询返回他基金，不可用于本批场外基金",
+  "cninfo": "基金频道不收录场外开放式基金（110020 亦为 0 条），本批 10 只全部无记录"
+ },
+ "funds": [
+  {
+   "fund_code": "000051",
+   "fund_name": "华夏沪深300ETF联接",
+   "portal": "华夏基金官网产品页 https://www.chinaamc.com/fund/000051/index.shtml",
+   "result": "failed",
+   "detail": "产品页与公告页均为动态渲染，公告内容在 iframe 内加载，未定位到可下载的官方 PDF 接口",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "007300",
+   "fund_name": "国联安中证半导体ETF联接",
+   "portal": "国联安基金官网 https://www.gtja-allianz.com/",
+   "result": "failed",
+   "detail": "站点连接失败（ConnectionError），未能访问",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "000478",
+   "fund_name": "建信中证500指数增强",
+   "portal": "建信基金官网 https://www.ccbfund.cn/",
+   "result": "failed",
+   "detail": "首页返回 2676 字节占位页，产品页以代码构造返回 404",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "000961",
+   "fund_name": "天弘沪深300ETF联接",
+   "portal": "天弘基金官网产品页 https://www.thfund.com.cn/fundinfo/000961",
+   "result": "page_only",
+   "detail": "产品页显示基准「沪深300指数收益率×95%＋银行活期存款利率（税后）×5%」，但公告/法律文件接口未开放，未取得可归档原始文件",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "050002",
+   "fund_name": "博时裕富沪深300指数",
+   "portal": "博时基金官网法律文件页 https://www.bosera.com/column/index.do?classid=0002000200030004&fundCode=050002",
+   "result": "success",
+   "detail": "法律文件页 -> infoDetail.do -> downloadFile.do；取得基金合同 1 份、招募说明书 5 份（含 4 份历史版本）",
+   "documents_obtained": 6
+  },
+  {
+   "fund_code": "001052",
+   "fund_name": "华夏中证500ETF联接",
+   "portal": "华夏基金官网（同上结构）",
+   "result": "failed",
+   "detail": "与 000051 同站同结构，未定位到可下载接口",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "001548",
+   "fund_name": "天弘上证50ETF联接",
+   "portal": "天弘基金官网（同上结构）",
+   "result": "failed",
+   "detail": "同 000961 站，法律文件接口未开放",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "001938",
+   "fund_name": "中欧时代先锋",
+   "portal": "中欧基金官网产品页 https://www.zofund.com/fundDetail/001938/index.html",
+   "result": "partial",
+   "detail": "取得基准变更公告 1 份（含明确生效日 2026-11-30）；另取得 T 类份额新增公告 1 份（非完整合同，正文无基准条款）",
+   "documents_obtained": 2
+  },
+  {
+   "fund_code": "012344",
+   "fund_name": "嘉实领先优势混合",
+   "portal": "嘉实基金官网 https://www.jsfund.cn/main/fund/index.shtml",
+   "result": "failed",
+   "detail": "产品页 URL 需内部 ID，直接以基金代码构造的地址均返回 404；列表页为 JS 渲染",
+   "documents_obtained": 0
+  },
+  {
+   "fund_code": "519066",
+   "fund_name": "汇添富蓝筹稳健混合",
+   "portal": "汇添富官网公告页 https://www.99fund.com/main/products/pofund/519066/fundgg.shtml",
+   "result": "success",
+   "detail": "取得基金合同 2 份（含托管协议 1 份）、招募说明书 2 份",
+   "documents_obtained": 4
+  }
+ ],
+ "honest_note": "未取得的基金不等于官方不存在其法律文件；本轮仅记录可达性失败"
+}

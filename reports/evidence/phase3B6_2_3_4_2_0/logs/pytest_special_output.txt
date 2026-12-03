@@ -1,0 +1,39 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_2_0_evidence_collect.py -v
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+710d7d9211d577fb4087f16055516bfc4454f06a
+=== START 2026-12-03T14:00:49.664511 ===
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_1_all_ten_have_search_record PASSED [  5%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_2_code_name_manager_match PASSED [ 10%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_3_archived_files_exist PASSED [ 15%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_4_file_header_and_type PASSED [ 21%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_5_sha256_real_and_recheckable PASSED [ 26%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_6_clause_has_text_and_page PASSED [ 31%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_7_date_semantics_separated PASSED [ 36%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_8_null_when_no_evidence PASSED [ 42%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_9_no_third_party_upgrade PASSED [ 47%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_10_previous_stage_not_overwritten PASSED [ 52%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_11_191_raw_sha_unchanged PASSED [ 57%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_12_seven_versions_and_event_unchanged PASSED [ 63%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_13_db_tables_unchanged PASSED [ 68%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_14_gates_closed PASSED [ 73%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_15_required_outputs_exist PASSED [ 78%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_16_manifest_counts_consistent PASSED [ 84%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_17_multi_fund_tables_not_misattributed PASSED [ 89%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_18_input_head_recorded PASSED [ 94%]
+tests/test_3b6_2_3_4_2_0_evidence_collect.py::test_19_no_vacuous_assertion PASSED [100%]
+
+============================= 19 passed in 30.15s =============================
+
+=== EXIT_CODE=0 ===
+=== END 2026-12-03T14:01:21.492969 ===
