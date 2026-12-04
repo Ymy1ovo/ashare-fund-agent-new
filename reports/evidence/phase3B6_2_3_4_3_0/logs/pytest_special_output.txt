@@ -1,41 +1,44 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_1_gap_semantics.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_2_solvable.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-0b79f9f96e2eb44052e072670d4cf0c6f0988a9f
-=== START 2026-12-04T08:40:02.821712 ===
+8161bb3f0b5317d54d6c48e44c61938046e6488a
+=== START 2026-12-04T09:25:29.385666 ===
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 21 items
+collecting ... collected 24 items
 
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_1_impact_not_source_description PASSED [  4%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_2_source_describes_channel_and_capability PASSED [  9%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_3_all_fourteen_checked PASSED [ 14%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_4_solvable_consistent_with_source_and_cost PASSED [ 19%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_4b_previous_values_recorded PASSED [ 23%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_5_001938_p0_impact_is_unreproducible PASSED [ 28%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_6_050002_distinguishes_contract_and_external PASSED [ 33%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_7_519066_end_date_not_inferred PASSED [ 38%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_8_161005_no_publish_date_as_effective PASSED [ 42%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_9_top3_consistent_with_conclusion PASSED [ 47%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_10_519066_still_p1_not_resolved PASSED [ 52%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_11_json_markdown_consistent PASSED [ 57%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_11b_field_semantics_declared PASSED [ 61%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_12_matrix_facts_unchanged PASSED [ 66%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_13_history_files_unchanged PASSED [ 71%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_14_versions_and_events_unchanged PASSED [ 76%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_15_db_tables_unchanged PASSED [ 80%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_16_gates_closed PASSED [ 85%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_17_no_vacuous_assertion PASSED [ 90%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_17b_no_empty_collection_pass PASSED [ 95%]
-tests/test_3b6_2_3_4_3_0_1_gap_semantics.py::test_17c_impact_and_source_are_different_text PASSED [100%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_1_field_definition_accurate PASSED [  4%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_2_high_cost_not_auto_false PASSED [  8%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_3_manual_review_of_archived_is_executable PASSED [ 12%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_4_g006_true_but_all_pending PASSED [ 16%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_5_seven_funds_judged_individually PASSED [ 20%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_6_no_path_stays_false PASSED [ 25%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_7_true_only_with_recorded_human_path PASSED [ 29%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_7b_g108_site_down_no_path PASSED [ 33%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_8_g007_aggregate_semantics PASSED [ 37%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_9_p3_still_seven PASSED     [ 41%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_10_json_markdown_consistent PASSED [ 45%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_11_no_third_party_as_official_path PASSED [ 50%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_12_pending_not_written_as_done PASSED [ 54%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_13_raw_files_unchanged PASSED [ 58%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_14_versions_and_events_unchanged PASSED [ 62%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_15_db_tables_unchanged PASSED [ 66%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_16_matrix_and_history_unchanged PASSED [ 70%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_17_gates_closed PASSED      [ 75%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_18_top3_order_unchanged PASSED [ 79%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_19_p3_categories_in_priority_doc PASSED [ 83%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20_no_vacuous_assertion PASSED [ 87%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20b_no_empty_collection_pass PASSED [ 91%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20c_expected_sets_all_match PASSED [ 95%]
+tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20d_previous_values_recorded PASSED [100%]
 
-============================= 21 passed in 6.11s ==============================
+============================= 24 passed in 16.65s =============================
 
 === EXIT_CODE=0 ===
-=== END 2026-12-04T08:40:10.133259 ===
+=== END 2026-12-04T09:25:47.590403 ===

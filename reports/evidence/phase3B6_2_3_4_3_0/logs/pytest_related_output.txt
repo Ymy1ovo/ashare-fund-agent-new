@@ -1,47 +1,48 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_2_0_evidence_collect.py tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py tests/test_3b6_2_3_3_1_semantics_fix.py tests/test_3b6_2_3_3_tr_quality.py tests/test_3b6_2_3_3_1_1_report_consistency.py tests/test_3b6_2_3_2_2_0_publication_audit.py tests/test_3b6_2_3_2_2_0_1_semantics.py tests/test_3b6_2_3_2_2_0_2_padding_and_supersede.py tests/test_3b6_2_3_2_2_0_3_nonfinite_boundary.py tests/test_3b6_2_3_2_1_calendar.py tests/test_3b6_2_3_2_1_1_calendar_fix.py tests/test_3b6_2_3_2_1_2_calendar_full.py
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_2_0_evidence_collect.py tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py tests/test_3b6_2_3_3_1_semantics_fix.py tests/test_3b6_2_3_3_tr_quality.py tests/test_3b6_2_3_3_1_1_report_consistency.py tests/test_3b6_2_3_2_2_0_publication_audit.py tests/test_3b6_2_3_2_2_0_1_semantics.py tests/test_3b6_2_3_2_2_0_2_padding_and_supersede.py tests/test_3b6_2_3_2_2_0_3_nonfinite_boundary.py tests/test_3b6_2_3_2_1_calendar.py tests/test_3b6_2_3_2_1_1_calendar_fix.py tests/test_3b6_2_3_2_1_2_calendar_full.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-0b79f9f96e2eb44052e072670d4cf0c6f0988a9f
-=== START 2026-12-04T08:40:10.176168 ===
+8161bb3f0b5317d54d6c48e44c61938046e6488a
+=== START 2026-12-04T09:25:47.670599 ===
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 742 items
+collected 763 items
 
-tests\test_3b6_2_3_4_3_0_coverage.py .....................               [  2%]
-tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [  5%]
-tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [  9%]
-tests\test_3b6_2_3_4_2_0_evidence_collect.py ...................         [ 11%]
-tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [ 15%]
-......................                                                   [ 18%]
-tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 21%]
-.                                                                        [ 21%]
-tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 25%]
-........................................................................ [ 35%]
-.................                                                        [ 37%]
-tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 41%]
-........................                                                 [ 45%]
-tests\test_3b6_2_3_3_tr_quality.py ..................................... [ 50%]
-..............................................                           [ 56%]
-tests\test_3b6_2_3_3_1_1_report_consistency.py ......................... [ 59%]
-............                                                             [ 61%]
-tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [ 64%]
-............................                                             [ 68%]
-tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 72%]
-...                                                                      [ 73%]
+tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [  2%]
+tests\test_3b6_2_3_4_3_0_coverage.py .....................               [  5%]
+tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [  8%]
+tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 11%]
+tests\test_3b6_2_3_4_2_0_evidence_collect.py ...................         [ 14%]
+tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [ 17%]
+......................                                                   [ 20%]
+tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 23%]
+.                                                                        [ 23%]
+tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 27%]
+........................................................................ [ 37%]
+.................                                                        [ 39%]
+tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 43%]
+........................                                                 [ 46%]
+tests\test_3b6_2_3_3_tr_quality.py ..................................... [ 51%]
+..............................................                           [ 57%]
+tests\test_3b6_2_3_3_1_1_report_consistency.py ......................... [ 60%]
+............                                                             [ 62%]
+tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [ 65%]
+............................                                             [ 69%]
+tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 73%]
+...                                                                      [ 74%]
 tests\test_3b6_2_3_2_2_0_2_padding_and_supersede.py .................... [ 76%]
-.............................                                            [ 79%]
+.............................                                            [ 80%]
 tests\test_3b6_2_3_2_2_0_3_nonfinite_boundary.py ....................... [ 83%]
-............................................                             [ 88%]
+............................................                             [ 89%]
 tests\test_3b6_2_3_2_1_calendar.py ..........................            [ 92%]
 tests\test_3b6_2_3_2_1_1_calendar_fix.py ............................    [ 96%]
 tests\test_3b6_2_3_2_1_2_calendar_full.py ............................   [100%]
 
-======================= 742 passed in 130.03s (0:02:10) =======================
+======================= 763 passed in 154.33s (0:02:34) =======================
 
 === EXIT_CODE=0 ===
-=== END 2026-12-04T08:42:21.551284 ===
+=== END 2026-12-04T09:28:23.521554 ===

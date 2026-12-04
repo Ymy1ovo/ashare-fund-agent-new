@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.3.0.1",
- "input_head": "0b79f9f96e2eb44052e072670d4cf0c6f0988a9f",
- "generated_at": "2026-12-04T08:39:39",
+ "phase": "3B-6.2.3.4.3.0.2",
+ "input_head": "8161bb3f0b5317d54d6c48e44c61938046e6488a",
+ "generated_at": "2026-12-04T09:18:34",
  "priority_definition": {
   "P0": "不解决就无法正确复现核心基准",
   "P1": "影响历史时间线和收益评价",
@@ -66,14 +66,22 @@
    "impact_on_reproduction": "缺少完整基准公式，无法计算该基金完整基准收益序列，该基金的基准复现与超额收益评价完全无法开展。",
    "official_source_available": "中欧基金官网产品页与公告页当前可访问，理论上存在完整基金合同与招募说明书；但需要人工逐个进入法律文件页并下载，本环境未取得自动化下载接口。",
    "officially_solvable": true,
-   "estimated_cost": "需人工检索中欧官网法律文件页，定位并下载完整合同与招募说明书 PDF",
+   "estimated_cost": "需人工进入中欧官网法律文件页逐个下载，无法自动化，成本较高",
    "bias_risk": "该基金成立于 2016 年后，历史文件可得性较好，幸存者偏差风险低",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "中欧基金官网产品页与公告页可访问，理论上可取得完整合同/招募书",
     "official_source_available": "无法计算该基金基准收益序列"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": true,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "human_browser_path_confirmed",
+   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+   "solvable_basis": "中欧基金官网产品页与公告页当前可访问，公告与法律文件页可正常打开；自动化下载接口未取得，但人工进入法律文件页下载合同与招募说明书是已确认的可执行路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G002",
@@ -93,7 +101,15 @@
    "previous_values": {
     "impact_on_reproduction": "指数编制机构官方文件可确认口径，但合同原文未写明",
     "official_source_available": "基准收益口径偏差会传导至超额收益评价"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "material_lacks_information",
+   "solvable_basis_type_definition": "现有官方材料本身不含所需信息",
+   "solvable_basis": "合同原文只有「沪深300指数」，既无指数代码也无价格/全收益口径。指数编制机构资料可佐证口径，但属于合同之外的资料，无法补齐合同原文本身缺失的字段，故无符合合同证据要求的路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G003",
@@ -113,7 +129,15 @@
    "previous_values": {
     "impact_on_reproduction": "公告未写，其他官方文件大概率也未写",
     "official_source_available": "变更前后区间划分在边界处不确定"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "material_lacks_information",
+   "solvable_basis_type_definition": "现有官方材料本身不含所需信息",
+   "solvable_basis": "现有官方变更公告未写旧版本结束日期。目前未发现任何官方文件包含该信息，理论上可能不存在这样的文件，因此不存在已确认的可执行获取路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G004",
@@ -126,14 +150,22 @@
    "impact_on_reproduction": "变更生效日期未知，无法确定新旧两个基准版本的准确适用区间，历史时间线无法闭合。",
    "official_source_available": "该基金已有完整双版本基准与官方变更公告，变更事实已证实；但公告未写生效日期。需继续检查富国基金官网公告区及合同修订文件，寻找明确写明生效日期的官方文件。",
    "officially_solvable": true,
-   "estimated_cost": "需检索富国基金官网公告区，确认是否有含明确生效日期的公告或合同修订说明",
+   "estimated_cost": "需人工检索富国官网公告区并比对合同修订文件，成本中等偏高",
    "bias_risk": "不得使用公告发布日期替代生效日期；除此以外无额外偏差风险",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "富国官网可能有其他公告或合同修订说明含生效日",
     "official_source_available": "无法确定新旧版本适用区间"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": true,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "human_browser_path_confirmed",
+   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+   "solvable_basis": "富国基金官网公告区可访问，且该基金变更事实已有官方公告证实；需人工进一步检查公告区与合同修订文件是否另有写明生效日期的文件。属于已确认的可执行检索路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G005",
@@ -153,7 +185,15 @@
    "previous_values": {
     "impact_on_reproduction": "需央行或管理人明确两者定义关系",
     "official_source_available": "影响 5% 现金部分的精确定价"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "需要央行或管理人关于两种现金利率表述关系的权威定义文件，目前未确认存在这样的官方文件，无法确认可执行获取路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G006",
@@ -165,15 +205,23 @@
    "priority_basis": "这些文件是历史招募说明书与一般修订公告，不含当前基准公式；不影响当前基准复现，但影响历史版本完整性判断。",
    "impact_on_reproduction": "扫描件未能提取文本条款，影响历史文件条款与版本变化的完整性判断；不影响当前基准公式复现。",
    "official_source_available": "这些文件已经归档，均为管理人官网或巨潮资讯网的官方原始文件，来源本身没有问题；问题在于文件为扫描件、文本层无法定位条款，环境无 OCR 组件，需要人工逐页看图确认。",
-   "officially_solvable": false,
-   "estimated_cost": "需人工逐页核对 15 份文件，无法自动化；成本高",
+   "officially_solvable": true,
+   "estimated_cost": "需人工逐页查看 15 份已归档 PDF，无法自动化，成本高",
    "bias_risk": "无",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "需人工逐页看图，无法自动化",
     "official_source_available": "不影响当前基准，影响历史时点证据完整性"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "archived_file_manual_review",
+   "solvable_basis_type_definition": "已归档官方原始文件，人工逐页查看即为合规复核路径",
+   "solvable_basis": "15 份文件均已归档为官方原始文件，人工逐页查看已归档 PDF 本身就是符合证据要求的复核路径，不依赖任何外部获取。自动化文本提取不可用（环境无 OCR）不等于人工路径不可用。**注意：人工复核尚未完成，15 份仍全部为待复核状态。**",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G007",
@@ -193,7 +241,15 @@
    "previous_values": {
     "impact_on_reproduction": "部分管理人官网可能提供含生效日的公告",
     "official_source_available": "无法建立历史时间线"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "aggregate_not_fully_confirmed",
+   "solvable_basis_type_definition": "多基金汇总缺口，尚未逐只确认全部存在官方解决路径",
+   "solvable_basis": "这是多基金汇总缺口，尚未逐只确认所有缺口都存在官方解决路径。false 仅表示当前尚未确认足以解决**整个汇总缺口**的官方路径，**不代表**所有基金都绝对不存在相关公告；已确认可能有官方公告的基金应列入待检索说明。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G107",
@@ -205,15 +261,23 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "华夏基金官网公告内容在 iframe 内动态加载，未找到可编程下载接口；文件客观存在，需人工在浏览器中逐个打开公告下载",
-   "officially_solvable": false,
-   "estimated_cost": "需人工在浏览器中逐站打开公告页并下载，成本极高；本环境无法自动完成",
+   "officially_solvable": true,
+   "estimated_cost": "需人工在浏览器中逐个打开公告并下载，无法自动化，成本极高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "human_browser_path_confirmed",
+   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+   "solvable_basis": "华夏基金官网产品与公告页面可正常访问，公告在 iframe 内动态加载导致无可编程下载接口；但公告在浏览器中可见可打开，人工逐个打开并下载是已确认的可执行路径，成本高。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G108",
@@ -233,7 +297,15 @@
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "国联安基金站点连接失败，本次未确认站点的任何可用访问路径，也无已记录的人工下载路径。理论上站点可能恢复，但不得把未验证的可能性写成已确认路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G109",
@@ -253,7 +325,15 @@
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "建信基金首页仅为占位页，按基金代码构造的产品页均返回 404，尚未定位到真实可用的产品页或公告页地址，因此没有已确认的可执行获取路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G110",
@@ -265,15 +345,23 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "天弘基金产品页显示业绩比较基准，但法律文件接口未开放；文件客观存在，需人工在页面内下载",
-   "officially_solvable": false,
-   "estimated_cost": "需人工在浏览器中逐站打开公告页并下载，成本极高；本环境无法自动完成",
+   "officially_solvable": true,
+   "estimated_cost": "需人工在页面内打开法律文件并下载，无法自动化，成本较高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "human_browser_path_confirmed",
+   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+   "solvable_basis": "天弘基金产品页可正常访问并展示业绩比较基准，法律文件接口未开放导致无法自动化下载；但页面内可人工打开法律文件并下载，属已确认的可执行路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G111",
@@ -285,15 +373,23 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "华夏基金官网公告内容在 iframe 内动态加载，未找到可编程下载接口；文件客观存在，需人工在浏览器中逐个打开公告下载",
-   "officially_solvable": false,
-   "estimated_cost": "需人工在浏览器中逐站打开公告页并下载，成本极高；本环境无法自动完成",
+   "officially_solvable": true,
+   "estimated_cost": "需人工在浏览器中逐个打开公告并下载，无法自动化，成本极高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "human_browser_path_confirmed",
+   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+   "solvable_basis": "与 000051 同站同结构，官网公告页可访问，iframe 内公告在浏览器中可见可打开；人工逐个下载为已确认的可执行路径，成本高。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G112",
@@ -305,15 +401,23 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "天弘基金产品页显示业绩比较基准，但法律文件接口未开放；文件客观存在，需人工在页面内下载",
-   "officially_solvable": false,
-   "estimated_cost": "需人工在浏览器中逐站打开公告页并下载，成本极高；本环境无法自动完成",
+   "officially_solvable": true,
+   "estimated_cost": "需人工在页面内打开法律文件并下载，无法自动化，成本较高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
    "field_fix_note": "修复前 impact_on_reproduction 与 official_source_available 内容颠倒；本轮按字段真实语义重新撰写，非机械交换字符串",
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "human_browser_path_confirmed",
+   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+   "solvable_basis": "天弘基金产品页可访问并展示业绩比较基准，法律文件接口未开放；页面内人工打开法律文件并下载属已确认的可执行路径。",
+   "solvable_semantics_fixed": true
   },
   {
    "gap_id": "G113",
@@ -333,17 +437,33 @@
    "previous_values": {
     "impact_on_reproduction": "文件客观存在，但获取路径受限",
     "official_source_available": "该基金基准无法复现"
-   }
+   },
+   "previous_solvable": {
+    "officially_solvable": false,
+    "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
+   },
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "嘉实基金产品页需内部 ID，按基金代码构造的 URL 全部返回 404，尚未定位到真实产品链接或文件下载地址，因此没有已确认的可执行获取路径。",
+   "solvable_semantics_fixed": true
   }
  ],
  "field_semantics": {
   "impact_on_reproduction": "该缺口对基准复现、历史时间线、收益评价或研究结论造成的实际影响",
   "official_source_available": "能否找到官方来源、具体来源是什么、该来源能证明什么、是否需要人工获取",
-  "officially_solvable": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐",
+  "officially_solvable": "根据目前已经确认的来源路径和证据，是否存在一条实际可执行、符合官方证据要求的补齐路径。true = 已确认存在可执行的官方获取或人工复核路径，即使成本高、需浏览器人工操作也判 true；false = 目前没有确认可执行的官方获取路径，或现有官方材料本身不含所需信息，不得仅凭理论可能性判 true。获取成本高不等于不可解决；自动化接口不可用不等于人工路径不可用；第三方转载不得作为官方可解决依据；标 true 不代表该缺口已解决或证据已升级。",
   "estimated_cost": "补齐所需的具体动作与成本量级",
   "priority_basis": "为何定在该优先级，须说明后果而非描述来源",
   "bias_risk": "补齐过程或历史时点可得性带来的偏差风险"
  },
  "field_fix_note": "阶段3B-6.2.3.4.3.0.1 修复：impact_on_reproduction 与 official_source_available 两条记录内容颠倒，已按真实语义重写",
- "gap_count": 14
+ "gap_count": 14,
+ "solvable_basis_types": {
+  "human_browser_path_confirmed": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
+  "no_confirmed_path": "目前没有确认可执行的官方获取路径",
+  "material_lacks_information": "现有官方材料本身不含所需信息",
+  "archived_file_manual_review": "已归档官方原始文件，人工逐页查看即为合规复核路径",
+  "aggregate_not_fully_confirmed": "多基金汇总缺口，尚未逐只确认全部存在官方解决路径"
+ },
+ "solvable_fix_note": "阶段3B-6.2.3.4.3.0.2：officially_solvable 重新定义为「是否存在实际可执行、符合官方证据要求的补齐路径」；获取成本高不等于不可解决，自动化接口不可用不等于人工路径不可用；标 true 不代表缺口已解决"
 }

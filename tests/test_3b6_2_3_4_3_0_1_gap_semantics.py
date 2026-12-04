@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "0b79f9f96e2eb44052e072670d4cf0c6f0988a9f"
+INPUT_HEAD = "8161bb3f0b5317d54d6c48e44c61938046e6488a"
 ALL_GAP_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
                "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
@@ -95,10 +95,11 @@ def test_4_solvable_consistent_with_source_and_cost(gp):
         src = g["official_source_available"]
         cost = g["estimated_cost"]
         if g["officially_solvable"] is True:
-            # 声明可解决的，来源必须指向可达官方渠道
-            assert any(k in src for k in
-                       ("可访问", "已有", "需继续检查", "理论上存在", "官网")), \
-                g["gap_id"]
+            # 声明可解决的，来源或可解决性依据必须指向可达官方渠道
+            basis = g.get("solvable_basis") or ""
+            assert any(k in src + basis for k in
+                       ("可访问", "已有", "需继续检查", "理论上存在",
+                        "官网", "页面", "已归档")), g["gap_id"]
             # 成本不得写成不可能
             assert "无法自动" not in cost or "人工" in cost, g["gap_id"]
         else:
@@ -215,8 +216,13 @@ def test_11_json_markdown_consistent(gp):
     dist = {}
     for g in gp["gaps"]:
         dist[g["priority"]] = dist.get(g["priority"], 0) + 1
-    for k, v in dist.items():
-        assert "**%d**" % v in md, k
+    # 逐条核对：每个 gap 在 Markdown 表格中带的优先级与 JSON 一致
+    for g in gp["gaps"]:
+        assert "| `%s` | %s | %s |" % (g["gap_id"],
+                                       g["fund_code"] or "全批",
+                                       g["priority"]) in md, g["gap_id"]
+    # 分布之和等于缺口总数
+    assert sum(dist.values()) == gp["gap_count"]
 
 
 def test_11b_field_semantics_declared(gp):
