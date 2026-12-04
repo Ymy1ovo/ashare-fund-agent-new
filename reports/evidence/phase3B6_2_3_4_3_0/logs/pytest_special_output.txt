@@ -1,44 +1,41 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_2_solvable.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_3_manual_path.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-8161bb3f0b5317d54d6c48e44c61938046e6488a
-=== START 2026-12-04T09:25:29.385666 ===
+9c6afa5742790fd59432ddcc57608e9004dfa047
+=== START 2026-12-04T10:58:05.239462 ===
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 24 items
+collecting ... collected 21 items
 
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_1_field_definition_accurate PASSED [  4%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_2_high_cost_not_auto_false PASSED [  8%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_3_manual_review_of_archived_is_executable PASSED [ 12%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_4_g006_true_but_all_pending PASSED [ 16%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_5_seven_funds_judged_individually PASSED [ 20%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_6_no_path_stays_false PASSED [ 25%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_7_true_only_with_recorded_human_path PASSED [ 29%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_7b_g108_site_down_no_path PASSED [ 33%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_8_g007_aggregate_semantics PASSED [ 37%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_9_p3_still_seven PASSED     [ 41%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_10_json_markdown_consistent PASSED [ 45%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_11_no_third_party_as_official_path PASSED [ 50%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_12_pending_not_written_as_done PASSED [ 54%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_13_raw_files_unchanged PASSED [ 58%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_14_versions_and_events_unchanged PASSED [ 62%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_15_db_tables_unchanged PASSED [ 66%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_16_matrix_and_history_unchanged PASSED [ 70%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_17_gates_closed PASSED      [ 75%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_18_top3_order_unchanged PASSED [ 79%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_19_p3_categories_in_priority_doc PASSED [ 83%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20_no_vacuous_assertion PASSED [ 87%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20b_no_empty_collection_pass PASSED [ 91%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20c_expected_sets_all_match PASSED [ 95%]
-tests/test_3b6_2_3_4_3_0_2_solvable.py::test_20d_previous_values_recorded PASSED [100%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_1_no_human_record_means_false PASSED [  4%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_2_weak_facts_do_not_justify_true PASSED [  9%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_3_each_four_has_specific_reason PASSED [ 14%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_4_no_fabricated_manual_records PASSED [ 19%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_5_g107_g111_independent PASSED [ 23%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_6_g110_g112_independent PASSED [ 28%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_7_other_judgements_unchanged PASSED [ 33%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_8_p3_still_seven PASSED  [ 38%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_9_p3_text_matches_actual PASSED [ 42%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_10_json_markdown_consistent PASSED [ 47%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_11_true_requirements_declared PASSED [ 52%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_12_raw_files_unchanged PASSED [ 57%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_13_versions_events_unchanged PASSED [ 61%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_14_matrix_unchanged PASSED [ 66%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_15_db_tables_unchanged PASSED [ 71%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_16_gates_closed PASSED   [ 76%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_17_top3_unchanged PASSED [ 80%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18_no_vacuous_assertion PASSED [ 85%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18b_no_empty_collection_pass PASSED [ 90%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18c_demoted_four_have_previous PASSED [ 95%]
+tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18d_no_keyword_only_pass PASSED [100%]
 
-============================= 24 passed in 16.65s =============================
+============================= 21 passed in 21.74s =============================
 
 === EXIT_CODE=0 ===
-=== END 2026-12-04T09:25:47.590403 ===
+=== END 2026-12-04T10:58:29.028934 ===

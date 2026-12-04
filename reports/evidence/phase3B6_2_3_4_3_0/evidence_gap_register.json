@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.3.0.2",
- "input_head": "8161bb3f0b5317d54d6c48e44c61938046e6488a",
- "generated_at": "2026-12-04T09:18:34",
+ "phase": "3B-6.2.3.4.3.0.3",
+ "input_head": "9c6afa5742790fd59432ddcc57608e9004dfa047",
+ "generated_at": "2026-12-04T10:52:21",
  "priority_definition": {
   "P0": "不解决就无法正确复现核心基准",
   "P1": "影响历史时间线和收益评价",
@@ -261,7 +261,7 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "华夏基金官网公告内容在 iframe 内动态加载，未找到可编程下载接口；文件客观存在，需人工在浏览器中逐个打开公告下载",
-   "officially_solvable": true,
+   "officially_solvable": false,
    "estimated_cost": "需人工在浏览器中逐个打开公告并下载，无法自动化，成本极高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
@@ -274,10 +274,21 @@
     "officially_solvable": false,
     "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
    },
-   "solvable_basis_type": "human_browser_path_confirmed",
-   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
-   "solvable_basis": "华夏基金官网产品与公告页面可正常访问，公告在 iframe 内动态加载导致无可编程下载接口；但公告在浏览器中可见可打开，人工逐个打开并下载是已确认的可执行路径，成本高。",
-   "solvable_semantics_fixed": true
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "已确认的事实仅为：华夏基金官网产品页可访问（https://www.chinaamc.com/fund/000051/index.shtml），公告内容在 iframe 内动态加载，无可编程下载接口。**尚无实际人工浏览器操作记录证明公告可在浏览器中打开并进入文件下载流程**。页面可访问不等于文件可下载，iframe 动态加载不等于公告必然可打开，故判 false。待人工实际验证入口可用后方可改判。",
+   "solvable_semantics_fixed": true,
+   "previous_solvable_4303": {
+    "officially_solvable": true,
+    "solvable_basis_type": "human_browser_path_confirmed",
+    "solvable_basis": "华夏基金官网产品与公告页面可正常访问，公告在 iframe 内动态加载导致无可编程下载接口；但公告在浏览器中可见可打开，人工逐个打开并下载是已确认的可执行路径，成本高。"
+   },
+   "missing_evidence": [
+    "人工实际打开公告并进入文件下载流程的操作记录",
+    "公告在浏览器中渲染后的可见性验证"
+   ],
+   "manual_path_verified": false,
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
   },
   {
    "gap_id": "G108",
@@ -345,7 +356,7 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "天弘基金产品页显示业绩比较基准，但法律文件接口未开放；文件客观存在，需人工在页面内下载",
-   "officially_solvable": true,
+   "officially_solvable": false,
    "estimated_cost": "需人工在页面内打开法律文件并下载，无法自动化，成本较高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
@@ -358,10 +369,21 @@
     "officially_solvable": false,
     "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
    },
-   "solvable_basis_type": "human_browser_path_confirmed",
-   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
-   "solvable_basis": "天弘基金产品页可正常访问并展示业绩比较基准，法律文件接口未开放导致无法自动化下载；但页面内可人工打开法律文件并下载，属已确认的可执行路径。",
-   "solvable_semantics_fixed": true
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "已确认的事实仅为：天弘基金产品页可访问（https://www.thfund.com.cn/fundinfo/000961），页面展示业绩比较基准，但法律文件接口未开放。**尚无实际记录证明产品页内的法律文件入口能够人工打开并下载**。产品页展示基准不等于法律文件入口可用，故判 false。待人工实际验证入口可用后方可改判。",
+   "solvable_semantics_fixed": true,
+   "previous_solvable_4303": {
+    "officially_solvable": true,
+    "solvable_basis_type": "human_browser_path_confirmed",
+    "solvable_basis": "天弘基金产品页可正常访问并展示业绩比较基准，法律文件接口未开放导致无法自动化下载；但页面内可人工打开法律文件并下载，属已确认的可执行路径。"
+   },
+   "missing_evidence": [
+    "产品页内法律文件入口的人工打开与下载验证",
+    "文件入口的具体位置与可点击性记录"
+   ],
+   "manual_path_verified": false,
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
   },
   {
    "gap_id": "G111",
@@ -373,7 +395,7 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "华夏基金官网公告内容在 iframe 内动态加载，未找到可编程下载接口；文件客观存在，需人工在浏览器中逐个打开公告下载",
-   "officially_solvable": true,
+   "officially_solvable": false,
    "estimated_cost": "需人工在浏览器中逐个打开公告并下载，无法自动化，成本极高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
@@ -386,10 +408,21 @@
     "officially_solvable": false,
     "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
    },
-   "solvable_basis_type": "human_browser_path_confirmed",
-   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
-   "solvable_basis": "与 000051 同站同结构，官网公告页可访问，iframe 内公告在浏览器中可见可打开；人工逐个下载为已确认的可执行路径，成本高。",
-   "solvable_semantics_fixed": true
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "已确认的事实仅为：与 000051 同属华夏基金、站点结构相同，未定位到可下载接口。**不得因同一管理人就直接沿用 000051 的结论**；本基金同样没有实际人工浏览器操作记录。故独立判定为 false，待单独人工验证入口后方可改判。",
+   "solvable_semantics_fixed": true,
+   "previous_solvable_4303": {
+    "officially_solvable": true,
+    "solvable_basis_type": "human_browser_path_confirmed",
+    "solvable_basis": "与 000051 同站同结构，官网公告页可访问，iframe 内公告在浏览器中可见可打开；人工逐个下载为已确认的可执行路径，成本高。"
+   },
+   "missing_evidence": [
+    "本基金独立的公告入口人工验证记录",
+    "本基金公告在浏览器中可打开的操作证据"
+   ],
+   "manual_path_verified": false,
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
   },
   {
    "gap_id": "G112",
@@ -401,7 +434,7 @@
    "priority_basis": "管理人官网为动态渲染或未开放可编程接口，在不使用第三方转载的前提下无法自动化获取；强行推进只会降低证据标准。",
    "impact_on_reproduction": "未取得任何官方文件，该基金基准无法复现，也无法纳入统一基准比较。",
    "official_source_available": "天弘基金产品页显示业绩比较基准，但法律文件接口未开放；文件客观存在，需人工在页面内下载",
-   "officially_solvable": true,
+   "officially_solvable": false,
    "estimated_cost": "需人工在页面内打开法律文件并下载，无法自动化，成本较高",
    "bias_risk": "场外基金官方文件长期可追溯，幸存者偏差风险低；检索失败不等于官方不存在",
    "field_semantics_fixed": true,
@@ -414,10 +447,21 @@
     "officially_solvable": false,
     "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
    },
-   "solvable_basis_type": "human_browser_path_confirmed",
-   "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
-   "solvable_basis": "天弘基金产品页可访问并展示业绩比较基准，法律文件接口未开放；页面内人工打开法律文件并下载属已确认的可执行路径。",
-   "solvable_semantics_fixed": true
+   "solvable_basis_type": "no_confirmed_path",
+   "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
+   "solvable_basis": "已确认的事实仅为：与 000961 同属天弘基金、法律文件接口未开放。**不得因同一管理人就直接沿用 000961 的结论**；本基金同样没有实际记录证明产品页内法律文件入口可人工打开并下载。故独立判定为 false，待单独人工验证入口后方可改判。",
+   "solvable_semantics_fixed": true,
+   "previous_solvable_4303": {
+    "officially_solvable": true,
+    "solvable_basis_type": "human_browser_path_confirmed",
+    "solvable_basis": "天弘基金产品页可访问并展示业绩比较基准，法律文件接口未开放；页面内人工打开法律文件并下载属已确认的可执行路径。"
+   },
+   "missing_evidence": [
+    "本基金独立的页面内文件入口人工验证记录",
+    "本基金法律文件的下载可行性证据"
+   ],
+   "manual_path_verified": false,
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
   },
   {
    "gap_id": "G113",
@@ -465,5 +509,19 @@
   "archived_file_manual_review": "已归档官方原始文件，人工逐页查看即为合规复核路径",
   "aggregate_not_fully_confirmed": "多基金汇总缺口，尚未逐只确认全部存在官方解决路径"
  },
- "solvable_fix_note": "阶段3B-6.2.3.4.3.0.2：officially_solvable 重新定义为「是否存在实际可执行、符合官方证据要求的补齐路径」；获取成本高不等于不可解决，自动化接口不可用不等于人工路径不可用；标 true 不代表缺口已解决"
+ "solvable_fix_note": "阶段3B-6.2.3.4.3.0.2：officially_solvable 重新定义为「是否存在实际可执行、符合官方证据要求的补齐路径」；获取成本高不等于不可解决，自动化接口不可用不等于人工路径不可用；标 true 不代表缺口已解决",
+ "human_path_true_requirements": [
+  "官方页面实际可访问",
+  "人工操作能够看到并打开对应公告或法律文件入口",
+  "对应入口确实可以进入文件或下载流程",
+  "证据来自基金管理人官方渠道，而非第三方转载"
+ ],
+ "insufficient_evidence_for_true": [
+  "官网首页或产品页能访问",
+  "页面展示了业绩比较基准",
+  "页面使用 iframe",
+  "自动化接口没有开放",
+  "理论上用户可以手动操作"
+ ],
+ "manual_path_fix_note": "阶段3B-6.2.3.4.3.0.3：true 必须有人工操作路径证据。经全库扫描，G107/G110/G111/G112 均无实际人工浏览器操作记录，仅确认页面可访问与技术障碍，不足判定 true，一律改判 false。不存在编造的人工路径记录。"
 }

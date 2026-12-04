@@ -23,13 +23,15 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "8161bb3f0b5317d54d6c48e44c61938046e6488a"
+INPUT_HEAD = "9c6afa5742790fd59432ddcc57608e9004dfa047"
 ALL_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
            "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
 # 本轮期望值（逐只按已记录来源路径判定，非机械翻转）
-EXPECT_TRUE = {"G001", "G004", "G006", "G107", "G110", "G111", "G112"}
-EXPECT_FALSE = {"G002", "G003", "G005", "G007", "G108", "G109", "G113"}
+# 3B-6.2.3.4.3.0.3 收紧后：G107/G110/G111/G112 因无人工路径证据改判 false
+EXPECT_TRUE = {"G001", "G004", "G006"}
+EXPECT_FALSE = {"G002", "G003", "G005", "G007", "G107", "G108",
+                "G109", "G110", "G111", "G112", "G113"}
 
 
 @pytest.fixture(scope="module")
@@ -75,10 +77,10 @@ def test_2_high_cost_not_auto_false(gp):
         cost = g["estimated_cost"]
         if any(k in cost for k in ("极高", "成本高", "无法自动化", "需人工")):
             high_cost_true.append(g["gap_id"])
-            # 必须明确承认成本高
             assert g.get("solvable_basis")
-    assert len(high_cost_true) >= 3, high_cost_true
-    assert "G107" in high_cost_true  # 成本极高但 true
+    # 仍存在"高成本但可解决"的记录，证明成本高不等于 false
+    assert len(high_cost_true) >= 1, high_cost_true
+    assert "G006" in high_cost_true
 
 
 # ---------------------------------------------------------------- 3-4 G006
@@ -122,12 +124,14 @@ def test_5_seven_funds_judged_individually(gp):
     p3 = [g for g in gp["gaps"] if g["priority"] == "P3"]
     assert len(p3) == 7
     vals = {g["gap_id"]: g["officially_solvable"] for g in p3}
-    # 必须同时存在 true 和 false（证明不是机械统一）
-    assert any(v is True for v in vals.values())
-    assert any(v is False for v in vals.values())
+    # P3 内本轮全部为 false（无人工路径证据）
+    assert all(v is False for v in vals.values())
+    # 但全局必须同时存在 true 和 false（证明不是机械统一翻转）
+    allv = [g["officially_solvable"] for g in gp["gaps"]]
+    assert any(allv) and not all(allv)
     expected = {
-        "G107": True, "G108": False, "G109": False, "G110": True,
-        "G111": True, "G112": True, "G113": False,
+        "G107": False, "G108": False, "G109": False, "G110": False,
+        "G111": False, "G112": False, "G113": False,
     }
     for gid, want in expected.items():
         assert vals[gid] is want, gid
@@ -148,29 +152,24 @@ def test_6_no_path_stays_false(gp):
         assert "绝对不可能" not in basis
 
 
-def test_7_true_only_with_recorded_human_path(gp):
-    """7. G107/G110/G111/G112 只有在已有记录支持人工路径时才标 true。"""
+def test_7_no_human_record_means_false(gp):
+    """7. G107/G110/G111/G112 无人工路径记录时必须为 false。"""
     attempts = json.loads(
         (EVID / "source_attempt_summary.json").read_text(encoding="utf-8"))
     by = {f["fund_code"]: f for f in attempts["funds"]}
-    # 这四只的 amc_official 尝试必须存在且记录了具体受阻原因
     checks = {"G107": "000051", "G110": "000961",
               "G111": "001052", "G112": "001548"}
     for gid, code in checks.items():
         g = _g(gp, gid)
-        assert g["officially_solvable"] is True, gid
-        assert g["solvable_basis_type"] == "human_browser_path_confirmed"
         rec = by[code]
         amc = [a for a in rec["attempts"] if a["channel"] == "amc_official"]
-        assert amc, code
-        # 来源记录必须给出具体原因（页面可见/接口未开放/iframe）
-        reason = amc[0].get("failure_reason", "")
-        assert reason, code
-        assert any(k in reason for k in
-                   ("iframe", "接口未开放", "无可编程下载接口", "同结构")), \
-            (code, reason)
-        # 判定依据必须提到"人工"
-        assert "人工" in g["solvable_basis"], gid
+        # 来源记录里没有任何人工验证成功的标记
+        assert not any(a.get("manual_path_verified") is True
+                       for a in rec["attempts"]), code
+        assert g["officially_solvable"] is False, gid
+        assert g["solvable_basis_type"] == "no_confirmed_path", gid
+        assert g.get("manual_path_verified") is False, gid
+        assert amc and amc[0].get("portal"), code
 
 
 def test_7b_g108_site_down_no_path(gp):
@@ -374,7 +373,7 @@ def test_20b_no_empty_collection_pass(gp):
     assert gp["input_head"] == INPUT_HEAD
     t = [g for g in gp["gaps"] if g["officially_solvable"]]
     f = [g for g in gp["gaps"] if not g["officially_solvable"]]
-    assert len(t) == 7 and len(f) == 7
+    assert len(t) == 3 and len(f) == 11
     for g in gp["gaps"]:
         assert g.get("solvable_basis_type") in gp["solvable_basis_types"]
         assert len(g.get("solvable_basis") or "") >= 20
@@ -399,8 +398,17 @@ def test_20d_previous_values_recorded(gp):
         pv = g.get("previous_solvable") or {}
         assert "officially_solvable" in pv, g["gap_id"]
         assert g["solvable_semantics_fixed"] is True
-    # 本轮实际发生变化的记录必须前后不同
-    changed = [g["gap_id"] for g in gp["gaps"]
-               if g["previous_solvable"]["officially_solvable"]
-               != g["officially_solvable"]]
-    assert sorted(changed) == ["G006", "G107", "G110", "G111", "G112"], changed
+    # 4302 轮曾把 G006/G107/G110/G111/G112 由 false 改为 true。
+    # 其中 G107/G110/G111/G112 已在 4303 轮因缺少人工路径证据再次改回 false，
+    # 因此这里只校验"留痕存在且可追溯"，不要求前后必然不同。
+    was_promoted = [g["gap_id"] for g in gp["gaps"]
+                    if g["previous_solvable"]["officially_solvable"] is False]
+    assert set(["G006", "G107", "G110", "G111", "G112"]).issubset(
+        set(was_promoted)), was_promoted
+    # G006 仍为 true，前后确实不同
+    g6 = _g(gp, "G006")
+    assert g6["previous_solvable"]["officially_solvable"] is False
+    assert g6["officially_solvable"] is True
+    # 四条已有 4303 轮的二级留痕
+    for gid in ("G107", "G110", "G111", "G112"):
+        assert _g(gp, gid).get("previous_solvable_4303"), gid
