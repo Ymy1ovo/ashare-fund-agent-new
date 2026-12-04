@@ -25,7 +25,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
+INPUT_HEAD = "08116f2e9bd93048e411d2c7cf1b3df5bc2e8314"
 LOG_NAMES = ["pytest_special_output.txt", "pytest_related_output.txt",
              "pytest_full_output.txt"]
 P3_IDS = ["G107", "G108", "G109", "G110", "G111", "G112", "G113"]
@@ -147,7 +147,8 @@ def test_3_g001_consistent_with_path_evidence(gp, at):
     # 3B-6.2.3.4.3.0.5：2 份文件均非目标类型 -> false
     assert g["officially_solvable"] is False
     assert g.get("manual_path_verified") is False
-    assert g.get("manual_review_path_available") is True
+    # 4306 起：目标证据（完整合同/招募书）未取得 -> 无可复核目标
+    assert g.get("manual_review_path_available") is False
     assert g["manual_review_completed"] is False
     assert g.get("path_evidence")
     assert "不是目标文件类型" in g["path_evidence"]
@@ -398,4 +399,4 @@ def test_15b_no_empty_collection_pass(gp):
 
 def test_15c_baseline_head_recorded(gp):
     assert gp["input_head"] == INPUT_HEAD
-    assert gp["phase"].endswith("4.3.0.5")
+    assert gp["phase"].endswith("4.3.0.6")

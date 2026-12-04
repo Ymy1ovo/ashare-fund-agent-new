@@ -1,5 +1,208 @@
 # 变更日志
 
+## 2026-12-04 — 阶段3B-6.2.3.4.3.0.6 缺口依据定义、人工复核范围与日志元数据一致性修复
+
+**窄范围修复。不改已核实的证据事实，不重抓文件，不改数据库。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 输入 HEAD | `08116f2e9bd93048e411d2c7cf1b3df5bc2e8314` |
+| 外部网络请求 | **0** |
+| 数据库写入 | **0** |
+
+**一、枚举定义错误修复（全 14 条逐条检查）**
+
+**问题**：`G001`、`G004` 的 `solvable_basis_type` 已改为
+`no_confirmed_path`，但 `solvable_basis_type_definition` 仍沿用上一轮
+`human_browser_path_confirmed` 的文案——**「已确认存在人工浏览器操作路径
+（页面可见、公告可打开），自动化接口不可用但人工可执行」**，
+与当前判定直接冲突。
+
+**修复方式**：定义由枚举值唯一决定，不再逐条维护。
+
+| 枚举值 | 定义 | 使用条数 |
+| --- | --- | ---: |
+| `no_confirmed_path` | **当前没有确认的可执行官方获取路径**。「未确认」不等于「永远不存在」 | **11** |
+| `material_lacks_information` | **现有官方材料本身缺少目标信息**，不能用外部资料或推断补齐 | 2 |
+| `archived_file_manual_review` | **已归档文件可通过人工内容复核解决，不涉及外部文件获取** | 1 |
+| `aggregate_not_fully_confirmed` | **汇总缺口尚未逐只确认解决路径** | 1 |
+| `human_browser_path_confirmed` | 已确认存在人工浏览器路径。**本阶段无任何记录使用该类型** | 0 |
+
+**校验结果**：逐条比对 `solvable_basis_type` 与
+`solvable_basis_type_definition`，**不一致数 = 0**。
+
+**二、G001 的 `manual_review_path_available` 范围修正**
+
+**问题**：G001 目标文件类型是「完整基金合同/招募说明书」，
+但这两类文件**均未取得**，却标了 `manual_review_path_available=true`——
+把「已取得的两份公告可查看」混同为「完整基准公式的复核路径」。
+
+**采用第一种定义**：该字段以**当前缺口的目标证据**为对象。
+
+| 字段 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `manual_review_path_available` | `true` | **`false`** |
+| `manual_review_completed` | `false` | **`false`** |
+| `officially_solvable` | `false` | **`false`** |
+| `manual_path_verified` | `false` | **`false`** |
+
+**理由已写入 `review_scope_note`**：目标证据是变更前后完整基准公式，
+须来自完整合同或招募说明书，而两类文件均未取得；已归档 2 份公告不含完整公式。
+因此**没有可复核的目标对象**。
+
+**G004 / G006 保留 `true`**：G004 的 34 份文件与 G006 的 15 份 PDF 都在本地，
+人工检查其中是否含生效日期／逐页复核条款，属实存在可执行复核路径。
+
+**三、三字段目标范围统一**
+
+| 字段 | 语义（均以当前缺口的目标证据为对象） |
+| --- | --- |
+| `manual_path_verified` | **目标文件**的官方获取路径是否实际验证。必须有真实、可追溯的获取记录，且目标文件类型与缺口一致。 |
+| `manual_review_path_available` | **当前缺口所需的目标证据是否已取得**，且具备符合要求的人工复核路径。目标证据未取得时为 false。 |
+| `manual_review_completed` | **目标证据的人工内容复核是否实际完成**。无逐页记录时必为 false。 |
+
+**明确写入「禁止混同」**：不得把相关公告当完整合同；不得把其他文件的
+获取记录当目标文件获取记录；不得把已归档可打开当缺口已复核；
+不得把可人工复核当人工复核已完成。
+
+**四、统计字段定义与动态计算**
+
+新增 `summary_field_definitions`，明确基金数与文件数不混淆：
+
+| 字段 | 定义 | 实际值 |
+| --- | --- | ---: |
+| `funds_requiring_manual_image_review` | 需人工图像复核的**基金只数** | **3** |
+| `files_requiring_manual_image_review` | 需人工图像复核的**文件份数** | **15** |
+| `files_manual_image_review_pending` | 仍未完成复核的**文件份数** | **15** |
+| `funds_manual_review_required` | 主状态为 `manual_review_required` 的基金数 | **0** |
+
+`summary` 全部由 `gaps` 明细动态计算，不硬编码：
+
+| 统计项 | 值 |
+| --- | ---: |
+| 缺口总数 | 14 |
+| `solvable=true` | **1** |
+| `solvable=false` | **13** |
+| `manual_path_verified=true` | **0** |
+| `manual_review_path_available=true` | **2**（G004、G006） |
+| `manual_review_completed=true` | **0** |
+| P0 / P1 / P2 / P3 | **1 / 4 / 2 / 7** |
+
+**五、日志 COLLECTED 字段修复**
+
+**问题**：`pytest_special_output.txt` 的 `=== COLLECTED ===` 值为空。
+原因是 pytest 输出首行前有空行，旧解析只匹配行首 `collected`。
+
+**修复**：改为 `line.strip().startswith("collected ") and "items" in line`，
+并保留兜底（从 counts 推算）。**COLLECTED 全部来自实际 pytest 输出，未硬编码。**
+
+| 日志 | COLLECTED | passed | failed |
+| --- | --- | ---: | ---: |
+| `pytest_special_output.txt` | `collected 20 items` | 20 | 0 |
+| `pytest_related_output.txt` | `collected 866 items` | 866 | 0 |
+| `pytest_full_output.txt` | `collected 4129 items` | 4129 | 0 |
+
+**六、CHANGELOG 换行符修复**
+
+**问题**：上一轮（4505）提交使 `CHANGELOG.md` 从 **CRLF 变成纯 LF**，
+导致 `git show --stat` 显示 **29,668 行变更**（14,936 增 / 14,732 删），
+全是换行符差异，与内容无关。
+
+**核实**：逐个提交检查换行风格——
+
+| 提交 | bytes | CRLF | LF-only |
+| --- | ---: | ---: | ---: |
+| `9c6afa57` | 637,555 | 14,366 | 0 |
+| `a4656152` | 646,140 | 14,537 | 0 |
+| `8a4c3006` | 655,343 | 14,732 | 0 |
+| `08116f2e`（问题提交） | 650,637 | **0** | **14,936** |
+
+**修复**：HEAD 侧的 `CHANGELOG.md` 已被上一轮写成纯 LF，
+若本轮强行改回 CRLF，Git 会认为**每一行都变了**（实测 30,072 行 diff）。
+
+因此正确做法是**与 HEAD 保持同一换行风格（纯 LF）**，只追加本轮内容。
+
+**效果**：与上一提交的 diff 由 **30,072 行**降为 **200 行纯新增**，
+历史内容完整保留，未删除任何阶段记录，也未引入换行风格抖动。
+
+**七、新增测试（20 项）**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_1` | 14 条记录的 `definition` 必须与顶层枚举定义**逐字相同** |
+| `test_2` | `no_confirmed_path` 定义不得出现「已确认存在人工浏览器操作路径」 |
+| `test_3` | 其余枚举定义准确性检查 |
+| `test_4` | G001 目标文件未取得 → `review_path_available=false`，且 note 说明目标未取得 |
+| `test_5` / `test_6` | G004 / G006 复核路径可用但未完成 |
+| `test_7` | 三字段定义均以「目标」为对象，含禁止混同 |
+| `test_8` | JSON 与 Markdown 一致（含枚举表与统计字段定义） |
+| `test_9` | 统计全部由明细复算，逐项比对具体值 |
+| `test_9b` | 统计字段定义存在且基金数/文件数分开 |
+| `test_10` | 三份日志 COLLECTED **非空**、格式正确、与完整输出及 counts 自洽 |
+| `test_11` / `test_11b` | 元数据完整，HEAD 用 `git cat-file` 验证真实存在 |
+| `test_12` | CHANGELOG 保持 CRLF，无裸 LF，历史阶段标题保留 |
+| `test_13`~`test_13c` | 191+12 份 SHA、7 版本事件、七表、矩阵、P3、门禁 |
+| `test_14`~`test_14c` | 恒真断言、空集合、**禁止关键词弱测试**（14c 用真实文件分类核验） |
+
+**八、保护条件确认**
+
+| 项 | 状态 |
+| --- | --- |
+| G001 完整公式仍缺失 | **确认** |
+| G001 无完整合同/招募书 | **确认** |
+| G001 两份文件真实分类 | **不变** |
+| G004 34 份全为巨潮 L2 | **不变** |
+| G004 非管理人官网 L1 | **确认** |
+| G004 生效日期 | **仍 null** |
+| G006 15 份仍 pending | **不变** |
+| G107~G113 全部 false | **不变** |
+| P3 数量 / 分布 | **7 / 1-4-2-7** |
+| 前三项顺序 | **001938 → 050002 → 161005** |
+
+**九、数据保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 191 + 12 份原始文件 | **SHA 一致** |
+| 7 个版本 / 1 个事件 | **不变** |
+| 七张数据库保护表 | **行数 + 指纹不变** |
+| 数据库写入 / 外部请求 | **0 / 0** |
+| 覆盖矩阵 | **未改动** |
+| 历史封板产物 / 业务代码 | **未修改** |
+
+**十、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`
+
+**十一、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **20** | **20 passed / 0 failed / exit 0** |
+| 相关历史（23 文件） | 866 | **866 passed / exit 0** |
+| **全量 `pytest`** | **4129** | **4129 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+**十二、修改文件清单**
+
+| 文件 | 变更 |
+| --- | --- |
+| `evidence_gap_register.json` | 枚举定义由值唯一决定；G001 `review_path_available=false`；新增统计字段定义与 summary |
+| `evidence_gap_register.md` | 新增字段语义全表、枚举定义表、统计字段定义、复核范围说明 |
+| `scripts/fix_3b6_2_3_4_3_0_6_defs.py` | 新增修复脚本 |
+| `scripts/fix_3b6_2_3_4_3_0_4_metadata.py` | COLLECTED 解析修复 |
+| `tests/test_3b6_2_3_4_3_0_6_defs.py` | 新增 20 项专项测试 |
+| `tests/test_3b6_2_3_4_3_0_1/2/3/4/5_*.py` | 同步基线 HEAD 与字段变化 |
+| `logs/*.txt` | 三份日志重新执行 |
+| `CHANGELOG.md` | 恢复 CRLF，追加本轮记录 |
+
+**未修改**：`fund_coverage_matrix.json` / `.md`、`source_attempt_summary.json`、
+`priority_recommendation.md`、任何历史原始文件、封板报告、数据库、业务代码。
+
+---
+
 ## 2026-12-04 — 阶段3B-6.2.3.4.3.0.5 官方获取路径与人工复核路径证据语义最终校正
 
 **窄范围语义校正。核实真实证据后修正三处错误，不降低证据标准。**

@@ -27,7 +27,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
+INPUT_HEAD = "08116f2e9bd93048e411d2c7cf1b3df5bc2e8314"
 P3_IDS = ["G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 LOG_NAMES = ["pytest_special_output.txt", "pytest_related_output.txt",
              "pytest_full_output.txt"]
@@ -389,8 +389,8 @@ def test_17b_no_empty_collection_pass(gp):
     t = [g for g in gp["gaps"] if g["officially_solvable"]]
     assert len(t) == 1, [g["gap_id"] for g in t]
     assert t[0]["gap_id"] == "G006"
-    # 三字段定义必须完整
-    assert len(gp["path_field_definitions"]) == 4
+    # 三字段定义必须完整（4306 起含 三者关系/禁止混同）
+    assert len(gp["path_field_definitions"]) >= 4
 
 
 def test_17c_no_keyword_only_check(gp, mf410):

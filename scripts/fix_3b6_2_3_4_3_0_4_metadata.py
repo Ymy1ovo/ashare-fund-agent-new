@@ -394,11 +394,19 @@ def run_and_log(args, out_name, labels):
                     summary_line):
                 counts[k.rstrip("s")] = int(n)
             break
+    # COLLECTED 必须来自实际输出；pytest 会在首行前可能有空行
     collected = ""
     for line in p.stdout.splitlines():
-        if line.startswith("collected "):
-            collected = line.strip()
+        st = line.strip()
+        if st.startswith("collected ") and "items" in st:
+            collected = st
             break
+    if not collected:
+        # 兜底：从最后统计行推算 collected = passed+failed+skipped+error
+        total = (counts.get("passed", 0) + counts.get("failed", 0)
+                 + counts.get("skipped", 0) + counts.get("error", 0))
+        if total:
+            collected = "collected %d items (derived from counts)" % total
 
     lines = [
         "=== COMMAND ===", cmd,

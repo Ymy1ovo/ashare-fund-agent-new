@@ -27,7 +27,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
+INPUT_HEAD = "08116f2e9bd93048e411d2c7cf1b3df5bc2e8314"
 
 # 本轮四条：均无实际人工路径记录 -> false
 FOUR = {"G107": "000051", "G110": "000961",

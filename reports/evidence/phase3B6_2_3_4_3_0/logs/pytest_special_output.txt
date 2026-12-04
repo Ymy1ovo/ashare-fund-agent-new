@@ -1,56 +1,37 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_5_path_semantics.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_6_defs.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-8a4c3006493f332f77db70fb821fceb80304d758
+08116f2e9bd93048e411d2c7cf1b3df5bc2e8314
 === HEAD_SHORT ===
-8a4c3006493f
+08116f2e9bd9
 === START ===
-2026-12-04T15:43:50.958023
+2026-12-04T16:57:24.577621
 === END ===
-2026-12-04T15:44:27.811938
+2026-12-04T16:57:47.953444
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 19 passed in 35.08s =============================
+============================= 20 passed in 21.74s =============================
 === COLLECTED ===
-
+collected 20 items
 === COUNTS ===
-  passed  = 19
+  passed  = 20
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_3_0_5_path_semantics.py
+  tests/test_3b6_2_3_4_3_0_6_defs.py
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
-platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
-cachedir: .pytest_cache
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 19 items
+collected 20 items
 
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_1_g001_two_notices_insufficient PASSED [  5%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_2_g001_file_class_matches_manifest PASSED [ 10%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_3_g001_true_requires_target_entry_evidence PASSED [ 15%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_4_g004_source_matches_manifest PASSED [ 21%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_5_cninfo_not_described_as_manager_site PASSED [ 26%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_6_g004_path_verified_needs_real_record PASSED [ 31%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_7_g004_solvable_and_path_independent PASSED [ 36%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_8_g004_effective_date_null PASSED [ 42%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_9_g006_field_combination PASSED [ 47%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_10_g006_path_not_auto_true PASSED [ 52%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_11_fifteen_still_pending PASSED [ 57%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_12_json_markdown_consistent PASSED [ 63%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_13_p3_and_distribution_unchanged PASSED [ 68%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_14_raw_versions_db_unchanged PASSED [ 73%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_15_gates_closed PASSED [ 78%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_16_logs_metadata_complete PASSED [ 84%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_17_no_vacuous_assertion PASSED [ 89%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_17b_no_empty_collection_pass PASSED [ 94%]
-tests/test_3b6_2_3_4_3_0_5_path_semantics.py::test_17c_no_keyword_only_check PASSED [100%]
+tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [100%]
 
-============================= 19 passed in 35.08s =============================
+============================= 20 passed in 21.74s =============================
