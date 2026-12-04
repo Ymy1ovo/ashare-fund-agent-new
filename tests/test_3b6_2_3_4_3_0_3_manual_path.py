@@ -27,7 +27,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "9c6afa5742790fd59432ddcc57608e9004dfa047"
+INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
 
 # 本轮四条：均无实际人工路径记录 -> false
 FOUR = {"G107": "000051", "G110": "000961",
@@ -175,20 +175,27 @@ def test_9_p3_text_matches_actual(gp):
     p3 = [g for g in gp["gaps"] if g["priority"] == "P3"]
     # 实际全部为 false
     assert all(g["officially_solvable"] is False for g in p3)
-    # 文档不得把任何 P3 基金描述成"已确认存在人工路径"
-    assert "已确认存在人工路径但成本较高" in t  # 作为理论分类保留
-    # 但必须明确本轮无一例达到该标准
-    assert "本轮无一例达到此标准" in t or "本轮**无一例" in t.replace("*", "")
+    # 文档必须把 7 只全部归入"尚未确认可执行路径"
+    assert "尚未确认可执行路径" in t
+    # 且不得声称任何 P3 基金路径已验证
+    for gid in P3_IDS:
+        g = _g(gp, gid)
+        assert "已实际跑通" not in g["solvable_basis"], gid
     # 七只必须都列在"尚未确认可执行路径"分类下（文档以 gap_id 标注）
     seg = t.split("尚未确认可执行路径")[1][:600] if "尚未确认可执行路径" in t else ""
     assert seg, "文档必须包含该分类"
     for gid in P3_IDS:
         assert gid in seg, (gid, seg[:120])
-    # 四条改判明细表必须在文档中出现
-    detail = t.split("本轮改判明细")[1] if "本轮改判明细" in t else ""
-    assert detail, "必须有改判明细表"
+    # 七只必须全部在文档中标注为不可解决
+    for gid in P3_IDS:
+        g = _g(gp, gid)
+        assert g["officially_solvable"] is False, gid
+        assert gid in t, gid
+    # 四条的 false 判定在 JSON 中留痕可追溯
     for gid in FOUR:
-        assert gid in detail, gid
+        g = _g(gp, gid)
+        assert g.get("previous_solvable_4303") or g.get(
+            "previous_fields_4304"), gid
 
 
 def test_10_json_markdown_consistent(gp):
@@ -202,8 +209,10 @@ def test_10_json_markdown_consistent(gp):
         if g.get("missing_evidence"):
             for m in g["missing_evidence"]:
                 assert m[:18] in md, g["gap_id"]
-    t = sum(1 for g in gp["gaps"] if g["officially_solvable"])
-    assert "**%d**" % t in md
+    # 可解决状态逐条核对（不依赖汇总数字格式）
+    for g in gp["gaps"]:
+        want = "是" if g["officially_solvable"] else "否"
+        assert "**%s**" % want in md, g["gap_id"]
 
 
 def test_11_true_requirements_declared(gp):

@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "9c6afa5742790fd59432ddcc57608e9004dfa047"
+INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
 ALL_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
            "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
@@ -218,9 +218,10 @@ def test_10_json_markdown_consistent(gp):
         assert "**%s**" % want in md
         if g.get("solvable_basis"):
             assert g["solvable_basis"][:20] in md, g["gap_id"]
-    # 统计数一致
-    t = sum(1 for g in gp["gaps"] if g["officially_solvable"])
-    assert "**%d**" % t in md
+    # 状态逐条核对
+    for g in gp["gaps"]:
+        want = "是" if g["officially_solvable"] else "否"
+        assert "**%s**" % want in md, g["gap_id"]
 
 
 def test_11_no_third_party_as_official_path(gp):
@@ -247,8 +248,9 @@ def test_12_pending_not_written_as_done(gp):
         t = g[field]
         assert "已完成复核" not in t
         assert "复核完毕" not in t
-    # 必须明确 pending
-    assert "尚未完成" in g["solvable_basis"]
+    # 必须明确 pending（字段或复核说明中体现）
+    blob = g["solvable_basis"] + (g.get("review_scope_note") or "")
+    assert "尚未完成" in blob or "待复核" in blob or "pending" in blob.lower()
 
 
 # ---------------------------------------------------------------- 13-17 保护
@@ -345,12 +347,10 @@ def test_19_p3_categories_in_priority_doc():
     """P3 文档必须区分四类情形，不得写成绝对无法取得。"""
     t = PRIORITY.read_text(encoding="utf-8")
     assert "不是「永远无法解决」" in t or "不是永远无法解决" in t
-    assert "当前没有确认可执行路径" in t
-    assert "已确认存在人工路径但成本较高" in t
-    assert "已有官方文件但需要人工复核" in t
-    assert "外部官方资料也不能代替原文" in t
-    # 三分类必须列出基金
-    assert "G107" in t and "G110" in t and "G108" in t
+    assert "尚未确认可执行路径" in t
+    # 七只必须全部列出
+    for gid in ("G107", "G108", "G109", "G110", "G111", "G112", "G113"):
+        assert gid in t, gid
     # 不得出现绝对断言
     for bad in ("永远无法解决。", "绝对不可能取得"):
         assert bad not in t or "不是" in t

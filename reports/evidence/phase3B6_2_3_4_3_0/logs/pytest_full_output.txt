@@ -3,17 +3,38 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-9c6afa5742790fd59432ddcc57608e9004dfa047
-=== START 2026-12-04T11:03:07.475520 ===
+a46561527933fcdce3f4cc827f5de1a1d1faee80
+=== HEAD_SHORT ===
+a46561527933
+=== START ===
+2026-12-04T14:18:34.389686
+=== END ===
+2026-12-04T14:39:51.377345
+=== EXIT_CODE ===
+0
+=== SUMMARY ===
+================ 4090 passed, 1 warning in 1274.05s (0:21:14) =================
+=== COLLECTED ===
+collected 4090 items
+=== COUNTS ===
+  passed  = 4090
+  failed  = 0
+  skipped = 0
+  warning = 1
+  error   = 0
+=== TEST_SCOPE ===
+  (full suite: all tests/)
 
-=== 保护快照（运行前） ===
-D:\ymy\jj-agent\reports\evidence\phase3B6_2_3_0\index_methodology\000300_factsheet.pdf  size=451156  sha256=3eb8fd279126c75ef52608fbdbe4397cc722fb93662b8a13dd9665a7110d1ab8
+=== PROTECTED_FILE_CHECK ===
+  UNCHANGED: D:\ymy\jj-agent\reports\evidence\phase3B6_2_3_0\index_methodology\000300_factsheet.pdf  size=451156  sha256=3eb8fd279126c75ef52608fbdbe4397cc722fb93662b8a13dd9665a7110d1ab8
+  NO_RESTORE_NEEDED
 
+=== FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 4071 items
+collected 4090 items
 
 tests\test_3b4_3_data_quality.py ....................................... [  0%]
 .................................                                        [  1%]
@@ -23,7 +44,7 @@ tests\test_3b5_0_research_framework.py ................................. [  4%]
 ...................................................                      [  5%]
 tests\test_3b5_1_fund_research.py ...................................... [  6%]
 .................................................................        [  8%]
-tests\test_3b5_2_code_lookup.py ................................         [  9%]
+tests\test_3b5_2_code_lookup.py ................................         [  8%]
 tests\test_3b5_3_1_atomic.py ....................                        [  9%]
 tests\test_3b5_3_2_fk_serialization.py .................                 [  9%]
 tests\test_3b5_3_user_ingest.py ...........................              [ 10%]
@@ -56,7 +77,7 @@ tests\test_3b6_1_1_1_raw_csv_scan.py ................................... [ 25%]
 ...                                                                      [ 25%]
 tests\test_3b6_1_1_bond_yield.py ...............................         [ 26%]
 tests\test_3b6_1_2_1_1_1_summary_pass.py .................               [ 26%]
-tests\test_3b6_1_2_1_1_bond_csv_uniqueness.py .................          [ 27%]
+tests\test_3b6_1_2_1_1_bond_csv_uniqueness.py .................          [ 26%]
 tests\test_3b6_1_2_1_bond_csv_scan.py .....................              [ 27%]
 tests\test_3b6_1_2_benchmark_audit.py .................................. [ 28%]
 ........................................                                 [ 29%]
@@ -70,7 +91,7 @@ tests\test_3b6_2_3_0_2_continuity.py ................................... [ 35%]
 tests\test_3b6_2_3_0_3_h30184_repair.py ................................ [ 36%]
 ......                                                                   [ 36%]
 tests\test_3b6_2_3_0_4_placeholder.py .................................. [ 37%]
-............................                                             [ 38%]
+............................                                             [ 37%]
 tests\test_3b6_2_3_0_official_evidence.py .............................. [ 38%]
 .......................                                                  [ 39%]
 tests\test_3b6_2_3_1_0_1_fix.py ........................................ [ 40%]
@@ -78,16 +99,16 @@ tests\test_3b6_2_3_1_0_1_fix.py ........................................ [ 40%]
 tests\test_3b6_2_3_1_0_2_evidence_fix.py ............................... [ 41%]
 ...........                                                              [ 41%]
 tests\test_3b6_2_3_1_0_3_1_proxy_start.py ............................   [ 42%]
-tests\test_3b6_2_3_1_0_3_consistency.py ................................ [ 43%]
-                                                                         [ 43%]
+tests\test_3b6_2_3_1_0_3_consistency.py ................................ [ 42%]
+                                                                         [ 42%]
 tests\test_3b6_2_3_1_0_total_return.py ................................. [ 43%]
-......                                                                   [ 44%]
+......                                                                   [ 43%]
 tests\test_3b6_2_3_1_1_1_1_verify.py ............................        [ 44%]
 tests\test_3b6_2_3_1_1_1_2_migration.py ................................ [ 45%]
 ..                                                                       [ 45%]
 tests\test_3b6_2_3_1_1_1_integrity.py ................................   [ 46%]
-tests\test_3b6_2_3_1_1_tr_layer.py ....................................  [ 47%]
-tests\test_3b6_2_3_1_2_1_boundary.py ................................... [ 48%]
+tests\test_3b6_2_3_1_1_tr_layer.py ....................................  [ 46%]
+tests\test_3b6_2_3_1_2_1_boundary.py ................................... [ 47%]
 ...................                                                      [ 48%]
 tests\test_3b6_2_3_1_2_quality.py ...................................... [ 49%]
 ...                                                                      [ 49%]
@@ -95,48 +116,49 @@ tests\test_3b6_2_3_1_3_admission.py .................................... [ 50%]
 ...............                                                          [ 50%]
 tests\test_3b6_2_3_2_0_1_traceability.py ..............................  [ 51%]
 tests\test_3b6_2_3_2_0_evidence.py ................................      [ 52%]
-tests\test_3b6_2_3_2_1_1_calendar_fix.py ............................    [ 53%]
+tests\test_3b6_2_3_2_1_1_calendar_fix.py ............................    [ 52%]
 tests\test_3b6_2_3_2_1_2_1_1_evidence_basis.py ......................... [ 53%]
 ...                                                                      [ 53%]
-tests\test_3b6_2_3_2_1_2_1_2_migration_rollback.py ..................... [ 54%]
+tests\test_3b6_2_3_2_1_2_1_2_migration_rollback.py ..................... [ 53%]
 ...                                                                      [ 54%]
 tests\test_3b6_2_3_2_1_2_1_sse_crossyear.py ............................ [ 54%]
-..                                                                       [ 55%]
+..                                                                       [ 54%]
 tests\test_3b6_2_3_2_1_2_calendar_full.py ............................   [ 55%]
 tests\test_3b6_2_3_2_1_calendar.py ..........................            [ 56%]
-tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 57%]
-...                                                                      [ 57%]
+tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 56%]
+...                                                                      [ 56%]
 tests\test_3b6_2_3_2_2_0_2_padding_and_supersede.py .................... [ 57%]
 .............................                                            [ 58%]
 tests\test_3b6_2_3_2_2_0_3_nonfinite_boundary.py ....................... [ 58%]
-............................................                             [ 60%]
+............................................                             [ 59%]
 tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [ 60%]
 ............................                                             [ 61%]
 tests\test_3b6_2_3_3_1_1_report_consistency.py ......................... [ 61%]
 ............                                                             [ 62%]
-tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 63%]
+tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 62%]
 ........................                                                 [ 63%]
 tests\test_3b6_2_3_3_tr_quality.py ..................................... [ 64%]
 ..............................................                           [ 65%]
 tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 66%]
-........................................................................ [ 68%]
+........................................................................ [ 67%]
 .................                                                        [ 68%]
-tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [ 69%]
+tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [ 68%]
 ......................                                                   [ 69%]
 tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 70%]
 .                                                                        [ 70%]
-tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 71%]
+tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 70%]
 tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 71%]
-tests\test_3b6_2_3_4_2_0_evidence_collect.py ...................         [ 72%]
+tests\test_3b6_2_3_4_2_0_evidence_collect.py ...................         [ 71%]
 tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 72%]
-tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 73%]
+tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 72%]
 tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 73%]
+tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 73%]
 tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 74%]
 tests\test_adjustment.py ......                                          [ 74%]
 tests\test_api_indicators.py ..                                          [ 74%]
 tests\test_api_market_data.py ..                                         [ 74%]
 tests\test_backtest_engine.py ............                               [ 74%]
-tests\test_backtest_integration.py .........                             [ 74%]
+tests\test_backtest_integration.py .........                             [ 75%]
 tests\test_backtest_metrics.py .......                                   [ 75%]
 tests\test_backtest_partial_fill.py ..................                   [ 75%]
 tests\test_backtest_risk_fix.py .........                                [ 75%]
@@ -156,7 +178,7 @@ tests\test_indicator_formulas.py ....................                    [ 81%]
 tests\test_ingest.py ....                                                [ 81%]
 tests\test_ingest_3b4_2.py ............................................. [ 82%]
 .......                                                                  [ 82%]
-tests\test_market_data.py ....                                           [ 82%]
+tests\test_market_data.py ....                                           [ 83%]
 tests\test_normalize.py ........                                         [ 83%]
 tests\test_package_project.py ...                                        [ 83%]
 tests\test_phase3a3_2_2_3.py ............                                [ 83%]
@@ -195,10 +217,4 @@ tests\test_validator.py ....                                             [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================ 4071 passed, 1 warning in 1444.75s (0:24:04) =================
-
-
-=== 保护核对（运行后） ===
-D:\ymy\jj-agent\reports\evidence\phase3B6_2_3_0\index_methodology\000300_factsheet.pdf  size=451156  sha256=3eb8fd279126c75ef52608fbdbe4397cc722fb93662b8a13dd9665a7110d1ab8  [未变]
-=== EXIT_CODE=0 ===
-=== END 2026-12-04T11:27:14.734965 ===
+================ 4090 passed, 1 warning in 1274.05s (0:21:14) =================

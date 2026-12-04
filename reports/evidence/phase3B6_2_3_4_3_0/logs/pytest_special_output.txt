@@ -1,41 +1,56 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_3_manual_path.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_4_metadata.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-9c6afa5742790fd59432ddcc57608e9004dfa047
-=== START 2026-12-04T10:58:05.239462 ===
+a46561527933fcdce3f4cc827f5de1a1d1faee80
+=== HEAD_SHORT ===
+a46561527933
+=== START ===
+2026-12-04T14:15:28.417581
+=== END ===
+2026-12-04T14:15:35.732815
+=== EXIT_CODE ===
+0
+=== SUMMARY ===
+============================= 19 passed in 6.09s ==============================
+=== COLLECTED ===
 
+=== COUNTS ===
+  passed  = 19
+  failed  = 0
+  skipped = 0
+  warning = 0
+  error   = 0
+=== TEST_SCOPE ===
+  tests/test_3b6_2_3_4_3_0_4_metadata.py
+
+=== FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 21 items
+collecting ... collected 19 items
 
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_1_no_human_record_means_false PASSED [  4%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_2_weak_facts_do_not_justify_true PASSED [  9%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_3_each_four_has_specific_reason PASSED [ 14%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_4_no_fabricated_manual_records PASSED [ 19%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_5_g107_g111_independent PASSED [ 23%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_6_g110_g112_independent PASSED [ 28%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_7_other_judgements_unchanged PASSED [ 33%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_8_p3_still_seven PASSED  [ 38%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_9_p3_text_matches_actual PASSED [ 42%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_10_json_markdown_consistent PASSED [ 47%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_11_true_requirements_declared PASSED [ 52%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_12_raw_files_unchanged PASSED [ 57%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_13_versions_events_unchanged PASSED [ 61%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_14_matrix_unchanged PASSED [ 66%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_15_db_tables_unchanged PASSED [ 71%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_16_gates_closed PASSED   [ 76%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_17_top3_unchanged PASSED [ 80%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18_no_vacuous_assertion PASSED [ 85%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18b_no_empty_collection_pass PASSED [ 90%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18c_demoted_four_have_previous PASSED [ 95%]
-tests/test_3b6_2_3_4_3_0_3_manual_path.py::test_18d_no_keyword_only_pass PASSED [100%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_1_logs_have_complete_metadata PASSED [  5%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_2_log_head_matches_reality PASSED [ 10%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_2b_counts_match_summary PASSED [ 15%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_3_g001_consistent_with_path_evidence PASSED [ 21%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_4_g004_consistent_with_path_evidence PASSED [ 26%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_5_g006_path_and_review_separated PASSED [ 31%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_5b_field_definitions_present PASSED [ 36%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_6_p3_judgements_unchanged PASSED [ 42%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_7_p3_seven_and_distribution PASSED [ 47%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_8_json_markdown_consistent PASSED [ 52%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_9_weak_evidence_not_path_proof PASSED [ 57%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_10_raw_files_unchanged PASSED [ 63%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_11_versions_events_unchanged PASSED [ 68%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_12_db_tables_unchanged PASSED [ 73%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_13_matrix_unchanged PASSED  [ 78%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_14_gates_closed PASSED      [ 84%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_15_no_vacuous_assertion PASSED [ 89%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_15b_no_empty_collection_pass PASSED [ 94%]
+tests/test_3b6_2_3_4_3_0_4_metadata.py::test_15c_baseline_head_recorded PASSED [100%]
 
-============================= 21 passed in 21.74s =============================
-
-=== EXIT_CODE=0 ===
-=== END 2026-12-04T10:58:29.028934 ===
+============================= 19 passed in 6.09s ==============================

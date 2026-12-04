@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.3.0.3",
- "input_head": "9c6afa5742790fd59432ddcc57608e9004dfa047",
- "generated_at": "2026-12-04T10:52:21",
+ "phase": "3B-6.2.3.4.3.0.4",
+ "input_head": "a46561527933fcdce3f4cc827f5de1a1d1faee80",
+ "generated_at": "2026-12-04T13:18:16",
  "priority_definition": {
   "P0": "不解决就无法正确复现核心基准",
   "P1": "影响历史时间线和收益评价",
@@ -80,8 +80,18 @@
    },
    "solvable_basis_type": "human_browser_path_confirmed",
    "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
-   "solvable_basis": "中欧基金官网产品页与公告页当前可访问，公告与法律文件页可正常打开；自动化下载接口未取得，但人工进入法律文件页下载合同与招募说明书是已确认的可执行路径。",
-   "solvable_semantics_fixed": true
+   "solvable_basis": "中欧基金官网（https://www.zofund.com/fundDetail/001938/index.html）的公告与法律文件入口**已实际跑通**：本阶段已通过该官网路径真实取得 2 份官方文件。同一路径下继续获取完整基金合同与招募说明书是已确认可执行的路径，故判 true。但已取得的 2 份文件不含变更前后完整基准公式，该缺口尚未解决，仍需继续获取。",
+   "solvable_semantics_fixed": true,
+   "previous_fields_4304": {
+    "officially_solvable": true,
+    "manual_path_verified": null,
+    "solvable_basis": "中欧基金官网产品页与公告页当前可访问，公告与法律文件页可正常打开；自动化下载接口未取得，但人工进入法律文件页下载合同与招募说明书是已确认的可执行路径。"
+   },
+   "manual_path_verified": true,
+   "manual_review_completed": false,
+   "path_evidence": "已通过中欧基金官网真实取得 2 份官方文件（001938_benchmark_change_notice_01.pdf、001938_current_contract_01.pdf），portal: https://www.zofund.com/fundDetail/001938/index.html。**该路径已实际跑通**，但取得的是变更公告与 T 类份额公告，**不含变更前后的完整基准公式**，故仍需继续获取完整合同/招募说明书。",
+   "review_scope_note": "manual_review_completed=false：已归档的 2 份文件尚未完成针对「完整基准公式」的人工内容复核确认。",
+   "field_semantics_split": true
   },
   {
    "gap_id": "G002",
@@ -109,7 +119,9 @@
    "solvable_basis_type": "material_lacks_information",
    "solvable_basis_type_definition": "现有官方材料本身不含所需信息",
    "solvable_basis": "合同原文只有「沪深300指数」，既无指数代码也无价格/全收益口径。指数编制机构资料可佐证口径，但属于合同之外的资料，无法补齐合同原文本身缺失的字段，故无符合合同证据要求的路径。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   },
   {
    "gap_id": "G003",
@@ -137,7 +149,9 @@
    "solvable_basis_type": "material_lacks_information",
    "solvable_basis_type_definition": "现有官方材料本身不含所需信息",
    "solvable_basis": "现有官方变更公告未写旧版本结束日期。目前未发现任何官方文件包含该信息，理论上可能不存在这样的文件，因此不存在已确认的可执行获取路径。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   },
   {
    "gap_id": "G004",
@@ -164,8 +178,18 @@
    },
    "solvable_basis_type": "human_browser_path_confirmed",
    "solvable_basis_type_definition": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行",
-   "solvable_basis": "富国基金官网公告区可访问，且该基金变更事实已有官方公告证实；需人工进一步检查公告区与合同修订文件是否另有写明生效日期的文件。属于已确认的可执行检索路径。",
-   "solvable_semantics_fixed": true
+   "solvable_basis": "富国基金官方渠道**已实际跑通**：本阶段已通过该渠道真实取得34 份官方文件，其中包含本基金变更公告。同一官方渠道下继续检索是否另有写明生效日期的公告或合同修订文件，是已确认可执行的路径，故判 true。但**已取得并已通读的变更公告本身未写生效日期**，继续检索不保证一定存在含生效日期的文件；不得用公告发布日期代替生效日期。",
+   "solvable_semantics_fixed": true,
+   "previous_fields_4304": {
+    "officially_solvable": true,
+    "manual_path_verified": null,
+    "solvable_basis": "富国基金官网公告区可访问，且该基金变更事实已有官方公告证实；需人工进一步检查公告区与合同修订文件是否另有写明生效日期的文件。属于已确认的可执行检索路径。"
+   },
+   "manual_path_verified": true,
+   "manual_review_completed": false,
+   "path_evidence": "已通过富国基金官方渠道真实取得 34 份官方文件（含基金合同、招募说明书与变更公告）。**该路径已实际跑通**，但已归档公告未写出变更生效日期。",
+   "review_scope_note": "manual_review_completed=false：已归档 34 份文件中是否另含写明生效日期的文件，尚未完成人工逐份复核确认。",
+   "field_semantics_split": true
   },
   {
    "gap_id": "G005",
@@ -193,7 +217,9 @@
    "solvable_basis_type": "no_confirmed_path",
    "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
    "solvable_basis": "需要央行或管理人关于两种现金利率表述关系的权威定义文件，目前未确认存在这样的官方文件，无法确认可执行获取路径。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   },
   {
    "gap_id": "G006",
@@ -220,8 +246,18 @@
    },
    "solvable_basis_type": "archived_file_manual_review",
    "solvable_basis_type_definition": "已归档官方原始文件，人工逐页查看即为合规复核路径",
-   "solvable_basis": "15 份文件均已归档为官方原始文件，人工逐页查看已归档 PDF 本身就是符合证据要求的复核路径，不依赖任何外部获取。自动化文本提取不可用（环境无 OCR）不等于人工路径不可用。**注意：人工复核尚未完成，15 份仍全部为待复核状态。**",
-   "solvable_semantics_fixed": true
+   "solvable_basis": "15 份文件均已归档为官方原始文件，人工逐页查看已归档 PDF 本身就是符合证据要求的复核路径，不依赖任何外部获取，故判 true。自动化文本提取不可用（环境无 OCR）不等于人工路径不可用。**注意：复核路径可执行 ≠ 复核已完成，15 份仍全部为待复核状态（manual_review_completed=false）。**",
+   "solvable_semantics_fixed": true,
+   "previous_fields_4304": {
+    "officially_solvable": true,
+    "manual_path_verified": null,
+    "solvable_basis": "15 份文件均已归档为官方原始文件，人工逐页查看已归档 PDF 本身就是符合证据要求的复核路径，不依赖任何外部获取。自动化文本提取不可用（环境无 OCR）不等于人工路径不可用。**注意：人工复核尚未完成，15 份仍全部为待复核状态。**"
+   },
+   "manual_path_verified": true,
+   "manual_review_completed": false,
+   "path_evidence": "15 份文件均已归档为官方原始文件，人工逐页查看已归档 PDF 本身即合规复核路径，不依赖任何外部获取。",
+   "review_scope_note": "manual_review_completed=**false**：15 份文件的人工内容复核**仍全部为 pending**，一份都没有完成。",
+   "field_semantics_split": true
   },
   {
    "gap_id": "G007",
@@ -249,7 +285,9 @@
    "solvable_basis_type": "aggregate_not_fully_confirmed",
    "solvable_basis_type_definition": "多基金汇总缺口，尚未逐只确认全部存在官方解决路径",
    "solvable_basis": "这是多基金汇总缺口，尚未逐只确认所有缺口都存在官方解决路径。false 仅表示当前尚未确认足以解决**整个汇总缺口**的官方路径，**不代表**所有基金都绝对不存在相关公告；已确认可能有官方公告的基金应列入待检索说明。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   },
   {
    "gap_id": "G107",
@@ -288,7 +326,8 @@
     "公告在浏览器中渲染后的可见性验证"
    ],
    "manual_path_verified": false,
-   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录",
+   "manual_review_completed": false
   },
   {
    "gap_id": "G108",
@@ -316,7 +355,9 @@
    "solvable_basis_type": "no_confirmed_path",
    "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
    "solvable_basis": "国联安基金站点连接失败，本次未确认站点的任何可用访问路径，也无已记录的人工下载路径。理论上站点可能恢复，但不得把未验证的可能性写成已确认路径。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   },
   {
    "gap_id": "G109",
@@ -344,7 +385,9 @@
    "solvable_basis_type": "no_confirmed_path",
    "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
    "solvable_basis": "建信基金首页仅为占位页，按基金代码构造的产品页均返回 404，尚未定位到真实可用的产品页或公告页地址，因此没有已确认的可执行获取路径。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   },
   {
    "gap_id": "G110",
@@ -383,7 +426,8 @@
     "文件入口的具体位置与可点击性记录"
    ],
    "manual_path_verified": false,
-   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录",
+   "manual_review_completed": false
   },
   {
    "gap_id": "G111",
@@ -422,7 +466,8 @@
     "本基金公告在浏览器中可打开的操作证据"
    ],
    "manual_path_verified": false,
-   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录",
+   "manual_review_completed": false
   },
   {
    "gap_id": "G112",
@@ -461,7 +506,8 @@
     "本基金法律文件的下载可行性证据"
    ],
    "manual_path_verified": false,
-   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录"
+   "demoted_reason": "原有 true 判定仅基于「页面/产品页可访问 + iframe 或接口受限」，不满足 true 的四项必要条件；无实际人工操作记录",
+   "manual_review_completed": false
   },
   {
    "gap_id": "G113",
@@ -489,7 +535,9 @@
    "solvable_basis_type": "no_confirmed_path",
    "solvable_basis_type_definition": "目前没有确认可执行的官方获取路径",
    "solvable_basis": "嘉实基金产品页需内部 ID，按基金代码构造的 URL 全部返回 404，尚未定位到真实产品链接或文件下载地址，因此没有已确认的可执行获取路径。",
-   "solvable_semantics_fixed": true
+   "solvable_semantics_fixed": true,
+   "manual_path_verified": false,
+   "manual_review_completed": false
   }
  ],
  "field_semantics": {
@@ -523,5 +571,11 @@
   "自动化接口没有开放",
   "理论上用户可以手动操作"
  ],
- "manual_path_fix_note": "阶段3B-6.2.3.4.3.0.3：true 必须有人工操作路径证据。经全库扫描，G107/G110/G111/G112 均无实际人工浏览器操作记录，仅确认页面可访问与技术障碍，不足判定 true，一律改判 false。不存在编造的人工路径记录。"
+ "manual_path_fix_note": "阶段3B-6.2.3.4.3.0.3：true 必须有人工操作路径证据。经全库扫描，G107/G110/G111/G112 均无实际人工浏览器操作记录，仅确认页面可访问与技术障碍，不足判定 true，一律改判 false。不存在编造的人工路径记录。",
+ "manual_field_definitions": {
+  "manual_path_verified": "**官方浏览器获取路径是否已被实际验证跑通**。判 true 的证据是：曾经通过该官方路径真实取得过文件（有归档文件与成功获取记录为证）。该字段**只描述获取路径**，与文件内容是否已人工复核无关。",
+  "manual_review_completed": "**已归档文件的人工内容复核是否已完成**。判 true 表示人工已经逐页看过并确认了条款内容；判 false 表示文件虽已归档，但内容复核尚未完成。该字段**只描述复核进度**，与获取路径是否可用无关。",
+  "关系说明": "两者相互独立：路径已跑通（manual_path_verified=true）不代表内容已复核（manual_review_completed 可为 false）；反之亦然。此前只有一个 manual_path_verified 字段，容易让读者误以为 true 代表复核已完成，本轮拆分。"
+ },
+ "field_split_note": "阶段3B-6.2.3.4.3.0.4：把原先含义含混的单一字段拆为两个——manual_path_verified（官方获取路径是否实际跑通）与 manual_review_completed（已归档文件人工内容复核是否完成）。两者相互独立，获取路径已跑通不代表复核已完成。"
 }

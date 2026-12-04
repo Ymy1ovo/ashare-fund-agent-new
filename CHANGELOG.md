@@ -1,5 +1,200 @@
 # 变更日志
 
+## 2026-12-04 — 阶段3B-6.2.3.4.3.0.4 执行日志元数据与可解决性字段一致性修复
+
+**窄范围修复。不重新进行全局审计，不抓取文件，不改历史证据与数据库。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 输入 HEAD | `a46561527933fcdce3f4cc827f5de1a1d1faee80` |
+| 外部网络请求 | **0** |
+| 数据库写入 | **0** |
+
+**一、问题1：日志元数据的真实情况**
+
+**核对结果与验收描述不同**：三份日志的 `COMMAND`、`CWD`、`HEAD`
+**原本并不为空**，均有值。真正的问题是：
+
+1. `HEAD` 记录为 `9c6afa57…`，即**上一轮提交前**的状态，
+   与日志所属轮次（4303）的产出提交 `a4656152…` 不一致；
+2. 缺少 `HEAD_SHORT`、`COUNTS`、`COLLECTED` 等结构化字段；
+3. 旧日志的 `EXIT_CODE=1`（含失败测试），与最终交付状态不符。
+
+**处理方式**：不猜测、不伪造旧时间。**重新真实执行**三组测试，
+用统一脚本生成含完整元数据的新日志，`START`/`END` 均为本次执行真实时间。
+
+**新的日志格式**（三份统一）：
+
+```
+=== COMMAND ===      实际执行的完整命令
+=== CWD ===          实际工作目录
+=== HEAD ===         40 位完整提交哈希
+=== HEAD_SHORT ===   前 12 位
+=== START ===        真实开始时间
+=== END ===          真实结束时间
+=== EXIT_CODE ===    真实退出码
+=== SUMMARY ===      pytest 汇总行
+=== COLLECTED ===    collected N items
+=== COUNTS ===       passed / failed / skipped / warning / error
+=== TEST_SCOPE ===   测试范围
+=== FULL OUTPUT ===  完整原始输出
+```
+
+**全量日志另含 `=== PROTECTED_FILE_CHECK ===`**，记录历史 PDF 的
+运行前 SHA 与运行后核对结果。
+
+**三份日志实际结果**
+
+| 日志 | passed | failed | EXIT_CODE | HEAD |
+| --- | ---: | ---: | ---: | --- |
+| `pytest_special_output.txt` | 19 | 0 | 0 | `a4656152…` |
+| `pytest_related_output.txt` | 808 | 0 | 0 | `a4656152…` |
+| `pytest_full_output.txt` | **4090** | 0 | 0 | `a4656152…` |
+
+**二、问题2：两个字段语义拆清**
+
+**原问题**：只有一个 `manual_path_verified` 字段，含义含混。
+`G001`、`G004` 判 `officially_solvable=true` 但该字段缺失/为 false，
+读者会误以为「路径未验证」。更严重的歧义是：
+**该字段容易被理解成「人工复核已完成」**。
+
+**解决方案**：拆为两个相互独立的字段。
+
+| 字段 | 语义 |
+| --- | --- |
+| `manual_path_verified` | **官方浏览器获取路径是否已被实际验证跑通**。判 true 的证据是：曾通过该官方路径真实取得过文件。只描述获取路径，与内容是否复核无关。 |
+| `manual_review_completed` | **已归档文件的人工内容复核是否已完成**。判 true 表示人工已逐页看过并确认条款。只描述复核进度，与路径是否可用无关。 |
+
+**当前 14 条记录中 `manual_review_completed=true` 的条数为 0。**
+
+**三、G001 / 001938 字段变化与依据**
+
+| 字段 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `officially_solvable` | `true` | **`true`（维持）** |
+| `manual_path_verified` | **缺失（None）** | **`true`** |
+| `manual_review_completed` | 无此字段 | **`false`** |
+
+**依据**：中欧官网路径**已实际跑通**——本阶段已通过
+`https://www.zofund.com/fundDetail/001938/index.html` 真实取得
+**2 份官方文件**（`001938_benchmark_change_notice_01.pdf`、
+`001938_current_contract_01.pdf`）。这是成功获取记录，不是“官网可访问”的推断。
+
+**但同时明确**：已取得的 2 份文件**不含变更前后的完整基准公式**，
+`G001` 缺口**仍未解决**，仍需继续获取完整合同/招募说明书。
+**未构造任何缺失的基准公式。**
+
+**四、G004 / 161005 字段变化与依据**
+
+| 字段 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `officially_solvable` | `true` | **`true`（维持）** |
+| `manual_path_verified` | **缺失（None）** | **`true`** |
+| `manual_review_completed` | 无此字段 | **`false`** |
+
+**依据**：富国官方渠道**已实际跑通**——已真实取得 **34 份官方文件**，
+其中包含本基金变更公告。
+
+**关键区分**（已写入 `solvable_basis`）：
+
+- 「已获取官方公告」：**是**，变更公告已归档并通读；
+- 「能继续通过官方路径查找缺失生效日期」：**路径可执行，但不保证存在**。
+  **已归档的变更公告本身未写生效日期**，继续检索不保证一定有结果。
+- **生效日期仍为 `null`，不得用公告发布日期代替。**
+
+**五、G006 字段变化与依据**
+
+| 字段 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `officially_solvable` | `true` | **`true`（维持）** |
+| `manual_path_verified` | 缺失 | **`true`** |
+| `manual_review_completed` | 无此字段 | **`false`** |
+
+**依据**：15 份文件均已归档，人工逐页查看本身即合规复核路径。
+
+**必须强调**：`manual_review_completed=**false**`，
+**15 份文件的人工复核仍全部为 pending，一份都没有完成**。
+路径可执行 ≠ 复核已完成，已写入 `review_scope_note` 并在文档中单列提示。
+
+**六、其余 11 条记录**
+
+全部补齐两个字段：`manual_path_verified=false`、
+`manual_review_completed=false`。`G107`~`G113` 的
+`officially_solvable=false` 判定**保持不变**。
+
+**七、未改动项确认**
+
+| 项 | 状态 |
+| --- | --- |
+| `G107`~`G113` 改判结果 | **保持不变**（全部 false） |
+| 001938 仅局部要素变更证据 | **未构造完整公式** |
+| 161005 生效日期 | **仍为 null**，未用公告日期代替 |
+| G006 15 份待复核状态 | **不变，仍全部 pending** |
+| P3 数量 | **仍 7 条** |
+| 优先级分布 | **仍 1 / 4 / 2 / 7** |
+| 前三项顺序 | **001938 → 050002 → 161005，不变** |
+
+**八、新增测试（19 项）**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_1` | 三份日志的 COMMAND/CWD/HEAD/START/END/EXIT_CODE/COUNTS/FULL OUTPUT 齐全且格式正确 |
+| `test_2` | 日志 HEAD 为 40 位且短哈希是完整哈希前缀；三份日志 HEAD 一致；**用 `git cat-file` 验证该提交真实存在** |
+| `test_2b` | COUNTS 与 SUMMARY 行一致；`collected = passed + failed + skipped` |
+| `test_3` | G001 必须同时有：成功获取记录 + portal + `manual_path_verified=true` + `manual_review_completed=false` + `path_evidence` |
+| `test_4` | G004 同理，且 `solvable_basis` 必须区分「已获取」与「能否继续查找」，生效日仍 null |
+| `test_5` | G006 路径与复核状态分离，源数据核验 15 份待复核，文案不得写成已完成 |
+| `test_5b` | 两个字段必须有语义定义；全库无一条 `review_completed=true` |
+| `test_6` / `test_7` | P3 判定不变、仍 7 条、分布不变、前三项顺序不变 |
+| `test_8` | JSON 与 Markdown 逐条一致 |
+| `test_9` | 路径验证为 true 的记录，`path_evidence` 必须含真实获取份数，不得只靠弱事实 |
+| `test_10`~`test_14` | 191+12 份 SHA、7 版本事件、七表、覆盖矩阵、门禁 |
+| `test_15`~`15c` | 恒真断言、空集合、基线 HEAD 与 phase 标识 |
+
+**九、数据保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 191 份历史原始文件 | **聚合 SHA 一致** |
+| 12 份新增官方文件 | **一致** |
+| 4.1.0 的 7 个版本 / 161005 事件 | **不变**（生效日仍 null） |
+| 15 只基金覆盖矩阵 | **未改动**（203 文件 / 10 版本） |
+| 七张数据库保护表 | **行数 + 整表指纹不变** |
+| 数据库写入 / 网络请求 | **0 / 0** |
+| `000300_factsheet.pdf` | **未改写**（451156 字节 / sha256 `3eb8fd27…`），未触发恢复 |
+
+**十、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`
+
+**十一、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **19** | **19 passed / 0 failed / exit 0** |
+| 相关历史（20 文件） | 808 | **808 passed / exit 0** |
+| 全量 `pytest` | **4090** | **4090 passed / 1 warning / exit 0** |
+
+**十二、修改文件清单**
+
+| 文件 | 变更 |
+| --- | --- |
+| `evidence_gap_register.json` | 拆分两个字段 + 逐条补值 + `path_evidence`/`review_scope_note` + 字段定义 |
+| `evidence_gap_register.md` | 同步重写，新增字段关系说明与状态一览表 |
+| `priority_recommendation.md` | 新增「两条 true 记录路径已跑通但缺口未解决」一节 |
+| `scripts/fix_3b6_2_3_4_3_0_4_metadata.py` | 新增修复脚本 + 日志生成器 |
+| `tests/test_3b6_2_3_4_3_0_4_metadata.py` | 新增 19 项专项测试 |
+| `tests/test_3b6_2_3_4_3_0_1/2/3_*.py` | 同步基线 HEAD 与文档格式变化 |
+| `logs/*.txt` | 三份日志重新真实执行并统一格式 |
+
+**未修改**：`fund_coverage_matrix.json` / `.md`、`source_attempt_summary.json`、
+`data_protection_report.md`、任何历史原始文件、封板报告、数据库、业务代码。
+
+---
+
 ## 2026-12-04 — 阶段3B-6.2.3.4.3.0.3 人工官方获取路径证据不足的窄范围修正
 
 **窄范围证据门槛收紧。不重新抓取，不新增未经实际验证的来源证据。**

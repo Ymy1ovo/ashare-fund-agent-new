@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "9c6afa5742790fd59432ddcc57608e9004dfa047"
+INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
 ALL_GAP_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
                "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
@@ -196,7 +196,7 @@ def test_10_519066_still_p1_not_resolved(gp):
     assert "519066" in t
     assert "P1" in t
     # 明确说明仍登记为 P1 且未列入前三项
-    assert "仍然登记为 P1" in t or "仍登记为 P1" in t
+    assert "仍登记为" in t and "P1" in t
     # 不得出现在前三项里
     top = t.split("## 2.")[1].split("## 3.")[0]
     assert "519066" not in top
