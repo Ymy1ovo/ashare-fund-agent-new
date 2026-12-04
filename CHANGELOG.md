@@ -1,5 +1,209 @@
 # 变更日志
 
+## 2026-12-04 — 阶段3B-6.2.3.4.3.0.5 官方获取路径与人工复核路径证据语义最终校正
+
+**窄范围语义校正。核实真实证据后修正三处错误，不降低证据标准。**
+
+**基线**
+
+| 项 | 值 |
+| --- | --- |
+| 输入 HEAD | `8a4c3006493f332f77db70fb821fceb80304d758` |
+| 外部网络请求 | **0**（仅读取已归档产物） |
+| 数据库写入 | **0** |
+
+**一、G001 / 001938：没有完整合同或招募说明书**
+
+**核实过程**：读取 4.2.0 的 `manifest.json`，逐条列出 001938 的已归档文件。
+
+| 文件 | 真实分类 | SHA256（前16） |
+| --- | --- | --- |
+| `001938_benchmark_change_notice_01.pdf` | 基准变更公告 | `3b011461cd7e4e8c` |
+| `001938_current_contract_01.pdf` | **增加 T 类基金份额修订公告** | `5ebc28c3e82f610f` |
+
+**核心事实**：两只基金共 **2 份文件，没有任何一份是完整基金合同或招募说明书**。
+`001938_current_contract_01.pdf` 的文件名带 `contract`，但其真实
+`document_kind` 是 `general_amendment_notice`，标题为
+《关于旗下部分基金增加 T 类基金份额并修改基金合同、托管协议的公告》，
+**不是基金合同本体**。
+
+**字段修正**：
+
+| 字段 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `officially_solvable` | `true` | **`false`** |
+| `solvable_basis_type` | `human_browser_path_confirmed` | **`no_confirmed_path`** |
+| `manual_path_verified` | `true` | **`false`** |
+| `manual_review_path_available` | 无此字段 | **`true`** |
+| `manual_review_completed` | `false` | **`false`** |
+
+**判定依据**：产品页可访问、两份公告可下载，但**目标文件类型
+（完整合同/招募说明书）的获取路径未被验证**。已取得的两份都不是目标类型，
+不能据此认定完整法律文件入口已跑通。
+
+**保留**：`target_file_type` 明确写为「完整基金合同 / 招募说明书」；
+`missing_evidence` 列出缺失的三项；**未构造任何基准公式**。
+
+**二、G004 / 161005：34 份全部来自巨潮资讯网 L2**
+
+**核实过程**：读取 4.1.0 的 `benchmark_evidence_manifest.json`，
+统计 161005 的 34 份文件属性。
+
+| 项 | 实际值 |
+| --- | --- |
+| 文件数 | **34** |
+| `publisher` | 巨潮资讯网（证监会指定信息披露网站）—— **全部 34 份唯一值** |
+| `evidence_level` | **L2** —— 全部 34 份唯一值 |
+| `source_url` | **全部为空（0/34 非空）** |
+| 人工/浏览器操作字段 | **不存在**（字段集合无 human/manual/browser/operator） |
+
+**核心事实**：这 34 份**不是从富国基金管理人官网取得**，而是通过
+巨潮资讯网接口自动抓取。上一轮写成「富国基金官方渠道已跑通」**是错的**。
+
+**字段修正**：
+
+| 字段 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `officially_solvable` | `true` | **`false`** |
+| `solvable_basis_type` | `human_browser_path_confirmed` | **`no_confirmed_path`** |
+| `manual_path_verified` | `true` | **`false`** |
+| `manual_review_path_available` | 无此字段 | **`true`** |
+| `manual_review_completed` | `false` | **`false`** |
+| `source_channel_actual` | 无此字段 | **`巨潮资讯网…，L2`** |
+
+**判定依据**：
+
+- 巨潮资讯网是**官方信息披露平台**，但按本项目证据分级属 **L2**，
+  不得升级写成管理人官网 **L1**；
+- 已归档的变更公告**未写明生效日期**；
+- 能否继续通过官方路径找到含生效日期的文件，
+  **目前没有已确认的可执行路径**（无人工检索记录，已获取公告本身不含该信息）。
+
+**保留**：`effective_date_from` 继续为 **`null`**，未用公告发布日期替代。
+**没有因为发现来源是巨潮就机械判 false**——判 false 的理由是
+「无已确认的继续检索路径 + 已归档公告不含目标信息」，与来源等级分开陈述。
+
+**三、G006：复核路径 ≠ 获取路径**
+
+**问题**：上一轮把「15 份 PDF 已归档、可人工逐页查看」写进了
+`manual_path_verified`，但该字段定义是「**官方文件获取路径**是否已验证」。
+两者概念不同。
+
+**字段拆分与正确状态**：
+
+| 字段 | 值 | 理由 |
+| --- | --- | --- |
+| `officially_solvable` | **`true`** | 人工逐页复核可解决文本层/OCR 无法提取的问题 |
+| `manual_path_verified` | **`false`** | 本缺口不涉及外部获取，无任何浏览器获取路径被验证 |
+| `manual_review_path_available` | **`true`** | 15 份 PDF 已归档，可逐页查看 |
+| `manual_review_completed` | **`false`** | **15 份仍全部 pending，一份都没有完成** |
+
+**`path_evidence` 明确写为「无。本缺口不需要外部获取，15 份文件均已在本地归档。」**
+
+**四、三个字段的最终定义**
+
+| 字段 | 语义 |
+| --- | --- |
+| `manual_path_verified` | **官方文件获取路径**是否经过实际验证。true 必须有可追溯的真实获取记录，并明确来源渠道与目标文件类型。不得用「产品页可访问」「已有其他类型公告文件」「理论上可下载」作为依据。 |
+| `manual_review_path_available` | **已归档官方原始文件是否具备符合证据要求的人工内容复核路径**。已归档 PDF 可逐页查看时可为 true。只描述复核可行性，与获取路径无关。 |
+| `manual_review_completed` | **人工内容复核是否已经实际完成**。没有逐页复核记录时必须为 false。 |
+
+**三者关系**：不能互相替代。`manual_path_verified` 说的是「怎么拿到文件」；
+`manual_review_path_available` 说的是「拿到后能不能人工看」；
+`manual_review_completed` 说的是「人工看完了没有」。
+
+**五、全表状态（14 条）**
+
+| ID | 可解决 | 获取路径已验证 | 可人工复核 | 复核已完成 |
+| --- | --- | --- | --- | --- |
+| `G001` | ❌ | ❌ | ✅ | ❌ |
+| `G002` | ❌ | ❌ | ❌ | ❌ |
+| `G003` | ❌ | ❌ | ❌ | ❌ |
+| `G004` | ❌ | ❌ | ✅ | ❌ |
+| `G005` | ❌ | ❌ | ❌ | ❌ |
+| `G006` | **✅** | ❌ | ✅ | ❌ |
+| `G007` | ❌ | ❌ | ❌ | ❌ |
+| `G107`~`G113` | ❌ | ❌ | ❌ | ❌ |
+
+**统计**：`officially_solvable=true` **1 条**（仅 G006）；
+`manual_path_verified=true` **0 条**；`manual_review_path_available=true` **3 条**；
+`manual_review_completed=true` **0 条**。
+
+**六、保护条件确认**
+
+| 项 | 状态 |
+| --- | --- |
+| `G107`~`G113` `officially_solvable=false` | **不变** |
+| `G107`~`G113` `manual_path_verified=false` | **不变** |
+| 001938 未构造完整基准公式 | **确认** |
+| 161005 `effective_date_from` | **仍为 null** |
+| G006 15 份待复核 | **全部仍 pending** |
+| 15 只基金覆盖矩阵 | **不变**（203 文件 / 10 版本） |
+| P3 数量 | **仍 7 条** |
+| 优先级分布 | **仍 P0=1 / P1=4 / P2=2 / P3=7** |
+| 前三项顺序 | **001938 → 050002 → 161005** |
+
+**七、新增测试（19 项）**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_1` | G001 的 2 份文件必须都不是 `current_contract`/`current_prospectus`，且判 false |
+| `test_2` | G001 文件分类必须与 manifest 一致，`001938_current_contract_01.pdf` 必须是 `general_amendment_notice` 且标题含 T 类 |
+| `test_3` | G001 若判 true 必须给目标入口证据；判 false 必须列缺失证据 |
+| `test_4` | G004 的 34 份 publisher 唯一值含「巨潮」、等级唯一值 `{"L2"}`，报告须如实写 |
+| `test_5` | 巨潮不得被描述为管理人官网（**排除纠错语境**） |
+| `test_6` | G004 判 true 前必须确认 manifest 无人工字段、source_url 全空 |
+| `test_7` | G004 两个字段独立判断，理由分别陈述 |
+| `test_8` | 生效日仍 null，且与公告日期不同 |
+| `test_9` / `test_10` / `test_11` | G006 三字段组合、路径不得自动 true、15 份仍 pending |
+| `test_12` | JSON 与 Markdown 逐条一致（含三个字段定义与 target_file_type） |
+| `test_13` | P3/P107-113/分布/前三项不变 |
+| `test_14` / `test_15` | 191+12 份 SHA、7 版本、七表、矩阵、门禁 |
+| `test_16` | 三份日志元数据齐全，友好校验 |
+| `test_17`~`17c` | 恒真断言、空集合、**禁止关键词弱检查**（17c 用真实 publisher/level 唯一值核验） |
+
+**八、数据保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 191 份历史原始文件 | **聚合 SHA 一致** |
+| 12 份新增官方文件 | **一致** |
+| 4.1.0 的 7 个版本 / 161005 事件 | **不变**（生效日仍 null） |
+| 15 只基金覆盖矩阵 | **未改动** |
+| 七张数据库保护表 | **行数 + 整表指纹不变** |
+| 数据库写入 / 网络请求 | **0 / 0** |
+| 历史封板产物 / 业务代码 | **未修改** |
+
+**九、门禁（全部不变）**
+
+`research=true` / `backtest=false` / `formal_ranking=false` /
+`series_build=false` / `benchmark_fully_reproducible=false`
+
+**十、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **19** | **19 passed / 0 failed / exit 0** |
+| 相关历史（22 文件） | 846 | **846 passed / exit 0** |
+| **全量 `pytest`** | **4109** | **4109 passed / 0 failed / 0 skipped / 1 warning / exit 0** |
+
+**十一、修改文件清单**
+
+| 文件 | 变更 |
+| --- | --- |
+| `evidence_gap_register.json` | G001/G004 改判 false；G006 拆分字段；新增 `manual_review_path_available`、`target_file_type`、`source_channel_actual`；三字段定义 |
+| `evidence_gap_register.md` | 同步重写，新增字段关系说明与状态总览 |
+| `priority_recommendation.md` | 新增「本轮修正的三处语义错误」一节 |
+| `scripts/fix_3b6_2_3_4_3_0_5_path_semantics.py` | 新增修复脚本 |
+| `tests/test_3b6_2_3_4_3_0_5_path_semantics.py` | 新增 19 项专项测试 |
+| `tests/test_3b6_2_3_4_3_0_1/2/3/4_*.py` | 同步基线 HEAD 与判定变化 |
+| `logs/*.txt` | 三份日志重新执行 |
+
+**未修改**：`fund_coverage_matrix.json` / `.md`、`source_attempt_summary.json`、
+`data_protection_report.md`、任何历史原始文件、封板报告、数据库、业务代码。
+
+---
+
 ## 2026-12-04 — 阶段3B-6.2.3.4.3.0.4 执行日志元数据与可解决性字段一致性修复
 
 **窄范围修复。不重新进行全局审计，不抓取文件，不改历史证据与数据库。**

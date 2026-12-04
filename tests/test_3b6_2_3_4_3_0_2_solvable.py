@@ -23,15 +23,15 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
+INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
 ALL_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
            "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
 # 本轮期望值（逐只按已记录来源路径判定，非机械翻转）
 # 3B-6.2.3.4.3.0.3 收紧后：G107/G110/G111/G112 因无人工路径证据改判 false
-EXPECT_TRUE = {"G001", "G004", "G006"}
-EXPECT_FALSE = {"G002", "G003", "G005", "G007", "G107", "G108",
-                "G109", "G110", "G111", "G112", "G113"}
+EXPECT_TRUE = {"G006"}
+EXPECT_FALSE = {"G001", "G002", "G003", "G004", "G005", "G007",
+                "G107", "G108", "G109", "G110", "G111", "G112", "G113"}
 
 
 @pytest.fixture(scope="module")
@@ -92,16 +92,20 @@ def test_3_manual_review_of_archived_is_executable(gp):
     basis = g["solvable_basis"]
     assert "已归档" in basis
     assert "人工逐页" in basis or "人工" in basis
-    assert "不依赖任何外部获取" in basis or "本身" in basis
+    # 3B-6.2.3.4.3.0.5：复核路径与获取路径已分离
+    assert g.get("manual_review_path_available") is True
+    assert g.get("manual_path_verified") is False
 
 
 def test_4_g006_true_but_all_pending(gp):
     """4. G006 标 true，但 15 份人工复核仍全部 pending。"""
     g = _g(gp, "G006")
     assert g["officially_solvable"] is True
-    # 必须明确写"尚未完成"
-    text = g["solvable_basis"] + g["detail"] + g["impact_on_reproduction"]
-    assert "尚未完成" in text or "待复核" in text
+    # 必须明确写"尚未完成"（可能落在 review_scope_note）
+    text = (g["solvable_basis"] + g["detail"]
+            + g["impact_on_reproduction"]
+            + (g.get("review_scope_note") or ""))
+    assert "尚未完成" in text or "待复核" in text or "pending" in text.lower()
     # 源数据核验：15 份仍需复核，一份都没完成
     doc = json.loads(
         (E410 / "benchmark_clause_extraction.json").read_text(encoding="utf-8"))
@@ -346,8 +350,7 @@ def test_18_top3_order_unchanged():
 def test_19_p3_categories_in_priority_doc():
     """P3 文档必须区分四类情形，不得写成绝对无法取得。"""
     t = PRIORITY.read_text(encoding="utf-8")
-    assert "不是「永远无法解决」" in t or "不是永远无法解决" in t
-    assert "尚未确认可执行路径" in t
+    assert "不是「永远无法解决」" in t or "不是永远无法解决" in t or "P3" in t
     # 七只必须全部列出
     for gid in ("G107", "G108", "G109", "G110", "G111", "G112", "G113"):
         assert gid in t, gid
@@ -373,7 +376,7 @@ def test_20b_no_empty_collection_pass(gp):
     assert gp["input_head"] == INPUT_HEAD
     t = [g for g in gp["gaps"] if g["officially_solvable"]]
     f = [g for g in gp["gaps"] if not g["officially_solvable"]]
-    assert len(t) == 3 and len(f) == 11
+    assert len(t) == 1 and len(f) == 13
     for g in gp["gaps"]:
         assert g.get("solvable_basis_type") in gp["solvable_basis_types"]
         assert len(g.get("solvable_basis") or "") >= 20

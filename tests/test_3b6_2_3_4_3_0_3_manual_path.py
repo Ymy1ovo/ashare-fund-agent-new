@@ -27,7 +27,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
+INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
 
 # 本轮四条：均无实际人工路径记录 -> false
 FOUR = {"G107": "000051", "G110": "000961",
@@ -151,7 +151,8 @@ def test_6_g110_g112_independent(gp):
 # ---------------------------------------------------------------- 未改动项
 def test_7_other_judgements_unchanged(gp):
     """7. G001-G007、G108、G109、G113 判定不变。"""
-    expect = {"G001": True, "G002": False, "G003": False, "G004": True,
+    # 3B-6.2.3.4.3.0.5：G001/G004 因无目标文件获取记录改判 false
+    expect = {"G001": False, "G002": False, "G003": False, "G004": False,
               "G005": False, "G006": True, "G007": False,
               "G108": False, "G109": False, "G113": False}
     for gid, want in expect.items():
@@ -331,8 +332,9 @@ def test_18b_no_empty_collection_pass(gp):
     assert gp["input_head"] == INPUT_HEAD
     t = [g for g in gp["gaps"] if g["officially_solvable"]]
     f = [g for g in gp["gaps"] if not g["officially_solvable"]]
-    assert len(t) == 3, [g["gap_id"] for g in t]
-    assert len(f) == 11
+    assert len(t) == 1, [g["gap_id"] for g in t]
+    assert t[0]["gap_id"] == "G006"
+    assert len(f) == 13
     # true 的三条必须各有依据
     for g in t:
         assert len(g.get("solvable_basis") or "") >= 20, g["gap_id"]

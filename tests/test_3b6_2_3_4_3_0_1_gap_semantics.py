@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
+INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
 ALL_GAP_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
                "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
@@ -133,7 +133,8 @@ def test_5_001938_p0_impact_is_unreproducible(gp):
     t = g["impact_on_reproduction"]
     assert "无法计算" in t or "无法复现" in t
     assert "完整基准" in t or "完整基准收益" in t
-    assert g["officially_solvable"] is True
+    # 3B-6.2.3.4.3.0.5：无可执行路径 -> false
+    assert g["officially_solvable"] is False
     assert "不得" not in t, "影响字段不应写禁止事项"
 
 
@@ -168,7 +169,8 @@ def test_8_161005_no_publish_date_as_effective(gp):
     g = _g(gp, "G004")
     assert "生效日期" in g["impact_on_reproduction"]
     assert "不得使用公告发布日期替代生效日期" in g["bias_risk"]
-    assert g["officially_solvable"] is True
+    # 3B-6.2.3.4.3.0.5：无可执行路径 -> false
+    assert g["officially_solvable"] is False
     # 缺口里不得凭空给出一个生效日期
     assert "2026-10-31" not in g["official_source_available"]
 
@@ -333,7 +335,7 @@ def test_17_no_vacuous_assertion():
 def test_17b_no_empty_collection_pass(gp):
     """17b. 不允许空集合导致假通过。"""
     assert len(gp["gaps"]) == 14
-    assert len(gp["field_semantics"]) == 6
+    assert len(gp["field_semantics"]) >= 6
     assert gp["input_head"] == INPUT_HEAD
     # 每条记录都必须有非空的关键字段
     for g in gp["gaps"]:

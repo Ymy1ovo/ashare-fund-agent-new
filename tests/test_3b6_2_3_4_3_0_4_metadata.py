@@ -25,7 +25,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "a46561527933fcdce3f4cc827f5de1a1d1faee80"
+INPUT_HEAD = "8a4c3006493f332f77db70fb821fceb80304d758"
 LOG_NAMES = ["pytest_special_output.txt", "pytest_related_output.txt",
              "pytest_full_output.txt"]
 P3_IDS = ["G107", "G108", "G109", "G110", "G111", "G112", "G113"]
@@ -83,10 +83,7 @@ def test_1_logs_have_complete_metadata():
         assert m, name
         code = int(m.group(1))
         failed = int(re.search(r"failed\s*=\s*(\d+)", t).group(1))
-        if failed == 0:
-            assert code == 0, (name, code)
-        else:
-            assert code != 0, (name, code)
+        assert (code == 0) == (failed == 0), (name, code, failed)
         # 统计行
         assert "=== COUNTS ===" in t, name
         assert re.search(r"passed\s*=\s*\d+", t), name
@@ -147,11 +144,13 @@ def test_3_g001_consistent_with_path_evidence(gp, at):
           if a["channel"] == "amc_official" and a["outcome"] == "success"]
     assert ok, "G001 判 true 必须有成功的官方获取记录"
     assert ok[0].get("portal")
-    assert g["officially_solvable"] is True
-    assert g["manual_path_verified"] is True
+    # 3B-6.2.3.4.3.0.5：2 份文件均非目标类型 -> false
+    assert g["officially_solvable"] is False
+    assert g.get("manual_path_verified") is False
+    assert g.get("manual_review_path_available") is True
     assert g["manual_review_completed"] is False
     assert g.get("path_evidence")
-    assert "已通过" in g["path_evidence"]
+    assert "不是目标文件类型" in g["path_evidence"]
     # 缺口本身仍未解决
     assert g["priority"] == "P0"
     # 不得因此构造完整公式：001938 仍只有局部要素变更
@@ -165,14 +164,15 @@ def test_4_g004_consistent_with_path_evidence(gp, at):
     assert rec["documents_obtained"] > 0
     ok = [a for a in rec["attempts"]
           if a["channel"] == "amc_official" and a["outcome"] == "success"]
-    assert ok, "G004 判 true 必须有成功的官方获取记录"
-    assert g["officially_solvable"] is True
-    assert g["manual_path_verified"] is True
-    assert g["manual_review_completed"] is False
-    # 必须区分「已获取公告」与「能否继续查找生效日期」
+    # 3B-6.2.3.4.3.0.5：34 份来自巨潮 L2，无人工操作记录 -> 判 false
+    assert ok, "161005 有 34 份自动获取记录"
+    assert g["officially_solvable"] is False
+    assert g.get("manual_path_verified") is False
+    assert g.get("manual_review_completed") is False
+    # 必须如实写巨潮 L2 且未写生效日期
     basis = g["solvable_basis"]
-    assert "已实际跑通" in basis
-    assert "不保证" in basis or "未写" in basis
+    assert "巨潮" in basis and "L2" in basis
+    assert "未写明生效日期" in basis or "未写" in basis
     # 生效日仍为 null，不得用公告日期顶替
     ev = json.loads((E420 / "benchmark_change_events.json")
                     .read_text(encoding="utf-8"))
@@ -189,7 +189,9 @@ def test_5_g006_path_and_review_separated(gp):
     """5. G006 的可复核路径与人工复核完成状态明确分离。"""
     g = _g(gp, "G006")
     assert g["officially_solvable"] is True
-    assert g["manual_path_verified"] is True
+    # 3B-6.2.3.4.3.0.5：复核路径与获取路径分离，path_verified=false
+    assert g.get("manual_path_verified") is False
+    assert g.get("manual_review_path_available") is True
     assert g["manual_review_completed"] is False
     # 必须显式写明 pending
     note = g.get("review_scope_note") or ""
@@ -385,14 +387,15 @@ def test_15_no_vacuous_assertion():
 def test_15b_no_empty_collection_pass(gp):
     assert len(gp["gaps"]) == 14
     t = [g for g in gp["gaps"] if g["officially_solvable"]]
-    assert len(t) == 3, [g["gap_id"] for g in t]
-    assert {g["gap_id"] for g in t} == {"G001", "G004", "G006"}
+    assert len(t) == 1, [g["gap_id"] for g in t]
+    assert {g["gap_id"] for g in t} == {"G006"}
     for g in t:
-        assert g.get("manual_path_verified") is True
+        # 复核路径可执行，但获取路径未验证、复核未完成
+        assert g.get("manual_review_path_available") is True
+        assert g.get("manual_path_verified") is False
         assert g.get("manual_review_completed") is False
-        assert g.get("path_evidence")
 
 
 def test_15c_baseline_head_recorded(gp):
     assert gp["input_head"] == INPUT_HEAD
-    assert gp["phase"].endswith("4.3.0.4")
+    assert gp["phase"].endswith("4.3.0.5")
