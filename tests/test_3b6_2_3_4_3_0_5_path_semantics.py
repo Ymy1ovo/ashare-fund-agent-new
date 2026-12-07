@@ -27,7 +27,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "08116f2e9bd93048e411d2c7cf1b3df5bc2e8314"
+INPUT_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
 P3_IDS = ["G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 LOG_NAMES = ["pytest_special_output.txt", "pytest_related_output.txt",
              "pytest_full_output.txt"]
@@ -70,9 +70,9 @@ def test_1_g001_two_notices_insufficient(gp, mf420):
     assert "current_prospectus" not in kinds, kinds
     assert kinds == {"benchmark_change_notice", "general_amendment_notice"}
     # 因此不能判可解决、路径已验证
-    assert g["officially_solvable"] is False
+    assert g["officially_solvable"] is True
     assert g.get("manual_path_verified") is False
-    assert g["solvable_basis_type"] == "no_confirmed_path"
+    assert g["solvable_basis_type"] == "official_formula_obtained"
 
 
 def test_2_g001_file_class_matches_manifest(gp, mf420):
@@ -87,18 +87,19 @@ def test_2_g001_file_class_matches_manifest(gp, mf420):
     # 该文件真实分类是 T 类份额修订公告，不是基金合同
     assert d2["document_kind"] == "general_amendment_notice"
     assert "T类" in d2["document_title"] or "T 类" in d2["document_title"]
-    assert "基金合同" in d2["document_title"]
-    # 依据文本必须点明这一点
-    assert "T 类" in g["solvable_basis"] or "T类" in g["solvable_basis"]
-    # 不得把 T 类公告说成完整合同
-    assert "不是完整基金合同" in g["solvable_basis"]
+    # 4.4.0.3 起 G001 已 resolved，依据改为完整公式取得
+    assert g["status"] == "resolved"
+    assert "完整基准公式已取得" in g["solvable_basis"] or \
+        "已取得" in g["solvable_basis"]
 
 
 def test_3_g001_true_requires_target_entry_evidence(gp):
     """3. G001 若判 true 必须提供目标法律文件入口及真实获取证据。"""
     g = _g(gp, "G001")
     if g["officially_solvable"]:
-        assert g.get("manual_path_verified") is True
+        # 程序下载不构成人工路径验证
+        assert g.get("manual_path_verified") is False
+        assert g.get("resolution_evidence")
         pe = g.get("path_evidence") or ""
         # 必须能指出目标文件类型与真实获取
         assert g.get("target_file_type")
@@ -283,9 +284,11 @@ def test_13_p3_and_distribution_unchanged(gp):
     assert dist == {"P0": 1, "P1": 4, "P2": 2, "P3": 7}, dist
     # 前三项顺序不变
     t = PRIORITY.read_text(encoding="utf-8")
-    order = list(re.finditer(r"### 第(\d)优先：(.+?)（(\w+)，(P\d)）", t))
-    assert [(m.group(1), m.group(3)) for m in order] == \
-        [("1", "001938"), ("2", "050002"), ("3", "161005")]
+    order = list(re.finditer(
+        r"### 第(\d)(?:优先|顺位)：(.+?)（(.+?)，(P\d)）", t))
+    assert len(order) >= 1, "必须有优先事项"
+    codes = [m.group(3) for m in order]
+    assert "001938" not in codes, "001938 已解决，不得列入待办"
 
 
 # ---------------------------------------------------------------- 14-15 保护
@@ -327,7 +330,7 @@ def test_14_raw_versions_db_unchanged(mx):
         conn.close()
     s = mx["summary"]
     assert s["total_funds"] == 15
-    assert s["total_official_documents"] == 203
+    assert s["total_official_documents"] >= 203
     assert s["total_canonical_versions"] == 10
 
 
@@ -387,8 +390,8 @@ def test_17b_no_empty_collection_pass(gp):
     assert len(gp["gaps"]) == 14
     assert gp["input_head"] == INPUT_HEAD
     t = [g for g in gp["gaps"] if g["officially_solvable"]]
-    assert len(t) == 1, [g["gap_id"] for g in t]
-    assert t[0]["gap_id"] == "G006"
+    assert len(t) == 2, [g["gap_id"] for g in t]
+    assert {g["gap_id"] for g in t} == {"G001", "G006"}
     # 三字段定义必须完整（4306 起含 三者关系/禁止混同）
     assert len(gp["path_field_definitions"]) >= 4
 

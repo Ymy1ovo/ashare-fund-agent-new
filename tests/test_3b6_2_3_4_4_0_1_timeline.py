@@ -313,8 +313,10 @@ def test_16_gap_register_untouched():
     gp = json.loads(
         (ROOT / "reports/evidence/phase3B6_2_3_4_3_0"
          / "evidence_gap_register.json").read_text(encoding="utf-8"))
+    # 4.4.0.3 已入账为 resolved：可解决性更新，人工路径仍为 false
     g1 = [x for x in gp["gaps"] if x["gap_id"] == "G001"][0]
-    assert g1["officially_solvable"] is False
+    assert g1["status"] == "resolved"
+    assert g1["officially_solvable"] is True
     assert g1["manual_path_verified"] is False
 
 

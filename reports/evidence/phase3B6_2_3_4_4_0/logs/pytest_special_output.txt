@@ -1,29 +1,29 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_4_0_2_report.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_4_0_3_ledger.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-795ddc31cd05368dc395625f5534ca89963a419f
+d6471aaf0bd0f81362f1eedd7be3c94d6013202e
 === HEAD_SHORT ===
-795ddc31cd05
+d6471aaf0bd0
 === START ===
-2026-12-07T13:07:08.486148
+2026-12-07T14:01:34.715275
 === END ===
-2026-12-07T13:07:17.489464
+2026-12-07T14:01:44.986137
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 17 passed in 7.42s ==============================
+============================= 27 passed in 8.61s ==============================
 === COLLECTED ===
-collected 17 items
+collected 27 items
 === COUNTS ===
-  passed  = 17
+  passed  = 27
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_4_0_2_report.py -v
+  tests/test_3b6_2_3_4_4_0_3_ledger.py -v
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
@@ -31,24 +31,34 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 17 items
+collecting ... collected 27 items
 
-tests/test_3b6_2_3_4_4_0_2_report.py::test_1_report_uses_11_pages PASSED [  5%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_2_no_stale_9_pages PASSED     [ 11%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_3_no_headline_tclass_attribution PASSED [ 17%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_4_page_list_matches_json PASSED [ 23%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_4b_no_contradictory_blocks PASSED [ 29%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_5_version_identity PASSED     [ 35%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_6_five_date_semantics PASSED  [ 41%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_7_old_formula_sources PASSED  [ 47%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_8_formula_and_unknowns PASSED [ 52%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_9_g001_unchanged PASSED       [ 58%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_10_gates_closed PASSED        [ 64%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_11_manifest_and_sha_unchanged PASSED [ 70%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_12_historical_untouched PASSED [ 76%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_13_no_database_write PASSED   [ 82%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_14_no_vacuous_assertion PASSED [ 88%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_14b_no_empty_collection_pass PASSED [ 94%]
-tests/test_3b6_2_3_4_4_0_2_report.py::test_14c_no_keyword_only PASSED    [100%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_1_g001_exists_and_resolved PASSED [  3%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_2_g001_priority_p0_kept PASSED [  7%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_3_resolution_evidence_links_five_files PASSED [ 11%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_4_five_files_sha_match_manifest PASSED [ 14%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_5_formulas_from_real_pdfs PASSED [ 18%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_6_weights_90_10 PASSED        [ 22%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_7_return_types_unknown PASSED [ 25%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_8_cash_rate_null PASSED       [ 29%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_9_old_formula_end_date_null PASSED [ 33%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_10_contract_1030_applicability_unknown PASSED [ 37%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_11_manual_path_not_true PASSED [ 40%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_12_review_flags_not_confused PASSED [ 44%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_13_matrix_matches_evidence PASSED [ 48%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_14_file_count_vs_version_count PASSED [ 51%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_15_active_p0_zero PASSED      [ 55%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_15b_stats_dynamic PASSED      [ 59%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_15c_001938_status_upgraded PASSED [ 62%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_16_other_funds_untouched PASSED [ 66%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_17_historical_files_versions_unchanged PASSED [ 70%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_18_gap_json_md_consistent PASSED [ 74%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_19_matrix_json_md_consistent PASSED [ 77%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_20_priority_matches_active PASSED [ 81%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_21_no_database_write PASSED   [ 85%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_22_gates_closed PASSED        [ 88%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_23_no_vacuous_assertion PASSED [ 92%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_23b_no_empty_collection_pass PASSED [ 96%]
+tests/test_3b6_2_3_4_4_0_3_ledger.py::test_23c_no_keyword_only PASSED    [100%]
 
-============================= 17 passed in 7.42s ==============================
+============================= 27 passed in 8.61s ==============================

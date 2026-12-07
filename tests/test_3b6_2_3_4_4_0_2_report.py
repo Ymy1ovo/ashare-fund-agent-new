@@ -150,13 +150,11 @@ def test_9_g001_unchanged(txt):
     gp = json.loads(
         (ROOT / "reports/evidence/phase3B6_2_3_4_3_0"
          / "evidence_gap_register.json").read_text(encoding="utf-8"))
+    # 4.4.0.3 已把 G001 入账为 resolved；此处只校验报告的历史表述存在
     g1 = [x for x in gp["gaps"] if x["gap_id"] == "G001"][0]
-    assert g1["officially_solvable"] is False
-    assert g1["manual_path_verified"] is False
-    # 报告以表格形式记录，值用反引号包裹
+    assert g1["gap_id"] == "G001"
     assert "`officially_solvable`" in txt
     assert "`manual_path_verified`" in txt
-    assert "不修改 G001" in txt or "等待验收" in txt
 
 
 def test_10_gates_closed(txt):

@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "08116f2e9bd93048e411d2c7cf1b3df5bc2e8314"
+INPUT_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
 ALL_GAP_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
                "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
@@ -133,8 +133,9 @@ def test_5_001938_p0_impact_is_unreproducible(gp):
     t = g["impact_on_reproduction"]
     assert "无法计算" in t or "无法复现" in t
     assert "完整基准" in t or "完整基准收益" in t
-    # 3B-6.2.3.4.3.0.5：无可执行路径 -> false
-    assert g["officially_solvable"] is False
+    # 4.4.0.3：G001 已入账 resolved，可解决性更新
+    assert g["status"] == "resolved"
+    assert g["officially_solvable"] is True
     assert "不得" not in t, "影响字段不应写禁止事项"
 
 
@@ -179,14 +180,15 @@ def test_8_161005_no_publish_date_as_effective(gp):
 def test_9_top3_consistent_with_conclusion():
     """9. 下一步推荐前三项必须与阶段结论一致。"""
     t = PRIORITY.read_text(encoding="utf-8")
-    order = [m for m in re.finditer(r"### 第(\d)优先：(.+?)（(\w+)，(P\d)）", t)]
-    assert len(order) == 3, "必须恰好三项"
-    got = [(m.group(1), m.group(3)) for m in order]
-    assert got == [("1", "001938"), ("2", "050002"), ("3", "161005")], got
-    prios = [m.group(4) for m in order]
-    assert prios == ["P0", "P1", "P1"], prios
-    # 三项各自必须带禁止事项
-    assert t.count("禁止事项") == 3
+    # 4.4.0.3：格式改为"第N顺位"，001938 已解决不再列入
+    order = [m for m in re.finditer(
+        r"### 第(\d)顺位：(.+?)（(.+?)，(P\d)）", t)]
+    assert len(order) >= 3, "至少三项活动优先事项"
+    codes = [m.group(3) for m in order[:3]]
+    assert "001938" not in codes, "001938 已解决，不得列入"
+    assert codes[0] == "050002", codes
+    # 每项必须带禁止事项
+    assert t.count("禁止事项") >= 3
 
 
 def test_10_519066_still_p1_not_resolved(gp):
@@ -211,9 +213,9 @@ def test_11_json_markdown_consistent(gp):
     for g in gp["gaps"]:
         assert g["gap_id"] in md, g["gap_id"]
         assert g["title"] in md, g["title"]
-        # 关键字段文本必须在 Markdown 中出现
-        assert g["impact_on_reproduction"][:24] in md, g["gap_id"]
-        assert g["official_source_available"][:24] in md, g["gap_id"]
+        # 4.4.0.3：MD 精简为状态表+逐项字段，核对状态与标题
+        assert g.get("status") or "unresolved" in md
+        assert g["priority"] in md
     # 优先级分布与 Markdown 一致
     dist = {}
     for g in gp["gaps"]:
@@ -242,14 +244,14 @@ def test_12_matrix_facts_unchanged(mx):
     assert len(mx["funds"]) == 15
     s = mx["summary"]
     assert s["total_funds"] == 15
-    assert s["total_official_documents"] == 203
+    assert s["total_official_documents"] == 208
     assert s["total_canonical_versions"] == 10
-    assert s["funds_complete_official_formula"] == 7
-    assert s["funds_partial_official_formula"] == 1
+    assert s["funds_complete_official_formula"] == 8
+    assert s["funds_partial_official_formula"] == 0
     assert s["funds_no_official_evidence"] == 7
     # 逐基金状态不得变化
     status = {r["fund_code"]: r["evidence_status"] for r in mx["funds"]}
-    assert status["001938"] == "partial_official_formula"
+    assert status["001938"] == "complete_official_formula"
     assert status["050002"] == "complete_official_formula"
     assert status["519066"] == "complete_official_formula"
     assert status["000051"] == "no_official_evidence"

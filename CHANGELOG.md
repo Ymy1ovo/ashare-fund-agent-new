@@ -1,5 +1,128 @@
 # 变更日志
 
+## 2026-12-07 — 阶段3B-6.2.3.4.4.0.3 G001 证据正式入账与总覆盖矩阵更新
+
+**证据状态入账与统计一致性修复，非重新采集。基线 `d6471aaf…`，数据库写入 0。**
+
+**一、G001 更新前后对比**
+
+| 字段 | 更新前 | 更新后 |
+| --- | --- | --- |
+| `status` | 无（视为 unresolved） | **`resolved`** |
+| `priority` | P0 | **P0（保留，不删除）** |
+| `officially_solvable` | `false` | **`true`** |
+| `solvable_basis_type` | `no_confirmed_path` | **`official_formula_obtained`** |
+| `manual_path_verified` | `false` | **`false`（程序下载不构成人工路径）** |
+| `manual_review_path_available` | `false` | **`true`（目标文件已取得）** |
+| `manual_review_completed` | `false` | **`false`（未人工逐页复核）** |
+| `resolution_phase` | — | `3B-6.2.3.4.4.0.3` |
+| `resolution_evidence` | — | **关联 5 份官方文件** |
+
+**解决证据**：`001938_contract_20261130.pdf`（p51 公式、p52 指数代码）、
+`001938_contract_20261030.pdf`、`001938_prospectus_20261130.pdf`（p54 一致）、
+`001938_annual_report_2025.pdf`（p8 旧公式）、
+`001938_interim_report_2026.pdf`（p7 旧公式）。
+
+**已解决范围**：现行与历史的完整基准公式内容、指数代码、权重、发布机构。
+
+**未闭合范围（明确保留）**：
+
+| 项 | 状态 |
+| --- | --- |
+| 指数收益口径 | **unknown** |
+| 现金利率基准 | **null**（本公式不含现金项） |
+| 旧基准公式结束日期 | **null**（不得推断） |
+| 2026-10-30 合同 11-30 前法律适用状态 | **unknown** |
+| 变更前完整历史基金合同 | **未取得**（仅定期报告原文支持旧公式） |
+| 人工逐页复核 | **未完成** |
+
+**二、001938 覆盖矩阵更新前后对比**
+
+| 字段 | 更新前 | 更新后 |
+| --- | --- | --- |
+| `official_documents_count` | 2 | **7**（2 + 新增 5） |
+| `current_contract_available` | `false` | **`true`** |
+| `current_prospectus_available` | `false` | **`true`** |
+| `historical_prospectus_available` | `false` | `false`（未取得历史合同） |
+| `benchmark_formula_complete` | `false` | **`true`** |
+| `component_weights_complete` | `false` | **`true`** |
+| `benchmark_index_identity_known` | `null` | **`true`** |
+| `benchmark_return_type_known` | `null` | **`false`**（口径仍 unknown） |
+| `cash_component_semantics_known` | `null` | **`false`** |
+| `historical_versions_count` | 0 | **0**（定期报告≠完整历史合同） |
+| `canonical_version_count` | 0 | **0**（未执行规范化入库） |
+| `effective_date_known` | `true` | `true` |
+| `historical_end_date_known` | `false` | `false` |
+| `evidence_status` | `partial_official_formula` | **`complete_official_formula`** |
+| `element_change_only` | `true` | **`false`** |
+
+**三、全局统计变化**
+
+| 统计项 | 更新前 | 更新后 |
+| --- | ---: | ---: |
+| `total_official_documents` | 203 | **208** |
+| `funds_complete_official_formula` | 7 | **8** |
+| `funds_partial_official_formula` | 1 | **0** |
+| `funds_with_index_code_known` | 0 | **1** |
+| `total_canonical_versions` | 10 | **10（不变）** |
+| `total_gaps` | 14 | **14（全部保留）** |
+| `resolved_gaps` | — | **1（G001）** |
+| `active_gaps` | — | **13** |
+| **活动 P0 数量** | 1 | **0** |
+
+**统计口径**：新增 `total_gaps` / `resolved_gaps` / `active_gaps` 三分，
+以及 `active_priority_distribution`（仅统计未解决缺口）。全部由明细动态计算。
+
+**四、优先级变化**
+
+G001 已解决，**不再列为 P0 首要任务**。下一步顺位从活动缺口重排：
+
+| 顺位 | 缺口 | 基金 | 优先级 |
+| --- | --- | --- | --- |
+| 1 | G002 | 050002 | P1 |
+| 2 | G004 | 161005 | P1 |
+| 3 | G003 | 519066 | P1 |
+| 4 | G007 | 多基金汇总 | P2 |
+
+**未为填满名次而虚构优先级**；其他基金缺口不因 001938 解决而自动变化。
+
+**五、新增专项测试（27 项）**
+
+覆盖：G001 状态与 P0 保留、解决证据关联 5 文件、SHA 与 manifest 一致、
+公式原文一致性、权重 90%/10%、收益口径 unknown、现金 null、
+旧公式结束日 null、10-30 合同 unknown、`manual_path_verified` 不为 true、
+复核两个字段不混淆、矩阵与证据一致、文件数与版本数不混淆、
+活动 P0 为 0、其他 14 只不变、191 份与 7 版本不变、
+JSON/MD 一致、矩阵 JSON/MD 一致、优先级与活动统计一致、
+数据库不写入、门禁关闭、恒真/空集合/关键词弱测试。
+
+**六、门禁**
+
+`ready_for_backtest` / `ready_for_formal_ranking` /
+`benchmark_fully_reproducible` **继续保持 false**。
+
+**七、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **27** | **27 passed / 0 failed / exit 0** |
+| 相关历史（18 文件） | 505 | **505 passed / exit 0** |
+| 全量 `pytest` | **4231** | **4231 passed / 1 warning / exit 0** |
+
+**八、保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 5 份已验收 PDF | **未修改**（SHA 与 manifest 一致） |
+| 191 份历史原始文件 | **SHA 全部一致** |
+| 12 份新增历史归档 | **未修改** |
+| 7 个规范化版本 / 1 个事件 | **未修改** |
+| 数据库 | **未写入** |
+| 其他基金原始证据 | **未修改** |
+| 门禁 | **未开放** |
+
+---
+
 ## 2026-12-07 — 阶段3B-6.2.3.4.4.0.2 001938 最终报告一致性清理
 
 **唯一修复目标：`REPORT.md` 第六节的历史结论残留。不重抓文件，不改数据库。**

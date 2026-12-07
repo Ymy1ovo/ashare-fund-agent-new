@@ -256,11 +256,11 @@ def test_19_gap_status_not_modified():
         (ROOT / "reports/evidence/phase3B6_2_3_4_3_0"
          / "evidence_gap_register.json").read_text(encoding="utf-8"))
     g1 = [x for x in gp["gaps"] if x["gap_id"] == "G001"][0]
-    # 仍是 4306 轮的状态，本轮未改
-    assert g1["officially_solvable"] is False
+    # 4.4.0.3 已把 G001 入账为 resolved；人工路径仍为 false
+    assert g1["status"] == "resolved"
     assert g1["manual_path_verified"] is False
-    # 本轮只新增证据，不修改登记册本身
-    assert gp["phase"].startswith("3B-6.2.3.4.3.0")
+    # 全部 14 条缺口必须保留
+    assert len(gp["gaps"]) == 14
 
 
 def test_20_search_log_steps(man):

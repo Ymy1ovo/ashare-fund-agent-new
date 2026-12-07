@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.3.0",
- "input_head": "04d093aef574585c4365dc6eeb6421d667639cef",
- "generated_at": "2026-12-03T17:31:50",
+ "phase": "3B-6.2.3.4.4.0.3",
+ "input_head": "d6471aaf0bd0f81362f1eedd7be3c94d6013202e",
+ "generated_at": "2026-12-07T13:25:46",
  "note": "全量只读盘点；所有字段可追溯到具体文件、SHA 或页码。无证据者保持 null/unknown，不推断。",
  "evidence_status_enum": {
   "complete_official_formula": "完整官方基准公式：全部成分与权重齐备，来源为官方文件",
@@ -21,31 +21,39 @@
   "total_funds": 15,
   "funds_with_official_documents": 8,
   "funds_without_official_documents": 7,
-  "funds_complete_official_formula": 7,
-  "funds_partial_official_formula": 1,
+  "funds_complete_official_formula": 8,
+  "funds_partial_official_formula": 0,
   "funds_official_doc_no_clause": 0,
   "funds_manual_review_required": 0,
   "funds_third_party_only": 0,
   "funds_no_official_evidence": 7,
   "evidence_status_distribution": {
    "no_official_evidence": 7,
-   "complete_official_formula": 7,
-   "partial_official_formula": 1
+   "complete_official_formula": 8
   },
-  "total_official_documents": 203,
+  "total_official_documents": 208,
   "total_canonical_versions": 10,
   "funds_with_effective_date": 2,
   "funds_with_historical_end_date": 0,
-  "funds_with_index_code_known": 0,
+  "funds_with_index_code_known": 1,
   "funds_with_return_type_known": 0,
   "funds_with_change_notice": 3,
   "funds_requiring_manual_image_review": 3,
   "files_requiring_manual_image_review": 15,
   "files_manual_image_review_pending": 15,
-  "total_unresolved_items": 57,
+  "total_unresolved_items": 59,
+  "consistency_note": "所有统计由 matrix / gaps 明细动态计算，文件数与版本数严格分开",
   "gap_count": 14,
+  "resolved_gap_count": 1,
+  "active_gap_count": 13,
   "gap_priority_distribution": {
    "P0": 1,
+   "P1": 4,
+   "P2": 2,
+   "P3": 7
+  },
+  "active_gap_priority_distribution": {
+   "P0": 0,
    "P1": 4,
    "P2": 2,
    "P3": 7
@@ -54,7 +62,10 @@
   "p1_count": 4,
   "p2_count": 2,
   "p3_count": 7,
-  "consistency_note": "所有统计由 matrix / gaps 明细动态计算，文件数与版本数严格分开"
+  "active_p0_count": 0,
+  "active_p1_count": 4,
+  "active_p2_count": 2,
+  "active_p3_count": 7
  },
  "funds": [
   {
@@ -725,16 +736,16 @@
    "fund_code": "001938",
    "fund_name": "中欧时代先锋",
    "manager": "中欧基金管理公司",
-   "official_documents_count": 2,
-   "current_contract_available": false,
-   "current_prospectus_available": false,
+   "official_documents_count": 7,
+   "current_contract_available": true,
+   "current_prospectus_available": true,
    "historical_prospectus_available": false,
    "benchmark_clause_available": true,
-   "benchmark_formula_complete": false,
-   "component_weights_complete": false,
-   "benchmark_index_identity_known": null,
-   "benchmark_return_type_known": null,
-   "cash_component_semantics_known": null,
+   "benchmark_formula_complete": true,
+   "component_weights_complete": true,
+   "benchmark_index_identity_known": true,
+   "benchmark_return_type_known": false,
+   "cash_component_semantics_known": false,
    "official_change_notice_available": true,
    "historical_versions_count": 0,
    "canonical_version_count": 0,
@@ -747,23 +758,78 @@
    "image_manual_review_pending": 0,
    "image_review_file_ids": [],
    "evidence_level": "L1",
-   "evidence_status": "partial_official_formula",
+   "evidence_status": "complete_official_formula",
    "unresolved_items": [
-    "缺少现行基金合同",
-    "缺少现行招募说明书",
-    "基准公式不完整"
+    "指数收益口径（价格/全收益/净收益）未知",
+    "现金项语义未知（本公式不含现金基准）",
+    "旧基准公式结束日期未知（null）",
+    "2026-10-30 合同在 2026-11-30 前的法律适用状态 unknown",
+    "未取得变更前的完整历史基金合同（仅定期报告原文支持旧公式）"
    ],
    "source_file_ids": [
     "001938_benchmark_change_notice_01.pdf",
-    "001938_current_contract_01.pdf"
+    "001938_current_contract_01.pdf",
+    "001938_contract_20261130.pdf",
+    "001938_contract_20261030.pdf",
+    "001938_prospectus_20261130.pdf",
+    "001938_annual_report_2025.pdf",
+    "001938_interim_report_2026.pdf"
    ],
-   "source_file_count": 2,
+   "source_file_count": 7,
    "document_kinds": {
     "benchmark_change_notice": 1,
-    "general_amendment_notice": 1
+    "general_amendment_notice": 1,
+    "current_contract": 1,
+    "contract_revision": 1,
+    "current_prospectus": 1,
+    "annual_report": 1,
+    "interim_report": 1
    },
    "clause_record_count": 1,
-   "element_change_only": true
+   "element_change_only": false,
+   "ledger_updated_phase": "3B-6.2.3.4.4.0.3",
+   "ledger_updated_at": "2026-12-07T13:25:46",
+   "previous_fields_4403": {
+    "official_documents_count": 7,
+    "current_contract_available": true,
+    "current_prospectus_available": true,
+    "benchmark_formula_complete": true,
+    "component_weights_complete": true,
+    "benchmark_index_identity_known": true,
+    "benchmark_return_type_known": false,
+    "cash_component_semantics_known": false,
+    "historical_versions_count": 0,
+    "canonical_version_count": 0,
+    "historical_end_date_known": false,
+    "evidence_status": "complete_official_formula",
+    "unresolved_items": [
+     "指数收益口径（价格/全收益/净收益）未知",
+     "现金项语义未知（本公式不含现金基准）",
+     "旧基准公式结束日期未知（null）",
+     "2026-10-30 合同在 2026-11-30 前的法律适用状态 unknown",
+     "未取得变更前的完整历史基金合同（仅定期报告原文支持旧公式）"
+    ],
+    "source_file_ids": [
+     "001938_benchmark_change_notice_01.pdf",
+     "001938_current_contract_01.pdf",
+     "001938_contract_20261130.pdf",
+     "001938_contract_20261030.pdf",
+     "001938_prospectus_20261130.pdf",
+     "001938_annual_report_2025.pdf",
+     "001938_interim_report_2026.pdf"
+    ],
+    "source_file_count": 7,
+    "document_kinds": {
+     "benchmark_change_notice": 1,
+     "general_amendment_notice": 1,
+     "current_contract": 2,
+     "contract_revision": 2,
+     "current_prospectus": 2,
+     "annual_report": 2,
+     "interim_report": 2
+    },
+    "element_change_only": false
+   }
   },
   {
    "fund_code": "012346",

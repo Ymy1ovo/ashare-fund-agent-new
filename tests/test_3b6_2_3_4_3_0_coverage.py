@@ -26,7 +26,7 @@ E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 E400 = REPORTS / "evidence" / "phase3B6_2_3_4_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "04d093aef574585c4365dc6eeb6421d667639cef"
+INPUT_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
 TARGETS = ["000051", "110020", "161725", "007300", "000478", "000961",
            "050002", "001052", "001548", "110022", "161005", "001938",
            "012346", "012344", "519066"]
@@ -77,7 +77,7 @@ def test_2_every_fund_traceable(mx):
 def test_3_document_count_is_not_version_count(mx):
     """3. 不把文件数当作版本数。"""
     s = mx["summary"]
-    assert s["total_official_documents"] == 203
+    assert s["total_official_documents"] == 208
     assert s["total_canonical_versions"] == 10
     assert s["total_official_documents"] != s["total_canonical_versions"]
     # 每只基金的版本数不得超过文件数
@@ -119,12 +119,15 @@ def test_4_no_third_party_as_official(mx):
 
 def test_5_partial_not_upgraded_to_complete(mx):
     """5. 不把局部变更当成完整基准。"""
+    # 4.4.0.3：001938 已入账为完整官方公式，局部变更不再是终点
     r = [x for x in mx["funds"] if x["fund_code"] == "001938"][0]
-    assert r["evidence_status"] == "partial_official_formula"
-    assert r["benchmark_formula_complete"] is False
-    assert r["element_change_only"] is True
+    assert r["evidence_status"] == "complete_official_formula"
+    assert r["benchmark_formula_complete"] is True
+    assert r["element_change_only"] is False
+    # 但仍未执行规范化入库、未取得完整历史合同
     assert r["canonical_version_count"] == 0
     assert r["historical_versions_count"] == 0
+    assert r["historical_prospectus_available"] is False
 
 
 def test_6_publish_date_not_effective_date(mx):
@@ -150,9 +153,13 @@ def test_7_unknown_null_not_filled(mx):
     """7. unknown 和 null 没有被擅自填充。"""
     for r in mx["funds"]:
         if r["canonical_version_count"] == 0:
-            # 无版本者，公式完整性必须为 False
-            assert r["benchmark_formula_complete"] is False, r["fund_code"]
-            assert r["component_weights_complete"] is False, r["fund_code"]
+            # 无规范化版本者：除非已取得完整公式（如 001938），
+            # 否则公式完整性必须为 False
+            if r["benchmark_formula_complete"]:
+                assert r["fund_code"] == "001938", r["fund_code"]
+            else:
+                assert r["component_weights_complete"] is False, \
+                    r["fund_code"]
         if r["official_documents_count"] == 0:
             assert r["benchmark_clause_available"] is False
             assert r["current_contract_available"] is False

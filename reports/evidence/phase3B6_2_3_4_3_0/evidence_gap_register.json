@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.3.0.6",
- "input_head": "08116f2e9bd93048e411d2c7cf1b3df5bc2e8314",
- "generated_at": "2026-12-04T16:28:20",
+ "phase": "3B-6.2.3.4.4.0.3",
+ "input_head": "d6471aaf0bd0f81362f1eedd7be3c94d6013202e",
+ "generated_at": "2026-12-07T13:25:46",
  "priority_definition": {
   "P0": "不解决就无法正确复现核心基准",
   "P1": "影响历史时间线和收益评价",
@@ -11,28 +11,71 @@
  "note": "优先级依据逐项写明，不为提高进度虚高",
  "summary": {
   "total_gaps": 14,
-  "solvable_true": 1,
-  "solvable_false": 13,
-  "manual_path_verified_true": 0,
-  "manual_review_path_available_true": 2,
-  "manual_review_completed_true": 0,
+  "resolved_gaps": 1,
+  "active_gaps": 13,
+  "resolved_gap_ids": [
+   "G001"
+  ],
+  "active_gap_ids": [
+   "G002",
+   "G003",
+   "G004",
+   "G005",
+   "G006",
+   "G007",
+   "G107",
+   "G108",
+   "G109",
+   "G110",
+   "G111",
+   "G112",
+   "G113"
+  ],
   "priority_distribution": {
    "P0": 1,
    "P1": 4,
    "P2": 2,
    "P3": 7
   },
-  "p0_count": 1,
-  "p1_count": 4,
-  "p2_count": 2,
-  "p3_count": 7,
+  "resolved_priority_distribution": {
+   "P0": 1,
+   "P1": 0,
+   "P2": 0,
+   "P3": 0
+  },
+  "active_priority_distribution": {
+   "P0": 0,
+   "P1": 4,
+   "P2": 2,
+   "P3": 7
+  },
+  "active_p0_count": 0,
+  "active_p1_count": 4,
+  "active_p2_count": 2,
+  "active_p3_count": 7,
+  "solvable_true": 2,
+  "solvable_false": 12,
+  "manual_path_verified_true": 0,
+  "manual_review_path_available_true": 3,
+  "manual_review_completed_true": 0,
   "basis_type_distribution": {
-   "no_confirmed_path": 10,
+   "official_formula_obtained": 1,
    "material_lacks_information": 2,
+   "no_confirmed_path": 9,
    "archived_file_manual_review": 1,
    "aggregate_not_fully_confirmed": 1
   },
-  "consistency_note": "所有统计由 gaps 明细动态计算；基金数与文件数严格分开统计"
+  "active_basis_type_distribution": {
+   "material_lacks_information": 2,
+   "no_confirmed_path": 9,
+   "archived_file_manual_review": 1,
+   "aggregate_not_fully_confirmed": 1
+  },
+  "consistency_note": "total_gaps 为全部历史登记缺口；resolved_gaps 为已解决；active_gaps 为当前未解决。active_priority_distribution 只在活动缺口内统计。所有数字均由 gaps 明细动态计算，未硬编码。",
+  "p0_count": 1,
+  "p1_count": 4,
+  "p2_count": 2,
+  "p3_count": 7
  },
  "gaps": [
   {
@@ -45,7 +88,7 @@
    "priority_basis": "基准公式是复现基准收益的必要输入；缺少完整公式则该基金基准无法计算，直接影响核心复现。",
    "impact_on_reproduction": "缺少完整基准公式，无法计算该基金完整基准收益序列，该基金的基准复现与超额收益评价完全无法开展。",
    "official_source_available": "中欧基金官网产品页与公告页当前可访问，理论上存在完整基金合同与招募说明书；但需要人工逐个进入法律文件页并下载，本环境未取得自动化下载接口。",
-   "officially_solvable": false,
+   "officially_solvable": true,
    "estimated_cost": "需人工进入中欧官网法律文件页逐个下载，无法自动化，成本较高",
    "bias_risk": "该基金成立于 2016 年后，历史文件可得性较好，幸存者偏差风险低",
    "field_semantics_fixed": true,
@@ -58,9 +101,9 @@
     "officially_solvable": true,
     "solvable_definition_previous": "在只用官方来源且不降低证据标准的前提下，是否有可能补齐"
    },
-   "solvable_basis_type": "no_confirmed_path",
-   "solvable_basis_type_definition": "**当前没有确认的可执行官方获取路径**。「未确认」不等于「永远不存在」，只表示目前没有已验证的入口。",
-   "solvable_basis": "经核实，001938 当前只归档 2 份文件：`001938_benchmark_change_notice_01.pdf`（基准变更公告）与`001938_current_contract_01.pdf`（**实为增加 T 类基金份额的修订公告，不是完整基金合同**）。**没有取得任何完整基金合同或招募说明书**，因此**不能宣称「完整法律文件入口已跑通」**。中欧官网产品页可访问、上述两份公告可下载，但目标文件类型（完整合同/招募书）的获取路径**未被验证**，故判 false。",
+   "solvable_basis_type": "official_formula_obtained",
+   "solvable_basis_type_definition": "**官方完整公式已实际取得并核验**。现行与历史基准公式、各组成权重、指数代码与发布机构均取自官方原文，该缺口的目标证据已到手。",
+   "solvable_basis": "已从中欧基金官网 L1 取得现行完整基金合同（2026-11-30 修订，p51-p52）与现行招募说明书（2026年11月，p54），**完整基准公式已取得并逐字核验**：中证800指数收益率×90% + 中证综合债指数收益率×10%；两个指数的代码（000906 / H11009）与发布机构（中证指数有限公司）亦取自合同 p52 原文。变更前公式由 2025 年年度报告 p8 与 2026 年中期报告 p7 原文支持：中证500指数收益率×90% + 中证综合债券指数收益率×10%。",
    "solvable_semantics_fixed": true,
    "previous_fields_4304": {
     "officially_solvable": true,
@@ -70,7 +113,7 @@
    "manual_path_verified": false,
    "manual_review_completed": false,
    "path_evidence": "已取得 2 份文件，来源 URL 均为https://www.zofund.com/fundDetail/001938/index.html，SHA256 已记录。**但两份都不是目标文件类型**：一份是基准变更公告，另一份经核为 T 类份额修订公告。",
-   "review_scope_note": "当前缺口的目标证据是**变更前后的完整基准公式**，须来自完整基金合同或招募说明书，而这两类文件**均未取得**；已归档的 2 份公告不含完整公式。因此目标证据未取得，`manual_review_path_available=false`：没有可复核的目标对象。已取得公告的可查看性不能等同于完整公式的复核路径。",
+   "review_scope_note": "目标官方原始文件（现行合同、招募说明书、两份定期报告）均已取得，可人工逐页复核（manual_review_path_available=true）；但**尚未完成人工逐页复核**（manual_review_completed=false）。程序提取与测试通过不等于人工复核完成。",
    "field_semantics_split": true,
    "previous_fields_4305": {
     "officially_solvable": true,
@@ -78,12 +121,14 @@
     "manual_path_verified": true,
     "solvable_basis": "中欧基金官网（https://www.zofund.com/fundDetail/001938/index.html）的公告与法律文件入口**已实际跑通**：本阶段已通过该官网路径真实取得 2 份官方文件。同一路径下继续获取完整基金合同与招募说明书是已确认可执行的路径，故判 true。但已取得的 2 份文件不含变更前后完整基准公式，该缺口尚未解决，仍需继续获取。"
    },
-   "manual_review_path_available": false,
+   "manual_review_path_available": true,
    "target_file_type": "完整基金合同 / 招募说明书（变更前后完整基准公式）",
    "missing_evidence": [
-    "完整基金合同的实际获取记录（当前无）",
-    "招募说明书的实际获取记录（当前无）",
-    "法律文件入口进入并可下载目标文件的验证记录"
+    "指数收益口径（价格/全收益/净收益）：合同与招募书原文均未说明",
+    "现金利率基准：本公式不含现金项，原文无现金基准",
+    "旧基准公式的结束日期：官方文件未明确，保持 null",
+    "2026-10-30 合同在 2026-11-30 之前的法律适用状态：unknown",
+    "历史完整合同版本：未取得变更前的完整历史合同（仅定期报告原文支持旧公式）"
    ],
    "demoted_reason": "上一轮把「取得 2 份公告」误当作「完整法律文件路径已验证」；实际未取得目标文件类型，且 `001938_current_contract_01.pdf` 的真实分类是 T 类份额修订公告而非基金合同。",
    "path_semantics_fixed": true,
@@ -94,7 +139,128 @@
     "officially_solvable": false,
     "review_scope_note": "manual_review_completed=false：已归档的 2 份文件尚未完成针对「完整基准公式」的人工内容复核确认。"
    },
-   "review_scope_fixed": true
+   "review_scope_fixed": true,
+   "previous_fields_4403": {
+    "officially_solvable": false,
+    "solvable_basis_type": "no_confirmed_path",
+    "manual_path_verified": false,
+    "manual_review_path_available": false,
+    "manual_review_completed": false,
+    "missing_evidence": [
+     "完整基金合同的实际获取记录（当前无）",
+     "招募说明书的实际获取记录（当前无）",
+     "法律文件入口进入并可下载目标文件的验证记录"
+    ],
+    "status": null
+   },
+   "status": "resolved",
+   "resolved_at": "2026-12-07T13:25:46",
+   "resolution_phase": "3B-6.2.3.4.4.0.3",
+   "resolution_evidence": {
+    "phase": "3B-6.2.3.4.4.0.3",
+    "resolved_at": "2026-12-07T13:25:46",
+    "source_channel": "中欧基金管理人官网 www.zofund.com",
+    "evidence_level": "L1",
+    "current_formula": {
+     "formula": "中证800指数收益率*90%+中证综合债指数收益率*10%",
+     "file": "001938_contract_20261130.pdf",
+     "page": 51,
+     "sha256": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7"
+    },
+    "index_identity": {
+     "components": [
+      {
+       "name": "中证800指数",
+       "weight": "90%",
+       "index_code": "000906",
+       "publisher": "中证指数有限公司",
+       "return_type": "unknown"
+      },
+      {
+       "name": "中证综合债指数",
+       "weight": "10%",
+       "index_code": "H11009",
+       "publisher": "中证指数有限公司",
+       "return_type": "unknown"
+      }
+     ],
+     "file": "001938_contract_20261130.pdf",
+     "page": 52
+    },
+    "previous_formula": {
+     "formula": "中证500指数收益率*90%+中证综合债券指数收益率*10%",
+     "sources": [
+      {
+       "file": "001938_annual_report_2025.pdf",
+       "page": 8
+      },
+      {
+       "file": "001938_interim_report_2026.pdf",
+       "page": 7
+      }
+     ]
+    },
+    "prospectus_consistency": {
+     "file": "001938_prospectus_20261130.pdf",
+     "page": 54,
+     "consistent_with_contract": true
+    },
+    "effective_date": {
+     "value": "2026-11-30",
+     "basis": "基准变更公告原文「自2026年11月30日起生效」"
+    },
+    "documents": [
+     {
+      "file": "001938_contract_20261130.pdf",
+      "doc_kind": "current_contract",
+      "publish_date": "2026-11-30",
+      "sha256": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+      "file_size": 411742,
+      "url": "https://www.zofund.com/2026/wsnotice/20261130/6dd79e098cca407a9b768018ecbeb54a.pdf",
+      "use": "现行完整公式 p51；指数代码与发布机构 p52"
+     },
+     {
+      "file": "001938_contract_20261030.pdf",
+      "doc_kind": "contract_revision",
+      "publish_date": "2026-10-30",
+      "sha256": "44a0f82e264a98e140aad5f92b685d8ed6a60534aad57f735338188dbf4a7cf1",
+      "file_size": 390579,
+      "url": "https://www.zofund.com/2026/wsnotice/20261030/1d1cd669258f4d34975134fb6f3ca46c.pdf",
+      "use": "同一新公式的另一披露版本；11-30 前法律适用状态 unknown"
+     },
+     {
+      "file": "001938_prospectus_20261130.pdf",
+      "doc_kind": "current_prospectus",
+      "publish_date": "2026-11-30",
+      "sha256": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+      "file_size": 612690,
+      "url": "https://www.zofund.com/2026/wsnotice/20261130/d808a98f4f404139a734becee21008ac.pdf",
+      "use": "p54 公式与合同一致"
+     },
+     {
+      "file": "001938_annual_report_2025.pdf",
+      "doc_kind": "annual_report",
+      "publish_date": "2026-03-31",
+      "sha256": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+      "file_size": 2107326,
+      "url": "https://www.zofund.com/tempdir/minisite/20260330/d1047db8-83ee-4cac-abcb-e73038ec1593_1774877482971.pdf",
+      "use": "旧公式 p8 原文"
+     },
+     {
+      "file": "001938_interim_report_2026.pdf",
+      "doc_kind": "interim_report",
+      "publish_date": "2026-08-29",
+      "sha256": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+      "file_size": 619159,
+      "url": "https://www.zofund.com/2026/wsnotice/20260829/7e987c1e8ee646f0906329af46285351.pdf",
+      "use": "旧公式 p7 原文"
+     }
+    ],
+    "documents_count": 5
+   },
+   "manual_path_note": "本轮为程序直接请求下载，无人工浏览器逐级点击记录，故 manual_path_verified 保持 false。",
+   "resolved_scope": "已解决：现行与历史的完整基准公式内容及其指数代码、权重、发布机构。",
+   "unresolved_scope": "未闭合：指数收益口径、现金项语义、旧公式结束日期、10-30 合同法律适用边界、历史完整合同版本。"
   },
   {
    "gap_id": "G002",
@@ -687,7 +853,8 @@
   "material_lacks_information": "**现有官方材料本身缺少目标信息**，不能用外部资料或推断补齐。",
   "archived_file_manual_review": "**已归档文件可通过人工内容复核解决，不涉及外部文件获取**。该类型说明文件已在本地，问题在文本层或扫描件，人工逐页查看即可提取。",
   "aggregate_not_fully_confirmed": "**汇总缺口尚未逐只确认解决路径**。该类型覆盖多只基金的合计缺口，不能因为其中部分基金可能有官方公告就判为整体可解决。",
-  "human_browser_path_confirmed": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行。**本阶段无任何记录使用该类型。**"
+  "human_browser_path_confirmed": "已确认存在人工浏览器操作路径（页面可见、公告可打开），自动化接口不可用但人工可执行。**本阶段无任何记录使用该类型。**",
+  "official_formula_obtained": "**官方完整公式已实际取得并核验**。现行与历史基准公式、各组成权重、指数代码与发布机构均取自官方原文，该缺口的目标证据已到手。"
  },
  "solvable_fix_note": "阶段3B-6.2.3.4.3.0.2：officially_solvable 重新定义为「是否存在实际可执行、符合官方证据要求的补齐路径」；获取成本高不等于不可解决，自动化接口不可用不等于人工路径不可用；标 true 不代表缺口已解决",
  "human_path_true_requirements": [
@@ -724,5 +891,6 @@
   "files_manual_image_review_pending": "**仍未完成复核的文件份数**（应为文件数，不是基金数）",
   "funds_manual_review_required": "**证据状态被判定为 manual_review_required 的基金只数**；当前为 0，因为需看图的 3 只基金其主状态均为 complete_official_formula，人工复核只是附加标记"
  },
- "definitions_fix_note": "阶段3B-6.2.3.4.3.0.6：每条 solvable_basis_type_definition 均由枚举值唯一决定，不再沿用旧文案；三字段明确以「当前缺口的目标证据」为对象；G001 因目标证据未取得而 manual_review_path_available=false。"
+ "definitions_fix_note": "阶段3B-6.2.3.4.3.0.6：每条 solvable_basis_type_definition 均由枚举值唯一决定，不再沿用旧文案；三字段明确以「当前缺口的目标证据」为对象；G001 因目标证据未取得而 manual_review_path_available=false。",
+ "ledger_note": "阶段3B-6.2.3.4.4.0.3：G001（001938 完整基准公式）依据已验收的5 份中欧官网 L1 文件正式入账为 resolved。G001 历史优先级 P0 保留不删。统计区分 total_gaps / resolved_gaps / active_gaps，active_priority_distribution 仅统计未解决缺口。"
 }
