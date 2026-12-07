@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVID = ROOT / "reports/evidence/phase3B6_2_3_4_3_0"
 SRC = ROOT / "reports/evidence/phase3B6_2_3_4_4_0"
 DB = ROOT / "data" / "fund_agent.db"
+CHANGELOG = ROOT / "CHANGELOG.md"
 GIT = r"D:\software\Git\Git\cmd\git.exe"
 
 INPUT_HEAD = "63f6d21e2afb0055e39f3422f64c70af38d3d11a"
@@ -122,20 +123,47 @@ def test_6_to_8_manual_flags(g1):
 
 # ---------------------------------------------------------------- 9-10 G007
 def test_9_g007_p1_consistent(gp):
-    """9. G007 在 JSON/MD/优先级/CHANGELOG 中均为 P1。"""
+    """9. G007 在 JSON / MD / 优先级报告 / CHANGELOG 中优先级一致。
+
+    4.4.0.4.1 起补齐 CHANGELOG 真实断言：定位最新阶段区块后解析第4顺位。
+    """
     g7 = [x for x in gp["gaps"] if x["gap_id"] == "G007"][0]
-    assert g7["priority"] == "P1"
-    # Markdown
+    real = g7["priority"]
+    assert real == "P1"
+
+    # --- Markdown：从 JSON 取值后比对，不写死字符串 ---
     md = (EVID / "evidence_gap_register.md").read_text(encoding="utf-8")
-    assert "| `G007` | 多基金汇总 | P1 |" in md or \
-        "| `G007` | 全批 | P1 |" in md
-    # 优先级报告：从 JSON 读出的 P1 必须与文档一致
+    row = re.search(r"\|\s*`G007`\s*\|[^\n]*?\|\s*(P\d)\s*\|", md)
+    assert row, "Markdown 状态表必须含 G007 行"
+    assert row.group(1) == real, (row.group(1), real)
+
+    # --- 优先级报告：第4顺位 ---
     t = (EVID / "priority_recommendation.md").read_text(encoding="utf-8")
-    m = re.search(r"\|\s*4\s*\|\s*`G007`\s*\|\s*多基金汇总\s*\|\s*\*\*(\w+)\*\*\s*\|", t)
+    m = re.search(
+        r"\|\s*4\s*\|\s*`G007`\s*\|[^|]*\|\s*\*\*(\w+)\*\*\s*\|", t)
     assert m, "优先级报告必须列出第4顺位 G007"
-    assert m.group(1) == g7["priority"], (m.group(1), g7["priority"])
-    # 不得写成 P2
-    assert re.search(r"`G007`\s*\|\s*多基金汇总\s*\|\s*\*\*P2\*\*", t) is None
+    assert m.group(1) == real, (m.group(1), real)
+
+    # --- CHANGELOG：定位最新阶段区块，不全文搜索 ---
+    text = CHANGELOG.read_text(encoding="utf-8")
+    ph = re.search(r"^## .*?(3B-6\.2\.3\.4\.4\.0\.4\.\d).*$", text, re.M)
+    assert ph, "CHANGELOG 必须有 4.4.0.4.x 阶段区块"
+    start = ph.start()
+    nxt = re.search(r"^## ", text[ph.end():], re.M)
+    end = ph.end() + nxt.start() if nxt else len(text)
+    block = text[start:end]
+    rows = re.findall(
+        r"\|\s*(\d)\s*\|\s*`(G\d+)`\s*\|[^|]*\|\s*\*\*(P\d)\*\*\s*\|",
+        block)
+    assert rows, "最新阶段区块必须含顺位表"
+    by = {gid: prio for _, gid, prio in rows}
+    assert "G007" in by, rows
+    assert by["G007"] == real, (by["G007"], real)
+    fourth = [gid for idx, gid, _ in rows if idx == "4"]
+    assert fourth == ["G007"], fourth
+
+    # --- 不得写成 P2（当前阶段）---
+    assert re.search(r"`G007`\s*\|[^|]*\|\s*\*\*P2\*\*", t) is None
 
 
 def test_10_priority_order_matches_json(gp):

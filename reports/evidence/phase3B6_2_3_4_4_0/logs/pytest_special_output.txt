@@ -1,29 +1,29 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_4_0_4_cleanup.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_4_0_4_1_title.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-63f6d21e2afb0055e39f3422f64c70af38d3d11a
+d8581640b51caea69a09e02fdb92553911119eb8
 === HEAD_SHORT ===
-63f6d21e2afb
+d8581640b51c
 === START ===
-2026-12-07T14:57:05.551485
+2026-12-07T15:35:11.385354
 === END ===
-2026-12-07T14:57:13.880724
+2026-12-07T15:35:19.313847
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 26 passed in 7.07s ==============================
+============================= 15 passed in 6.52s ==============================
 === COLLECTED ===
-collected 26 items
+collected 15 items
 === COUNTS ===
-  passed  = 26
+  passed  = 15
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_4_0_4_cleanup.py -v
+  tests/test_3b6_2_3_4_4_0_4_1_title.py -v
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
@@ -31,33 +31,22 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 26 items
+collecting ... collected 15 items
 
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_1_no_stale_path_evidence PASSED [  3%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_2_detail_and_source_consistent PASSED [  7%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_3_demoted_reason_only_in_history PASSED [ 11%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_4_file_count_and_kinds PASSED [ 15%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_5_missing_evidence_no_solved_items PASSED [ 19%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_6_to_8_manual_flags PASSED   [ 23%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_9_g007_p1_consistent PASSED  [ 26%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_10_priority_order_matches_json PASSED [ 30%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_11_cash_semantics PASSED     [ 34%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_12_cash_field_definition PASSED [ 38%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_13_other_funds_cash_unchanged PASSED [ 42%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_14_previous_fields_matches_real_baseline PASSED [ 46%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_15_current_fields_updated PASSED [ 50%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_16_json_markdown_consistent PASSED [ 53%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_17_g001_priority_kept PASSED [ 57%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_18_active_p0_zero PASSED     [ 61%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_19_other_funds_untouched PASSED [ 65%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_20_191_files_sha PASSED      [ 69%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_21_12_archives_sha PASSED    [ 73%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_22_five_pdfs_sha PASSED      [ 76%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_23_versions_events_unchanged PASSED [ 80%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_24_no_database_write PASSED  [ 84%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_25_gates_closed PASSED       [ 88%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_26_no_vacuous_assertion PASSED [ 92%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_26b_no_empty_collection_pass PASSED [ 96%]
-tests/test_3b6_2_3_4_4_0_4_cleanup.py::test_26c_no_keyword_only PASSED   [100%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_1_title_shows_resolved PASSED [  6%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_2_detail_distinguishes_history_and_resolved PASSED [ 13%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_3_status_and_priority_kept PASSED [ 20%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_4_evidence_unchanged PASSED  [ 26%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_5_g007_changelog_matches_json PASSED [ 33%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_5b_priority_report_matches PASSED [ 40%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_6_history_not_tampered PASSED [ 46%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_7_json_markdown_consistent PASSED [ 53%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_8_other_funds_untouched PASSED [ 60%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_9_no_database_write PASSED   [ 66%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_10_gates_closed PASSED       [ 73%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_10b_protected_files_sha PASSED [ 80%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_11_no_vacuous_assertion PASSED [ 86%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_11b_no_empty_collection_pass PASSED [ 93%]
+tests/test_3b6_2_3_4_4_0_4_1_title.py::test_11c_no_keyword_only PASSED   [100%]
 
-============================= 26 passed in 7.07s ==============================
+============================= 15 passed in 6.52s ==============================
