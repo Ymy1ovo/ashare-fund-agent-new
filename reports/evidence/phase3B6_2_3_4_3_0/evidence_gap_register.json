@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.5.0.1",
- "input_head": "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c",
- "generated_at": "2026-12-07T16:44:01",
+ "phase": "3B-6.2.3.4.5.0.2",
+ "input_head": "46d00be5bcb6b737f7eea19fadeec746669633ff",
+ "generated_at": "2026-12-07T17:24:27",
  "priority_definition": {
   "P0": "不解决就无法正确复现核心基准",
   "P1": "影响历史时间线和收益评价",
@@ -353,7 +353,49 @@
     "contract_silence_evidence": "050002 现行合同（2026-11-30）、现行招募说明书及 4 份历史招募说明书（合计 6 份，覆盖 2024-09 至 2026-11）原文**均未出现**任何指数代码（000300/H00300/N00300 检索计数均为 0），也**均未出现**「价格指数」「全收益」「净收益指数」等收益口径表述（计数均为 0）。基准表述六份完全一致：「95%的沪深300指数加5%的银行同业存款利率」。",
     "contract_specifies_code": false,
     "contract_specifies_return_type": false,
-    "three_layer_note": "指数身份（第1层）与指数自身收益类型（第2层）已确认；基金合同指定口径（第3层）未确认。三层不可互推。"
+    "three_layer_note": "指数身份（第1层）与指数自身收益类型（第2层）已确认；基金合同指定口径（第3层）未确认。三层不可互推。",
+    "evidence_level_upgrade_502": {
+     "phase": "3B-6.2.3.4.5.0.2",
+     "methodology_obtained": true,
+     "methodology_file": "csindex_000300_methodology_cn.pdf",
+     "methodology_publish": "2023-09",
+     "methodology_pages": 16,
+     "independent_methodology_for_tr": false,
+     "upgrades": {
+      "000300_price": {
+       "before": "inferred_strong",
+       "after": "official_direct",
+       "quote_page": 8,
+       "quote": "凡有样本除息（分红派息），沪深 300 指数不予修正，任其自然回落"
+      },
+      "H00300_total_return": {
+       "before": "name_only",
+       "after": "official_direct",
+       "quote_page": 7,
+       "quote": "考虑了样本税前现金红利的再投资收益"
+      },
+      "N00300_net_return": {
+       "before": "name_only",
+       "after": "official_direct",
+       "quote_page": 7,
+       "quote": "税后开盘参考价格，适用税率为 10%"
+      },
+      "same_sample_weight": {
+       "before": "weak_inference",
+       "after": "official_direct",
+       "quote_page": 7,
+       "quote": "区别在于样本公司发生分红派息时点位不会自然回落"
+      }
+     },
+     "contract_conclusion_unchanged": true,
+     "note": "本轮只升级指数自身证据强度；合同指定代码与收益口径结论完全不变，G002 仍 P1/unresolved。"
+    },
+    "temporal_availability_fixed": {
+     "earliest_doc": "2024-09-30",
+     "latest_doc": "2026-11-30",
+     "all_indices_available": true,
+     "note": "六份文件全部晚于三指数发布日（N00300 为 2013-02-08）；原「取决于所用版本时点」表述已删除。已发布不等于合同指定。"
+    }
    },
    "status": "unresolved",
    "missing_evidence": [
@@ -365,7 +407,8 @@
    "unresolved_scope": "未解决部分：基金合同实际指定哪一个代码、采用何种收益口径。**指数身份确认不等于合同指定确认。**",
    "fields_updated_phase": "3B-6.2.3.4.5.0",
    "fields_updated_at": "2026-12-07T15:53:03",
-   "stats_split_note": "身份映射已知（benchmark_index_identity_known=true）；合同未指定代码（contract_specifies_index_code=false）；合同未指定收益口径（benchmark_return_type_known=false）。G002 仍 unresolved、P1。"
+   "stats_split_note": "身份映射已知（benchmark_index_identity_known=true）；合同未指定代码（contract_specifies_index_code=false）；合同未指定收益口径（benchmark_return_type_known=false）。G002 仍 unresolved、P1。",
+   "display_updated_phase": "3B-6.2.3.4.5.0.2"
   },
   {
    "gap_id": "G003",

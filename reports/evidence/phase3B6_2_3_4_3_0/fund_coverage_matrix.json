@@ -1,6 +1,6 @@
 {
- "phase": "3B-6.2.3.4.5.0.1",
- "input_head": "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c",
+ "phase": "3B-6.2.3.4.5.0.2",
+ "input_head": "46d00be5bcb6b737f7eea19fadeec746669633ff",
  "generated_at": "2026-12-07T16:44:01",
  "note": "全量只读盘点；所有字段可追溯到具体文件、SHA 或页码。无证据者保持 null/unknown，不推断。",
  "evidence_status_enum": {

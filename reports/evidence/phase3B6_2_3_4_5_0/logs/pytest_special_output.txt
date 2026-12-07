@@ -1,29 +1,29 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_5_0_1_stats.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_5_0_2_evidence.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c
+46d00be5bcb6b737f7eea19fadeec746669633ff
 === HEAD_SHORT ===
-921df8f6db0f
+46d00be5bcb6
 === START ===
-2026-12-07T16:51:26.142213
+2026-12-07T17:32:00.777424
 === END ===
-2026-12-07T16:51:33.698123
+2026-12-07T17:32:08.240864
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 22 passed in 6.24s ==============================
+============================= 17 passed in 6.35s ==============================
 === COLLECTED ===
-collected 22 items
+collected 17 items
 === COUNTS ===
-  passed  = 22
+  passed  = 17
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_5_0_1_stats.py -v
+  tests/test_3b6_2_3_4_5_0_2_evidence.py -v
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
@@ -31,29 +31,24 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 22 items
+collecting ... collected 17 items
 
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_1_identity_known_is_2 PASSED   [  4%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_2_index_code_known_is_1 PASSED [  9%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_3_return_type_known_is_0 PASSED [ 13%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_3b_monotonic PASSED            [ 18%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_4_050002_identity_true PASSED  [ 22%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_5_050002_contract_code_false PASSED [ 27%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_6_050002_contract_return_false PASSED [ 31%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_7_001938_counted_as_contract_code PASSED [ 36%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_8_not_computed_from_identity PASSED [ 40%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_9_json_md_three_stats PASSED   [ 45%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_10_changelog_three_stats PASSED [ 50%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_11_g002_still_unresolved PASSED [ 54%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_12_g002_return_unknown PASSED  [ 59%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_13_g004_still_p1_unresolved PASSED [ 63%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_14_priority_next_is_g004 PASSED [ 68%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_15_other_funds_untouched PASSED [ 72%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_16_no_database_write PASSED    [ 77%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_17_raw_sha_unchanged PASSED    [ 81%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_18_gates_closed PASSED         [ 86%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_19_no_vacuous_assertion PASSED [ 90%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_19b_no_empty_collection PASSED [ 95%]
-tests/test_3b6_2_3_4_5_0_1_stats.py::test_19c_no_keyword_only PASSED     [100%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_1_000300_level_matches_official PASSED [  5%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_2_not_promoted_by_name_alone PASSED [ 11%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_3_tr_codes_name_matches PASSED [ 17%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_4_dividend_detail_has_official_source PASSED [ 23%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_5_same_sample_has_official_source PASSED [ 29%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_6_temporal_per_file PASSED  [ 35%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_7_contract_search_unchanged PASSED [ 41%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_8_contract_flags_still_false PASSED [ 47%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_9_g002_still_p1_unresolved PASSED [ 52%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_10_three_stats_unchanged PASSED [ 58%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_11_docs_consistent PASSED   [ 64%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12_sha_protection PASSED    [ 70%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12b_db_and_gates PASSED     [ 76%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12c_other_funds_untouched PASSED [ 82%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13_no_vacuous PASSED        [ 88%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13b_no_empty_collection PASSED [ 94%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13c_no_keyword_only PASSED  [100%]
 
-============================= 22 passed in 6.24s ==============================
+============================= 17 passed in 6.35s ==============================

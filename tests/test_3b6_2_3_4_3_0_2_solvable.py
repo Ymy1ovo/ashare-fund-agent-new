@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c"
+INPUT_HEAD = "46d00be5bcb6b737f7eea19fadeec746669633ff"
 ALL_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
            "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 

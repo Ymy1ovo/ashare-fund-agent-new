@@ -26,7 +26,7 @@ E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 E400 = REPORTS / "evidence" / "phase3B6_2_3_4_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c"
+INPUT_HEAD = "46d00be5bcb6b737f7eea19fadeec746669633ff"
 TARGETS = ["000051", "110020", "161725", "007300", "000478", "000961",
            "050002", "001052", "001548", "110022", "161005", "001938",
            "012346", "012344", "519066"]
