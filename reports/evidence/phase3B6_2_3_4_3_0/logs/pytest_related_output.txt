@@ -1,28 +1,29 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_2_0_evidence_collect.py tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py tests/test_3b6_2_3_3_1_semantics_fix.py tests/test_3b6_2_3_3_tr_quality.py tests/test_3b6_2_3_3_1_1_report_consistency.py tests/test_3b6_2_3_2_2_0_publication_audit.py tests/test_3b6_2_3_2_2_0_1_semantics.py tests/test_3b6_2_3_2_2_0_2_padding_and_supersede.py tests/test_3b6_2_3_2_2_0_3_nonfinite_boundary.py tests/test_3b6_2_3_2_1_calendar.py tests/test_3b6_2_3_2_1_1_calendar_fix.py tests/test_3b6_2_3_2_1_2_calendar_full.py
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_2_0_evidence_collect.py tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py tests/test_3b6_2_3_3_1_semantics_fix.py tests/test_3b6_2_3_3_tr_quality.py tests/test_3b6_2_3_3_1_1_report_consistency.py tests/test_3b6_2_3_2_2_0_publication_audit.py tests/test_3b6_2_3_2_2_0_1_semantics.py tests/test_3b6_2_3_2_2_0_2_padding_and_supersede.py tests/test_3b6_2_3_2_2_0_3_nonfinite_boundary.py tests/test_3b6_2_3_2_1_calendar.py tests/test_3b6_2_3_2_1_1_calendar_fix.py tests/test_3b6_2_3_2_1_2_calendar_full.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-08116f2e9bd93048e411d2c7cf1b3df5bc2e8314
+ca5ab74f268e60c8aaddcf23a145226b03927f46
 === HEAD_SHORT ===
-08116f2e9bd9
+ca5ab74f268e
 === START ===
-2026-12-04T16:57:48.016019
+2026-12-07T09:32:26.860526
 === END ===
-2026-12-04T17:00:44.735666
+2026-12-07T09:34:59.170329
 === EXIT_CODE ===
 0
 === SUMMARY ===
-======================= 866 passed in 174.75s (0:02:54) =======================
+======================= 882 passed in 150.93s (0:02:30) =======================
 === COLLECTED ===
-collected 866 items
+collected 882 items
 === COUNTS ===
-  passed  = 866
+  passed  = 882
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
+  tests/test_3b6_2_3_4_3_0_7_delivery.py
   tests/test_3b6_2_3_4_3_0_6_defs.py
   tests/test_3b6_2_3_4_3_0_5_path_semantics.py
   tests/test_3b6_2_3_4_3_0_4_metadata.py
@@ -52,41 +53,42 @@ collected 866 items
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 866 items
+collected 882 items
 
-tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [  2%]
-tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [  4%]
-tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [  6%]
-tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [  9%]
-tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 11%]
-tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 14%]
-tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 16%]
-tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 19%]
-tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 22%]
-tests\test_3b6_2_3_4_2_0_evidence_collect.py ...................         [ 24%]
-tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [ 27%]
-......................                                                   [ 29%]
-tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 32%]
-.                                                                        [ 33%]
-tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 36%]
-........................................................................ [ 44%]
-.................                                                        [ 46%]
-tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 50%]
+tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [  1%]
+tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [  4%]
+tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [  6%]
+tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [  8%]
+tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 10%]
+tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 13%]
+tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 15%]
+tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 18%]
+tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 20%]
+tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 23%]
+tests\test_3b6_2_3_4_2_0_evidence_collect.py ...................         [ 25%]
+tests\test_3b6_2_3_4_1_0_1_benchmark_dedup.py .......................... [ 28%]
+......................                                                   [ 31%]
+tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 34%]
+.                                                                        [ 34%]
+tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 37%]
+........................................................................ [ 45%]
+.................                                                        [ 47%]
+tests\test_3b6_2_3_3_1_semantics_fix.py ................................ [ 51%]
 ........................                                                 [ 53%]
-tests\test_3b6_2_3_3_tr_quality.py ..................................... [ 57%]
-..............................................                           [ 62%]
-tests\test_3b6_2_3_3_1_1_report_consistency.py ......................... [ 65%]
-............                                                             [ 66%]
-tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [ 69%]
+tests\test_3b6_2_3_3_tr_quality.py ..................................... [ 58%]
+..............................................                           [ 63%]
+tests\test_3b6_2_3_3_1_1_report_consistency.py ......................... [ 66%]
+............                                                             [ 67%]
+tests\test_3b6_2_3_2_2_0_publication_audit.py .......................... [ 70%]
 ............................                                             [ 73%]
-tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 76%]
+tests\test_3b6_2_3_2_2_0_1_semantics.py ................................ [ 77%]
 ...                                                                      [ 77%]
 tests\test_3b6_2_3_2_2_0_2_padding_and_supersede.py .................... [ 79%]
-.............................                                            [ 82%]
+.............................                                            [ 83%]
 tests\test_3b6_2_3_2_2_0_3_nonfinite_boundary.py ....................... [ 85%]
 ............................................                             [ 90%]
 tests\test_3b6_2_3_2_1_calendar.py ..........................            [ 93%]
 tests\test_3b6_2_3_2_1_1_calendar_fix.py ............................    [ 96%]
 tests\test_3b6_2_3_2_1_2_calendar_full.py ............................   [100%]
 
-======================= 866 passed in 174.75s (0:02:54) =======================
+======================= 882 passed in 150.93s (0:02:30) =======================

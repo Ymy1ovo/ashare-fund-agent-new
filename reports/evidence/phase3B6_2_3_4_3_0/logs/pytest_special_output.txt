@@ -1,37 +1,37 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_6_defs.py
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_3_0_7_delivery.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-08116f2e9bd93048e411d2c7cf1b3df5bc2e8314
+ca5ab74f268e60c8aaddcf23a145226b03927f46
 === HEAD_SHORT ===
-08116f2e9bd9
+ca5ab74f268e
 === START ===
-2026-12-04T16:57:24.577621
+2026-12-07T09:32:19.500302
 === END ===
-2026-12-04T16:57:47.953444
+2026-12-07T09:32:26.817771
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 20 passed in 21.74s =============================
+============================= 16 passed in 6.09s ==============================
 === COLLECTED ===
-collected 20 items
+collected 16 items
 === COUNTS ===
-  passed  = 20
+  passed  = 16
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_3_0_6_defs.py
+  tests/test_3b6_2_3_4_3_0_7_delivery.py
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 20 items
+collected 16 items
 
-tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [100%]
+tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [100%]
 
-============================= 20 passed in 21.74s =============================
+============================= 16 passed in 6.09s ==============================
