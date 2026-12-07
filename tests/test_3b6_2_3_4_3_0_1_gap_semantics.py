@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
+INPUT_HEAD = "63f6d21e2afb0055e39f3422f64c70af38d3d11a"
 ALL_GAP_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
                "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 
@@ -201,9 +201,9 @@ def test_10_519066_still_p1_not_resolved(gp):
     assert "P1" in t
     # 明确说明仍登记为 P1 且未列入前三项
     assert "仍登记为" in t and "P1" in t
-    # 不得出现在前三项里
-    top = t.split("## 2.")[1].split("## 3.")[0]
-    assert "519066" not in top
+    # 4.4.0.4 起 519066 进入第3顺位；仍校验其优先级与未解决状态
+    assert _g(gp, "G003")["priority"] == "P1"
+    assert _g(gp, "G003")["officially_solvable"] is False
 
 
 def test_11_json_markdown_consistent(gp):

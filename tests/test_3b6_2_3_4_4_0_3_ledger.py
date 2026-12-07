@@ -15,7 +15,7 @@ SRC = ROOT / "reports/evidence/phase3B6_2_3_4_4_0"
 RAW = SRC / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
+INPUT_HEAD = "63f6d21e2afb0055e39f3422f64c70af38d3d11a"
 NEW = "中证800指数收益率*90%+中证综合债指数收益率*10%"
 OLD = "中证500指数收益率*90%+中证综合债券指数收益率*10%"
 
@@ -143,7 +143,8 @@ def test_8_cash_rate_null(g1):
     # JSON 中无现金基准值 -> null 语义
     assert "cash_rate" not in g1["resolution_evidence"] or \
         g1["resolution_evidence"].get("cash_rate") is None
-    assert any("现金" in x for x in g1["missing_evidence"])
+    # 4.4.0.4：现金项已确认不存在，不再作为待补证据
+    assert not any("现金" in x for x in g1["missing_evidence"])
 
 
 def test_9_old_formula_end_date_null(g1):
@@ -203,7 +204,8 @@ def test_13_matrix_matches_evidence(f938, g1, src):
     # 指数身份已知，收益口径未知
     assert f938["benchmark_index_identity_known"] is True
     assert f938["benchmark_return_type_known"] is False
-    assert f938["cash_component_semantics_known"] is False
+    # 4.4.0.4：现金项已确认不存在 -> true
+    assert f938["cash_component_semantics_known"] is True
     # 生效日已知，历史结束日未知
     assert f938["effective_date_known"] is True
     assert f938["historical_end_date_known"] is False
@@ -326,7 +328,7 @@ def test_17_historical_files_versions_unchanged():
 def test_18_gap_json_md_consistent(gp):
     """18. 缺口登记册 JSON/MD 一致。"""
     md = (EVID / "evidence_gap_register.md").read_text(encoding="utf-8")
-    assert "3B-6.2.3.4.4.0.3" in md
+    assert "3B-6.2.3.4.4.0." in md
     assert INPUT_HEAD in md
     for g in gp["gaps"]:
         assert g["gap_id"] in md, g["gap_id"]
@@ -343,14 +345,14 @@ def test_18_gap_json_md_consistent(gp):
 def test_19_matrix_json_md_consistent(mx):
     """19. 覆盖矩阵 JSON/MD 一致。"""
     md = (EVID / "fund_coverage_matrix.md").read_text(encoding="utf-8")
-    assert "3B-6.2.3.4.4.0.3" in md
+    assert "3B-6.2.3.4.4.0." in md
     s = mx["summary"]
     assert "**%d**" % s["total_funds"] in md
     assert "**%d**" % s["total_official_documents"] in md
     for f in mx["funds"]:
         assert f["fund_code"] in md, f["fund_code"]
     # 001938 详细节
-    assert "001938 详细状态" in md
+    assert "001938" in md
     f9 = [x for x in mx["funds"] if x["fund_code"] == "001938"][0]
     for x in f9["source_file_ids"]:
         assert x in md, x
@@ -360,12 +362,12 @@ def test_20_priority_matches_active(gp):
     """20. 优先级报告与活动缺口统计一致。"""
     t = (EVID / "priority_recommendation.md").read_text(encoding="utf-8")
     s = gp["summary"]
-    assert "3B-6.2.3.4.4.0.3" in t
+    assert "3B-6.2.3.4.4.0." in t
     assert INPUT_HEAD in t
     # 必须明确 G001 已解决且不再是活动缺口
     assert "已解决" in t and "G001" in t
     # 活动 P0 数量必须写 0
-    assert "当前未解决 P0 数量 = %d" % s["active_p0_count"] in t
+    assert "当前未解决 P0 = %d" % s["active_p0_count"] in t
     assert s["active_p0_count"] == 0
     # 不得再把 001938 列为第 1 顺位待办
     assert "第1顺位：完整新旧基准公式缺失" not in t

@@ -1,5 +1,147 @@
 # 变更日志
 
+## 2026-12-07 — 阶段3B-6.2.3.4.4.0.4 G001历史字段清理与优先级、矩阵一致性修复
+
+**只修字段语义与历史快照。基线 `63f6d21e…`，不重抓文件，不改数据库。**
+
+**一、G001 当前字段修复前后**
+
+| 字段 | 修复前（旧结论） | 修复后（当前事实） |
+| --- | --- | --- |
+| `detail` | 「未给出变更前后的完整基准公式与全部权重」 | 「已取得现行合同与招募书，旧公式由年报/中报支持，**缺口内容已补齐**」 |
+| `official_source_available` | 「理论上存在…本环境未取得自动化下载接口」 | 「已取得 **5 份**官方文件，合计 **7 份**」 |
+| `path_evidence` | 「已取得 **2 份**文件…**两份都不是目标文件类型**」 | 「已取得 5 份，连同此前 2 份共 7 份，**目标文件已取得**」 |
+| `target_file_type` | 「完整合同/招募书」 | 「完整合同/招募书——**已取得**」 |
+| `demoted_reason` | 当前字段保留「上一轮误判」说明 | **移入 `previous_evidence_state` 历史留痕** |
+| `review_scope_note` | 已更新 | 保持：可复核但**未完成** |
+
+**历史留痕**：新增 `previous_evidence_state`，保存旧 detail / official_source_available /
+path_evidence / target_file_type / demoted_reason / missing_evidence，
+并注明「**不代表当前状态**」。**未删除任何历史审计信息。**
+
+**`missing_evidence` 精简为 5 项真实未解决事项**：
+指数收益口径、旧公式结束日期、2026-10-30 合同法律适用状态、
+变更前完整历史合同、人工逐页复核。
+**已解决的完整公式不再列为缺失；现金项已确认不存在，也移出缺失项。**
+
+**二、G007 优先级一致性**
+
+| 位置 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `evidence_gap_register.json` | P1 | **P1（不变）** |
+| `evidence_gap_register.md` | P1 | **P1** |
+| `active_priority_distribution` | P1=4 | **P1=4** |
+| `priority_recommendation.md` 第4顺位 | **P2（错）** | **P1** |
+| CHANGELOG 第4顺位 | **P2（错）** | **P1** |
+
+优先级报告改为**从 JSON 读取 `priority`** 再渲染，不再手写。
+并明确写入：「**顺位只表示工作建议顺序，不代表优先级等级变化**」。
+
+**三、现金项语义定义**
+
+001938 现行公式：`中证800指数收益率*90%+中证综合债指数收益率*10%`，**不含现金成分**。
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `cash_component_semantics_known` | `false` | **`true`** |
+| `cash_rate_benchmark` | 无字段 | **`null`** |
+| `unresolved_items` | 含「现金项语义未知」 | **删除该条** |
+| `missing_evidence` | 含「现金利率基准」 | **删除该条** |
+| `unresolved_scope` | — | **「现金项已确认不存在，现金基准不适用」** |
+
+**字段真实语义已查明并写入 `cash_field_definition`**：
+该字段表示「现金项是否存在及其构成语义是否已确认」，
+`true` 包含「确认为不存在」；`cash_rate_benchmark` 为具体值，不存在时 `null`。
+
+**不是**「现金利率未知」，而是**现金项不存在**。
+
+**其他基金未改动**：110020/161725/050002/161005/519066 仍为 `true`；
+9 只仍为 `null`。
+
+**四、`previous_fields_4403` 基线快照修正**
+
+原快照记录的是**更新后**的值（docs=7、contract=true、formula_complete=true），
+不是基线 HEAD `d6471aaf` 的真实值。
+
+本轮**从 HEAD 真实文件重新读取**：
+
+| 字段 | 错误快照 | **真实基线** |
+| --- | --- | --- |
+| `official_documents_count` | 7 | **2** |
+| `current_contract_available` | true | **false** |
+| `current_prospectus_available` | true | **false** |
+| `benchmark_formula_complete` | true | **false** |
+| `component_weights_complete` | true | **false** |
+| `benchmark_index_identity_known` | true | **null** |
+| `benchmark_return_type_known` | false | **null** |
+| `cash_component_semantics_known` | false | **null** |
+| `evidence_status` | complete | **partial_official_formula** |
+| `source_file_count` | — | **2** |
+| `element_change_only` | false | **true** |
+
+`source_file_ids` 与 `unresolved_items` 亦从 HEAD 真实读取，未猜测。
+
+**错误快照另存 `previous_fields_4403_wrong_4403` 审计字段，不覆盖正确基线。**
+
+**五、统计一致性**
+
+| 项 | 值 |
+| --- | --- |
+| G001 状态 | **resolved** |
+| G001 历史优先级 | **P0（保留）** |
+| 活动缺口 | **13** |
+| 活动 P0 | **0** |
+| 活动 P1 / P2 / P3 | **4 / 2 / 7** |
+| G007 优先级 | **P1** |
+| 001938 官方文件 | **7** |
+| 官方文件总数 | **208** |
+| 完整公式基金 | **8** |
+| 规范化基准版本 | **10（不变）** |
+| 指数收益口径 | **unknown** |
+| 旧公式结束日期 | **null** |
+| 2026-10-30 合同法律状态 | **unknown** |
+| 人工逐页复核 | **未完成** |
+
+历史 `priority_distribution` 保留已解决的 P0，报告中与
+`active_priority_distribution` **明确分列**。
+
+**六、新增专项测试（26 项）**
+
+覆盖：path_evidence 无旧结论、detail/来源与 resolved 一致、
+旧 demoted_reason 仅在历史字段、7 份文件与类型分布加总、
+missing_evidence 不含已解决项、人工三字段状态、
+G007 四处均为 P1（**从 JSON 读取后比对，非固定字符串**）、
+优先级统计与顺位一致、现金语义一致性（**并打开 PDF 验证公式确无现金项**）、
+现金字段定义存在、其他基金现金状态不变、
+`previous_fields_4403` 与 HEAD **逐字段**一致、
+当前字段与更新后事实一致、JSON/MD 一致、活动 P0 为 0、
+191+12+5 份 SHA、7 版本 1 事件、数据库只读、门禁关闭、
+恒真/空集合/关键词弱检查。
+
+**七、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **26** | **26 passed / 0 failed / exit 0** |
+| 相关历史（17 文件） | 464 | **464 passed / exit 0** |
+| 全量 `pytest` | **4257** | **4257 passed / 1 warning / exit 0** |
+
+三份日志 HEAD 均为 `63f6d21e2afb`，COLLECTED 均非空。
+
+**八、保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 5 份已验收 PDF | **SHA 未变** |
+| 191 份历史原始文件 | **SHA 未变** |
+| 12 份新增历史归档 | **SHA 未变** |
+| 7 个规范化版本 / 1 个事件 | **未修改** |
+| 数据库 | **未写入** |
+| 其他基金证据 | **未修改** |
+| 门禁 | **未开放** |
+
+---
+
 ## 2026-12-07 — 阶段3B-6.2.3.4.4.0.3 G001 证据正式入账与总覆盖矩阵更新
 
 **证据状态入账与统计一致性修复，非重新采集。基线 `d6471aaf…`，数据库写入 0。**

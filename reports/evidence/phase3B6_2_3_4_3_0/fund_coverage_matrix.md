@@ -1,20 +1,19 @@
-# 阶段3B-6.2.3.4.4.0.3 基金证据覆盖矩阵
+# 阶段3B-6.2.3.4.4.0.4 基金证据覆盖矩阵
 
-**输入 HEAD**：`d6471aaf0bd0f81362f1eedd7be3c94d6013202e`
-**生成时间**：2026-12-07T13:24:28
+**输入 HEAD**：`63f6d21e2afb0055e39f3422f64c70af38d3d11a`
+**生成时间**：2026-12-07T14:45:01
 
-> 本版将 **001938** 更新为完整官方公式；新增 5 份已验收官方文件。
-> 文件数与版本数严格分开；未执行规范化入库，canonical 版本数不变。
+> 本版修正 001938 的 `previous_fields_4403` 为真实基线快照，
+> 并统一现金项语义。
 
 ---
 
-## 1. 全局统计（由 15 只基金明细动态重算）
+## 1. 全局统计
 
 | 统计项 | 值 |
 | --- | ---: |
 | 基金总数 | **15** |
-| 有官方文件的基金数 | **8** |
-| 无官方文件的基金数 | **7** |
+| 有官方文件基金数 | **8** |
 | 完整官方公式基金数 | **8** |
 | 部分公式基金数 | **0** |
 | 无官方证据基金数 | **7** |
@@ -22,16 +21,64 @@
 | 规范化版本总数 | **10** |
 | 指数代码已知基金数 | **1** |
 | 收益口径已知基金数 | **0** |
-| 生效日期已知基金数 | **2** |
-| 历史结束日期已知基金数 | **0** |
 | 当前未解决缺口数 | **13** |
 | 已解决缺口数 | **1** |
 | 当前未解决 P0 数 | **0** |
-| 未解决事项总数 | **59** |
+| 未解决事项总数 | **58** |
 
 ---
 
-## 2. 15 只基金状态
+## 2. 001938 更新前后对比（逐字段）
+
+| 字段 | 基线（d6471aaf） | 当前 |
+| --- | --- | --- |
+| `official_documents_count` | 2 | 7 |
+| `current_contract_available` | **false** | **true** |
+| `current_prospectus_available` | **false** | **true** |
+| `historical_prospectus_available` | **false** | **false** |
+| `benchmark_formula_complete` | **false** | **true** |
+| `component_weights_complete` | **false** | **true** |
+| `benchmark_index_identity_known` | **null** | **true** |
+| `benchmark_return_type_known` | **null** | **false** |
+| `cash_component_semantics_known` | **null** | **true** |
+| `historical_versions_count` | 0 | 0 |
+| `canonical_version_count` | 0 | 0 |
+| `historical_end_date_known` | **false** | **false** |
+| `evidence_status` | partial_official_formula | complete_official_formula |
+| `source_file_count` | 2 | 7 |
+| `document_kinds` | {'benchmark_change_notice': 1, 'general_amendment_notice': 1 | {'benchmark_change_notice': 1, 'general_amendment_notice': 1 |
+| `element_change_only` | **true** | **false** |
+| `source_file_ids` | ['001938_benchmark_change_notice_01.pdf', '001938_current_co | ['001938_benchmark_change_notice_01.pdf', '001938_current_co |
+| `unresolved_items` | ['缺少现行基金合同', '缺少现行招募说明书', '基准公式不完整'] | ['指数收益口径（价格/全收益/净收益）未知', '旧基准公式结束日期未知（null）', '2026-10-30 合同 |
+
+---
+
+## 3. 现金项语义
+
+| 项 | 值 |
+| --- | --- |
+| `cash_component_semantics_known` | **true**（已确认不含现金项） |
+| `cash_rate_benchmark` | **null**（不适用） |
+
+**说明**：本公式不含现金项，现金基准不适用（null）；不是『现金利率未知』。
+
+---
+
+## 3b. 001938 来源文件清单（7 份）
+
+| 文件 |
+| --- |
+| `001938_benchmark_change_notice_01.pdf` |
+| `001938_current_contract_01.pdf` |
+| `001938_contract_20261130.pdf` |
+| `001938_contract_20261030.pdf` |
+| `001938_prospectus_20261130.pdf` |
+| `001938_annual_report_2025.pdf` |
+| `001938_interim_report_2026.pdf` |
+
+---
+
+## 4. 15 只基金状态
 
 | 基金 | 名称 | 文件数 | 规范化版本 | 公式完整 | 状态 |
 | --- | --- | ---: | ---: | --- | --- |
@@ -50,51 +97,4 @@
 | `012346` | 易方达港股通成长混合 | 13 | 2 | 是 | complete_official_formula |
 | `012344` | 嘉实领先优势混合 | 0 | 0 | 否 | no_official_evidence |
 | `519066` | 汇添富蓝筹稳健混合 | 4 | 2 | 是 | complete_official_formula |
-
----
-
-## 3. 001938 详细状态（本轮更新）
-
-| 字段 | 值 |
-| --- | --- |
-| `official_documents_count` | 7 |
-| `source_file_count` | 7 |
-| `current_contract_available` | **是** |
-| `current_prospectus_available` | **是** |
-| `historical_prospectus_available` | **否** |
-| `benchmark_formula_complete` | **是** |
-| `component_weights_complete` | **是** |
-| `benchmark_index_identity_known` | **是** |
-| `benchmark_return_type_known` | **否** |
-| `cash_component_semantics_known` | **否** |
-| `official_change_notice_available` | **是** |
-| `historical_versions_count` | 0 |
-| `canonical_version_count` | 0 |
-| `effective_date_known` | **是** |
-| `historical_end_date_known` | **否** |
-| `evidence_level` | L1 |
-| `evidence_status` | complete_official_formula |
-| `element_change_only` | **否** |
-
-**来源文件（7 份）**
-
-| 文件 |
-| --- |
-| `001938_benchmark_change_notice_01.pdf` |
-| `001938_current_contract_01.pdf` |
-| `001938_contract_20261130.pdf` |
-| `001938_contract_20261030.pdf` |
-| `001938_prospectus_20261130.pdf` |
-| `001938_annual_report_2025.pdf` |
-| `001938_interim_report_2026.pdf` |
-
-**文档类型分布**：`{"benchmark_change_notice": 1, "general_amendment_notice": 1, "current_contract": 2, "contract_revision": 2, "current_prospectus": 2, "annual_report": 2, "interim_report": 2}`
-
-**未解决事项**：
-
-- 指数收益口径（价格/全收益/净收益）未知
-- 现金项语义未知（本公式不含现金基准）
-- 旧基准公式结束日期未知（null）
-- 2026-10-30 合同在 2026-11-30 前的法律适用状态 unknown
-- 未取得变更前的完整历史基金合同（仅定期报告原文支持旧公式）
 

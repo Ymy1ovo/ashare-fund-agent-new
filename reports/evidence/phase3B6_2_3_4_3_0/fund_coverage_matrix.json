@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.4.0.3",
- "input_head": "d6471aaf0bd0f81362f1eedd7be3c94d6013202e",
- "generated_at": "2026-12-07T13:25:46",
+ "phase": "3B-6.2.3.4.4.0.4",
+ "input_head": "63f6d21e2afb0055e39f3422f64c70af38d3d11a",
+ "generated_at": "2026-12-07T14:38:48",
  "note": "全量只读盘点；所有字段可追溯到具体文件、SHA 或页码。无证据者保持 null/unknown，不推断。",
  "evidence_status_enum": {
   "complete_official_formula": "完整官方基准公式：全部成分与权重齐备，来源为官方文件",
@@ -12,12 +12,6 @@
   "no_official_evidence": "目前没有取得官方文件"
  },
  "summary": {
-  "statistic_objects": {
-   "official_documents_count": "可归档官方文件数（含历史版本）",
-   "canonical_version_count": "按语义签名归并的基准版本数",
-   "official_documents_count_is_not_version_count": "文件数不等于版本数，禁止混用",
-   "gap_count": "登记的证据缺口条目数（同一基金可有多项）"
-  },
   "total_funds": 15,
   "funds_with_official_documents": 8,
   "funds_without_official_documents": 7,
@@ -41,31 +35,47 @@
   "funds_requiring_manual_image_review": 3,
   "files_requiring_manual_image_review": 15,
   "files_manual_image_review_pending": 15,
-  "total_unresolved_items": 59,
+  "total_unresolved_items": 58,
   "consistency_note": "所有统计由 matrix / gaps 明细动态计算，文件数与版本数严格分开",
-  "gap_count": 14,
-  "resolved_gap_count": 1,
-  "active_gap_count": 13,
-  "gap_priority_distribution": {
+  "total_gaps": 14,
+  "resolved_gaps": 1,
+  "active_gaps": 13,
+  "priority_distribution": {
    "P0": 1,
    "P1": 4,
    "P2": 2,
    "P3": 7
   },
-  "active_gap_priority_distribution": {
+  "active_priority_distribution": {
    "P0": 0,
    "P1": 4,
    "P2": 2,
    "P3": 7
   },
+  "active_p0_count": 0,
+  "active_p1_count": 4,
+  "active_p2_count": 2,
+  "active_p3_count": 7,
+  "gap_count": 14,
+  "resolved_gap_count": 1,
+  "active_gap_count": 13,
   "p0_count": 1,
   "p1_count": 4,
   "p2_count": 2,
   "p3_count": 7,
-  "active_p0_count": 0,
-  "active_p1_count": 4,
-  "active_p2_count": 2,
-  "active_p3_count": 7
+  "statistic_objects": {
+   "official_documents_count": "可归档官方文件数（含历史版本）",
+   "canonical_version_count": "按语义签名归并的基准版本数",
+   "official_documents_count_is_not_version_count": "文件数不等于版本数，禁止混用",
+   "gap_count": "登记的证据缺口条目数（同一基金可有多项）"
+  },
+  "cash_field_definition": "cash_component_semantics_known：现金项是否存在及其构成语义是否已确认。true 表示已确认（含确认为「不存在」）；cash_rate_benchmark 为具体现金基准值，不存在时为 null。",
+  "gap_priority_distribution": {
+   "P0": 1,
+   "P1": 4,
+   "P2": 2,
+   "P3": 7
+  }
  },
  "funds": [
   {
@@ -745,7 +755,7 @@
    "component_weights_complete": true,
    "benchmark_index_identity_known": true,
    "benchmark_return_type_known": false,
-   "cash_component_semantics_known": false,
+   "cash_component_semantics_known": true,
    "official_change_notice_available": true,
    "historical_versions_count": 0,
    "canonical_version_count": 0,
@@ -761,7 +771,6 @@
    "evidence_status": "complete_official_formula",
    "unresolved_items": [
     "指数收益口径（价格/全收益/净收益）未知",
-    "现金项语义未知（本公式不含现金基准）",
     "旧基准公式结束日期未知（null）",
     "2026-10-30 合同在 2026-11-30 前的法律适用状态 unknown",
     "未取得变更前的完整历史基金合同（仅定期报告原文支持旧公式）"
@@ -790,6 +799,36 @@
    "ledger_updated_phase": "3B-6.2.3.4.4.0.3",
    "ledger_updated_at": "2026-12-07T13:25:46",
    "previous_fields_4403": {
+    "official_documents_count": 2,
+    "current_contract_available": false,
+    "current_prospectus_available": false,
+    "historical_prospectus_available": false,
+    "benchmark_formula_complete": false,
+    "component_weights_complete": false,
+    "benchmark_index_identity_known": null,
+    "benchmark_return_type_known": null,
+    "cash_component_semantics_known": null,
+    "historical_versions_count": 0,
+    "canonical_version_count": 0,
+    "historical_end_date_known": false,
+    "evidence_status": "partial_official_formula",
+    "source_file_count": 2,
+    "document_kinds": {
+     "benchmark_change_notice": 1,
+     "general_amendment_notice": 1
+    },
+    "element_change_only": true,
+    "source_file_ids": [
+     "001938_benchmark_change_notice_01.pdf",
+     "001938_current_contract_01.pdf"
+    ],
+    "unresolved_items": [
+     "缺少现行基金合同",
+     "缺少现行招募说明书",
+     "基准公式不完整"
+    ]
+   },
+   "previous_fields_4403_wrong_4403": {
     "official_documents_count": 7,
     "current_contract_available": true,
     "current_prospectus_available": true,
@@ -829,7 +868,10 @@
      "interim_report": 2
     },
     "element_change_only": false
-   }
+   },
+   "cash_rate_benchmark": null,
+   "cash_semantics_note": "本公式不含现金项，现金基准不适用（null）；不是『现金利率未知』。",
+   "ledger_cleaned_phase": "3B-6.2.3.4.4.0.4"
   },
   {
    "fund_code": "012346",
