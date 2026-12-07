@@ -1,29 +1,29 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_4_0_1_timeline.py -v
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_4_0_2_report.py -v
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-55f7aa939478cc6038bcbc9288eeadcacdfea68c
+795ddc31cd05368dc395625f5534ca89963a419f
 === HEAD_SHORT ===
-55f7aa939478
+795ddc31cd05
 === START ===
-2026-12-07T11:28:16.149251
+2026-12-07T13:07:08.486148
 === END ===
-2026-12-07T11:28:35.005207
+2026-12-07T13:07:17.489464
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 20 passed in 17.04s =============================
+============================= 17 passed in 7.42s ==============================
 === COLLECTED ===
-collected 20 items
+collected 17 items
 === COUNTS ===
-  passed  = 20
+  passed  = 17
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_4_0_1_timeline.py -v
+  tests/test_3b6_2_3_4_4_0_2_report.py -v
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
@@ -31,27 +31,24 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 20 items
+collecting ... collected 17 items
 
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_1_old_formula_from_annual_pdf PASSED [  5%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_2_old_formula_from_interim_pdf PASSED [ 10%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_3_periodic_reports_fund_identity PASSED [ 15%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_4_sha_matches_manifest PASSED [ 20%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_5_contract_20261030_has_new_formula PASSED [ 25%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_6_contract_20261030_not_old_formula_contract PASSED [ 30%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_7_old_formula_end_date_null PASSED [ 35%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_8_version_timeline_consistent PASSED [ 40%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_9_effective_date_from_notice PASSED [ 45%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_10_prospectus_formula_consistent PASSED [ 50%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_11_log_matches_actual_process PASSED [ 55%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_12_tls_verification_enabled PASSED [ 60%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_13_contract_diff_report_matches_test PASSED [ 65%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_13b_diff_pages_recomputed_live PASSED [ 70%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_14_no_other_fund_modified PASSED [ 75%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_15_gates_closed PASSED      [ 80%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_16_gap_register_untouched PASSED [ 85%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_17_no_vacuous_assertion PASSED [ 90%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_17b_no_empty_collection_pass PASSED [ 95%]
-tests/test_3b6_2_3_4_4_0_1_timeline.py::test_17c_no_keyword_only PASSED  [100%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_1_report_uses_11_pages PASSED [  5%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_2_no_stale_9_pages PASSED     [ 11%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_3_no_headline_tclass_attribution PASSED [ 17%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_4_page_list_matches_json PASSED [ 23%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_4b_no_contradictory_blocks PASSED [ 29%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_5_version_identity PASSED     [ 35%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_6_five_date_semantics PASSED  [ 41%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_7_old_formula_sources PASSED  [ 47%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_8_formula_and_unknowns PASSED [ 52%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_9_g001_unchanged PASSED       [ 58%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_10_gates_closed PASSED        [ 64%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_11_manifest_and_sha_unchanged PASSED [ 70%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_12_historical_untouched PASSED [ 76%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_13_no_database_write PASSED   [ 82%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_14_no_vacuous_assertion PASSED [ 88%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_14b_no_empty_collection_pass PASSED [ 94%]
+tests/test_3b6_2_3_4_4_0_2_report.py::test_14c_no_keyword_only PASSED    [100%]
 
-============================= 20 passed in 17.04s =============================
+============================= 17 passed in 7.42s ==============================

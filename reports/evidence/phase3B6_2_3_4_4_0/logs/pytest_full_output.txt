@@ -29,6 +29,12 @@ collected 4187 items
   UNCHANGED: D:\ymy\jj-agent\reports\evidence\phase3B6_2_3_0\index_methodology\000300_factsheet.pdf size=451156 sha256=3eb8fd279126c75ef52608fbdbe4397cc722fb93662b8a13dd9665a7110d1ab8
   NO_RESTORE_NEEDED
 
+=== SCOPE_NOTE ===
+  本轮（3B-6.2.3.4.4.0.2）仅修改 REPORT.md 与专项测试，
+  按验收要求未重跑全量 pytest。本日志为上一次全量执行的真实记录，
+  其 HEAD=55f7aa939478 为当时的真实提交，非本轮 HEAD，未做任何改写。
+  本轮实际执行：专项 17 项 + 相关历史 478 项，见另外两份日志。
+
 === FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
