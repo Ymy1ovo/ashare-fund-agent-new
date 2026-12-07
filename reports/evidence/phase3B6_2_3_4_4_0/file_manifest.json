@@ -1,0 +1,62 @@
+{
+ "phase": "3B-6.2.3.4.4.0",
+ "input_head": "9f4ade5af4d8d321f212e2ea8e9dbb23242959d8",
+ "generated_at": "2026-12-07T10:35:03.638167",
+ "fund_code": "001938",
+ "fund_name": "中欧时代先锋",
+ "source_channel": "中欧基金管理人官网（www.zofund.com）",
+ "evidence_level": "L1",
+ "retrieval_method": "HTTP 直接下载（requests），非人工浏览器点击",
+ "manual_browser_operation": false,
+ "manual_browser_note": "本轮通过程序直接请求官网产品页并下载 PDF，未由人工在浏览器中点击导航；因此不声称「人工路径已验证」。",
+ "documents": [
+  {
+   "key": "contract_20261030",
+   "title": "中欧时代先锋股票型发起式证券投资基金基金合同（修订）",
+   "url": "https://www.zofund.com/2026/wsnotice/20261030/1d1cd669258f4d34975134fb6f3ca46c.pdf",
+   "list_date": "2026-10-30",
+   "doc_kind_expect": "current_contract",
+   "version_note": "基准变更生效前的合同版本（2026-10-30 修订）",
+   "retrieval_timestamp": "2026-12-07T10:34:55.391278",
+   "http_status": 200,
+   "file_type": "pdf",
+   "file_size": 390579,
+   "sha256": "44a0f82e264a98e140aad5f92b685d8ed6a60534aad57f735338188dbf4a7cf1",
+   "download_status": "ok",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_contract_20261030.pdf",
+   "raw_file_name": "001938_contract_20261030.pdf"
+  },
+  {
+   "key": "contract_20261130",
+   "title": "中欧时代先锋股票型发起式证券投资基金基金合同（修订）",
+   "url": "https://www.zofund.com/2026/wsnotice/20261130/6dd79e098cca407a9b768018ecbeb54a.pdf",
+   "list_date": "2026-11-30",
+   "doc_kind_expect": "current_contract",
+   "version_note": "基准变更生效后的合同版本（2026-11-30 修订）",
+   "retrieval_timestamp": "2026-12-07T10:34:55.821951",
+   "http_status": 200,
+   "file_type": "pdf",
+   "file_size": 411742,
+   "sha256": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+   "download_status": "ok",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_contract_20261130.pdf",
+   "raw_file_name": "001938_contract_20261130.pdf"
+  },
+  {
+   "key": "prospectus_20261130",
+   "title": "中欧时代先锋股票型发起式证券投资基金更新招募说明书（2026年11月）",
+   "url": "https://www.zofund.com/2026/wsnotice/20261130/d808a98f4f404139a734becee21008ac.pdf",
+   "list_date": "2026-11-30",
+   "doc_kind_expect": "current_prospectus",
+   "version_note": "现行招募说明书（2026年11月）",
+   "retrieval_timestamp": "2026-12-07T10:34:55.944950",
+   "http_status": 200,
+   "file_type": "pdf",
+   "file_size": 612690,
+   "sha256": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+   "download_status": "ok",
+   "raw_file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_prospectus_20261130.pdf",
+   "raw_file_name": "001938_prospectus_20261130.pdf"
+  }
+ ]
+}

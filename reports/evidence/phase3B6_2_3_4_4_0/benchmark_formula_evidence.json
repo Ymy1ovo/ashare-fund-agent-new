@@ -1,0 +1,120 @@
+{
+ "fund_code": "001938",
+ "fund_name": "中欧时代先锋",
+ "formula_obtained": true,
+ "current_formula": "中证800指数收益率*90%+中证综合债指数收益率*10%",
+ "current_formula_source": {
+  "file": "001938_contract_20261130.pdf",
+  "page": 51,
+  "text": "本基金的业绩比较基准为：中证800 指数收益率*90%+中证综合债指数收益率*10%"
+ },
+ "previous_formula": "中证500指数收益率*90%+中证综合债券指数收益率*10%",
+ "previous_formula_source": {
+  "file": "2025年年度报告 / 2026年中期报告（产品页定期公告）",
+  "page": "年報 p8 / 中报 p7",
+  "note": "均为变更前披露口径"
+ },
+ "components": [
+  {
+   "name": "中证800指数",
+   "weight": "90%",
+   "index_code": "000906",
+   "publisher": "中证指数有限公司",
+   "return_type": "unknown",
+   "return_type_note": "合同原文未说明价格指数/全收益指数口径",
+   "page": "p51-52"
+  },
+  {
+   "name": "中证综合债指数",
+   "weight": "10%",
+   "index_code": "H11009",
+   "publisher": "中证指数有限公司",
+   "return_type": "unknown",
+   "return_type_note": "合同原文未说明口径",
+   "page": "p51-52"
+  }
+ ],
+ "cash_rate": null,
+ "formula_type": "weighted_sum_of_index_returns",
+ "rebalance": "每个交易日再平衡（据年报口径）",
+ "effective_date": "2026-11-30",
+ "effective_date_basis": "基准变更公告「自2026年11月30日起生效」",
+ "null_fields": [
+  "cash_rate"
+ ],
+ "unknown_fields": [
+  "components[].return_type"
+ ],
+ "document_versions": [
+  {
+   "file": "001938_contract_20261030.pdf",
+   "doc_kind": "current_contract",
+   "version_label": "2026-10-30 修订",
+   "pages": 80,
+   "applicable_from": null,
+   "applicable_note": "变更前合同版本；公式页已采用中证800口径",
+   "role": "历史合同版本（基准变更生效前）"
+  },
+  {
+   "file": "001938_contract_20261130.pdf",
+   "doc_kind": "current_contract",
+   "version_label": "2026-11-30 修订",
+   "pages": 82,
+   "applicable_from": "2026-11-30",
+   "applicable_note": "基准变更生效后的现行合同；较前版仅增 T 类份额条款",
+   "role": "现行合同版本"
+  },
+  {
+   "file": "001938_prospectus_20261130.pdf",
+   "doc_kind": "current_prospectus",
+   "version_label": "2026年11月更新",
+   "pages": 141,
+   "applicable_from": "2026-11-30",
+   "applicable_note": "现行招募说明书，公式同合同 p54",
+   "role": "现行招募说明书"
+  }
+ ],
+ "clause_pages": {
+  "formula": {
+   "file": "001938_contract_20261130.pdf",
+   "page": 51
+  },
+  "index_codes": {
+   "file": "001938_contract_20261130.pdf",
+   "page": 52
+  },
+  "weights": {
+   "file": "001938_contract_20261130.pdf",
+   "pages": [
+    51,
+    52
+   ]
+  },
+  "previous_formula": {
+   "file": "2025年年度报告",
+   "page": 8
+  }
+ },
+ "prospectus_formula": {
+  "page": 54,
+  "text": "中证800指数收益率*90%+中证综合债指数收益率*10%",
+  "consistent_with_contract": true
+ },
+ "version_comparison": {
+  "pages_old": 80,
+  "pages_new": 82,
+  "formula_page_identical": true,
+  "differing_pages": [
+   1,
+   2,
+   24,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80
+  ],
+  "difference_nature": "集中在 T 类基金份额相关条款，未改动基准公式"
+ }
+}
