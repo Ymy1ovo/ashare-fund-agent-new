@@ -219,8 +219,13 @@ def test_13_json_md_report_consistent(g2, f2, mx):
     assert "未确认" in rep or "未明确指定" in rep
     # 统计必须与明细自洽
     s = mx["summary"]
+    # 4.5.0.1 起统计口径已拆分
     assert s["funds_with_index_code_known"] == sum(
-        1 for f in mx["funds"] if f.get("benchmark_index_identity_known"))
+        1 for f in mx["funds"]
+        if f.get("contract_specifies_index_code") is True)
+    assert s["funds_with_index_identity_known"] == sum(
+        1 for f in mx["funds"]
+        if f.get("benchmark_index_identity_known") is True)
     assert s["funds_with_return_type_known"] == sum(
         1 for f in mx["funds"] if f.get("benchmark_return_type_known"))
     assert s["total_official_documents"] == sum(

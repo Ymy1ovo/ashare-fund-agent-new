@@ -1,58 +1,59 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-9f6322097ceb02c6ab57c4edee66a25948de9de2
+921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c
 === HEAD_SHORT ===
-9f6322097ceb
+921df8f6db0f
 === START ===
-2026-12-07T16:06:20.952733
+2026-12-07T16:51:33.741008
 === END ===
-2026-12-07T16:08:34.899384
+2026-12-07T16:53:51.063305
 === EXIT_CODE ===
 0
 === SUMMARY ===
-======================= 495 passed in 132.59s (0:02:12) =======================
+======================= 517 passed in 135.97s (0:02:15) =======================
 === COLLECTED ===
-collected 495 items
+collected 517 items
 === COUNTS ===
-  passed  = 495
+  passed  = 517
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
+  tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 495 items
+collected 517 items
 
-tests\test_3b6_2_3_4_5_0_050002_index.py ................                [  3%]
-tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [  6%]
-tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 11%]
-tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 16%]
-tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 20%]
-tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 24%]
-tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 28%]
-tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 32%]
-tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 36%]
-tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 40%]
-tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 43%]
-tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 48%]
-tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 52%]
-tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 57%]
-tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 61%]
-tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 65%]
-tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 70%]
-tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 76%]
-.                                                                        [ 76%]
+tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [  4%]
+tests\test_3b6_2_3_4_5_0_050002_index.py ................                [  7%]
+tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 10%]
+tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 15%]
+tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 20%]
+tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 23%]
+tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 27%]
+tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 31%]
+tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 35%]
+tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 38%]
+tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 42%]
+tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 46%]
+tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 50%]
+tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 54%]
+tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 58%]
+tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 63%]
+tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 67%]
+tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 71%]
+tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 77%]
+.                                                                        [ 77%]
 tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 82%]
 ........................................................................ [ 96%]
 .................                                                        [100%]
 
-======================= 495 passed in 132.59s (0:02:12) =======================
+======================= 517 passed in 135.97s (0:02:15) =======================

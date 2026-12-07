@@ -15,7 +15,7 @@ SRC = ROOT / "reports/evidence/phase3B6_2_3_4_4_0"
 RAW = SRC / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "9f6322097ceb02c6ab57c4edee66a25948de9de2"
+INPUT_HEAD = "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c"
 NEW = "中证800指数收益率*90%+中证综合债指数收益率*10%"
 OLD = "中证500指数收益率*90%+中证综合债券指数收益率*10%"
 
@@ -262,8 +262,11 @@ def test_15b_stats_dynamic(gp, mx):
     assert ms["funds_complete_official_formula"] == sum(
         1 for f in funds
         if f["evidence_status"] == "complete_official_formula")
+    # 4.5.0.1 起：合同代码统计不得用 benchmark_index_identity_known
     assert ms["funds_with_index_code_known"] == sum(
-        1 for f in funds if f.get("benchmark_index_identity_known"))
+        1 for f in funds if f.get("contract_specifies_index_code") is True)
+    assert ms["funds_with_index_identity_known"] == sum(
+        1 for f in funds if f.get("benchmark_index_identity_known") is True)
 
 
 def test_15c_001938_status_upgraded(mx):
@@ -328,7 +331,7 @@ def test_17_historical_files_versions_unchanged():
 def test_18_gap_json_md_consistent(gp):
     """18. 缺口登记册 JSON/MD 一致。"""
     md = (EVID / "evidence_gap_register.md").read_text(encoding="utf-8")
-    assert "3B-6.2.3.4.4.0." in md
+    assert "3B-6.2.3.4." in md
     assert INPUT_HEAD in md
     for g in gp["gaps"]:
         assert g["gap_id"] in md, g["gap_id"]

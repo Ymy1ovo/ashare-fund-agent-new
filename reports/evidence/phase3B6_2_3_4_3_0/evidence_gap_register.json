@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.5.0",
- "input_head": "9f6322097ceb02c6ab57c4edee66a25948de9de2",
- "generated_at": "2026-12-07T15:53:03",
+ "phase": "3B-6.2.3.4.5.0.1",
+ "input_head": "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c",
+ "generated_at": "2026-12-07T16:44:01",
  "priority_definition": {
   "P0": "不解决就无法正确复现核心基准",
   "P1": "影响历史时间线和收益评价",
@@ -364,7 +364,8 @@
    "resolved_scope": "已解决部分：沪深300系列三个指数的官方身份与各自收益类型；指数代码与名称的官方映射。",
    "unresolved_scope": "未解决部分：基金合同实际指定哪一个代码、采用何种收益口径。**指数身份确认不等于合同指定确认。**",
    "fields_updated_phase": "3B-6.2.3.4.5.0",
-   "fields_updated_at": "2026-12-07T15:53:03"
+   "fields_updated_at": "2026-12-07T15:53:03",
+   "stats_split_note": "身份映射已知（benchmark_index_identity_known=true）；合同未指定代码（contract_specifies_index_code=false）；合同未指定收益口径（benchmark_return_type_known=false）。G002 仍 unresolved、P1。"
   },
   {
    "gap_id": "G003",

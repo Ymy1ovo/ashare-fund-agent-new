@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.5.0",
- "input_head": "9f6322097ceb02c6ab57c4edee66a25948de9de2",
- "generated_at": "2026-12-07T15:53:03",
+ "phase": "3B-6.2.3.4.5.0.1",
+ "input_head": "921df8f6db0fb0a4bb06243a1f9d20219bdf0d9c",
+ "generated_at": "2026-12-07T16:44:01",
  "note": "全量只读盘点；所有字段可追溯到具体文件、SHA 或页码。无证据者保持 null/unknown，不推断。",
  "evidence_status_enum": {
   "complete_official_formula": "完整官方基准公式：全部成分与权重齐备，来源为官方文件",
@@ -15,28 +15,34 @@
   "total_funds": 15,
   "funds_with_official_documents": 8,
   "funds_without_official_documents": 7,
-  "funds_complete_official_formula": 8,
-  "funds_partial_official_formula": 0,
-  "funds_official_doc_no_clause": 0,
-  "funds_manual_review_required": 0,
-  "funds_third_party_only": 0,
-  "funds_no_official_evidence": 7,
-  "evidence_status_distribution": {
-   "no_official_evidence": 7,
-   "complete_official_formula": 8
-  },
-  "total_official_documents": 208,
-  "total_canonical_versions": 10,
   "funds_with_effective_date": 2,
   "funds_with_historical_end_date": 0,
-  "funds_with_index_code_known": 2,
-  "funds_with_return_type_known": 0,
   "funds_with_change_notice": 3,
   "funds_requiring_manual_image_review": 3,
   "files_requiring_manual_image_review": 15,
   "files_manual_image_review_pending": 15,
+  "total_official_documents": 208,
+  "total_canonical_versions": 10,
+  "funds_with_index_identity_known": 2,
+  "funds_with_index_code_known": 1,
+  "funds_with_return_type_known": 0,
+  "evidence_status_distribution": {
+   "no_official_evidence": 7,
+   "complete_official_formula": 8
+  },
   "total_unresolved_items": 57,
-  "consistency_note": "所有统计由 matrix / gaps 明细动态计算，文件数与版本数严格分开",
+  "index_statistics_definitions": {
+   "funds_with_index_identity_known": "基金基准所指向的指数名称与官方指数身份映射关系已得到足够证据确认。计算依据：benchmark_index_identity_known == true。**不代表基金合同指定了该代码。**",
+   "funds_with_index_code_known": "基金官方合同或其他合规的基金官方原文**明确指定**了具体指数代码。计算依据：contract_specifies_index_code == true。**不得仅因官方指数库能建立名称与代码映射就计入。**",
+   "funds_with_return_type_known": "基金官方原文明确指定了基准的收益口径（价格/全收益/净收益）。计算依据：benchmark_return_type_known == true。**不得把指数自身收益类型已知等同于合同指定口径已知。**"
+  },
+  "index_statistics_note": "三项统计互不等价，禁止合并：身份映射已知可由指数编制机构官方库确认；合同指定代码必须有基金官方原文；合同指定收益口径必须有基金官方原文。金额上 funds_with_index_identity_known >= funds_with_index_code_known >= funds_with_return_type_known。",
+  "funds_complete_official_formula": 8,
+  "funds_partial_official_formula": 0,
+  "funds_no_official_evidence": 7,
+  "funds_manual_review_required": 0,
+  "funds_third_party_only": 0,
+  "funds_official_doc_no_clause": 0,
   "total_gaps": 14,
   "resolved_gaps": 1,
   "active_gaps": 13,
@@ -63,19 +69,13 @@
   "p1_count": 4,
   "p2_count": 2,
   "p3_count": 7,
-  "statistic_objects": {
-   "official_documents_count": "可归档官方文件数（含历史版本）",
-   "canonical_version_count": "按语义签名归并的基准版本数",
-   "official_documents_count_is_not_version_count": "文件数不等于版本数，禁止混用",
-   "gap_count": "登记的证据缺口条目数（同一基金可有多项）"
-  },
-  "cash_field_definition": "cash_component_semantics_known：现金项是否存在及其构成语义是否已确认。true 表示已确认（含确认为「不存在」）；cash_rate_benchmark 为具体现金基准值，不存在时为 null。",
   "gap_priority_distribution": {
    "P0": 1,
    "P1": 4,
    "P2": 2,
    "P3": 7
-  }
+  },
+  "cash_field_definition": "cash_component_semantics_known：现金项是否存在及其构成语义是否已确认。true 表示已确认（含确认为「不存在」）；cash_rate_benchmark 为具体现金基准值，不存在时为 null。"
  },
  "funds": [
   {
@@ -481,7 +481,14 @@
    ],
    "contract_specifies_index_code": false,
    "contract_specifies_return_type": false,
-   "ledger_updated_phase": "3B-6.2.3.4.5.0"
+   "ledger_updated_phase": "3B-6.2.3.4.5.0",
+   "contract_specifies_index_code_basis": "6 份官方文件原文均未出现任何指数代码（000300/H00300/N00300 检索计数均为 0）",
+   "contract_specifies_index_code_source": {
+    "evidence_file": null,
+    "evidence_page": null,
+    "source_level": "L1（基金合同+招募说明书原文，沉默）",
+    "phase": "3B-6.2.3.4.5.0.1"
+   }
   },
   {
    "fund_code": "001052",
@@ -890,7 +897,15 @@
    },
    "cash_rate_benchmark": null,
    "cash_semantics_note": "本公式不含现金项，现金基准不适用（null）；不是『现金利率未知』。",
-   "ledger_cleaned_phase": "3B-6.2.3.4.4.0.4"
+   "ledger_cleaned_phase": "3B-6.2.3.4.4.0.4",
+   "contract_specifies_index_code": true,
+   "contract_specifies_index_code_basis": "现行基金合同 p52 原文直接给出指数代码 000906 / H11009",
+   "contract_specifies_index_code_source": {
+    "evidence_file": "001938_contract_20261130.pdf",
+    "evidence_page": 52,
+    "source_level": "L1（基金合同原文）",
+    "phase": "3B-6.2.3.4.5.0.1"
+   }
   },
   {
    "fund_code": "012346",
@@ -1037,5 +1052,6 @@
    "clause_record_count": 3,
    "element_change_only": false
   }
- ]
+ ],
+ "stats_split_note": "阶段3B-6.2.3.4.5.0.1：把「指数身份映射已知」与「基金合同明确指定指数代码」拆成两个独立统计。此前 funds_with_index_code_known 误用 benchmark_index_identity_known 计算，把 050002 计入合同代码已知，属统计语义错误。"
 }
