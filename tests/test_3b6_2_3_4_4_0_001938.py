@@ -47,7 +47,7 @@ def _pdf_text(name, pages):
 # ---------------------------------------------------------------- 1 SHA 与文件
 def test_1_sha256_matches(man):
     """1. 原始文件 SHA256 与清单一致。"""
-    assert len(man["documents"]) == 3
+    assert len(man["documents"]) == 5
     for d in man["documents"]:
         assert d["download_status"] == "ok", d["key"]
         p = ROOT / d["raw_file"]
@@ -113,9 +113,13 @@ def test_7_previous_formula_from_reports(fml):
     """7. 变更前公式来自定期报告原文，不是推断。"""
     assert fml["previous_formula"] == \
         "中证500指数收益率*90%+中证综合债券指数收益率*10%"
-    src = fml["previous_formula_source"]
-    assert ("年报" in src["file"] or "中报" in src["file"]
-            or "年度报告" in src["file"] or "中期报告" in src["file"])
+    # 4.4.0.1 起改为多个已归档原始 PDF 来源
+    srcs = fml["previous_formula_sources"]
+    assert len(srcs) == 2
+    kinds = {s["doc_kind"] for s in srcs}
+    assert kinds == {"annual_report", "interim_report"}
+    for s in srcs:
+        assert s["verified_from_pdf"] is True
     # 新旧必须是不同指数
     assert "中证800" in fml["current_formula"]
     assert "中证500" in fml["previous_formula"]
@@ -209,7 +213,7 @@ def test_16_no_manual_path_claim(man, vd):
     """16. 程序下载不得声称人工浏览器路径已验证。"""
     assert man["manual_browser_operation"] is False
     assert "未由人工" in man["manual_browser_note"]
-    assert "非人工浏览器点击" in man["retrieval_method"]
+    assert "直接下载" in man["retrieval_method"]
 
 
 def test_17_null_unknown_declared(vd, fml):
@@ -263,11 +267,10 @@ def test_20_search_log_steps(man):
     """20. 检索记录必须记录真实步骤。"""
     log = json.loads((EVID / "source_search_log.json")
                      .read_text(encoding="utf-8"))
-    assert len(log["steps"]) >= 6
-    assert log["input_head"] == INPUT_HEAD
-    # 必须有真实 HTTP 状态
-    assert log["steps"][0]["http_status"] == 200
-    # 不得伪造人工签名
+    # 4.4.0.1 起改为三段式 stages
+    assert len(log["stages"]) == 3
+    assert log["input_head"] == "55f7aa939478cc6038bcbc9288eeadcacdfea68c"
+    assert log["stages"][0]["http_status"] == 200
     assert "无人工签名" in log["signature_block"]["signature"]
 
 
@@ -284,7 +287,7 @@ def test_21_no_vacuous_assertion():
 
 
 def test_21b_no_empty_collection_pass(fml, man, vd):
-    assert len(man["documents"]) == 3
+    assert len(man["documents"]) == 5
     assert fml["current_formula"]
     assert fml["previous_formula"]
     assert len(fml["components"]) == 2

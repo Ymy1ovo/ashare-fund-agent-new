@@ -1,4 +1,7 @@
 {
+ "phase": "3B-6.2.3.4.4.0.1",
+ "input_head": "55f7aa939478cc6038bcbc9288eeadcacdfea68c",
+ "generated_at": "2026-12-07T11:24:49.339722",
  "fund_code": "001938",
  "fund_name": "中欧时代先锋",
  "formula_obtained": true,
@@ -6,14 +9,32 @@
  "current_formula_source": {
   "file": "001938_contract_20261130.pdf",
   "page": 51,
+  "doc_kind": "current_contract",
+  "publish_date": "2026-11-30",
+  "sha256": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
   "text": "本基金的业绩比较基准为：中证800 指数收益率*90%+中证综合债指数收益率*10%"
  },
  "previous_formula": "中证500指数收益率*90%+中证综合债券指数收益率*10%",
- "previous_formula_source": {
-  "file": "2025年年度报告 / 2026年中期报告（产品页定期公告）",
-  "page": "年報 p8 / 中报 p7",
-  "note": "均为变更前披露口径"
- },
+ "previous_formula_sources": [
+  {
+   "file": "001938_annual_report_2025.pdf",
+   "page": 8,
+   "doc_kind": "annual_report",
+   "publish_date": "2026-03-31",
+   "sha256": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+   "text": "业绩比较基准为：中证500指数收益率*90%+中证综合债券指数收益率*10%",
+   "verified_from_pdf": true
+  },
+  {
+   "file": "001938_interim_report_2026.pdf",
+   "page": 7,
+   "doc_kind": "interim_report",
+   "publish_date": "2026-08-29",
+   "sha256": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+   "text": "注：本基金业绩比较基准为：中证500指数收益率*90%+中证综合债券指数收益率*10%",
+   "verified_from_pdf": true
+  }
+ ],
  "components": [
   {
    "name": "中证800指数",
@@ -35,75 +56,89 @@
   }
  ],
  "cash_rate": null,
- "formula_type": "weighted_sum_of_index_returns",
- "rebalance": "每个交易日再平衡（据年报口径）",
- "effective_date": "2026-11-30",
- "effective_date_basis": "基准变更公告「自2026年11月30日起生效」",
  "null_fields": [
   "cash_rate"
  ],
  "unknown_fields": [
   "components[].return_type"
  ],
- "document_versions": [
+ "formula_type": "weighted_sum_of_index_returns",
+ "rebalance": "每个交易日再平衡（据定期报告口径）",
+ "effective_date": "2026-11-30",
+ "effective_date_basis": "基准变更公告原文「三、上述基金修订后的基金合同、托管协议（如有）自2026年11月30日起生效」",
+ "version_timeline": [
   {
-   "file": "001938_contract_20261030.pdf",
-   "doc_kind": "current_contract",
-   "version_label": "2026-10-30 修订",
-   "pages": 80,
+   "doc": "001938_annual_report_2025.pdf",
+   "kind": "annual_report",
+   "publish_date": "2026-03-31",
+   "formula": "OLD",
    "applicable_from": null,
-   "applicable_note": "变更前合同版本；公式页已采用中证800口径",
-   "role": "历史合同版本（基准变更生效前）"
+   "applicable_to": null,
+   "note": "披露旧公式；该报告覆盖 2025 年度"
   },
   {
-   "file": "001938_contract_20261130.pdf",
-   "doc_kind": "current_contract",
-   "version_label": "2026-11-30 修订",
-   "pages": 82,
-   "applicable_from": "2026-11-30",
-   "applicable_note": "基准变更生效后的现行合同；较前版仅增 T 类份额条款",
-   "role": "现行合同版本"
+   "doc": "001938_interim_report_2026.pdf",
+   "kind": "interim_report",
+   "publish_date": "2026-08-29",
+   "formula": "OLD",
+   "applicable_from": null,
+   "applicable_to": null,
+   "note": "披露旧公式；覆盖 2026 年上半年"
   },
   {
-   "file": "001938_prospectus_20261130.pdf",
-   "doc_kind": "current_prospectus",
-   "version_label": "2026年11月更新",
-   "pages": 141,
+   "doc": "001938_contract_20261030.pdf",
+   "kind": "contract_revision",
+   "publish_date": "2026-10-30",
+   "formula": "NEW",
+   "applicable_from": null,
+   "applicable_to": null,
+   "note": "披露于变更公告日的修订稿，已含新基准公式；但其在 2026-11-30 之前的法律适用状态尚未独立确认"
+  },
+  {
+   "doc": "001938_contract_20261130.pdf",
+   "kind": "current_contract",
+   "publish_date": "2026-11-30",
+   "formula": "NEW",
    "applicable_from": "2026-11-30",
-   "applicable_note": "现行招募说明书，公式同合同 p54",
-   "role": "现行招募说明书"
+   "applicable_to": null,
+   "note": "合同修订生效日版本，现行有效"
   }
  ],
- "clause_pages": {
-  "formula": {
-   "file": "001938_contract_20261130.pdf",
-   "page": 51
-  },
-  "index_codes": {
-   "file": "001938_contract_20261130.pdf",
-   "page": 52
-  },
-  "weights": {
-   "file": "001938_contract_20261130.pdf",
-   "pages": [
-    51,
-    52
-   ]
-  },
-  "previous_formula": {
-   "file": "2025年年度报告",
-   "page": 8
-  }
+ "contract_20261030_identity": {
+  "contains_new_formula": true,
+  "classified_as_old_formula_contract": false,
+  "doc_kind": "contract_revision",
+  "publish_date": "2026-10-30",
+  "legal_applicability_before_20261130": "unknown",
+  "legal_applicability_note": "2026-10-30 披露的合同已包含新基准公式，但其在 2026-11-30 之前的法律适用状态尚未独立确认。",
+  "must_not_do": [
+   "不得把 2026-10-30 合同标记为旧基准公式的适用版本",
+   "不得推断旧公式的结束日期",
+   "不得把 2026-11-29 认定为旧公式最后适用日"
+  ]
+ },
+ "date_semantics": {
+  "2026-10-30": "文件披露日/修订稿发布日期（非基准变更生效日）",
+  "2026-11-30": "基准变更生效日与现行合同生效日",
+  "old_formula_end_date": null,
+  "old_formula_end_date_note": "官方文件未明确旧公式停止适用的具体日期，保留 null"
  },
  "prospectus_formula": {
+  "file": "001938_prospectus_20261130.pdf",
   "page": 54,
   "text": "中证800指数收益率*90%+中证综合债指数收益率*10%",
-  "consistent_with_contract": true
+  "consistent_with_contract": true,
+  "sha256": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb"
  },
- "version_comparison": {
+ "full_text_comparison": {
+  "executed": true,
+  "method": "逐页文本提取（pdfplumber）后规范化空白逐页比对",
+  "files": [
+   "001938_contract_20261030.pdf",
+   "001938_contract_20261130.pdf"
+  ],
   "pages_old": 80,
   "pages_new": 82,
-  "formula_page_identical": true,
   "differing_pages": [
    1,
    2,
@@ -113,8 +148,14 @@
    77,
    78,
    79,
-   80
+   80,
+   81,
+   82
   ],
-  "difference_nature": "集中在 T 类基金份额相关条款，未改动基准公式"
+  "identical_formula_page": true,
+  "difference_nature": "第51页公式页完全一致；其余11页文本不同，其中仅 p2/p75/p76 含 T 类份额关键词，不声称差异集中在 T 类份额",
+  "report_file": "contract_diff_report.json",
+  "differing_page_count": 11,
+  "nature_confirmed": false
  }
 }

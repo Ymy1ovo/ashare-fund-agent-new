@@ -1,0 +1,129 @@
+{
+ "executed": true,
+ "generated_at": "2026-12-07T11:25:20.063730",
+ "method": "pdfplumber 逐页 extract_text，去除全部空白后逐页精确比对",
+ "file_old": "001938_contract_20261030.pdf",
+ "file_new": "001938_contract_20261130.pdf",
+ "pages_old": 80,
+ "pages_new": 82,
+ "total_differing_pages": 11,
+ "differing_pages": [
+  1,
+  2,
+  24,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82
+ ],
+ "pages_with_tclass_change": [
+  2,
+  75,
+  76
+ ],
+ "pages_without_tclass_keyword": [
+  1,
+  24,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82
+ ],
+ "formula_page_identical": true,
+ "per_page": [
+  {
+   "page": 1,
+   "old_len": 103,
+   "new_len": 104,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 2,
+   "old_len": 2663,
+   "new_len": 2780,
+   "new_only_keywords": [
+    "T类"
+   ],
+   "has_tclass_in_new": true
+  },
+  {
+   "page": 24,
+   "old_len": 515,
+   "new_len": 515,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 75,
+   "old_len": 636,
+   "new_len": 702,
+   "new_only_keywords": [
+    "T类",
+    "销售服务费"
+   ],
+   "has_tclass_in_new": true
+  },
+  {
+   "page": 76,
+   "old_len": 518,
+   "new_len": 343,
+   "new_only_keywords": [
+    "T类",
+    "销售服务费"
+   ],
+   "has_tclass_in_new": true
+  },
+  {
+   "page": 77,
+   "old_len": 582,
+   "new_len": 636,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 78,
+   "old_len": 237,
+   "new_len": 518,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 79,
+   "old_len": 351,
+   "new_len": 583,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 80,
+   "old_len": 71,
+   "new_len": 237,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 81,
+   "old_len": 0,
+   "new_len": 351,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  },
+  {
+   "page": 82,
+   "old_len": 0,
+   "new_len": 71,
+   "new_only_keywords": [],
+   "has_tclass_in_new": false
+  }
+ ],
+ "conclusion": "两版合同第 51 页公式文本完全一致。全文共 11 页文本不同（p1、p2、p24、p75-p82）。其中仅 p2、p75、p76 出现 T 类份额关键词；其余 8 页差异不含 T 类关键词，具体成因未逐一确认，因此不声称差异「集中在 T 类份额」。",
+ "difference_nature_confirmed": false,
+ "difference_nature_note": "仅确认：公式页一致；差异页清单如上。未逐页判定差异的业务成因，不作出「集中在 T 类份额」的确定性结论。"
+}

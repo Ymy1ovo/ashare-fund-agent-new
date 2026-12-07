@@ -47,6 +47,22 @@ TARGETS = [
         "version_note": "基准变更生效后的合同版本（2026-11-30 修订）",
     },
     {
+        "key": "annual_report_2025",
+        "title": "中欧时代先锋股票型发起式证券投资基金2025年年度报告",
+        "url": BASE + "/tempdir/minisite/20260330/d1047db8-83ee-4cac-abcb-e73038ec1593_1774877482971.pdf",
+        "list_date": "2026-03-31",
+        "doc_kind_expect": "annual_report",
+        "version_note": "变更前定期报告，p8 披露旧基准公式",
+    },
+    {
+        "key": "interim_report_2026",
+        "title": "中欧时代先锋股票型发起式证券投资基金2026年中期报告",
+        "url": BASE + "/2026/wsnotice/20260829/7e987c1e8ee646f0906329af46285351.pdf",
+        "list_date": "2026-08-29",
+        "doc_kind_expect": "interim_report",
+        "version_note": "变更前定期报告，p7 披露旧基准公式",
+    },
+    {
         "key": "prospectus_20261130",
         "title": "中欧时代先锋股票型发起式证券投资基金更新招募说明书（2026年11月）",
         "url": BASE + "/2026/wsnotice/20261130/d808a98f4f404139a734becee21008ac.pdf",
@@ -63,7 +79,7 @@ def sha256_bytes(b):
 
 def fetch(url):
     import requests
-    r = requests.get(url, headers=HEADERS, timeout=60, verify=False)
+    r = requests.get(url, headers=HEADERS, timeout=90)  # TLS 验证开启
     return r.status_code, r.content
 
 
