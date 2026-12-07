@@ -1,0 +1,53 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_5_0_050002_index.py -v
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+9f6322097ceb02c6ab57c4edee66a25948de9de2
+=== HEAD_SHORT ===
+9f6322097ceb
+=== START ===
+2026-12-07T16:06:14.527761
+=== END ===
+2026-12-07T16:06:20.908849
+=== EXIT_CODE ===
+0
+=== SUMMARY ===
+============================= 16 passed in 5.25s ==============================
+=== COLLECTED ===
+collected 16 items
+=== COUNTS ===
+  passed  = 16
+  failed  = 0
+  skipped = 0
+  warning = 0
+  error   = 0
+=== TEST_SCOPE ===
+  tests/test_3b6_2_3_4_5_0_050002_index.py -v
+
+=== FULL OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_1_six_files_unmodified PASSED [  6%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_2_identity_has_traceable_source PASSED [ 12%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_3_code_matches_official_name PASSED [ 18%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_4_return_types_not_confused PASSED [ 25%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_5_index_type_not_contract_type PASSED [ 31%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_6_return_type_stays_unknown PASSED [ 37%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_7_h00300_n00300_not_assigned PASSED [ 43%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_8_sha_matches_manifest PASSED [ 50%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_9_other_funds_untouched PASSED [ 56%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_10_001938_evidence_untouched PASSED [ 62%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_11_no_database_write PASSED [ 68%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_12_gates_closed PASSED    [ 75%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_13_json_md_report_consistent PASSED [ 81%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_14_no_vacuous_assertion PASSED [ 87%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_14b_no_empty_collection_pass PASSED [ 93%]
+tests/test_3b6_2_3_4_5_0_050002_index.py::test_14c_no_keyword_only PASSED [100%]
+
+============================= 16 passed in 5.25s ==============================

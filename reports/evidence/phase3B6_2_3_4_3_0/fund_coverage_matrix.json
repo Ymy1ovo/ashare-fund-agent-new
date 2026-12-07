@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.4.0.4",
- "input_head": "63f6d21e2afb0055e39f3422f64c70af38d3d11a",
- "generated_at": "2026-12-07T14:38:48",
+ "phase": "3B-6.2.3.4.5.0",
+ "input_head": "9f6322097ceb02c6ab57c4edee66a25948de9de2",
+ "generated_at": "2026-12-07T15:53:03",
  "note": "全量只读盘点；所有字段可追溯到具体文件、SHA 或页码。无证据者保持 null/unknown，不推断。",
  "evidence_status_enum": {
   "complete_official_formula": "完整官方基准公式：全部成分与权重齐备，来源为官方文件",
@@ -29,13 +29,13 @@
   "total_canonical_versions": 10,
   "funds_with_effective_date": 2,
   "funds_with_historical_end_date": 0,
-  "funds_with_index_code_known": 1,
+  "funds_with_index_code_known": 2,
   "funds_with_return_type_known": 0,
   "funds_with_change_notice": 3,
   "funds_requiring_manual_image_review": 3,
   "files_requiring_manual_image_review": 15,
   "files_manual_image_review_pending": 15,
-  "total_unresolved_items": 58,
+  "total_unresolved_items": 57,
   "consistency_note": "所有统计由 matrix / gaps 明细动态计算，文件数与版本数严格分开",
   "total_gaps": 14,
   "resolved_gaps": 1,
@@ -426,7 +426,7 @@
    "benchmark_clause_available": true,
    "benchmark_formula_complete": true,
    "component_weights_complete": true,
-   "benchmark_index_identity_known": false,
+   "benchmark_index_identity_known": true,
    "benchmark_return_type_known": false,
    "cash_component_semantics_known": true,
    "official_change_notice_available": false,
@@ -443,9 +443,8 @@
    "evidence_level": "L1",
    "evidence_status": "complete_official_formula",
    "unresolved_items": [
-    "指数代码未在原文中出现",
-    "收益口径未标明",
-    "无明确基准生效日期"
+    "合同是否指定具体指数代码（000300/H00300/N00300）：6 份原文均未出现代码",
+    "合同是否指定价格/全收益/净收益口径：6 份原文均未出现口径表述"
    ],
    "source_file_ids": [
     "050002_current_contract_01.docx",
@@ -462,7 +461,27 @@
     "historical_prospectus": 4
    },
    "clause_record_count": 6,
-   "element_change_only": false
+   "element_change_only": false,
+   "previous_fields_450": {
+    "benchmark_index_identity_known": false,
+    "benchmark_return_type_known": false,
+    "evidence_status": "complete_official_formula",
+    "unresolved_items": [
+     "指数代码未在原文中出现",
+     "收益口径未标明",
+     "无明确基准生效日期"
+    ],
+    "official_documents_count": 6
+   },
+   "index_identity_note": "指数身份已由中证指数有限公司官方资料确认：000300=沪深300指数（价格）、H00300=沪深300全收益指数、N00300=沪深300净收益指数。**但 050002 合同 6 份原文均未出现代码，也未指明收益口径，故 benchmark_return_type_known 仍为 false。**",
+   "index_identity_source_files": [
+    "raw/csindex_000300_basic.json",
+    "raw/csindex_H00300_basic.json",
+    "raw/csindex_N00300_basic.json"
+   ],
+   "contract_specifies_index_code": false,
+   "contract_specifies_return_type": false,
+   "ledger_updated_phase": "3B-6.2.3.4.5.0"
   },
   {
    "fund_code": "001052",

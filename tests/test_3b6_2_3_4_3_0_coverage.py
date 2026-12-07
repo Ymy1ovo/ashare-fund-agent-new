@@ -26,7 +26,7 @@ E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 E400 = REPORTS / "evidence" / "phase3B6_2_3_4_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "63f6d21e2afb0055e39f3422f64c70af38d3d11a"
+INPUT_HEAD = "9f6322097ceb02c6ab57c4edee66a25948de9de2"
 TARGETS = ["000051", "110020", "161725", "007300", "000478", "000961",
            "050002", "001052", "001548", "110022", "161005", "001938",
            "012346", "012344", "519066"]
@@ -156,7 +156,8 @@ def test_7_unknown_null_not_filled(mx):
             # 无规范化版本者：除非已取得完整公式（如 001938），
             # 否则公式完整性必须为 False
             if r["benchmark_formula_complete"]:
-                assert r["fund_code"] == "001938", r["fund_code"]
+                assert r["fund_code"] in ("001938", "050002"), \
+                    r["fund_code"]
             else:
                 assert r["component_weights_complete"] is False, \
                     r["fund_code"]
@@ -164,10 +165,12 @@ def test_7_unknown_null_not_filled(mx):
             assert r["benchmark_clause_available"] is False
             assert r["current_contract_available"] is False
             assert r["effective_date_known"] is False
-    # 050002 的指数代码与收益口径确实未知
+    # 050002：4.5.0 起指数身份已确认，但收益口径仍未知
     r5 = [x for x in mx["funds"] if x["fund_code"] == "050002"][0]
-    assert r5["benchmark_index_identity_known"] is False
+    assert r5["benchmark_index_identity_known"] is True
     assert r5["benchmark_return_type_known"] is False
+    # 指数身份已知不代表合同指定了代码
+    assert r5.get("contract_specifies_index_code") is False
 
 
 # ---------------------------------------------------------------- 8-11 保护

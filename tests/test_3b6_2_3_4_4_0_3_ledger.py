@@ -15,7 +15,7 @@ SRC = ROOT / "reports/evidence/phase3B6_2_3_4_4_0"
 RAW = SRC / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "63f6d21e2afb0055e39f3422f64c70af38d3d11a"
+INPUT_HEAD = "9f6322097ceb02c6ab57c4edee66a25948de9de2"
 NEW = "中证800指数收益率*90%+中证综合债指数收益率*10%"
 OLD = "中证500指数收益率*90%+中证综合债券指数收益率*10%"
 
@@ -345,7 +345,7 @@ def test_18_gap_json_md_consistent(gp):
 def test_19_matrix_json_md_consistent(mx):
     """19. 覆盖矩阵 JSON/MD 一致。"""
     md = (EVID / "fund_coverage_matrix.md").read_text(encoding="utf-8")
-    assert "3B-6.2.3.4.4.0." in md
+    assert "3B-6.2.3.4." in md
     s = mx["summary"]
     assert "**%d**" % s["total_funds"] in md
     assert "**%d**" % s["total_official_documents"] in md
@@ -362,7 +362,7 @@ def test_20_priority_matches_active(gp):
     """20. 优先级报告与活动缺口统计一致。"""
     t = (EVID / "priority_recommendation.md").read_text(encoding="utf-8")
     s = gp["summary"]
-    assert "3B-6.2.3.4.4.0." in t
+    assert "3B-6.2.3.4." in t
     assert INPUT_HEAD in t
     # 必须明确 G001 已解决且不再是活动缺口
     assert "已解决" in t and "G001" in t

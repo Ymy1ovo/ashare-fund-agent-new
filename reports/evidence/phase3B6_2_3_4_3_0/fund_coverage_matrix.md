@@ -1,6 +1,6 @@
-# 阶段3B-6.2.3.4.4.0.4 基金证据覆盖矩阵
+# 阶段3B-6.2.3.4.5.0 基金证据覆盖矩阵
 
-**输入 HEAD**：`63f6d21e2afb0055e39f3422f64c70af38d3d11a`
+**输入 HEAD**：`9f6322097ceb02c6ab57c4edee66a25948de9de2`
 **生成时间**：2026-12-07T14:45:01
 
 > 本版修正 001938 的 `previous_fields_4403` 为真实基线快照，
@@ -98,3 +98,27 @@
 | `012344` | 嘉实领先优势混合 | 0 | 0 | 否 | no_official_evidence |
 | `519066` | 汇添富蓝筹稳健混合 | 4 | 2 | 是 | complete_official_formula |
 
+
+---
+
+## 5. 阶段3B-6.2.3.4.5.0：050002 指数身份更新
+
+| 字段 | 更新前 | 更新后 |
+| --- | --- | --- |
+| `benchmark_index_identity_known` | false | **true** |
+| `benchmark_return_type_known` | false | **false（保持）** |
+| `contract_specifies_index_code` | — | **false** |
+| `contract_specifies_return_type` | — | **false** |
+| `official_documents_count` | 6 | **6（不变）** |
+
+新增官方指数证据 3 份（中证指数有限公司官方接口 JSON）：
+
+| 代码 | 官方全称 | 自身收益类型 |
+| --- | --- | --- |
+| `000300` | 沪深300指数 | 价格 |
+| `H00300` | 沪深300全收益指数 | 全收益 |
+| `N00300` | 沪深300净收益指数 | 净收益 |
+
+**但 050002 合同 6 份原文均未出现上述任何代码，收益口径仍为 unknown。**
+`funds_with_index_code_known`：1 → **2**。
+`total_official_documents` 保持 **208**（指数证据不计入基金官方文件数）。

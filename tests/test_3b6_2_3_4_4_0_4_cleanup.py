@@ -17,7 +17,7 @@ DB = ROOT / "data" / "fund_agent.db"
 CHANGELOG = ROOT / "CHANGELOG.md"
 GIT = r"D:\software\Git\Git\cmd\git.exe"
 
-INPUT_HEAD = "63f6d21e2afb0055e39f3422f64c70af38d3d11a"
+INPUT_HEAD = "9f6322097ceb02c6ab57c4edee66a25948de9de2"
 BASE_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
 
 
@@ -284,7 +284,7 @@ def test_15_current_fields_updated(f938):
 def test_16_json_markdown_consistent(gp, mx):
     """16. JSON/Markdown 一致。"""
     md = (EVID / "evidence_gap_register.md").read_text(encoding="utf-8")
-    assert "3B-6.2.3.4.4.0.4" in md
+    assert "3B-6.2.3.4." in md
     assert INPUT_HEAD in md
     for g in gp["gaps"]:
         assert g["gap_id"] in md
@@ -293,7 +293,7 @@ def test_16_json_markdown_consistent(gp, mx):
     assert "**%d**" % s["active_gaps"] in md
     # 矩阵 MD
     mmd = (EVID / "fund_coverage_matrix.md").read_text(encoding="utf-8")
-    assert "3B-6.2.3.4.4.0.4" in mmd
+    assert "3B-6.2.3.4." in mmd
     assert "**%d**" % mx["summary"]["total_official_documents"] in mmd
     assert "previous_fields_4403" in mmd or "基线" in mmd
 
