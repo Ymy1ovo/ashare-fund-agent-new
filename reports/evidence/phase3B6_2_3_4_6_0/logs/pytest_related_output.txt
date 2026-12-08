@@ -3,21 +3,21 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-2cebc3a681508796f8cdf748d216448542e1cd9d
+b20e326b904b924c673eb023cf9a248ad03619b7
 === HEAD_SHORT ===
-2cebc3a68150
+b20e326b904b
 === START ===
-2026-12-08T11:10:32.890303
+2026-12-08T13:52:36.867532
 === END ===
-2026-12-08T11:13:04.319547
+2026-12-08T13:57:48.113647
 === EXIT_CODE ===
 0
 === SUMMARY ===
-======================= 558 passed in 150.09s (0:02:30) =======================
+======================= 560 passed in 308.30s (0:05:08) =======================
 === COLLECTED ===
-collected 558 items
+collected 560 items
 === COUNTS ===
-  passed  = 558
+  passed  = 560
   failed  = 0
   skipped = 0
   warning = 0
@@ -30,23 +30,23 @@ collected 558 items
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 558 items
+collected 560 items
 
-tests\test_3b6_2_3_4_6_0_g004.py ....................                    [  3%]
+tests\test_3b6_2_3_4_6_0_g004.py ......................                  [  3%]
 tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [  7%]
 tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 11%]
 tests\test_3b6_2_3_4_5_0_050002_index.py ................                [ 14%]
-tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 16%]
+tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 17%]
 tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 21%]
 tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 26%]
 tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 29%]
-tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 32%]
-tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 36%]
-tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 39%]
+tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 33%]
+tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 37%]
+tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 40%]
 tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 43%]
 tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 46%]
 tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 50%]
-tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 53%]
+tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 54%]
 tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 58%]
 tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 62%]
 tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 65%]
@@ -58,4 +58,4 @@ tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 84%]
 ........................................................................ [ 96%]
 .................                                                        [100%]
 
-======================= 558 passed in 150.09s (0:02:30) =======================
+======================= 560 passed in 308.30s (0:05:08) =======================

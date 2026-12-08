@@ -1,5 +1,122 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.2 G004 官网检索日志实际请求数与独立记录口径修正
+
+**窄范围审计修复。基线 `b20e326b…`，不改证据结论、不改数据库。**
+
+**一、问题确认**
+
+上一版 `official_source_search_log.json` 有 9 条 attempts，但第 9 条把三个 API 子路径
+合并到一条记录：
+
+- URL 只写 `/ws/fund/search`
+- note 里却声称「另测 `/ws/fund/list` 与 `/ws/notice/list`」
+
+**因此「9 条记录」不等于「9 次独立请求」，口径不成立。**
+
+**二、判定过程（情况 A：可独立确认）**
+
+先查本地原始执行记录，找到 `/d/ymy/Temp/fuguo_api.py`：
+
+```python
+cands = [
+ ("基金搜索", "https://www.fullgoal.com.cn/ws/fund/search"),
+ ("基金列表API", "https://www.fullgoal.com.cn/ws/fund/list?pageNo=1&pageSize=10"),
+ ("公告API", "https://www.fullgoal.com.cn/ws/notice/list?pageNo=1&pageSize=10"),
+]
+for name, u in cands:
+    r = requests.post(u, headers=H, timeout=20)   # 逐条独立发起
+```
+
+三个候选是**逐条独立 `requests.post`**。复跑该脚本，得到三个**不同的服务端
+trace ID**（…9001623 / …9001630 / …9001636），证明是三次独立请求，
+而非一次请求的重复描述。
+
+**属于情况 A，可拆分为三条独立记录。**
+
+**三、拆分结果：9 → 11 条独立记录**
+
+| # | 查询 | URL | HTTP |
+| --- | --- | --- | ---: |
+| 9 | 站内 API — 基金搜索 | `/ws/fund/search` | 200 |
+| 10 | 站内 API — 基金列表 | `/ws/fund/list?pageNo=1&pageSize=10` | 200 |
+| 11 | 站内 API — 公告列表 | `/ws/notice/list?pageNo=1&pageSize=10` | 200 |
+
+三者均返回 HTTP 200，但响应体为「…请联系IT部门。」提示串（27 字节），
+**不构成有效数据**，已在 `response_kind` 标注 `it_dept_hint`。
+
+**11 条记录已逐条复验，HTTP 状态与记录完全一致（0 条不符）。**
+
+**四、条数口径三元一致**
+
+| 口径 | 值 |
+| --- | ---: |
+| `attempt_count` | **11** |
+| `independent_record_count` | **11** |
+| `grouped_batch_count` | **0** |
+| `total_request_count` | **11（determined）** |
+
+新增 `count_semantics` / `decomposition_basis` 两个字段，
+明确「一条 attempt 对应一次实际请求」，并说明拆分依据。
+**不再声称「9 次」**。
+
+**五、测试加强**
+
+重写 `test_15_search_log_attempts_traceable`，新增：
+
+1. 每条独立记录的 note/query **不得暗含本条以外的 API 子路径**；
+2. 每条必须有 `record_kind` 且独立记录标 `independent`；
+3. `grouped_batch_count` 必须等于 grouped 记录数；
+4. 独立请求数由独立记录**动态计算**；
+5. 无合并批次时 `total_request_count` 必须等于独立记录数且状态为 determined；
+6. 报告中的三个数字必须与 JSON 完全一致；
+7. **不得再出现「9 次独立请求」「9 次请求」字样**。
+
+**新增负向测试 `test_15b`**：构造一条 URL 为 `/ws/fund/search`
+但 note 含 `/ws/fund/list` 与 `/ws/notice/list` 的记录，
+检测器必须识别出 2 个额外子路径，判其不可作为独立记录。
+
+**新增 `test_15c`**：校验 `attempt_count = independent + grouped` 三元一致，
+且三个 API 子路径各自独立存在。
+
+**六、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 公告披露日期 | **2026-10-31** |
+| 新公式首次披露日期 | **2026-10-31** |
+| **基准变更实际生效日期** | **2026-11-30** |
+| 旧基准结束日期 | **null** |
+| 中间版本 | **unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件总数 / 规范化版本 | **208 / 10** |
+| 证据来源 | 巨潮 **L2（未升级为 L1）** |
+| 数据库 / 三门禁 | **未写入 / 全部关闭** |
+
+**七、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **22** | **22 passed / 0 failed / exit 0** |
+| 相关历史（22 文件） | **560** | **560 passed / 0 failed / exit 0** |
+| 全量 `pytest` | **4353** | **4353 passed / 1 warning / exit 0** |
+
+**八、保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 34 份原始 PDF | **未改动** |
+| 001938 五份 / 050002 六份 | **未改动** |
+| 中证指数三份 JSON | **未改动** |
+| 191 份历史原始文件 | **未改动** |
+| 12 份新增历史归档 | **未改动** |
+| 原始 manifest | **未修改** |
+| 数据库 | **未写入** |
+| 门禁 | **未开放** |
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.1 G004 日期字段矛盾与检索日志审计缺陷修复
 
 **窄范围审计修复。基线 `2cebc3a6…`，不重采证据、不改数据库。**

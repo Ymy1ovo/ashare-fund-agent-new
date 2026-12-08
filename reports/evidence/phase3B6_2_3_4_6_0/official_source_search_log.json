@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.6.0.1",
- "input_head": "2cebc3a681508796f8cdf748d216448542e1cd9d",
- "generated_at": "2026-12-08T11:04:29.978638",
+ "phase": "3B-6.2.3.4.6.0.2",
+ "input_head": "b20e326b904b924c673eb023cf9a248ad03619b7",
+ "generated_at": "2026-12-08T13:37:05.815677",
  "target": {
   "fund_code": "161005",
   "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
@@ -28,7 +28,9 @@
    "http_status": 200,
    "page_exists": true,
    "page_opens": true,
-   "note": "首页可访问，含导航与推荐位；无 161005 直接入口"
+   "note": "首页可访问，含导航与推荐位；无 161005 直接入口",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -43,7 +45,9 @@
    "http_status": 200,
    "page_exists": true,
    "page_opens": true,
-   "note": "列表页可访问（HTML 184178 B）；静态 HTML 中未定位到 161005 条目"
+   "note": "列表页可访问（HTML 184178 B）；静态 HTML 中未定位到 161005 条目",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -58,7 +62,9 @@
    "http_status": 404,
    "page_exists": false,
    "page_opens": false,
-   "note": "推测路径不存在，返回 404 错误页"
+   "note": "推测路径不存在，返回 404 错误页",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -73,7 +79,9 @@
    "http_status": 404,
    "page_exists": false,
    "page_opens": false,
-   "note": "推测路径不存在，返回 404 错误页"
+   "note": "推测路径不存在，返回 404 错误页",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -88,7 +96,9 @@
    "http_status": 404,
    "page_exists": false,
    "page_opens": false,
-   "note": "公告列表入口路径不存在"
+   "note": "公告列表入口路径不存在",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -103,7 +113,9 @@
    "http_status": 404,
    "page_exists": false,
    "page_opens": false,
-   "note": "公告信息栏目路径不存在"
+   "note": "公告信息栏目路径不存在",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -118,7 +130,9 @@
    "http_status": 404,
    "page_exists": false,
    "page_opens": false,
-   "note": "新闻栏目路径不存在"
+   "note": "新闻栏目路径不存在",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
@@ -133,29 +147,76 @@
    "http_status": 200,
    "page_exists": true,
    "page_opens": true,
-   "note": "详情页机制确认可访问，成功解析出附件下载路径 /wbs-file/fund_report/20261208/CN_50100000_013632_FC210090_20260011.pdf；但该样例公告非 161005 基准调整公告"
+   "note": "详情页机制确认可访问，成功解析出附件下载路径 /wbs-file/fund_report/20261208/CN_50100000_013632_FC210090_20260011.pdf；但该样例公告非 161005 基准调整公告",
+   "record_kind": "independent",
+   "http_method": "GET"
   },
   {
    "org": "富国基金管理有限公司",
-   "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
    "is_161005": false,
    "provides_target_file": false,
    "proves_date": false,
    "seq": 9,
-   "query": "站内 API 搜索（fund/notice）",
+   "query": "站内 API — 基金搜索",
    "url": "https://www.fullgoal.com.cn/ws/fund/search",
    "page_title": null,
    "http_status": 200,
    "page_exists": true,
    "page_opens": false,
-   "note": "POST 返回「7707828303277754878请联系IT部门。」提示串，非有效 JSON 数据；同一模式另测 /ws/fund/list 与 /ws/notice/list 亦返回同类提示串"
+   "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
+   "note": "POST 返回「…请联系IT部门。」提示串（27 字节），非有效 JSON 数据。响应体不含基金或公告数据，检索失败。",
+   "record_kind": "independent",
+   "http_method": "POST",
+   "response_kind": "it_dept_hint"
+  },
+  {
+   "org": "富国基金管理有限公司",
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "seq": 10,
+   "query": "站内 API — 基金列表",
+   "url": "https://www.fullgoal.com.cn/ws/fund/list?pageNo=1&pageSize=10",
+   "page_title": null,
+   "http_status": 200,
+   "page_exists": true,
+   "page_opens": false,
+   "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
+   "note": "POST 返回同类「…请联系IT部门。」提示串（27 字节）。分页参数未生效，非有效数据。",
+   "record_kind": "independent",
+   "http_method": "POST",
+   "response_kind": "it_dept_hint"
+  },
+  {
+   "org": "富国基金管理有限公司",
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "seq": 11,
+   "query": "站内 API — 公告列表",
+   "url": "https://www.fullgoal.com.cn/ws/notice/list?pageNo=1&pageSize=10",
+   "page_title": null,
+   "http_status": 200,
+   "page_exists": true,
+   "page_opens": false,
+   "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
+   "note": "POST 返回同类「…请联系IT部门。」提示串（27 字节）。公告列表 API 未返回可解析数据。",
+   "record_kind": "independent",
+   "http_method": "POST",
+   "response_kind": "it_dept_hint"
   }
  ],
- "coverage_statement": "实际检索范围：官网首页 1 次、基金列表页 1 次、产品详情推测路径 2 次、公告列表推测路径 3 次、公告详情样例 1 次、站内 API 1 组（含 3 个子路径）。**未声称已穷尽管理人官网全部历史公告栏目**——因公告列表入口未定位到，分页与历史栏目无法展开检索。",
+ "coverage_statement": "实际检索范围：官网首页 1 次、基金列表页 1 次、产品详情推测路径 2 次、公告列表推测路径 3 次、公告详情样例 1 次、站内 API 3 次（基金搜索 / 基金列表 / 公告列表）。**合计 11 次独立请求。****未声称已穷尽管理人官网全部历史公告栏目**——因公告列表入口未定位到，分页与历史栏目无法展开检索。",
  "l1_file_obtained": false,
  "l1_file_note": "**未取得富国基金 L1 官网直发的基准调整公告。**但已取得巨潮资讯网 L2 的该公告全文，且公告正文由富国基金以第一人称署名发布，内容含明确生效日期。",
  "date_confirmed": true,
- "attempt_count": 9,
+ "attempt_count": 11,
  "attempt_count_note": "请求总数为 attempts 数组长度（动态统计），**不再硬编码**。本轮将上一版 6 条合并记录拆分为 9 条独立请求记录，每条对应一个真实 URL 与其真实 HTTP 状态。",
- "known_limitations": "第 3-7 条为推测路径的 404 探测；第 9 条的 3 个子路径（fund/search、fund/list、notice/list）均返回同类提示串，此处合并描述，**HTTP 状态 200 对应该组请求均成立**。若需逐条区分三个子路径的状态，本轮原始记录未分别留存，标记为 grouped 而非伪造独立记录。"
+ "known_limitations": "第 3–7 条为对推测路径的 404 探测，各自独立请求，状态已逐条复验。第 9–11 条为站内 API 探测，各自独立请求，均返回 HTTP 200 但响应体为「请联系IT部门」提示串，不构成有效数据。本轮无合并批次记录（grouped_batch_count=0）。",
+ "independent_record_count": 11,
+ "grouped_batch_count": 0,
+ "total_request_count": 11,
+ "total_request_count_status": "determined",
+ "count_semantics": "本日志**一条 attempt 对应一次实际请求**。`independent_record_count` = `attempt_count` = `total_request_count` = 11。`grouped_batch_count` = 0（无合并批次记录）。",
+ "decomposition_basis": "第 9–11 条依据本地原始执行脚本 /d/ymy/Temp/fuguo_api.py 还原：该脚本按 (基金搜索, 基金列表API, 公告API) 三个候选逐条 requests.post，每个候选独立发起一次请求。复跑该脚本得到三个**不同的服务端 trace ID**（…9001623 / …9001630 / …9001636），证明是三次独立请求，而非一次请求的重复描述。"
 }

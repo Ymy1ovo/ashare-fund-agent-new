@@ -3,21 +3,21 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-2cebc3a681508796f8cdf748d216448542e1cd9d
+b20e326b904b924c673eb023cf9a248ad03619b7
 === HEAD_SHORT ===
-2cebc3a68150
+b20e326b904b
 === START ===
-2026-12-08T11:10:21.028694
+2026-12-08T13:49:49.018126
 === END ===
-2026-12-08T11:10:32.849413
+2026-12-08T13:52:36.465653
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 20 passed in 10.46s =============================
+======================= 22 passed in 156.64s (0:02:36) ========================
 === COLLECTED ===
-collected 20 items
+collected 22 items
 === COUNTS ===
-  passed  = 20
+  passed  = 22
   failed  = 0
   skipped = 0
   warning = 0
@@ -31,27 +31,29 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 20 items
+collecting ... collected 22 items
 
-tests/test_3b6_2_3_4_6_0_g004.py::test_1_34_files_intact PASSED          [  5%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [ 10%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [ 15%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [ 20%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [ 25%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [ 30%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 35%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 40%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 45%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 50%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 55%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 60%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 65%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 70%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 75%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 80%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [ 85%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_15_search_log_attempts_traceable PASSED [ 90%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_1_34_files_intact PASSED          [  4%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [  9%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [ 13%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [ 18%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [ 22%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [ 27%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 31%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 36%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 40%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 45%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 50%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 54%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 59%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 63%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 68%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 72%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [ 77%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15_search_log_attempts_traceable PASSED [ 81%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15b_negative_multi_path_record_detected PASSED [ 86%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15c_count_semantics_consistent PASSED [ 90%]
 tests/test_3b6_2_3_4_6_0_g004.py::test_16_l1_not_upgraded PASSED         [ 95%]
 tests/test_3b6_2_3_4_6_0_g004.py::test_17_dates_in_all_reports_consistent PASSED [100%]
 
-============================= 20 passed in 10.46s =============================
+======================= 22 passed in 156.64s (0:02:36) ========================

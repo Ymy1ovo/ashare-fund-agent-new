@@ -399,39 +399,140 @@ def test_14c_not_keyword_only(ev):
 
 
 # ---------------------------------------------------------------- 15 日志可追溯
+API_PATH_MARKERS = ("/ws/fund/search", "/ws/fund/list", "/ws/notice/list")
+
+
+def _paths_in(s_text):
+    """返回文本中命中的 API 子路径集合（按完整路径精确匹配）。"""
+    if not s_text:
+        return set()
+    return {m for m in API_PATH_MARKERS if m in s_text}
+
+
 def test_15_search_log_attempts_traceable(sl):
-    """15. 检索日志必须逐条可追溯，条数与报告一致。"""
+    """15. 每条独立记录只对应一个实际 URL，不得暗含多个子路径。"""
     atts = sl["attempts"]
-    # 条数由数组长度动态决定，且与 attempt_count 一致
-    assert sl["attempt_count"] == len(atts)
-    # 每条一个独立 URL，不得用「等N个路径」合并
+
+    # --- 1. 每条独立记录只能有一个 URL，且不得在文本里暗含其他子路径 ---
+    for a in atts:
+        assert a["url"].startswith("https://"), a["url"]
+        assert " " not in a["url"], a["url"]
+        assert "等" not in a["url"], a["url"]
+        # note/query 中不得出现本条以外的 API 子路径
+        own = _paths_in(a["url"])
+        other_in_note = _paths_in(a["note"]) - own
+        other_in_query = _paths_in(a["query"]) - own
+        assert not other_in_note, ("note 暗含其他子路径", a["seq"],
+                                   sorted(other_in_note))
+        assert not other_in_query, ("query 暗含其他子路径", a["seq"],
+                                    sorted(other_in_query))
+        # 独立记录的 record_kind 必须为 independent
+        assert a.get("record_kind") == "independent", a["seq"]
+
+    # --- 2. URL 不得重复；seq 必须连续 ---
     urls = [a["url"] for a in atts]
     assert len(set(urls)) == len(urls), "URL 不得重复"
-    for a in atts:
-        assert "等" not in a["url"], a["url"]
-        assert " " not in a["url"], a["url"]
-        assert a["url"].startswith("https://"), a["url"]
-    # seq 必须连续
     assert [a["seq"] for a in atts] == list(range(1, len(atts) + 1))
-    # 必填字段齐备
+
+    # --- 3. grouped 记录必须显式标记且不计入独立请求数 ---
+    grouped = [a for a in atts if a.get("record_kind") == "grouped"]
+    independent = [a for a in atts
+                   if a.get("record_kind") == "independent"]
+    assert sl["grouped_batch_count"] == len(grouped), (
+        sl["grouped_batch_count"], len(grouped))
+    assert sl["independent_record_count"] == len(independent)
+
+    # --- 4. 独立请求数由独立记录动态计算 ---
+    assert sl["independent_record_count"] == len(independent)
+
+    # --- 5. 实际请求总数必须与 JSON 口径自洽 ---
+    if sl["grouped_batch_count"] == 0 and not grouped:
+        # 全部为独立记录 -> 总数可确定且等于独立记录数
+        assert sl["total_request_count_status"] == "determined"
+        assert sl["total_request_count"] == len(independent)
+        assert sl["total_request_count"] == len(atts)
+    else:
+        # 有合并批次 -> 总数不得用独立记录数冒充
+        assert sl["total_request_count_status"] in ("unknown", "determined")
+        if sl["total_request_count_status"] == "unknown":
+            assert sl["total_request_count"] is None
+
+    # --- 6. 每条必填字段齐备且类型正确 ---
     for a in atts:
         for k in ("seq", "query", "url", "page_title", "org",
                   "http_status", "page_exists", "page_opens", "is_161005",
                   "provides_target_file", "proves_date", "evidence_level",
-                  "note"):
+                  "note", "record_kind"):
             assert k in a, (a["seq"], k)
-        assert isinstance(a["page_exists"], bool)
-        assert isinstance(a["page_opens"], bool)
-        assert isinstance(a["proves_date"], bool)
+        for b in ("page_exists", "page_opens", "is_161005",
+                  "provides_target_file", "proves_date"):
+            assert isinstance(a[b], bool), (a["seq"], b)
         assert a["note"], a["seq"]
-    # 报告中的条数必须与数组一致
+        assert a["http_status"] in (200, 403, 404, 500), a["seq"]
+
+    # --- 7. 报告数字必须与 JSON 完全一致 ---
     rep = (S6 / "official_source_search_report.md").read_text(encoding="utf-8")
-    assert "%d 次请求" % len(atts) in rep, rep[:400]
-    # 必须有真实 404 成功区分
+    assert "%d 次独立请求" % sl["independent_record_count"] in rep
+    assert "| 独立请求记录数 `independent_record_count` | **%d** |" % \
+        sl["independent_record_count"] in rep
+    assert "| 合并批次数 `grouped_batch_count` | **%d** |" % \
+        sl["grouped_batch_count"] in rep
+    assert "| **实际请求总数** `total_request_count` | **%d（已确定）** |" % \
+        sl["total_request_count"] in rep
+    # 不得再出现旧的 9 次说法
+    assert "9 次独立请求" not in rep
+    assert "9 次请求" not in rep
+
+    # --- 8. 必须存在真实 404 与真实 200 ---
     assert any(a["http_status"] == 404 for a in atts)
     assert any(a["http_status"] == 200 and a["page_opens"] for a in atts)
-    # 已知限制必须声明，不得伪造
+
+    # --- 9. 拆分依据与已知限制必须声明 ---
+    assert sl.get("decomposition_basis"), "必须说明拆分依据"
     assert sl.get("known_limitations")
+
+
+def test_15b_negative_multi_path_record_detected():
+    """15b. 负向测试：单条记录含多个 API 子路径必须被识别为 grouped。"""
+    bad = {
+        "seq": 99,
+        "url": "https://www.fullgoal.com.cn/ws/fund/search",
+        "query": "站内 API",
+        "note": ("POST 返回提示串；同一模式另测 /ws/fund/list 与 "
+                 "/ws/notice/list 亦返回同类提示串"),
+        "record_kind": "independent",
+    }
+    own = _paths_in(bad["url"])
+    other = _paths_in(bad["note"]) - own
+    # 本检测必须识别出 note 里还有 2 个其他子路径
+    assert own == {"/ws/fund/search"}, own
+    assert len(other) == 2, sorted(other)
+    assert other == {"/ws/fund/list", "/ws/notice/list"}, sorted(other)
+    assert other, "含多子路径的记录不得被判为独立记录"
+
+    # 反向验证：真实日志中不存在这种记录
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    for a in sl["attempts"]:
+        o = _paths_in(a["url"])
+        assert not (_paths_in(a["note"]) - o), a["seq"]
+
+
+def test_15c_count_semantics_consistent(sl):
+    """15c. 条数口径三元一致，不得用独立记录数冒充总数。"""
+    assert sl["attempt_count"] == len(sl["attempts"])
+    assert sl["independent_record_count"] == len(
+        [a for a in sl["attempts"] if a.get("record_kind") == "independent"])
+    assert sl["grouped_batch_count"] == len(
+        [a for a in sl["attempts"] if a.get("record_kind") == "grouped"])
+    assert sl["attempt_count"] == (
+        sl["independent_record_count"] + sl["grouped_batch_count"])
+    assert sl.get("count_semantics")
+    # API 三条必须各自独立存在
+    api = [a for a in sl["attempts"] if "/ws/" in a["url"]]
+    assert len(api) == 3, [a["url"] for a in api]
+    for marker in API_PATH_MARKERS:
+        assert any(marker in a["url"] for a in api), marker
 
 
 def test_16_l1_not_upgraded(sl, ev):
