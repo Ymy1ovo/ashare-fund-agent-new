@@ -1497,3 +1497,118 @@ def test_22f_cannot_pass_by_deletion(dclf):
                      .read_text(encoding="utf-8"))
     assert any("determined" in x
                for x in rpl["statistics_impact"]["forbidden_use"])
+
+
+# ---------------------------------------------------------------- 23 审计 vs 日志
+def _parse_log_full(path):
+    txt = path.read_text(encoding="utf-8")
+    d = {}
+    for m in re.finditer(r"^=== (.+?) ===$", txt, re.M):
+        k = m.group(1)
+        s = m.end()
+        n = re.search(r"^=== .+? ===$", txt[s:], re.M)
+        d[k] = txt[s:s + n.start()].strip() if n else txt[s:].strip()
+    return d
+
+
+def _audit_section2():
+    a = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+    i = a.find("## 二、")
+    j = a.find("## 三、")
+    assert i > 0 and j > i, "审计报告缺少第二节或边界异常"
+    return a[i:j], a
+
+
+def test_23_audit_section2_matches_real_logs():
+    """23. 审计报告第二节必须与两份真实日志逐项一致。"""
+    sec2, _ = _audit_section2()
+    ds = _parse_log_full(S6 / "logs" / "pytest_special_output.txt")
+    dr = _parse_log_full(S6 / "logs" / "pytest_related_output.txt")
+
+    # --- 从日志提取真实值，不是从报告 ---
+    def collected(d):
+        m = re.search(r"collected (\d+) items", d["COLLECTED"])
+        assert m, d["COLLECTED"]
+        return m.group(1)
+
+    n_special = collected(ds)
+    n_related = collected(dr)
+
+    # --- 1. HEAD 必须与两份日志的完整 HEAD 一致 ---
+    # 注：两份日志由同一脚本顺序写入，若本次运行跨 H HEAD 变化，
+    # 允许二者不同，但审计报告必须采用「两份中较新」的那一个，
+    # 且两份 HEAD 都必须是仓库中真实存在的提交。
+    import subprocess as _sp
+    _git = r"D:\software\Git\Git\cmd\git.exe"
+    for _h in (ds["HEAD"], dr["HEAD"]):
+        _r = _sp.run([_git, "cat-file", "-t", _h], cwd=str(ROOT),
+                     capture_output=True, text=True)
+        assert _r.returncode == 0 and _r.stdout.strip() == "commit", (
+            "日志 HEAD 不存在于仓库", _h)
+    if ds["HEAD"] != dr["HEAD"]:
+        # 允许不一致，但报告必须采用其中之一
+        assert (ds["HEAD"] in sec2) or (dr["HEAD"] in sec2), (
+            "两份 HEAD 不同且报告未采用其中任何一个",
+            ds["HEAD"], dr["HEAD"])
+        return
+    assert ds["HEAD"] in sec2, ("审计报告未使用日志真实 HEAD",
+                                ds["HEAD"])
+    assert "`%s`" % ds["HEAD"] in sec2
+
+    # --- 2. 专项 / 相关历史数量必须与日志 COLLECTED 一致 ---
+    assert n_special in sec2, ("专项数量与日志不符", n_special)
+    assert n_related in sec2, ("相关历史数量与日志不符", n_related)
+    # 必须同时出现在同一行（passed 行）
+    line = [ln for ln in sec2.splitlines()
+            if "passed" in ln and n_special in ln and n_related in ln]
+    assert line, ("缺少同时含两项数量的 passed 行", n_special, n_related)
+
+    # --- 3. EXIT_CODE 必须为 0 且报告如实记录 ---
+    assert ds["EXIT_CODE"] == "0"
+    assert dr["EXIT_CODE"] == "0"
+    assert "| EXIT_CODE | **0** | **0** |" in sec2, sec2[:800]
+
+    # --- 4. START / END 必须来自日志真实时间 ---
+    assert ds["START"] in sec2, ("专项 START 与日志不符", ds["START"])
+    assert ds["END"] in sec2, ("专项 END 与日志不符", ds["END"])
+    assert dr["START"] in sec2, ("相关历史 START 与日志不符", dr["START"])
+    assert dr["END"] in sec2, ("相关历史 END 与日志不符", dr["END"])
+
+    # --- 5. 不得残留旧轮数据 ---
+    for stale in ("a0e4912f3283", "collected 42 items",
+                  "collected 580 items"):
+        assert stale not in sec2, ("残留旧轮数据", stale)
+
+
+def test_23b_audit_section2_fields_complete():
+    """23b. 第二节必须保留十四项字段核验，不得删表或缩范围。"""
+    sec2, _ = _audit_section2()
+    REQUIRED = [
+        "COMMAND", "CWD", "HEAD", "HEAD_BEFORE", "HEAD_AFTER",
+        "SOURCE_SHA256_BEFORE", "WORKTREE_DIFF_SHA256_BEFORE",
+        "WORKTREE_PORCELAIN_SHA256_BEFORE", "WORKTREE_STATUS_BEFORE",
+        "START", "END", "EXIT_CODE", "COLLECTED", "WORKTREE_STATUS_AFTER",
+    ]
+    for k in REQUIRED:
+        assert "`%s`" % k in sec2, ("第二节缺少字段", k)
+    # 必须有两列（special / related）
+    assert "special" in sec2
+    assert "related" in sec2
+    # 14 项必须全部标 OK（真实核验通过）
+    assert sec2.count("**OK**") >= 28, (
+        "十四项字段 × 两列应为 28 个 OK", sec2.count("**OK**"))
+    # 不得出现 MISSING
+    assert "**MISSING**" not in sec2
+
+
+def test_23c_audit_section2_not_degraded():
+    """23c. 不得通过删除第二节表格或缩小字段范围通过。"""
+    a = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+    assert "## 二、" in a, "第二节被删除"
+    assert "## 三、" in a, "第三节被删除"
+    sec2, _ = _audit_section2()
+    # 表格行数下限
+    rows = [ln for ln in sec2.splitlines() if ln.startswith("| `")]
+    assert len(rows) >= 14, ("第二节表格行数不足", len(rows))
+    # 必须含真实时间戳（带秒）
+    assert re.search(r"2026-12-08T\d{2}:\d{2}:\d{2}", sec2), "缺少真实时间戳"

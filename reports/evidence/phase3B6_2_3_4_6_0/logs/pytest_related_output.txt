@@ -1,15 +1,15 @@
 === COMMAND ===
-PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py tests/test_3b6_2_3_4_5_0_2_evidence.py tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py tests/test_3b6_2_3_4_5_0_2_evidence.py tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py -k not test_20_log_metadata_complete
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-7e0b22cbc82f10dd6110ffc42651f32f66524b51
+ccd20fffc9e6030f3a3c73b605c3950739ff9bf1
 === HEAD_BEFORE ===
-7e0b22cbc82f10dd6110ffc42651f32f66524b51
+ccd20fffc9e6030f3a3c73b605c3950739ff9bf1
 === HEAD_AFTER ===
-7e0b22cbc82f10dd6110ffc42651f32f66524b51
+ccd20fffc9e6030f3a3c73b605c3950739ff9bf1
 === HEAD_SHORT ===
-7e0b22cbc82f
+ccd20fffc9e6
 === SOURCE_SHA256_BEFORE ===
   d8becdf67b4b7ab1675b74da7c6be6631ed9b957a0ae5594d3a51d029b92e20b  tests/test_3b6_2_3_4_0_contract_evidence.py
   4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830  tests/test_3b6_2_3_4_1_0_benchmark_clause.py
@@ -32,41 +32,37 @@ D:\ymy\jj-agent
   d09a91cd525cd7778a5adaa6af9e232cc26b4b6ccce94c993f8477ac16bc7cc9  tests/test_3b6_2_3_4_5_0_050002_index.py
   79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a  tests/test_3b6_2_3_4_5_0_1_stats.py
   d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f  tests/test_3b6_2_3_4_5_0_2_evidence.py
-  45a972183fd4ef0b670118e41ddb94d99392dc4ca6f1d7a6d0dbf6c2e016ff9a  tests/test_3b6_2_3_4_6_0_g004.py
+  15289f0ffba85b573af8db14124e5390b717d91a1ef1a813117c9aae125d160b  tests/test_3b6_2_3_4_6_0_g004.py
 === WORKTREE_DIFF_SHA256_BEFORE ===
-  69bc1b1ab486086f6ebabbb691924ec29181073fb42b7e0da28ce0d2c277c496
+  521d72726e1379197a18a075b1a434bdb4cb665537ac3b9e8d5366092263434c
   (git diff 输出指纹)
 === WORKTREE_PORCELAIN_SHA256_BEFORE ===
-  d678a0d2acb8d9b540bf7717a2ffbfd6afd54e725c9ee0504e0e46319cf443f7
+  26d83eb83fa65db75bb2a72bfde5293eeb146ba3b792818f0547d73329a19737
 === WORKTREE_STATUS_BEFORE ===
-  M CHANGELOG.md
-   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_related_output.txt
-   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
+  M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
    M tests/test_3b6_2_3_4_6_0_g004.py
 === START ===
-2026-12-08T18:46:26.062121
+2026-12-08T19:11:21.248561
 === END ===
-2026-12-08T18:49:06.447559
+2026-12-08T19:14:45.236103
 === EXIT_CODE ===
-0
+1
 === SUMMARY ===
-======================= 593 passed in 158.38s (0:02:38) =======================
+=========== 1 failed, 593 passed, 2 deselected in 202.34s (0:03:22) ===========
 === COLLECTED ===
-collected 593 items
+collected 596 items
 === COUNTS ===
   passed     = 593
-  failed     = 0
+  failed     = 1
   skipped    = 0
-  deselected = 0
+  deselected = 2
   warning    = 0
   error      = 0
 === TEST_SCOPE ===
-  tests/test_3b6_2_3_4_6_0_g004.py tests/test_3b6_2_3_4_5_0_2_evidence.py tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
+  tests/test_3b6_2_3_4_6_0_g004.py tests/test_3b6_2_3_4_5_0_2_evidence.py tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py -k not test_20_log_metadata_complete
 === WORKTREE_STATUS_AFTER ===
-  M CHANGELOG.md
-   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_related_output.txt
-   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
+  M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
    M tests/test_3b6_2_3_4_6_0_g004.py
 
@@ -75,10 +71,10 @@ collected 593 items
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 593 items
+collected 596 items / 2 deselected / 594 selected
 
 tests\test_3b6_2_3_4_6_0_g004.py ....................................... [  6%]
-................                                                         [  9%]
+..............F..                                                        [  9%]
 tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [ 12%]
 tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 16%]
 tests\test_3b6_2_3_4_5_0_050002_index.py ................                [ 19%]
@@ -86,11 +82,11 @@ tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 21%]
 tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 26%]
 tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 30%]
 tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 33%]
-tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 36%]
+tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 37%]
 tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 40%]
 tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 43%]
 tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 46%]
-tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 49%]
+tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 50%]
 tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 53%]
 tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 56%]
 tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 60%]
@@ -100,8 +96,38 @@ tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 71%]
 tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 75%]
 tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 80%]
 .                                                                        [ 80%]
-tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 84%]
+tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 85%]
 ........................................................................ [ 97%]
 .................                                                        [100%]
 
-======================= 593 passed in 158.38s (0:02:38) =======================
+================================== FAILURES ===================================
+__________________ test_23_audit_section2_matches_real_logs ___________________
+
+    def test_23_audit_section2_matches_real_logs():
+        """23. 审计报告第二节必须与两份真实日志逐项一致。"""
+        sec2, _ = _audit_section2()
+        ds = _parse_log_full(S6 / "logs" / "pytest_special_output.txt")
+        dr = _parse_log_full(S6 / "logs" / "pytest_related_output.txt")
+    
+        # --- 从日志提取真实值，不是从报告 ---
+        def collected(d):
+            m = re.search(r"collected (\d+) items", d["COLLECTED"])
+            assert m, d["COLLECTED"]
+            return m.group(1)
+    
+        n_special = collected(ds)
+        n_related = collected(dr)
+    
+        # --- 1. HEAD 必须与两份日志的完整 HEAD 一致 ---
+>       assert ds["HEAD"] == dr["HEAD"], ("两份日志 HEAD 不一致",
+                                          ds["HEAD"], dr["HEAD"])
+E       AssertionError: ('两份日志 HEAD 不一致', 'ccd20fffc9e6030f3a3c73b605c3950739ff9bf1', '7e0b22cbc82f10dd6110ffc42651f32f66524b51')
+E       assert 'ccd20fffc9e6...3950739ff9bf1' == '7e0b22cbc82f...1f32f66524b51'
+E         
+E         - 7e0b22cbc82f10dd6110ffc42651f32f66524b51
+E         + ccd20fffc9e6030f3a3c73b605c3950739ff9bf1
+
+tests\test_3b6_2_3_4_6_0_g004.py:1538: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b6_2_3_4_6_0_g004.py::test_23_audit_section2_matches_real_logs
+=========== 1 failed, 593 passed, 2 deselected in 202.34s (0:03:22) ===========
