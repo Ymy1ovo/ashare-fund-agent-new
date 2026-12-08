@@ -1,5 +1,114 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.7 G004历史修正记录扫描口径与审计文档一致性修复
+
+**文档一致性修复。基线 `d0988bbd…`，不重采证据、不改数据库。**
+
+**一、发现的文档矛盾**
+
+| 文档 | 原表述 |
+| --- | --- |
+| `statistics_consistency_audit.md` | JSON 中**仍存在** `total_request_count=11`，位于 `history_corrections` |
+| `CHANGELOG.md` `.6` 章节 | `total_request_count=11` 在 JSON 中**无残留** |
+
+两者对同一事实的表述相反。
+
+**二、JSON 实际内容核验结果**
+
+| 字段 | 是否含旧值 | 判定 |
+| --- | --- | --- |
+| 顶层五项 `attempt_count` / `independent_record_count` / `grouped_batch_count` / `total_request_count` / `total_request_count_status` | 正确（9 / 8 / 1 / null / unknown） | **当前有效** |
+| `coverage_statement` | clean | **当前有效** |
+| `known_limitations` | clean | **当前有效** |
+| `count_semantics` | clean | **当前有效** |
+| `decomposition_basis` | clean | **当前有效** |
+| `attempt_count_note` | clean | **当前有效** |
+| `statistics_current` | 数值正确；`determined` 出现在「不得…升级为 determined」 | **禁止用途说明** |
+| `evidence_boundary` | clean | **当前有效** |
+| `history_corrections[1]` | **`total_request_count=11`（.6.0.2 旧错误，.6.0.4 已修正）** | **历史修正留痕** |
+
+**三、审计报告改为三分类**
+
+新增三类判定标准：
+
+| 类别 | 判定标准 | 允许旧值 |
+| --- | --- | --- |
+| **当前有效字段** | 顶层统计、`statistics_current` 数值、`coverage_statement`、`known_limitations`、`count_semantics`、`decomposition_basis`、`evidence_boundary` | **不允许** |
+| **历史修正留痕** | `history_corrections` 中的旧版错误结论 | **允许**，须标注已修正 |
+| **禁止用途说明** | `forbidden_use` / `boundary_rule` 中的反例 | **允许** |
+
+新增小节 4.1–4.6，逐字段给出命中与判定，并明确：
+
+> `total_request_count=11` **确实存在于 JSON**，位于
+> `history_corrections[].wrong_conclusion`（版本 `.6.0.2`），
+> 性质为**历史修正留痕**，**不代表当前统计**，**不得删除**。
+
+**四、`determined` 的语境判定**
+
+新增判据：该词每次出现的前 40 字符内是否含否定词（不得 / 不能 / 禁止）。
+
+| 位置 | 语境 | 判定 |
+| --- | --- | --- |
+| `statistics_current.boundary_rule` | 「不得用复核证据把历史总数从 unknown 升级为 determined」 | **negation_only** |
+| `forbidden_use` | 「把 `total_request_count_status` 设为 determined」列为禁止 | **negation_only** |
+
+**均为禁止用途反例，不计入当前有效结论残留。**
+
+**五、CHANGELOG 修正**
+
+`.6` 章节扫描表由「三列全无」改为**四列三分类**：
+
+| 可疑片段 | 当前有效字段 | 历史修正留痕 | 禁止用途说明 |
+| --- | --- | --- | --- |
+| `attempts 9–11` | 无 | — | — |
+| `11 次独立请求` | 无 | — | — |
+| `total_request_count=11` | 无 | **存于 `.6.0.2`，`.6.0.4` 已修正** | — |
+| `determined` | 无结论性出现 | — | **出现于 `boundary_rule` 与 `forbidden_use`** |
+
+**只改 `.6` 章节，未改动其他历史阶段内容。**
+
+**六、新增 5 项针对性测试**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_21` | 扫描七字段，结论性旧值必须为空；仅允许否定语境 |
+| `test_21b` | `history_corrections` ≥4 条，四字段齐备，含 `total_request_count=11` 的一条必须标注 `corrected_in` |
+| `test_21c` | 审计报告必须含三类表述，明确 `total_request_count=11` 存在且属历史留痕，不得删除 |
+| `test_21d` | CHANGELOG `.6` 与审计报告对同一事实表述一致，且不得再写「JSON 日志 无」 |
+| `test_21e` | 不得通过删除 `history_corrections` 或缩小扫描范围通过（七字段必须全在） |
+
+**七、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 公告披露日 / 新公式首次披露日 | **2026-10-31 / 2026-10-31** |
+| 新基准实际生效日 | **2026-11-30** |
+| 旧基准结束日 / 中间版本 | **null / unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件 / 规范化版本 | **208 / 10** |
+| **历史检索统计** | **9 / 8 / 1 / null / unknown** |
+| 数据库 / 门禁 | **未写入 / 全部关闭** |
+
+**八、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **47** | **47 passed / 0 failed / exit 0** |
+| 相关历史（22 文件） | **585** | **585 passed / 0 failed / exit 0** |
+
+**未执行 4353 项全量测试**——本轮按要求只跑专项与相关历史测试，
+未引用任何旧全量测试结果。
+
+日志 HEAD 均为 `d0988bbda66d`，EXIT_CODE 均为 0，COLLECTED 为 47 / 585。
+
+**九、保护**
+
+原始 PDF / DOCX / 其余 JSON / manifest **均未修改**；
+数据库**未写入**；门禁**未开放**。
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.6 G004测试执行元数据与复核证据残留修复
 
 **收尾修复。基线 `a0e4912f…`，不重采证据、不重发请求、不改数据库。**
@@ -51,15 +160,29 @@
 | `test_20c` | `original_record_structure` 必须为 9/8/1 + unknown |
 | `test_20d` | 元数据为空或占位符时必须失败（含 unavailable / n/a / todo 等） |
 
-**四、全文件扫描**
+**四、全文件扫描（三分类）**
 
-| 可疑片段 | replay | JSON 日志 | Markdown |
+扫描结果按三类语义分别判定，不把「历史留痕存在」写成「当前统计错误」，
+也不把「当前统计正确」写成「全文件完全没有旧字符串」：
+
+| 类别 | 判定标准 | 允许旧值 |
+| --- | --- | --- |
+| **当前有效字段** | 顶层统计、`statistics_current` 数值、`coverage_statement`、`known_limitations`、`count_semantics`、`decomposition_basis`、`evidence_boundary` | **不允许** |
+| **历史修正留痕** | `history_corrections` 中的旧版错误结论 | **允许**，须标注为已修正 |
+| **禁止用途说明** | `forbidden_use` / `boundary_rule` 中的反例文本 | **允许** |
+
+| 可疑片段 | 当前有效字段 | 历史修正留痕 | 禁止用途说明 |
 | --- | --- | --- | --- |
-| `attempts 9–11` | **无** | **无** | **无** |
-| `11 次独立请求` | **无** | **无** | **无** |
-| `total_request_count=11` | **无** | **无** | **无** |
+| `attempts 9–11` | **无** | — | — |
+| `11 次独立请求` | **无** | — | — |
+| `total_request_count=11` | **无** | **存于 `history_corrections[1]`（.6.0.2 旧错误，.6.0.4 已修正）** | — |
+| `determined` | **无结论性出现** | — | **出现于 `boundary_rule` 与 `forbidden_use`** |
 
-> `determined` 仅出现在 `forbidden_use` 的禁止语句中，属正确用法。
+> **准确表述**：当前有效字段**无**错误统计残留；
+> `total_request_count=11` **确实存在于 JSON**，但仅作为
+> `history_corrections` 中的**历史修正留痕**（`.6.0.2` 旧错误，`.6.0.4` 已修正），
+> 不代表当前统计，且**不得删除**（属必要审计轨迹）。
+> `determined` 仅作为**禁止用途反例**出现，每次出现前 40 字符内均含否定词。
 
 **五、保持不变的核心结论**
 

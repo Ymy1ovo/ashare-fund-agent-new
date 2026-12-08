@@ -1111,3 +1111,151 @@ def test_20d_log_not_empty_or_placeholder():
     fake = dict(d)
     fake["EXIT_CODE"] = ""
     assert fake["EXIT_CODE"].strip().lower() in placeholders
+
+
+# ---------------------------------------------------------------- 21 三分类扫描
+NEGATION_WORDS = ("不得", "不能", "禁止", "严禁", "forbidden")
+CURRENT_FIELDS = [
+    "coverage_statement", "known_limitations", "count_semantics",
+    "decomposition_basis", "attempt_count_note",
+    "statistics_current", "evidence_boundary",
+]
+OLD_TOKENS = ["total_request_count=11", "determined", "11 次独立请求",
+              "attempts 9–11", "attempts 9-11"]
+
+
+def _as_text(v):
+    return v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+
+
+def _occurrences(text, token):
+    """返回 token 每次出现的 (start, 是否为否定语境)。"""
+    out = []
+    for m in re.finditer(re.escape(token), text):
+        ctx = text[max(0, m.start() - 40):m.start()]
+        out.append((m.start(), any(n in ctx for n in NEGATION_WORDS)))
+    return out
+
+
+def scan_current_fields(log):
+    """扫描当前有效字段：返回 {field: {token: 'assertion'|'negation_only'}}。"""
+    result = {}
+    for f in CURRENT_FIELDS:
+        if f not in log:
+            continue
+        txt = _as_text(log[f])
+        for tok in OLD_TOKENS:
+            occ = _occurrences(txt, tok)
+            if not occ:
+                continue
+            kind = ("negation_only"
+                    if all(neg for _, neg in occ) else "assertion")
+            result.setdefault(f, {})[tok] = kind
+    return result
+
+
+def test_21_current_fields_no_assertion():
+    """21. 当前有效字段不得出现结论性旧值（仅允许禁止语境）。"""
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    scanned = scan_current_fields(sl)
+    bad = {f: {k: v for k, v in d.items() if v == "assertion"}
+           for f, d in scanned.items()}
+    bad = {f: d for f, d in bad.items() if d}
+    assert not bad, ("当前有效字段存在结论性旧值", bad)
+
+    # 顶层五项必须正确
+    assert sl["attempt_count"] == 9
+    assert sl["independent_record_count"] == 8
+    assert sl["grouped_batch_count"] == 1
+    assert sl["total_request_count"] is None
+    assert sl["total_request_count_status"] == "unknown"
+    # statistics_current 数值五项与顶层一致
+    st = sl["statistics_current"]
+    for k in ("attempt_count", "independent_record_count",
+              "grouped_batch_count", "total_request_count",
+              "total_request_count_status"):
+        assert st[k] == sl[k], (k, st[k], sl[k])
+
+
+def test_21b_history_corrections_preserved():
+    """21b. history_corrections 必须保留，且字段齐备。"""
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    hc = sl["history_corrections"]
+    assert len(hc) >= 4, len(hc)
+    for h in hc:
+        for k in ("version", "wrong_conclusion", "reason", "corrected_in"):
+            assert k in h, k
+            assert h[k], (k, h)
+    # 必须至少有一条含 total_request_count=11 的旧错误
+    joined = " ".join(h["wrong_conclusion"] for h in hc)
+    assert "total_request_count=11" in joined
+    # 该条必须标注已修正
+    hit = [h for h in hc if "total_request_count=11" in h["wrong_conclusion"]]
+    assert len(hit) == 1
+    assert hit[0]["corrected_in"] == "3B-6.2.3.4.6.0.4"
+    # 明确它是历史错误而非当前结论
+    assert "拆为" in hit[0]["wrong_conclusion"]
+
+
+def test_21c_audit_report_three_classes():
+    """21c. 审计报告必须区分历史留痕与当前有效字段。"""
+    a = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+    # 三类必须都出现
+    assert "当前有效字段" in a
+    assert "历史修正留痕" in a
+    assert "禁止用途说明" in a
+    # 必须明确 total_request_count=11 存在且属历史留痕
+    assert "total_request_count=11" in a
+    assert "history_corrections" in a
+    assert "**确实存在于 JSON 中**" in a or "确实存在于 JSON" in a
+    # 必须说明不属于当前统计
+    assert "不代表当前统计" in a or "是否代表当前统计 | **否**" in a
+    # 必须说明不得删除
+    assert "不得删除" in a or "是否应删除 | **否**" in a
+    # 不得把当前统计写成有错
+    assert "9 / 8 / 1 / null / unknown" in a
+
+
+def test_21d_changelog_consistent_with_audit():
+    """21d. CHANGELOG .6 扫描描述必须与审计报告一致。"""
+    cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    audit = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+
+    # 取 .6 章节
+    i = cl.find("阶段3B-6.2.3.4.6.0.6")
+    j = cl.find("阶段3B-6.2.3.4.6.0.5", i)
+    assert i > 0
+    sec = cl[i:j] if j > i else cl[i:i + 8000]
+
+    # CHANGELOG 必须承认 total_request_count=11 存在于 JSON
+    assert "total_request_count=11" in sec
+    assert "history_corrections" in sec
+    # 不得再声称「JSON 日志 无」
+    assert "| `total_request_count=11` | **无** | **无** | **无** |" not in sec
+    # 两类文档对同一事实的表述必须一致：都承认存在 + 都定性为历史留痕
+    for doc, name in ((sec, "CHANGELOG"), (audit, "audit")):
+        assert "历史修正留痕" in doc, name
+        assert "当前有效字段" in doc, name
+    # 统计口径必须一致
+    assert "9 / 8 / 1 / null / unknown" in audit
+    assert "9 / 8 / 1 / null / unknown" in sec or "9 / 8 / 1" in sec
+
+
+def test_21e_scan_not_weakened():
+    """21e. 不得通过删除 history_corrections 或缩小扫描范围通过测试。"""
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    # history_corrections 必须存在且非空
+    assert sl.get("history_corrections")
+    assert len(sl["history_corrections"]) >= 4
+    # 扫描范围必须是完整七字段，不是子集
+    for f in CURRENT_FIELDS:
+        assert f in sl, ("扫描字段缺失", f)
+    # evidence_boundary 两套证据必须隔离
+    eb = sl["evidence_boundary"]
+    assert "original_search" in eb
+    assert "replay_verification" in eb
+    assert eb["original_search"]["historical_total_status"] == "unknown"
+    assert eb["replay_verification"]["exists"] is True
