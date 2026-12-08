@@ -1,5 +1,133 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.4 原始检索与复核重发证据边界修正
+
+**审计口径修正。基线 `8e5dd60e…`，不重采证据、不改数据库。**
+
+**一、被修正的错误推导**
+
+上一版 `test_18b_evidence_supports_count()` 的逻辑是：
+
+> 复核重发的三个 trace ID 不同 → 原始历史检索的实际请求总数可确定 = 11
+
+**这个推导不成立。**
+
+复核重发**只能证明**：
+
+- 复核时确实发出了三次独立 POST；
+- 三次请求分别取得不同 trace ID；
+- 原脚本具备逐条发起三次请求的行为。
+
+复核重发**不能证明**：
+
+- 首次历史检索时这三次请求确实全部执行；
+- 首次历史检索时的三个 trace ID；
+- 首次历史检索的实际 HTTP 请求总数。
+
+**二、核查结论：无同期原始证据**
+
+查找首次检索的执行输出：
+
+| 查找项 | 结果 |
+| --- | --- |
+| 原始脚本 | **存在**（`D:/ymy/Temp/fuguo_api.py`） |
+| 首次执行的 stdout 记录 | **不存在** |
+| 首次检索的 trace ID | **未留存** |
+| git 历史中的原始输出 | **无** |
+
+**结论：无法取得同期原始证据，必须降级。**
+
+**三、恢复诚实口径**
+
+原始检索日志恢复为 9 条记录：
+
+| 口径 | 值 | 说明 |
+| --- | ---: | --- |
+| `attempt_count` | **9** | **记录对象数量，不是实际请求总数** |
+| `independent_record_count` | **8** | 第 1–8 条，各有独立 URL 与真实 HTTP 状态 |
+| `grouped_batch_count` | **1** | 第 9 条，原始检索的合并批次 |
+| **`total_request_count`** | **null** | **无法确定** |
+| **`total_request_count_status`** | **unknown** | 缺乏同期执行证据 |
+
+第 9 条恢复为 `record_kind = "grouped"`，新增 `grouped_sub_paths`
+列出三个子路径，`grouped_reason` 说明「首次检索时在同一批次中探测，
+仅留存合并描述，首次执行输出与 trace ID 未归档，无法逐条还原」。
+
+**复核重发记录保留在 `api_replay_trace_evidence.json`，不混入历史日志。**
+
+**四、新增证据边界字段**
+
+`evidence_boundary` 明确区分四类：
+
+| 类别 | 内容 |
+| --- | --- |
+| 原始检索记录 | 8 条独立 + 1 条合并批次；历史总数 null/unknown |
+| 复核重发记录 | 3 条，trace ID 各异，存于独立文件 |
+| 已确认的历史独立请求 | **8 条** |
+| 无法确定的历史请求总数 | **null / unknown** |
+
+`statistics_current.boundary_rule` 写明：
+
+> 复核重发的三个不同 trace ID **只能证明复核时发出了三次独立请求**，
+> **不能证明首次历史检索时这三个请求确实全部执行**，
+> 也**不能提供首次检索的 trace ID 或请求总数**。
+> 因此不得用复核证据把历史总数从 unknown 升级为 determined。
+
+**五、`api_replay_trace_evidence.json` 统计影响已修正**
+
+| 字段 | 修正后 |
+| --- | --- |
+| `supports_independent_count` | **false** |
+| `affected_scope` | **replay_only** |
+| `forbidden_use` | 列为三大禁止用途（推导历史独立数、把总数设 11、把状态设 determined） |
+
+**六、分类器修正**
+
+`classify_all()` 的 `total_request_count` 逻辑改为：
+
+> 存在任何 grouped 或 invalid 记录时，`total_request_count` 必须为 **None**，
+> 状态为 **unknown**；只有全部记录均为 independent 时，才等于独立记录数。
+
+新增 `attempt_count_semantics` 字段，写明「记录对象数量，不是实际 HTTP 请求总数」。
+
+**七、测试改造**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_18b`（重写） | 复核 trace ID 全不同，但统计影响必须 `supports_independent_count=false`；存在 grouped 时总数必须 null + unknown；`what_it_does_NOT_prove` 三项必须齐备 |
+| `test_18c`（新增负向） | **构造三个 trace ID 全不同的复核证据 + 原始日志只有一条 grouped**，分类器必须判 grouped，总数仍必须 **unknown** |
+| `test_18d`（新增） | `attempt_count` 是记录数，不等于请求总数；`statistics_current` 五字段一致 |
+| `test_15` / `test_15c`（调整） | 允许 grouped 记录存在；API 批次只保留 1 条 grouped，其子路径从 `grouped_sub_paths` 校验 |
+
+**八、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 公告披露日 | **2026-10-31** |
+| 新公式首次披露日 | **2026-10-31** |
+| 新基准实际生效日 | **2026-11-30** |
+| 旧基准结束日期 | **null** |
+| 中间版本 | **unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件 / 规范化版本 | **208 / 10** |
+| 数据库 / 三门禁 | **未写入 / 全部关闭** |
+
+**九、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **27** | **27 passed / 0 failed / exit 0** |
+| 相关历史（7 文件） | **148** | **148 passed / 0 failed / exit 0** |
+
+**按本轮要求未重跑 4353 项全量测试。**
+
+**十、保护**
+
+原始 PDF / DOCX / JSON / manifest **均未修改**；数据库**未写入**；门禁**未开放**。
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.3 G004 检索日志拆分依据归档与统计说明修正
 
 **审计证据修复。基线 `88b58422…`，不重采证据、不改数据库。**

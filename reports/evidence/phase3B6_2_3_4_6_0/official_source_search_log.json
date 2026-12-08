@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.6.0.3",
- "input_head": "88b58422fed97519aeeb29505799a08d79232acc",
- "generated_at": "2026-12-08T14:55:41.615966",
+ "phase": "3B-6.2.3.4.6.0.4",
+ "input_head": "8e5dd60e050fed536cc15f4e7309ff337718de8c",
+ "generated_at": "2026-12-08T15:19:32.168937",
  "target": {
   "fund_code": "161005",
   "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
@@ -152,79 +152,75 @@
    "http_method": "GET"
   },
   {
-   "org": "富国基金管理有限公司",
-   "is_161005": false,
-   "provides_target_file": false,
-   "proves_date": false,
    "seq": 9,
-   "query": "站内 API — 基金搜索",
+   "query": "站内 API 搜索（fund/notice 批次）",
    "url": "https://www.fullgoal.com.cn/ws/fund/search",
    "page_title": null,
+   "org": "富国基金管理有限公司",
    "http_status": 200,
    "page_exists": true,
    "page_opens": false,
-   "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
-   "note": "POST 返回「…请联系IT部门。」提示串（27 字节），非有效 JSON 数据。响应体不含基金或公告数据，检索失败。",
-   "record_kind": "independent",
-   "http_method": "POST",
-   "response_kind": "it_dept_hint"
-  },
-  {
-   "org": "富国基金管理有限公司",
    "is_161005": false,
    "provides_target_file": false,
    "proves_date": false,
-   "seq": 10,
-   "query": "站内 API — 基金列表",
-   "url": "https://www.fullgoal.com.cn/ws/fund/list?pageNo=1&pageSize=10",
-   "page_title": null,
-   "http_status": 200,
-   "page_exists": true,
-   "page_opens": false,
    "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
-   "note": "POST 返回同类「…请联系IT部门。」提示串（27 字节）。分页参数未生效，非有效数据。",
-   "record_kind": "independent",
+   "record_kind": "grouped",
    "http_method": "POST",
-   "response_kind": "it_dept_hint"
-  },
-  {
-   "org": "富国基金管理有限公司",
-   "is_161005": false,
-   "provides_target_file": false,
-   "proves_date": false,
-   "seq": 11,
-   "query": "站内 API — 公告列表",
-   "url": "https://www.fullgoal.com.cn/ws/notice/list?pageNo=1&pageSize=10",
-   "page_title": null,
-   "http_status": 200,
-   "page_exists": true,
-   "page_opens": false,
-   "evidence_level": "L1（管理人官网 fullgoal.com.cn）",
-   "note": "POST 返回同类「…请联系IT部门。」提示串（27 字节）。公告列表 API 未返回可解析数据。",
-   "record_kind": "independent",
-   "http_method": "POST",
-   "response_kind": "it_dept_hint"
+   "note": "POST 返回「…请联系IT部门。」提示串，非有效 JSON 数据。同一批次内另测 /ws/fund/list 与 /ws/notice/list，亦返回同类提示串。**本记录为原始检索的合并批次记录**：首次检索时未逐条留存三个子路径各自的执行输出与 trace ID，故无法据此确认为三次独立请求。",
+   "grouped_sub_paths": [
+    "/ws/fund/search",
+    "/ws/fund/list?pageNo=1&pageSize=10",
+    "/ws/notice/list?pageNo=1&pageSize=10"
+   ],
+   "grouped_reason": "原始检索时三个 API 子路径在同一批次中探测，仅留存合并描述；首次执行输出与 trace ID 未归档，无法逐条还原。"
   }
  ],
  "coverage_statement": "实际检索范围：官网首页 1 次、基金列表页 1 次、产品详情推测路径 2 次、公告列表推测路径 3 次、公告详情样例 1 次、站内 API 3 次（基金搜索 / 基金列表 / 公告列表）。**合计 11 次独立请求。****未声称已穷尽管理人官网全部历史公告栏目**——因公告列表入口未定位到，分页与历史栏目无法展开检索。",
  "l1_file_obtained": false,
  "l1_file_note": "**未取得富国基金 L1 官网直发的基准调整公告。**但已取得巨潮资讯网 L2 的该公告全文，且公告正文由富国基金以第一人称署名发布，内容含明确生效日期。",
  "date_confirmed": true,
- "attempt_count": 11,
- "attempt_count_note": "请求总数由 attempts 数组长度**动态统计**（当前 11 条）。每条 attempt 对应**一次实际请求**，`record_kind` 均为 independent。本阶段（3B-6.2.3.4.6.0.2）已将上一版合并的 3 个 API 子路径拆为独立记录，条数由 9 增至 11。",
+ "attempt_count": 9,
+ "attempt_count_note": "`attempt_count` = 9，表示**记录对象数量**，**不得解释为实际 HTTP 请求总数**。其中独立记录 8 条（有各自独立 URL 与 HTTP 状态的原始检索记录），合并批次 1 条（第 9 条，原始检索时三个 API 子路径未逐条留存）。实际 HTTP 请求总数因缺乏首次检索的同期原始执行证据，**保持 null + unknown**。",
  "known_limitations": "第 3–7 条为对推测路径的 404 探测，各自独立请求，状态已逐条复验。第 9–11 条为站内 API 探测，各自独立请求，均返回 HTTP 200 但响应体为「请联系IT部门」提示串，不构成有效数据。本轮无合并批次记录（grouped_batch_count=0）。",
- "independent_record_count": 11,
- "grouped_batch_count": 0,
- "total_request_count": 11,
- "total_request_count_status": "determined",
+ "independent_record_count": 8,
+ "grouped_batch_count": 1,
+ "total_request_count": null,
+ "total_request_count_status": "unknown",
  "count_semantics": "本日志**一条 attempt 对应一次实际请求**。`independent_record_count` = `attempt_count` = `total_request_count` = 11。`grouped_batch_count` = 0（无合并批次记录）。",
- "decomposition_basis": "第 9–11 条依据本地原始执行脚本 /d/ymy/Temp/fuguo_api.py 还原。该脚本对三个候选（基金搜索 /ws/fund/search、基金列表 /ws/fund/list、公告列表 /ws/notice/list）逐条独立 requests.post。复跑脚本得到三个不同服务端 trace ID，证明服务端视为三次独立请求。**详细证据已归档至 api_replay_trace_evidence.json**（含脚本 SHA256、三条请求 URL/状态/trace ID/响应字节数，并明确区分原始检索与复核重发）。",
+ "decomposition_basis": "第 1–8 条为原始检索时逐条执行的记录，各有独立 URL 与真实 HTTP 状态（已逐条复验一致），可确认为 8 条独立请求记录。第 9 条为原始检索的**合并批次记录**：首次检索时三个 API 子路径（/ws/fund/search、/ws/fund/list、/ws/notice/list）在同一批次中探测，仅留存合并描述，**首次执行的输出与 trace ID 未归档，无法逐条还原**。复核重发证据见 api_replay_trace_evidence.json，但该证据**不能反向证明原始检索的请求数**。",
  "statistics_current": {
-  "attempt_count": 11,
-  "independent_record_count": 11,
-  "grouped_batch_count": 0,
-  "total_request_count": 11,
-  "total_request_count_status": "determined",
-  "derivation": "全部 attempt 的 record_kind 均为 independent，无 grouped 批次，故 total_request_count 等于独立记录数。若将来出现 grouped 记录，total_request_count 必须降级为 null + unknown。"
+  "attempt_count": 9,
+  "attempt_count_semantics": "记录对象数量，不是实际 HTTP 请求总数",
+  "independent_record_count": 8,
+  "grouped_batch_count": 1,
+  "total_request_count": null,
+  "total_request_count_status": "unknown",
+  "derivation": "独立记录数 = record_kind=='independent' 的记录数（8）。合并批次数 = record_kind=='grouped' 的记录数（1）。存在合并批次，说明部分记录内含多个未逐条留存的请求，故 **total_request_count 无法确定为具体数字，必须为 null**，`total_request_count_status` 为 unknown。",
+  "boundary_rule": "复核重发（replay_verification）的三个不同 trace ID **只能证明复核时发出了三次独立请求**，**不能证明首次历史检索时这三个请求确实全部执行**，**也不能提供首次检索的 trace ID 或请求总数**。因此不得用复核证据把历史总数从 unknown 升级为 determined。"
+ },
+ "evidence_boundary": {
+  "original_search": {
+   "confirmed_independent_records": 8,
+   "grouped_batches": 1,
+   "historical_total_requests": null,
+   "historical_total_status": "unknown",
+   "reason": "首次检索未逐条留存 API 子路径的执行输出与 trace ID"
+  },
+  "replay_verification": {
+   "exists": true,
+   "file": "api_replay_trace_evidence.json",
+   "distinct_trace_ids": 3,
+   "what_it_proves": [
+    "复核时确实发出了三次独立 POST",
+    "三次请求分别取得不同 trace ID",
+    "原脚本具备逐条发起三次请求的行为"
+   ],
+   "what_it_does_NOT_prove": [
+    "首次历史检索时这三次请求确实全部执行",
+    "首次历史检索时的三个 trace ID",
+    "首次历史检索的实际 HTTP 请求总数"
+   ]
+  },
+  "rule": "复核重发证据**不得**改变原始检索日志的历史请求总数。历史总数缺乏同期证据时必须保持 null + unknown。"
  }
 }

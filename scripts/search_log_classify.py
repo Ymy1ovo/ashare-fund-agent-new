@@ -92,7 +92,14 @@ def classify_record(rec) -> dict:
 
 
 def classify_all(attempts) -> dict:
-    """对整份日志分类并动态统计。"""
+    """对整份日志分类并动态统计。
+
+    关键口径：
+        - attempt_count 是**记录对象数量**，不是实际 HTTP 请求总数；
+        - 只要存在 grouped 批次，其中的子路径请求数无法确定，
+          因此 total_request_count 必须为 None、状态为 unknown；
+        - 复核重发证据（replay）不参与此处的历史总数推导。
+    """
     results = [classify_record(a) for a in attempts]
     independent = sum(1 for r in results if r["counts_as_independent"])
     grouped = sum(1 for r in results if r["record_kind"] == "grouped")
@@ -101,10 +108,11 @@ def classify_all(attempts) -> dict:
     return {
         "results": results,
         "attempt_count": len(attempts),
+        "attempt_count_semantics": "记录对象数量，不是实际 HTTP 请求总数",
         "independent_record_count": independent,
         "grouped_batch_count": grouped,
         "invalid_record_count": invalid,
-        "total_request_count": independent if total_status == "determined"
-                               else None,
+        "total_request_count": None if total_status == "unknown"
+                               else independent,
         "total_request_count_status": total_status,
     }

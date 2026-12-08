@@ -14,7 +14,8 @@
  "timeline_discipline": {
   "original_search_at": "2026-12-08（首次检索，原始记录已写入日志 attempts 9–11）",
   "replay_at": "2026-12-08T14:55:27.343400",
-  "distinction": "**原始检索**与**复核重发**是两次不同时间的请求。本文件记录的是 **replay_verification**（复核重发），**不是**原始历史请求记录。原始请求的 trace ID 未在首次执行时留存，故此处仅能以复核重发的 trace ID 佐证「同一脚本会发出三次独立请求」这一事实。"
+  "distinction": "**原始检索**与**复核重发**是两次不同时间的请求。本文件记录的是 **replay_verification**（复核重发），**不是**原始历史请求记录。原始请求的 trace ID 未在首次执行时留存，故此处仅能以复核重发的 trace ID 佐证「同一脚本会发出三次独立请求」这一事实。",
+  "explicit_boundary": "原始检索记录（official_source_search_log.json）与复核重发记录（本文件）是**两套独立证据**。前者的历史请求总数因缺乏同期执行证据而保持 unknown；后者的 trace ID 唯一性不构成对前者的补充证明。"
  },
  "replay_requests": [
   {
@@ -65,8 +66,18 @@
   "conclusion": "三次复核请求返回三个**不同**的 trace ID，证明服务端将其视为三次独立请求，而非单次请求被重复描述。"
  },
  "statistics_impact": {
-  "supports_independent_count": true,
-  "note": "若 distinct 为 true，则检索日志的 independent_record_count=11 / grouped_batch_count=0 / total_request_count=11(determined) 有独立依据支撑。若为 false，必须降级为 unknown 且不得保留 11/determined。"
+  "supports_independent_count": false,
+  "affected_scope": "replay_only",
+  "note": "本文件的三个 trace ID 互不相同，**只能证明复核时确实发出了三次独立 POST 请求**。它**不能**证明首次历史检索时这三次请求确实全部执行，**也不能**提供首次检索的 trace ID 或实际 HTTP 请求总数。因此本证据**不得**用于把原始检索日志的 total_request_count 从 null/unknown 升级为具体数字。",
+  "allowed_use": [
+   "证明复核重发行为本身符合原脚本的逐条发起逻辑",
+   "说明该 API 端点确实会为每次请求生成不同 trace ID"
+  ],
+  "forbidden_use": [
+   "推导首次历史检索的独立请求数",
+   "把原始检索的 total_request_count 设为 11",
+   "把原始检索的 total_request_count_status 设为 determined"
+  ]
  },
  "sensitive_data_excluded": {
   "cookies": null,

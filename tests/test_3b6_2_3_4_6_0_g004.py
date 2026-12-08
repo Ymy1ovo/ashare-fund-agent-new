@@ -422,12 +422,21 @@ def test_15_search_log_attempts_traceable(sl, clf):
     result = clf.classify_all(atts)
     assert result["attempt_count"] == len(atts)
     for a, r in zip(atts, result["results"]):
-        assert r["record_kind"] == "independent", (
+        # 只允许 independent / grouped（invalid 不允许出现在正式日志）
+        assert r["record_kind"] in ("independent", "grouped"), (
             a["seq"], r["record_kind"], r["reason"])
-        assert r["counts_as_independent"] is True, a["seq"]
-        assert not r["extra_paths"], (a["seq"], r["extra_paths"])
-        # 独立记录最多命中 1 个 API 子路径
-        assert len(r["own_paths"]) <= 1, (a["seq"], r["own_paths"])
+        # 分类器的判定必须与记录自报的 record_kind 一致
+        assert r["record_kind"] == a["record_kind"], (
+            a["seq"], r["record_kind"], a["record_kind"])
+        if r["record_kind"] == "independent":
+            assert r["counts_as_independent"] is True, a["seq"]
+            assert not r["extra_paths"], (a["seq"], r["extra_paths"])
+            assert len(r["own_paths"]) <= 1, (a["seq"], r["own_paths"])
+        else:
+            # grouped 必须有不计入独立计数的明确理由
+            assert r["counts_as_independent"] is False, a["seq"]
+            assert r["reason"], a["seq"]
+            assert a.get("grouped_reason") or a.get("grouped_sub_paths"), a["seq"]
 
     # --- 2. URL 唯一、seq 连续 ---
     urls = [a["url"] for a in atts]
@@ -470,16 +479,23 @@ def test_15_search_log_attempts_traceable(sl, clf):
 
     # --- 6. 报告数字必须与 JSON 一致 ---
     rep = (S6 / "official_source_search_report.md").read_text(encoding="utf-8")
-    assert "%d 次独立请求" % sl["independent_record_count"] in rep
+    assert ("%d 条**可确认的独立请求记录**"
+            % sl["independent_record_count"]) in rep, rep[:600]
     for label, val in (
         ("`independent_record_count`", sl["independent_record_count"]),
         ("`grouped_batch_count`", sl["grouped_batch_count"]),
-        ("`total_request_count`", sl["total_request_count"]),
+        ("`total_request_count`", None),
     ):
-        m = re.search(r"\|\s*\**%s\**\s*\|\s*\**(\d+)\**\s*\|"
-                      % re.escape(label), rep)
-        assert m, ("报告缺少该统计行", label)
-        assert int(m.group(1)) == val, (label, m.group(1), val)
+        if val is None:
+            # 总数无法确定时，报告必须写 null + unknown
+            assert "總數" in rep or "总数" in rep
+            assert "unknown" in rep
+            assert "**null**" in rep
+        else:
+            m = re.search(r"\|\s*\**%s\**\s*\|\s*\**(\d+)\**\s*\|"
+                          % re.escape(label), rep)
+            assert m, ("报告缺少该统计行", label)
+            assert int(m.group(1)) == val, (label, m.group(1), val)
     # 不得残留旧统计口径
     assert "9 次独立请求" not in rep
     assert "9 次请求" not in rep
@@ -562,14 +578,20 @@ def test_15c_count_semantics_consistent(sl, clf):
         + r["invalid_record_count"])
     assert sl["independent_record_count"] == r["independent_record_count"]
     assert sl.get("count_semantics")
-    # API 三条必须各自独立存在
+    # API 批次必须存在，且明确标记为 grouped
     api = [a for a in sl["attempts"] if "/ws/" in a["url"]]
-    assert len(api) == 3, [a["url"] for a in api]
+    assert len(api) == 1, [a["url"] for a in api]
+    a = api[0]
+    assert a["record_kind"] == "grouped", a["record_kind"]
+    assert a.get("grouped_sub_paths"), "必须列出批次内的子路径"
+    subs = " ".join(a["grouped_sub_paths"])
     for marker in API_PATH_MARKERS:
-        assert any(marker in a["url"] for a in api), marker
-    # 每条 API 记录各自只含一个子路径
-    for a in api:
-        assert len(clf.paths_in(a["url"])) == 1, a["url"]
+        assert marker in subs, marker
+    # grouped 记录不得计入独立请求数
+    assert clf.classify_record(a)["counts_as_independent"] is False
+    # 总数必须 unknown
+    assert sl["total_request_count"] is None
+    assert sl["total_request_count_status"] == "unknown"
 
 
 def test_16_l1_not_upgraded(sl, ev):
@@ -671,17 +693,96 @@ def test_18_api_replay_evidence_archived():
         assert pat not in blob, pat
 
 
-def test_18b_evidence_supports_count():
-    """18b. 归档证据必须与日志条数口径自洽。"""
+def test_18b_replay_does_not_determine_history():
+    """18b. 复核重发证据不得改变原始检索的历史请求总数。"""
     d = json.loads((S6 / "api_replay_trace_evidence.json")
                    .read_text(encoding="utf-8"))
     sl = json.loads((S6 / "official_source_search_log.json")
                     .read_text(encoding="utf-8"))
-    # 证据支持独立计数 -> 日志才可保留 determined
-    if d["distinctness"]["all_distinct"]:
-        assert sl["total_request_count_status"] == "determined"
-        assert sl["total_request_count"] == sl["independent_record_count"]
-    else:
+
+    # 复核证据本身：三个 trace ID 确实不同
+    ids = [r["server_trace_id"] for r in d["replay_requests"]]
+    assert len(set(ids)) == 3, ids
+    assert d["distinctness"]["all_distinct"] is True
+
+    # 但统计影响必须显式声明「不支持」历史计数
+    si = d["statistics_impact"]
+    assert si["supports_independent_count"] is False, \
+        "复核证据不得声称支持历史独立计数"
+    assert si["affected_scope"] == "replay_only"
+    assert "不得" in si["note"]
+    assert si["forbidden_use"], "必须列明禁止用途"
+
+    # 原始检索日志：存在 grouped 批次 -> 总数必须 unknown + null
+    if sl["grouped_batch_count"] > 0:
+        assert sl["total_request_count"] is None, \
+            "存在合并批次时历史总数不得给出具体数字"
         assert sl["total_request_count_status"] == "unknown"
+    else:
+        assert sl["total_request_count_status"] == "determined"
+
+    # 复核证据不得把历史总数升级为 11
+    assert sl["total_request_count"] != 11 or \
+        sl["total_request_count_status"] == "determined"
+
+    # 证据边界必须写明「不能证明」的三项
+    eb = sl["evidence_boundary"]
+    cannot = eb["replay_verification"]["what_it_does_NOT_prove"]
+    assert len(cannot) == 3, cannot
+    joined = "".join(cannot)
+    assert "确实全部执行" in joined
+    assert "trace ID" in joined
+    assert "请求总数" in joined
+
+    # attempt_count 语义必须是「记录数」
+    assert "记录对象数量" in sl["attempt_count_note"]
+    assert "不得解释为实际 HTTP 请求总数" in sl["attempt_count_note"]
+    assert "记录对象数量" in eb["original_search"]["reason"] or \
+        "未逐条留存" in eb["original_search"]["reason"]
+
+
+def test_18c_negative_distinct_traces_but_grouped(clf):
+    """18c. 负向：复核 trace ID 全不同，但历史只有一条 grouped -> 仍 unknown。"""
+    # 构造一份「复核证据」：三个 trace ID 全不同
+    replay = {
+        "request_origin": "replay_verification",
+        "distinctness": {"all_distinct": True, "distinct_count": 3,
+                         "trace_ids": ["A1", "B2", "C3"]},
+    }
+    # 构造一份「原始日志」：只有一条 grouped 记录
+    log_attempts = [{
+        "seq": 1,
+        "url": "https://www.fullgoal.com.cn/ws/fund/search",
+        "query": "站内 API 批次",
+        "note": ("另测 /ws/fund/list 与 /ws/notice/list，"
+                 "首次执行输出未留存"),
+        "record_kind": "grouped",
+        "http_status": 200,
+    }]
+    r = clf.classify_all(log_attempts)
+
+    # 分类器必须判为 grouped
+    assert r["grouped_batch_count"] == 1
+    assert r["independent_record_count"] == 0
+    # 关键：即使复核 trace ID 全不同，历史总数仍必须 unknown
+    assert r["total_request_count"] is None
+    assert r["total_request_count_status"] == "unknown"
+    # 复核证据的存在不得改变这个结论
+    assert replay["distinctness"]["all_distinct"] is True
+    assert r["total_request_count"] is None
+
+
+def test_18d_attempt_count_is_record_count(sl):
+    """18d. attempt_count 表示记录数，不等于实际请求总数。"""
+    assert sl["attempt_count"] == len(sl["attempts"])
+    # 记录数 != 请求总数（因为有 grouped）
+    if sl["grouped_batch_count"] > 0:
         assert sl["total_request_count"] is None
-    assert d["statistics_impact"]["supports_independent_count"] is True
+        assert sl["attempt_count"] != sl["total_request_count"] or \
+            sl["total_request_count"] is None
+    st = sl["statistics_current"]
+    assert "记录对象数量" in st["attempt_count_semantics"]
+    assert st["total_request_count"] is None
+    assert st["total_request_count_status"] == "unknown"
+    assert "复核" in st["boundary_rule"]
+
