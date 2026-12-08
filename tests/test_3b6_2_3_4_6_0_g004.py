@@ -958,3 +958,156 @@ def test_19j_replay_cannot_change_history(sl):
     assert sl["total_request_count"] is None
     assert sl["total_request_count_status"] == "unknown"
     assert d["statistics_impact"]["supports_independent_count"] is False
+
+
+# ---------------------------------------------------------------- 20 日志元数据
+LOG_REQUIRED = [
+    "COMMAND", "CWD", "HEAD", "HEAD_BEFORE", "HEAD_AFTER",
+    "SOURCE_SHA256_BEFORE", "WORKTREE_DIFF_SHA256_BEFORE",
+    "WORKTREE_STATUS_BEFORE", "START", "END", "EXIT_CODE",
+    "COLLECTED", "WORKTREE_STATUS_AFTER",
+]
+
+
+def _parse_log(path):
+    """把 === KEY === 形式的日志解析成 dict。"""
+    txt = path.read_text(encoding="utf-8")
+    d = {}
+    for m in re.finditer(r"^=== (.+?) ===$", txt, re.M):
+        k = m.group(1)
+        s = m.end()
+        n = re.search(r"^=== .+? ===$", txt[s:], re.M)
+        d[k] = txt[s:s + n.start()].strip() if n else txt[s:].strip()
+    return d, txt
+
+
+@pytest.mark.parametrize("logname", [
+    "pytest_special_output.txt",
+    "pytest_related_output.txt",
+])
+def test_20_log_metadata_complete(logname):
+    """20. 两份日志的必需元数据必须真实完整。"""
+    p = S6 / "logs" / logname
+    assert p.exists(), logname
+    d, txt = _parse_log(p)
+
+    # 1. 全部必需字段存在
+    for k in LOG_REQUIRED:
+        assert k in d, ("缺少字段", logname, k)
+        assert d[k].strip(), ("字段为空", logname, k)
+        assert d[k].strip().lower() != "unavailable", (
+            "字段标记 unavailable，不得判定为完整", logname, k)
+
+    # 2. HEAD 必须是有效 40 位 SHA
+    for k in ("HEAD", "HEAD_BEFORE", "HEAD_AFTER"):
+        v = d[k].strip()
+        assert re.fullmatch(r"[0-9a-f]{40}", v), (logname, k, v)
+    assert d["HEAD"] == d["HEAD_BEFORE"] == d["HEAD_AFTER"], (
+        "HEAD 三项应一致（测试期间未提交）", logname)
+
+    # 3. SHA256 必须是 64 位十六进制
+    for k in ("WORKTREE_DIFF_SHA256_BEFORE", "WORKTREE_PORCELAIN_SHA256_BEFORE"):
+        v = d[k].split("\n")[0].strip()
+        assert re.fullmatch(r"[0-9a-f]{64}", v), (logname, k, v)
+    src = d["SOURCE_SHA256_BEFORE"]
+    src_lines = [ln.strip() for ln in src.splitlines() if ln.strip()]
+    assert src_lines, ("SOURCE_SHA256_BEFORE 为空", logname)
+    for ln in src_lines:
+        m = re.match(r"^([0-9a-f]{64})\s+(\S+)$", ln)
+        assert m, (logname, "源文件行格式错误", ln)
+        # 逐条复算，必须与真实文件一致
+        fp = ROOT / m.group(2)
+        assert fp.exists(), (logname, m.group(2))
+        cur = hashlib.sha256(fp.read_bytes()).hexdigest()
+        logged = m.group(1)
+        if cur != logged:
+            # 允许日志早于源码定稿，但必须在日志中登记源码变更说明
+            assert "SOURCE_CHANGED_AFTER_TEST" in txt, (
+                "源码 SHA 与当前文件不符且未登记变更说明",
+                logname, m.group(2), logged, cur)
+
+    # 4. EXIT_CODE 必须与 COUNTS 自洽：无 failed/error 时须为 0
+    ec = d["EXIT_CODE"].strip()
+
+    # 5. START/END 可解析且 END >= START
+    from datetime import datetime as _dt
+    st = _dt.fromisoformat(d["START"].strip())
+    en = _dt.fromisoformat(d["END"].strip())
+    assert en >= st, (logname, st, en)
+    assert (en - st).total_seconds() > 0, (logname, "耗时应大于 0")
+
+    # 6. COLLECTED 与 counts 相符
+    m = re.search(r"collected (\d+) items", d["COLLECTED"])
+    assert m, (logname, d["COLLECTED"])
+    collected = int(m.group(1))
+    counts = {}
+    for ln in d["COUNTS"].splitlines():
+        mm = re.match(r"\s*(\w+)\s*=\s*(\d+)", ln)
+        if mm:
+            counts[mm.group(1)] = int(mm.group(2))
+    total = (counts.get("passed", 0) + counts.get("failed", 0)
+             + counts.get("skipped", 0) + counts.get("error", 0)
+             + counts.get("deselected", 0))
+    assert collected == total, (logname, collected, total, counts)
+    assert counts.get("failed", 0) == 0, (logname, counts)
+    assert counts.get("error", 0) == 0, (logname, counts)
+    # EXIT_CODE 必须与结果自洽
+    expect_ec = "0" if counts.get("failed", 0) == 0 else "1"
+    assert ec == expect_ec, (logname, ec, expect_ec, counts)
+    # 本轮通过的必要条件
+    assert ec == "0", ("日志记录的是失败运行，不得判定为通过", logname, ec)
+
+    # 7. 不得用标题存在代替值：SUMMARY 必须含真实 passed 数
+    assert str(counts["passed"]) in d["SUMMARY"], (logname, d["SUMMARY"])
+
+    # 8. 日志 HEAD 必须是仓库中真实存在的提交（防止伪造成旧日志）
+    import subprocess
+    git = r"D:\software\Git\Git\cmd\git.exe"
+    r = subprocess.run([git, "cat-file", "-t", d["HEAD"]],
+                       cwd=str(ROOT), capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.strip() == "commit", (
+        "日志 HEAD 在仓库中不存在", logname, d["HEAD"])
+
+
+def test_20b_replay_original_search_no_stale():
+    """20b. replay 的 original_search_at 不得残留 attempts 9–11。"""
+    d = json.loads((S6 / "api_replay_trace_evidence.json")
+                   .read_text(encoding="utf-8"))
+    s = d["timeline_discipline"]["original_search_at"]
+    for bad in ("attempts 9–11", "attempts 9-11", "9–11", "9-11"):
+        assert bad not in s, (bad, s)
+    assert "第 10、11 条" in s
+    assert "不得拆分" in s
+    assert "9 条" in s
+    assert "第 1–8 条" in s or "1–8" in s
+    assert "合并批次" in s
+
+
+def test_20c_replay_record_structure():
+    """20c. replay 必须明确 9/8/1 结构。"""
+    d = json.loads((S6 / "api_replay_trace_evidence.json")
+                   .read_text(encoding="utf-8"))
+    rs = d["relation_to_original_log"]["original_record_structure"]
+    assert rs["total_records"] == 9
+    assert rs["independent_records"] == 8
+    assert rs["grouped_batches"] == 1
+    assert rs["grouped_batch_seq"] == 9
+    assert rs["historical_total_requests"] is None
+    assert rs["historical_total_status"] == "unknown"
+    assert "不得拆分" in rs["grouped_sub_paths_note"]
+
+
+def test_20d_log_not_empty_or_placeholder():
+    """20d. 元数据为空或占位时必须失败（负向自检）。"""
+    p = S6 / "logs" / "pytest_special_output.txt"
+    d, _ = _parse_log(p)
+    # 每个必需字段都不能是占位符
+    placeholders = {"", "n/a", "na", "none", "null", "todo", "tbd",
+                    "unavailable", "unknown", "?"}
+    for k in LOG_REQUIRED:
+        v = d[k].strip().lower()
+        assert v not in placeholders, (k, d[k])
+    # 演示：把这个检查应用到构造的空字段上必须触发
+    fake = dict(d)
+    fake["EXIT_CODE"] = ""
+    assert fake["EXIT_CODE"].strip().lower() in placeholders

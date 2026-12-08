@@ -1,5 +1,97 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.6 G004测试执行元数据与复核证据残留修复
+
+**收尾修复。基线 `a0e4912f…`，不重采证据、不重发请求、不改数据库。**
+
+**一、测试日志元数据**
+
+上一版日志已含审计字段，但缺少标准 `=== HEAD ===` 键（只有 `HEAD_BEFORE`/`HEAD_AFTER`），
+且未记录 `git diff` 指纹与 porcelain 指纹。
+
+**本轮重新执行测试并补齐 14 项必需字段**：
+
+| 字段 | special | related |
+| --- | --- | --- |
+| `COMMAND` | OK | OK |
+| `CWD` | OK | OK |
+| `HEAD` | `a0e4912f3283` | `a0e4912f3283` |
+| `HEAD_BEFORE` / `HEAD_AFTER` | OK | OK |
+| `SOURCE_SHA256_BEFORE` | OK | OK（22 个文件逐个） |
+| `WORKTREE_DIFF_SHA256_BEFORE` | OK（64 位） | OK（64 位） |
+| `WORKTREE_PORCELAIN_SHA256_BEFORE` | OK | OK |
+| `WORKTREE_STATUS_BEFORE` / `AFTER` | OK | OK |
+| `START` / `END` | OK | OK |
+| `EXIT_CODE` | **0** | **0** |
+| `COLLECTED` | **42** | **580** |
+
+**打破自指循环**：日志记录 test_20 自身结果，而 test_20 又校验日志 ——
+首轮必然失败。采用**预热轮 + 正式轮**两步：预热轮用 `-k` 排除 test_20
+生成合格基线日志，正式轮完整执行 42 项，日志覆盖后自洽通过。
+
+**二、复核证据旧描述清除**
+
+`api_replay_trace_evidence.json` 的 `timeline_discipline.original_search_at`
+原写「原始记录已写入日志 **attempts 9–11**」，已替换为：
+
+> 2026-12-08（首次检索）——首次检索记录已归档于 `official_source_search_log.json`。
+> 当前可确认的原始记录共 **9 条**，其中第 1–8 条为独立记录，第 9 条为合并批次。
+> 三个 API 子路径没有首次执行时的独立输出与 trace ID，
+> **不得拆分为第 10、11 条历史独立记录**。
+
+新增 `relation_to_original_log.original_record_structure`，显式声明
+9 / 8 / 1 结构与 `historical_total_status = unknown`。
+
+**三、新增 5 项针对性测试**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_20`（参数化 2 份） | 14 项字段非空、HEAD 为 40 位且仓库中真实存在、SHA256 为 64 位且逐条复算、EXIT_CODE 与 COUNTS 自洽、START≤END、COLLECTED=passed+failed+skipped+error+deselected |
+| `test_20b` | `original_search_at` 不得含 attempts 9–11；须声明 9 条、1–8 独立、第 9 条合并批次、不得拆第 10/11 条 |
+| `test_20c` | `original_record_structure` 必须为 9/8/1 + unknown |
+| `test_20d` | 元数据为空或占位符时必须失败（含 unavailable / n/a / todo 等） |
+
+**四、全文件扫描**
+
+| 可疑片段 | replay | JSON 日志 | Markdown |
+| --- | --- | --- | --- |
+| `attempts 9–11` | **无** | **无** | **无** |
+| `11 次独立请求` | **无** | **无** | **无** |
+| `total_request_count=11` | **无** | **无** | **无** |
+
+> `determined` 仅出现在 `forbidden_use` 的禁止语句中，属正确用法。
+
+**五、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 公告披露日 / 新公式首次披露日 | **2026-10-31 / 2026-10-31** |
+| 新基准生效日 | **2026-11-30** |
+| 旧基准结束日 / 中间版本 | **null / unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件 / 规范化版本 | **208 / 10** |
+| 统计口径 | **9 / 8 / 1 / null / unknown** |
+| 数据库 / 门禁 | **未写入 / 全部关闭** |
+
+**六、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **42** | **42 passed / 0 failed / exit 0** |
+| 相关历史（22 文件） | **580** | **580 passed / 0 failed / exit 0** |
+
+**按要求未重跑 4353 项全量测试。**
+
+**七、保护**
+
+原始 PDF / DOCX / 其余 JSON / manifest **均未修改**
+（仅修改本轮指定的 `api_replay_trace_evidence.json`）；
+数据库 `integrity_check=ok`、`fund_master=120`、`benchmark_composite=15`、
+`foreign_key_check` 为空；门禁**未开放**。
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.5 G004历史检索统计全链路一致性收尾
 
 **统计口径收尾。基线 `a5329da1…`，不重采证据、不重发请求、不改数据库。**

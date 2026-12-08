@@ -12,7 +12,7 @@
   "path_posix": "/d/ymy/Temp/fuguo_api.py"
  },
  "timeline_discipline": {
-  "original_search_at": "2026-12-08（首次检索，原始记录已写入日志 attempts 9–11）",
+  "original_search_at": "2026-12-08（首次检索）——首次检索记录已归档于 official_source_search_log.json。当前可确认的原始记录共 9 条，其中第 1–8 条为独立记录，第 9 条为合并批次。三个 API 子路径没有首次执行时的独立输出与 trace ID，不得拆分为第 10、11 条历史独立记录。",
   "replay_at": "2026-12-08T14:55:27.343400",
   "distinction": "**原始检索**与**复核重发**是两次不同时间的请求。本文件记录的是 **replay_verification**（复核重发），**不是**原始历史请求记录。原始请求的 trace ID 未在首次执行时留存，故此处仅能以复核重发的 trace ID 佐证「同一脚本会发出三次独立请求」这一事实。",
   "explicit_boundary": "原始检索记录（official_source_search_log.json）与复核重发记录（本文件）是**两套独立证据**。前者的历史请求总数因缺乏同期执行证据而保持 unknown；后者的 trace ID 唯一性不构成对前者的补充证明。"
@@ -93,6 +93,15 @@
   "original_log_grouped_batches": 1,
   "original_log_total_requests": null,
   "original_log_total_status": "unknown",
-  "isolation_rule": "原始检索日志与复核重发记录是**两套完全独立的证据**。复核 trace ID 的任何数量或唯一性，都不得改变原始日志的 9/8/1/null/unknown 口径。"
+  "isolation_rule": "原始检索日志与复核重发记录是**两套完全独立的证据**。复核 trace ID 的任何数量或唯一性，都不得改变原始日志的 9/8/1/null/unknown 口径。",
+  "original_record_structure": {
+   "total_records": 9,
+   "independent_records": 8,
+   "grouped_batches": 1,
+   "grouped_batch_seq": 9,
+   "grouped_sub_paths_note": "第 9 条合并批次内含 /ws/fund/search、/ws/fund/list、/ws/notice/list 三个子路径，但各自缺少首次执行的独立输出与 trace ID，**不得拆分为第 10、11 条历史独立记录**。",
+   "historical_total_requests": null,
+   "historical_total_status": "unknown"
+  }
  }
 }
