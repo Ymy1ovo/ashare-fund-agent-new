@@ -2,60 +2,104 @@
 PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py tests/test_3b6_2_3_4_5_0_2_evidence.py tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
 === CWD ===
 D:\ymy\jj-agent
-=== HEAD ===
-8e5dd60e050fed536cc15f4e7309ff337718de8c
+=== HEAD_BEFORE ===
+a5329da1156b09caaac102658cb6b95f3dea49d9
+=== HEAD_AFTER ===
+a5329da1156b09caaac102658cb6b95f3dea49d9
 === HEAD_SHORT ===
-8e5dd60e050f
+a5329da1156b
+=== SOURCE_SHA256_BEFORE ===
+  d8becdf67b4b7ab1675b74da7c6be6631ed9b957a0ae5594d3a51d029b92e20b  tests/test_3b6_2_3_4_0_contract_evidence.py
+  4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830  tests/test_3b6_2_3_4_1_0_benchmark_clause.py
+  589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36  tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py
+  f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844  tests/test_3b6_2_3_4_2_0_2_partial_change.py
+  ed89bc70d558a0f4d3bda2628ef36a93631c65dd77d8ab9686b9990c7b6a78f6  tests/test_3b6_2_3_4_3_0_1_gap_semantics.py
+  a18f36c18b6534f8b7b68b8caeda423f3abbea7538f13fae27b8d55b05dfec26  tests/test_3b6_2_3_4_3_0_2_solvable.py
+  debb4ef8025c0d6cf8463abb73cebb0a09fa83fddefb5d54b44cea93165b9880  tests/test_3b6_2_3_4_3_0_3_manual_path.py
+  c95e5605f0ffcfaffdc2155208c59311e5ce6e6ab8b627e06d9e2f0fb36f2d32  tests/test_3b6_2_3_4_3_0_4_metadata.py
+  8fa5cb1fe1526607fe167d703c53593c500ae2d33564fcd792116c23d968c70a  tests/test_3b6_2_3_4_3_0_5_path_semantics.py
+  8b09ee2b6816f6d7ee9bea886feeae82a1359cdbf462e60698f2b353b4a565b1  tests/test_3b6_2_3_4_3_0_6_defs.py
+  5dfadd81f357dc8b238bd1cde8679bc6a68e384660425f9e48f804648ce603e0  tests/test_3b6_2_3_4_3_0_7_delivery.py
+  e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9  tests/test_3b6_2_3_4_3_0_coverage.py
+  0cf6d85c73aeb7a0254afe4109d6e174054b4059ef1c1c5df2777ece115cce16  tests/test_3b6_2_3_4_4_0_001938.py
+  3d7a4317895f11ecb613a5a46d9bb7bc5d4f241e298d0498df2a60ebb4f2e23e  tests/test_3b6_2_3_4_4_0_1_timeline.py
+  87d085ad437435fa52b4a809e42fd5c66099fcb2d6cc58f60a8f8e408ebe2c76  tests/test_3b6_2_3_4_4_0_2_report.py
+  22a24ce1d0717c032d647298b84c637764960aa0e3e3f94d64d6939411c62ed9  tests/test_3b6_2_3_4_4_0_3_ledger.py
+  c83c203f65351ef43fe865d2f29af652a9f67963f9eca4375785f5697a11731c  tests/test_3b6_2_3_4_4_0_4_1_title.py
+  61db182c966005aa9635688630779ed708077d855af80ad93cdc81a60c2fed3c  tests/test_3b6_2_3_4_4_0_4_cleanup.py
+  d09a91cd525cd7778a5adaa6af9e232cc26b4b6ccce94c993f8477ac16bc7cc9  tests/test_3b6_2_3_4_5_0_050002_index.py
+  79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a  tests/test_3b6_2_3_4_5_0_1_stats.py
+  d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f  tests/test_3b6_2_3_4_5_0_2_evidence.py
+  23ffeccd1e63ec48c5d35c021864462366860a07c364c6e35b6ce11ca082d71b  tests/test_3b6_2_3_4_6_0_g004.py
+=== WORKTREE_DIFF_SHA256_BEFORE ===
+  82170fe8d840ba20db80f214d5116b8a78ad9aeb53356c0a1869f1f33ff4225a
+  (porcelain 输出指纹；非空表示测试在脏工作区执行)
+=== WORKTREE_STATUS_BEFORE ===
+  M reports/evidence/phase3B6_2_3_4_6_0/api_replay_trace_evidence.json
+   M reports/evidence/phase3B6_2_3_4_6_0/data_protection_report.md
+   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
+   M reports/evidence/phase3B6_2_3_4_6_0/official_source_search_log.json
+   M reports/evidence/phase3B6_2_3_4_6_0/official_source_search_report.md
+   M tests/test_3b6_2_3_4_6_0_g004.py
+  ?? reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
 === START ===
-2026-12-08T15:25:21.653719
+2026-12-08T15:39:17.742847
 === END ===
-2026-12-08T15:29:43.732395
+2026-12-08T15:43:09.958708
 === EXIT_CODE ===
 0
 === SUMMARY ===
-======================= 565 passed in 258.99s (0:04:18) =======================
+======================= 575 passed in 229.43s (0:03:49) =======================
 === COLLECTED ===
-collected 565 items
+collected 575 items
 === COUNTS ===
-  passed  = 565
+  passed  = 575
   failed  = 0
   skipped = 0
   warning = 0
   error   = 0
 === TEST_SCOPE ===
   tests/test_3b6_2_3_4_6_0_g004.py tests/test_3b6_2_3_4_5_0_2_evidence.py tests/test_3b6_2_3_4_5_0_1_stats.py tests/test_3b6_2_3_4_5_0_050002_index.py tests/test_3b6_2_3_4_4_0_4_1_title.py tests/test_3b6_2_3_4_4_0_4_cleanup.py tests/test_3b6_2_3_4_4_0_3_ledger.py tests/test_3b6_2_3_4_4_0_2_report.py tests/test_3b6_2_3_4_4_0_1_timeline.py tests/test_3b6_2_3_4_4_0_001938.py tests/test_3b6_2_3_4_3_0_7_delivery.py tests/test_3b6_2_3_4_3_0_6_defs.py tests/test_3b6_2_3_4_3_0_5_path_semantics.py tests/test_3b6_2_3_4_3_0_4_metadata.py tests/test_3b6_2_3_4_3_0_3_manual_path.py tests/test_3b6_2_3_4_3_0_2_solvable.py tests/test_3b6_2_3_4_3_0_1_gap_semantics.py tests/test_3b6_2_3_4_3_0_coverage.py tests/test_3b6_2_3_4_2_0_2_partial_change.py tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py tests/test_3b6_2_3_4_1_0_benchmark_clause.py tests/test_3b6_2_3_4_0_contract_evidence.py
+=== WORKTREE_STATUS_AFTER ===
+  M reports/evidence/phase3B6_2_3_4_6_0/api_replay_trace_evidence.json
+   M reports/evidence/phase3B6_2_3_4_6_0/data_protection_report.md
+   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
+   M reports/evidence/phase3B6_2_3_4_6_0/official_source_search_log.json
+   M reports/evidence/phase3B6_2_3_4_6_0/official_source_search_report.md
+   M tests/test_3b6_2_3_4_6_0_g004.py
+  ?? reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 565 items
+collected 575 items
 
-tests\test_3b6_2_3_4_6_0_g004.py ...........................             [  4%]
-tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [  8%]
-tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 12%]
-tests\test_3b6_2_3_4_5_0_050002_index.py ................                [ 15%]
-tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 17%]
-tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 22%]
-tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 27%]
-tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 30%]
-tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 33%]
-tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 37%]
-tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 40%]
-tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 44%]
-tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 47%]
-tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 50%]
-tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 54%]
-tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 58%]
-tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 62%]
+tests\test_3b6_2_3_4_6_0_g004.py .....................................   [  6%]
+tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [ 10%]
+tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 13%]
+tests\test_3b6_2_3_4_5_0_050002_index.py ................                [ 16%]
+tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 19%]
+tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 23%]
+tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 28%]
+tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 31%]
+tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 34%]
+tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 38%]
+tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 41%]
+tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 45%]
+tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 48%]
+tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 51%]
+tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 55%]
+tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 59%]
+tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 63%]
 tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 66%]
 tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 70%]
 tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 74%]
 tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 79%]
 .                                                                        [ 79%]
 tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 84%]
-........................................................................ [ 96%]
+........................................................................ [ 97%]
 .................                                                        [100%]
 
-======================= 565 passed in 258.99s (0:04:18) =======================
+======================= 575 passed in 229.43s (0:03:49) =======================

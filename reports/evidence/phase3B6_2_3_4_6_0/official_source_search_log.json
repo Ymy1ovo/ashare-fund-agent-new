@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.6.0.4",
- "input_head": "8e5dd60e050fed536cc15f4e7309ff337718de8c",
- "generated_at": "2026-12-08T15:19:32.168937",
+ "phase": "3B-6.2.3.4.6.0.5",
+ "input_head": "a5329da1156b09caaac102658cb6b95f3dea49d9",
+ "generated_at": "2026-12-08T15:35:21.877221",
  "target": {
   "fund_code": "161005",
   "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
@@ -175,18 +175,18 @@
    "grouped_reason": "原始检索时三个 API 子路径在同一批次中探测，仅留存合并描述；首次执行输出与 trace ID 未归档，无法逐条还原。"
   }
  ],
- "coverage_statement": "实际检索范围：官网首页 1 次、基金列表页 1 次、产品详情推测路径 2 次、公告列表推测路径 3 次、公告详情样例 1 次、站内 API 3 次（基金搜索 / 基金列表 / 公告列表）。**合计 11 次独立请求。****未声称已穷尽管理人官网全部历史公告栏目**——因公告列表入口未定位到，分页与历史栏目无法展开检索。",
+ "coverage_statement": "实际检索记录 **9 条**：第 1–8 条为**可确认的独立请求记录**（官网首页 1、基金列表页 1、产品详情推测路径 2、公告列表推测路径 3、公告详情样例 1，各有独立 URL 与真实 HTTP 状态）；第 9 条为**站内 API 合并批次记录**（含 /ws/fund/search、/ws/fund/list、/ws/notice/list 三个子路径，首次执行时未逐条留存独立输出与 trace ID）。**历史 HTTP 请求总数无法确定（null / unknown）。****未声称已穷尽管理人官网全部历史公告栏目**——因公告列表入口未定位到，分页与历史栏目无法展开检索。",
  "l1_file_obtained": false,
  "l1_file_note": "**未取得富国基金 L1 官网直发的基准调整公告。**但已取得巨潮资讯网 L2 的该公告全文，且公告正文由富国基金以第一人称署名发布，内容含明确生效日期。",
  "date_confirmed": true,
  "attempt_count": 9,
  "attempt_count_note": "`attempt_count` = 9，表示**记录对象数量**，**不得解释为实际 HTTP 请求总数**。其中独立记录 8 条（有各自独立 URL 与 HTTP 状态的原始检索记录），合并批次 1 条（第 9 条，原始检索时三个 API 子路径未逐条留存）。实际 HTTP 请求总数因缺乏首次检索的同期原始执行证据，**保持 null + unknown**。",
- "known_limitations": "第 3–7 条为对推测路径的 404 探测，各自独立请求，状态已逐条复验。第 9–11 条为站内 API 探测，各自独立请求，均返回 HTTP 200 但响应体为「请联系IT部门」提示串，不构成有效数据。本轮无合并批次记录（grouped_batch_count=0）。",
+ "known_limitations": "第 3–7 条为对推测路径的 404 探测，各自独立请求，状态已逐条复验。第 9 条为**站内 API 合并批次**，三个子路径（/ws/fund/search、/ws/fund/list、/ws/notice/list）仅作为该批次的**子路径信息**保存于 grouped_sub_paths，均返回 HTTP 200 但响应体为「请联系IT部门」提示串，不构成有效数据。**首次检索时未逐条留存三个子路径的执行输出与 trace ID，故无法据此确认为三次历史独立请求。**本日志存在 1 条合并批次记录（grouped_batch_count=1）。",
  "independent_record_count": 8,
  "grouped_batch_count": 1,
  "total_request_count": null,
  "total_request_count_status": "unknown",
- "count_semantics": "本日志**一条 attempt 对应一次实际请求**。`independent_record_count` = `attempt_count` = `total_request_count` = 11。`grouped_batch_count` = 0（无合并批次记录）。",
+ "count_semantics": "本日志区分**四个独立概念**，不得混合：① `attempt_count` = 9，**原始记录对象数量**，**不是实际 HTTP 请求总数**；② `independent_record_count` = 8，**可确认的独立记录数量**（各有独立 URL 与 HTTP 状态）；③ `grouped_batch_count` = 1，**合并批次数量**（第 9 条，内含多个未逐条留存的子路径请求）；④ `total_request_count` = null / **unknown**，**历史 HTTP 请求总数无法确定**——因合并批次内的子路径请求数缺乏同期原始执行证据。**不得**用 `attempt_count` 或 `independent_record_count` 冒充 `total_request_count`。",
  "decomposition_basis": "第 1–8 条为原始检索时逐条执行的记录，各有独立 URL 与真实 HTTP 状态（已逐条复验一致），可确认为 8 条独立请求记录。第 9 条为原始检索的**合并批次记录**：首次检索时三个 API 子路径（/ws/fund/search、/ws/fund/list、/ws/notice/list）在同一批次中探测，仅留存合并描述，**首次执行的输出与 trace ID 未归档，无法逐条还原**。复核重发证据见 api_replay_trace_evidence.json，但该证据**不能反向证明原始检索的请求数**。",
  "statistics_current": {
   "attempt_count": 9,
@@ -195,8 +195,8 @@
   "grouped_batch_count": 1,
   "total_request_count": null,
   "total_request_count_status": "unknown",
-  "derivation": "独立记录数 = record_kind=='independent' 的记录数（8）。合并批次数 = record_kind=='grouped' 的记录数（1）。存在合并批次，说明部分记录内含多个未逐条留存的请求，故 **total_request_count 无法确定为具体数字，必须为 null**，`total_request_count_status` 为 unknown。",
-  "boundary_rule": "复核重发（replay_verification）的三个不同 trace ID **只能证明复核时发出了三次独立请求**，**不能证明首次历史检索时这三个请求确实全部执行**，**也不能提供首次检索的 trace ID 或请求总数**。因此不得用复核证据把历史总数从 unknown 升级为 determined。"
+  "derivation": "独立记录数 = record_kind=='independent' 的记录数（8）。合并批次数 = record_kind=='grouped' 的记录数（1）。存在合并批次，说明部分记录内含多个未逐条留存的请求，故 total_request_count 无法确定为具体数字，必须为 null，状态为 unknown。",
+  "boundary_rule": "复核重发（replay_verification）的三个不同 trace ID 只能证明复核时发出了三次独立请求，不能证明首次历史检索时这三个请求确实全部执行，也不能提供首次检索的 trace ID 或请求总数。因此不得用复核证据把历史总数从 unknown 升级为 determined。"
  },
  "evidence_boundary": {
   "original_search": {
@@ -222,5 +222,31 @@
    ]
   },
   "rule": "复核重发证据**不得**改变原始检索日志的历史请求总数。历史总数缺乏同期证据时必须保持 null + unknown。"
- }
+ },
+ "history_corrections": [
+  {
+   "version": "3B-6.2.3.4.6.0.1",
+   "wrong_conclusion": "标题与覆盖声明写成「9 次独立请求」",
+   "reason": "当时把 6 条合并记录拆为 9 条，但第 9 条仍含多个子路径",
+   "corrected_in": "3B-6.2.3.4.6.0.2"
+  },
+  {
+   "version": "3B-6.2.3.4.6.0.2",
+   "wrong_conclusion": "拆为 11 条独立请求，total_request_count=11/determined",
+   "reason": "把三个 API 子路径拆为 3 条独立记录，但依据仅为脚本结构，非首次执行的同期证据",
+   "corrected_in": "3B-6.2.3.4.6.0.4"
+  },
+  {
+   "version": "3B-6.2.3.4.6.0.3",
+   "wrong_conclusion": "保留 11/11/0/11/determined，并用复核 trace ID 佐证",
+   "reason": "复核重发的 trace ID 只能证明复核时的请求，不能证明首次历史检索的请求数",
+   "corrected_in": "3B-6.2.3.4.6.0.4"
+  },
+  {
+   "version": "3B-6.2.3.4.6.0.4",
+   "wrong_conclusion": "coverage_statement / known_limitations / count_semantics 三字段仍残留 11 次旧口径",
+   "reason": "只改了顶层字段，未逐字段清理说明文本",
+   "corrected_in": "3B-6.2.3.4.6.0.5"
+  }
+ ]
 }

@@ -2,7 +2,7 @@
  "phase": "3B-6.2.3.4.6.0.3",
  "input_head": "88b58422fed97519aeeb29505799a08d79232acc",
  "generated_at": "2026-12-08T14:55:27.343400",
- "purpose": "归档三个站内 API 请求的独立执行依据，用于支撑检索日志中第 9–11 条为三次独立请求。",
+ "purpose": "本文件记录**复核重发（replay_verification）**证据：用原始脚本重新发起三次站内 API POST 请求，观察服务端是否为每次请求生成不同的 trace ID。**本文件不是原始历史检索记录**，**不用于支撑原始检索日志第 9 条合并批次为三条独立请求**。它仅证明「同一脚本在复核时会发出三次独立请求」这一行为特性。",
  "original_script": {
   "path": "D:/ymy/Temp/fuguo_api.py",
   "sha256": "e55141e34845153193c824046bf292cb56161043c7af0116839643d773d0c8f4",
@@ -68,15 +68,16 @@
  "statistics_impact": {
   "supports_independent_count": false,
   "affected_scope": "replay_only",
-  "note": "本文件的三个 trace ID 互不相同，**只能证明复核时确实发出了三次独立 POST 请求**。它**不能**证明首次历史检索时这三次请求确实全部执行，**也不能**提供首次检索的 trace ID 或实际 HTTP 请求总数。因此本证据**不得**用于把原始检索日志的 total_request_count 从 null/unknown 升级为具体数字。",
+  "note": "三个复核 trace ID 互不相同，**只能证明复核时确实发出了三次独立 POST**。不能证明首次历史检索时这三次请求确实全部执行，也不能提供首次检索的 trace ID 或实际 HTTP 请求总数。因此本证据**不得**用于把原始检索日志的 total_request_count 从 null/unknown 升级为具体数字。",
+  "forbidden_use": [
+   "推导首次历史检索的独立请求数",
+   "把原始检索的 total_request_count 设为 11 或任何具体数字",
+   "把原始检索的 total_request_count_status 设为 determined",
+   "把原始日志第 9 条合并批次拆为三条历史独立请求记录"
+  ],
   "allowed_use": [
    "证明复核重发行为本身符合原脚本的逐条发起逻辑",
    "说明该 API 端点确实会为每次请求生成不同 trace ID"
-  ],
-  "forbidden_use": [
-   "推导首次历史检索的独立请求数",
-   "把原始检索的 total_request_count 设为 11",
-   "把原始检索的 total_request_count_status 设为 determined"
   ]
  },
  "sensitive_data_excluded": {
@@ -84,5 +85,14 @@
   "tokens": null,
   "credentials": null,
   "note": "未归档任何 Cookie、Token、账号或密码。"
+ },
+ "relation_to_original_log": {
+  "original_log_file": "official_source_search_log.json",
+  "original_log_attempt_count": 9,
+  "original_log_independent_count": 8,
+  "original_log_grouped_batches": 1,
+  "original_log_total_requests": null,
+  "original_log_total_status": "unknown",
+  "isolation_rule": "原始检索日志与复核重发记录是**两套完全独立的证据**。复核 trace ID 的任何数量或唯一性，都不得改变原始日志的 9/8/1/null/unknown 口径。"
  }
 }

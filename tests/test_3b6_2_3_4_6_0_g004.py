@@ -786,3 +786,175 @@ def test_18d_attempt_count_is_record_count(sl):
     assert st["total_request_count_status"] == "unknown"
     assert "复核" in st["boundary_rule"]
 
+
+
+# ---------------------------------------------------------------- 19 全链路一致性
+def test_19_json_top_and_current_consistent(sl):
+    """19. JSON 顶层五项与 statistics_current 完全一致。"""
+    expected = {
+        "attempt_count": 9,
+        "independent_record_count": 8,
+        "grouped_batch_count": 1,
+        "total_request_count": None,
+        "total_request_count_status": "unknown",
+    }
+    for k, v in expected.items():
+        assert sl[k] == v, (k, sl[k], v)
+    st = sl["statistics_current"]
+    for k in ("attempt_count", "independent_record_count",
+              "grouped_batch_count", "total_request_count",
+              "total_request_count_status"):
+        assert st[k] == expected[k], ("statistics_current", k, st[k])
+    # 顶层与 current 逐项相等
+    for k in expected:
+        assert sl[k] == st[k], (k, sl[k], st[k])
+    # 由记录动态复算
+    assert expected["attempt_count"] == len(sl["attempts"])
+    assert expected["independent_record_count"] == len(
+        [a for a in sl["attempts"] if a["record_kind"] == "independent"])
+    assert expected["grouped_batch_count"] == len(
+        [a for a in sl["attempts"] if a["record_kind"] == "grouped"])
+
+
+def test_19b_coverage_statement_clean(sl):
+    """19b. coverage_statement 不得残留旧统计口径。"""
+    s = sl["coverage_statement"]
+    assert "11 次独立请求" not in s, s
+    assert "合计 11" not in s
+    assert "9 条" in s
+    assert "8 条" in s or "第 1–8 条" in s
+    assert "合并批次" in s
+    assert "unknown" in s
+
+
+def test_19c_known_limitations_clean(sl):
+    """19c. known_limitations 不得再声称无合并批次。"""
+    s = sl["known_limitations"]
+    assert "无合并批次" not in s, s
+    assert "grouped_batch_count=0" not in s
+    assert "第 9–11 条" not in s
+    assert "第 9-11 条" not in s
+    assert "合并批次" in s
+    assert "grouped_batch_count=1" in s or "1 条合并批次" in s
+
+
+def test_19d_count_semantics_clean(sl):
+    """19d. count_semantics 不得出现旧的 11 次等价公式。"""
+    s = sl["count_semantics"]
+    assert "= `total_request_count` = 11" not in s
+    assert "`independent_record_count` = `attempt_count`" not in s
+    assert "11" not in s or "不得" in s
+    # 四个独立概念必须齐备
+    for kw in ("attempt_count", "independent_record_count",
+               "grouped_batch_count", "total_request_count"):
+        assert kw in s, kw
+    assert "四个独立概念" in s or "四个" in s
+    assert "unknown" in s
+
+
+def test_19e_decomposition_basis_clean(sl):
+    """19e. decomposition_basis 不得把合并批次拆为三条历史独立记录。"""
+    s = sl["decomposition_basis"]
+    assert "第 9–11 条" not in s
+    assert "第 9-11 条" not in s
+    assert "8 条独立请求记录" in s
+    assert "合并批次" in s
+    assert "无法逐条还原" in s or "未归档" in s
+
+
+def test_19f_history_corrections_documented(sl):
+    """19f. 历史错误结论必须标注为旧版并说明修正原因。"""
+    hc = sl["history_corrections"]
+    assert len(hc) >= 3, len(hc)
+    for h in hc:
+        assert h["version"]
+        assert h["wrong_conclusion"]
+        assert h["reason"]
+        assert h["corrected_in"]
+    joined = "".join(h["wrong_conclusion"] for h in hc)
+    assert "11" in joined
+    # 必须明确这些是已修正的旧结论，不是当前结论
+    assert all(h["corrected_in"] for h in hc)
+
+
+def test_19g_markdown_table_nine_records(sl):
+    """19g. Markdown 主表必须恰好 9 条原始记录，第 9 条为 grouped。"""
+    rep = (S6 / "official_source_search_report.md").read_text(encoding="utf-8")
+    # 找到「# | 查询 | URL」表头后的记录行
+    i = rep.find("| # | 查询 | URL |")
+    assert i > 0
+    j = rep.find("\n\n", i)
+    block = rep[i:j]
+    rows = [ln for ln in block.splitlines() if re.match(r"^\|\s*\d+\s*\|", ln)]
+    assert len(rows) == 9, ("主表记录数应为 9", len(rows))
+    # 第 9 条必须标注合并批次
+    assert "合并批次" in rows[8], rows[8]
+    # 不得存在第 10、11 条
+    assert not any(re.match(r"^\|\s*1[01]\s*\|", ln) for ln in rows)
+
+
+def test_19h_markdown_stats_consistent(sl):
+    """19h. Markdown 统计表必须与 JSON 完全一致。"""
+    rep = (S6 / "official_source_search_report.md").read_text(encoding="utf-8")
+    checks = [
+        ("`attempt_count`", "9"),
+        ("`independent_record_count`", "8"),
+        ("`grouped_batch_count`", "1"),
+    ]
+    for label, val in checks:
+        m = re.search(r"\|\s*\**%s\**\s*\|\s*\**(\S+?)\**\s*\|"
+                      % re.escape(label), rep)
+        assert m, ("缺少统计行", label)
+        assert m.group(1) == val, (label, m.group(1), val)
+    # 总数必须是 null + unknown
+    m = re.search(r"\|\s*\**`total_request_count`\**\s*\|\s*\**(\S+?)\**\s*\|", rep)
+    assert m and m.group(1) == "null", m.group(0) if m else None
+    assert "unknown" in rep
+    # 全文不得出现「11 次独立请求」这类当前结论
+    assert "11 次独立请求" not in rep
+    assert "合计 11 次" not in rep
+
+
+def test_19i_replay_purpose_and_scope():
+    """19i. 复核证据文件必须是复核用途，且不得支撑历史计数。"""
+    d = json.loads((S6 / "api_replay_trace_evidence.json")
+                   .read_text(encoding="utf-8"))
+    assert "复核重发" in d["purpose"]
+    assert "不是原始历史检索记录" in d["purpose"]
+    si = d["statistics_impact"]
+    assert si["supports_independent_count"] is False
+    assert si["affected_scope"] == "replay_only"
+    assert len(si["forbidden_use"]) >= 3
+    # 禁止用途必须覆盖三大点
+    joined = "".join(si["forbidden_use"])
+    assert "独立请求数" in joined
+    assert "11" in joined or "具体数字" in joined
+    assert "determined" in joined
+    # 与原始日志的隔离声明
+    rel = d["relation_to_original_log"]
+    assert rel["original_log_attempt_count"] == 9
+    assert rel["original_log_independent_count"] == 8
+    assert rel["original_log_grouped_batches"] == 1
+    assert rel["original_log_total_requests"] is None
+    assert rel["original_log_total_status"] == "unknown"
+    assert "不得改变" in rel["isolation_rule"]
+    # 复核请求必须仍是 3 条且 trace ID 各异
+    reqs = d["replay_requests"]
+    assert len(reqs) == 3
+    ids = [r["server_trace_id"] for r in reqs]
+    assert len(set(ids)) == 3
+
+
+def test_19j_replay_cannot_change_history(sl):
+    """19j. 复核 trace ID 不得改变历史总数。"""
+    d = json.loads((S6 / "api_replay_trace_evidence.json")
+                   .read_text(encoding="utf-8"))
+    ids = [r["server_trace_id"] for r in d["replay_requests"]]
+    assert len(set(ids)) == 3, ids
+    # 即使复核 3 条全独立，原始日志仍必须 9/8/1/null/unknown
+    assert sl["attempt_count"] == 9
+    assert sl["independent_record_count"] == 8
+    assert sl["grouped_batch_count"] == 1
+    assert sl["total_request_count"] is None
+    assert sl["total_request_count_status"] == "unknown"
+    assert d["statistics_impact"]["supports_independent_count"] is False

@@ -1,5 +1,127 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.5 G004历史检索统计全链路一致性收尾
+
+**统计口径收尾。基线 `a5329da1…`，不重采证据、不重发请求、不改数据库。**
+
+**一、唯一统计口径（已全链路统一）**
+
+| 字段 | 值 | 语义 |
+| --- | ---: | --- |
+| `attempt_count` | **9** | 原始记录对象数量，**不是** HTTP 请求总数 |
+| `independent_record_count` | **8** | 第 1–8 条，各有独立 URL 与 HTTP 状态 |
+| `grouped_batch_count` | **1** | 第 9 条，站内 API 合并批次 |
+| `total_request_count` | **null** | 无法确定 |
+| `total_request_count_status` | **unknown** | 缺乏同期原始执行证据 |
+
+**二、清理的 JSON 旧值残留**
+
+上一轮只改了顶层字段，三个说明字段仍残留 11 次旧口径：
+
+| 字段 | 旧残留 | 处理 |
+| --- | --- | --- |
+| `coverage_statement` | 「**合计 11 次独立请求**」 | 改为 9 条记录、8 条可确认独立、1 条合并批次、总数 unknown |
+| `known_limitations` | 「第 9–11 条为站内 API 探测，各自独立请求」+「**本轮无合并批次记录（grouped_batch_count=0）**」 | 改为第 9 条是合并批次，三子路径仅存于 `grouped_sub_paths` |
+| `count_semantics` | 「`independent_record_count` = `attempt_count` = `total_request_count` = **11**」 | 改为**四个独立概念**分别定义，明确不得互相冒充 |
+| `decomposition_basis` | 已正确 | 保持 |
+
+**三、历史错误结论保留并标注**
+
+新增 `history_corrections`，记录四个版本各自的旧错误结论与修正原因：
+
+| 版本 | 旧错误结论 | 修正于 |
+| --- | --- | --- |
+| `.6.0.1` | 写成「9 次独立请求」 | `.6.0.2` |
+| `.6.0.2` | 拆为 11 条独立，总数 11/determined（依据仅脚本结构） | `.6.0.4` |
+| `.6.0.3` | 保留 11/11/0/11/determined，并用复核 trace ID 佐证 | `.6.0.4` |
+| `.6.0.4` | 三个说明字段仍残留 11 次旧口径 | `.6.0.5` |
+
+> 保留历史审计轨迹，但**明确标注为旧版错误及修正原因**，不作为当前结论。
+
+**四、Markdown 报告修正**
+
+| 项 | 结果 |
+| --- | --- |
+| 主检索表 | **9 条**（原为 11 条） |
+| 第 9 条 | 标注为「**合并批次**」 |
+| 三个 API 子路径 | 移入第 9 条**批次说明表**，**不再作为第 10、11 条历史独立记录** |
+| 统计表 | **9 / 8 / 1 / null / unknown** |
+| 检索范围声明 | 与 JSON 完全一致 |
+| 复核重发 | 仅作为单独补充说明 |
+
+**五、复核证据文件修正**
+
+| 字段 | 修正后 |
+| --- | --- |
+| `purpose` | 明确为**复核重发记录**，声明「不是原始历史检索记录」，不用于支撑第 9 条为三条独立请求 |
+| `supports_independent_count` | **false** |
+| `affected_scope` | **replay_only** |
+| `forbidden_use` | **4 条**（推导历史独立数、设总数 11、设 determined、拆第 9 条为三条） |
+| `relation_to_original_log` | 新增隔离声明：复核 trace ID 不得改变 9/8/1/null/unknown |
+
+三个复核 trace ID、HTTP 状态、请求时间、脚本指纹**均保留，未重发请求**。
+
+**六、新增 10 项跨文件一致性测试**
+
+| 测试 | 校验内容 |
+| --- | --- |
+| `test_19` | JSON 顶层五项 = 9/8/1/null/unknown，且与 `statistics_current` 逐项相等、由记录动态复算 |
+| `test_19b` | `coverage_statement` 无「11 次独立请求」 |
+| `test_19c` | `known_limitations` 无「无合并批次」、无「第 9–11 条」 |
+| `test_19d` | `count_semantics` 无旧 11 次公式，四概念齐备 |
+| `test_19e` | `decomposition_basis` 无「第 9–11 条」 |
+| `test_19f` | `history_corrections` ≥3 条，字段齐备 |
+| `test_19g` | Markdown 主表恰好 9 条，第 9 条含「合并批次」，无第 10/11 条 |
+| `test_19h` | Markdown 统计表 9/8/1/null，全文无「11 次独立请求」 |
+| `test_19i` | replay `purpose`/`supports=false`/`scope=replay_only`/隔离声明 |
+| `test_19j` | 即使复核 3 条 trace 全独立，历史仍 9/8/1/null/unknown |
+
+**保留 `test_18b`、`test_18c`、`test_18d`。**
+
+**七、测试日志强化**
+
+日志新增可审计元数据：
+
+| 字段 | 说明 |
+| --- | --- |
+| `HEAD_BEFORE` / `HEAD_AFTER` | 测试前后 HEAD |
+| `SOURCE_SHA256_BEFORE` | 被测源文件 SHA256 |
+| `WORKTREE_DIFF_SHA256_BEFORE` | 工作区 porcelain 指纹 |
+| `WORKTREE_STATUS_BEFORE` / `AFTER` | 完整变更清单 |
+
+本轮测试在**提交前脏工作区**执行，日志已如实记录变更清单与源码 SHA256，
+可用于确认测试源码与最终提交文件一致。
+
+**八、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 公告披露日 | **2026-10-31** |
+| 新公式首次披露日 | **2026-10-31** |
+| 新基准实际生效日 | **2026-11-30** |
+| 旧基准结束日期 / 中间版本 | **null / unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件 / 规范化版本 | **208 / 10** |
+| 数据库 / 门禁 | **未写入 / 全部关闭** |
+
+**九、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **37** | **37 passed / 0 failed / exit 0** |
+| 相关历史（22 文件） | **575** | **575 passed / 0 failed / exit 0** |
+
+**按要求未重跑 4353 项全量测试。**
+
+**十、保护**
+
+原始 PDF / DOCX / JSON / manifest **均未修改**；
+数据库 `integrity_check=ok`、`fund_master=120`、`benchmark_composite=15`、
+`foreign_key_check` 为空；门禁**未开放**。
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.4 原始检索与复核重发证据边界修正
 
 **审计口径修正。基线 `8e5dd60e…`，不重采证据、不改数据库。**
