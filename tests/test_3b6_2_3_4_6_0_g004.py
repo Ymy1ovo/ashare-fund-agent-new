@@ -1363,26 +1363,118 @@ def test_22d_audit_sections_consistent():
     assert "存在当前有效字段残留，必须修复" not in a
 
 
-def test_22e_changelog_determined_consistent():
-    """22e. CHANGELOG 与审计报告对 determined 的性质判断一致。"""
+def _changelog_section(phase):
+    """按阶段标题精确切出 CHANGELOG 章节。
+
+    标题匹配要求阶段号后紧跟空格（避免 .8 误匹配 .8.1）；
+    章节边界由下一个 "## " 二级标题确定。
+    """
     cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    # 精确匹配：阶段号后必须是空格/分隔符，不能是 ".1" 之类
+    pat = re.compile(r"阶段" + re.escape(phase) + r"(?=[\s—\-）)]|$)")
+    hits = [m for m in pat.finditer(cl)]
+    if not hits:
+        return None
+    # 取第一个匹配（CHANGELOG 最新在前）
+    pos = hits[0].start()
+    i = cl.rfind("\n## ", 0, pos)
+    if i < 0:
+        i = 0
+    j = cl.find("\n## ", i + 3)
+    return cl[i:j] if j > i else cl[i:]
+
+
+def test_22e_changelog_determined_consistent():
+    """22e. CHANGELOG .8 章节必须完整记载 determined 四分类，且与审计报告一致。"""
+    sec = _changelog_section("3B-6.2.3.4.6.0.8")
+    assert sec is not None, "CHANGELOG 缺少 .8 章节"
     audit = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
 
-    # 取 .7 章节
-    i = cl.find("阶段3B-6.2.3.4.6.0.7")
-    j = cl.find("阶段3B-6.2.3.4.6.0.6", i)
-    assert i > 0
-    sec = cl[i:j] if j > i else cl[i:i + 9000]
+    # 1. determined 相关必载内容
+    assert "determined" in sec
+    assert "4 处" in sec or "四处" in sec or "共 **4 处**" in sec
 
-    # 两边都认定 determined 属禁止/否定语境，非当前统计结论
-    for doc, name in ((sec, "CHANGELOG.7"), (audit, "audit")):
-        assert "determined" in doc, name
-        assert ("禁止" in doc or "否定" in doc), name
-    # CHANGELOG 不得说 determined 是当前残留错误
-    assert "determined 为当前残留" not in sec
-    # 两边都保留 total_request_count=11 作历史留痕
+    # 2. 四分类数量必须逐一记载
+    assert "negation" in sec
+    assert "history" in sec
+    assert "forbidden_use" in sec
+    assert "assertion" in sec
+
+    # 3. assertion 必须明确为 0
+    import re as _re
+    m = _re.search(r"assertion\**\s*(?:为|：|=)?\s*\**\s*(\d+)\s*处",
+                   sec)
+    assert m, "CHANGELOG .8 必须写明 assertion 数量"
+    assert m.group(1) == "0", ("assertion 必须为 0", m.group(1))
+
+    # 4. 必须声明当前有效字段无结论性残留
+    assert ("无结论性旧值残留" in sec or "无结论性残留" in sec
+            or "当前有效字段" in sec)
+
+    # 5. total_request_count=11 仅作历史留痕
     assert "total_request_count=11" in sec
+    assert "历史修正留痕" in sec or "历史留痕" in sec
+
+    # 6. 不得出现肯定性 determined 结论
+    assert "determined 为当前残留" not in sec
+    assert "当前统计为 determined" not in sec
+
+    # 7. 与审计报告交叉核验
+    assert "determined" in audit
+    assert ("禁止" in audit or "否定" in audit)
     assert "total_request_count=11" in audit
+    # 审计报告同样必须记载 4 处且 assertion 为 0
+    am = _re.search(r"共 \*\*(\d+)\*\* 处 `determined`", audit)
+    if am:
+        assert am.group(1) == "4", ("审计报告 determined 应为 4 处", am.group(1))
+    assert "assertion" in audit
+    if am is None:
+        # 审计报告也可写成「共 4 处」
+        assert "共 4 处" in audit or "共 **4 处**" in audit
+
+
+def test_22g_changelog_section_boundary():
+    """22g. 章节边界必须按下一标题切分，不得误纳入其它阶段。"""
+    sec8 = _changelog_section("3B-6.2.3.4.6.0.8")
+    assert sec8 is not None
+    # .8 章节不得包含 .7 章节的标题行
+    assert "阶段3B-6.2.3.4.6.0.7" not in sec8, "章节边界错误，误纳入 .7"
+    # .8 章节必须真实存在且非空
+    assert len(sec8.strip()) > 500, len(sec8)
+    # 必须含 .8 自身的核心内容
+    assert "determined" in sec8
+    assert "断言" in sec8 or "assertion" in sec8
+
+
+def test_22h_audit_metadata_current():
+    """22h. 审计报告元数据必须反映本轮基线，不得停留旧版本。"""
+    from datetime import datetime as _dt
+    a = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+
+    # 阶段标识
+    assert "阶段3B-6.2.3.4.6.0.8" in a, "阶段标识未更新"
+    assert "阶段3B-6.2.3.4.6.0.7）" not in a.split("\n")[0], "标题仍为 .7"
+
+    # 输入 HEAD 必须是本轮基线
+    assert "`7e0b22cbc82f10dd6110ffc42651f32f66524b51`" in a, "输入 HEAD 未更新"
+    # 不得保留 .7 的旧输入 HEAD
+    assert "`d0988bbda66dc421ba1e2e17b240a00c4dd5a4e4`" not in a, \
+        "仍保留 .7 旧输入 HEAD"
+
+    # generated_at 非空且可解析
+    import re as _re
+    m = _re.search(r"\*\*生成时间\*\*：(.+)", a)
+    assert m, "缺少生成时间字段"
+    ts = m.group(1).strip()
+    assert ts, "生成时间为空"
+    parsed = _dt.fromisoformat(ts)
+    # 必须是近期时间（不得是旧时间戳）
+    assert parsed.year == 2026, parsed
+    assert parsed >= _dt(2026, 12, 8, 18, 0, 0), ("生成时间过旧", ts)
+
+    # 不得通过删除元数据字段通过
+    assert "**输入 HEAD**" in a
+    assert "**生成时间**" in a
 
 
 def test_22f_cannot_pass_by_deletion(dclf):
