@@ -1,0 +1,174 @@
+{
+ "phase": "3B-6.2.3.4.6.0.8.3",
+ "verified_at": "2026-12-08T20:09:24.921721",
+ "script": "scripts/verify_consistency.py",
+ "script_sha256": "9c0d533e1e21585948e0bc3bca8365a51f61bb5bd9b14d48f31f40b4b94e3ba6",
+ "verifier_note": "本验证**独立于 pytest**，单独读取磁盘上的两份正式日志与审计报告，逐字段精确比较。被验证的是**最终提交前的实际文件**，其 SHA256 记录在下。",
+ "files_verified": {
+  "audit_report": {
+   "path": "reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md",
+   "sha256": "e4a57f634b8c4c0649a9fd3541e481efc1abb94532d2c7b2d76319dc50be1577"
+  },
+  "log_special": {
+   "path": "reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt",
+   "sha256": "099133a492fe008367ae0abedee0d617e2132ed7e5537317bfd0967facf49d28"
+  },
+  "log_related": {
+   "path": "reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_related_output.txt",
+   "sha256": "d500d8b07279b97a5c7cced7022fd4cef41a26cb31e3b06fa2f355a574354456"
+  }
+ },
+ "git_head": "4a3b297594d3c7eace9801ae59cc2a814839be9d",
+ "git_status": "M CHANGELOG.md\n M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_related_output.txt\n M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt\n M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md\n M tests/test_3b6_2_3_4_6_0_g004.py\n?? reports/evidence/phase3B6_2_3_4_6_0/final_consistency_verification.json\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? scripts/build_section2.py\n?? scripts/make_logs.py\n?? scripts/run_phase_logs.py\n?? scripts/verify_consistency.py",
+ "checks": [
+  {
+   "field": "HEAD",
+   "scope": "special",
+   "report": "4a3b297594d3c7eace9801ae59cc2a814839be9d",
+   "log": "4a3b297594d3c7eace9801ae59cc2a814839be9d",
+   "pass": true
+  },
+  {
+   "field": "EXIT_CODE",
+   "scope": "special",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "COLLECTED",
+   "scope": "special",
+   "report": "collected 69 items",
+   "log": "collected 69 items",
+   "pass": true
+  },
+  {
+   "field": "START",
+   "scope": "special",
+   "report": "2026-12-08T20:06:12.788160",
+   "log": "2026-12-08T20:06:12.788160",
+   "pass": true
+  },
+  {
+   "field": "END",
+   "scope": "special",
+   "report": "2026-12-08T20:06:24.195938",
+   "log": "2026-12-08T20:06:24.195938",
+   "pass": true
+  },
+  {
+   "field": "passed",
+   "scope": "special",
+   "report": "69",
+   "log": "69",
+   "pass": true
+  },
+  {
+   "field": "failed",
+   "scope": "special",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "skipped",
+   "scope": "special",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "deselected",
+   "scope": "special",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "error",
+   "scope": "special",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "HEAD",
+   "scope": "related",
+   "report": "4a3b297594d3c7eace9801ae59cc2a814839be9d",
+   "log": "4a3b297594d3c7eace9801ae59cc2a814839be9d",
+   "pass": true
+  },
+  {
+   "field": "EXIT_CODE",
+   "scope": "related",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "COLLECTED",
+   "scope": "related",
+   "report": "collected 607 items",
+   "log": "collected 607 items",
+   "pass": true
+  },
+  {
+   "field": "START",
+   "scope": "related",
+   "report": "2026-12-08T20:06:24.660241",
+   "log": "2026-12-08T20:06:24.660241",
+   "pass": true
+  },
+  {
+   "field": "END",
+   "scope": "related",
+   "report": "2026-12-08T20:08:34.768550",
+   "log": "2026-12-08T20:08:34.768550",
+   "pass": true
+  },
+  {
+   "field": "passed",
+   "scope": "related",
+   "report": "607",
+   "log": "607",
+   "pass": true
+  },
+  {
+   "field": "failed",
+   "scope": "related",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "skipped",
+   "scope": "related",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "deselected",
+   "scope": "related",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  },
+  {
+   "field": "error",
+   "scope": "related",
+   "report": "0",
+   "log": "0",
+   "pass": true
+  }
+ ],
+ "total_checks": 20,
+ "passed_checks": 20,
+ "failed_checks": 0,
+ "all_pass": true,
+ "pre_commit_test_run": {
+  "command": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py -q",
+  "result": "69 passed",
+  "note": "提交前最后一次确认，本轮测试代码与最终提交一致"
+ }
+}

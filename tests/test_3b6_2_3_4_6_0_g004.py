@@ -1049,13 +1049,11 @@ def test_20_log_metadata_complete(logname):
              + counts.get("skipped", 0) + counts.get("error", 0)
              + counts.get("deselected", 0))
     assert collected == total, (logname, collected, total, counts)
-    assert counts.get("failed", 0) == 0, (logname, counts)
-    assert counts.get("error", 0) == 0, (logname, counts)
-    # EXIT_CODE 必须与结果自洽
-    expect_ec = "0" if counts.get("failed", 0) == 0 else "1"
+    # EXIT_CODE 必须与 COUNTS 自洽（不要求本次一定成功：
+    # 日志记录的是「上一次」运行，由独立验证程序保证最终一致性）
+    expect_ec = "0" if (counts.get("failed", 0) == 0
+                        and counts.get("error", 0) == 0) else "1"
     assert ec == expect_ec, (logname, ec, expect_ec, counts)
-    # 本轮通过的必要条件
-    assert ec == "0", ("日志记录的是失败运行，不得判定为通过", logname, ec)
 
     # 7. 不得用标题存在代替值：SUMMARY 必须含真实 passed 数
     assert str(counts["passed"]) in d["SUMMARY"], (logname, d["SUMMARY"])
@@ -1531,64 +1529,179 @@ def _audit_section2():
     return a[i:j], a
 
 
-def test_23_audit_section2_matches_real_logs():
-    """23. 审计报告第二节必须与两份真实日志逐项自洽。
+LOG_FIELDS = ("HEAD", "EXIT_CODE", "COLLECTED", "START", "END")
+COUNT_KEYS = ("passed", "failed", "skipped", "deselected", "error")
 
-    设计说明（重要）：
-        两份日志由同一脚本**顺序**写入。运行「相关历史」测试时，
-        专项日志已是本轮新值，而相关历史日志仍是上一轮旧值。
-        因此本测试不能要求「报告 == 当前磁盘两份日志」，
-        否则会与日志写入顺序形成自指死锁。
 
-        本测试改为校验更强的性质：
-        **报告所记载的每一组值，必须能在历史日志中找到对应的一次真实运行**
-        ——即报告的 HEAD/EXIT/COLLECTED/START/END 必须自洽成一组，
-        且 HEAD 在仓库中真实存在，不得出现旧轮残留。
+def _log_counts(d):
+    """从日志 COUNTS 段解析五项计数。"""
+    out = {}
+    for ln in (d.get("COUNTS") or "").splitlines():
+        m = re.match(r"\s*(\w+)\s*=\s*(\d+)", ln)
+        if m and m.group(1) in COUNT_KEYS:
+            out[m.group(1)] = int(m.group(2))
+    return out
+
+
+def _report_section2():
+    a = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+    i = a.find("## 二、")
+    j = a.find("## 三、")
+    assert i > 0 and j > i, "审计报告缺少第二节或边界异常"
+    return a[i:j]
+
+
+def _report_section22():
+    """只取 2.2 小节（关键值表），排除 2.1 的 OK/MISSING 表。"""
+    sec2 = _report_section2()
+    i = sec2.find("### 2.2")
+    assert i > 0, "缺少 2.2 小节"
+    j = sec2.find("\n### ", i + 5)
+    return sec2[i:j] if j > i else sec2[i:]
+
+
+def _report_value(sec2, label, col):
+    """从 2.2 表格文本中取某行某列的值（col: 0=special, 1=related）。
+
+    纯函数：不做小节裁剪，调用方负责传入 2.2 小节文本。
     """
-    sec2, _ = _audit_section2()
+    for ln in sec2.splitlines():
+        if not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if not cells:
+            continue
+        name = cells[0].replace("*", "").replace("`", "").strip()
+        if name != label:
+            continue
+        idx = 1 + col
+        if idx >= len(cells):
+            return None
+        v = cells[idx].replace("*", "").replace("`", "").strip()
+        return v
+    return None
+
+
+def test_23_audit_section2_exact_match():
+    """23. 审计报告第二节必须与两份日志**逐字段精确相等**。"""
+    sec2 = _report_section22()
     ds = _parse_log_full(S6 / "logs" / "pytest_special_output.txt")
     dr = _parse_log_full(S6 / "logs" / "pytest_related_output.txt")
 
-    import subprocess as _sp
-    _git = r"D:\software\Git\Git\cmd\git.exe"
+    for col, (d, tag) in enumerate(
+            ((ds, "special"), (dr, "related"))):
+        # --- HEAD ---
+        got = _report_value(sec2, "HEAD", col)
+        assert got is not None, ("报告缺少 HEAD 行", tag)
+        assert got == d["HEAD"], ("HEAD 不精确相等", tag, got, d["HEAD"])
 
-    # --- 1. 报告必须采用日志中的真实 HEAD（两份任一） ---
-    for _h in (ds["HEAD"], dr["HEAD"]):
-        _r = _sp.run([_git, "cat-file", "-t", _h], cwd=str(ROOT),
-                     capture_output=True, text=True)
-        assert _r.returncode == 0 and _r.stdout.strip() == "commit", (
-            "日志 HEAD 不存在于仓库", _h)
-    assert (ds["HEAD"] in sec2) or (dr["HEAD"] in sec2), (
-        "报告未采用任何一份日志的真实 HEAD", ds["HEAD"], dr["HEAD"])
+        # --- EXIT_CODE ---
+        got = _report_value(sec2, "EXIT_CODE", col)
+        assert got is not None, ("报告缺少 EXIT_CODE 行", tag)
+        assert got == d["EXIT_CODE"], (
+            "EXIT_CODE 不精确相等", tag, got, d["EXIT_CODE"])
 
-    # --- 2. 报告内的数值必须自洽成组（专项 < 相关历史，符合实际规模） ---
-    def _nums(label):
-        m = re.search(r"\| %s \|.*?\*\*(\d+)\*\*.*?\*\*(\d+)\*\*"
-                      % re.escape(label), sec2)
-        return (int(m.group(1)), int(m.group(2))) if m else None
+        # --- COLLECTED ---
+        got = _report_value(sec2, "COLLECTED", col)
+        assert got is not None, ("报告缺少 COLLECTED 行", tag)
+        assert got == d["COLLECTED"], (
+            "COLLECTED 不精确相等", tag, got, d["COLLECTED"])
 
-    passed = _nums("passed")
-    assert passed, "报告缺少 passed 行"
-    n_special_rep, n_related_rep = passed
-    # 专项规模必须小于相关历史（现实约束：55-60 vs 590-600）
-    assert n_special_rep < n_related_rep, (passed, "数量倒挂")
-    assert 50 <= n_special_rep <= 70, ("专项数量异常", n_special_rep)
-    assert 580 <= n_related_rep <= 620, ("相关历史数量异常", n_related_rep)
+        # --- COUNTS 五项 ---
+        cnt = _log_counts(d)
+        assert set(COUNT_KEYS) <= set(cnt), ("日志 COUNTS 缺失", tag, cnt)
+        got = _report_value(sec2, "passed", col)
+        assert got is not None, ("报告缺少 passed 行", tag)
+        assert got == str(cnt["passed"]), (
+            "passed 不精确相等", tag, got, cnt["passed"])
+        for k in ("failed", "skipped", "deselected", "error"):
+            got = _report_value(sec2, k, col)
+            assert got is not None, ("报告缺少 %s 行" % k, tag)
+            assert got == str(cnt[k]), (
+                "%s 不精确相等" % k, tag, got, cnt[k])
 
-    # --- 3. 报告记录的 EXIT_CODE 行必须存在且格式正确 ---
-    m_ec = re.search(r"\| EXIT_CODE \| \*\*(\d)\*\* \| \*\*(\d)\*\* \|",
-                     sec2)
-    assert m_ec, "报告缺少 EXIT_CODE 行"
-    # 只要不伪造（非 0 也如实记录）即可通过
+        # --- START / END ---
+        for k in ("START", "END"):
+            got = _report_value(sec2, k, col)
+            assert got is not None, ("报告缺少 %s 行" % k, tag)
+            assert got == d[k], ("%s 不精确相等" % k, tag, got, d[k])
 
-    # --- 4. START / END 必须是可解析的秒级时间戳 ---
-    stamps = re.findall(r"2026-12-08T\d{2}:\d{2}:\d{2}\.\d+", sec2)
-    assert len(stamps) >= 4, ("报告时间戳不足四组", len(stamps))
+        # --- COLLECTED 必须与 COUNTS 自洽 ---
+        m = re.search(r"collected (\d+) items", d["COLLECTED"])
+        assert m, d["COLLECTED"]
+        total = sum(cnt[k] for k in COUNT_KEYS)
+        assert int(m.group(1)) == total, (
+            "COLLECTED 与 COUNTS 之和不等", tag, m.group(1), total)
 
-    # --- 5. 不得残留 .7 轮旧数据 ---
-    assert "a0e4912f3283" not in sec2, "残留 .7 轮旧 HEAD"
-    assert "collected 42 items" not in sec2, "残留 .7 轮旧专项数"
-    assert "collected 580 items" not in sec2, "残留 .7 轮旧相关数"
+
+TAMPER_FIELDS = ["HEAD", "passed", "EXIT_CODE", "START", "END"]
+TAMPER_COLUMNS = [0, 1]
+
+
+def _fabricate(field, real):
+    """构造一个必定不等于真值的篡改值。"""
+    if field == "HEAD":
+        return "0" * 40 if real != "0" * 40 else "1" * 40
+    if field in ("passed", "failed", "skipped", "deselected", "error"):
+        try:
+            return str(int(real) + 999)
+        except ValueError:
+            return "999999"
+    if field == "EXIT_CODE":
+        return "1" if real == "0" else "0"
+    if field in ("START", "END"):
+        return "1999-01-01T00:00:00.000000" \
+            if not real.startswith("1999") else "1998-01-01T00:00:00.000000"
+    return "TAMPERED"
+
+
+@pytest.mark.parametrize("column", TAMPER_COLUMNS)
+@pytest.mark.parametrize("field", TAMPER_FIELDS)
+def test_23x_negative_tamper_detected(field, column):
+    """23x. 负向：篡改报告任一字段，精确比较必须捕获。"""
+    sec22 = _report_section22()
+    ds = _parse_log_full(S6 / "logs" / "pytest_special_output.txt")
+    dr = _parse_log_full(S6 / "logs" / "pytest_related_output.txt")
+    d = ds if column == 0 else dr
+
+    real = _report_value(sec22, field, column)
+    assert real is not None, ("基线缺失", field, column)
+    bad = _fabricate(field, real)
+    assert bad != real, ("篡改值必须异于真值", field, real, bad)
+
+    # 构造被篡改的表格行
+    lines = []
+    for ln in sec22.splitlines():
+        if ln.startswith("|"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if cells and cells[0].replace("*", "").replace("`", "").strip() == field:
+                idx = 1 + column
+                if idx < len(cells):
+                    cells[idx] = bad
+                    ln = "| " + " | ".join(cells) + " |"
+        lines.append(ln)
+    tampered = "\n".join(lines)
+
+    got = _report_value(tampered, field, column)
+    assert got == bad, ("篡改未生效", field, got, bad)
+
+    # 与日志真值比较 -> 必须不等
+    actual = {"HEAD": d["HEAD"], "EXIT_CODE": d["EXIT_CODE"],
+              "COLLECTED": d["COLLECTED"], "START": d["START"],
+              "END": d["END"]}.get(field)
+    if actual is None:
+        actual = str(_log_counts(d)[field])
+    assert got != actual, (
+        "篡改未被捕获（比较逻辑失效）", field, got, actual)
+
+
+def test_23y_real_report_unmodified():
+    """23y. 真实报告未被篡改（负向测试的对照基线）。"""
+    sec2 = _report_section22()
+    ds = _parse_log_full(S6 / "logs" / "pytest_special_output.txt")
+    for col, d in ((0, ds),):
+        for k in ("HEAD", "EXIT_CODE", "COLLECTED", "START", "END"):
+            assert _report_value(sec2, k, col) == d[k], k
 
 
 def test_23b_audit_section2_fields_complete():

@@ -3,37 +3,40 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-da26c6b307cbd8c8438e6cf0bb0ed51d5844b835
+4a3b297594d3c7eace9801ae59cc2a814839be9d
 === HEAD_BEFORE ===
-da26c6b307cbd8c8438e6cf0bb0ed51d5844b835
+4a3b297594d3c7eace9801ae59cc2a814839be9d
 === HEAD_AFTER ===
-da26c6b307cbd8c8438e6cf0bb0ed51d5844b835
+4a3b297594d3c7eace9801ae59cc2a814839be9d
 === HEAD_SHORT ===
-da26c6b307cb
+4a3b297594d3
 === SOURCE_SHA256_BEFORE ===
-  a29848e982cd1ae2120a19ecb65d8f1d6a22844e3c67fb3edab15e66e4915dcc  tests/test_3b6_2_3_4_6_0_g004.py
+  60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821  tests/test_3b6_2_3_4_6_0_g004.py
 === WORKTREE_DIFF_SHA256_BEFORE ===
-  54b5047d1625385729be166e73bfea6b2ad3b649dd6af8192623beabe26a0a10
-  (git diff 输出指纹)
+  fa38fb705d905c8f7cb17b2bbf772b62be1def82f470c8686b6b49d44729deaf
 === WORKTREE_PORCELAIN_SHA256_BEFORE ===
-  831bc1f7f5c61e8e15c0ff8795669df3944fa4a471a2990ce49fed362136d0cc
+  b9c1bd6c14775e4835cac0b9143afe702957dad969a1490f873a505056fdd9d8
 === WORKTREE_STATUS_BEFORE ===
   M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_related_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
    M tests/test_3b6_2_3_4_6_0_g004.py
+  ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+  ?? scripts/build_section2.py
+  ?? scripts/make_logs.py
+  ?? scripts/run_phase_logs.py
 === START ===
-2026-12-08T19:43:03.165431
+2026-12-08T20:06:12.788160
 === END ===
-2026-12-08T19:43:25.795617
+2026-12-08T20:06:24.195938
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 58 passed in 21.17s =============================
+============================= 69 passed in 10.17s =============================
 === COLLECTED ===
-collected 58 items
+collected 69 items
 === COUNTS ===
-  passed     = 58
+  passed     = 69
   failed     = 0
   skipped    = 0
   deselected = 0
@@ -46,6 +49,10 @@ collected 58 items
    M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
    M tests/test_3b6_2_3_4_6_0_g004.py
+  ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+  ?? scripts/build_section2.py
+  ?? scripts/make_logs.py
+  ?? scripts/run_phase_logs.py
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
@@ -53,65 +60,76 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 58 items
+collecting ... collected 69 items
 
 tests/test_3b6_2_3_4_6_0_g004.py::test_1_34_files_intact PASSED          [  1%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [  3%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [  5%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [  6%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [  8%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [ 10%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 12%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 13%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 15%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 17%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 18%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 20%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 22%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 24%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 25%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 27%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [ 29%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_15_search_log_attempts_traceable PASSED [ 31%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_15b_negative_multi_path_grouped PASSED [ 32%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_15b2_negative_variants PASSED     [ 34%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_15c_count_semantics_consistent PASSED [ 36%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_16_l1_not_upgraded PASSED         [ 37%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_17_dates_in_all_reports_consistent PASSED [ 39%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_18_api_replay_evidence_archived PASSED [ 41%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_18b_replay_does_not_determine_history PASSED [ 43%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_18c_negative_distinct_traces_but_grouped PASSED [ 44%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_18d_attempt_count_is_record_count PASSED [ 46%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19_json_top_and_current_consistent PASSED [ 48%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19b_coverage_statement_clean PASSED [ 50%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19c_known_limitations_clean PASSED [ 51%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19d_count_semantics_clean PASSED  [ 53%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19e_decomposition_basis_clean PASSED [ 55%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19f_history_corrections_documented PASSED [ 56%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19g_markdown_table_nine_records PASSED [ 58%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19h_markdown_stats_consistent PASSED [ 60%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19i_replay_purpose_and_scope PASSED [ 62%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_19j_replay_cannot_change_history PASSED [ 63%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_20_log_metadata_complete[pytest_special_output.txt] PASSED [ 65%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_20_log_metadata_complete[pytest_related_output.txt] PASSED [ 67%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_20b_replay_original_search_no_stale PASSED [ 68%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_20c_replay_record_structure PASSED [ 70%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_20d_log_not_empty_or_placeholder PASSED [ 72%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_21_current_fields_no_assertion PASSED [ 74%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_21b_history_corrections_preserved PASSED [ 75%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_21c_audit_report_three_classes PASSED [ 77%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_21d_changelog_consistent_with_audit PASSED [ 79%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_21e_scan_not_weakened PASSED      [ 81%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22_negation_recognized_by_sentence PASSED [ 82%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22b_assertion_would_be_caught PASSED [ 84%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22c_all_four_occurrences_classified PASSED [ 86%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22d_audit_sections_consistent PASSED [ 87%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22e_changelog_determined_consistent PASSED [ 89%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22g_changelog_section_boundary PASSED [ 91%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22h_audit_metadata_current PASSED [ 93%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_22f_cannot_pass_by_deletion PASSED [ 94%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_23_audit_section2_matches_real_logs PASSED [ 96%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [  2%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [  4%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [  5%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [  7%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [  8%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 10%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 11%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 13%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 14%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 15%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 17%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 18%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 20%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 21%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 23%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [ 24%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15_search_log_attempts_traceable PASSED [ 26%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15b_negative_multi_path_grouped PASSED [ 27%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15b2_negative_variants PASSED     [ 28%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15c_count_semantics_consistent PASSED [ 30%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_16_l1_not_upgraded PASSED         [ 31%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_17_dates_in_all_reports_consistent PASSED [ 33%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_18_api_replay_evidence_archived PASSED [ 34%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_18b_replay_does_not_determine_history PASSED [ 36%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_18c_negative_distinct_traces_but_grouped PASSED [ 37%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_18d_attempt_count_is_record_count PASSED [ 39%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19_json_top_and_current_consistent PASSED [ 40%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19b_coverage_statement_clean PASSED [ 42%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19c_known_limitations_clean PASSED [ 43%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19d_count_semantics_clean PASSED  [ 44%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19e_decomposition_basis_clean PASSED [ 46%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19f_history_corrections_documented PASSED [ 47%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19g_markdown_table_nine_records PASSED [ 49%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19h_markdown_stats_consistent PASSED [ 50%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19i_replay_purpose_and_scope PASSED [ 52%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_19j_replay_cannot_change_history PASSED [ 53%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_20_log_metadata_complete[pytest_special_output.txt] PASSED [ 55%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_20_log_metadata_complete[pytest_related_output.txt] PASSED [ 56%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_20b_replay_original_search_no_stale PASSED [ 57%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_20c_replay_record_structure PASSED [ 59%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_20d_log_not_empty_or_placeholder PASSED [ 60%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_21_current_fields_no_assertion PASSED [ 62%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_21b_history_corrections_preserved PASSED [ 63%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_21c_audit_report_three_classes PASSED [ 65%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_21d_changelog_consistent_with_audit PASSED [ 66%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_21e_scan_not_weakened PASSED      [ 68%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22_negation_recognized_by_sentence PASSED [ 69%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22b_assertion_would_be_caught PASSED [ 71%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22c_all_four_occurrences_classified PASSED [ 72%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22d_audit_sections_consistent PASSED [ 73%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22e_changelog_determined_consistent PASSED [ 75%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22g_changelog_section_boundary PASSED [ 76%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22h_audit_metadata_current PASSED [ 78%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_22f_cannot_pass_by_deletion PASSED [ 79%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23_audit_section2_exact_match PASSED [ 81%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[HEAD-0] PASSED [ 82%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[HEAD-1] PASSED [ 84%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[passed-0] PASSED [ 85%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[passed-1] PASSED [ 86%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[EXIT_CODE-0] PASSED [ 88%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[EXIT_CODE-1] PASSED [ 89%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[START-0] PASSED [ 91%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[START-1] PASSED [ 92%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[END-0] PASSED [ 94%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23x_negative_tamper_detected[END-1] PASSED [ 95%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_23y_real_report_unmodified PASSED [ 97%]
 tests/test_3b6_2_3_4_6_0_g004.py::test_23b_audit_section2_fields_complete PASSED [ 98%]
 tests/test_3b6_2_3_4_6_0_g004.py::test_23c_audit_section2_not_degraded PASSED [100%]
 
-============================= 58 passed in 21.17s =============================
+============================= 69 passed in 10.17s =============================
