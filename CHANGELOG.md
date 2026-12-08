@@ -1,5 +1,109 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.3 G004 检索日志拆分依据归档与统计说明修正
+
+**审计证据修复。基线 `88b58422…`，不重采证据、不改数据库。**
+
+**一、过期统计说明已修正**
+
+`official_source_search_log.json` 的 `attempt_count_note` 原写着
+「上一版 6 条合并记录拆分为 9 条独立请求」——与当前 11 条不符。
+
+**已改为**：「请求总数由 attempts 数组长度动态统计（当前 **11** 条）。
+每条 attempt 对应一次实际请求，`record_kind` 均为 independent。
+本阶段已将上一版合并的 3 个 API 子路径拆为独立记录，条数由 9 增至 **11**。」
+
+同时新增 `statistics_current` 对象，把 11 / 11 / 0 / 11 / determined
+五项统计与推导规则固化下来，说明「若出现 grouped 记录，
+`total_request_count` 必须降级为 null + unknown」。
+
+**二、三个 API 请求的独立执行依据已归档**
+
+新增 `api_replay_trace_evidence.json`，包含：
+
+| 项 | 内容 |
+| --- | --- |
+| 原始脚本 | `D:/ymy/Temp/fuguo_api.py`，SHA256 `e55141e3…`，可复算 |
+| 复跑时间 | 本轮实际执行时间 |
+| 三条请求 | 各自完整 URL、POST 方法、HTTP 200 |
+| **trace ID** | **三个互不相同**（…9491543 / …9491555 / …9491567） |
+| 响应 | 均为 `it_dept_hint`，各 39 字节 |
+| 来源标注 | **`request_origin = replay_verification`** |
+
+**关键纪律**：`timeline_discipline` 明确写明——
+本文件记录的是**复核重发**，**不是原始历史请求记录**。
+原始请求的 trace ID 未在首次执行时留存，
+故此处仅能以复跑结果佐证「同一脚本会发出三次独立请求」这一事实，
+**不用复跑冒充原始记录**。
+
+**敏感信息**：`cookies` / `tokens` / `credentials` 均为 null，
+无任何凭据归档。
+
+**三、负向测试改为验证真实分类逻辑**
+
+原来 `test_15b` 是在测试里手工拼字符串匹配，没有验证实际使用的分类逻辑。
+
+**新增可复用纯函数模块** `scripts/search_log_classify.py`：
+
+| 函数 | 作用 |
+| --- | --- |
+| `paths_in(text)` | 返回文本命中的 API 子路径集合 |
+| `classify_record(rec)` | 判定单条记录为 independent / grouped / invalid |
+| `classify_all(attempts)` | 对整份日志分类并动态统计 |
+
+**判定规则**（6 条）：URL 非法 → invalid；显式标 grouped → grouped；
+URL 含多个子路径 → grouped；note/query 暗含本条以外子路径 → grouped；
+否则 independent。
+
+**测试改造**：
+- `test_15` 用同一分类器逐条校验真实 11 条记录；
+- `test_15b` 用同一分类器识别多子路径记录为 **grouped**，
+  断言 `counts_as_independent is False`，检查**分类结果**而非字符串集合；
+- **新增 `test_15b2`** 覆盖 4 种变体：URL 含双路径、显式 grouped、
+  URL 含「等」字样（→ invalid）、干净记录（→ independent 防误杀）。
+
+**四、统计由代码动态计算**
+
+`total_request_count` 不再硬编码：
+分类器返回 `determined` 时等于独立记录数；
+出现任何 grouped 或 invalid 时自动降级为 `null` + `unknown`。
+
+当前：**11 / 11 / 0 / 11 / determined**，且有 `api_replay_trace_evidence.json`
+的 trace ID 唯一性作为独立支撑。
+
+**五、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 公告披露日 | **2026-10-31** |
+| 新公式首次披露日 | **2026-10-31** |
+| 新基准实际生效日 | **2026-11-30** |
+| 旧基准结束日期 | **null** |
+| 中间版本 | **unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件 / 规范化版本 | **208 / 10** |
+| 数据库 / 门禁 | **未写入 / 全部关闭** |
+
+**六、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **25** | **25 passed / 0 failed / exit 0** |
+| 相关历史（8 文件） | **173** | **173 passed / 0 failed / exit 0** |
+
+**按本轮要求未重跑 4353 项全量测试。**
+
+**七、保护**
+
+| 项 | 结果 |
+| --- | --- |
+| 原始 PDF / DOCX / JSON / manifest | **均未修改** |
+| 数据库 | **未写入** |
+| 门禁 | **未开放** |
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.2 G004 官网检索日志实际请求数与独立记录口径修正
 
 **窄范围审计修复。基线 `b20e326b…`，不改证据结论、不改数据库。**

@@ -1,0 +1,77 @@
+{
+ "phase": "3B-6.2.3.4.6.0.3",
+ "input_head": "88b58422fed97519aeeb29505799a08d79232acc",
+ "generated_at": "2026-12-08T14:55:27.343400",
+ "purpose": "归档三个站内 API 请求的独立执行依据，用于支撑检索日志中第 9–11 条为三次独立请求。",
+ "original_script": {
+  "path": "D:/ymy/Temp/fuguo_api.py",
+  "sha256": "e55141e34845153193c824046bf292cb56161043c7af0116839643d773d0c8f4",
+  "bytes": 726,
+  "verifiable": true,
+  "note": "脚本文件仍存在于本地临时目录 D:/ymy/Temp/fuguo_api.py，SHA256 可复算。脚本内容为对三个候选逐个 requests.post。（MSYS 环境下的等价路径为 /d/ymy/Temp/fuguo_api.py）",
+  "path_posix": "/d/ymy/Temp/fuguo_api.py"
+ },
+ "timeline_discipline": {
+  "original_search_at": "2026-12-08（首次检索，原始记录已写入日志 attempts 9–11）",
+  "replay_at": "2026-12-08T14:55:27.343400",
+  "distinction": "**原始检索**与**复核重发**是两次不同时间的请求。本文件记录的是 **replay_verification**（复核重发），**不是**原始历史请求记录。原始请求的 trace ID 未在首次执行时留存，故此处仅能以复核重发的 trace ID 佐证「同一脚本会发出三次独立请求」这一事实。"
+ },
+ "replay_requests": [
+  {
+   "name": "站内 API — 基金搜索",
+   "url": "https://www.fullgoal.com.cn/ws/fund/search",
+   "http_method": "POST",
+   "http_status": 200,
+   "server_trace_id": "7707828303279491543",
+   "response_bytes": 39,
+   "response_kind": "it_dept_hint",
+   "response_preview": "7707828303279491543请联系IT部门。",
+   "requested_at": "2026-12-08T14:55:27.154297",
+   "request_origin": "replay_verification"
+  },
+  {
+   "name": "站内 API — 基金列表",
+   "url": "https://www.fullgoal.com.cn/ws/fund/list?pageNo=1&pageSize=10",
+   "http_method": "POST",
+   "http_status": 200,
+   "server_trace_id": "7707828303279491555",
+   "response_bytes": 39,
+   "response_kind": "it_dept_hint",
+   "response_preview": "7707828303279491555请联系IT部门。",
+   "requested_at": "2026-12-08T14:55:27.237429",
+   "request_origin": "replay_verification"
+  },
+  {
+   "name": "站内 API — 公告列表",
+   "url": "https://www.fullgoal.com.cn/ws/notice/list?pageNo=1&pageSize=10",
+   "http_method": "POST",
+   "http_status": 200,
+   "server_trace_id": "7707828303279491567",
+   "response_bytes": 39,
+   "response_kind": "it_dept_hint",
+   "response_preview": "7707828303279491567请联系IT部门。",
+   "requested_at": "2026-12-08T14:55:27.292911",
+   "request_origin": "replay_verification"
+  }
+ ],
+ "distinctness": {
+  "trace_ids": [
+   "7707828303279491543",
+   "7707828303279491555",
+   "7707828303279491567"
+  ],
+  "distinct_count": 3,
+  "all_distinct": true,
+  "conclusion": "三次复核请求返回三个**不同**的 trace ID，证明服务端将其视为三次独立请求，而非单次请求被重复描述。"
+ },
+ "statistics_impact": {
+  "supports_independent_count": true,
+  "note": "若 distinct 为 true，则检索日志的 independent_record_count=11 / grouped_batch_count=0 / total_request_count=11(determined) 有独立依据支撑。若为 false，必须降级为 unknown 且不得保留 11/determined。"
+ },
+ "sensitive_data_excluded": {
+  "cookies": null,
+  "tokens": null,
+  "credentials": null,
+  "note": "未归档任何 Cookie、Token、账号或密码。"
+ }
+}

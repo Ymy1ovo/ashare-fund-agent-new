@@ -402,62 +402,60 @@ def test_14c_not_keyword_only(ev):
 API_PATH_MARKERS = ("/ws/fund/search", "/ws/fund/list", "/ws/notice/list")
 
 
-def _paths_in(s_text):
-    """返回文本中命中的 API 子路径集合（按完整路径精确匹配）。"""
-    if not s_text:
-        return set()
-    return {m for m in API_PATH_MARKERS if m in s_text}
+@pytest.fixture(scope="module")
+def clf():
+    """加载可复用分类器（与被测逻辑同一份实现）。"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "search_log_classify", ROOT / "scripts" / "search_log_classify.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def test_15_search_log_attempts_traceable(sl):
-    """15. 每条独立记录只对应一个实际 URL，不得暗含多个子路径。"""
+def test_15_search_log_attempts_traceable(sl, clf):
+    """15. 用统一分类器逐条校验，独立记录只能对应一个实际 URL。"""
     atts = sl["attempts"]
+    assert atts, "日志不得为空"
 
-    # --- 1. 每条独立记录只能有一个 URL，且不得在文本里暗含其他子路径 ---
-    for a in atts:
-        assert a["url"].startswith("https://"), a["url"]
-        assert " " not in a["url"], a["url"]
-        assert "等" not in a["url"], a["url"]
-        # note/query 中不得出现本条以外的 API 子路径
-        own = _paths_in(a["url"])
-        other_in_note = _paths_in(a["note"]) - own
-        other_in_query = _paths_in(a["query"]) - own
-        assert not other_in_note, ("note 暗含其他子路径", a["seq"],
-                                   sorted(other_in_note))
-        assert not other_in_query, ("query 暗含其他子路径", a["seq"],
-                                    sorted(other_in_query))
-        # 独立记录的 record_kind 必须为 independent
-        assert a.get("record_kind") == "independent", a["seq"]
+    # --- 1. 逐条走同一套分类逻辑 ---
+    result = clf.classify_all(atts)
+    assert result["attempt_count"] == len(atts)
+    for a, r in zip(atts, result["results"]):
+        assert r["record_kind"] == "independent", (
+            a["seq"], r["record_kind"], r["reason"])
+        assert r["counts_as_independent"] is True, a["seq"]
+        assert not r["extra_paths"], (a["seq"], r["extra_paths"])
+        # 独立记录最多命中 1 个 API 子路径
+        assert len(r["own_paths"]) <= 1, (a["seq"], r["own_paths"])
 
-    # --- 2. URL 不得重复；seq 必须连续 ---
+    # --- 2. URL 唯一、seq 连续 ---
     urls = [a["url"] for a in atts]
     assert len(set(urls)) == len(urls), "URL 不得重复"
     assert [a["seq"] for a in atts] == list(range(1, len(atts) + 1))
 
-    # --- 3. grouped 记录必须显式标记且不计入独立请求数 ---
+    # --- 3. 统计必须由分类器动态得出，不得硬编码 ---
     grouped = [a for a in atts if a.get("record_kind") == "grouped"]
-    independent = [a for a in atts
-                   if a.get("record_kind") == "independent"]
-    assert sl["grouped_batch_count"] == len(grouped), (
-        sl["grouped_batch_count"], len(grouped))
-    assert sl["independent_record_count"] == len(independent)
+    assert sl["grouped_batch_count"] == result["grouped_batch_count"]
+    assert sl["grouped_batch_count"] == len(grouped)
+    assert sl["independent_record_count"] == \
+        result["independent_record_count"]
 
-    # --- 4. 独立请求数由独立记录动态计算 ---
-    assert sl["independent_record_count"] == len(independent)
-
-    # --- 5. 实际请求总数必须与 JSON 口径自洽 ---
-    if sl["grouped_batch_count"] == 0 and not grouped:
-        # 全部为独立记录 -> 总数可确定且等于独立记录数
+    # --- 4. 实际请求总数不得用独立记录数冒充 ---
+    if result["grouped_batch_count"] == 0 and \
+            result["invalid_record_count"] == 0:
+        assert result["total_request_count_status"] == "determined"
+        assert result["total_request_count"] == \
+            result["independent_record_count"]
         assert sl["total_request_count_status"] == "determined"
-        assert sl["total_request_count"] == len(independent)
-        assert sl["total_request_count"] == len(atts)
+        assert sl["total_request_count"] == result["total_request_count"]
     else:
-        # 有合并批次 -> 总数不得用独立记录数冒充
-        assert sl["total_request_count_status"] in ("unknown", "determined")
-        if sl["total_request_count_status"] == "unknown":
-            assert sl["total_request_count"] is None
+        assert result["total_request_count"] is None
+        assert result["total_request_count_status"] == "unknown"
+        assert sl["total_request_count"] is None
+        assert sl["total_request_count_status"] == "unknown"
 
-    # --- 6. 每条必填字段齐备且类型正确 ---
+    # --- 5. 必填字段齐备且类型正确 ---
     for a in atts:
         for k in ("seq", "query", "url", "page_title", "org",
                   "http_status", "page_exists", "page_opens", "is_161005",
@@ -470,30 +468,43 @@ def test_15_search_log_attempts_traceable(sl):
         assert a["note"], a["seq"]
         assert a["http_status"] in (200, 403, 404, 500), a["seq"]
 
-    # --- 7. 报告数字必须与 JSON 完全一致 ---
+    # --- 6. 报告数字必须与 JSON 一致 ---
     rep = (S6 / "official_source_search_report.md").read_text(encoding="utf-8")
     assert "%d 次独立请求" % sl["independent_record_count"] in rep
-    assert "| 独立请求记录数 `independent_record_count` | **%d** |" % \
-        sl["independent_record_count"] in rep
-    assert "| 合并批次数 `grouped_batch_count` | **%d** |" % \
-        sl["grouped_batch_count"] in rep
-    assert "| **实际请求总数** `total_request_count` | **%d（已确定）** |" % \
-        sl["total_request_count"] in rep
-    # 不得再出现旧的 9 次说法
+    for label, val in (
+        ("`independent_record_count`", sl["independent_record_count"]),
+        ("`grouped_batch_count`", sl["grouped_batch_count"]),
+        ("`total_request_count`", sl["total_request_count"]),
+    ):
+        m = re.search(r"\|\s*\**%s\**\s*\|\s*\**(\d+)\**\s*\|"
+                      % re.escape(label), rep)
+        assert m, ("报告缺少该统计行", label)
+        assert int(m.group(1)) == val, (label, m.group(1), val)
+    # 不得残留旧统计口径
     assert "9 次独立请求" not in rep
     assert "9 次请求" not in rep
 
-    # --- 8. 必须存在真实 404 与真实 200 ---
+    # --- 7. 必须有真实 404 与真实 200 ---
     assert any(a["http_status"] == 404 for a in atts)
     assert any(a["http_status"] == 200 and a["page_opens"] for a in atts)
 
-    # --- 9. 拆分依据与已知限制必须声明 ---
-    assert sl.get("decomposition_basis"), "必须说明拆分依据"
+    # --- 8. 说明字段必须与当前统计一致，不得残留旧 9 条说法 ---
+    note = sl.get("attempt_count_note") or ""
+    assert str(len(atts)) in note, note
+    assert "9 条独立请求" not in note, note
+    assert "拆分为 9 条" not in note, note
+    assert sl.get("decomposition_basis")
     assert sl.get("known_limitations")
+    st = sl.get("statistics_current") or {}
+    assert st["attempt_count"] == len(atts)
+    assert st["independent_record_count"] == sl["independent_record_count"]
+    assert st["grouped_batch_count"] == sl["grouped_batch_count"]
+    assert st["total_request_count_status"] == \
+        sl["total_request_count_status"]
 
 
-def test_15b_negative_multi_path_record_detected():
-    """15b. 负向测试：单条记录含多个 API 子路径必须被识别为 grouped。"""
+def test_15b_negative_multi_path_grouped(clf):
+    """15b. 同一分类器必须把多子路径记录判为 grouped。"""
     bad = {
         "seq": 99,
         "url": "https://www.fullgoal.com.cn/ws/fund/search",
@@ -502,37 +513,63 @@ def test_15b_negative_multi_path_record_detected():
                  "/ws/notice/list 亦返回同类提示串"),
         "record_kind": "independent",
     }
-    own = _paths_in(bad["url"])
-    other = _paths_in(bad["note"]) - own
-    # 本检测必须识别出 note 里还有 2 个其他子路径
-    assert own == {"/ws/fund/search"}, own
-    assert len(other) == 2, sorted(other)
-    assert other == {"/ws/fund/list", "/ws/notice/list"}, sorted(other)
-    assert other, "含多子路径的记录不得被判为独立记录"
-
-    # 反向验证：真实日志中不存在这种记录
-    sl = json.loads((S6 / "official_source_search_log.json")
-                    .read_text(encoding="utf-8"))
-    for a in sl["attempts"]:
-        o = _paths_in(a["url"])
-        assert not (_paths_in(a["note"]) - o), a["seq"]
+    r = clf.classify_record(bad)
+    # 分类结果必须是 grouped，且不得计入独立请求数
+    assert r["record_kind"] == "grouped", r
+    assert r["counts_as_independent"] is False
+    assert set(r["extra_paths"]) == {"/ws/fund/list", "/ws/notice/list"}
+    assert len(r["own_paths"]) == 1
 
 
-def test_15c_count_semantics_consistent(sl):
-    """15c. 条数口径三元一致，不得用独立记录数冒充总数。"""
+def test_15b2_negative_variants(clf):
+    """15b2. 其它 grouped/invalid 变体也必须被识别。"""
+    # URL 本身含两个子路径
+    r1 = clf.classify_record({
+        "url": "https://www.fullgoal.com.cn/ws/fund/search,/ws/fund/list",
+        "note": "", "query": "API", "record_kind": "independent"})
+    assert r1["record_kind"] in ("grouped", "invalid")
+    assert r1["counts_as_independent"] is False
+
+    # 显式标记 grouped
+    r2 = clf.classify_record({
+        "url": "https://www.fullgoal.com.cn/ws/fund/search",
+        "note": "批次", "query": "API", "record_kind": "grouped"})
+    assert r2["record_kind"] == "grouped"
+    assert r2["counts_as_independent"] is False
+
+    # URL 含「等」字样
+    r3 = clf.classify_record({
+        "url": "https://www.fullgoal.com.cn/ws/fund/search 等3个路径",
+        "note": "", "query": "API", "record_kind": "independent"})
+    assert r3["record_kind"] == "invalid"
+    assert r3["counts_as_independent"] is False
+
+    # 干净记录必须判 independent（防误杀）
+    r4 = clf.classify_record({
+        "url": "https://www.fullgoal.com.cn/ws/fund/search",
+        "note": "POST 返回提示串", "query": "站内 API",
+        "record_kind": "independent"})
+    assert r4["record_kind"] == "independent"
+    assert r4["counts_as_independent"] is True
+
+
+def test_15c_count_semantics_consistent(sl, clf):
+    """15c. 条数口径由分类器动态计算，三元自洽。"""
+    r = clf.classify_all(sl["attempts"])
     assert sl["attempt_count"] == len(sl["attempts"])
-    assert sl["independent_record_count"] == len(
-        [a for a in sl["attempts"] if a.get("record_kind") == "independent"])
-    assert sl["grouped_batch_count"] == len(
-        [a for a in sl["attempts"] if a.get("record_kind") == "grouped"])
     assert sl["attempt_count"] == (
-        sl["independent_record_count"] + sl["grouped_batch_count"])
+        r["independent_record_count"] + r["grouped_batch_count"]
+        + r["invalid_record_count"])
+    assert sl["independent_record_count"] == r["independent_record_count"]
     assert sl.get("count_semantics")
     # API 三条必须各自独立存在
     api = [a for a in sl["attempts"] if "/ws/" in a["url"]]
     assert len(api) == 3, [a["url"] for a in api]
     for marker in API_PATH_MARKERS:
         assert any(marker in a["url"] for a in api), marker
+    # 每条 API 记录各自只含一个子路径
+    for a in api:
+        assert len(clf.paths_in(a["url"])) == 1, a["url"]
 
 
 def test_16_l1_not_upgraded(sl, ev):
@@ -574,3 +611,77 @@ def test_17_dates_in_all_reports_consistent(ev):
     for txt, name in ((audit, "audit"), (tl, "timeline"), (gap, "gap")):
         assert "2026-10-31" in txt, name
         assert "2026-11-30" in txt, name
+
+
+# ---------------------------------------------------------------- 18 API 证据归档
+def test_18_api_replay_evidence_archived():
+    """18. 三个 API 请求的独立执行依据必须可核验归档。"""
+    p = S6 / "api_replay_trace_evidence.json"
+    assert p.exists(), "必须归档 API 复跑证据"
+    d = json.loads(p.read_text(encoding="utf-8"))
+
+    # 脚本路径与 SHA 必须可复算
+    scr = d["original_script"]
+    sp = Path(scr["path"])
+    assert sp.exists(), scr["path"]
+    assert hashlib.sha256(sp.read_bytes()).hexdigest() == scr["sha256"]
+    assert scr["verifiable"] is True
+
+    # 三条请求必须各有完整字段
+    reqs = d["replay_requests"]
+    assert len(reqs) == 3, len(reqs)
+    for r in reqs:
+        assert r["url"].startswith("https://www.fullgoal.com.cn/ws/")
+        assert r["http_method"] == "POST"
+        assert r["http_status"] == 200
+        assert r["response_bytes"] > 0
+        assert r["response_kind"] == "it_dept_hint"
+        assert r["requested_at"]
+        assert r["request_origin"] == "replay_verification"
+
+    # trace ID 必须三个互不相同（证明独立请求）
+    ids = [r["server_trace_id"] for r in reqs]
+    assert all(ids), ids
+    assert len(set(ids)) == 3, ids
+    assert d["distinctness"]["all_distinct"] is True
+    assert d["distinctness"]["distinct_count"] == 3
+
+    # 必须明确区分原始检索与复核重发，不得混淆
+    tl = d["timeline_discipline"]
+    assert "replay_verification" in tl["distinction"]
+    assert "不是**原始历史请求记录" in tl["distinction"] or \
+        "不是" in tl["distinction"]
+
+    # 不得归档敏感信息
+    sd = d["sensitive_data_excluded"]
+    assert sd["cookies"] is None
+    assert sd["tokens"] is None
+    assert sd["credentials"] is None
+    # 只允许在"说明未归档"的文字里出现这些词，不得有实际值
+    for k in ("cookies", "tokens", "credentials"):
+        assert sd[k] is None, k
+    # 逐条请求不得含任何凭据字段
+    for r in reqs:
+        for k in ("cookie", "cookies", "authorization", "token",
+                  "access_token", "password"):
+            assert k not in r, (r["url"], k)
+    # 不得出现典型凭据赋值形态
+    blob = p.read_text(encoding="utf-8")
+    for pat in ("Cookie:", "Authorization:", "password=", "Bearer "):
+        assert pat not in blob, pat
+
+
+def test_18b_evidence_supports_count():
+    """18b. 归档证据必须与日志条数口径自洽。"""
+    d = json.loads((S6 / "api_replay_trace_evidence.json")
+                   .read_text(encoding="utf-8"))
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    # 证据支持独立计数 -> 日志才可保留 determined
+    if d["distinctness"]["all_distinct"]:
+        assert sl["total_request_count_status"] == "determined"
+        assert sl["total_request_count"] == sl["independent_record_count"]
+    else:
+        assert sl["total_request_count_status"] == "unknown"
+        assert sl["total_request_count"] is None
+    assert d["statistics_impact"]["supports_independent_count"] is True
