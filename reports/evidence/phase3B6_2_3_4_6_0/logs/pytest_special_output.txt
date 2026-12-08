@@ -3,21 +3,21 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-ba7281273b0f93cae9872922a588de97052b8587
+2cebc3a681508796f8cdf748d216448542e1cd9d
 === HEAD_SHORT ===
-ba7281273b0f
+2cebc3a68150
 === START ===
-2026-12-08T10:21:28.042915
+2026-12-08T11:10:21.028694
 === END ===
-2026-12-08T10:21:42.299613
+2026-12-08T11:10:32.849413
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 17 passed in 12.61s =============================
+============================= 20 passed in 10.46s =============================
 === COLLECTED ===
-collected 17 items
+collected 20 items
 === COUNTS ===
-  passed  = 17
+  passed  = 20
   failed  = 0
   skipped = 0
   warning = 0
@@ -31,24 +31,27 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 17 items
+collecting ... collected 20 items
 
 tests/test_3b6_2_3_4_6_0_g004.py::test_1_34_files_intact PASSED          [  5%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [ 11%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [ 17%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [ 23%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [ 29%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [ 35%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 41%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 47%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 52%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 58%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 64%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 70%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 76%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 82%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 88%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 94%]
-tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [100%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [ 10%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [ 15%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [ 20%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [ 25%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [ 30%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 35%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 40%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 45%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 50%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 55%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 60%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 65%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 70%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 75%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 80%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [ 85%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_15_search_log_attempts_traceable PASSED [ 90%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_16_l1_not_upgraded PASSED         [ 95%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_17_dates_in_all_reports_consistent PASSED [100%]
 
-============================= 17 passed in 12.61s =============================
+============================= 20 passed in 10.46s =============================

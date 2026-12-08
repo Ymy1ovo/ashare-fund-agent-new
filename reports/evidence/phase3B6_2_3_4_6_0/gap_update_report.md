@@ -1,6 +1,6 @@
 # G004 缺口更新报告（阶段3B-6.2.3.4.6.0）
 
-**输入 HEAD**：`ba7281273b0f93cae9872922a588de97052b8587`
+**输入 HEAD**：`2cebc3a681508796f8cdf748d216448542e1cd9d`
 **生成时间**：2026-12-08T10:02:45.607175
 
 ---
@@ -56,3 +56,15 @@ G004 的完整目标是「建立 161005 无重叠、无空档的完整基准时�
 | 官方文件总数 | **208（不变，未新增文件）** |
 | 规范化版本数 | **10（不变）** |
 
+## 六、日期字段修正（阶段3B-6.2.3.4.6.0.1）
+
+| 字段 | 上一版 | 本版 | 来源 |
+| --- | --- | --- | --- |
+| `announcement_disclosed_date` | ~~2026-11-30~~ | **2026-10-31** | cninfo.announcementTime |
+| `new_formula_first_appearance` | ~~2026-11-30~~ | **2026-10-31** | 公告披露日 |
+| `benchmark_change_effective_date` | 2026-11-30 | **2026-11-30（不变）** | 公告 p1 / p6 |
+| `document_publish_date` | null | **null（不变）** | manifest 未记录 |
+| `contract_revision_date` | null | **null（不变）** | 公告未单列 |
+| `old_version_end_date` | null | **null（不变）** | 原文未表述 |
+
+> **G004 结论不变**：P1 / unresolved，生效日期 2026-11-30。

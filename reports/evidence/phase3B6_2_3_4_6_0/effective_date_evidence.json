@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.6.0",
- "input_head": "ba7281273b0f93cae9872922a588de97052b8587",
- "generated_at": "2026-12-08T10:02:28.153281",
+ "phase": "3B-6.2.3.4.6.0.1",
+ "input_head": "2cebc3a681508796f8cdf748d216448542e1cd9d",
+ "generated_at": "2026-12-08T11:03:40.547178",
  "fund_code": "161005",
  "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
  "question": "161005 业绩比较基准变更的实际生效日期",
@@ -56,13 +56,28 @@
   "disclosure_date_role": "announcement_disclosed"
  },
  "date_separation": {
-  "announcement_disclosed_date": "2026-11-30",
+  "announcement_disclosed_date": "2026-10-31",
   "document_publish_date": null,
   "contract_revision_date": null,
-  "new_formula_first_appearance": "2026-11-30",
+  "new_formula_first_appearance": "2026-10-31",
   "benchmark_change_effective_date": "2026-11-30",
   "old_version_end_date": null,
-  "note": "六个字段分别记录。披露日期来源 cninfo.announcementTime；文件自身发布日期与合同修订日期 manifest 均未记录，保持 null；旧基准结束日期原文未单独表述，保持 null。"
+  "field_semantics": {
+   "announcement_disclosed_date": "公告在披露平台的披露日期。来源 cninfo.announcementTime，取自原始 manifest 的 announcement_date 字段。",
+   "document_publish_date": "文件自身载明的发布/落款日期。manifest 未记录，保持 null，不冒充。",
+   "contract_revision_date": "合同修订的日期。公告未单列，保持 null。",
+   "new_formula_first_appearance": "**本字段表示「新公式在公告中首次被披露的日期」**，即公告披露日 2026-10-31；**不是新基准正式生效日期**。",
+   "benchmark_change_effective_date": "新基准正式生效日期，由公告 p1 首段与 p6 生效条款双重印证，为 2026-11-30。",
+   "old_version_end_date": "旧基准版本结束日期。原文未单独表述，保持 null，不以生效日反填。"
+  },
+  "note": "六个字段分别记录，来源各异。披露日期 2026-10-31 来源 cninfo.announcementTime（原始 manifest）；生效日期 2026-11-30 来源公告原文 p1/p6。两者**不同**，公告先披露、后生效，相隔约一个月。",
+  "distinctness_proof": {
+   "announcement_source": "cninfo.announcementTime（原始 manifest）",
+   "effective_source": "公告原文 p1 首段 + p6 生效条款",
+   "dates_differ": true,
+   "gap_days": 30,
+   "explanation": "公告于 2026-10-31 披露，载明基准变更自 2026-11-30 起生效。披露日与生效日相差 30 天，属「先公告、后实施」的常规安排。"
+  }
  },
  "old_version_end_date": null,
  "old_version_end_note": "公告未单独写出旧基准版本的「结束日期」。按 E1/E2 可推知旧基准自 2026-11-30 起不再适用，但**原文没有「旧基准于X日终止」的独立表述**，因此 old_version_end_date 保持 null，不以新版本生效日反填。",

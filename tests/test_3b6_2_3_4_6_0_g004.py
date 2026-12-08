@@ -1,6 +1,7 @@
 """阶段3B-6.2.3.4.6.0 G004/161005 生效日期证据专项测试。"""
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
@@ -140,24 +141,57 @@ def test_4_quote_and_page_correct(ev):
 
 # ---------------------------------------------------------------- 5
 def test_5_announce_and_effective_separated(ev):
-    """5. 公告发布日期与实际生效日期严格分离。"""
+    """5. 公告披露日与生效日严格分离，且与原始 manifest 交叉核验。"""
+    # 直接从原始历史 manifest 读取，不信任本阶段报告
+    m = json.loads((ROOT / "reports/phase3B6_2_3_4_0_evidence_manifest.json")
+                   .read_text(encoding="utf-8"))
+    rec = [x for x in m["files"]
+           if x.get("fund_code") == "161005"
+           and x.get("document_kind") == "benchmark_change_notice"]
+    assert len(rec) == 1, rec
+    rec = rec[0]
+
     ds = ev["date_separation"]
-    # 六个字段必须分别存在
     for k in ("announcement_disclosed_date", "document_publish_date",
               "contract_revision_date", "new_formula_first_appearance",
               "benchmark_change_effective_date", "old_version_end_date"):
         assert k in ds, k
-    # 生效日期为确证值
+
+    # 披露日期必须与 manifest 的 announcement_date 严丝合缝
+    assert rec["announcement_date"] == "2026-10-31"
+    assert ds["announcement_disclosed_date"] == rec["announcement_date"]
+    assert ds["announcement_disclosed_date"] == "2026-10-31"
+    assert rec["source_date_raw"] == "2026-10-31"
+    assert rec["source_date_origin"] == "cninfo.announcementTime"
+    assert rec["source_date_role"] == "announcement_disclosed"
+
+    # 生效日期独立取自公告原文，值不同
     assert ds["benchmark_change_effective_date"] == "2026-11-30"
-    # 文件自身发布日期与合同修订日期必须为 null（未取得）
+    assert (ds["announcement_disclosed_date"]
+            != ds["benchmark_change_effective_date"]), "披露日与生效日不得相同"
+
+    # 新公式首次披露日 = 公告披露日（不是生效日）
+    assert ds["new_formula_first_appearance"] == "2026-10-31"
+    assert ds["new_formula_first_appearance"] != \
+        ds["benchmark_change_effective_date"]
+
+    # null 字段保持
     assert ds["document_publish_date"] is None
     assert ds["contract_revision_date"] is None
-    # 旧版本结束日期必须为 null
     assert ds["old_version_end_date"] is None
-    # 不得合并成单一字段
-    assert "announcement_disclosed_date" != "benchmark_change_effective_date" \
-        or ds["announcement_disclosed_date"] is None
-    # 措辞分析必须区分「自…起调整」与「自发布之日起实施」
+
+    # 来源必须不同且写明
+    dp = ds["distinctness_proof"]
+    assert dp["announcement_source"].startswith("cninfo.announcementTime")
+    assert "p1" in dp["effective_source"] and "p6" in dp["effective_source"]
+    assert dp["dates_differ"] is True
+    assert dp["gap_days"] == 30
+
+    # 字段语义说明必须齐备
+    sem = ds["field_semantics"]
+    assert "首次被披露" in sem["new_formula_first_appearance"]
+    assert "不是新基准正式生效日期" in sem["new_formula_first_appearance"]
+
     w = ev["wording_analysis"]
     assert w["not_publish_date_clause"] is True
     assert w["not_generic_implementation"] is True
@@ -295,9 +329,12 @@ def test_13_gates_closed():
 
 
 # ---------------------------------------------------------------- 14 反假
+def _is_str_const(n):
+    return isinstance(n, ast.Constant) and isinstance(n.value, str)
+
+
 def test_14_no_vacuous():
     """14. AST 检查：禁止恒真断言与吞异常。"""
-    import ast
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     bad = []
     for node in ast.walk(tree):
@@ -316,6 +353,11 @@ def test_14_no_vacuous():
         if isinstance(e, ast.UnaryOp) and isinstance(e.op, ast.Not):
             if isinstance(e.operand, ast.List) and not e.operand.elts:
                 bad.append((ln, "空列表恒真"))
+        # 不同字段名字符串之间的恒真比较（如 "a" != "b"）
+        if isinstance(e, ast.Compare) and len(e.comparators) == 1:
+            left, right = e.left, e.comparators[0]
+            if (_is_str_const(left) and _is_str_const(right)):
+                bad.append((ln, "字符串字面量比较恒真/永假"))
     assert not bad, bad
     for node in ast.walk(tree):
         if isinstance(node, ast.Try):
@@ -354,3 +396,80 @@ def test_14c_not_keyword_only(ev):
     assert m, "p1 必须存在生效日期措辞"
     assert "%s-%02d-%02d" % (m.group(1), int(m.group(2)),
                              int(m.group(3))) == ev["answer"]["effective_date"]
+
+
+# ---------------------------------------------------------------- 15 日志可追溯
+def test_15_search_log_attempts_traceable(sl):
+    """15. 检索日志必须逐条可追溯，条数与报告一致。"""
+    atts = sl["attempts"]
+    # 条数由数组长度动态决定，且与 attempt_count 一致
+    assert sl["attempt_count"] == len(atts)
+    # 每条一个独立 URL，不得用「等N个路径」合并
+    urls = [a["url"] for a in atts]
+    assert len(set(urls)) == len(urls), "URL 不得重复"
+    for a in atts:
+        assert "等" not in a["url"], a["url"]
+        assert " " not in a["url"], a["url"]
+        assert a["url"].startswith("https://"), a["url"]
+    # seq 必须连续
+    assert [a["seq"] for a in atts] == list(range(1, len(atts) + 1))
+    # 必填字段齐备
+    for a in atts:
+        for k in ("seq", "query", "url", "page_title", "org",
+                  "http_status", "page_exists", "page_opens", "is_161005",
+                  "provides_target_file", "proves_date", "evidence_level",
+                  "note"):
+            assert k in a, (a["seq"], k)
+        assert isinstance(a["page_exists"], bool)
+        assert isinstance(a["page_opens"], bool)
+        assert isinstance(a["proves_date"], bool)
+        assert a["note"], a["seq"]
+    # 报告中的条数必须与数组一致
+    rep = (S6 / "official_source_search_report.md").read_text(encoding="utf-8")
+    assert "%d 次请求" % len(atts) in rep, rep[:400]
+    # 必须有真实 404 成功区分
+    assert any(a["http_status"] == 404 for a in atts)
+    assert any(a["http_status"] == 200 and a["page_opens"] for a in atts)
+    # 已知限制必须声明，不得伪造
+    assert sl.get("known_limitations")
+
+
+def test_16_l1_not_upgraded(sl, ev):
+    """16. 不得把 L2 升级为 L1。"""
+    assert sl["l1_file_obtained"] is False
+    assert sl["date_confirmed"] is True
+    assert ev["l1_status"]["l1_file_obtained"] is False
+    # 所有 attempt 的 evidence_level 均标 L1（那是管理人官网口径）
+    # 但结论明确 L1 文件未取得
+    for a in sl["attempts"]:
+        assert a["proves_date"] is False
+
+
+def test_17_dates_in_all_reports_consistent(ev):
+    """17. JSON、审计报告、时间线报告、缺口报告日期完全一致。"""
+    ds = ev["date_separation"]
+    assert ds["announcement_disclosed_date"] == "2026-10-31"
+    assert ds["benchmark_change_effective_date"] == "2026-11-30"
+    assert ds["new_formula_first_appearance"] == "2026-10-31"
+
+    audit = (S6 / "existing_evidence_audit.md").read_text(encoding="utf-8")
+    tl = (S6 / "timeline_verification.md").read_text(encoding="utf-8")
+    gap = (S6 / "gap_update_report.md").read_text(encoding="utf-8")
+
+    # 审计报告：披露日必须是 10-31
+    assert "2026-10-31" in audit
+    # 不得把 11-30 写成披露日
+    assert "| 公告披露日期（平台） | 2026-11-30" not in audit
+    assert "| 公告披露日期（平台） | **2026-10-31**" in audit
+
+    # 时间线：披露日 10-31
+    assert "| 公告披露日期 | **2026-10-31**" in tl
+    assert "| 公告披露日期 | 2026-11-30" not in tl
+
+    # 缺口报告：修正表必须列出 10-31
+    assert "2026-10-31" in gap
+
+    # 三份报告都必须同时出现两个日期，且语义不同
+    for txt, name in ((audit, "audit"), (tl, "timeline"), (gap, "gap")):
+        assert "2026-10-31" in txt, name
+        assert "2026-11-30" in txt, name
