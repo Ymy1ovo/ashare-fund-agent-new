@@ -25,7 +25,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "e36f95ff95d82021e60078748570b151b9d11126"
+INPUT_HEAD = "ba7281273b0f93cae9872922a588de97052b8587"
 LOG_NAMES = ["pytest_special_output.txt", "pytest_related_output.txt",
              "pytest_full_output.txt"]
 P3_IDS = ["G107", "G108", "G109", "G110", "G111", "G112", "G113"]
@@ -169,10 +169,21 @@ def test_4_g004_consistent_with_path_evidence(gp, at):
     assert g["officially_solvable"] is False
     assert g.get("manual_path_verified") is False
     assert g.get("manual_review_completed") is False
-    # 必须如实写巨潮 L2 且未写生效日期
+    # 必须如实写巨潮 L2
+    # 4.6.0 起已从公告原文确认生效日期，原「未写明生效日期」前提已不成立，
+    # 改为校验 L2 来源表述与生效日期的真实关系
     basis = g["solvable_basis"]
     assert "巨潮" in basis and "L2" in basis
-    assert "未写明生效日期" in basis or "未写" in basis
+    # 来源必须为 L2 且不得写成管理人官网
+    assert "L2" in basis
+    assert "不是富国基金管理人官网" in basis
+    # 生效日期已确认时，必须写明；未确认时才允许写"未写明"
+    g4_now = _g(gp, "G004")
+    if g4_now.get("effective_date_from"):
+        assert g4_now["effective_date_from"] == "2026-11-30"
+        assert "已从既有公告原文确认基准变更生效日期" in basis
+    else:
+        assert "未写明生效日期" in basis or "未写" in basis
     # 生效日仍为 null，不得用公告日期顶替
     ev = json.loads((E420 / "benchmark_change_events.json")
                     .read_text(encoding="utf-8"))

@@ -17,7 +17,7 @@ DB = ROOT / "data" / "fund_agent.db"
 CHANGELOG = ROOT / "CHANGELOG.md"
 GIT = r"D:\software\Git\Git\cmd\git.exe"
 
-INPUT_HEAD = "e36f95ff95d82021e60078748570b151b9d11126"
+INPUT_HEAD = "ba7281273b0f93cae9872922a588de97052b8587"
 BASE_HEAD = "d6471aaf0bd0f81362f1eedd7be3c94d6013202e"
 
 

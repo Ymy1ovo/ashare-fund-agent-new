@@ -23,7 +23,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "e36f95ff95d82021e60078748570b151b9d11126"
+INPUT_HEAD = "ba7281273b0f93cae9872922a588de97052b8587"
 ALL_GAP_IDS = ["G001", "G002", "G003", "G004", "G005", "G006", "G007",
                "G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 

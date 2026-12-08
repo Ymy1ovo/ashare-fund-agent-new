@@ -1,0 +1,79 @@
+{
+ "phase": "3B-6.2.3.4.6.0",
+ "input_head": "ba7281273b0f93cae9872922a588de97052b8587",
+ "generated_at": "2026-12-08T10:02:28.153281",
+ "fund_code": "161005",
+ "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
+ "question": "161005 业绩比较基准变更的实际生效日期",
+ "answer": {
+  "effective_date": "2026-11-30",
+  "confirmed": true,
+  "confidence": "high",
+  "evidence_count": 3,
+  "double_independent": true
+ },
+ "evidence": [
+  {
+   "id": "E1_section_header",
+   "page": 1,
+   "section": "公告正文首段",
+   "quote": "富国基金管理有限公司（以下简称“基金管理人”）决定自2026年11月30日起调整旗下部分基金的业绩比较基准并对基金合同等法律文件有关条款进行修订。",
+   "meaning": "**基准变更本身**的生效日期为 2026-11-30；该句直接以「调整业绩比较基准」为宾语，不是仅指合同修订或公告发布。",
+   "strength": "strong_direct"
+  },
+  {
+   "id": "E2_contract_clause",
+   "page": 6,
+   "section": "三、生效条款",
+   "quote": "三、上述基金修订后的基金合同、托管协议（如有）自2026年11月30日起生效。",
+   "meaning": "修订后的基金合同自 2026-11-30 起生效，与 E1 相互印证。",
+   "strength": "strong_direct"
+  },
+  {
+   "id": "E3_161005_in_table",
+   "page": 2,
+   "section": "一、业绩比较基准调整情况 表格第 15 项",
+   "quote": "富国天惠精选成长混合型证券投资基金（LOF）｜原：沪深300指数收益率*70%+中债综合全价指数收益率*25%+同业存款利率*5%｜新：沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%",
+   "meaning": "161005 明确列在本次调整名单第 15 项，新旧基准公式与项目登记一致。",
+   "strength": "strong_direct"
+  }
+ ],
+ "source_file": {
+  "name": "161005_benchmark_change_notice_01.pdf",
+  "raw_file": "reports/evidence/phase3B6_2_3_4_0/raw/161005_benchmark_change_notice_01.pdf",
+  "bytes": 278231,
+  "sha256": "71a41fff5da3dc68f83bd25f6ece4feb1e5c321f26708938b5457200d0c5c94a",
+  "sha256_manifest": "71a41fff5da3dc68f83bd25f6ece4feb1e5c321f26708938b5457200d0c5c94a",
+  "sha_match": true,
+  "file_type": "pdf",
+  "pdf_header_ok": true,
+  "pages": 34,
+  "publisher": "巨潮资讯网（证监会指定信息披露网站）",
+  "evidence_level": "L2",
+  "source_url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225650168.PDF",
+  "source_domain": "static.cninfo.com.cn",
+  "disclosure_date": "2026-10-31",
+  "disclosure_date_role": "announcement_disclosed"
+ },
+ "date_separation": {
+  "announcement_disclosed_date": "2026-11-30",
+  "document_publish_date": null,
+  "contract_revision_date": null,
+  "new_formula_first_appearance": "2026-11-30",
+  "benchmark_change_effective_date": "2026-11-30",
+  "old_version_end_date": null,
+  "note": "六个字段分别记录。披露日期来源 cninfo.announcementTime；文件自身发布日期与合同修订日期 manifest 均未记录，保持 null；旧基准结束日期原文未单独表述，保持 null。"
+ },
+ "old_version_end_date": null,
+ "old_version_end_note": "公告未单独写出旧基准版本的「结束日期」。按 E1/E2 可推知旧基准自 2026-11-30 起不再适用，但**原文没有「旧基准于X日终止」的独立表述**，因此 old_version_end_date 保持 null，不以新版本生效日反填。",
+ "wording_analysis": {
+  "pattern_used": "自 2026 年 11 月 30 日起调整…业绩比较基准",
+  "not_publish_date_clause": true,
+  "not_generic_implementation": true,
+  "explanation": "原文宾语明确为「调整旗下部分基金的业绩比较基准」，属具体事项的生效日期表述；不同于「本公告自发布之日起实施」这类笼统条款。"
+ },
+ "l1_status": {
+  "l1_file_obtained": false,
+  "l1_note": "未取得富国基金官网 L1 直发的该公告文件；已取得巨潮 L2 全文，公告由富国基金第一人称署名发布。"
+ }
+}

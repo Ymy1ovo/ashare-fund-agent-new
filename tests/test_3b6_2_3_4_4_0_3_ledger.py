@@ -15,7 +15,7 @@ SRC = ROOT / "reports/evidence/phase3B6_2_3_4_4_0"
 RAW = SRC / "raw"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "e36f95ff95d82021e60078748570b151b9d11126"
+INPUT_HEAD = "ba7281273b0f93cae9872922a588de97052b8587"
 NEW = "中证800指数收益率*90%+中证综合债指数收益率*10%"
 OLD = "中证500指数收益率*90%+中证综合债券指数收益率*10%"
 

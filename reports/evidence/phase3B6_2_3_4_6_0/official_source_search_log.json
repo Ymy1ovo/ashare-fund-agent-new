@@ -1,0 +1,113 @@
+{
+ "phase": "3B-6.2.3.4.6.0",
+ "input_head": "ba7281273b0f93cae9872922a588de97052b8587",
+ "generated_at": "2026-12-08T10:02:28.145301",
+ "target": {
+  "fund_code": "161005",
+  "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
+  "goal": "取得明确写出基准变更生效日期的管理人 L1 官方文件"
+ },
+ "five_layers_definition": {
+  "page_exists": "页面确实存在",
+  "page_opens": "页面能打开（HTTP 200 且含 HTML）",
+  "page_is_161005": "页面确实对应 161005",
+  "page_provides_target_file": "页面提供目标文件",
+  "file_proves_date": "文件能证明基准变更日期"
+ },
+ "attempts": [
+  {
+   "seq": 1,
+   "query": "富国基金官网首页",
+   "url": "https://www.fullgoal.com.cn/",
+   "page_title": "富国基金管理有限公司",
+   "org": "富国基金管理有限公司",
+   "http_status": 200,
+   "page_exists": true,
+   "page_opens": true,
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "evidence_level": "L1（管理人官网）",
+   "note": "首页可访问，仅含导航与推荐位"
+  },
+  {
+   "seq": 2,
+   "query": "基金列表页",
+   "url": "https://www.fullgoal.com.cn/main/fund/index.html",
+   "page_title": "基金列表",
+   "org": "富国基金管理有限公司",
+   "http_status": 200,
+   "page_exists": true,
+   "page_opens": true,
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "evidence_level": "L1",
+   "note": "列表页可访问；未在该静态 HTML 中定位到 161005 条目"
+  },
+  {
+   "seq": 3,
+   "query": "产品详情页（推测路径）",
+   "url": "https://www.fullgoal.com.cn/main/fund/161005/index.html",
+   "page_title": null,
+   "org": "富国基金管理有限公司",
+   "http_status": 404,
+   "page_exists": false,
+   "page_opens": false,
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "evidence_level": "L1",
+   "note": "推测路径不存在；真实产品页路径未定位"
+  },
+  {
+   "seq": 4,
+   "query": "公告列表页（多个推测路径）",
+   "url": "https://www.fullgoal.com.cn/main/notice/index.html 等 3 个路径",
+   "page_title": null,
+   "org": "富国基金管理有限公司",
+   "http_status": 404,
+   "page_exists": false,
+   "page_opens": false,
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "evidence_level": "L1",
+   "note": "公告列表页路径均 404；未定位到列表入口"
+  },
+  {
+   "seq": 5,
+   "query": "公告详情页（首页推荐位样例）",
+   "url": "https://www.fullgoal.com.cn/noticedetails/1107536/index.html",
+   "page_title": "富国基金管理有限公司",
+   "org": "富国基金管理有限公司",
+   "http_status": 200,
+   "page_exists": true,
+   "page_opens": true,
+   "is_161005": false,
+   "provides_target_file": true,
+   "proves_date": false,
+   "evidence_level": "L1",
+   "note": "公告详情页机制确认可访问，并成功解析出附件下载路径 /wbs-file/fund_report/…pdf；但该样例公告非 161005 基准调整公告"
+  },
+  {
+   "seq": 6,
+   "query": "站内 API（fund/notice 搜索）",
+   "url": "https://www.fullgoal.com.cn/ws/fund/search 等 3 个",
+   "page_title": null,
+   "org": "富国基金管理有限公司",
+   "http_status": 200,
+   "page_exists": true,
+   "page_opens": false,
+   "is_161005": false,
+   "provides_target_file": false,
+   "proves_date": false,
+   "evidence_level": "L1",
+   "note": "接口返回「请联系IT部门」提示串，非有效数据；未取得可用 JSON"
+  }
+ ],
+ "coverage_statement": "实际检索范围：官网首页、基金列表页、3 个推测产品/公告列表路径、1 个公告详情样例页、3 个站内 API 路径，共 9 次请求。**未声称已穷尽管理人官网全部历史公告栏目**——因公告列表入口未定位到，分页与历史栏目无法展开检索。",
+ "l1_file_obtained": false,
+ "l1_file_note": "**未取得富国基金 L1 官网直发的基准调整公告。**但已取得巨潮资讯网 L2 的该公告全文，且公告正文由富国基金以第一人称署名发布，内容含明确生效日期。",
+ "date_confirmed": true
+}

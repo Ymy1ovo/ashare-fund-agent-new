@@ -1,0 +1,54 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py -v
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+ba7281273b0f93cae9872922a588de97052b8587
+=== HEAD_SHORT ===
+ba7281273b0f
+=== START ===
+2026-12-08T10:21:28.042915
+=== END ===
+2026-12-08T10:21:42.299613
+=== EXIT_CODE ===
+0
+=== SUMMARY ===
+============================= 17 passed in 12.61s =============================
+=== COLLECTED ===
+collected 17 items
+=== COUNTS ===
+  passed  = 17
+  failed  = 0
+  skipped = 0
+  warning = 0
+  error   = 0
+=== TEST_SCOPE ===
+  tests/test_3b6_2_3_4_6_0_g004.py -v
+
+=== FULL OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_3b6_2_3_4_6_0_g004.py::test_1_34_files_intact PASSED          [  5%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2_new_sources_are_official PASSED [ 11%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_2b_search_log_records_real_attempts PASSED [ 17%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_3_file_is_161005 PASSED           [ 23%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_4_quote_and_page_correct PASSED   [ 29%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_5_announce_and_effective_separated PASSED [ 35%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_6_no_evidence_would_mean_null PASSED [ 41%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_7_old_end_not_inferred PASSED     [ 47%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_8_timeline_not_filled PASSED      [ 52%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_9_g004_still_unresolved PASSED    [ 58%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_10_sha_protection PASSED          [ 64%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_11_no_database_write PASSED       [ 70%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_12_other_funds_untouched PASSED   [ 76%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_13_gates_closed PASSED            [ 82%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14_no_vacuous PASSED              [ 88%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14b_no_empty_collection PASSED    [ 94%]
+tests/test_3b6_2_3_4_6_0_g004.py::test_14c_not_keyword_only PASSED       [100%]
+
+============================= 17 passed in 12.61s =============================
