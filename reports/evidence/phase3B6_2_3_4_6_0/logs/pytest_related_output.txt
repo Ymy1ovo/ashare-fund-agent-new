@@ -3,13 +3,13 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_6_0_g004.py
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-d0988bbda66dc421ba1e2e17b240a00c4dd5a4e4
+b43a3986e744bb072a9a1628b610422bcc2e82c7
 === HEAD_BEFORE ===
-d0988bbda66dc421ba1e2e17b240a00c4dd5a4e4
+b43a3986e744bb072a9a1628b610422bcc2e82c7
 === HEAD_AFTER ===
-d0988bbda66dc421ba1e2e17b240a00c4dd5a4e4
+b43a3986e744bb072a9a1628b610422bcc2e82c7
 === HEAD_SHORT ===
-d0988bbda66d
+b43a3986e744
 === SOURCE_SHA256_BEFORE ===
   d8becdf67b4b7ab1675b74da7c6be6631ed9b957a0ae5594d3a51d029b92e20b  tests/test_3b6_2_3_4_0_contract_evidence.py
   4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830  tests/test_3b6_2_3_4_1_0_benchmark_clause.py
@@ -32,30 +32,31 @@ d0988bbda66d
   d09a91cd525cd7778a5adaa6af9e232cc26b4b6ccce94c993f8477ac16bc7cc9  tests/test_3b6_2_3_4_5_0_050002_index.py
   79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a  tests/test_3b6_2_3_4_5_0_1_stats.py
   d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f  tests/test_3b6_2_3_4_5_0_2_evidence.py
-  083eccd421b9af1f9b077ea72168efa002cb4a027bd15b631f5ab85a77ddc5f6  tests/test_3b6_2_3_4_6_0_g004.py
+  08daaf825398120cb5548d9274f2239bc4bbea438ea4c4cb978988507743dd05  tests/test_3b6_2_3_4_6_0_g004.py
 === WORKTREE_DIFF_SHA256_BEFORE ===
-  9e2d35293e0afdf12e53eccbc3846852d49157b85657b1583f2c3b98c2941580
+  2fafcd2b057c79345b92679569f899d2731dfc0df704cbaf144ed405c397846e
   (git diff 输出指纹)
 === WORKTREE_PORCELAIN_SHA256_BEFORE ===
-  d678a0d2acb8d9b540bf7717a2ffbfd6afd54e725c9ee0504e0e46319cf443f7
+  a037466b315034570e98712028e2338442d984dc7994e6556574e619e0e9f1fb
 === WORKTREE_STATUS_BEFORE ===
   M CHANGELOG.md
    M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_related_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
    M tests/test_3b6_2_3_4_6_0_g004.py
+  ?? scripts/determined_classify.py
 === START ===
-2026-12-08T16:49:16.398318
+2026-12-08T17:20:28.829623
 === END ===
-2026-12-08T16:52:41.751630
+2026-12-08T17:23:09.753100
 === EXIT_CODE ===
 0
 === SUMMARY ===
-======================= 585 passed in 203.84s (0:03:23) =======================
+======================= 591 passed in 159.12s (0:02:39) =======================
 === COLLECTED ===
-collected 585 items
+collected 591 items
 === COUNTS ===
-  passed     = 585
+  passed     = 591
   failed     = 0
   skipped    = 0
   deselected = 0
@@ -69,39 +70,40 @@ collected 585 items
    M reports/evidence/phase3B6_2_3_4_6_0/logs/pytest_special_output.txt
    M reports/evidence/phase3B6_2_3_4_6_0/statistics_consistency_audit.md
    M tests/test_3b6_2_3_4_6_0_g004.py
+  ?? scripts/determined_classify.py
 
 === FULL OUTPUT ===
 ============================= test session starts =============================
 platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collected 585 items
+collected 591 items
 
 tests\test_3b6_2_3_4_6_0_g004.py ....................................... [  6%]
-........                                                                 [  8%]
-tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [ 11%]
-tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 15%]
+..............                                                           [  8%]
+tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [ 12%]
+tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 16%]
 tests\test_3b6_2_3_4_5_0_050002_index.py ................                [ 18%]
-tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 20%]
+tests\test_3b6_2_3_4_4_0_4_1_title.py ...............                    [ 21%]
 tests\test_3b6_2_3_4_4_0_4_cleanup.py ..........................         [ 25%]
-tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 29%]
-tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 32%]
+tests\test_3b6_2_3_4_4_0_3_ledger.py ...........................         [ 30%]
+tests\test_3b6_2_3_4_4_0_2_report.py .................                   [ 33%]
 tests\test_3b6_2_3_4_4_0_1_timeline.py ....................              [ 36%]
-tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 39%]
-tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 42%]
-tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 45%]
+tests\test_3b6_2_3_4_4_0_001938.py ......................                [ 40%]
+tests\test_3b6_2_3_4_3_0_7_delivery.py ................                  [ 43%]
+tests\test_3b6_2_3_4_3_0_6_defs.py ....................                  [ 46%]
 tests\test_3b6_2_3_4_3_0_5_path_semantics.py ...................         [ 49%]
 tests\test_3b6_2_3_4_3_0_4_metadata.py ...................               [ 52%]
 tests\test_3b6_2_3_4_3_0_3_manual_path.py .....................          [ 56%]
 tests\test_3b6_2_3_4_3_0_2_solvable.py ........................          [ 60%]
-tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 63%]
+tests\test_3b6_2_3_4_3_0_1_gap_semantics.py .....................        [ 64%]
 tests\test_3b6_2_3_4_3_0_coverage.py .....................               [ 67%]
 tests\test_3b6_2_3_4_2_0_2_partial_change.py ......................      [ 71%]
 tests\test_3b6_2_3_4_2_0_1_benchmark_fix.py ........................     [ 75%]
-tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 79%]
+tests\test_3b6_2_3_4_1_0_benchmark_clause.py ........................... [ 80%]
 .                                                                        [ 80%]
 tests\test_3b6_2_3_4_0_contract_evidence.py ............................ [ 84%]
 ........................................................................ [ 97%]
 .................                                                        [100%]
 
-======================= 585 passed in 203.84s (0:03:23) =======================
+======================= 591 passed in 159.12s (0:02:39) =======================

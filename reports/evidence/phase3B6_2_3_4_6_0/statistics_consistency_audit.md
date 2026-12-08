@@ -69,20 +69,24 @@
 | **历史修正留痕** | `history_corrections` 中的旧版错误结论 | **允许**，但必须标注为已修正的历史错误 |
 | **禁止用途说明** | `forbidden_use` 中解释「不得如何使用」的反例文本 | **允许** |
 
-### 4.1 当前有效字段（不允许出现旧值）
+### 4.1 当前有效字段（不允许出现结论性旧值）
 
-| 字段 | 命中片段 | 判定 |
-| --- | --- | --- |
-| `coverage_statement` | 无 | **clean** |
-| `known_limitations` | 无 | **clean** |
-| `count_semantics` | 无 | **clean** |
-| `decomposition_basis` | 无 | **clean** |
-| `attempt_count_note` | 无 | **clean** |
-| `statistics_current` | `determined` | **残留（错误）** |
-| `evidence_boundary` | 无 | **clean** |
+判定规则：**只有肯定性统计结论才算残留**。位于否定/禁止语境中的旧值属于「禁止用途说明」，不计入残留。
 
-> **存在当前有效字段残留，必须修复。**
+| 字段 | 命中片段 | 语境分类 | 判定 |
+| --- | --- | --- | --- |
+| `coverage_statement` | 无 | — | **clean** |
+| `known_limitations` | 无 | — | **clean** |
+| `count_semantics` | 无 | — | **clean** |
+| `decomposition_basis` | 无 | — | **clean** |
+| `attempt_count_note` | 无 | — | **clean** |
+| `statistics_current` | `determined` | negation | **非残留**（否定语境） |
+| `evidence_boundary` | 无 | — | **clean** |
 
+> **当前有效字段无结论性旧值残留。**
+>
+> `statistics_current.boundary_rule` 中的 `determined` 出现在「**不得**用复核证据把历史总数从 unknown 升级为 determined」这一**否定性禁止语句**中，
+> 其句义是「禁止把状态设为 determined」，**不是当前的统计结论**，故判定为 **negation**，不计入残留。
 ### 4.2 历史修正留痕（允许出现旧值）
 
 | 版本 | 旧错误结论 | 含旧值片段 | 已修正于 |
@@ -117,31 +121,56 @@
 | `attempts 9-11` | 无 | **无（当前）** | 无 |
 | `11 次独立请求` | 无 | **无（当前）** | 无 |
 
-### 4.5 `determined` 的出现位置与性质
+### 4.5 `determined` 的真实出现位置与语境
 
-`determined` 在 JSON 中出现于**禁止语境**，不是当前统计结论：
+**判定方法**：不使用固定字符窗口。对每处 `determined` 取所在**完整句子**（以 `。` `；` `\n` 切分），在句内检索否定词（不得 / 不能 / 禁止 / 严禁 / 不应 / 切勿 / 不可）。句内含否定词 → `negation`；位于 `history_corrections` → `history`；位于 `forbidden_use` → `forbidden_use`；以上皆非 → `assertion`（即肯定性统计结论）。
 
-| 所在字段 | 原文语境 | 性质 |
-| --- | --- | --- |
-| `statistics_current.boundary_rule` | 「…不得用复核证据把历史总数从 unknown **升级为 determined**」 | **禁止用途说明** |
-| `api_replay_trace_evidence.json` 的 `forbidden_use` | 「把 `total_request_count_status` 设为 determined」列为禁止项 | **禁止用途说明** |
+| # | 文件 | 字段路径 | 语境分类 | 判定依据 |
+| --- | --- | --- | --- | --- |
+| 1 | `official\_source\_search\_log.` | `statistics_current.boundary_rule` | **negation** | 所在句子含否定词：不得 |
+| 2 | `official\_source\_search\_log.` | `history_corrections[1].wrong_conclusion` | **history** | 位于 history_corrections 的历史错误结论中 |
+| 3 | `official\_source\_search\_log.` | `history_corrections[2].wrong_conclusion` | **history** | 位于 history_corrections 的历史错误结论中 |
+| 4 | `api\_replay\_trace\_evidence.j` | `statistics_impact.forbidden_use[2]` | **forbidden_use** | 位于禁止用途说明中 |
 
-判据：该词每次出现的前 40 字符内均含否定词（不得 / 不能 / 禁止），
-故判定为 **negation_only**，不计入当前有效结论残留。
+**逐条上下文原文**：
 
-### 4.6 分类判定小结
+1. `statistics_current.boundary_rule` → **negation**
 
-| 类别 | 字段 | 命中 | 判定 |
-| --- | --- | --- | --- |
-| 当前有效字段 | 顶层五项 + `statistics_current` 数值 + `coverage_statement` + `known_limitations` + `count_semantics` + `decomposition_basis` + `evidence_boundary` | 无结论性旧值 | **clean** |
-| 历史修正留痕 | `history_corrections[1].wrong_conclusion` | `total_request_count=11` | **允许（设计内）** |
-| 禁止用途说明 | `statistics_current.boundary_rule`、`forbidden_use` | `determined` | **允许（反例）** |
+   > 因此不得用复核证据把历史总数从 unknown 升级为 determined。
 
-> **结论**：当前有效统计为 **9 / 8 / 1 / null / unknown**，正确；
-> `total_request_count=11` 仅作为**历史修正留痕**存在，
-> `determined` 仅作为**禁止用途反例**存在，
-> **两者均不代表当前统计**，且均应保留。
+2. `history_corrections[1].wrong_conclusion` → **history**
 
+   > 拆为 11 条独立请求，total_request_count=11/determined
+
+3. `history_corrections[2].wrong_conclusion` → **history**
+
+   > 保留 11/11/0/11/determined，并用复核 trace ID 佐证
+
+4. `statistics_impact.forbidden_use[2]` → **forbidden_use**
+
+   > 把原始检索的 total_request_count_status 设为 determined
+
+**统计**：共 4 处 `determined`，其中 `negation` 1 处、`history` 2 处、`forbidden_use` 1 处、**`assertion` 0 处**。
+
+> **没有任何一处 `determined` 属于肯定性统计结论。**
+> `boundary_rule` 中的那处虽位于「当前有效字段」内，但其句义是否定性的禁止语句，**不构成当前统计结论**。
+
+### 4.6 分类判定小结（与 4.1、4.5 一致）
+
+| 类别 | 字段 | 命中 | 数量 | 判定 |
+| --- | --- | --- | ---: | --- |
+| **当前有效字段（结论性）** | 顶层五项 + 各说明字段 | 无 | **0** | **clean** |
+| **否定性语境** | `statistics_current.boundary_rule` | `determined` | 1 | **非残留**（禁止语句） |
+| **历史修正留痕** | `history_corrections[1]` / `[2]` | `total_request_count=11`、`determined` | 2 | **允许**（设计内） |
+| **禁止用途说明** | `forbidden_use` | `determined` | 1 | **允许**（反例） |
+
+> **三节结论一致**：
+> - §4.1 判定「当前有效字段无结论性残留」；
+> - §4.5 逐条列出 4 处 `determined`，`assertion` 为 0；
+> - §4.6 汇总同口径，当前有效字段 clean。
+>
+> `total_request_count=11` 仍**仅作为历史修正留痕**存在于
+> `history_corrections`，**不得删除**。
 ## 五、结论
 
 | 项 | 结果 |

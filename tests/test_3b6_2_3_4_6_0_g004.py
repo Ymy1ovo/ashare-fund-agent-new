@@ -1259,3 +1259,149 @@ def test_21e_scan_not_weakened():
     assert "replay_verification" in eb
     assert eb["original_search"]["historical_total_status"] == "unknown"
     assert eb["replay_verification"]["exists"] is True
+
+
+# ---------------------------------------------------------------- 22 determined 语境
+@pytest.fixture(scope="module")
+def dclf():
+    """加载句义级 determined 分类器。"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "determined_classify", ROOT / "scripts" / "determined_classify.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_22_negation_recognized_by_sentence(dclf):
+    """22. boundary_rule 的 determined 必须按完整句义识别为否定语境。"""
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    br = sl["statistics_current"]["boundary_rule"]
+    res = dclf.classify_determined(br, "statistics_current.boundary_rule")
+    assert len(res) == 1, res
+    r = res[0]
+    assert r["kind"] == "negation", r
+    # 所在完整句子必须包含否定词，且句义是禁止
+    assert "不得" in r["sentence"], r["sentence"]
+    assert "升级为 determined" in r["sentence"], r["sentence"]
+    # 不是肯定性结论
+    assert r["kind"] != "assertion"
+
+
+def test_22b_assertion_would_be_caught(dclf):
+    """22b. 若出现肯定性 determined，分类器必须判 assertion。"""
+    # 构造肯定性陈述
+    pos = "当前历史检索的 total_request_count_status 为 determined。"
+    r = dclf.classify_determined(pos, "some_field")
+    assert len(r) == 1
+    assert r[0]["kind"] == "assertion", r[0]
+
+    # 真实 JSON 中所有 determined 均不得为 assertion
+    for fn in ("official_source_search_log.json",
+               "api_replay_trace_evidence.json"):
+        d = json.loads((S6 / fn).read_text(encoding="utf-8"))
+        for item in dclf.classify_all_determined(d):
+            assert item["kind"] != "assertion", (
+                fn, item["path"], item["sentence"])
+
+
+def test_22c_all_four_occurrences_classified(dclf):
+    """22c. 四处 determined 必须各自正确分类。"""
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    rpl = json.loads((S6 / "api_replay_trace_evidence.json")
+                     .read_text(encoding="utf-8"))
+    allr = dclf.classify_all_determined(sl) + dclf.classify_all_determined(rpl)
+    assert len(allr) == 4, [(r["path"], r["kind"]) for r in allr]
+    kinds = {}
+    for r in allr:
+        kinds.setdefault(r["path"], []).append(r["kind"])
+    assert kinds[".statistics_current.boundary_rule"] == ["negation"]
+    assert kinds[".history_corrections[1].wrong_conclusion"] == ["history"]
+    assert kinds[".history_corrections[2].wrong_conclusion"] == ["history"]
+    assert kinds[".statistics_impact.forbidden_use[2]"] == ["forbidden_use"]
+    # 零断言
+    assert sum(1 for r in allr if r["kind"] == "assertion") == 0
+
+
+def test_22d_audit_sections_consistent():
+    """22d. 审计报告 §4.1 / §4.5 / §4.6 分类结果必须一致。"""
+    a = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+
+    i41 = a.find("### 4.1")
+    i42 = a.find("### 4.2")
+    i45 = a.find("### 4.5")
+    i46 = a.find("### 4.6")
+    i5 = a.find("## 五、结论")
+    assert 0 < i41 < i42 and 0 < i45 < i46 < i5, (i41, i42, i45, i46, i5)
+
+    s41 = a[i41:i42]
+    s45 = a[i45:i46]
+    s46 = a[i46:i5]
+
+    # §4.1 不得把否定语境标为"残留（错误）"
+    assert "| `statistics_current` | `determined` | **残留（错误）** |" not in s41
+    assert "残留（错误）" not in s41, s41[:600]
+    assert "negation" in s41 or "否定" in s41
+    assert "当前有效字段无结论性旧值残留" in s41
+
+    # §4.5 必须逐条列出真实位置
+    for path in ("statistics_current.boundary_rule",
+                 "history_corrections[1]", "history_corrections[2]",
+                 "forbidden_use"):
+        assert path in s45, path
+    assert "assertion" in s45
+    assert "**`assertion` 0 处**" in s45 or "assertion 0 处" in s45
+
+    # §4.6 必须与前述一致：0 条结论性残留
+    assert "| **当前有效字段（结论性）** |" in s46
+    assert "**clean**" in s46
+    assert "三节结论一致" in s46
+
+    # 全文不得出现"存在当前有效字段残留，必须修复"
+    assert "存在当前有效字段残留，必须修复" not in a
+
+
+def test_22e_changelog_determined_consistent():
+    """22e. CHANGELOG 与审计报告对 determined 的性质判断一致。"""
+    cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    audit = (S6 / "statistics_consistency_audit.md").read_text(encoding="utf-8")
+
+    # 取 .7 章节
+    i = cl.find("阶段3B-6.2.3.4.6.0.7")
+    j = cl.find("阶段3B-6.2.3.4.6.0.6", i)
+    assert i > 0
+    sec = cl[i:j] if j > i else cl[i:i + 9000]
+
+    # 两边都认定 determined 属禁止/否定语境，非当前统计结论
+    for doc, name in ((sec, "CHANGELOG.7"), (audit, "audit")):
+        assert "determined" in doc, name
+        assert ("禁止" in doc or "否定" in doc), name
+    # CHANGELOG 不得说 determined 是当前残留错误
+    assert "determined 为当前残留" not in sec
+    # 两边都保留 total_request_count=11 作历史留痕
+    assert "total_request_count=11" in sec
+    assert "total_request_count=11" in audit
+
+
+def test_22f_cannot_pass_by_deletion(dclf):
+    """22f. 不得通过删除 determined / history_corrections / 缩小字段通过。"""
+    sl = json.loads((S6 / "official_source_search_log.json")
+                    .read_text(encoding="utf-8"))
+    # determined 必须仍存在于 boundary_rule
+    assert "determined" in sl["statistics_current"]["boundary_rule"]
+    # history_corrections 必须保留且含旧值
+    assert len(sl["history_corrections"]) >= 4
+    joined = " ".join(h["wrong_conclusion"] for h in sl["history_corrections"])
+    assert "total_request_count=11" in joined
+    # 扫描七字段必须全在
+    for f in ("coverage_statement", "known_limitations", "count_semantics",
+              "decomposition_basis", "attempt_count_note",
+              "statistics_current", "evidence_boundary"):
+        assert f in sl, f
+    # replay 的 forbidden_use 必须仍在
+    rpl = json.loads((S6 / "api_replay_trace_evidence.json")
+                     .read_text(encoding="utf-8"))
+    assert any("determined" in x
+               for x in rpl["statistics_impact"]["forbidden_use"])

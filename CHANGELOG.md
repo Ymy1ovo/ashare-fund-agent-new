@@ -1,5 +1,97 @@
 # 变更日志
 
+## 2026-12-08 — 阶段3B-6.2.3.4.6.0.8 G004 determined 语境分类与审计报告最终一致性修复
+
+**文档内部矛盾修复。基线 `b43a3986…`，不重采证据、不改数据库。**
+
+**一、发现的内部矛盾**
+
+`statistics_consistency_audit.md` 自身前后矛盾：
+
+| 小节 | 原判定 |
+| --- | --- |
+| §4.1 | `statistics_current` 的 `determined` 标为「**残留（错误）**」，并写「存在当前有效字段残留，必须修复」 |
+| §4.5 / §4.6 | 同一处 `determined` 判为否定语境，属禁止用途说明，不计入残留 |
+
+CHANGELOG `.7` 采用后一种结论，与 §4.1 冲突。
+
+**二、`determined` 真实位置核验**
+
+全文件递归扫描，共 **4 处**：
+
+| # | 文件 | 字段路径 | 语境分类 |
+| --- | --- | --- | --- |
+| 1 | `official_source_search_log.json` | `statistics_current.boundary_rule` | **negation** |
+| 2 | `official_source_search_log.json` | `history_corrections[1].wrong_conclusion` | **history** |
+| 3 | `official_source_search_log.json` | `history_corrections[2].wrong_conclusion` | **history** |
+| 4 | `api_replay_trace_evidence.json` | `statistics_impact.forbidden_use[2]` | **forbidden_use** |
+
+**`assertion`（肯定性统计结论）为 0 处。**
+
+**三、判定方法升级为完整句义**
+
+不再使用固定字符窗口（前 40 字符），改为：
+
+1. 取 `determined` 所在的**完整句子**（以 `。` `；` 换行切分）；
+2. 在**句内**检索否定词（不得 / 不能 / 禁止 / 严禁 / 不应 / 切勿 / 不可）；
+3. 句内含否定词 → `negation`；
+4. 位于 `history_corrections` → `history`；
+5. 位于 `forbidden_use` → `forbidden_use`；
+6. 以上皆非 → `assertion`（即肯定性结论，出现即错误）。
+
+新增可复用模块 `scripts/determined_classify.py`：
+`classify_determined(text, path)` 与 `classify_all_determined(obj, path)`。
+
+**四、审计报告三节改为一致**
+
+| 小节 | 修复后 |
+| --- | --- |
+| §4.1 | `statistics_current` 的 `determined` 判为 **negation / 非残留**；删除「存在当前有效字段残留，必须修复」 |
+| §4.5 | 逐条列出 4 处真实位置、完整句子原文与分类依据；统计 assertion 0 处 |
+| §4.6 | 汇总同口径：当前有效字段（结论性）**0 条**、negation 1、history 2、forbidden_use 1 |
+
+**五、新增 6 项针对性测试**
+
+| 测试 | 内容 |
+| --- | --- |
+| `test_22` | `boundary_rule` 的 `determined` 必须按完整句义判为 `negation`，句内含「不得」「升级为 determined」 |
+| `test_22b` | 构造肯定性陈述必须判 `assertion`；真实 JSON 全部 4 处不得为 `assertion` |
+| `test_22c` | 四处必须各自正确分类（1 negation / 2 history / 1 forbidden_use），assertion 计数为 0 |
+| `test_22d` | 审计报告 §4.1 / §4.5 / §4.6 分类结果一致；§4.1 不得出现「残留（错误）」；全文不得出现「存在当前有效字段残留，必须修复」 |
+| `test_22e` | CHANGELOG 与审计报告对 `determined` 性质判断一致 |
+| `test_22f` | 不得通过删除 `determined`、删除 `history_corrections` 或缩小七字段扫描范围通过 |
+
+**六、保持不变的核心结论**
+
+| 项 | 状态 |
+| --- | --- |
+| 历史检索统计 | **9 / 8 / 1 / null / unknown** |
+| `total_request_count=11` | **仅作历史修正留痕，不得删除** |
+| 公告披露日 | **2026-10-31** |
+| 新基准生效日 | **2026-11-30** |
+| 旧基准结束日 / 中间版本 | **null / unknown** |
+| G004 | **P1 / unresolved** |
+| 活动缺口 / P0 / P1 | **13 / 0 / 4** |
+| 官方文件 / 规范化版本 | **208 / 10** |
+| 数据库 / 门禁 | **未写入 / 全部关闭** |
+
+**七、测试结果**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **53** | **53 passed / 0 failed / exit 0** |
+| 相关历史（22 文件） | **591** | **591 passed / 0 failed / exit 0** |
+
+**未执行 4353 项全量测试**，未引用任何旧全量结果。
+日志 HEAD 均为 `b43a3986e744`，EXIT_CODE 均为 0，COLLECTED 为 53 / 591。
+
+**八、保护**
+
+原始 PDF / DOCX / 其余 JSON / manifest **均未修改**；
+数据库**未写入**；门禁**未开放**。
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.7 G004历史修正记录扫描口径与审计文档一致性修复
 
 **文档一致性修复。基线 `d0988bbd…`，不重采证据、不改数据库。**
