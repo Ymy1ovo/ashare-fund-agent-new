@@ -3,21 +3,21 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b6_2_3_4_5_0_2_evide
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-46d00be5bcb6b737f7eea19fadeec746669633ff
+e36f95ff95d82021e60078748570b151b9d11126
 === HEAD_SHORT ===
-46d00be5bcb6
+e36f95ff95d8
 === START ===
-2026-12-07T17:32:00.777424
+2026-12-08T08:41:19.175133
 === END ===
-2026-12-07T17:32:08.240864
+2026-12-08T08:41:28.687792
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================= 17 passed in 6.35s ==============================
+============================= 21 passed in 8.28s ==============================
 === COLLECTED ===
-collected 17 items
+collected 21 items
 === COUNTS ===
-  passed  = 17
+  passed  = 21
   failed  = 0
   skipped = 0
   warning = 0
@@ -31,24 +31,28 @@ platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.
 cachedir: .pytest_cache
 rootdir: D:\ymy\jj-agent
 plugins: anyio-4.16.0
-collecting ... collected 17 items
+collecting ... collected 21 items
 
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_1_000300_level_matches_official PASSED [  5%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_2_not_promoted_by_name_alone PASSED [ 11%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_3_tr_codes_name_matches PASSED [ 17%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_4_dividend_detail_has_official_source PASSED [ 23%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_5_same_sample_has_official_source PASSED [ 29%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_6_temporal_per_file PASSED  [ 35%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_7_contract_search_unchanged PASSED [ 41%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_8_contract_flags_still_false PASSED [ 47%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_9_g002_still_p1_unresolved PASSED [ 52%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_10_three_stats_unchanged PASSED [ 58%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_11_docs_consistent PASSED   [ 64%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12_sha_protection PASSED    [ 70%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12b_db_and_gates PASSED     [ 76%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12c_other_funds_untouched PASSED [ 82%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13_no_vacuous PASSED        [ 88%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13b_no_empty_collection PASSED [ 94%]
-tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13c_no_keyword_only PASSED  [100%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_1_000300_level_matches_official PASSED [  4%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_2_not_promoted_by_name_alone PASSED [  9%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_3_tr_codes_name_matches PASSED [ 14%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_4_dividend_detail_has_official_source PASSED [ 19%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_5_same_sample_has_official_source PASSED [ 23%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_6_temporal_per_file PASSED  [ 28%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_7_contract_search_unchanged PASSED [ 33%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_8_contract_flags_still_false PASSED [ 38%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_9_g002_still_p1_unresolved PASSED [ 42%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_10_three_stats_unchanged PASSED [ 47%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_11_docs_consistent PASSED   [ 52%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12_sha_protection PASSED    [ 57%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12b_db_and_gates PASSED     [ 61%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_12c_other_funds_untouched PASSED [ 66%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13_no_vacuous PASSED        [ 71%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13b_no_empty_collection PASSED [ 76%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_13c_no_keyword_only PASSED  [ 80%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_14_tax_rule_per_index_precise PASSED [ 85%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_15_cannot_use_cooccurrence_as_proof PASSED [ 90%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_16_same_sample_limited_conclusion PASSED [ 95%]
+tests/test_3b6_2_3_4_5_0_2_evidence.py::test_17_independent_methodology_search_recorded PASSED [100%]
 
-============================= 17 passed in 6.35s ==============================
+============================= 21 passed in 8.28s ==============================

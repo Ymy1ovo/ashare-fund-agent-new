@@ -1,7 +1,7 @@
 {
- "phase": "3B-6.2.3.4.5.0.2",
- "input_head": "46d00be5bcb6b737f7eea19fadeec746669633ff",
- "generated_at": "2026-12-07T17:23:49",
+ "phase": "3B-6.2.3.4.5.0.3",
+ "input_head": "e36f95ff95d82021e60078748570b151b9d11126",
+ "generated_at": "2026-12-08T08:35:07",
  "fund_code": "050002",
  "fund_name": "博时裕富沪深300指数",
  "purpose": "核验沪深300指数身份与收益口径，判断合同是否指定具体口径",
@@ -118,5 +118,31 @@
  ],
  "methodology_obtained": true,
  "independent_methodology_for_tr": false,
- "independent_methodology_note": "H00300 / N00300 无独立编制方案文件（官方返回 404）；三者共用同一份《沪深300指数编制方案》。"
+ "independent_methodology_note": "H00300 / N00300 无独立编制方案文件（官方返回 404）；三者共用同一份《沪深300指数编制方案》。",
+ "independent_methodology_search": {
+  "phase": "3B-6.2.3.4.5.0.3",
+  "note": "H00300 / N00300 是否存在独立编制方案文件的检索记录",
+  "attempts": [
+   {
+    "index_code": "H00300",
+    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00300_Index_Methodology_cn.pdf",
+    "http_status": 404,
+    "content_type_returned": "image/jpeg",
+    "result": "not_found",
+    "source_level": "L1（中证指数官方 OSS）",
+    "checked_at": "2026-12-07"
+   },
+   {
+    "index_code": "N00300",
+    "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/N00300_Index_Methodology_cn.pdf",
+    "http_status": 404,
+    "content_type_returned": "image/jpeg",
+    "result": "not_found",
+    "source_level": "L1（中证指数官方 OSS）",
+    "checked_at": "2026-12-07"
+   }
+  ],
+  "conclusion": "官方仅提供一份统一编制方案（000300_Index_Methodology_cn.pdf），未提供 H00300 / N00300 独立编制方案文件。",
+  "independent_methodology_for_tr": false
+ }
 }

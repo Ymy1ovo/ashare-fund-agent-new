@@ -1,14 +1,15 @@
 {
- "phase": "3B-6.2.3.4.5.0.2",
- "input_head": "46d00be5bcb6b737f7eea19fadeec746669633ff",
- "generated_at": "2026-12-07T17:23:49",
+ "phase": "3B-6.2.3.4.5.0.3",
+ "input_head": "e36f95ff95d82021e60078748570b151b9d11126",
+ "generated_at": "2026-12-08T08:34:50",
  "fund_code": "050002",
  "three_layer_distinction": {
   "layer_1_index_identity": "指数身份：官方名称与代码的对应关系",
   "layer_2_index_own_return_type": "指数自身收益类型：价格/全收益/净收益",
   "layer_3_contract_specified": "基金合同实际指定的基准口径",
   "rule": "三层不可互推。第 1、2 层有官方证据，不代表第 3 层成立。",
-  "evidence_upgrade_note": "阶段3B-6.2.3.4.5.0.2：取得官方编制方案后，000300 的价格属性由「强推断」升级为「官方直接确认」；H00300/N00300 的分红处理细节获得官方原文；三者「同样本同权重规则」获得官方原文支持。**第 3 层（基金合同指定口径）结论不变：仍未确认。**"
+  "evidence_upgrade_note": "阶段3B-6.2.3.4.5.0.2：取得官方编制方案后，000300 的价格属性由「强推断」升级为「官方直接确认」；H00300/N00300 的分红处理细节获得官方原文；三者「同样本同权重规则」获得官方原文支持。**第 3 层（基金合同指定口径）结论不变：仍未确认。**",
+  "correspondence_refined": "阶段3B-6.2.3.4.5.0.3：逐指数核验 p7/p8 原文对应强度。000300（p8 独立单列）与 N00300（p7 逐字税后10%）为官方直接确认；H00300 的「税前」由公式段落对照推出，非并列句直接赋予；「三者同样本同权重」因原文未明文陈述，降级为有限结论。"
  },
  "candidates": {
   "000300": {
@@ -38,11 +39,13 @@
     "page": 8,
     "section": "5.2.1 除息",
     "publish": "2023-09",
-    "quote": "凡有样本除息（分红派息），沪深300指数不予修正，任其自然回落；沪深300全收益指数、沪深300净收益指数在样本除息日前按照除息参考价予以修正。"
+    "quote": "除息：凡有样本除息（分红派息），沪深300指数不予修正，任其自然回落；沪深300全收益指数、沪深300净收益指数在样本除息日前按照除息参考价予以修正。"
    },
-   "same_sample_and_weight": true,
-   "same_sample_and_weight_evidence": "官方编制方案第 7 页原文：「沪深 300 全收益指数、沪深 300 净收益指数与价格指数的**区别在于**样本公司发生分红派息时……点位不会自然回落」，即官方明确三者唯一差异是分红处理方式，样本与权重规则共用同一方案。",
-   "same_sample_and_weight_level": "official_direct"
+   "same_sample_and_weight": null,
+   "same_sample_and_weight_evidence": "p7 原文仅写「沪深300全收益指数、沪深300净收益指数与价格指数的**区别在于**样本公司发生分红派息时……点位不会自然回落」。该句**只说明分红处理这一处差异**，**未明文写「三者使用相同样本」「使用相同权重计算方法」**。",
+   "same_sample_and_weight_level": "not_directly_stated",
+   "correspondence_strength": "**独立单列**：p8 该句把「沪深300指数」与另两种指数分开陈述，直接对应 000300，无歧义。",
+   "same_sample_and_weight_limited_conclusion": "官方原文支持的有限结论：**在分红派息处理上**，全收益/净收益指数与价格指数表现不同；三者同属沪深300系列、共用同一编制方案文件、基日与基点相同。**不等于**所有计算规则完全相同——编制方案未逐一对比样本空间、选样方法与权重计算。"
   },
   "H00300": {
    "index_code": "H00300",
@@ -65,17 +68,22 @@
    "raw_file": "reports/evidence/phase3B6_2_3_4_5_0/raw/csindex_H00300_basic.json",
    "specified_by_fund_contract": false,
    "specified_by_fund_contract_note": "050002 合同与招募说明书原文均未出现该指数代码，基准表述仅为「95%的沪深300指数加5%的银行同业存款利率」，未指明价格/全收益/净收益口径。",
-   "self_return_type_evidence_level": "official_direct",
+   "self_return_type_evidence_level": "official_direct_name",
    "self_return_type_source": {
     "file": "csindex_000300_methodology_cn.pdf",
     "page": 7,
-    "section": "4 指数计算",
+    "section": "4 指数计算 — 沪深300全收益指数公式",
     "publish": "2023-09",
-    "quote": "沪深300全收益指数、净收益指数的计算中考虑了样本税前、税后现金红利的再投资收益。"
+    "quote": "沪深300全收益指数：T日全收益指数=T-1日全收益指数收盘点位×（Σ样本T日收盘价×T日调整股本数×T日汇率）/（Σ样本T日开盘参考价×T日调整股本数×T日汇率）；其中开盘参考价是指根据公司事件（如现金分红）调整的当日开盘参考价格。"
    },
-   "same_sample_and_weight": true,
-   "same_sample_and_weight_evidence": "官方编制方案第 7 页原文：「沪深 300 全收益指数、沪深 300 净收益指数与价格指数的**区别在于**样本公司发生分红派息时……点位不会自然回落」，即官方明确三者唯一差异是分红处理方式，样本与权重规则共用同一方案。",
-   "same_sample_and_weight_level": "official_direct"
+   "same_sample_and_weight": null,
+   "same_sample_and_weight_evidence": "p7 原文仅写「沪深300全收益指数、沪深300净收益指数与价格指数的**区别在于**样本公司发生分红派息时……点位不会自然回落」。该句**只说明分红处理这一处差异**，**未明文写「三者使用相同样本」「使用相同权重计算方法」**。",
+   "same_sample_and_weight_level": "not_directly_stated",
+   "correspondence_strength": "**中等**：p7 首句「考虑了样本税前、税后现金红利的再投资收益」是**并列句**，未逐字写「全收益=税前、净收益=税后」；但紧随其后的分段落**逐指数单列公式**，全收益指数段仅出现「开盘参考价」（无「税后」「税率」），净收益指数段明确「税后」「适用税率 10%」。因此「全收益=税前」由**公式段落对照**推出，非首句并列句直接赋予。",
+   "tax_treatment": "pre_tax",
+   "tax_treatment_level": "derived_by_formula_contrast",
+   "tax_treatment_note": "全收益指数公式段未出现「税后」或「税率」，净收益段明确「税后、税率10%」；由此对照得出全收益为税前口径。",
+   "same_sample_and_weight_limited_conclusion": "官方原文支持的有限结论：**在分红派息处理上**，全收益/净收益指数与价格指数表现不同；三者同属沪深300系列、共用同一编制方案文件、基日与基点相同。**不等于**所有计算规则完全相同——编制方案未逐一对比样本空间、选样方法与权重计算。"
   },
   "N00300": {
    "index_code": "N00300",
@@ -102,13 +110,17 @@
    "self_return_type_source": {
     "file": "csindex_000300_methodology_cn.pdf",
     "page": 7,
-    "section": "4 指数计算",
+    "section": "4 指数计算 — 沪深300净收益指数公式",
     "publish": "2023-09",
-    "quote": "沪深300全收益指数、净收益指数的计算中考虑了样本税前、税后现金红利的再投资收益。开盘参考净价是指根据公司事件（如现金分红）调整的当日税后开盘参考价格，适用税率为10%。"
+    "quote": "开盘参考净价是指根据公司事件（如现金分红）调整的当日税后开盘参考价格，适用税率为 10%。"
    },
-   "same_sample_and_weight": true,
-   "same_sample_and_weight_evidence": "官方编制方案第 7 页原文：「沪深 300 全收益指数、沪深 300 净收益指数与价格指数的**区别在于**样本公司发生分红派息时……点位不会自然回落」，即官方明确三者唯一差异是分红处理方式，样本与权重规则共用同一方案。",
-   "same_sample_and_weight_level": "official_direct"
+   "same_sample_and_weight": null,
+   "same_sample_and_weight_evidence": "p7 原文仅写「沪深300全收益指数、沪深300净收益指数与价格指数的**区别在于**样本公司发生分红派息时……点位不会自然回落」。该句**只说明分红处理这一处差异**，**未明文写「三者使用相同样本」「使用相同权重计算方法」**。",
+   "same_sample_and_weight_level": "not_directly_stated",
+   "correspondence_strength": "**强**：p7 净收益指数公式段落中**逐字**写有「税后」「适用税率为 10%」，直接对应 N00300。",
+   "tax_treatment": "after_tax_10pct",
+   "tax_treatment_level": "official_direct",
+   "same_sample_and_weight_limited_conclusion": "官方原文支持的有限结论：**在分红派息处理上**，全收益/净收益指数与价格指数表现不同；三者同属沪深300系列、共用同一编制方案文件、基日与基点相同。**不等于**所有计算规则完全相同——编制方案未逐一对比样本空间、选样方法与权重计算。"
   }
  },
  "methodology_obtained": true,

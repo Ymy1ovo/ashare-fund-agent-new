@@ -27,7 +27,7 @@ E420 = REPORTS / "evidence" / "phase3B6_2_3_4_2_0"
 E410 = REPORTS / "evidence" / "phase3B6_2_3_4_1_0"
 DB = ROOT / "data" / "fund_agent.db"
 
-INPUT_HEAD = "46d00be5bcb6b737f7eea19fadeec746669633ff"
+INPUT_HEAD = "e36f95ff95d82021e60078748570b151b9d11126"
 P3_IDS = ["G107", "G108", "G109", "G110", "G111", "G112", "G113"]
 LOG_NAMES = ["pytest_special_output.txt", "pytest_related_output.txt",
              "pytest_full_output.txt"]

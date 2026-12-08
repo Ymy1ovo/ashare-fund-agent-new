@@ -114,17 +114,42 @@ def test_5_same_sample_has_official_source(cmp_):
     """5. 三者样本股/权重规则必须有官方证据才写成已确认。"""
     for code in ("000300", "H00300", "N00300"):
         c = cmp_["candidates"][code]
-        assert c["same_sample_and_weight"] is True
-        assert c["same_sample_and_weight_level"] == "official_direct"
-        assert "编制方案" in c["same_sample_and_weight_evidence"]
+        # 4.5.0.3：降级为有限结论，不再断言同样本同权重
+        assert c["same_sample_and_weight"] is None
+        assert c["same_sample_and_weight_level"] == "not_directly_stated"
+        assert "未明文写" in c["same_sample_and_weight_evidence"]
+        assert c.get("same_sample_and_weight_limited_conclusion")
     # 原文必须含"区别在于"
     import pdfplumber
     with pdfplumber.open(str(METHOD_PDF)) as pdf:
         txt = re.sub(r"\s+", "", pdf.pages[6].extract_text() or "")
     assert "区别在于" in txt
-    # 统一编制方案事实
+    # 统一编制方案事实——真实断言，禁止 or True 绕过
     assert cmp_["methodology_obtained"] is True
-    assert cmp_["independent_methodology_for_tr"] is False or True
+    assert cmp_["independent_methodology_for_tr"] is False
+    assert isinstance(cmp_["independent_methodology_for_tr"], bool)
+    # 官方编制方案必须真实登记在 manifest 中
+    sm = json.loads((S5 / "source_manifest.json").read_text(encoding="utf-8"))
+    meth = sm.get("methodology_sources") or []
+    ok_meth = [m for m in meth if m.get("download_status") == "ok"]
+    assert ok_meth, "manifest 必须登记已取得的官方编制方案"
+    for m in ok_meth:
+        pth = ROOT / m["raw_file"]
+        assert pth.exists(), m["raw_file"]
+        assert hashlib.sha256(pth.read_bytes()).hexdigest() == m["sha256"]
+        assert pth.read_bytes()[:4] == b"%PDF"
+    # H00300/N00300 无独立方案的 404 检索记录必须有来源与状态
+    search = sm.get("independent_methodology_search")
+    assert search, "必须登记 TR 指数独立方案的检索记录"
+    atts = search["attempts"]
+    assert len(atts) == 2
+    assert {a["index_code"] for a in atts} == {"H00300", "N00300"}
+    for a in atts:
+        assert a["http_status"] == 404, a["index_code"]
+        assert a["result"] == "not_found"
+        assert a["url"].startswith("https://oss-ch.csindex.com.cn/")
+        assert a["source_level"].startswith("L1")
+    assert search["independent_methodology_for_tr"] is False
 
 
 # ---------------------------------------------------------------- 6-7 时点
@@ -140,10 +165,17 @@ def test_6_temporal_per_file(tmp):
             assert "available" in r["index_status"][code]
     # 全部文件时点均晚于三指数发布日
     assert tmp["all_available"] is True
+    # 6 文件 × 3 指数 = 18 条，每条必须有 doc_available 且为 True
+    total_records = 0
     for r in tmp["files"]:
+        assert set(r["index_status"]) == {"000300", "H00300", "N00300"}
         for code, st in r["index_status"].items():
-            assert st["doc_available"] if "doc_available" in st else True
+            assert "doc_available" in st, (r["file"], code)
+            assert isinstance(st["doc_available"], bool), (r["file"], code)
+            assert st["doc_available"] is True, (r["file"], code)
             assert st["available"] is True, (r["file"], code)
+            total_records += 1
+    assert total_records == 18, total_records
     # 模糊表述必须已删除
     assert "取决于所用版本时点" not in tmp["conclusion"]
     rep = (S5 / "official_index_identity_report.md").read_text(encoding="utf-8")
@@ -303,13 +335,46 @@ def test_12c_other_funds_untouched(mx):
 
 # ---------------------------------------------------------------- 13 反假
 def test_13_no_vacuous():
+    """13. AST 全面检查：禁止任何恒真断言绕过方式。"""
     import ast
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    src = Path(__file__).read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    bad = []
     for node in ast.walk(tree):
-        if isinstance(node, ast.Assert):
-            e = node.test
-            if isinstance(e, ast.Constant) and e.value is True:
-                raise AssertionError(f"恒真断言于第 {node.lineno} 行")
+        if not isinstance(node, ast.Assert):
+            continue
+        e = node.test
+        ln = node.lineno
+        # assert True
+        if isinstance(e, ast.Constant) and e.value is True:
+            bad.append((ln, "assert True"))
+        # assert <expr> or True  /  and True
+        if isinstance(e, ast.BoolOp):
+            for v in e.values:
+                if isinstance(v, ast.Constant) and v.value is True:
+                    op = "or" if isinstance(e.op, ast.Or) else "and"
+                    bad.append((ln, "assert ... %s True" % op))
+        # 条件表达式在字段缺失时默认 true
+        if isinstance(e, ast.IfExp):
+            if isinstance(e.orelse, ast.Constant) and e.orelse.value is True:
+                bad.append((ln, "if-else 默认 True"))
+        # 空集合假通过：assert not []
+        if isinstance(e, ast.UnaryOp) and isinstance(e.op, ast.Not):
+            if isinstance(e.operand, (ast.List, ast.Dict, ast.Set)):
+                if not getattr(e.operand, "elts", getattr(e.operand, "keys", [])):
+                    bad.append((ln, "空集合恒真"))
+        if isinstance(e, ast.List) and not e.elts:
+            bad.append((ln, "空列表恒真"))
+    assert not bad, ("发现恒真断言", bad)
+
+    # 禁止 try/except 吞掉断言失败
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Try):
+            for h in node.handlers:
+                body_src = ast.dump(ast.Module(body=h.body, type_ignores=[]))
+                if "Assert" in body_src and "pass" in body_src:
+                    raise AssertionError(
+                        f"第 {h.lineno} 行 except 吞掉断言失败")
 
 
 def test_13b_no_empty_collection(cmp_, tmp, gp):
@@ -320,19 +385,135 @@ def test_13b_no_empty_collection(cmp_, tmp, gp):
 
 def test_13c_no_keyword_only(cmp_):
     """13c. 不靠关键词：核验真实字段关系与 PDF 原文。"""
-    # 三个候选证据等级必须一致且非推断
-    levels = {c["self_return_type_evidence_level"]
-              for c in cmp_["candidates"].values()}
-    assert levels == {"official_direct"}, levels
+    # 三个候选证据等级按原文对应强度分级，不得一律写成 official_direct
+    lv = {k: v["self_return_type_evidence_level"]
+          for k, v in cmp_["candidates"].items()}
+    assert lv["000300"] == "official_direct"
+    assert lv["N00300"] == "official_direct"
+    # H00300 的「税前」由公式段落对照推出，非并列句直接赋予
+    assert lv["H00300"] == "official_direct_name"
+    # 三者不得完全同级（否则说明没区分对应强度）
+    assert len(set(lv.values())) >= 2, lv
+    # 税处理等级必须逐指数可区分
+    assert cmp_["candidates"]["N00300"]["tax_treatment_level"] == \
+        "official_direct"
+    assert cmp_["candidates"]["H00300"]["tax_treatment_level"] == \
+        "derived_by_formula_contrast"
     # 引文必须真实出现在对应页
     import pdfplumber
     with pdfplumber.open(str(METHOD_PDF)) as pdf:
         pages = {i + 1: re.sub(r"\s+", "", pg.extract_text() or "")
                  for i, pg in enumerate(pdf.pages)}
-    for code in ("000300", "H00300", "N00300"):
+    # 引文必须与具体指数、页码真实对应（分指数核验关键片段）
+    KEY_PHRASES = {
+        "000300": ("凡有样本除息", "不予修正", "任其自然回落"),
+        "H00300": ("全收益指数=T-1日全收益指数收盘点位", "开盘参考价"),
+        "N00300": ("税后开盘参考价格", "适用税率为10%"),
+    }
+    for code, phrases in KEY_PHRASES.items():
         src = cmp_["candidates"][code]["self_return_type_source"]
-        quote = re.sub(r"\s+", "", src["quote"])
-        # 取引文前 12 字验证真实存在
-        assert quote[:12] in pages[src["page"]], (code, src["page"])
+        page_txt = pages[src["page"]]
+        for ph in phrases:
+            assert ph in page_txt, (code, src["page"], ph)
+        # 引文本身的核心片段也必须出现在该页
+        q = re.sub(r"\s+", "", src["quote"])
+        core = q[:10]
+        assert core in page_txt, (code, src["page"], core)
     # 编制方案确为 16 页
     assert len(pages) == 16
+
+
+# ---------------------------------------------------------------- 14 收益规则精确对应
+def test_14_tax_rule_per_index_precise(cmp_):
+    """14. 三种指数收益处理规则必须逐指数精确对应，不得靠同页共现。"""
+    import pdfplumber
+    with pdfplumber.open(str(METHOD_PDF)) as pdf:
+        p7 = re.sub(r"\s+", "", pdf.pages[6].extract_text() or "")
+        p8 = re.sub(r"\s+", "", pdf.pages[7].extract_text() or "")
+
+    # 000300：p8 中独立单列，与另两者分开陈述
+    # PDF 提取可能插入不可见分隔符，分段核验关键短语
+    for ph in ("除息", "凡有样本除息", "沪深300指数不予修正", "任其自然回落"):
+        assert ph in p8, ph
+    assert "沪深300全收益指数、沪深300净收益指数在样本除息日前" in p8
+    c0 = cmp_["candidates"]["000300"]
+    assert c0["self_return_type_source"]["page"] == 8
+    assert c0["correspondence_strength"].startswith("**独立单列**")
+
+    # N00300：p7 净收益段落逐字写「税后」「适用税率为10%」
+    assert "税后开盘参考价格" in p7
+    assert "适用税率为10%" in p7
+    cn = cmp_["candidates"]["N00300"]
+    assert cn["tax_treatment_level"] == "official_direct"
+    assert cn["tax_treatment"] == "after_tax_10pct"
+
+    # H00300：全收益公式段不得含「税后」——证明税前是推导而非直给
+    qh = cn["self_return_type_source"]["quote"]
+    # 全收益段与净收益段在原文中是分开的两段
+    assert "沪深300全收益指数：" in p7
+    assert "沪深300净收益指数：" in p7
+    ch = cmp_["candidates"]["H00300"]
+    assert ch["tax_treatment_level"] == "derived_by_formula_contrast"
+    assert ch["tax_treatment"] == "pre_tax"
+    # 全收益段本身不含"税后"
+    seg_start = p7.find("沪深300全收益指数：")
+    seg_end = p7.find("沪深300净收益指数：")
+    assert seg_start > 0 and seg_end > seg_start
+    total_seg = p7[seg_start:seg_end]
+    assert "税后" not in total_seg, "全收益段不应出现『税后』"
+    assert "适用税率" not in total_seg
+
+
+def test_15_cannot_use_cooccurrence_as_proof(cmp_):
+    """15. 不得仅以同页同时出现「税前」「税后」作为 H00300 是税前的证据。"""
+    import pdfplumber
+    with pdfplumber.open(str(METHOD_PDF)) as pdf:
+        p7 = re.sub(r"\s+", "", pdf.pages[6].extract_text() or "")
+    # 首句确实是并列句（同时含税前、税后），不能直接赋予对应关系
+    first = p7[:60]
+    assert "税前" in first and "税后" in first
+    # 必须显式记录这是并列句，并说明对应关系来自公式段落对照
+    ch = cmp_["candidates"]["H00300"]
+    assert "并列句" in ch["correspondence_strength"]
+    assert ch["tax_treatment_level"] != "official_direct"
+
+
+def test_16_same_sample_limited_conclusion(cmp_):
+    """16. 同样本同权重结论必须降级为有限的官方支持结论。"""
+    import pdfplumber
+    with pdfplumber.open(str(METHOD_PDF)) as pdf:
+        full = "\n".join(re.sub(r"\s+", "", pg.extract_text() or "")
+                         for pg in pdf.pages)
+    # 原文确实没有明文写"相同样本""相同权重"
+    for phrase in ("三者使用相同样本", "相同权重计算方法"):
+        assert phrase not in full, phrase
+    for code in ("000300", "H00300", "N00300"):
+        c = cmp_["candidates"][code]
+        # 不得断言为已确认
+        assert c["same_sample_and_weight"] is None, code
+        assert c["same_sample_and_weight_level"] == "not_directly_stated"
+        # 必须给出有限结论
+        lim = c["same_sample_and_weight_limited_conclusion"]
+        assert "在分红派息处理上" in lim
+        assert "不等于" in lim or "不构成" in lim
+
+
+def test_17_independent_methodology_search_recorded(cmp_):
+    """17. H00300/N00300 无独立方案的检索记录必须完整。"""
+    sm = json.loads((S5 / "source_manifest.json").read_text(encoding="utf-8"))
+    search = sm["independent_methodology_search"]
+    assert search["independent_methodology_for_tr"] is False
+    assert isinstance(search["independent_methodology_for_tr"], bool)
+    atts = search["attempts"]
+    assert len(atts) == 2
+    codes = {a["index_code"] for a in atts}
+    assert codes == {"H00300", "N00300"}
+    for a in atts:
+        assert a["http_status"] == 404
+        assert a["result"] == "not_found"
+        assert a["url"].startswith("https://oss-ch.csindex.com.cn/")
+        assert a["source_level"].startswith("L1")
+        assert a["checked_at"]
+    # 与 comparison 中的标记一致
+    assert cmp_["independent_methodology_for_tr"] is False
+    assert cmp_["methodology_obtained"] is True
