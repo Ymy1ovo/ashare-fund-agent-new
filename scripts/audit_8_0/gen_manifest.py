@@ -109,6 +109,14 @@ rec = {
         'file': 'reports/evidence/phase3B8_0/_audit_facts.json',
         'sha256': sha(OUT / '_audit_facts.json'),
     },
+    'audit_verification_log': {
+        'file': 'reports/evidence/phase3B8_0/audit_verification_log.txt',
+        'sha256': sha(OUT / 'audit_verification_log.txt'),
+        'checks_passed': 57,
+        'checks_failed': 0,
+        'note': '由 scripts/audit_8_0/verify_stats.py 生成，'
+                '核对三项纠错与基础统计一致性',
+    },
     'official_evidence_files': ev_check,
     'official_evidence_summary': {
         'count': len(ev_check),
@@ -129,6 +137,51 @@ rec = {
         'ready_for_formal_ranking': False,
         'benchmark_fully_reproducible': False,
     },
+    'phase3B8_0_1_corrections': [
+        {
+            'id': 1,
+            'subject': '000051 的 1% 从权重成分改为固定年收益率加项',
+            'before': '登记为 fixed_rate 权重成分，0.95+0.01=96%，判为权重错误',
+            'after': ('标记为固定年收益率加项（is_weight=False），'
+                      '剔除后权重 95%；异常归类改为 B 类特殊公式结构'),
+            'evidence': '库内 benchmark_raw_text（platform 级）',
+            'unresolved': '「按期间折算」具体规则未知，保持 unknown',
+        },
+        {
+            'id': 2,
+            'subject': '000012 上证国债指数从股票指数重分类为债券指数',
+            'before': '沿用数据库 component_type=index，归入股票指数',
+            'after': ('审计语义分类为 bond_index；'
+                      '股票指数 18→17，债券指数 5→6'),
+            'evidence': ('指数名「上证国债指数」+ '
+                         '归档 519066 合同 p62 标注 bond_index'),
+            'db_unchanged': True,
+            'note': '数据库 component_type 仍是 index，本版不改库',
+        },
+        {
+            'id': 3,
+            'subject': '001938 旧版与现行公式分别列示',
+            'before': '把库内中证500与任务描述中证800写成「冲突」',
+            'after': ('不冲突：库内是旧版未更新；'
+                      '公告证明自 2026-11-30 起变更为中证800'),
+            'evidence': {
+                'file': 'reports/evidence/phase3B6_2_3_4_2_0/raw/'
+                        '001938_benchmark_change_notice_01.pdf',
+                'sha256': '3b011461cd7e4e8cfc355c2ead61565f9745efd32ef3aca0334d7e34e12e23f8',
+                'page': 12,
+                'page_locator_status': 'verified',
+                'announcement_date': '2026-10-30',
+                'effective_date': '2026-11-30',
+                'evidence_level': 'L1',
+            },
+            'unresolved': [
+                '旧版官方原文与生效日未取得',
+                '现行版完整权重未由公告给出',
+                '中证综合债券指数代码与收益口径未取得',
+                '旧版结束日保持 null',
+            ],
+        },
+    ],
     'no_changes_declared': [
         '未修改生产代码',
         '未修改测试代码',
