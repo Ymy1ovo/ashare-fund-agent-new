@@ -1,7 +1,7 @@
 === 3B-8.0.1.1.4 审计验证日志 ===
-生成时间: 2026-12-09T14:56:44.719358
+生成时间: 2026-12-09T15:21:39.441021
 生成ID: 3B-8.0.1.1.4
-输入 HEAD: fbd88644a74107ea96df89b2b05edadf405a60f5
+输入 HEAD: 824d46261e072e6e4d07125b0ce36bc223685587
 
 ============================================================
 第一部分：内容验证（scripts/audit_8_0/verify_stats.py）
@@ -141,19 +141,19 @@ OK   顶部与第七节 A 基金数一致
 OK   顶部与第七节 A 版本数一致
 
 === 14. 五份报告元数据统一 ===
-OK   master 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   master 输入HEAD = 当前HEAD  824d46261e072e6e4d07125b0ce36bc223685587
 OK   master 修订版本 = PHASE  3B-8.0.1.1.4
 OK   master 报告批次 = PHASE  3B-8.0.1.1.4
-OK   weight 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   weight 输入HEAD = 当前HEAD  824d46261e072e6e4d07125b0ce36bc223685587
 OK   weight 修订版本 = PHASE  3B-8.0.1.1.4
 OK   weight 报告批次 = PHASE  3B-8.0.1.1.4
-OK   timeline 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   timeline 输入HEAD = 当前HEAD  824d46261e072e6e4d07125b0ce36bc223685587
 OK   timeline 修订版本 = PHASE  3B-8.0.1.1.4
 OK   timeline 报告批次 = PHASE  3B-8.0.1.1.4
-OK   index 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   index 输入HEAD = 当前HEAD  824d46261e072e6e4d07125b0ce36bc223685587
 OK   index 修订版本 = PHASE  3B-8.0.1.1.4
 OK   index 报告批次 = PHASE  3B-8.0.1.1.4
-OK   plan 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   plan 输入HEAD = 当前HEAD  824d46261e072e6e4d07125b0ce36bc223685587
 OK   plan 修订版本 = PHASE  3B-8.0.1.1.4
 OK   plan 报告批次 = PHASE  3B-8.0.1.1.4
 
@@ -231,24 +231,24 @@ OK   负向测试 exit=0
 OK   恢复后基线通过
 === D4. 生成元数据全部一致 ===
 OK   五份报告 generated_at 相同
-OK   phase3B8_0_master_audit.md 生成时间统一  2026-12-09T14:56:44.719358
-OK   phase3B8_0_master_audit.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_master_audit.md 生成时间统一  2026-12-09T15:21:39.441021
+OK   phase3B8_0_master_audit.md 输入HEAD正确  824d46261e072e6e4d07125b0ce36bc223685587
 OK   phase3B8_0_master_audit.md 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_weight_evidence_audit.m 生成时间统一  2026-12-09T14:56:44.719358
-OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_weight_evidence_audit.m 生成时间统一  2026-12-09T15:21:39.441021
+OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  824d46261e072e6e4d07125b0ce36bc223685587
 OK   phase3B8_0_weight_evidence_audit.m 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_timeline_audit.md 生成时间统一  2026-12-09T14:56:44.719358
-OK   phase3B8_0_timeline_audit.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_timeline_audit.md 生成时间统一  2026-12-09T15:21:39.441021
+OK   phase3B8_0_timeline_audit.md 输入HEAD正确  824d46261e072e6e4d07125b0ce36bc223685587
 OK   phase3B8_0_timeline_audit.md 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_index_data_audit.md 生成时间统一  2026-12-09T14:56:44.719358
-OK   phase3B8_0_index_data_audit.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_index_data_audit.md 生成时间统一  2026-12-09T15:21:39.441021
+OK   phase3B8_0_index_data_audit.md 输入HEAD正确  824d46261e072e6e4d07125b0ce36bc223685587
 OK   phase3B8_0_index_data_audit.md 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_remediation_plan.md 生成时间统一  2026-12-09T14:56:44.719358
-OK   phase3B8_0_remediation_plan.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_remediation_plan.md 生成时间统一  2026-12-09T15:21:39.441021
+OK   phase3B8_0_remediation_plan.md 输入HEAD正确  824d46261e072e6e4d07125b0ce36bc223685587
 OK   phase3B8_0_remediation_plan.md 生成ID正确  3B-8.0.1.1.4
-OK   manifest.generated_at = 统一生成时间  2026-12-09T14:56:44.719358
+OK   manifest.generated_at 格式合法  2026-12-09T15:21:39.441021
 OK   manifest.generation_id = 统一ID
-OK   manifest.input_head = 基线 HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   manifest.input_head = 基线 HEAD  824d46261e072e6e4d07125b0ce36bc223685587
 OK   manifest.report_batch = 统一ID
 === D5. 五份报告 SHA256 与 manifest 一致 ===
 OK   SHA256 phase3B8_0_index_data_audit.md
@@ -259,22 +259,40 @@ OK   SHA256 phase3B8_0_weight_evidence_audit.md
 === D6. 工作区状态如实记录 ===
 OK   manifest 记录了工作区状态
 OK   工作区状态已记录
-OK   工作区记录与实测同源（无伪造）  rec=17 cur=17
+OK   工作区记录与实测同源（无伪造）  rec=16 cur=16
 OK   未声称工作区干净（提交前不应为干净）  is_clean=False
 OK   工作区按类区分（已跟踪/新未跟踪/既有未跟踪）
 OK   既有未跟踪证据目录未删除
 OK   临时补丁脚本已清理  []
-
-============================================================
+=== D7. 清理结果与快照时序 ===
+SKIP D7（预检阶段，清理尚未执行；由阶段12 以 --strict-cleanup 校验）
 交付完整性：通过 57 项，失败 0 项
 JSON 结果已写出: _dv.json
 verify_delivery EXIT=0
 
 ============================================================
-本次真实执行结果（三部分分开，不得相加）
+第四部分：临时执行文件清理结果（阶段9 实测）
+============================================================
+清理时点: 2026-12-09T15:21:57.971208
+
+| 文件 | 清理前存在 | 已删除 | 清理后存在 |
+| --- | --- | --- | --- |
+| `_vr.json` | 是 | 是 | 否 |
+| `_nr.json` | 是 | 是 | 否 |
+| `_dv.json` | 是 | 是 | 否 |
+| `.generation.json` | 是 | 是 | 否 |
+
+说明：`_frozen.json` 与 `.generation.json` 是 manifest 的数据源，必须保留到 manifest 定稿之后才删除，因此本表只记录阶段9 第一批清理的结果；这两项在阶段11 之后清理，最终状态见 manifest.temp_file_cleanup。
+
+清理后仍存在的临时文件（阶段9 结束时）: 无
+清理结论: 全部清理完成
+
+============================================================
+本次真实执行结果（四部分分开，不得相加）
 ============================================================
 内容验证    : 共 122 项，通过 122 项，失败 0 项，退出码 0
 负向测试    : 4 项注入，全部识别=True，全部恢复=True，退出码 0
 交付完整性  : 共 57 项，通过 57 项，失败 0 项，退出码 0
+临时文件清理: 全部完成
 
-说明：三部分检查对象不同，数量不得相加或合并。
+说明：前三部分检查对象不同，数量不得相加或合并。

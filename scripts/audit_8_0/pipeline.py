@@ -11,12 +11,20 @@
     阶段1  全量重生成：facts → 五份报告
     阶段2  正式内容验证（verify_stats --json-out），结果落 _vr.json
     阶段3  负向测试（negative_test --json-out），结果落 _nr.json
-    阶段4  依据 2/3 的真实结果生成 manifest
-    阶段5  交付完整性核验（verify_delivery.py）
-    若阶段5失败 → 修复后从阶段0 重来，绝不沿用旧结果
+    阶段4  预生成 manifest 骨架
+    阶段5  交付完整性核验第一遍（预检，不采用其结论）
+    阶段6  定稿 manifest 首轮
+    阶段7  交付完整性核验第二遍（正式）
+    阶段8  写日志占位（含前置明细）
+    阶段9  清理临时执行文件（先清理）
+    阶段10 写正式日志（含清理结果）
+    阶段11 定稿 manifest（快照为清理后真实状态）
+    阶段12 终检
+    若终检失败 → 修复后从阶段0 重来，绝不沿用旧结果
 """
 import json
 import os
+from datetime import datetime
 import shutil
 import subprocess
 import sys
@@ -251,15 +259,195 @@ def main():
         '\n'.join(log_parts) + '\n', encoding='utf-8', newline='\n')
     print('    已写出日志')
 
-    # ---------------- 阶段9：定稿 manifest（消费最终日志与 _dv.json）
-    print('\n--- 阶段9 定稿 manifest（最终）---')
+    # ---------------- 阶段9：清理临时执行文件（先清理，后归档）
+    # 顺序理由：manifest 的 worktree 快照必须反映清理后的真实状态，
+    # 日志必须记录清理结果，因此清理必须发生在写日志与定稿 manifest 之前。
+    # ---------------- 阶段8b：固化验证结果（供清理后 manifest 引用）
+    # 清理前把三项结果写入持久文件，避免 manifest 依赖将被删除的临时文件。
+    print('\n--- 阶段8b 固化验证结果 ---')
+    frozen = {
+        'generation_id': g['generation_id'],
+        'generated_at': g['generated_at'],
+        'input_head': g['input_head'],
+        'content_verification': {
+            'kind': vr['kind'],
+            'checks_total': vr['checks_total'],
+            'checks_passed': vr['checks_passed'],
+            'checks_failed': vr['checks_failed'],
+            'exit_code': vr['exit_code'],
+        },
+        'negative_test': {
+            'injection_count': nr['injection_count'],
+            'all_detected': nr['all_detected'],
+            'all_restored': nr['all_restored'],
+            'exit_code': nr['exit_code'],
+            'injections': nr['injections'],
+            'baseline_after_restore_passed':
+                nr.get('baseline_after_restore_passed'),
+        },
+        'delivery_verification': ({
+            'kind': dv['kind'],
+            'checks_total': dv['checks_total'],
+            'checks_passed': dv['checks_passed'],
+            'checks_failed': dv['checks_failed'],
+            'exit_code': dv['exit_code'],
+        } if dv else None),
+    }
+    (BASE / '_frozen.json').write_text(
+        json.dumps(frozen, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8', newline='\n')
+    print('    已固化: _frozen.json')
+
+    print('\n--- 阶段9 清理临时执行文件 ---')
+    # 先判定前置验证是否全绿；只有全绿才清理，否则保留供排查。
+    pre_ok = (vr['exit_code'] == 0 and nr['exit_code'] == 0
+              and rd2.returncode == 0)
+    ok = pre_ok
+    # _frozen.json 留到 manifest 定稿后清理（它是 manifest 的数据源）
+    targets = ['_vr.json', '_nr.json', '_dv.json', '.generation.json']
+    cleanup_records = []
+    cleanup_time = datetime.now().isoformat()
+    if ok:
+        for name in targets:
+            f = BASE / name
+            existed_before = f.exists()
+            if existed_before:
+                f.unlink()
+            exists_after = f.exists()
+            cleanup_records.append({
+                'file': name,
+                'existed_before_cleanup': existed_before,
+                'removed': existed_before and not exists_after,
+                'exists_after_cleanup': exists_after,
+            })
+            print('    %-20s 清理前=%-5s 已删除=%-5s 清理后=%s'
+                  % (name, existed_before,
+                     existed_before and not exists_after, exists_after))
+    else:
+        for name in targets:
+            f = BASE / name
+            cleanup_records.append({
+                'file': name,
+                'existed_before_cleanup': f.exists(),
+                'removed': False,
+                'exists_after_cleanup': f.exists(),
+                'skipped_reason': '验证未全绿，保留供排查',
+            })
+        print('    跳过清理：验证未全绿，保留临时文件供排查')
+
+    still_present = [r['file'] for r in cleanup_records
+                     if r['exists_after_cleanup']]
+    cleanup_ok = ok and not still_present
+    print('    清理后仍存在: %s'
+          % (still_present if still_present else '（无）'))
+
+    # ---------------- 阶段10：写正式验证日志（含清理结果）
+    print('\n--- 阶段10 写入正式验证日志 ---')
+    log_parts = [
+        '=== %s 审计验证日志 ===' % g['generation_id'],
+        '生成时间: %s' % g['generated_at'],
+        '生成ID: %s' % g['generation_id'],
+        '输入 HEAD: %s' % g['input_head'],
+        '',
+        '=' * 60,
+        '第一部分：内容验证（scripts/audit_8_0/verify_stats.py）',
+        '=' * 60,
+        verify_stdout.rstrip(),
+        'verify_stats EXIT=%d' % rv.returncode,
+        '',
+        '=' * 60,
+        '第二部分：负向测试（scripts/audit_8_0/negative_test.py）',
+        '=' * 60,
+        negative_stdout.rstrip(),
+        'negative_test EXIT=%d' % rn.returncode,
+        '',
+        '=' * 60,
+        '第三部分：交付完整性核验（scripts/audit_8_0/verify_delivery.py）',
+        '=' * 60,
+        delivery_stdout.rstrip(),
+        'verify_delivery EXIT=%d' % rd2.returncode,
+        '',
+        '=' * 60,
+        '第四部分：临时执行文件清理结果（阶段9 实测）',
+        '=' * 60,
+        '清理时点: %s' % cleanup_time,
+        '',
+        '| 文件 | 清理前存在 | 已删除 | 清理后存在 |',
+        '| --- | --- | --- | --- |',
+    ]
+    for r in cleanup_records:
+        log_parts.append('| `%s` | %s | %s | %s |'
+                         % (r['file'],
+                            '是' if r['existed_before_cleanup'] else '否',
+                            '是' if r['removed'] else '否',
+                            '**是**' if r['exists_after_cleanup'] else '否'))
+    log_parts += [
+        '',
+        '说明：`_frozen.json` 与 `.generation.json` 是 manifest 的数据源，'
+        '必须保留到 manifest 定稿之后才删除，因此本表只记录'
+        '阶段9 第一批清理的结果；这两项在阶段11 之后清理，'
+        '最终状态见 manifest.temp_file_cleanup。',
+        '',
+        '清理后仍存在的临时文件（阶段9 结束时）: %s'
+        % ('、'.join(still_present) if still_present else '无'),
+        '清理结论: %s' % ('全部清理完成' if cleanup_ok else '未完成或已跳过'),
+        '',
+        '=' * 60,
+        '本次真实执行结果（四部分分开，不得相加）',
+        '=' * 60,
+        '内容验证    : 共 %d 项，通过 %d 项，失败 %d 项，退出码 %d'
+        % (vr['checks_total'], vr['checks_passed'],
+           vr['checks_failed'], vr['exit_code']),
+        '负向测试    : %d 项注入，全部识别=%s，全部恢复=%s，退出码 %d'
+        % (nr['injection_count'], nr['all_detected'],
+           nr['all_restored'], nr['exit_code']),
+        '交付完整性  : 共 %d 项，通过 %d 项，失败 %d 项，退出码 %d'
+        % ((dv['checks_total'], dv['checks_passed'],
+            dv['checks_failed'], dv['exit_code']) if dv
+           else (0, 0, 0, -1)),
+        '临时文件清理: %s' % ('全部完成' if cleanup_ok else '未完成'),
+        '',
+        '说明：前三部分检查对象不同，数量不得相加或合并。',
+    ]
+    (OUT / 'audit_verification_log.txt').write_text(
+        '\n'.join(log_parts) + '\n', encoding='utf-8', newline='\n')
+    print('    已写出日志（含清理结果）')
+
+    # ---------------- 阶段11：定稿 manifest（快照为清理后真实状态）
+    print('\n--- 阶段11 定稿 manifest（清理后快照）---')
     rr = run('manifest-final', ['scripts/audit_8_0/gen_manifest.py'],
              show_tail=2)
     if rr.returncode != 0:
         return 1
 
+    # manifest 定稿后，两项依赖文件完成使命，此时才清理
+    for _name in ('_frozen.json', '.generation.json'):
+        _f = BASE / _name
+        _existed = _f.exists()
+        if _existed:
+            _f.unlink()
+        print('    已清理: %s（manifest 定稿后）' % _name)
+        cleanup_records.append({
+            'file': _name,
+            'existed_before_cleanup': _existed,
+            'removed': _existed and not _f.exists(),
+            'exists_after_cleanup': _f.exists(),
+            'note': 'manifest 定稿后清理（此前为 manifest 数据源）',
+        })
+
+    # ---------------- 阶段12：终检
+    print('\n--- 阶段12 终检 ---')
+    rt = subprocess.run(
+        [PY, 'scripts/audit_8_0/verify_delivery.py',
+         '--expect-head', g['input_head'], '--strict-cleanup'],
+        cwd=str(ROOT), capture_output=True, text=True,
+        encoding='utf-8', env=env)
+    print('[final] exit=%d' % rt.returncode)
+    for ln in (rt.stdout or '').strip().splitlines()[-3:]:
+        print('    ' + ln[:110])
+
     ok = (vr['exit_code'] == 0 and nr['exit_code'] == 0
-          and rd2.returncode == 0)
+          and rd2.returncode == 0 and rt.returncode == 0 and cleanup_ok)
     print()
     print('=' * 66)
     print('内容验证   : %d 通过 / %d 失败 (exit=%d)'
@@ -269,32 +457,10 @@ def main():
     print('交付完整性 : %d 通过 / %d 失败 (exit=%d)'
           % ((dv['checks_passed'], dv['checks_failed'], dv['exit_code'])
              if dv else (0, 0, -1)))
+    print('临时清理   : %s' % ('全部完成' if cleanup_ok else '未完成'))
+    print('终检       : exit=%d' % rt.returncode)
     print('总判定     :', 'PASS' if ok else 'FAIL')
     print('=' * 66)
-
-    # ---------------- 阶段10：清理临时执行文件
-    if ok:
-        print('\n--- 阶段10 清理临时执行文件 ---')
-        targets = ['_vr.json', '_nr.json', '_dv.json', '.generation.json']
-        cleaned = []
-        for name in targets:
-            f = BASE / name
-            if f.exists():
-                f.unlink()
-                cleaned.append(name)
-        print('    清理列表: %s' % (', '.join(cleaned) if cleaned else '（无）'))
-        print('    逐项存在性检查:')
-        all_gone = True
-        for name in targets:
-            exists = (BASE / name).exists()
-            print('      %-20s %s' % (name, '仍存在 ✗' if exists else '不存在 ✓'))
-            if exists:
-                all_gone = False
-        if not all_gone:
-            ok = False
-    else:
-        print('\n--- 阶段10 跳过清理：验证未全绿，保留临时文件供排查 ---')
-
     return 0 if ok else 1
 
 

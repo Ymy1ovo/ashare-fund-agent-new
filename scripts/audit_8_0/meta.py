@@ -36,20 +36,31 @@ def _create_generation() -> dict:
     }
 
 
+_CACHE = None
+
+
 def generation() -> dict:
-    """读取（或首次创建）本轮生成记录。"""
-    if os.environ.get('NEW_GENERATION') == '1' and not GEN_FILE.exists():
-        pass
+    """读取（或首次创建）本轮生成记录。
+
+    进程内缓存：一旦读取，后续调用不再落盘，避免清理后又被重建。
+    """
+    global _CACHE
     if os.environ.get('NEW_GENERATION') == '1':
+        _CACHE = _create_generation()
         GEN_FILE.write_text(
-            json.dumps(_create_generation(), ensure_ascii=False, indent=1)
-            + '\n', encoding='utf-8', newline='\n')
+            json.dumps(_CACHE, ensure_ascii=False, indent=1) + '\n',
+            encoding='utf-8', newline='\n')
         os.environ.pop('NEW_GENERATION', None)
-    if not GEN_FILE.exists():
-        GEN_FILE.write_text(
-            json.dumps(_create_generation(), ensure_ascii=False, indent=1)
-            + '\n', encoding='utf-8', newline='\n')
-    return json.loads(GEN_FILE.read_text(encoding='utf-8'))
+        return _CACHE
+    if _CACHE is not None:
+        return _CACHE
+    if GEN_FILE.exists():
+        _CACHE = json.loads(GEN_FILE.read_text(encoding='utf-8'))
+        return _CACHE
+    # 文件不存在且无缓存：说明已被清理，回退到当前仓库状态
+    # （此时报告已定稿，不应再落盘重建）
+    _CACHE = _create_generation()
+    return _CACHE
 
 
 def input_head() -> str:

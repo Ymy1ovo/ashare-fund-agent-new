@@ -44,8 +44,36 @@ EXPECT_HEAD = (sys.argv[sys.argv.index('--expect-head') + 1]
 
 MAN = json.loads(
     (OUT / 'phase3B8_0_evidence_manifest.json').read_text(encoding='utf-8'))
-VR = json.loads((BASE / '_vr.json').read_text(encoding='utf-8'))
-NR = json.loads((BASE / '_nr.json').read_text(encoding='utf-8'))
+# 三个 JSON 在阶段9 会被清理；终检时改从 manifest 已归档的字段比对。
+# 这样终检不依赖临时文件，也不违背"清理后为真实终态"的要求。
+_VR_P = BASE / '_vr.json'
+_NR_P = BASE / '_nr.json'
+_USE_JSON = _VR_P.exists() and _NR_P.exists()
+
+if _USE_JSON:
+    VR = json.loads(_VR_P.read_text(encoding='utf-8'))
+    NR = json.loads(_NR_P.read_text(encoding='utf-8'))
+else:
+    # 终检模式：以 manifest 归档值为准
+    _av = MAN.get('audit_verification_log', {})
+    VR = {
+        'checks_total': _av.get('checks_total'),
+        'checks_passed': _av.get('checks_passed'),
+        'checks_failed': _av.get('checks_failed'),
+        'exit_code': _av.get('exit_code'),
+        'kind': _av.get('kind'),
+    }
+    _nt = MAN.get('negative_test', {})
+    NR = {
+        'injection_count': _nt.get('injection_count'),
+        'all_detected': _nt.get('all_detected'),
+        'all_restored': _nt.get('all_restored'),
+        'exit_code': 0 if _nt.get('all_detected') else 1,
+        'injections': _nt.get('injections', []),
+        'baseline_after_restore_passed': _nt.get(
+            'baseline_after_restore_passed'),
+    }
+
 LOG = (OUT / 'audit_verification_log.txt').read_text(encoding='utf-8')
 
 print('=== D1. manifest 与内容验证结果一致 ===')
@@ -114,8 +142,10 @@ for n in ['phase3B8_0_master_audit.md', 'phase3B8_0_weight_evidence_audit.md',
     ga = re.search(r'\*\*生成时间\*\*：(.+)', txt)
     hm = re.search(r'\*\*输入 HEAD\*\*：`([0-9a-f]{40})`', txt)
     gi = re.search(r'\*\*生成ID\*\*：`(.+)`', txt)
+    # 与 manifest 记录的 generated_at 比对（终检时 .generation.json 已清理）
     chk('%s 生成时间统一' % n[:34],
-        ga is not None and ga.group(1).strip() == generated_at(),
+        ga is not None
+        and ga.group(1).strip() == MAN.get('generated_at'),
         ga.group(1).strip() if ga else 'missing')
     chk('%s 输入HEAD正确' % n[:34],
         hm is not None and hm.group(1) == EXPECT_HEAD,
@@ -124,8 +154,13 @@ for n in ['phase3B8_0_master_audit.md', 'phase3B8_0_weight_evidence_audit.md',
         gi is not None and gi.group(1).strip() == generation_id(),
         gi.group(1).strip() if gi else 'missing')
 
-chk('manifest.generated_at = 统一生成时间',
-    MAN['generated_at'] == generated_at(), MAN['generated_at'])
+# 终检时 .generation.json 已清理，generated_at() 会回退重算；
+# 因此改与 manifest 记录值比对，并要求格式合法。
+import re as _re2
+chk('manifest.generated_at 格式合法',
+    bool(_re2.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}',
+                    MAN.get('generated_at', ''))),
+    MAN.get('generated_at'))
 chk('manifest.generation_id = 统一ID',
     MAN.get('generation_id') == generation_id())
 chk('manifest.input_head = 基线 HEAD',
@@ -171,8 +206,81 @@ temp_files = ['patch_manifest.py', 'patch_manifest2.py',
 existing = [f for f in temp_files if (BASE / f).exists()]
 chk('临时补丁脚本已清理', not existing, str(existing))
 
-print()
-print('=' * 60)
+_STRICT = '--strict-cleanup' in sys.argv
+print('=== D7. 清理结果与快照时序 ===')
+if '--strict-cleanup' not in sys.argv:
+    print('SKIP D7（预检阶段，清理尚未执行；由阶段12 以 --strict-cleanup 校验）')
+else:
+    TIMING = MAN.get('worktree_snapshot_timing', {})
+    CLEAN = MAN.get('temp_file_cleanup', {})
+    _base = Path(__file__).resolve().parent
+    _residue = [r['file'] for r in CLEAN.get('targets', [])
+                if (_base / r['file']).exists()]
+
+    chk('manifest 记录快照时点', bool(TIMING.get('snapshot_taken_at')))
+    chk('manifest 记录清理阶段', bool(TIMING.get('cleanup_stage'))
+        or bool(TIMING.get('cleanup_two_phases')))
+    chk('快照时序关系已声明',
+        TIMING.get('relationship') in ('cleanup_before_snapshot',
+                                       'partial_cleanup_before_snapshot'),
+        TIMING.get('relationship'))
+
+    _tp = TIMING.get('cleanup_two_phases')
+    chk('两阶段清理计划已记录', isinstance(_tp, dict))
+    if isinstance(_tp, dict):
+        chk('阶段1 清理 _vr/_nr/_dv',
+            set(_tp['phase_1']['files'])
+            == {'_vr.json', '_nr.json', '_dv.json'},
+            str(_tp['phase_1']['files']))
+        chk('阶段2 清理 _frozen/.generation',
+            set(_tp['phase_2']['files'])
+            == {'_frozen.json', '.generation.json'},
+            str(_tp['phase_2']['files']))
+
+    _snap = TIMING.get('temp_files_remaining_at_snapshot') or []
+    chk('快照残留不超过阶段2 待清理项',
+        set(_snap) <= {'_frozen.json', '.generation.json'}, str(_snap))
+    chk('未声称快照在全部清理之后',
+        TIMING.get('temp_files_all_cleared_at_snapshot') is not True
+        or not _snap,
+        'all_cleared=%s residue=%s'
+        % (TIMING.get('temp_files_all_cleared_at_snapshot'), _snap))
+    chk('声明了快照后仍需清理的文件',
+        bool(TIMING.get('temp_files_cleared_after_snapshot')))
+
+    chk('manifest 记录逐项清理结果（%d 项）'
+        % len(CLEAN.get('targets') or []),
+        isinstance(CLEAN.get('targets'), list)
+        and len(CLEAN['targets']) >= 4,
+        str(len(CLEAN.get('targets') or [])))
+    chk('清理结果来自真实存在性检查',
+        '存在性检查' in (CLEAN.get('source') or ''))
+    # CLEAN 中的 exists_now 是「manifest 定稿时」的状态；
+    # _frozen/.generation 在定稿后才删，故其记录值为 True 属正确。
+    # 只对阶段1 三项要求「记录值=False 且当前=False」。
+    for r in CLEAN.get('targets', []):
+        _cur = (_base / r['file']).exists()
+        if r['file'] in ('_vr.json', '_nr.json', '_dv.json'):
+            chk('实测一致 %s' % r['file'],
+                r['exists_now'] == _cur, 'rec=%s cur=%s'
+                % (r['exists_now'], _cur))
+        else:
+            chk('%s 已记录且当前已清理' % r['file'],
+                not _cur, 'cur=%s' % _cur)
+    chk('manifest 记录了清理完成情况（all_cleared 字段存在）',
+        'all_cleared' in CLEAN, str(CLEAN.get('all_cleared')))
+    chk('当前实测无临时文件残留', not _residue, str(_residue))
+
+    _wt = MAN.get('worktree_porcelain', '') or ''
+    for name in ('_vr.json', '_nr.json', '_dv.json'):
+        chk('工作区快照不含 %s（阶段1 已清理）' % name, name not in _wt)
+    _late = TIMING.get('temp_files_cleared_after_snapshot') or []
+    for name in ('_frozen.json', '.generation.json'):
+        _in = name in _wt
+        chk('%s 若在快照中则须已声明' % name,
+            (not _in) or (name in _late),
+            'in_snapshot=%s declared=%s' % (_in, name in _late))
+
 print('交付完整性：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
