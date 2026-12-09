@@ -1,12 +1,12 @@
 {
- "phase": "3B-7.0.4.1",
+ "phase": "3B-7.0.4.2",
  "verification_type": "metadata_correction",
- "verified_at": "2026-12-09T10:47:34.177347",
- "note_on_self_reference": "本轮只修正报告与证据元数据，不重新执行测试。测试执行 HEAD 与归档 HEAD 必然不同：提交证据文件本身会推进 HEAD。因此不声称两者相等，而是用 git diff 与源文件 SHA256 证明代码一致。",
+ "verified_at": "2026-12-09T11:05:39.252446",
+ "note_on_self_reference": "任何记录「当前 HEAD」的文件都无法包含自身的提交 SHA：提交该文件会推进 HEAD。因此本文件不引用自身未来的提交 SHA，而是用「归档基线 + 提交链 + git diff + 源文件 SHA256」承载证明力。",
  "test_execution_head": "f0d916dcac5b89bf49787c494d07e75feb53719e",
  "test_execution_head_source": "两份日志的 HEAD / HEAD_BEFORE / HEAD_AFTER 三处字段，逐字读取",
  "current_archive_head": "4d098559e469a680c0e51f9dfd2c67648929a802",
- "current_archive_head_meaning": "生成本证明时仓库的归档基线 SHA。本文件自身后续若被再次提交，仓库 HEAD 会继续前进，该字段**不会**等于本文件未来的提交 SHA，这不是错误。",
+ "current_archive_head_meaning": "本字段保留为「原归档基线（4d098559）」，不随本文件被提交而更新。原因：本文件无法包含自身未来的提交 SHA。若要确认「测试执行之后的提交是否只动材料」，请比对 commit_chain 中的 f0d916dc 与各后续提交，并查看 diffs_verified 一节。",
  "baseline_head": "4b35c8625e47cc31e09af1bf1e3d620451f791cf",
  "commits_between": [
   {
@@ -311,5 +311,171 @@
    "sha": "cd4aee62c582d790441c5343bb6723fe6bc294bc"
   }
  ],
- "final_statement": "测试实际执行于 f0d916dcac5b89bf49787c494d07e75feb53719e。自该提交至本次校正提交 cd4aee62c582d790441c5343bb6723fe6bc294bc，全部改动仅涉及报告、测试日志与证明文件；生产代码 app/ 与测试代码 tests/ 零变化；执行时记录的源文件 SHA256 与当前文件逐一比对全部一致。因此当前代码与测试执行时的代码逐字节一致。"
+ "final_statement": "测试实际执行于 f0d916dcac5b89bf49787c494d07e75feb53719e。自该提交之后的全部提交（经 4d098559e469a680c0e51f9dfd2c67648929a802、cd4aee62c582d790441c5343bb6723fe6bc294bc 至 f9f35719f3ec4c23c5f0d91d017e6e50493a10b8）只涉及报告、证明与 CHANGELOG，app/ 与 tests/ 零变化；执行时记录的 16 个源文件 SHA256 与当前文件逐一比对全部一致。因此当前代码与测试执行时的代码逐字节一致。不声称测试在 f9f35719f3ec4c23c5f0d91d017e6e50493a10b8 上执行。",
+ "commit_chain": [
+  {
+   "seq": 1,
+   "role": "基线",
+   "sha": "4b35c8625e47cc31e09af1bf1e3d620451f791cf",
+   "subject": "(本轮开工时的仓库 HEAD)"
+  },
+  {
+   "seq": 2,
+   "role": "测试执行提交",
+   "sha": "f0d916dcac5b89bf49787c494d07e75feb53719e",
+   "subject": "fix(3B-7.0.4): components_for_version 无 version_id 时要求完整区间一致",
+   "note": "两份日志 HEAD / HEAD_BEFORE / HEAD_AFTER 的实际值"
+  },
+  {
+   "seq": 3,
+   "role": "证明生成时的归档基线",
+   "sha": "6ca43c4942130a4f688ac3265693124084c79d2d",
+   "subject": "docs(3B-7.0.4): 补入源文件 SHA256 一致性证明与自指悖论说明"
+  },
+  {
+   "seq": 4,
+   "role": "原归档基线",
+   "sha": "4d098559e469a680c0e51f9dfd2c67648929a802",
+   "subject": "docs(3B-7.0.4): 归档最终 HEAD 一致性证明"
+  },
+  {
+   "seq": 5,
+   "role": "元数据校正提交",
+   "sha": "cd4aee62c582d790441c5343bb6723fe6bc294bc",
+   "subject": "docs(3B-7.0.4.1): 验收材料一致性校正"
+  },
+  {
+   "seq": 6,
+   "role": "后续证明归档提交",
+   "sha": "f9f35719f3ec4c23c5f0d91d017e6e50493a10b8",
+   "subject": "docs(3B-7.0.4.1): 证明文件补入提交链与校正后源文件复检"
+  }
+ ],
+ "retained_archive_baseline": "4d098559e469a680c0e51f9dfd2c67648929a802",
+ "metadata_correction_commit_sha": "cd4aee62c582d790441c5343bb6723fe6bc294bc",
+ "subsequent_proof_archive_commit": "f9f35719f3ec4c23c5f0d91d017e6e50493a10b8",
+ "diffs_verified": {
+  "exec_to_archive": {
+   "from": "f0d916dcac5b89bf49787c494d07e75feb53719e",
+   "to": "4d098559e469a680c0e51f9dfd2c67648929a802",
+   "files": [
+    "reports/evidence/phase3B7_0_4/development_report.md",
+    "reports/evidence/phase3B7_0_4/final_head_proof.json",
+    "reports/evidence/phase3B7_0_4/logs/pytest_related_output.txt",
+    "reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt"
+   ],
+   "app_changed": false,
+   "tests_changed": false
+  },
+  "archive_to_proof": {
+   "from": "4d098559e469a680c0e51f9dfd2c67648929a802",
+   "to": "f9f35719f3ec4c23c5f0d91d017e6e50493a10b8",
+   "files": [
+    "CHANGELOG.md",
+    "reports/evidence/phase3B7_0_4/development_report.md",
+    "reports/evidence/phase3B7_0_4/final_head_proof.json"
+   ],
+   "app_changed": false,
+   "tests_changed": false
+  }
+ },
+ "source_sha256_recheck": [
+  {
+   "file": "tests/test_3b7_0_benchmark_engine.py",
+   "sha256_in_log": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "sha256_now": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_0_1_1_index_verify.py",
+   "sha256_in_log": "81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd",
+   "sha256_now": "81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_0_1_benchmark_audit.py",
+   "sha256_in_log": "adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883",
+   "sha256_now": "adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_0_2_index_layer.py",
+   "sha256_in_log": "c3255d0396076f26d40faa17ef8aaaf7626fd1345a859c0d2d3130e032a31749",
+   "sha256_now": "c3255d0396076f26d40faa17ef8aaaf7626fd1345a859c0d2d3130e032a31749",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_1_2_benchmark_audit.py",
+   "sha256_in_log": "c522198efc9704c5f163a2e0fccf12e25d37e12aa327071a9e7a8d6a2217336d",
+   "sha256_now": "c522198efc9704c5f163a2e0fccf12e25d37e12aa327071a9e7a8d6a2217336d",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_1_benchmark_taxonomy.py",
+   "sha256_in_log": "0b124c1d75cacd79363bb73408dffd012f966c3ecf3d94a4da44b33cc3b40308",
+   "sha256_now": "0b124c1d75cacd79363bb73408dffd012f966c3ecf3d94a4da44b33cc3b40308",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_2_fund_benchmark_mapping.py",
+   "sha256_in_log": "950413c76e3afeee7edf1ea9772014b4e9990dfc44eaa77d1498f81d3e34ed9f",
+   "sha256_now": "950413c76e3afeee7edf1ea9772014b4e9990dfc44eaa77d1498f81d3e34ed9f",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py",
+   "sha256_in_log": "154b2d5601448445a28e6dbcc6ecf3d63f3056546ef2fcf9856526ff7a3674b5",
+   "sha256_now": "154b2d5601448445a28e6dbcc6ecf3d63f3056546ef2fcf9856526ff7a3674b5",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_1_0_benchmark_clause.py",
+   "sha256_in_log": "4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830",
+   "sha256_now": "4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py",
+   "sha256_in_log": "589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36",
+   "sha256_now": "589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_2_0_2_partial_change.py",
+   "sha256_in_log": "f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844",
+   "sha256_now": "f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_3_0_coverage.py",
+   "sha256_in_log": "e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9",
+   "sha256_now": "e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_5_0_1_stats.py",
+   "sha256_in_log": "79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a",
+   "sha256_now": "79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_5_0_2_evidence.py",
+   "sha256_in_log": "d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f",
+   "sha256_now": "d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b6_2_3_4_6_0_g004.py",
+   "sha256_in_log": "60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821",
+   "sha256_now": "60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821",
+   "match": true
+  },
+  {
+   "file": "tests/test_3b7_0_benchmark_engine.py",
+   "sha256_in_log": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "sha256_now": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "match": true
+  }
+ ],
+ "raw_test_logs_unmodified": "（本轮 3B-7.0.4.2 未修改两份原始日志；archive_to_proof 的变更清单可证）"
 }
