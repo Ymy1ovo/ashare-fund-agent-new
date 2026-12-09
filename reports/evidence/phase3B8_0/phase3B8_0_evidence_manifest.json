@@ -1,0 +1,487 @@
+{
+ "phase": "3B-8.0",
+ "generated_at": "2026-12-09T11:18:09.874836",
+ "input_head": "ee7863c9cb9ee4611a8cecebee5377ce9bdd9d8d",
+ "worktree_porcelain": "?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? reports/evidence/phase3B8_0/\n?? scripts/audit_8_0/",
+ "database": {
+  "path": "data/fund_agent.db",
+  "accessed_readonly": true,
+  "sha256": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "size_bytes": 401461248,
+  "integrity_check": "ok",
+  "foreign_key_check_count": 0
+ },
+ "db_row_counts": {
+  "fund_master": 120,
+  "benchmark_composite": 15,
+  "benchmark_composite_component": 34,
+  "index_master": 10,
+  "index_daily": 50603,
+  "tr_candidate_master": 12,
+  "tr_index_daily_raw": 55942,
+  "tr_evidence_files": 34
+ },
+ "benchmark_version_table_exists": false,
+ "this_round_reports": [
+  {
+   "file": "reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md",
+   "sha256": "924a93924d46f0a7021e91d74eefb632216b174f33cc2d57f521400f98bb2f21",
+   "bytes": 8344
+  },
+  {
+   "file": "reports/evidence/phase3B8_0/phase3B8_0_master_audit.md",
+   "sha256": "3a7a84cda8914f41629b6f250e1d1543ae08c212e5e3ef1f777611ae3bdb3025",
+   "bytes": 13504
+  },
+  {
+   "file": "reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md",
+   "sha256": "beb302f2ff770405688b02c011908a72fb37fe4a5be55dc8fb149a8ed1d8187f",
+   "bytes": 8258
+  },
+  {
+   "file": "reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md",
+   "sha256": "be929f4cb8da31ff15017ddc6b7281a528ec462f638454e84f100653fcc1d41a",
+   "bytes": 6079
+  },
+  {
+   "file": "reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md",
+   "sha256": "8bbf6484f94d264f537665a86f76f63d559752baf0a91f23348db4744aa01aa4",
+   "bytes": 7557
+  }
+ ],
+ "fact_data_file": {
+  "file": "reports/evidence/phase3B8_0/_audit_facts.json",
+  "sha256": "6eb068cb2cfc13e2e39ea7c590c3f2544b042c8e8cfdd4b7d8b451f96da9380d"
+ },
+ "official_evidence_files": [
+  {
+   "evidence_id": 1,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00300.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00300",
+   "bytes_registered": 779,
+   "sha256_registered": "4a2c782da6c6465f7896c164e384135669c4a98c1f80ad0e8b4e11d4878099b7",
+   "file_exists": true,
+   "sha256_actual": "4a2c782da6c6465f7896c164e384135669c4a98c1f80ad0e8b4e11d4878099b7",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 2,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00300_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00300",
+   "bytes_registered": 1868404,
+   "sha256_registered": "f545659bc59e97a84b596dbe93eea2d4aa3871c5ba11d1a0c6bdaae4983d15ef",
+   "file_exists": true,
+   "sha256_actual": "f545659bc59e97a84b596dbe93eea2d4aa3871c5ba11d1a0c6bdaae4983d15ef",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 3,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000300_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000300",
+   "bytes_registered": 1857719,
+   "sha256_registered": "5f20f2354a1a281d6f63eb22a3f4a93c29d93ce71c4e29c7e2d8773cbbbdf6c7",
+   "file_exists": true,
+   "sha256_actual": "5f20f2354a1a281d6f63eb22a3f4a93c29d93ce71c4e29c7e2d8773cbbbdf6c7",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 4,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00905.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00905",
+   "bytes_registered": 812,
+   "sha256_registered": "b1ac3733e668f0bb3c88f70f79ba66f0862703ce0fcad0438451220295a27395",
+   "file_exists": true,
+   "sha256_actual": "b1ac3733e668f0bb3c88f70f79ba66f0862703ce0fcad0438451220295a27395",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 5,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00905_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00905",
+   "bytes_registered": 1959475,
+   "sha256_registered": "4a60d94d8e29bca27b8fcbb719989fa62d358416660724f5ce3c6ad076e8ebb3",
+   "file_exists": true,
+   "sha256_actual": "4a60d94d8e29bca27b8fcbb719989fa62d358416660724f5ce3c6ad076e8ebb3",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 6,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000905_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000905",
+   "bytes_registered": 1858785,
+   "sha256_registered": "ec16abc97a8a686d067a581ca6710eb9240df3560dc7bc18ba8baf4523ec8bca",
+   "file_exists": true,
+   "sha256_actual": "ec16abc97a8a686d067a581ca6710eb9240df3560dc7bc18ba8baf4523ec8bca",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 7,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00906.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00906",
+   "bytes_registered": 797,
+   "sha256_registered": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d",
+   "file_exists": true,
+   "sha256_actual": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 8,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00906_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00906",
+   "bytes_registered": 1885540,
+   "sha256_registered": "c7049c15e7be9f9497049be2b748182126b0a0c2ae397b715241c7c3e4b04b57",
+   "file_exists": true,
+   "sha256_actual": "c7049c15e7be9f9497049be2b748182126b0a0c2ae397b715241c7c3e4b04b57",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 9,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000906_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000906",
+   "bytes_registered": 1784944,
+   "sha256_registered": "722d85985f4582a1ac2d695bf30c5e72b0f45e0cdf9333f225163a351d19c69b",
+   "file_exists": true,
+   "sha256_actual": "722d85985f4582a1ac2d695bf30c5e72b0f45e0cdf9333f225163a351d19c69b",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 10,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00016.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00016",
+   "bytes_registered": 793,
+   "sha256_registered": "e2052cd2fab60c0f5362b47b273aea0bed566bcb6dde5c8b6f298f2d73572914",
+   "file_exists": true,
+   "sha256_actual": "e2052cd2fab60c0f5362b47b273aea0bed566bcb6dde5c8b6f298f2d73572914",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 11,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00016_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00016",
+   "bytes_registered": 1912959,
+   "sha256_registered": "625ba341082a844819f3eb5c1408a069b420d6b325bba145229b0bb6a1c5f898",
+   "file_exists": true,
+   "sha256_actual": "625ba341082a844819f3eb5c1408a069b420d6b325bba145229b0bb6a1c5f898",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 12,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000016_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000016",
+   "bytes_registered": 1822008,
+   "sha256_registered": "9d6bfeae9cbce2d19aa2c70818bb418e5c13005c8901bd6c7e33c56862b192ba",
+   "file_exists": true,
+   "sha256_actual": "9d6bfeae9cbce2d19aa2c70818bb418e5c13005c8901bd6c7e33c56862b192ba",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 13,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H20539.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H20539",
+   "bytes_registered": 810,
+   "sha256_registered": "18907a63f4b6ab209e517727a19948b14649e1c378c309d77a1e214a6d985bb5",
+   "file_exists": true,
+   "sha256_actual": "18907a63f4b6ab209e517727a19948b14649e1c378c309d77a1e214a6d985bb5",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 14,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H20539_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H20539",
+   "bytes_registered": 1615193,
+   "sha256_registered": "9235ba8d6754f27535480e252ad060c129ca6e0fa49540e1bf1f26f431bc6e66",
+   "file_exists": true,
+   "sha256_actual": "9235ba8d6754f27535480e252ad060c129ca6e0fa49540e1bf1f26f431bc6e66",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 15,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_399997_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "399997",
+   "bytes_registered": 1502108,
+   "sha256_registered": "66c3f2691393c5b25476f740fe43d7ccdaf75a4e0ba6eb10e942180d1bc46d49",
+   "file_exists": true,
+   "sha256_actual": "66c3f2691393c5b25476f740fe43d7ccdaf75a4e0ba6eb10e942180d1bc46d49",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 16,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_399997CNY02.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "399997CNY02",
+   "bytes_registered": 812,
+   "sha256_registered": "900d51e827626ec68aef7ff06b839c6f57eb5982e0049b5c527adf03092a1b5a",
+   "file_exists": true,
+   "sha256_actual": "900d51e827626ec68aef7ff06b839c6f57eb5982e0049b5c527adf03092a1b5a",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 17,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_399997CNY02_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "399997CNY02",
+   "bytes_registered": 1653318,
+   "sha256_registered": "c7d1323cbb21d5f7973de65f97ab2b1fc398ee095786b31c3c3cabf16559f319",
+   "file_exists": true,
+   "sha256_actual": "c7d1323cbb21d5f7973de65f97ab2b1fc398ee095786b31c3c3cabf16559f319",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 18,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H20184.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H20184",
+   "bytes_registered": 891,
+   "sha256_registered": "dc3f32265597505e22374f63e2ca889958e70efde052ea7f7bfdff1d5a1331cc",
+   "file_exists": true,
+   "sha256_actual": "dc3f32265597505e22374f63e2ca889958e70efde052ea7f7bfdff1d5a1331cc",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 19,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H20184_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H20184",
+   "bytes_registered": 2382392,
+   "sha256_registered": "52ce7738e06362b6cfc841153dd3b53cd0a95b016a969b23329cd18914b9e84d",
+   "file_exists": true,
+   "sha256_actual": "52ce7738e06362b6cfc841153dd3b53cd0a95b016a969b23329cd18914b9e84d",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 20,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_H30184_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "H30184",
+   "bytes_registered": 2237397,
+   "sha256_registered": "c0bc14a031df3f35c23cef4818f88071b4e73b7e23b5f791bb3f4a652a19b034",
+   "file_exists": true,
+   "sha256_actual": "c0bc14a031df3f35c23cef4818f88071b4e73b7e23b5f791bb3f4a652a19b034",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 21,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00942.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00942",
+   "bytes_registered": 837,
+   "sha256_registered": "7498475b391917e6eb53377958a716f89b3f2380138a8213fdb7ae112fde3f47",
+   "file_exists": true,
+   "sha256_actual": "7498475b391917e6eb53377958a716f89b3f2380138a8213fdb7ae112fde3f47",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 22,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00942_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00942",
+   "bytes_registered": 2078941,
+   "sha256_registered": "ea0497aa06442ec527c697b7d90c852533c212173cf92fa6e25ddee661c9ebe0",
+   "file_exists": true,
+   "sha256_actual": "ea0497aa06442ec527c697b7d90c852533c212173cf92fa6e25ddee661c9ebe0",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 23,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000942_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000942",
+   "bytes_registered": 1998965,
+   "sha256_registered": "ff7030c44cda5fe5800765310144e2fda950cd6f71b3e76c1e7ad68efb1bfa9a",
+   "file_exists": true,
+   "sha256_actual": "ff7030c44cda5fe5800765310144e2fda950cd6f71b3e76c1e7ad68efb1bfa9a",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 24,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00922.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00922",
+   "bytes_registered": 804,
+   "sha256_registered": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e",
+   "file_exists": true,
+   "sha256_actual": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 25,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00922_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00922",
+   "bytes_registered": 1941092,
+   "sha256_registered": "374baf3e0a60380d4131cb1f684dd15ca422f2e377bca67f6a2c7801f607bbba",
+   "file_exists": true,
+   "sha256_actual": "374baf3e0a60380d4131cb1f684dd15ca422f2e377bca67f6a2c7801f607bbba",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 26,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000922_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000922",
+   "bytes_registered": 1857291,
+   "sha256_registered": "8f6f37642a94ea9b1436d62f8cbbaf89e0c188c3160286a4475a63c44651e5c0",
+   "file_exists": true,
+   "sha256_actual": "8f6f37642a94ea9b1436d62f8cbbaf89e0c188c3160286a4475a63c44651e5c0",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 27,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H00012.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H00012",
+   "bytes_registered": 824,
+   "sha256_registered": "7db12d476e572bf6e89219f31fe8b79d4aded423f1cbe4c7940f782fa74f769a",
+   "file_exists": true,
+   "sha256_actual": "7db12d476e572bf6e89219f31fe8b79d4aded423f1cbe4c7940f782fa74f769a",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 28,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H00012_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H00012",
+   "bytes_registered": 1285757,
+   "sha256_registered": "cc23ff824f58067ae5a5aaec2d3e63b52eac6d9c075ed321945f68efe106b92a",
+   "file_exists": true,
+   "sha256_actual": "cc23ff824f58067ae5a5aaec2d3e63b52eac6d9c075ed321945f68efe106b92a",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 29,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_000012_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "000012",
+   "bytes_registered": 1961712,
+   "sha256_registered": "024fb0741adecba8fafd11fbe4874213ef51d3700e730c364ca1012e22980241",
+   "file_exists": true,
+   "sha256_actual": "024fb0741adecba8fafd11fbe4874213ef51d3700e730c364ca1012e22980241",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 30,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_N00012.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "N00012",
+   "bytes_registered": 850,
+   "sha256_registered": "12625ae7ce88ceba8dc5cdb6d5308083d25ecbc19313a553e4d4b2fc601a325d",
+   "file_exists": true,
+   "sha256_actual": "12625ae7ce88ceba8dc5cdb6d5308083d25ecbc19313a553e4d4b2fc601a325d",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 31,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_N00012_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "N00012",
+   "bytes_registered": 1368377,
+   "sha256_registered": "d4b0aaf3885df93946f1597e50a43dcee0507fa1c7bce33148ab7bd61015badb",
+   "file_exists": true,
+   "sha256_actual": "d4b0aaf3885df93946f1597e50a43dcee0507fa1c7bce33148ab7bd61015badb",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 32,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/basic_H20930.json",
+   "evidence_kind": "basic_info",
+   "subject_code": "H20930",
+   "bytes_registered": 836,
+   "sha256_registered": "faffba0d41b7dbb450edd6f72137e63950a907136739b3e76c138744517a28a0",
+   "file_exists": true,
+   "sha256_actual": "faffba0d41b7dbb450edd6f72137e63950a907136739b3e76c138744517a28a0",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 33,
+   "relative_path": "reports/evidence/phase3B6_2_3_1_0/hist_H20930_20040101_20261127.json",
+   "evidence_kind": "history",
+   "subject_code": "H20930",
+   "bytes_registered": 1210831,
+   "sha256_registered": "188c05599881baafeb151d9108b30a4e4b2d2ae9f0220da27f51e7703bd82bcf",
+   "file_exists": true,
+   "sha256_actual": "188c05599881baafeb151d9108b30a4e4b2d2ae9f0220da27f51e7703bd82bcf",
+   "sha256_match": true
+  },
+  {
+   "evidence_id": 34,
+   "relative_path": "reports/evidence/phase3B6_2_3_0_4/csindex_ctrl_930930_from20040102.json",
+   "evidence_kind": "control",
+   "subject_code": "930930",
+   "bytes_registered": 1137550,
+   "sha256_registered": "31b752886b66cd3a2e98f8551c4ae98c8b9a16df579b903beadae0be8f407486",
+   "file_exists": true,
+   "sha256_actual": "31b752886b66cd3a2e98f8551c4ae98c8b9a16df579b903beadae0be8f407486",
+   "sha256_match": true
+  }
+ ],
+ "official_evidence_summary": {
+  "count": 34,
+  "all_exist": true,
+  "all_sha256_match": true,
+  "manifest_verified_count": 0,
+  "subject_codes": [
+   "000012",
+   "000016",
+   "000300",
+   "000905",
+   "000906",
+   "000922",
+   "000942",
+   "399997",
+   "399997CNY02",
+   "930930",
+   "H00012",
+   "H00016",
+   "H00300",
+   "H00905",
+   "H00906",
+   "H00922",
+   "H00942",
+   "H20184",
+   "H20539",
+   "H20930",
+   "H30184",
+   "N00012"
+  ],
+  "note": "这 34 份是**指数证据**（中证指数各类文件），不是基金权重证据。数量与 34 条成分巧合相同，不可混淆。"
+ },
+ "repo_files_sha256": {
+  "app/fund/benchmark_engine/timeline.py": "62b87d4157bdaba46c67df834e04d374792eaee0903e286b2656d4127252f847",
+  "app/fund/benchmark_engine/basis.py": "1ca1a421920fe98dec2c92398b889a467530c09e43cde09b5090b0bdf0141c7c",
+  "app/fund/benchmark_engine/engine.py": "e19d822f103a632ee40a075a699b102faf31133523efe6e2e86bd56fc51d8416",
+  "app/fund/benchmark_engine/loader.py": "9d4b325ccc5eb878585b54d33853f70386a96d073dfe3ed3fc3d4df88cd99cde",
+  "app/fund/benchmark_engine/evidence.py": "7c2a2ec0e8ee6c097d9f470e5ebf0843f7b21f9e81fa5dc920d3fe06e3e0eb0e",
+  "app/fund/benchmark_engine/service.py": "3f866ba445b481e271c75e54e5f1d8c732376af8a27a361631c3916b3a6afd76",
+  "app/fund/benchmark_engine/integration.py": "3434d80733d2bdfa2b34bb2ec5335e01309df879d3acc669e6eca4332924984b",
+  "tests/test_3b7_0_benchmark_engine.py": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+  "migrations/phase3b7_0_2_benchmark_version.sql": "fb72a4eaf2b1d5a7051326a88da144bb4275fe3303e9ce05c31525a9600430d3"
+ },
+ "gates": {
+  "ready_for_backtest": false,
+  "ready_for_formal_ranking": false,
+  "benchmark_fully_reproducible": false
+ },
+ "no_changes_declared": [
+  "未修改生产代码",
+  "未修改测试代码",
+  "未执行数据库迁移",
+  "未修改正式数据库",
+  "未打开任何门禁",
+  "未删除任何基金"
+ ]
+}
