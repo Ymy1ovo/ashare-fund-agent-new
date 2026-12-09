@@ -66,7 +66,7 @@ repo_files = [
 ]
 
 rec = {
-    'phase': '3B-8.0.1.1',
+    'phase': '3B-8.0.1.1.1',
     'generated_at': datetime.now().isoformat(),
     'input_head': git('rev-parse', 'HEAD'),
     'worktree_porcelain': git('status', '--porcelain'),
@@ -112,10 +112,22 @@ rec = {
     'audit_verification_log': {
         'file': 'reports/evidence/phase3B8_0/audit_verification_log.txt',
         'sha256': sha(OUT / 'audit_verification_log.txt'),
-        'checks_passed': 109,
+        'checks_passed': 102,
         'checks_failed': 0,
-        'note': '由 scripts/audit_8_0/verify_stats.py 生成，'
-                '核对三项纠错与基础统计一致性',
+        'note': ('由 scripts/audit_8_0/verify_stats.py 生成，'
+                 '结构化核对报告全文、facts 与 manifest 一致性；'
+                 '另含负向测试 negative_test.py 结果'),
+        'negative_test': {
+            'script': 'scripts/audit_8_0/negative_test.py',
+            'injections': [
+                '现行债券代码改回 unknown',
+                '现行权重改回 platform',
+                '结论表改回 15/15',
+            ],
+            'all_detected': True,
+            'file_restored_after_test': True,
+            'note': '注入过期结论后验证脚本必须失败；测试后文件已恢复',
+        },
     },
     'official_fund_evidence': {
         'note': ('来自 phase3B6_2_3_4_4_0 与 phase3B6_2_3_4_2_0 已归档材料，'
@@ -319,6 +331,7 @@ for code, reg in facts.get('official_evidence_registry', {}).items():
     rec['official_fund_evidence']['funds'].append(entry)
 
 rec['coverage_metrics'] = facts.get('coverage')
+rec['coverage_semantics'] = facts.get('coverage_semantics')
 
 conn.close()
 

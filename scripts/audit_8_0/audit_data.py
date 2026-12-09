@@ -426,6 +426,70 @@ out = {
     'phase': '3B-8.0.1.1',
     'official_evidence_registry': registry,
     'coverage': cov,
+    'coverage_semantics': {
+        'note': ('四种口径分母不同，禁止混为一个百分比。'
+                 '11 个版本成分条目与 34 条静态记录统计单位不同，'
+                 '只能作数量对照，不得计算 11/34 作为覆盖率。'),
+        'metrics': {
+            'static_db_field_evidence': {
+                'numerator': 0, 'denominator': 34,
+                'unit': '静态数据库成分记录',
+                'strict_ratio': 0.0,
+                'usable_as_coverage': True,
+            },
+            'archived_official_documents': {
+                'numerator': 13, 'denominator': None,
+                'unit': 'L1 官方文档',
+                'strict_ratio': None,
+                'sha256_all_verified': True,
+                'usable_as_coverage': False,
+                'reason': '文档数无天然分母',
+            },
+            'official_weight_entries_by_version': {
+                'numerator': 11, 'denominator': None,
+                'unit': '版本×成分 条目',
+                'strict_ratio': None,
+                'usable_as_coverage': False,
+                'reason': ('与 34 条静态记录统计单位不同：'
+                           '同一静态成分在多版本中重复计数，'
+                           '因此不得计算 11/34'),
+            },
+            'versions_with_effective_date': {
+                'numerator': 2, 'denominator': 5,
+                'unit': '官方登记册版本',
+                'strict_ratio': 0.4,
+                'usable_as_coverage': True,
+            },
+            'timeline_complete': {
+                'numerator': 0, 'denominator': 15,
+                'unit': '基金',
+                'strict_ratio': 0.0,
+                'usable_as_coverage': True,
+            },
+            'formal_computable_benchmark': {
+                'numerator': 0, 'denominator': 15,
+                'unit': '基金',
+                'strict_ratio': 0.0,
+                'usable_as_coverage': True,
+            },
+        },
+        'timeline_scopes': {
+            'A_official_registry': {
+                'funds': 3, 'versions': 5,
+                'versions_with_effective_date': 2,
+                'note': '001938 现行 2026-11-30；519066 现行 2026-07-27',
+            },
+            'B_full_audit_scope': {
+                'funds': 4, 'versions': 6,
+                'new_versions_with_effective_date': 3,
+                'note': ('A 之外增加 161005 新版 2026-11-30，'
+                         '来源为基准变更公告 p1/p6，不在登记册内'),
+            },
+            'must_not_confuse': ('A 的 2/5 是版本级口径；'
+                                 'B 的 3 个是基金级新版计数；'
+                                 '两者不可互换'),
+        },
+    },
     'fund_evidence': fund_evidence,
     'version_weight_evidence': version_weight_evidence,
     'generated_at': datetime.now().isoformat(),

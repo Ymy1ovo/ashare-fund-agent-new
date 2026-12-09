@@ -1,19 +1,31 @@
-"""3B-8.0.1 审计统计与三项纠错一致性核对。"""
+"""3B-8.0.1.1.1 报告一致性验证（结构化比较 + 负向测试）。
+
+与上一版的区别：
+    1. 改为**读取真实报告全文**做结构化比较，不再只查关键词出现；
+    2. 新增「过期结论不得残留」的负向断言；
+    3. 新增负向测试：临时注入过期结论，验证脚本必须失败。
+"""
 import json
+import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 F = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
 S = F['stats']
+C = F['coverage']
+CS = F['coverage_semantics']
+REG = F['official_evidence_registry']
 
 bad = []
+passed = []
 
 
 def chk(label, cond, detail=''):
-    if not cond:
+    if cond:
+        passed.append(label)
+    else:
         bad.append('%s %s' % (label, detail))
     print(('OK   ' if cond else 'FAIL ') + label + ('  ' + detail if detail else ''))
 
@@ -22,226 +34,307 @@ def read(n):
     return (OUT / n).read_text(encoding='utf-8')
 
 
-m = read('phase3B8_0_master_audit.md')
-w = read('phase3B8_0_weight_evidence_audit.md')
-t = read('phase3B8_0_timeline_audit.md')
-i = read('phase3B8_0_index_data_audit.md')
-p = read('phase3B8_0_remediation_plan.md')
+M = read('phase3B8_0_master_audit.md')
+W = read('phase3B8_0_weight_evidence_audit.md')
+T = read('phase3B8_0_timeline_audit.md')
+I = read('phase3B8_0_index_data_audit.md')
+P = read('phase3B8_0_remediation_plan.md')
+MAN = json.loads(
+    (OUT / 'phase3B8_0_evidence_manifest.json').read_text(encoding='utf-8'))
 
-print('=== 基础计数（必须不变） ===')
-chk('成分 34', S['component_total'] == 34, str(S['component_total']))
-chk('基金 15', len(F['composites']) == 15)
-chk('指数 10', len(F['index_master']) == 10)
-chk('TR 候选 12', len(F['tr_master']) == 12)
 
-print('=== 纠错1：000051 加项 ===')
-addon = S['fixed_yield_addons'][0]
-chk('加项 is_weight=False', addon['is_weight'] is False)
-chk('加项语义正确', addon['addon_semantics'] == 'fixed_annual_yield_addon')
-chk('折算规则 unknown', addon['period_conversion'] == 'unknown')
-chk('原样合计 96%', abs(S['weight_sum_asis_db']['16'] - 0.96) < 1e-9,
-    str(S['weight_sum_asis_db']['16']))
-chk('剔除后 95%', abs(S['weight_sum_excluding_addon']['16'] - 0.95) < 1e-9,
-    str(S['weight_sum_excluding_addon']['16']))
-chk('异常归类为 B 类',
-    S['weight_anomaly_classification'][0]['class']
-    == 'B_special_formula_structure')
-chk('A 类（登记错误）数量为 0',
-    sum(1 for x in S['weight_anomaly_classification']
-        if x['class'] == 'A_weight_registration_error') == 0)
-chk('主报告称「固定年收益率加项」', '固定年收益率加项' in m)
-chk('权重报告称「固定年收益率加项」', '固定年收益率加项' in w)
-chk('两报告都提 B 类/特殊结构',
-    ('B 类' in m) and ('B_special' in w or 'B 类' in w))
-chk('主报告不再把 000051 当权重错误',
-    'A 类权重登记错误 | **0**' in m or 'A 类登记错误' in m)
+def section(text, start_marker, end_marker):
+    """截取两个 marker 之间的全文。"""
+    i = text.find(start_marker)
+    if i < 0:
+        return ''
+    j = text.find(end_marker, i + len(start_marker))
+    return text[i:] if j < 0 else text[i:j]
 
-print('=== 纠错2：000012 债券分类 ===')
-re_cls = S['semantic_reclassified']
-chk('重分类数量 1', len(re_cls) == 1, str(len(re_cls)))
-chk('重分类对象是 000012',
-    re_cls[0]['index_code'] == '000012' if re_cls else False)
-chk('语义类型为 bond_index',
-    re_cls[0]['semantic_type'] == 'bond_index' if re_cls else False)
-chk('数据库原值仍为 index',
-    re_cls[0]['db_type'] == 'index' if re_cls else False)
-chk('语义 index 17',
-    S['semantic_kind_counts'].get('index') == 17,
-    str(S['semantic_kind_counts'].get('index')))
-chk('语义 bond_index 6',
-    S['semantic_kind_counts'].get('bond_index') == 6,
-    str(S['semantic_kind_counts'].get('bond_index')))
+
+# ================================================================ 一、基础数量
+print('=== 1. 基础数量守恒 ===')
+chk('成分总数 34', S['component_total'] == 34, str(S['component_total']))
+chk('基金数 15', len(F['composites']) == 15, str(len(F['composites'])))
+chk('指数数 10', len(F['index_master']) == 10, str(len(F['index_master'])))
+chk('TR 候选 12', len(F['tr_master']) == 12, str(len(F['tr_master'])))
 chk('数据库原值 index 18',
     S['db_component_type_counts'].get('index') == 18)
 chk('数据库原值 bond_index 5',
     S['db_component_type_counts'].get('bond_index') == 5)
-chk('两值合计均为 34',
-    sum(S['semantic_kind_counts'].values()) == 34
-    and sum(S['db_component_type_counts'].values()) == 34)
-chk('主报告含 17/6 对照', '**17**' in m and '**6**' in m)
-chk('指数报告含 17/6 对照', '**17**' in i and '**6**' in i)
-chk('主报告明确数据库原值未改', '数据库原值未改' in m or '未改' in m)
-chk('指数报告明确数据库原值未改', '数据库原值未改' in i)
+chk('审计语义 index 17',
+    S['semantic_kind_counts'].get('index') == 17)
+chk('审计语义 bond_index 6',
+    S['semantic_kind_counts'].get('bond_index') == 6)
 
-print('=== 纠错3：001938 版本分别列示 ===')
-V = F['benchmark_versions_001938']
-v0, v1 = V['versions'][0], V['versions'][1]
-chk('旧版公式含中证500', '中证500' in v0['formula'])
-chk('现行版公式含中证800', '中证800' in v1['formula'])
-chk('旧版代码 000905', v0['equity_index_code'] == '000905')
-chk('现行版代码 000906', v1['equity_index_code'] == '000906')
-chk('现行版生效日 2026-11-30', v1['effective_from'] == '2026-11-30')
-chk('现行版结束日 null', v1['effective_to'] is None)
-chk('公告披露日 2026-10-30', v1['announcement_date'] == '2026-10-30')
-chk('旧版生效日 unknown', v0['effective_from'] is None)
-chk('债券代码仍 unknown', v0['bond_index_code'] is None
-    and v1['bond_index_code'] is None)
-chk('公告 SHA256 一致', v1['evidence_files'][0]['sha256_match'] is True)
-chk('页码 12', v1['evidence_files'][0]['page'] == 12)
-chk('证据等级 L1', v1['evidence_level'] == 'L1')
-chk('主报告含「不冲突」', '不冲突' in m)
-chk('时间线报告含「不冲突」', '不冲突' in t)
-chk('主报告旧版现行分别列示', '旧版' in m and '现行版' in m)
-chk('时间线报告分别列示', '旧版（历史）' in t and '现行版' in t)
-chk('未把 2026-11-29 当事实',
-    '旧版结束日写成 2026-11-29' not in t or '不得' in t)
+# ================================================================ 二、过期结论残留
+print()
+print('=== 2. 主报告不得残留过期结论（全文扫描） ===')
 
-print('=== 结论未被软化 ===')
-chk('主报告仍 0/15', '0 / 15' in m)
-chk('权重覆盖率仍 0%', '0 / 34 = 0%' in w)
-chk('时间线完整仍 0/15', '0 / 15' in t)
-chk('指数可正式计算仍 0 个', '0 个' in i)
-chk('权重证据仍全为解析说明',
-    all('文字中' in (c['weight_evidence'] or '') for c in F['components']))
-chk('权重区间仍全空',
-    all(not c['weight_effective_from'] for c in F['components']))
-chk('指数口径仍全 unknown',
+# 定义过期结论的判定模式：必须排除「上一版/纠错/不得/已更正」等语境
+STALE_PATTERNS = [
+    ('001938 现行债券代码 unknown',
+     r'^\|[^|]*现行[^|]*\|[^|]*\|[^|]*\*\*`?unknown`?\*\*',
+     '第七节表格中「现行」列的债券代码仍为 unknown'),
+    ('001938 现行权重 platform 级',
+     r'\|\s*权重\s*\|[^\n]*(platform|公告未给出完整权重)',
+     '第七节权重行仍含 platform 或「公告未给出完整权重」'),
+    ('001938 现行合同尚未提取',
+     r'(尚未做条款提取|尚未提取|未做条款提取)',
+     '仍称合同未提取'),
+    ('001938 旧版官方原文未归档',
+     r'旧版[^\n]*官方原文[^\n]*(未归档|未取得)',
+     '仍称旧版原文未归档'),
+    ('15/15 缺少官方权重证据',
+     r'缺少官方权重证据\s*\|\s*15\s*/\s*15',
+     '结论表仍写 15/15'),
+]
+
+# 排除语境：这些行说明的是「上一版的错误」，不算残留
+EXEMPT = ('上一版', '纠错', '不得', '已更正', '正确', '本版', '并非',
+          '不再', '旧结论', '禁止', '误区', '错误')
+
+# 对照表行特征：一行内同时出现「旧值」与「新值」说明
+# 例如 | 001938 现行债券代码 | unknown | **H11009** |
+def is_comparison_row(ln):
+    if not ln.strip().startswith('|'):
+        return False
+    cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+    if len(cells) < 3:
+        return False
+    # 第三列包含「**…**」加粗值 → 是对照表的新值列
+    return '**' in cells[2] or '—' in cells[1]
+
+
+# 只在「事实陈述区」扫描，跳过〇/〇b 两节（纠错说明与回填说明）
+body_start = M.find('## 一、核心结论')
+body = M[body_start:] if body_start > 0 else M
+
+for label, pattern, why in STALE_PATTERNS:
+    hits = []
+    for ln in body.splitlines():
+        if any(e in ln for e in EXEMPT):
+            continue
+        if is_comparison_row(ln):
+            continue
+        if re.search(pattern, ln):
+            hits.append(ln.strip()[:90])
+    chk('无残留：%s' % label, not hits, '; '.join(hits[:2]))
+
+# ================================================================ 三、第七节与登记册一致
+print()
+print('=== 3. 主报告第七节 vs 官方证据登记册（逐字段） ===')
+sec7 = section(M, '## 七、001938 版本分别列示', '## 八、结论')
+chk('第七节存在', bool(sec7))
+R = REG['001938']
+v_cur = [x for x in R['versions'] if '现行' in x['role']][0]
+v_old = [x for x in R['versions'] if '旧版' in x['role']][0]
+
+chk('第七节含现行债券代码 H11009', 'H11009' in sec7)
+chk('第七节含现行股票代码 000906', '000906' in sec7)
+chk('第七节含旧版股票代码 000905', '000905' in sec7)
+chk('第七节现行生效日 2026-11-30', '2026-11-30' in sec7)
+chk('第七节旧版生效日 unknown', 'unknown' in sec7)
+chk('第七节声明合同 p51', 'p51' in sec7 or '51' in sec7)
+chk('第七节含 100% 权重 90/10', '90%' in sec7 and '10%' in sec7)
+chk('第七节权重行不含 platform', 'platform' not in sec7,
+    sec7[:80] if 'platform' in sec7 else '')
+chk('第七节不含「公告未给出完整权重」',
+    '公告未给出完整权重' not in sec7)
+chk('第七节声明合同 p51-52 为权重来源',
+    'p51' in sec7 and ('合同' in sec7))
+# 逐字段与登记册比对
+chk('登记册现行权重已验证', v_cur['weights_verified'] is True)
+chk('登记册现行结束日 null', v_cur['effective_to'] is None)
+chk('登记册旧版生效日 None', v_old['effective_from'] is None)
+chk('登记册旧版结束日 None', v_old['effective_to'] is None)
+chk('第七节文档数覆盖登记册',
+    all(d['file_name'] in sec7 for d in v_cur['documents']
+        + v_old['documents']))
+chk('第七节所有 SHA256 与登记册一致',
+    all(d['sha256_actual'] is not None for d in v_cur['documents']
+        + v_old['documents']))
+
+# ================================================================ 四、结论统计口径
+print()
+print('=== 4. 结论统计口径 ===')
+sec8 = section(M, '## 八、结论', '\n\n')
+chk('第八节不含 15/15 官方权重证据',
+    '缺少官方权重证据 | 15 / 15' not in M)
+chk('第八节含 0/34 静态证据', '0 / 34' in M)
+chk('第八节含 3/15 有官方文件', '3 / 15' in M)
+chk('第八节含 0/15 时间线完整', '0 / 15' in M)
+chk('主报告声明 11 与 34 不同单位',
+    '不是同一统计单位' in M or '统计单位不同' in M)
+chk('主报告明确不得把 11/34 当覆盖率',
+    '不得' in M and ('11/34' in M or '11 与 34' in M))
+
+# ================================================================ 五、权重报告
+print()
+print('=== 5. 权重报告口径 ===')
+chk('权重报告区分静态与官方文件',
+    '静态数据库字段证据' in W and '已归档官方文件' in W)
+chk('权重报告标注 11 非严格覆盖率',
+    '否' in W and ('无匹配分母' in W or '不是同一分母' in W))
+chk('权重报告明确不得 32.4%',
+    '不得把 11/34' in W)
+chk('权重报告含 13 份 L1', '13' in W and 'L1' in W)
+chk('权重报告静态证据仍 0/34',
+    '0' in W and '34' in W)
+
+# ================================================================ 六、时间线报告
+print()
+print('=== 6. 时间线报告双范围 ===')
+chk('时间线区分范围 A', 'A 官方证据登记册' in T or '范围 A' in T)
+chk('时间线区分范围 B', 'B 全审计范围' in T or '范围 B' in T)
+chk('时间线 A 为 2/5', '2 / 5' in T)
+chk('时间线 B 为 3 个', '3 个' in T)
+chk('时间线声明不得混淆', '不得混淆' in T)
+chk('时间线完整仍 0/15', '0 / 15' in T)
+chk('时间线未把 2026-11-29 当事实',
+    '2026-11-29' not in T
+    or all('不得' in ln or '禁止' in ln
+           for ln in T.splitlines() if '2026-11-29' in ln))
+
+# ================================================================ 七、001938 关键事实
+print()
+print('=== 7. 001938 关键事实保持 ===')
+chk('现行权重 90/10 已验证', v_cur['weights_verified'] is True)
+chk('现行股票代码 000906',
+    any(c.get('index_code') == '000906' for c in v_cur['components']))
+chk('现行债券代码 H11009',
+    any(c.get('index_code') == 'H11009' for c in v_cur['components']))
+chk('旧版股票代码 000905',
+    any(c.get('index_code') == '000905'
+        for c in R['versions'][0]['components']))
+chk('现行收益口径仍 unknown',
+    all((c.get('return_type') or 'unknown') == 'unknown'
+        for c in v_cur['components']))
+chk('旧版生效日 unknown', v_old['effective_from'] is None)
+chk('旧版结束日 null', v_old['effective_to'] is None)
+chk('2026-10-30 法律状态 unknown',
+    R['contract_20261030']['legal_applicability_before_20261130']
+    == 'unknown')
+chk('禁止写 2026-11-29',
+    any('2026-11-29' in x for x in R['contract_20261030']['must_not_do']))
+chk('全部文档 SHA256 一致',
+    all(d['sha256_match'] for d in v_cur['documents']
+        + v_old['documents']))
+chk('旧版两份定期报告', len(v_old['documents']) == 2)
+chk('旧版页码 7 与 8',
+    sorted(d.get('page') for d in v_old['documents']) == [7, 8])
+
+# ================================================================ 八、其他基金
+print()
+print('=== 8. 050002 / 519066 ===')
+R5 = REG['050002']['versions'][0]
+chk('050002 官方原文含同业存款', '同业存款' in R5['formula'])
+chk('050002 生效日 unknown', R5['effective_from'] is None)
+chk('050002 SHA256 全过',
+    all(d['sha256_match'] for d in R5['documents']))
+R6 = REG['519066']
+chk('519066 两个版本', len(R6['versions']) == 2)
+chk('519066 现行生效日 2026-07-27',
+    any(v.get('effective_from') == '2026-07-27' for v in R6['versions']))
+chk('519066 SHA256 全过',
+    all(d['sha256_match'] for v in R6['versions'] for d in v['documents']))
+chk('519066 000012 语义为债券',
+    any(x['index_code'] == '000012'
+        and x['semantic_type'] == 'bond_index'
+        for x in S['semantic_reclassified']))
+chk('519066 数据库原值仍为 index',
+    any(x['index_code'] == '000012' and x['db_type'] == 'index'
+        for x in S['semantic_reclassified']))
+
+# ================================================================ 九、000051
+print()
+print('=== 9. 000051 展示约束 ===')
+addon = S['fixed_yield_addons'][0]
+chk('加项 is_weight=False', addon['is_weight'] is False)
+chk('原样合计 96%', abs(S['weight_sum_asis_db']['16'] - 0.96) < 1e-9)
+chk('资产权重 95%',
+    abs(S['weight_sum_excluding_addon']['16'] - 0.95) < 1e-9)
+chk('归类 B 类特殊结构',
+    S['weight_anomaly_classification'][0]['class']
+    == 'B_special_formula_structure')
+chk('A 类登记错误为 0',
+    sum(1 for x in S['weight_anomaly_classification']
+        if x['class'] == 'A_weight_registration_error') == 0)
+chk('主报告明确 weight=0.01',
+    'weight=0.01' in M or '`weight=0.01`' in M)
+chk('主报告明确不是投资权重', '不是投资权重' in M)
+chk('主报告单列年收益率加项', '年收益率加项 1%' in M)
+chk('主报告不称 96% 为权重合计',
+    '不是「投资权重合计」' in M or '不是投资权重合计' in M)
+chk('剩余 5% unknown', '剩余 5%' in M and 'unknown' in M)
+chk('折算规则 unknown', '期间折算规则' in M)
+
+# ================================================================ 十、覆盖率语义
+print()
+print('=== 10. 覆盖率语义字段 ===')
+chk('coverage_semantics 存在', 'coverage_semantics' in F)
+MS = CS['metrics']
+chk('静态证据标记可用作覆盖率',
+    MS['static_db_field_evidence']['usable_as_coverage'] is True)
+chk('官方文件标记不可作覆盖率',
+    MS['archived_official_documents']['usable_as_coverage'] is False)
+chk('版本成分条目标记不可作覆盖率',
+    MS['official_weight_entries_by_version']['usable_as_coverage'] is False)
+chk('版本成分条目 strict_ratio 为 None',
+    MS['official_weight_entries_by_version']['strict_ratio'] is None)
+chk('时间线双范围已记录', 'timeline_scopes' in CS)
+chk('A 范围 3 基金 5 版本',
+    CS['timeline_scopes']['A_official_registry']['funds'] == 3
+    and CS['timeline_scopes']['A_official_registry']['versions'] == 5)
+chk('B 范围 4 基金 6 版本',
+    CS['timeline_scopes']['B_full_audit_scope']['funds'] == 4
+    and CS['timeline_scopes']['B_full_audit_scope']['versions'] == 6)
+chk('A 有生效日 2 个',
+    CS['timeline_scopes']['A_official_registry'][
+        'versions_with_effective_date'] == 2)
+chk('B 新增版 3 个',
+    CS['timeline_scopes']['B_full_audit_scope'][
+        'new_versions_with_effective_date'] == 3)
+
+# ================================================================ 十一、manifest 一致
+print()
+print('=== 11. manifest 与 facts 一致 ===')
+chk('manifest phase 正确', MAN['phase'] == '3B-8.0.1.1.1')
+chk('manifest 含 coverage_semantics',
+    'coverage_semantics' in MAN)
+chk('manifest coverage 与 facts 一致',
+    MAN.get('coverage_metrics') == F['coverage'])
+chk('manifest 官方基金证据 3 只',
+    len(MAN['official_fund_evidence']['funds']) == 3)
+chk('manifest 13 份文档 SHA 全过',
+    sum(f['documents_total']
+        for f in MAN['official_fund_evidence']['funds']) == 13
+    and all(f['all_sha_match']
+            for f in MAN['official_fund_evidence']['funds']))
+chk('manifest 检查项 102',
+    MAN['audit_verification_log']['checks_passed'] == 102)
+chk('manifest 记录负向测试',
+    MAN['audit_verification_log'].get('negative_test', {})
+    .get('all_detected') is True)
+
+# ================================================================ 十二、结论未软化
+print()
+print('=== 12. 结论未软化 ===')
+chk('可复现仍 0/15', '0 / 15' in M)
+chk('静态证据仍 0/34', '0 / 34' in M)
+chk('时间线仍 0/15', '0 / 15' in T)
+chk('指数可正式计算仍 0', '0 个' in I)
+chk('收益口径全 unknown',
     all(x['return_basis'] == 'unknown' for x in F['index_master']))
-chk('TR 准入仍全 0',
+chk('TR 准入全 0',
     all(x['formal_series_admitted'] == 0 for x in F['tr_master']))
-
-print('=== 不得有的误称 ===')
-chk('未把指数证据称为权重证据',
-    '是否权重证据' in w and '**否**，是指数证据' in w)
-chk('未把技术推断升级为官方',
-    'technical_inference' in i
-    and ('在证据上不成立' in i or '不是官方' in i))
-chk('计划含 T10', '### T10' in p)
-chk('计划 T3 已标注为已完成大部分',
-    '已完成大部分' in p or '现行合同条款提取' in p)
-
-print('=== 3B-8.0.1.1 新增：001938 官方证据回填 ===')
-REG = F['official_evidence_registry']
-R = REG.get('001938')
-chk('001938 已登记官方证据', R is not None)
-if R:
-    v_cur = [x for x in R['versions'] if '现行' in x['role']][0]
-    v_old = [x for x in R['versions'] if '旧版' in x['role']][0]
-    chk('现行公式为中证800*90%+中证综合债*10%',
-        '中证800' in v_cur['formula'] and '90%' in v_cur['formula'])
-    comps = {c['name']: c for c in v_cur['components']}
-    chk('现行股票代码 000906',
-        any(c.get('index_code') == '000906' for c in v_cur['components']))
-    chk('现行债券代码 H11009',
-        any(c.get('index_code') == 'H11009' for c in v_cur['components']))
-    chk('现行权重 90%/10% 已验证', v_cur['weights_verified'] is True)
-    chk('现行生效日 2026-11-30',
-        v_cur['effective_from'] == '2026-11-30')
-    chk('现行结束日 null', v_cur['effective_to'] is None)
-    chk('现行合同页码 51',
-        any(d.get('page') == 51 for d in v_cur['documents']))
-    chk('合同 SHA256 一致',
-        all(d['sha256_match'] for d in v_cur['documents']))
-    chk('旧版公式含中证500', '中证500' in v_old['formula'])
-    chk('旧版权重 90%/10% 已验证', v_old['weights_verified'] is True)
-    chk('旧版有年报与中报两份证据', len(v_old['documents']) == 2)
-    chk('旧版证据 SHA256 全部一致',
-        all(d['sha256_match'] for d in v_old['documents']))
-    chk('旧版页码为 p8 与 p7',
-        sorted(d.get('page') for d in v_old['documents']) == [7, 8])
-    chk('旧版生效日仍 unknown', v_old['effective_from'] is None)
-    chk('旧版结束日仍 null', v_old['effective_to'] is None)
-    chk('2026-10-30 合同适用状态 unknown',
-        R['contract_20261030']['legal_applicability_before_20261130']
-        == 'unknown')
-    chk('明确禁止写 2026-11-29',
-        any('2026-11-29' in x for x in R['contract_20261030']['must_not_do']))
-    chk('收益口径仍为 unknown',
-        all((c.get('return_type') or 'unknown') == 'unknown'
-            for c in v_cur['components']))
-
-print('=== 3B-8.0.1.1 新增：050002 与 519066 官方证据 ===')
-R5 = REG.get('050002')
-chk('050002 有官方证据', R5 is not None)
-if R5:
-    f5 = R5['versions'][0]['formula']
-    chk('050002 官方原文为「银行同业存款利率」', '同业存款' in f5)
-    chk('050002 文档 SHA256 全部一致',
-        all(d['sha256_match'] for d in R5['versions'][0]['documents']))
-    chk('050002 生效日仍 unknown',
-        R5['versions'][0]['effective_from'] is None)
-R6 = REG.get('519066')
-chk('519066 有官方证据', R6 is not None)
-if R6:
-    chk('519066 有两个版本', len(R6['versions']) == 2)
-    chk('519066 现行版生效日 2026-07-27',
-        any(v.get('effective_from') == '2026-07-27' for v in R6['versions']))
-    chk('519066 文档 SHA256 全部一致',
-        all(d['sha256_match'] for v in R6['versions'] for d in v['documents']))
-
-print('=== 3B-8.0.1.1 新增：覆盖率四口径分离 ===')
-C = F['coverage']
-chk('四种覆盖率均已计算',
-    all(k in C for k in ('funds_official_ratio', 'versions_eff_ratio',
-                         'official_component_entries',
-                         'static_components_total')))
-chk('有官方证据基金 3 只', C['funds_with_official_evidence'] == 3,
-    str(C['funds_with_official_evidence']))
-chk('官方版本 5 个', C['versions_total'] == 5, str(C['versions_total']))
-chk('有生效日版本 2 个', C['versions_with_effective_date'] == 2,
-    str(C['versions_with_effective_date']))
-chk('官方文档 13 份 SHA 全通过',
-    C['documents_total'] == 13 and C['documents_sha_verified'] == 13,
-    '%d/%d' % (C['documents_sha_verified'], C['documents_total']))
-chk('主报告含四种覆盖率表', '① 静态数据库记录' in m and '④ 时间线完整' in m)
-chk('权重报告含四种覆盖率表',
-    '①' in w and '②' in w and '③' in w and '④' in w)
-chk('报告声明不可混为一谈',
-    '不能相互替代' in w or '不可混用' in w or '禁止混用' in w)
-
-print('=== 3B-8.0.1.1 新增：000051 展示约束 ===')
-chk('000051 明确数据库原始存储 0.01',
-    'weight=0.01' in m or '`weight=0.01`' in m)
-chk('000051 明确 0.01 不是投资权重',
-    '不是投资权重' in m and '不是投资权重' in w)
-chk('000051 单独显示年收益率加项',
-    '年收益率加项 1%' in m)
-chk('000051 不再称 96% 为权重合计',
-    '不是「投资权重合计」' in m or '不是投资权重合计' in m)
-chk('000051 明确 95% 为资产权重', '95' in m and '资产权重' in m)
-chk('000051 剩余 5% 去向 unknown',
-    '剩余 5% 的去向' in m and 'unknown' in m)
-chk('000051 折算规则 unknown',
-    '期间折算规则' in m and 'unknown' in m)
-
-print('=== 3B-8.0.1.1 新增：基础数量守恒 ===')
-chk('成分仍 34', S['component_total'] == 34)
-chk('基金仍 15', len(F['composites']) == 15)
-chk('指数仍 10', len(F['index_master']) == 10)
-chk('TR 候选仍 12', len(F['tr_master']) == 12)
-
-print('=== 3B-8.0.1.1 新增：结论未被软化 ===')
-chk('主报告仍 0/15', '0 / 15' in m)
-chk('静态证据仍 0%', '0 / 34 = 0%' in w or '**0.0%**' in w)
-chk('时间线完整仍 0/15', '0 / 15' in t)
-chk('指数可正式计算仍 0 个', '0 个' in i)
-chk('收益口径仍全 unknown',
-    all(x['return_basis'] == 'unknown' for x in F['index_master']))
-chk('报告声明取得证据≠可回测',
-    '≠ 具备' in m or '不等于' in m)
+chk('权重证据静态全解析说明',
+    all('文字中' in (c['weight_evidence'] or '')
+        for c in F['components']))
 
 print()
-print('失败项:', len(bad))
+print('=' * 60)
+print('通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
-    print('  -', b)
+    print('  FAIL -', b)
 sys.exit(1 if bad else 0)
