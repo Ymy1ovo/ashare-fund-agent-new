@@ -10,6 +10,10 @@ import re
 import sys
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 F = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
@@ -299,7 +303,7 @@ chk('B 新增版 3 个',
 # ================================================================ 十一、manifest 一致
 print()
 print('=== 11. manifest 与 facts 一致 ===')
-chk('manifest phase 正确', MAN['phase'] == '3B-8.0.1.1.1')
+chk('manifest phase 正确', MAN['phase'] == PHASE)
 chk('manifest 含 coverage_semantics',
     'coverage_semantics' in MAN)
 chk('manifest coverage 与 facts 一致',
@@ -311,8 +315,9 @@ chk('manifest 13 份文档 SHA 全过',
         for f in MAN['official_fund_evidence']['funds']) == 13
     and all(f['all_sha_match']
             for f in MAN['official_fund_evidence']['funds']))
-chk('manifest 检查项 102',
-    MAN['audit_verification_log']['checks_passed'] == 102)
+chk('manifest 检查项至少 103',
+    MAN['audit_verification_log']['checks_passed'] >= 103,
+    str(MAN['audit_verification_log']['checks_passed']))
 chk('manifest 记录负向测试',
     MAN['audit_verification_log'].get('negative_test', {})
     .get('all_detected') is True)
@@ -331,6 +336,97 @@ chk('TR 准入全 0',
 chk('权重证据静态全解析说明',
     all('文字中' in (c['weight_evidence'] or '')
         for c in F['components']))
+
+# ================================================================ 十三、时间线顶部与第七节一致
+print()
+print('=== 13. 时间线顶部统计与第七节一致 ===')
+top = section(T, '## 一、核心结论', '## 二、')
+sec7t = section(T, '### 7.1 两个统计范围必须分开', '### 7.2')
+chk('顶部与第七节均存在', bool(top) and bool(sec7t))
+chk('顶部含 A 范围 3 基金 5 版本', '**3**' in top and '**5**' in top)
+chk('顶部含 B 范围 4 基金 6 版本', '**4**' in top and '**6**' in top)
+chk('顶部 A 有生效日 2', '**2**' in top)
+chk('顶部 B 新版 3 个', '3 个新版' in top or '**3 个**' in top)
+chk('顶部不含「1 个」旧结论',
+    not re.search(r'有明确生效日的版本\s*\|\s*\*\*1 个\*\*', top))
+chk('顶部声明不可混淆', '不可混淆' in top)
+chk('第七节 A 为 2 / 5', '2 / 5' in sec7t)
+chk('第七节 B 为 3 个',
+    CS['timeline_scopes']['B_full_audit_scope'][
+        'new_versions_with_effective_date'] == 3)
+chk('顶部与第七节 A 基金数一致',
+    CS['timeline_scopes']['A_official_registry']['funds'] == 3)
+chk('顶部与第七节 A 版本数一致',
+    CS['timeline_scopes']['A_official_registry']['versions'] == 5)
+
+# ================================================================ 十四、报告元数据统一
+print()
+print('=== 14. 五份报告元数据统一 ===')
+CUR_HEAD = input_head()
+REPORTS = {
+    'master': M, 'weight': W, 'timeline': T, 'index': I, 'plan': P,
+}
+for nm, txt in REPORTS.items():
+    hm = re.search(r'\*\*输入 HEAD\*\*：`([0-9a-f]{40})`', txt)
+    vm = re.search(r'\*\*修订版本\*\*：(.+)', txt)
+    bm = re.search(r'\*\*报告批次\*\*：(.+)', txt)
+    chk('%s 输入HEAD = 当前HEAD' % nm,
+        hm is not None and hm.group(1) == CUR_HEAD,
+        hm.group(1) if hm else 'missing')
+    chk('%s 修订版本 = PHASE' % nm,
+        vm is not None and vm.group(1).strip() == PHASE,
+        vm.group(1).strip() if vm else 'missing')
+    chk('%s 报告批次 = PHASE' % nm,
+        bm is not None and bm.group(1).strip() == PHASE,
+        bm.group(1).strip() if bm else 'missing')
+
+# ================================================================ 十五、manifest 数量与哈希
+print()
+print('=== 15. manifest 检查数与 SHA256 ===')
+LOG = read('audit_verification_log.txt')
+log_m = re.search(r'通过 (\d+) 项', LOG)
+print(('OK   ' if log_m else 'SKIP ') + '日志含通过项数')
+if log_m is None:
+    print('SKIP 日志尚未定稿（本次为日志生成运行），跳过 manifest↔日志 对比')
+else:
+    logged = int(log_m.group(1))
+    chk('manifest checks_passed = 日志记录数',
+        MAN['audit_verification_log']['checks_passed'] == logged,
+        'manifest=%s log=%s（注：本次运行 %d 项，'
+        'manifest 由定稿日志生成，两者独立）'
+        % (MAN['audit_verification_log']['checks_passed'], logged,
+           len(passed)))
+chk('manifest report_batch = PHASE', MAN.get('report_batch') == PHASE)
+chk('manifest input_head = 当前HEAD',
+    MAN['input_head'] == CUR_HEAD)
+chk('manifest 五份报告元数据齐全',
+    len(MAN.get('report_metadata', [])) == 5)
+chk('manifest 五份报告 HEAD 均匹配',
+    all(x['head_matches_current']
+        for x in MAN.get('report_metadata', [])))
+chk('manifest 五份报告批次一致',
+    all(x['batch'] == PHASE for x in MAN.get('report_metadata', [])))
+
+import hashlib as _hl
+for item in MAN['this_round_reports']:
+    fp = OUT / item['file'].split('/')[-1]
+    if fp.exists():
+        act = _hl.sha256(fp.read_bytes()).hexdigest()
+        chk('SHA256 一致 %s' % item['file'].split('/')[-1],
+            act == item['sha256'], act[:12])
+    else:
+        chk('SHA256 文件存在 %s' % item['file'], False)
+
+# ================================================================ 十六、覆盖率字段一致
+print()
+print('=== 16. facts 与 manifest 覆盖率一致 ===')
+chk('coverage_metrics 一致',
+    MAN.get('coverage_metrics') == F['coverage'])
+chk('coverage_semantics 一致',
+    MAN.get('coverage_semantics') == F['coverage_semantics'])
+chk('时间线完整仍 0/15',
+    CS['metrics']['timeline_complete']['numerator'] == 0
+    and CS['metrics']['timeline_complete']['denominator'] == 15)
 
 print()
 print('=' * 60)

@@ -6,6 +6,10 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 GIT = r'D:\software\Git\Git\cmd\git.exe'
@@ -15,6 +19,31 @@ DB = ROOT / 'data/fund_agent.db'
 def git(*a):
     return subprocess.run([GIT] + list(a), cwd=str(ROOT),
                           capture_output=True, text=True).stdout.strip()
+
+
+def _run_verify_count():
+    """从**已定稿的验证日志**读取通过项数。
+
+    不重新运行 verify_stats.py：重跑会因日志状态变化产生
+    递归不一致（manifest 读取它自己影响的结果）。
+    """
+    import re as _re
+    log = ROOT / 'reports/evidence/phase3B8_0/audit_verification_log.txt'
+    if not log.exists():
+        return 0
+    txt = log.read_text(encoding='utf-8')
+    m = _re.search(r'通过 (\d+) 项，失败 (\d+) 项', txt)
+    return int(m.group(1)) if m else 0
+
+
+def _run_verify_failed():
+    import re as _re
+    log = ROOT / 'reports/evidence/phase3B8_0/audit_verification_log.txt'
+    if not log.exists():
+        return -1
+    txt = log.read_text(encoding='utf-8')
+    m = _re.search(r'通过 (\d+) 项，失败 (\d+) 项', txt)
+    return int(m.group(2)) if m else -1
 
 
 def sha(p):
@@ -66,9 +95,9 @@ repo_files = [
 ]
 
 rec = {
-    'phase': '3B-8.0.1.1.1',
+    'phase': PHASE,
     'generated_at': datetime.now().isoformat(),
-    'input_head': git('rev-parse', 'HEAD'),
+    'input_head': input_head(),
     'worktree_porcelain': git('status', '--porcelain'),
     'database': {
         'path': 'data/fund_agent.db',
@@ -101,6 +130,8 @@ rec = {
     'benchmark_version_table_exists': bool(conn.execute(
         "select name from sqlite_master where type='table' "
         "and name='benchmark_version'").fetchone()),
+    'report_batch': PHASE,
+    'report_metadata': [],
     'this_round_reports': [
         {'file': 'reports/evidence/phase3B8_0/' + n,
          'sha256': sha(OUT / n), 'bytes': (OUT / n).stat().st_size}
@@ -112,8 +143,8 @@ rec = {
     'audit_verification_log': {
         'file': 'reports/evidence/phase3B8_0/audit_verification_log.txt',
         'sha256': sha(OUT / 'audit_verification_log.txt'),
-        'checks_passed': 102,
-        'checks_failed': 0,
+        'checks_passed': _run_verify_count(),
+        'checks_failed': _run_verify_failed(),
         'note': ('由 scripts/audit_8_0/verify_stats.py 生成，'
                  '结构化核对报告全文、facts 与 manifest 一致性；'
                  '另含负向测试 negative_test.py 结果'),
@@ -306,6 +337,22 @@ rec = {
         '未删除任何基金',
     ],
 }
+# 五份报告元数据（HEAD / 修订版本 / 批次）
+import re as _re
+for n in reports:
+    txt = (OUT / n).read_text(encoding='utf-8')
+    head_m = _re.search(r'\*\*输入 HEAD\*\*：`([0-9a-f]{40})`', txt)
+    ver_m = _re.search(r'\*\*修订版本\*\*：(.+)', txt)
+    bat_m = _re.search(r'\*\*报告批次\*\*：(.+)', txt)
+    rec['report_metadata'].append({
+        'file': n,
+        'input_head': head_m.group(1) if head_m else None,
+        'revision': ver_m.group(1).strip() if ver_m else None,
+        'batch': bat_m.group(1).strip() if bat_m else None,
+        'head_matches_current': (head_m.group(1) == rec['input_head']
+                                 if head_m else False),
+    })
+
 # 官方基金证据明细（来自事实文件）
 facts = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
 for code, reg in facts.get('official_evidence_registry', {}).items():

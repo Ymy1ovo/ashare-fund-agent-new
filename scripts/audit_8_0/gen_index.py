@@ -3,10 +3,14 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 F = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
-HEAD = 'ee7863c9cb9ee4611a8cecebee5377ce9bdd9d8d'
+HEAD = input_head()
 
 L = []
 A = L.append
@@ -14,6 +18,8 @@ A('# 阶段3B-8.0 指数数据与收益口径审计')
 A('')
 A('**输入 HEAD**：`%s`' % HEAD)
 A('**生成时间**：%s' % datetime.now().isoformat())
+A('**修订版本**：%s' % PHASE)
+A('**报告批次**：%s' % PHASE)
 A('')
 A('---')
 A('')

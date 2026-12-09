@@ -1,8 +1,8 @@
 {
- "phase": "3B-8.0.1.1.1",
- "generated_at": "2026-12-09T14:14:57.427330",
- "input_head": "0190ba9d8a39e2ed3075d4044d14209860ef3eb9",
- "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/audit_data.py\n M scripts/audit_8_0/gen_index.py\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/gen_master.py\n M scripts/audit_8_0/gen_timeline.py\n M scripts/audit_8_0/gen_weight.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? scripts/audit_8_0/negative_test.py",
+ "phase": "3B-8.0.1.1.2",
+ "generated_at": "2026-12-09T14:24:55.738337",
+ "input_head": "25da550188392a0ed9a5eb3400f3481d53f6be09",
+ "worktree_porcelain": "M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_index.py\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/gen_master.py\n M scripts/audit_8_0/gen_plan.py\n M scripts/audit_8_0/gen_timeline.py\n M scripts/audit_8_0/gen_weight.py\n M scripts/audit_8_0/negative_test.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? scripts/audit_8_0/meta.py\n?? scripts/audit_8_0/patch_manifest.py\n?? scripts/audit_8_0/patch_manifest2.py\n?? scripts/audit_8_0/patch_manifest3.py\n?? scripts/audit_8_0/patch_meta.py\n?? scripts/audit_8_0/patch_negtest.py\n?? scripts/audit_8_0/patch_verify.py\n?? scripts/audit_8_0/patch_verify2.py\n?? scripts/audit_8_0/patch_verify3.py\n?? scripts/audit_8_0/patch_verify4.py\n?? scripts/audit_8_0/patch_verify5.py",
  "database": {
   "path": "data/fund_agent.db",
   "accessed_readonly": true,
@@ -22,31 +22,69 @@
   "tr_evidence_files": 34
  },
  "benchmark_version_table_exists": false,
+ "report_batch": "3B-8.0.1.1.2",
+ "report_metadata": [
+  {
+   "file": "phase3B8_0_index_data_audit.md",
+   "input_head": "25da550188392a0ed9a5eb3400f3481d53f6be09",
+   "revision": "3B-8.0.1.1.2",
+   "batch": "3B-8.0.1.1.2",
+   "head_matches_current": true
+  },
+  {
+   "file": "phase3B8_0_master_audit.md",
+   "input_head": "25da550188392a0ed9a5eb3400f3481d53f6be09",
+   "revision": "3B-8.0.1.1.2",
+   "batch": "3B-8.0.1.1.2",
+   "head_matches_current": true
+  },
+  {
+   "file": "phase3B8_0_remediation_plan.md",
+   "input_head": "25da550188392a0ed9a5eb3400f3481d53f6be09",
+   "revision": "3B-8.0.1.1.2",
+   "batch": "3B-8.0.1.1.2",
+   "head_matches_current": true
+  },
+  {
+   "file": "phase3B8_0_timeline_audit.md",
+   "input_head": "25da550188392a0ed9a5eb3400f3481d53f6be09",
+   "revision": "3B-8.0.1.1.2",
+   "batch": "3B-8.0.1.1.2",
+   "head_matches_current": true
+  },
+  {
+   "file": "phase3B8_0_weight_evidence_audit.md",
+   "input_head": "25da550188392a0ed9a5eb3400f3481d53f6be09",
+   "revision": "3B-8.0.1.1.2",
+   "batch": "3B-8.0.1.1.2",
+   "head_matches_current": true
+  }
+ ],
  "this_round_reports": [
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md",
-   "sha256": "f011ab52971840277b63e7b3e70f79334bf746779d973c417569dd837f94923d",
-   "bytes": 11594
+   "sha256": "95488dc631899afc9f3b6d6e1271b5e7ab0dd65c4c8faa1e2b04f7e0135ede27",
+   "bytes": 11658
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_master_audit.md",
-   "sha256": "9f38b9ab1275445163b35672c7c6959e474bbc5d566de385a870f489275b0f60",
-   "bytes": 20374
+   "sha256": "c37c941b63b1c9b48e95d0a1652adc8a1b97731c7693adac2432daefac3bd1fe",
+   "bytes": 20384
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md",
-   "sha256": "cbb53e5bac331ac3e3533e065f2879b62211e3ccdce018b064fe0fe93bea173b",
-   "bytes": 11631
+   "sha256": "7a49bc8df5cc6e1a0f77e87a36af4d46cc46164551fe112b32227750c174c1de",
+   "bytes": 11695
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md",
-   "sha256": "9e46ecbf054566a86490c05a2ee38069d691bedcd5f59e880a12689a0e91dc13",
-   "bytes": 12445
+   "sha256": "cdb2b0edf258f9dd9121eeac6f18d08d1c4e3e632909da33df587c84f7ede2f6",
+   "bytes": 12960
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md",
-   "sha256": "07f8d079ff07ce5301d0343fa07ace38bf3af87a6d83dd8f04c60facd166e01f",
-   "bytes": 13674
+   "sha256": "aad142a0e25081e648352534fb6900fa9c45c8562c2d06f94c52aa180d07d38a",
+   "bytes": 13660
   }
  ],
  "fact_data_file": {
@@ -55,8 +93,8 @@
  },
  "audit_verification_log": {
   "file": "reports/evidence/phase3B8_0/audit_verification_log.txt",
-  "sha256": "cabdf6a41a1e1c6ddb6f290647b2fc07d5c16670f046825c7ba1e24dc8cd5b6c",
-  "checks_passed": 102,
+  "sha256": "ea8cbe324ecd9b782148a764421128c4e05f3b6bebe80d1c64ce37d01207bc76",
+  "checks_passed": 143,
   "checks_failed": 0,
   "note": "由 scripts/audit_8_0/verify_stats.py 生成，结构化核对报告全文、facts 与 manifest 一致性；另含负向测试 negative_test.py 结果",
   "negative_test": {

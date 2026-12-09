@@ -3,10 +3,14 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 F = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
-HEAD = '594fbd843454aca68f2c6ec446bce417df299027'
+HEAD = input_head()
 
 comps = F['composites']
 sem = F['components_semantic']
@@ -24,7 +28,8 @@ A('# 阶段3B-8.0 官方历史权重证据审计（34 条成分）')
 A('')
 A('**输入 HEAD**：`%s`' % HEAD)
 A('**生成时间**：%s' % datetime.now().isoformat())
-A('**修订版本**：3B-8.0.1.1（官方证据回填 + 覆盖率口径分离）')
+A('**修订版本**：%s' % PHASE)
+A('**报告批次**：%s' % PHASE)
 A('')
 A('---')
 A('')

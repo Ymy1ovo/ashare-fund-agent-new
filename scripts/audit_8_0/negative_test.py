@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 PY = str(ROOT / '.venv/Scripts/python.exe')
 M = OUT / 'phase3B8_0_master_audit.md'
+TL = OUT / 'phase3B8_0_timeline_audit.md'
 
 INJECTIONS = [
     ('现行债券代码改回 unknown',
@@ -24,6 +25,9 @@ INJECTIONS = [
      '**90% / 10%**（现行合同 p51-52） |',
      '| 权重 | **90% / 10%**（platform） | '
      '**90% / 10%**（公告未给出完整权重） |'),
+    ('时间线顶部改回 1 个生效日',
+     '| **A 官方证据登记册** | **3** | **5** | **2** |',
+     '| **A 官方证据登记册** | **3** | **5** | **1** |'),
     ('结论表改回 15/15',
      '| 静态数据库权重证据 | **0 / 34**（无一条直接引用官方文件） |',
      '| 缺少官方权重证据 | 15 / 15 |'),
@@ -41,6 +45,7 @@ def run_verify():
 
 def main():
     original = M.read_text(encoding='utf-8')
+    tl_original = TL.read_text(encoding='utf-8')
     results = []
     try:
         rc0, tail0, _ = run_verify()
@@ -48,6 +53,21 @@ def main():
         results.append(('基线（未注入）', rc0, 0))
 
         for name, old, new in INJECTIONS:
+            target = TL if '时间线' in name else M
+            tgt_orig = target.read_text(encoding='utf-8')
+            if old not in tgt_orig:
+                print('[跳过] %s：未找到锚点' % name)
+                results.append((name, None, None))
+                continue
+            target.write_text(tgt_orig.replace(old, new, 1),
+                              encoding='utf-8', newline='\n')
+            rc, tail, fails = run_verify()
+            print('[注入] %-28s exit=%d | %s' % (name, rc, tail))
+            for f in fails[:2]:
+                print('         %s' % f.strip()[:88])
+            results.append((name, rc, len(fails)))
+            target.write_text(tgt_orig, encoding='utf-8', newline='\n')
+        for name, old, new in []:
             if old not in original:
                 print('[跳过] %s：未找到锚点' % name)
                 results.append((name, None, None))
@@ -63,6 +83,7 @@ def main():
     finally:
         # 无论成败都恢复
         M.write_text(original, encoding='utf-8', newline='\n')
+        TL.write_text(tl_original, encoding='utf-8', newline='\n')
 
     # 恢复后必须重新通过
     rc_final, tail_final, _ = run_verify()

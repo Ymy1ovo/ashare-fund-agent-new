@@ -3,10 +3,14 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 F = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
-HEAD = '594fbd843454aca68f2c6ec446bce417df299027'
+HEAD = input_head()
 
 comps = F['composites']
 V = F['benchmark_versions_001938']
@@ -17,7 +21,8 @@ A('# 阶段3B-8.0 基准历史版本与时间线审计')
 A('')
 A('**输入 HEAD**：`%s`' % HEAD)
 A('**生成时间**：%s' % datetime.now().isoformat())
-A('**修订版本**：3B-8.0.1.1（官方证据回填）')
+A('**修订版本**：%s' % PHASE)
+A('**报告批次**：%s' % PHASE)
 A('')
 A('---')
 A('')
@@ -35,10 +40,21 @@ A('## 一、核心结论')
 A('')
 A('> **15 只基金全部无法建立无重叠、无空档的历史时间线。**')
 A('')
+A('**按两个统计范围分别陈述（详见第七节，此处必须完全一致）：**')
+A('')
+A('| 范围 | 基金数 | 版本数 | 有明确生效日 | 明细 |')
+A('| --- | ---: | ---: | ---: | --- |')
+A('| **A 官方证据登记册** | **3** | **5** | **2** | 001938 现行 2026-11-30；519066 现行 2026-07-27 |')
+A('| **B 全审计范围** | **4** | **6** | **3 个新版** | A + 161005 新版 2026-11-30 |')
+A('')
+A('> **A 的 2/5 与 B 的 3 个不可混淆**：')
+A('> A 是版本级口径（分母 5 个版本），B 是基金级口径（3 只基金各有一个已知生效日的新版）。')
+A('')
+A('**其他状态：**')
+A('')
 A('| 项 | 现状 |')
 A('| --- | --- |')
 A('| `benchmark_version` 表 | **不存在** |')
-A('| 有明确生效日的版本 | **1 个**（001938 现行版 / 161005 新版） |')
 A('| 有明确结束日的版本 | **0 个** |')
 A('| 权重有效期字段非空 | **0 / 34** |')
 A('| 可建立完整时间线 | **0 / 15** |')
