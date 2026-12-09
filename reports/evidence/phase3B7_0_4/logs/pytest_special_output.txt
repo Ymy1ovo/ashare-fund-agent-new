@@ -3,13 +3,13 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b7_0_benchmark_engin
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-c7c8428f0f524eb00f1f1b53362c1d61de217f4a
+f0d916dcac5b89bf49787c494d07e75feb53719e
 === HEAD_BEFORE ===
-c7c8428f0f524eb00f1f1b53362c1d61de217f4a
+f0d916dcac5b89bf49787c494d07e75feb53719e
 === HEAD_AFTER ===
-c7c8428f0f524eb00f1f1b53362c1d61de217f4a
+f0d916dcac5b89bf49787c494d07e75feb53719e
 === HEAD_SHORT ===
-c7c8428f0f52
+f0d916dcac5b
 === SOURCE_SHA256_BEFORE ===
   71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa  tests/test_3b7_0_benchmark_engine.py
 === WORKTREE_DIFF_SHA256_BEFORE ===
@@ -19,13 +19,13 @@ c7c8428f0f52
 === WORKTREE_STATUS_BEFORE ===
   ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
 === START ===
-2026-12-09T10:22:45.197647
+2026-12-09T10:27:59.530461
 === END ===
-2026-12-09T10:23:24.725170
+2026-12-09T10:28:40.776041
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================ 109 passed in 37.98s =============================
+============================ 109 passed in 39.72s =============================
 === COLLECTED ===
 collected 109 items
 === COUNTS ===
@@ -158,4 +158,4 @@ tests/test_3b7_0_benchmark_engine.py::test_88_full_range_identity_helper_direct 
 tests/test_3b7_0_benchmark_engine.py::test_89_multi_version_still_blocked_without_by_version PASSED [ 99%]
 tests/test_3b7_0_benchmark_engine.py::test_90_no_migration_and_gates_closed PASSED [100%]
 
-============================ 109 passed in 37.98s =============================
+============================ 109 passed in 39.72s =============================

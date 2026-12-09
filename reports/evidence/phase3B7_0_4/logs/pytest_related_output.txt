@@ -3,13 +3,13 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b7_0_benchmark_engin
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-c7c8428f0f524eb00f1f1b53362c1d61de217f4a
+f0d916dcac5b89bf49787c494d07e75feb53719e
 === HEAD_BEFORE ===
-c7c8428f0f524eb00f1f1b53362c1d61de217f4a
+f0d916dcac5b89bf49787c494d07e75feb53719e
 === HEAD_AFTER ===
-c7c8428f0f524eb00f1f1b53362c1d61de217f4a
+f0d916dcac5b89bf49787c494d07e75feb53719e
 === HEAD_SHORT ===
-c7c8428f0f52
+f0d916dcac5b
 === SOURCE_SHA256_BEFORE ===
   81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd  tests/test_3b6_0_1_1_index_verify.py
   adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883  tests/test_3b6_0_1_benchmark_audit.py
@@ -27,20 +27,20 @@ c7c8428f0f52
   60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821  tests/test_3b6_2_3_4_6_0_g004.py
   71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa  tests/test_3b7_0_benchmark_engine.py
 === WORKTREE_DIFF_SHA256_BEFORE ===
-  0d80397e02b02a9db789e80c28c5c03cbc9bc84a139246b5db7698553d9d3954
+  6cef2e1f77dc18c144285402128494a7859d228558b949a73b8d2fa577b0563d
 === WORKTREE_PORCELAIN_SHA256_BEFORE ===
   da91f40410a23c66e3d99b8e2a2accc2d11dae63ae170dcb6e795f95ff996249
 === WORKTREE_STATUS_BEFORE ===
   M reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt
   ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
 === START ===
-2026-12-09T10:23:25.293523
+2026-12-09T10:28:41.163367
 === END ===
-2026-12-09T10:26:11.177837
+2026-12-09T10:31:52.957784
 === EXIT_CODE ===
 0
 === SUMMARY ===
-======================= 754 passed in 163.15s (0:02:43) =======================
+======================= 754 passed in 189.92s (0:03:09) =======================
 === COLLECTED ===
 collected 754 items
 === COUNTS ===
@@ -89,4 +89,4 @@ tests\test_3b6_2_3_4_5_0_1_stats.py ......................               [ 94%]
 tests\test_3b6_2_3_4_5_0_2_evidence.py .....................             [ 97%]
 tests\test_3b6_2_3_4_3_0_coverage.py .....................               [100%]
 
-======================= 754 passed in 163.15s (0:02:43) =======================
+======================= 754 passed in 189.92s (0:03:09) =======================
