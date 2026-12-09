@@ -12,9 +12,9 @@ from app.fund.benchmark_engine.service import (  # noqa: E402
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports/evidence/phase3B7_0_1"
-PHASE = "3B-7.0.1"
-HEAD = "d50e0b9c9eab5c3b10c88f09c3a15f4226286daf"
+OUT = ROOT / "reports/evidence/phase3B7_0_2"
+PHASE = "3B-7.0.2"
+HEAD = "2d56b2e3370d0cf370d2ebc69c1c45959a3ee4fd"
 
 SAMPLES = [
     ("001938", "中欧时代先锋",
@@ -155,6 +155,15 @@ def main():
     A("")
     A("另含真实样本测试 `test_18`–`test_22`、只读校验 `test_22`、"
       "AST 反恒真 `test_23`。")
+    A("")
+    A("## 七c. 3B-7.0.2 修复的四项边界问题")
+    A("")
+    A("| # | 问题 | 修复 |")
+    A("| --- | --- | --- |")
+    A("| 1 | 底层 `cutoff = as_of or trade_date` 自证循环 | 未传 `as_of` 时从成分行情推算共同截止日；推不出即阻断 |")
+    A("| 2 | `compute_range` 全区间共用同一份成分 | 逐日选版本 + `components_by_version` 绑定 |")
+    A("| 3 | 各版本公式共用同一条 `benchmark_raw_text` | 新增 `benchmark_version` 表方案；旧结构标 `formula_is_shared` 并阻断 |")
+    A("| 4 | `attach_to_report` 无真实调用方 | 接入 `analyze_by_code` 三个返回分支 |")
     A("")
     A("## 七b. 3B-7.0.1 修复的五项正确性问题")
     A("")

@@ -184,6 +184,34 @@ def _component_daily_return(cs: ComponentSeries, day: str,
     return r
 
 
+
+def _derive_common_as_of(components) -> str | None:
+    """从各成分行情序列推算**共同可用截止日**。
+
+    取所有指数成分有效行情的**最小**最新日期：
+    只有这一天之前，全部成分才都有数据，才谈得上「没有未来数据」。
+
+    任一指数成分没有任何行情 -> 返回 None（无法确认）。
+    现金类成分不提供行情，不参与。
+    """
+    if not components:
+        return None
+    latest = []
+    has_index = False
+    for cs in components:
+        if cs.component_kind not in (COMPONENT_STOCK_INDEX,
+                                     COMPONENT_BOND_INDEX):
+            continue
+        has_index = True
+        pts = [d for d, v in (cs.points or {}).items() if _finite_positive(v)]
+        if not pts:
+            return None
+        latest.append(max(pts))
+    if not has_index or not latest:
+        return None
+    return min(latest)
+
+
 def compute_daily_benchmark(*, trade_date: str,
                             versions: Sequence[BenchmarkVersion],
                             components: Sequence[ComponentSeries],
@@ -195,8 +223,26 @@ def compute_daily_benchmark(*, trade_date: str,
     """
     res = DailyBenchmarkResult(trade_date=trade_date, status=STATUS_BLOCKED)
 
-    # ---- 0. 未来数据检查 ----
-    cutoff = as_of or trade_date
+    # ---- 0. 数据截止日与未来数据检查 ----
+    # **不得**把 trade_date 默认当作可信数据截止日（自证循环）。
+    # 未显式提供 as_of 时，由引擎从各成分行情序列推算共同可用截止日；
+    # 推不出来就阻断，绝不默认放行。
+    cutoff = as_of
+    if cutoff is None:
+        derived = _derive_common_as_of(components)
+        if derived is None:
+            res.blocked_reasons.append(
+                "未提供 as_of 且无法从成分行情序列推算共同数据截止日："
+                "无法确认是否存在未来数据，禁止计算")
+            res.timeline_status = assess_timeline(versions).as_dict()
+            res.data_quality["as_of_source"] = "unavailable"
+            return res
+        cutoff = derived
+        res.data_quality["as_of_source"] = "derived_from_components"
+    else:
+        res.data_quality["as_of_source"] = "caller_provided"
+    res.data_quality["as_of"] = cutoff
+
     if trade_date > cutoff:
         res.blocked_reasons.append(
             "计算日期 %s 晚于数据截止日 %s：禁止使用未来数据"
@@ -219,12 +265,29 @@ def compute_daily_benchmark(*, trade_date: str,
     if ver is not None:
         res.version_id = ver.version_id
         res.formula = ver.formula
+        # 多个版本共用同一条公式文本 -> 无法确认该版本的真实公式
+        if ver.formula_is_shared and len(versions) > 1:
+            res.blocked_reasons.append(
+                "版本 %s 的公式与其它版本共用同一条文本，"
+                "无法确认该版本的真实基准公式，禁止用当前公式反推历史"
+                % ver.version_id)
     else:
         res.formula = None
 
     # ---- 2. 权重校验 ----
     if not components:
         res.blocked_reasons.append("没有任何基准成分")
+        return res
+
+    # 纯现金成分没有任何行情序列，无法推算共同截止日。
+    # 此时若调用方也没给 as_of，等于「数据截止日不可确认」，必须阻断。
+    if as_of is None and all(
+            c.component_kind in (COMPONENT_CASH, COMPONENT_FIXED)
+            for c in components):
+        res.blocked_reasons.append(
+            "未提供 as_of，且全部成分均为现金类（无行情序列），"
+            "无法确认数据截止日，禁止计算")
+        res.data_quality["as_of_source"] = "unavailable"
         return res
     weights = [float(c.weight) for c in components]
     total = sum(weights)
@@ -363,38 +426,94 @@ def compute_range(*, start_date: str, end_date: str,
                   versions: Sequence[BenchmarkVersion],
                   components: Sequence[ComponentSeries],
                   as_of: str | None = None,
-                  calendar: Sequence[str] | None = None) -> dict:
-    """区间计算，返回逐日结果与汇总。
+                  calendar: Sequence[str] | None = None,
+                  components_by_version: dict | None = None) -> dict:
+    """区间计算：**逐日独立选择版本与成分**。
 
-    ``calendar`` 给出应计算的交易日列表；为 None 时使用指数成分
-    全部日期的并集（仅作演示，正式使用应传入交易日历）。
+    跨基准变更日时，旧版日期只吃旧版成分与权重，新版日期只吃新版，
+    绝不用同一份成分跑完整个区间。
+
+    ``components_by_version``：``{version_id: [ComponentSeries, ...]}``。
+    提供时，每个交易日按当日命中版本取对应成分；
+    未提供时退化为「全部日期共用 components」，并记为
+    ``component_binding="global"``（仅用于单版本区间）。
+
+    ``as_of`` 缺省时不做任何默认放行：由各日计算自行推算截止日，
+    推不出来即当日阻断。
     """
     if start_date > end_date:
         raise BenchmarkEngineError("起始日期晚于结束日期")
-    if calendar is None:
+
+    by_ver = components_by_version or {}
+
+    if calendar is not None:
+        days = sorted(d for d in calendar if start_date <= d <= end_date)
+    else:
         days = set()
         for cs in components:
             if cs.component_kind in (COMPONENT_STOCK_INDEX,
                                      COMPONENT_BOND_INDEX):
-                days.update(cs.points.keys())
+                days.update((cs.points or {}).keys())
+        for group in by_ver.values():
+            for cs in group:
+                if cs.component_kind in (COMPONENT_STOCK_INDEX,
+                                         COMPONENT_BOND_INDEX):
+                    days.update((cs.points or {}).keys())
         days = sorted(d for d in days if start_date <= d <= end_date)
-    else:
-        days = sorted(d for d in calendar if start_date <= d <= end_date)
 
     results = []
     for d in days:
-        results.append(compute_daily_benchmark(
-            trade_date=d, versions=versions, components=components,
-            as_of=as_of).as_dict())
+        sel = select_version_for_date(versions, d)
+        if sel["status"] != "selected":
+            # 未知版本 / 重叠 / 空档 -> 当日阻断，不影响其它日期
+            row = DailyBenchmarkResult(trade_date=d, status=STATUS_BLOCKED)
+            row.version_selected_status = sel["status"]
+            row.blocked_reasons.append(sel["reason"])
+            row.timeline_status = assess_timeline(
+                versions, as_of=as_of).as_dict()
+            results.append(row.as_dict())
+            continue
+
+        ver = sel["version"]
+        if by_ver:
+            comps = by_ver.get(ver.version_id)
+            if not comps:
+                row = DailyBenchmarkResult(trade_date=d,
+                                           status=STATUS_BLOCKED)
+                row.version_id = ver.version_id
+                row.version_selected_status = "selected"
+                row.blocked_reasons.append(
+                    "版本 %s 没有绑定成分数据，禁止用其它版本的成分替代"
+                    % ver.version_id)
+                results.append(row.as_dict())
+                continue
+            binding = "per_version"
+        else:
+            comps = components
+            binding = "global"
+
+        r = compute_daily_benchmark(
+            trade_date=d, versions=versions, components=comps, as_of=as_of)
+        dct = r.as_dict()
+        dct["component_binding"] = binding
+        results.append(dct)
 
     by_status: dict = {}
     for r in results:
         by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+
+    ver_used: dict = {}
+    for r in results:
+        v = r.get("version_id")
+        if v:
+            ver_used[v] = ver_used.get(v, 0) + 1
 
     return {
         "start_date": start_date,
         "end_date": end_date,
         "day_count": len(results),
         "status_counts": by_status,
+        "version_usage": ver_used,
+        "component_binding": ("per_version" if by_ver else "global"),
         "results": results,
     }

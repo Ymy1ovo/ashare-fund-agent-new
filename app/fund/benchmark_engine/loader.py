@@ -101,10 +101,13 @@ def load_composite(conn: sqlite3.Connection, fund_code: str) -> dict | None:
 
 
 def load_components(conn: sqlite3.Connection, composite_id: int) -> list:
+    cols = {r[1] for r in conn.execute(
+        "PRAGMA table_info(benchmark_composite_component)")}
+    extra = ", version_id" if "version_id" in cols else ", NULL"
     rows = conn.execute(
         "SELECT component_id, component_type, index_code, component_label, "
         "weight, weight_evidence, weight_effective_from, weight_effective_to, "
-        "data_available, unavailable_reason "
+        "data_available, unavailable_reason" + extra + " "
         "FROM benchmark_composite_component WHERE composite_id=? "
         "ORDER BY component_id", (composite_id,)).fetchall()
     return [{
@@ -112,7 +115,39 @@ def load_components(conn: sqlite3.Connection, composite_id: int) -> list:
         "label": r[3], "weight": r[4], "weight_evidence": r[5],
         "weight_effective_from": r[6], "weight_effective_to": r[7],
         "data_available": bool(r[8]), "unavailable_reason": r[9],
+        "version_id": r[10],
     } for r in rows]
+
+
+
+def has_version_table(conn: sqlite3.Connection) -> bool:
+    """库内是否已有结构化的基准版本表（3B-7.0.2 迁移方案）。"""
+    row = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' "
+        "AND name='benchmark_version'").fetchone()
+    return bool(row)
+
+
+def load_version_rows(conn: sqlite3.Connection,
+                      composite_id: int) -> list:
+    """从 benchmark_version 读取**结构化的**版本记录。
+
+    表不存在时返回空列表（不是错误），由调用方按旧结构降级处理。
+    """
+    if not has_version_table(conn):
+        return []
+    rows = conn.execute(
+        "SELECT version_id, version_seq, formula_text, effective_from, "
+        "effective_to, status, evidence_source, evidence_level, evidence_page "
+        "FROM benchmark_version WHERE composite_id=? "
+        "ORDER BY version_seq", (composite_id,)).fetchall()
+    return [{
+        "version_id": r[0], "version_seq": r[1], "formula_text": r[2],
+        "effective_from": r[3], "effective_to": r[4], "status": r[5],
+        "evidence_source": r[6], "evidence_level": r[7],
+        "evidence_page": r[8],
+    } for r in rows]
+
 
 
 # ---------------------------------------------------------------- 版本
@@ -125,6 +160,24 @@ def build_versions(conn: sqlite3.Connection, fund_code: str) -> list:
     comp = load_composite(conn, fund_code)
     if not comp:
         return []
+
+    # 优先使用结构化版本表
+    vrows = load_version_rows(conn, comp["composite_id"])
+    if vrows:
+        return [BenchmarkVersion(
+            version_id="v%d" % r["version_seq"],
+            formula=r["formula_text"],
+            effective_from=r["effective_from"],
+            effective_to=r["effective_to"],
+            status=r["status"],
+            evidence_source=r["evidence_source"],
+            evidence_level=r["evidence_level"],
+            formula_is_shared=False,
+        ) for r in vrows]
+
+    # 降级路径：旧结构只有 weight_effective_from，**没有独立版本公式**。
+    # 此时所有版本共用同一条 benchmark_raw_text，标记 formula_is_shared=True，
+    # 由引擎判定为「历史公式无法确认」并阻断。
     rows = conn.execute(
         "SELECT DISTINCT weight_effective_from FROM "
         "benchmark_composite_component WHERE composite_id=? "
@@ -140,6 +193,7 @@ def build_versions(conn: sqlite3.Connection, fund_code: str) -> list:
             status=VERSION_STATUS_UNKNOWN,
             evidence_source=comp["evidence_source"],
             evidence_level="platform",
+            formula_is_shared=True,
         )]
     versions = []
     for i, (start,) in enumerate(rows):
@@ -162,6 +216,7 @@ def build_versions(conn: sqlite3.Connection, fund_code: str) -> list:
             status=status,
             evidence_source=comp["evidence_source"],
             evidence_level="platform",
+            formula_is_shared=True,
         ))
     return versions
 
@@ -196,8 +251,12 @@ def components_for_version(conn: sqlite3.Connection, fund_code: str,
                            version: BenchmarkVersion | None) -> list:
     """取出**属于某版本**的成分。
 
-    过滤规则：成分的 ``weight_effective_from`` 必须与版本生效日一致；
-    两者都为 None 时视为同一「未知区间」版本。
+    过滤规则（必须同时核验起止，不能只比起始日）：
+    1. 若成分已带 ``version_id``，必须与版本严格对应；
+    2. 否则成分的 ``weight_effective_from`` 必须等于版本生效日；
+    3. 成分的 ``weight_effective_to`` 若存在，必须不早于版本生效日，
+       且不晚于版本结束日（版本结束日已知时）；
+    4. 版本生效日为 None 时，只接受区间同样为 None 的「未知区间」成分。
     """
     comp = load_composite(conn, fund_code)
     if not comp:
@@ -205,10 +264,29 @@ def components_for_version(conn: sqlite3.Connection, fund_code: str,
     allc = load_components(conn, comp["composite_id"])
     if version is None:
         return allc
+
     vf = version.effective_from
-    if vf is None:
-        return [c for c in allc if c["weight_effective_from"] is None]
-    return [c for c in allc if c["weight_effective_from"] == vf]
+    vt = version.effective_to
+
+    out = []
+    for c in allc:
+        cf = c.get("weight_effective_from")
+        ct = c.get("weight_effective_to")
+
+        if vf is None:
+            if cf is None:
+                out.append(c)
+            continue
+
+        if cf != vf:
+            continue
+        # 起止双端核验
+        if ct and ct < vf:
+            continue
+        if vt and cf > vt:
+            continue
+        out.append(c)
+    return out
 
 
 def build_component_series(conn: sqlite3.Connection, fund_code: str, *,

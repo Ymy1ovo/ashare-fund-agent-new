@@ -1,5 +1,108 @@
 # 变更日志
 
+## 2026-12-09 — 阶段3B-7.0.2 复合基准引擎剩余边界问题修复
+
+**修 4 项边界问题。基线 `2d56b2e3…`，未改数据库、未开门禁。**
+
+**一、底层 as_of 不再自证循环**
+
+原来 `cutoff = as_of or trade_date`，等于把目标日当成数据截止日，
+未来日期自然不算未来。现在：
+
+| 场景 | 处理 |
+| --- | --- |
+| 未传 `as_of` | 从各成分行情推算**共同可用截止日**（取各成分最新日的**最小值**） |
+| 推不出（无行情 / 纯现金成分） | **阻断** |
+| 显式 `as_of` 早于 `trade_date` | **阻断** |
+| 显式 `as_of` 覆盖 `trade_date` | 允许计算 |
+
+结果新增 `data_quality.as_of_source`（`derived_from_components` /
+`caller_provided` / `unavailable`）与 `as_of`，可追溯截止日来源。
+
+`compute_range` 同样不在缺可信 `as_of` 时放行。
+
+**二、跨版本区间逐日选版本**
+
+原来 `compute_range` 整段用同一份成分。现在：
+
+- 每个交易日**独立选择**适用版本；
+- 新增 `components_by_version` 参数，按版本绑定成分；
+- 版本命中但没有绑定成分 -> **阻断**，不借用其它版本；
+- 未知版本 / 重叠 / 空档 -> 该日阻断，**不影响其它日期**；
+- 返回 `version_usage` 统计与 `component_binding` 标记；
+- `status_counts` 区分三态。
+
+跨版本切换实测（旧 70/25/5 + 新 90/5/5，切换日 2026-11-30）：
+旧版日期只出现旧版成分，新版日期只出现新版成分，**零交叉**。
+
+**三、版本公式独立绑定**
+
+核实库结构：**没有 `benchmark_version` 表**，各版本只有一条共用的
+`benchmark_raw_text`。
+
+| 处理 | 内容 |
+| --- | --- |
+| 迁移方案 | `migrations/phase3b7_0_2_benchmark_version.sql`（**本轮不执行**） |
+| 代码就绪 | `loader.py` 支持表存在时读各版本自己的 `formula_text` |
+| 旧结构降级 | 标 `formula_is_shared=True`，多版本场景**阻断** |
+| 禁止 | 用当前公式反推历史公式 |
+
+`components_for_version` 改为**起止双端核验**：不仅比
+`weight_effective_from`，还检查 `weight_effective_to` 不早于版本起始、
+不晚于版本结束；版本 extends 为 None 时只接受区间同样为 None 的成分。
+
+**四、研究报告真实接入**
+
+`analyze_by_code` 三个返回分支（not_found / no_nav_data / found）
+全部调用 `_attach_benchmark_compute()`：
+
+| 项 | 结果 |
+| --- | --- |
+| 既有返回结构 | **未改动**，只新增 `benchmark_compute` |
+| 异常隔离 | 引擎异常被捕获，降级 blocked，**主报告不受影响** |
+| 展示字段 | status / blocked_reasons / trade_date / as_of / data_latest_date / version_selected / versions / timeline_complete / can_compute_formal_return |
+
+实测：`analyze_by_code("001938")` 主报告 `status=found`，
+`benchmark_compute.status=blocked`，`trade_date=as_of=2026-11-20`。
+人为让引擎抛异常，主报告仍 `found`，基准字段降级并记录「已隔离」。
+
+**五、测试**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **73** | **73 passed / exit 0** |
+| 相关历史（18 文件，含 3B-6） | **718** | **718 passed / exit 0** |
+
+原有 55 项全部保留，新增 18 项覆盖：as_of 缺省四场景、共同截止日取最小值、
+跨版本区间、边界日不擅自选版本、单日阻断不影响其它日、版本无成分阻断、
+共享公式阻断、版本公式不互推、成分起止双端核验、161005 已知事实、
+研报真实调用、既有键不变、异常隔离、三样本仍阻断、门禁关闭。
+
+**六、真实样本**
+
+| 基金 | 状态 | 主要阻断原因 |
+| --- | --- | --- |
+| 001938 | **blocked** | 权重证据无效 + 区间未知；合同口径未核验；版本生效日未知 |
+| 050002 | **blocked** | 权重证据无效；合同未指定指数代码与收益类型；现金缺规则 |
+| 161005 | **blocked** | 权重证据无效；旧版结束日仍 null；中间版本 unknown |
+
+**可计算 0 / 3。** 161005 旧版结束日**仍为 null**，**未写成 2026-11-29**。
+
+**七、数据库与门禁**
+
+`integrity_check=ok`，`fund_master=120`，`benchmark_composite=15`，
+`components=34`，`foreign_key_check` 空，**`benchmark_version` 表未创建**。
+**写入 0 次。** 三门禁**全部 false**。
+
+**八、交付物**
+
+`app/fund/benchmark_engine/`（改造 engine / loader / timeline，
+接入 research/engine）、`migrations/phase3b7_0_2_benchmark_version.sql`、
+`tests/test_3b7_0_benchmark_engine.py`（73 项）、
+`reports/evidence/phase3B7_0_2/`（开发报告 + 样本状态报告 + 2 份日志）。
+
+---
+
 ## 2026-12-09 — 阶段3B-7.0.1 复合基准计算引擎核心正确性修复
 
 **修 5 项计算正确性问题。基线 `d50e0b9c…`，未改数据库、未开门禁。**

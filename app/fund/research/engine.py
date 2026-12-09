@@ -243,6 +243,48 @@ def _share_coverage(entry: dict, db_path: Path | None) -> dict:
     }
 
 
+
+def _attach_benchmark_compute(base: dict, code: str,
+                              db_path: Path | None) -> None:
+    """在报告上附加 ``benchmark_compute`` 字段（3B-7.0.2 接入）。
+
+    两条纪律：
+    1. **只新增键**，不改动任何既有键；
+    2. 基准计算任何异常都必须被吞掉并记为 blocked，
+       **绝不**让基准问题导致基金主报告失败。
+    """
+    try:
+        from app.fund.benchmark_engine.service import assess_fund_benchmark
+        info = assess_fund_benchmark(code, db_path=db_path)
+        sr = info.get("sample_result") or {}
+        base["benchmark_compute"] = {
+            "status": info.get("status"),
+            "blocked_reasons": sr.get("blocked_reasons",
+                                     info.get("blocked_reasons", [])),
+            "trade_date": info.get("trade_date"),
+            "as_of": info.get("as_of"),
+            "data_latest_date": info.get("data_latest_date"),
+            "version_selected": info.get("version_selected"),
+            "versions": info.get("versions", []),
+            "timeline_complete": (info.get("timeline") or {}).get(
+                "timeline_complete"),
+            "benchmark_daily_return": sr.get("benchmark_daily_return"),
+            "can_compute_formal_return": (
+                info.get("status") == "computable"
+                and sr.get("benchmark_daily_return") is not None),
+        }
+    except Exception as exc:  # noqa: BLE001 —— 故意吞掉，保护主报告
+        base["benchmark_compute"] = {
+            "status": "blocked",
+            "blocked_reasons": ["基准计算异常，已隔离: %s" % exc],
+            "trade_date": None, "as_of": None, "data_latest_date": None,
+            "version_selected": None, "versions": [],
+            "timeline_complete": False,
+            "benchmark_daily_return": None,
+            "can_compute_formal_return": False,
+        }
+
+
 def analyze_by_code(code: str, db_path: Path | None = None) -> dict:
     """按代码直接查询并生成研究报告（3B-5.2）。
 
@@ -269,6 +311,7 @@ def analyze_by_code(code: str, db_path: Path | None = None) -> dict:
         base["merged"] = None
         base["share_reports_available"] = False
         base["gate"] = _gate()
+        _attach_benchmark_compute(base, code, db_path)
         return base
 
     entries = res["entries"]
@@ -286,6 +329,7 @@ def analyze_by_code(code: str, db_path: Path | None = None) -> dict:
         base["merged"] = None
         base["share_reports_available"] = False
         base["gate"] = _gate()
+        _attach_benchmark_compute(base, code, db_path)
         return base
 
     reports = [analyze_fund(db_path, e) for e in entries]
@@ -300,6 +344,7 @@ def analyze_by_code(code: str, db_path: Path | None = None) -> dict:
         "fund_count": 1,
         "gate": _gate(),
     })
+    _attach_benchmark_compute(base, code, db_path)
     return base
 
 

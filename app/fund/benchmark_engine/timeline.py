@@ -63,6 +63,9 @@ class BenchmarkVersion:
     status: str = VERSION_STATUS_UNKNOWN
     evidence_source: str | None = None
     evidence_level: str | None = None
+    # 该版本的公式是否为「与其它版本共用的同一条文本」
+    # （旧库结构只有一条 benchmark_raw_text，无法区分版本公式）
+    formula_is_shared: bool = False
     components: tuple = ()
 
     def start_date(self) -> date | None:

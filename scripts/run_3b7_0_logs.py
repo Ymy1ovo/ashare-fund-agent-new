@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports/evidence/phase3B7_0_1/logs"
+OUT = ROOT / "reports/evidence/phase3B7_0_2/logs"
 PY = str(ROOT / ".venv/Scripts/python.exe")
 GIT = r"D:\software\Git\Git\cmd\git.exe"
 

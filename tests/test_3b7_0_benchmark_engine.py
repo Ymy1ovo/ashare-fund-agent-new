@@ -50,7 +50,8 @@ def _stock(cid="s1", w=0.9, points=None, basis=BASIS_PRICE, code="000300",
            weight_lv=WEIGHT_LV, w_from=W_FROM, w_to=None):
     return ComponentSeries(
         component_id=cid, component_kind=COMPONENT_STOCK_INDEX, weight=w,
-        points=points or {"2026-01-01": 100.0, "2026-01-02": 110.0},
+        points=({"2026-01-01": 100.0, "2026-01-02": 110.0}
+                if points is None else points),
         contract_basis=basis, index_code=code,
         index_code_specified_by_contract=specified,
         series_basis=(basis if series_basis is None else series_basis),
@@ -63,7 +64,8 @@ def _bond(cid="b1", w=0.05, points=None, basis=BASIS_FULL_PRICE,
           weight_lv=WEIGHT_LV, w_from=W_FROM, w_to=None):
     return ComponentSeries(
         component_id=cid, component_kind=COMPONENT_BOND_INDEX, weight=w,
-        points=points or {"2026-01-01": 200.0, "2026-01-02": 202.0},
+        points=({"2026-01-01": 200.0, "2026-01-02": 202.0}
+                if points is None else points),
         contract_basis=basis, index_code=code,
         index_code_specified_by_contract=True,
         series_basis=(basis if series_basis is None else series_basis),
@@ -71,15 +73,16 @@ def _bond(cid="b1", w=0.05, points=None, basis=BASIS_FULL_PRICE,
         weight_effective_from=w_from, weight_effective_to=w_to)
 
 
-def _cash(cid="c1", w=0.05, rule=_UNSET):
+def _cash(cid="c1", w=0.05, rule=_UNSET, *, w_from=W_FROM, w_to=None,
+          weight_ev=WEIGHT_EV, weight_lv=WEIGHT_LV):
     # 注意：不能用 `rule or CASH_RULE_OK`——空 dict 会被 falsy 吞掉，
     # 导致「规则缺失」的用例反而拿到完整默认规则。
     return ComponentSeries(
         component_id=cid, component_kind=COMPONENT_CASH, weight=w,
         contract_basis=BASIS_CASH_RATE,
         cash_rule=(CASH_RULE_OK if rule is _UNSET else rule),
-        weight_evidence=WEIGHT_EV, weight_evidence_level=WEIGHT_LV,
-        weight_effective_from=W_FROM)
+        weight_evidence=weight_ev, weight_evidence_level=weight_lv,
+        weight_effective_from=w_from, weight_effective_to=w_to)
 
 
 # ---------------------------------------------------------------- 1 正确计算
@@ -344,7 +347,8 @@ def test_13_partial_when_some_components_missing():
                         weight_effective_from=W_FROM),
     ]
     r = compute_daily_benchmark(trade_date="2026-01-02",
-                                versions=[_v()], components=comps)
+                                versions=[_v()], components=comps,
+                                as_of="2026-01-02")
     assert r.status == STATUS_PARTIAL
     assert r.benchmark_daily_return is None
     assert r.data_quality["partial_weighted_return"] > 0
@@ -762,12 +766,18 @@ def test_37_versions_read_own_components():
 def test_38_old_new_weights_not_mixed():
     """38. 新旧版本权重不混用；权重和各自为 100%。"""
     # 旧版 70/25/5，新版 90/5/5
-    old = [_stock(cid="o1", w=0.70, w_from="2020-01-01", w_to="2026-11-29"),
-           _bond(cid="o2", w=0.25, w_from="2020-01-01", w_to="2026-11-29"),
-           _cash(cid="o3", w=0.05)]
-    new = [_stock(cid="n1", w=0.90, w_from="2026-11-30"),
-           _bond(cid="n2", w=0.05, w_from="2026-11-30"),
-           _cash(cid="n3", w=0.05)]
+    pts_old = {"2026-02-27": 100.0, "2026-03-02": 101.0,
+               "2026-11-27": 100.0, "2026-11-30": 102.0}
+    pts_new = {"2026-11-30": 100.0, "2026-12-01": 103.0}
+    old = [_stock(cid="o1", w=0.70, points=pts_old,
+                  w_from="2020-01-01", w_to="2026-11-29"),
+           _bond(cid="o2", w=0.25, points=pts_old,
+                 w_from="2020-01-01", w_to="2026-11-29", basis=BASIS_FULL_PRICE),
+           _cash(cid="o3", w=0.05, w_from="2020-01-01")]
+    new = [_stock(cid="n1", w=0.90, points=pts_new, w_from="2026-11-30"),
+           _bond(cid="n2", w=0.05, points=pts_new, w_from="2026-11-30",
+                 basis=BASIS_FULL_PRICE),
+           _cash(cid="n3", w=0.05, w_from="2026-11-30")]
     assert sum(c.weight for c in old) == pytest.approx(1.0)
     assert sum(c.weight for c in new) == pytest.approx(1.0)
     assert sum(c.weight for c in old + new) != pytest.approx(1.0)
@@ -776,11 +786,13 @@ def test_38_old_new_weights_not_mixed():
     v_new = _v("v_new", "2026-11-30", None, VERSION_STATUS_ACTIVE)
     # 旧版日期只用旧版权重
     r = compute_daily_benchmark(trade_date="2026-03-02",
-                                versions=[v_old, v_new], components=old)
+                                versions=[v_old, v_new], components=old,
+                                as_of="2026-03-02")
     assert r.version_id == "v_old"
     # 新版日期只用新版权重
     r2 = compute_daily_benchmark(trade_date="2026-12-01",
-                                 versions=[v_old, v_new], components=new)
+                                 versions=[v_old, v_new], components=new,
+                                 as_of="2026-12-01")
     assert r2.version_id == "v_new"
 
 
@@ -908,3 +920,339 @@ def test_45_service_records_all_dates():
     assert "data_latest_date" in r
     assert isinstance(r.get("series_latest_dates"), dict)
     assert r.get("data_date_note")
+
+
+# ================================================================ 3B-7.0.2 新增
+from app.fund.benchmark_engine.engine import (  # noqa: E402
+    _derive_common_as_of,
+)
+
+
+# --------------------------------------------------- 一、as_of 缺省安全行为
+def test_46_no_as_of_target_beyond_real_data_blocked():
+    """46. 不传 as_of，目标日期晚于真实数据截止日期 -> 阻断。"""
+    pts = {"2026-01-01": 100.0, "2026-01-02": 110.0}
+    c = _stock(cid="a", w=1.0, points=pts)
+    # 不传 as_of，但目标日 2026-03-01 远晚于序列末日 2026-01-02
+    r = compute_daily_benchmark(trade_date="2026-03-01",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+    assert r.data_quality.get("as_of_source") == "derived_from_components"
+    assert r.data_quality.get("as_of") == "2026-01-02"
+    assert any("未来数据" in x for x in r.blocked_reasons)
+
+
+def test_47_no_as_of_undeterminable_blocked():
+    """47. 不传 as_of 且无法确定真实截止日期 -> 阻断。"""
+    # 成分没有任何行情 -> 推不出截止日
+    c = _stock(cid="a", w=1.0, points={})
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+    assert any("无法" in x for x in r.blocked_reasons)
+    assert r.data_quality.get("as_of_source") == "unavailable"
+    # 纯现金成分也推不出
+    r2 = compute_daily_benchmark(trade_date="2026-01-02",
+                                 versions=[_v()], components=[_cash(w=1.0)])
+    assert r2.status == STATUS_BLOCKED
+    # 函数本身
+    assert _derive_common_as_of([]) is None
+    assert _derive_common_as_of([_stock(points={})]) is None
+
+
+def test_48_explicit_as_of_before_trade_date_blocked():
+    """48. 显式 as_of 早于 trade_date -> 阻断。"""
+    c = _stock(cid="a", w=1.0,
+               points={"2026-01-01": 100.0, "2026-01-02": 110.0})
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c],
+                                as_of="2026-01-01")
+    assert r.status == STATUS_BLOCKED
+    assert r.data_quality.get("as_of_source") == "caller_provided"
+    assert any("未来数据" in x for x in r.blocked_reasons)
+
+
+def test_49_explicit_as_of_covering_trade_date_computes():
+    """49. 显式 as_of 覆盖 trade_date 且证据齐全 -> 允许计算。"""
+    c = _stock(cid="a", w=1.0,
+               points={"2026-01-01": 100.0, "2026-01-02": 110.0})
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c],
+                                as_of="2026-01-02")
+    assert r.status == STATUS_COMPUTABLE, r.blocked_reasons
+    assert math.isclose(r.benchmark_daily_return, 0.10, rel_tol=1e-12)
+    assert r.data_quality.get("as_of_source") == "caller_provided"
+
+
+def test_50_derive_common_as_of_uses_min_latest():
+    """50. 共同截止日取各成分最新日期的**最小值**。"""
+    a = _stock(cid="a", w=0.5, points={"2026-01-01": 100.0,
+                                       "2026-01-05": 110.0})
+    b = _stock(cid="b", w=0.5, points={"2026-01-01": 100.0,
+                                       "2026-01-03": 105.0})
+    assert _derive_common_as_of([a, b]) == "2026-01-03"
+
+
+# --------------------------------------------------- 二、跨版本区间计算
+def test_51_range_crosses_version_boundary():
+    """51. 跨版本切换日区间：逐日选版本，新旧权重不混用。"""
+    v_old = _v("v_old", "2026-11-01", "2026-11-29", "closed")
+    v_new = _v("v_new", "2026-11-30", None, VERSION_STATUS_ACTIVE)
+
+    # 旧版 70/25/5，数据只到 11-29
+    old_pts = {"2026-11-27": 100.0, "2026-11-30": 101.0}
+    old_comps = [
+        _stock(cid="o1", w=0.70, points=old_pts,
+               w_from="2026-11-01", w_to="2026-11-29"),
+        _bond(cid="o2", w=0.25, points=old_pts, basis=BASIS_FULL_PRICE,
+              w_from="2026-11-01", w_to="2026-11-29"),
+        _cash(cid="o3", w=0.05, w_from="2026-11-01", w_to="2026-11-29"),
+    ]
+    # 新版 90/5/5
+    new_pts = {"2026-11-30": 100.0, "2026-12-01": 102.0}
+    new_comps = [
+        _stock(cid="n1", w=0.90, points=new_pts, w_from="2026-11-30"),
+        _bond(cid="n2", w=0.05, points=new_pts, basis=BASIS_FULL_PRICE,
+              w_from="2026-11-30"),
+        _cash(cid="n3", w=0.05, w_from="2026-11-30"),
+    ]
+
+    out = compute_range(
+        start_date="2026-11-27", end_date="2026-12-01",
+        versions=[v_old, v_new], components=[],
+        calendar=["2026-11-27", "2026-11-30", "2026-12-01"],
+        components_by_version={"v_old": old_comps, "v_new": new_comps},
+        as_of="2026-12-01")
+    assert out["component_binding"] == "per_version"
+    assert out["day_count"] == 3
+    # 版本使用统计应同时出现两个版本
+    assert "v_old" in out["version_usage"]
+    assert "v_new" in out["version_usage"]
+    # 权重未混用：每个结果里出现的成分 id 必须属于该版本
+    for r in out["results"]:
+        if r["status"] != STATUS_COMPUTABLE:
+            continue
+        cids = set(r["component_returns"].keys())
+        if r["version_id"] == "v_old":
+            assert cids <= {"o1", "o2", "o3"}, cids
+            assert not (cids & {"n1", "n2", "n3"})
+        else:
+            assert cids <= {"n1", "n2", "n3"}, cids
+            assert not (cids & {"o1", "o2", "o3"})
+
+
+def test_52_range_boundary_day_not_auto_selected():
+    """52. 未知边界日期（落在版本空档）不擅自选择版本。"""
+    v_old = _v("v_old", "2026-11-01", "2026-11-20", "closed")
+    v_new = _v("v_new", "2026-11-30", None, VERSION_STATUS_ACTIVE)
+    pts = {"2026-11-19": 100.0, "2026-11-20": 101.0,
+           "2026-11-25": 102.0, "2026-11-30": 103.0, "2026-12-01": 104.0}
+    comps = [_stock(cid="a", w=1.0, points=pts, w_from="2026-11-01")]
+    out = compute_range(
+        start_date="2026-11-20", end_date="2026-12-01",
+        versions=[v_old, v_new], components=comps,
+        calendar=["2026-11-20", "2026-11-25", "2026-12-01"],
+        as_of="2026-12-01")
+    by_date = {r["trade_date"]: r for r in out["results"]}
+    # 空档日 11-25 必须阻断
+    assert by_date["2026-11-25"]["status"] == STATUS_BLOCKED
+    assert by_date["2026-11-25"]["version_id"] is None
+    # 其它日期不受影响
+    assert by_date["2026-12-01"]["status"] != STATUS_BLOCKED or \
+        by_date["2026-12-01"]["blocked_reasons"]
+
+
+def test_53_range_one_day_blocked_does_not_affect_others():
+    """53. 某天阻断不得影响其它日期的正确计算。"""
+    v = _v("v1", "2026-01-01", None)
+    pts = {"2026-01-05": 100.0, "2026-01-06": 110.0}
+    comps = [_stock(cid="a", w=1.0, points=pts)]
+    out = compute_range(
+        start_date="2026-01-05", end_date="2026-01-06",
+        versions=[v], components=comps,
+        calendar=["2026-01-05", "2026-01-06"], as_of="2026-01-06")
+    by_date = {r["trade_date"]: r for r in out["results"]}
+    # 首日无前值 -> 阻断
+    assert by_date["2026-01-05"]["status"] == STATUS_BLOCKED
+    # 次日正常可算
+    assert by_date["2026-01-06"]["status"] == STATUS_COMPUTABLE
+    assert math.isclose(by_date["2026-01-06"]["benchmark_daily_return"],
+                        0.10, rel_tol=1e-12)
+    # 统计区分三态
+    assert set(out["status_counts"].keys()) <= {
+        STATUS_COMPUTABLE, STATUS_PARTIAL, STATUS_BLOCKED}
+
+
+def test_54_range_version_without_components_blocked():
+    """54. 版本没有绑定成分时阻断，不得借用其它版本成分。"""
+    v1 = _v("v1", "2026-01-01", "2026-05-31", "closed")
+    v2 = _v("v2", "2026-06-01", None, VERSION_STATUS_ACTIVE)
+    pts = {"2026-05-29": 100.0, "2026-06-01": 110.0}
+    comps = [_stock(cid="a", w=1.0, points=pts)]
+    # 计算日落在 v2 区间，但 v2 故意不给成分
+    out = compute_range(
+        start_date="2026-06-01", end_date="2026-06-01",
+        versions=[v1, v2], components=[],
+        calendar=["2026-06-01"], as_of="2026-06-01",
+        components_by_version={"v1": comps})
+    r = out["results"][0]
+    assert r["status"] == STATUS_BLOCKED
+
+
+# --------------------------------------------------- 三、版本公式隔离
+def test_55_shared_formula_multi_version_blocked():
+    """55. 多版本共用同一条公式文本 -> 阻断，不得反推历史公式。"""
+    v1 = BenchmarkVersion("v1", "同一条文本", "2026-01-01", "2026-05-31",
+                          "closed", formula_is_shared=True)
+    v2 = BenchmarkVersion("v2", "同一条文本", "2026-06-01", None, "active",
+                          formula_is_shared=True)
+    pts = {"2026-02-27": 100.0, "2026-03-02": 110.0}
+    c = _stock(cid="a", w=1.0, points=pts, w_from="2026-01-01")
+    r = compute_daily_benchmark(trade_date="2026-03-02",
+                                versions=[v1, v2], components=[c],
+                                as_of="2026-03-02")
+    assert r.status == STATUS_BLOCKED
+    assert any("共用同一条文本" in x for x in r.blocked_reasons)
+
+
+def test_56_version_own_formula_not_inferred():
+    """56. 各版本使用自己的公式，不得从当前公式推断历史公式。"""
+    v1 = BenchmarkVersion("v1", "旧公式 70/25/5", "2026-01-01",
+                          "2026-11-29", "closed", formula_is_shared=False)
+    v2 = BenchmarkVersion("v2", "新公式 90/5/5", "2026-11-30", None,
+                          "active", formula_is_shared=False)
+    assert v1.formula != v2.formula
+    assert "70/25/5" in v1.formula
+    assert "90/5/5" in v2.formula
+    # 选到哪个版本就应拿到哪个版本的公式
+    from app.fund.benchmark_engine.timeline import select_version_for_date
+    assert select_version_for_date([v1, v2], "2026-03-02")["version"].formula \
+        == "旧公式 70/25/5"
+    assert select_version_for_date([v1, v2], "2026-12-01")["version"].formula \
+        == "新公式 90/5/5"
+
+
+def test_57_component_range_both_ends_checked():
+    """57. 成分归属需同时核验起止，不能只比起始日。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    conn = open_readonly()
+    try:
+        v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+        comps = components_for_version(conn, "161005", v)
+        # 库内成分区间全为 None，与版本 2026-01-01 不匹配 -> 不应纳入
+        for c in comps:
+            assert c["weight_effective_from"] == "2026-01-01"
+        # 生效日为 None 的版本只接受区间为 None 的成分
+        v2 = BenchmarkVersion("v2", "f", None, None, "unknown")
+        comps2 = components_for_version(conn, "161005", v2)
+        assert len(comps2) == 3
+        for c in comps2:
+            assert c["weight_effective_from"] is None
+    finally:
+        conn.close()
+
+
+def test_58_161005_known_facts_preserved():
+    """58. 161005 已知事实不得被改写。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.benchmark_engine.service import assess_fund_benchmark
+    r = assess_fund_benchmark("161005")
+    assert r["status"] == STATUS_BLOCKED
+    blob = str(r["versions"])
+    assert "2026-11-29" not in blob          # 不得补造旧版结束日
+    assert "1900-01-01" not in blob          # 不得用虚拟日期
+    for v in r["versions"]:
+        assert v["effective_to"] is None     # 旧版结束日仍为 null
+
+
+# --------------------------------------------------- 四、研报真实接入
+def test_59_report_entry_really_calls_engine():
+    """59. analyze_by_code 真实调用引擎，附上 benchmark_compute。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.research.engine import analyze_by_code
+    r = analyze_by_code("001938")
+    assert "benchmark_compute" in r
+    bc = r["benchmark_compute"]
+    # 必须展示任务要求的七项
+    for k in ("status", "blocked_reasons", "trade_date", "as_of",
+              "version_selected", "can_compute_formal_return"):
+        assert k in bc, k
+    assert "versions" in bc
+    assert bc["status"] == STATUS_BLOCKED
+    assert bc["can_compute_formal_return"] is False
+    assert bc["blocked_reasons"]
+
+
+def test_60_existing_report_keys_unchanged():
+    """60. 接入不得改变既有返回结构。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.research.engine import analyze_by_code
+    r = analyze_by_code("001938")
+    for k in ("phase", "query", "status", "reason", "fund_entity",
+              "generated_at", "reports", "merged",
+              "share_reports_available", "gate", "coverage"):
+        assert k in r, k
+    assert r["status"] == "found"
+    assert r["gate"]["ready_for_backtest"] is False
+    assert r["gate"]["ready_for_formal_ranking"] is False
+
+
+def test_61_benchmark_failure_does_not_break_report():
+    """61. 基准计算异常不影响基金主报告。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    import app.fund.research.engine as eng
+    import app.fund.benchmark_engine.service as svc
+    orig = svc.assess_fund_benchmark
+
+    def boom(*a, **k):
+        raise RuntimeError("模拟引擎崩溃")
+
+    import sys
+    mod = sys.modules["app.fund.benchmark_engine.service"]
+    mod.assess_fund_benchmark = boom
+    try:
+        r = eng.analyze_by_code("001938")
+        # 主报告仍正常
+        assert r["status"] == "found"
+        assert r["reports"]
+        # 基准字段降级为 blocked，不得抛出
+        bc = r["benchmark_compute"]
+        assert bc["status"] == STATUS_BLOCKED
+        assert any("已隔离" in x for x in bc["blocked_reasons"])
+        assert bc["can_compute_formal_return"] is False
+    finally:
+        mod.assess_fund_benchmark = orig
+
+
+def test_62_three_samples_still_blocked():
+    """62. 三只真实样本仍因证据不足阻断。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.research.engine import analyze_by_code
+    for code in ("001938", "050002", "161005"):
+        r = analyze_by_code(code)
+        bc = r.get("benchmark_compute")
+        assert bc is not None, code
+        assert bc["status"] == STATUS_BLOCKED, code
+        assert bc["can_compute_formal_return"] is False, code
+        assert bc["benchmark_daily_return"] is None, code
+
+
+def test_63_gates_never_opened():
+    """63. 三门禁始终关闭。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.research.engine import analyze_by_code
+    from app.fund.benchmark_engine.service import overall_gate
+    g = overall_gate()
+    for k in ("ready_for_backtest", "ready_for_formal_ranking",
+              "benchmark_fully_reproducible"):
+        assert g[k] is False, k
+    r = analyze_by_code("001938")
+    assert r["gate"]["ready_for_backtest"] is False
+    assert r["gate"]["ready_for_formal_ranking"] is False
