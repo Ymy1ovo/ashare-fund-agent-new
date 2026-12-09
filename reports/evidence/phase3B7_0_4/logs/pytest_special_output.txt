@@ -3,30 +3,29 @@ PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b7_0_benchmark_engin
 === CWD ===
 D:\ymy\jj-agent
 === HEAD ===
-5cbafbcfb25797673cc711ac196d65fb4b59ce4d
+c7c8428f0f524eb00f1f1b53362c1d61de217f4a
 === HEAD_BEFORE ===
-5cbafbcfb25797673cc711ac196d65fb4b59ce4d
+c7c8428f0f524eb00f1f1b53362c1d61de217f4a
 === HEAD_AFTER ===
-5cbafbcfb25797673cc711ac196d65fb4b59ce4d
+c7c8428f0f524eb00f1f1b53362c1d61de217f4a
 === HEAD_SHORT ===
-5cbafbcfb257
+c7c8428f0f52
 === SOURCE_SHA256_BEFORE ===
   71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa  tests/test_3b7_0_benchmark_engine.py
 === WORKTREE_DIFF_SHA256_BEFORE ===
-  b675cd0dc35afa872665d91521031b4632c6955e3f6b464bed491b955b80084c
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 === WORKTREE_PORCELAIN_SHA256_BEFORE ===
-  cba730067eaaa2ed367140444bd5a97c0aa603a46fefcff1f64617890c4f9995
+  2706cd60c451fcb8b0eda1fa99e51ff92a1a3120541bf1028d5a0318ce0c70d8
 === WORKTREE_STATUS_BEFORE ===
-  M scripts/run_3b7_0_logs.py
   ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
 === START ===
-2026-12-09T10:18:32.032907
+2026-12-09T10:22:45.197647
 === END ===
-2026-12-09T10:19:06.511956
+2026-12-09T10:23:24.725170
 === EXIT_CODE ===
 0
 === SUMMARY ===
-============================ 109 passed in 32.73s =============================
+============================ 109 passed in 37.98s =============================
 === COLLECTED ===
 collected 109 items
 === COUNTS ===
@@ -39,7 +38,6 @@ collected 109 items
 === TEST_SCOPE ===
   tests/test_3b7_0_benchmark_engine.py -v
 === WORKTREE_STATUS_AFTER ===
-  M scripts/run_3b7_0_logs.py
   ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
 
 === FULL OUTPUT ===
@@ -160,4 +158,4 @@ tests/test_3b7_0_benchmark_engine.py::test_88_full_range_identity_helper_direct 
 tests/test_3b7_0_benchmark_engine.py::test_89_multi_version_still_blocked_without_by_version PASSED [ 99%]
 tests/test_3b7_0_benchmark_engine.py::test_90_no_migration_and_gates_closed PASSED [100%]
 
-============================ 109 passed in 32.73s =============================
+============================ 109 passed in 37.98s =============================
