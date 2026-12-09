@@ -1,0 +1,195 @@
+=== 阶段3B-8.1.2 · 050002 证据包验证日志 ===
+生成本地时间: 2026-12-09T17:32:59.925798
+
+================================================================
+>> 重建 manifest  (scripts/audit_8_1/gen_050002.py)
+退出码: 0
+================================================================
+manifest 已写出
+  文档数: 6 | SHA全过: True
+  六份公式一致: True
+  代码全无: True
+
+================================================================
+>> 重建报告  (scripts/audit_8_1/gen_report_050002.py)
+退出码: 0
+================================================================
+报告已生成
+
+================================================================
+>> 验证与负向测试  (scripts/audit_8_1/verify_050002.py)
+退出码: 0
+================================================================
+=== 1. 文件存在与 SHA256 ===
+OK   050002_current_contract_01.docx 存在
+OK   050002_current_contract_01.docx 可解析
+OK   050002_current_contract_01.docx SHA256 一致  a3ebe6f6f019
+OK   050002_current_prospectus_01.docx 存在
+OK   050002_current_prospectus_01.doc 可解析
+OK   050002_current_prospectus_01.doc SHA256 一致  5556b2765602
+OK   050002_current_prospectus_02.docx 存在
+OK   050002_current_prospectus_02.doc 可解析
+OK   050002_current_prospectus_02.doc SHA256 一致  1a8e0d4e599a
+OK   050002_current_prospectus_03.docx 存在
+OK   050002_current_prospectus_03.doc 可解析
+OK   050002_current_prospectus_03.doc SHA256 一致  47995cfa6541
+OK   050002_current_prospectus_04.docx 存在
+OK   050002_current_prospectus_04.doc 可解析
+OK   050002_current_prospectus_04.doc SHA256 一致  be4586aaccb2
+OK   050002_current_prospectus_05.docx 存在
+OK   050002_current_prospectus_05.doc 可解析
+OK   050002_current_prospectus_05.doc SHA256 一致  d24c189739ed
+OK   文档数为 6  6
+OK   全部 SHA 一致
+OK   全部为 L1
+OK   全部为直接官方证据
+OK   六份文件全部在册
+=== 2. 合同原文公式实测 ===
+OK   合同段落数 > 500  926
+OK   合同段落586 含完整公式  本基金的业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。
+OK   合同段落586 含 95%
+OK   合同段落586 含「沪深300指数」
+OK   合同段落586 含 5%
+OK   合同段落586 含「银行同业存款利率」
+OK   合同段落586 不含「活期存款」
+OK   合同段落583 以沪深300为标的指数
+=== 3. 五份招募书原文公式实测 ===
+OK   s_01 段落4795 含完整公式  本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
+OK   s_01 不含活期存款
+OK   s_02 段落4850 含完整公式  本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
+OK   s_02 不含活期存款
+OK   s_03 段落4856 含完整公式  本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
+OK   s_03 不含活期存款
+OK   s_04 段落4853 含完整公式  本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
+OK   s_04 不含活期存款
+OK   s_05 段落4840 含完整公式  本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
+OK   s_05 不含活期存款
+=== 4. manifest 公式必须能在原文中定位 ===
+OK   manifest 公式 = 规范公式  95%的沪深300指数加5%的银行同业存款利率
+OK   manifest 公式可在合同全文定位
+OK   manifest 公式可在 s_01 定位
+OK   manifest 公式可在 s_02 定位
+OK   manifest 公式可在 s_03 定位
+OK   manifest 公式可在 s_04 定位
+OK   manifest 公式可在 s_05 定位
+OK   六份文件公式全一致
+=== 5. 结构化权重逐项 ===
+OK   股票成分 weight_ratio = 0.95  0.95
+OK   股票成分 weight 文本为 95%  95%
+OK   现金成分 weight_ratio = 0.05  0.05
+OK   现金成分 weight 文本为 5%  5%
+OK   单项之和恰为 1.0  1.0
+OK   weight_sum = 1.0
+OK   股票 0.95 与合同原文 95% 一致
+OK   现金 0.05 与合同原文 5% 一致
+=== 6. 四项 unknown 保护 ===
+OK   指数代码 unknown
+OK   指数代码状态 unknown
+OK   指数收益口径 unknown
+OK   同业存款定义 unknown
+OK   同业存款计息规则 unknown
+OK   指数核验表代码 unknown
+OK   合同未指定代码
+OK   无官方映射文件
+OK   全文无 000300/H00300/N00300/399300
+OK   unknown 字段 6 项  6
+OK   基准表述为同业存款而非活期
+OK   报告声明活期存款属募集退款条款
+OK   报告未把同业存款写成活期
+OK   报告未擅自指定指数代码
+=== 7. manifest 与报告一致 ===
+OK   报告含 050002_current_contract_01.d
+OK   报告含 050002_current_prospectus_01
+OK   报告含 050002_current_prospectus_02
+OK   报告含 050002_current_prospectus_03
+OK   报告含 050002_current_prospectus_04
+OK   报告含 050002_current_prospectus_05
+OK   报告含完整公式
+OK   报告说明 DOCX 无 PDF 页码
+OK   报告声明未重新下载
+OK   manifest 声明未下载
+OK   manifest 声明未写库
+=== 8. 数据库与门禁 ===
+OK   数据库 SHA256 未变  e204693866438518
+OK   integrity_check=ok
+OK   foreign_key_check 为空
+OK   三门禁全部 false
+
+=== 9. 负向测试 A：manifest 公式篡改 ===
+[基线] exit=0
+[A] 95% 改为 90%               exit=1 失败1项
+     FAIL 股票成分 weight 文本为 95%  90%
+[A] 5% 改为 10%                exit=1 失败1项
+     FAIL 现金成分 weight 文本为 5%  10%
+[A] 公式改活期存款                  exit=1 失败1项
+     FAIL manifest 公式 = 规范公式  95%的沪深300指数加5%的活期存款基准利率
+
+=== 10. 负向测试 B：结构化权重 95/5 -> 90/10 ===
+[B] 95/5 -> 90/10（sum 仍 1.0） exit=1 失败6项
+     FAIL 股票成分 weight_ratio = 0.95  0.9
+     FAIL 股票成分 weight 文本为 95%  90%
+     FAIL 现金成分 weight_ratio = 0.05  0.1
+
+=== 11. 负向测试 C：unknown 篡改为 known ===
+[C] 指数代码 unknown -> 000300       exit=1 失败2项
+     FAIL 指数代码 unknown
+     FAIL 指数代码状态 unknown
+[C] 指数收益口径 unknown -> price      exit=1 失败1项
+     FAIL 指数收益口径 unknown
+[C] 同业存款定义 unknown -> known      exit=1 失败1项
+     FAIL 同业存款定义 unknown
+[C] 计息规则 unknown -> known        exit=1 失败1项
+     FAIL 同业存款计息规则 unknown
+
+=== 12. 负向测试 D：DOCX 原文真实篡改 ===
+[原始DOCX] 合同 SHA256: a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd
+[原始DOCX] 招募书01 SHA256: 5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846
+[D1] 副本路径: D:\ymy\jj-agent\b81_docx_88_zenik\050002_current_contract_01.docx
+[D1] 副本修改前 SHA256: a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd
+[D1] 副本修改后 SHA256: f8df775afa4b03aa830a404680edd879df473e86ac85b18ed0a84e22b6dbdf4f
+[D1] 命中替换数: 4
+[D1] 原件 586: 本基金的业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。
+[D1] 副本 586: 本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。
+[D1] 副本仍可读: True
+[D1] 验证退出码: 1 | 失败5项
+     FAIL 合同段落586 含完整公式  本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。
+     FAIL 合同段落586 含 95%
+     FAIL manifest 公式可在合同全文定位
+     FAIL 六份文件公式全一致
+[D2] 副本路径: D:\ymy\jj-agent\b81_docx_ee0dchkp\050002_current_prospectus_01.docx
+[D2] 副本修改前 SHA256: 5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846
+[D2] 副本修改后 SHA256: 8ba7b8ea4bdba267c4b9ae972eccc10e8c2dbf47ac9df22a7e7f1e9661e8bfb4
+[D2] 命中替换数: 3
+[D2] 原件 段落4795: 本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
+[D2] 副本 段落4795: 本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。 
+[D2] 验证退出码: 1 | 失败3项
+     FAIL s_01 段落4795 含完整公式  本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。
+     FAIL manifest 公式可在 s_01 定位
+     FAIL 六份文件公式全一致
+[清理] 临时副本目录已删除: True
+OK   负向测试后合同原件 SHA256 未变  a3ebe6f6f0199156
+OK   负向测试后招募书原件 SHA256 未变  5556b276560207e3
+
+=== 13. 恢复后基线验证 ===
+[恢复后] exit=0 | manifest 一致=True
+
+================================================================
+OK   [A 公式] 注入「95% 改为 90%」被识别（1 项失败）
+OK   [A 公式] 注入「5% 改为 10%」被识别（1 项失败）
+OK   [A 公式] 注入「公式改活期存款」被识别（1 项失败）
+OK   [B 权重] 注入「95/5 -> 90/10（sum 仍 1.0）」被识别（6 项失败）
+OK   [C unknown] 注入「指数代码 unknown -> 000300」被识别（2 项失败）
+OK   [C unknown] 注入「指数收益口径 unknown -> price」被识别（1 项失败）
+OK   [C unknown] 注入「同业存款定义 unknown -> known」被识别（1 项失败）
+OK   [C unknown] 注入「计息规则 unknown -> known」被识别（1 项失败）
+OK   [D DOCX原文] 注入「合同 95%->90%（真实DOCX）」被识别（5 项失败）
+OK   [D DOCX原文] 注入「招募书 5%->10%（真实DOCX）」被识别（3 项失败）
+OK   恢复后基线重新通过
+================================================================
+通过 88 项，失败 0 项
+负向测试总数: 10（A 3 + B 1 + C 4 + D 2）
+总判定: PASS
+
+================================================================
+总判定: PASS
+================================================================

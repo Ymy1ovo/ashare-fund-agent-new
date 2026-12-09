@@ -1,0 +1,222 @@
+{
+ "phase": "3B-8.1.2",
+ "generated_at": "2026-12-09T17:33:00.689552",
+ "input_head": "4ea06ae5797e2e18848ee9ce5e9ab29abf4e6a35",
+ "fund_code": "050002",
+ "fund_name": "博时主题行业混合型证券投资基金（以官方文件原文名称为准）",
+ "fund_name_note": "官方文件未在本轮提取段落中出现完整注册全称，故按任务给定名称登记，未覆盖或改写文件原文",
+ "documents": [
+  {
+   "file": "050002_current_contract_01.docx",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_contract_01.docx",
+   "publisher": "博时基金管理有限公司",
+   "doc_kind": "fund_contract",
+   "doc_kind_cn": "基金合同",
+   "para_index": 586,
+   "para_text": "本基金的业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。",
+   "total_paragraphs": 926,
+   "page_note": "DOCX 无固定分页，定位单位为段落序号；与 PDF 页码不是同一体系",
+   "sha256_declared": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+   "sha256_actual": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+   "sha256_match": true,
+   "exists": true,
+   "bytes": 97698,
+   "evidence_level": "L1",
+   "is_direct_official": true,
+   "supports": [
+    "业绩比较基准公式",
+    "95%/5% 权重"
+   ]
+  },
+  {
+   "file": "050002_current_prospectus_01.docx",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_01.docx",
+   "publisher": "博时基金管理有限公司",
+   "doc_kind": "prospectus",
+   "doc_kind_cn": "招募说明书",
+   "para_index": 4795,
+   "para_text": "本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 ",
+   "total_paragraphs": 6261,
+   "page_note": "DOCX 无固定分页，定位单位为段落序号；与 PDF 页码不是同一体系",
+   "sha256_declared": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+   "sha256_actual": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+   "sha256_match": true,
+   "exists": true,
+   "bytes": 295560,
+   "evidence_level": "L1",
+   "is_direct_official": true,
+   "supports": [
+    "业绩比较基准公式",
+    "95%/5% 权重"
+   ]
+  },
+  {
+   "file": "050002_current_prospectus_02.docx",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_02.docx",
+   "publisher": "博时基金管理有限公司",
+   "doc_kind": "prospectus",
+   "doc_kind_cn": "招募说明书",
+   "para_index": 4850,
+   "para_text": "本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 ",
+   "total_paragraphs": 6273,
+   "page_note": "DOCX 无固定分页，定位单位为段落序号；与 PDF 页码不是同一体系",
+   "sha256_declared": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+   "sha256_actual": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+   "sha256_match": true,
+   "exists": true,
+   "bytes": 216946,
+   "evidence_level": "L1",
+   "is_direct_official": true,
+   "supports": [
+    "业绩比较基准公式",
+    "95%/5% 权重"
+   ]
+  },
+  {
+   "file": "050002_current_prospectus_03.docx",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_03.docx",
+   "publisher": "博时基金管理有限公司",
+   "doc_kind": "prospectus",
+   "doc_kind_cn": "招募说明书",
+   "para_index": 4856,
+   "para_text": "本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 ",
+   "total_paragraphs": 6155,
+   "page_note": "DOCX 无固定分页，定位单位为段落序号；与 PDF 页码不是同一体系",
+   "sha256_declared": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+   "sha256_actual": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+   "sha256_match": true,
+   "exists": true,
+   "bytes": 285295,
+   "evidence_level": "L1",
+   "is_direct_official": true,
+   "supports": [
+    "业绩比较基准公式",
+    "95%/5% 权重"
+   ]
+  },
+  {
+   "file": "050002_current_prospectus_04.docx",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_04.docx",
+   "publisher": "博时基金管理有限公司",
+   "doc_kind": "prospectus",
+   "doc_kind_cn": "招募说明书",
+   "para_index": 4853,
+   "para_text": "本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 ",
+   "total_paragraphs": 6152,
+   "page_note": "DOCX 无固定分页，定位单位为段落序号；与 PDF 页码不是同一体系",
+   "sha256_declared": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+   "sha256_actual": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+   "sha256_match": true,
+   "exists": true,
+   "bytes": 216618,
+   "evidence_level": "L1",
+   "is_direct_official": true,
+   "supports": [
+    "业绩比较基准公式",
+    "95%/5% 权重"
+   ]
+  },
+  {
+   "file": "050002_current_prospectus_05.docx",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_05.docx",
+   "publisher": "博时基金管理有限公司",
+   "doc_kind": "prospectus",
+   "doc_kind_cn": "招募说明书",
+   "para_index": 4840,
+   "para_text": "本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 ",
+   "total_paragraphs": 6139,
+   "page_note": "DOCX 无固定分页，定位单位为段落序号；与 PDF 页码不是同一体系",
+   "sha256_declared": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+   "sha256_actual": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+   "sha256_match": true,
+   "exists": true,
+   "bytes": 213243,
+   "evidence_level": "L1",
+   "is_direct_official": true,
+   "supports": [
+    "业绩比较基准公式",
+    "95%/5% 权重"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "role": "现行版（生效日 unknown）",
+   "formula": "95%的沪深300指数加5%的银行同业存款利率",
+   "components": [
+    {
+     "name": "沪深300指数",
+     "weight": "95%",
+     "weight_ratio": 0.95,
+     "index_code": null,
+     "index_code_status": "unknown",
+     "code_note": "合同与招募书原文均未出现任何指数代码（000300/H00300/N00300/399300 全文均 0 次）",
+     "return_type": "unknown",
+     "return_type_note": "原文未说明价格/全收益/净收益口径"
+    },
+    {
+     "name": "银行同业存款利率",
+     "weight": "5%",
+     "weight_ratio": 0.05,
+     "index_code": null,
+     "cash_rate_definition": "unknown",
+     "cash_rate_definition_note": "原文仅写「银行同业存款利率」，未说明适用银行范围、存款期限、是否税后",
+     "cash_rate_accrual_rule": "unknown",
+     "cash_rate_accrual_rule_note": "原文未给出计息基数、计息天数、利率采样方式、付息频率、日折算方式"
+    }
+   ],
+   "weights_verified": true,
+   "weight_sum": 1.0,
+   "effective_from": null,
+   "effective_from_status": "unknown",
+   "effective_to": null,
+   "effective_to_status": "unknown",
+   "evidence_level": "L1",
+   "significance": "发起式混合型证券投资基金；合同定位为被动式指数基金"
+  }
+ ],
+ "indices": [
+  {
+   "index_code": null,
+   "name": "沪深300指数",
+   "used_in": "股票成分（95%）",
+   "identity_confirmed": "name_only",
+   "identity_note": "合同已写明指数名称，但未写代码；不得据此认定合同指定 000300",
+   "return_type_confirmed": "unknown",
+   "return_type_note": "未取得中证官方口径文件，合同亦未指定",
+   "contract_specifies_code": false,
+   "official_mapping_doc": false
+  }
+ ],
+ "facts": {
+  "formula_all_six_docs_identical": true,
+  "code_absent_in_all_docs": true,
+  "huoqi_only_in_redemption_clause": true,
+  "huoqi_context": "合同段落 458：如基金设立失败，基金发起人应将已募集资金加计银行活期存款利息退还认购人 —— 该「活期存款」属募集退款条款，与业绩比较基准无关"
+ },
+ "unknown_fields": [
+  "沪深300指数的具体代码（合同仅写名称，未写代码）",
+  "沪深300指数的收益口径（价格/全收益/净收益）",
+  "银行同业存款利率的具体定义（适用银行、期限、税前税后）",
+  "银行同业存款利率的计息规则（基数、天数、采样、付息、折算）",
+  "该版本业绩比较基准的实际生效日期",
+  "该版本业绩比较基准的结束日期"
+ ],
+ "doc_count": 6,
+ "all_sha_match": true,
+ "all_exist": true,
+ "evidence_level_all_L1": true,
+ "formula_canonical": "95%的沪深300指数加5%的银行同业存款利率",
+ "weight_sum": 1.0,
+ "no_download_performed": true,
+ "no_db_write": true,
+ "no_pdf_pages": "六份官方文件均为 DOCX，无 PDF 页码；定位单位为段落序号",
+ "protected_unknown": [
+  "沪深300指数的具体代码（合同仅写名称，未写代码）",
+  "沪深300指数的收益口径（价格/全收益/净收益）",
+  "银行同业存款利率的具体定义（适用银行、期限、税前税后）",
+  "银行同业存款利率的计息规则（基数、天数、采样、付息、折算）",
+  "该版本业绩比较基准的实际生效日期",
+  "该版本业绩比较基准的结束日期"
+ ]
+}
