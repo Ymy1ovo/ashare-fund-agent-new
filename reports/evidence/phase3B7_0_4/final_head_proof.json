@@ -1,142 +1,185 @@
 {
- "phase": "3B-7.0.4",
- "verified_at": "2026-12-09T10:33:03.126571",
- "explanation": "日志 HEAD 字段不可能等于最终 HEAD：提交日志文件本身会推进 HEAD，构成自指悖论。因此改用源文件 SHA256 证明：日志记录的每个被测试文件哈希，与当前提交中的文件内容逐一相等，且两次提交之间的差异仅限日志文件本身，不含任何代码或测试。",
+ "phase": "3B-7.0.4.1",
+ "verification_type": "metadata_correction",
+ "verified_at": "2026-12-09T10:47:34.177347",
+ "note_on_self_reference": "本轮只修正报告与证据元数据，不重新执行测试。测试执行 HEAD 与归档 HEAD 必然不同：提交证据文件本身会推进 HEAD。因此不声称两者相等，而是用 git diff 与源文件 SHA256 证明代码一致。",
  "test_execution_head": "f0d916dcac5b89bf49787c494d07e75feb53719e",
- "final_head": "6ca43c4942130a4f688ac3265693124084c79d2d",
- "head_equal": false,
- "diff_between_execution_and_final": [
+ "test_execution_head_source": "两份日志的 HEAD / HEAD_BEFORE / HEAD_AFTER 三处字段，逐字读取",
+ "current_archive_head": "4d098559e469a680c0e51f9dfd2c67648929a802",
+ "current_archive_head_meaning": "生成本证明时仓库的归档基线 SHA。本文件自身后续若被再次提交，仓库 HEAD 会继续前进，该字段**不会**等于本文件未来的提交 SHA，这不是错误。",
+ "baseline_head": "4b35c8625e47cc31e09af1bf1e3d620451f791cf",
+ "commits_between": [
+  {
+   "sha": "4d098559e469a680c0e51f9dfd2c67648929a802",
+   "subject": "docs(3B-7.0.4): 归档最终 HEAD 一致性证明"
+  },
+  {
+   "sha": "6ca43c4942130a4f688ac3265693124084c79d2d",
+   "subject": "docs(3B-7.0.4): 补入源文件 SHA256 一致性证明与自指悖论说明"
+  },
+  {
+   "sha": "e4e28316cb4bba27240aa0bea1b5f4d9b03a774b",
+   "subject": "test(3B-7.0.4): 在最终 HEAD f0d916dc 上重跑专项与相关历史测试日志"
+  }
+ ],
+ "diff_between_execution_and_archive": [
   "reports/evidence/phase3B7_0_4/development_report.md",
   "reports/evidence/phase3B7_0_4/final_head_proof.json",
   "reports/evidence/phase3B7_0_4/logs/pytest_related_output.txt",
   "reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt"
  ],
+ "diff_all_are_archival_materials": true,
  "code_or_test_files_changed": [],
+ "app_changed": false,
+ "tests_changed": false,
  "source_sha256_checks": [
   {
    "log": "pytest_special_output.txt",
    "file": "tests/test_3b7_0_benchmark_engine.py",
-   "sha_in_log": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
-   "sha_now": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "sha256_in_log": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "sha256_at_archive_head": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_0_1_1_index_verify.py",
-   "sha_in_log": "81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd",
-   "sha_now": "81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd",
+   "sha256_in_log": "81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd",
+   "sha256_at_archive_head": "81e18abdb3164a5fb16122b8d1b3692923ab87cf16ac8fa7d245faf2127864cd",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_0_1_benchmark_audit.py",
-   "sha_in_log": "adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883",
-   "sha_now": "adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883",
+   "sha256_in_log": "adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883",
+   "sha256_at_archive_head": "adeb5ebc75fef467353eac01197a4f099f14275a4c2cc16c666036725527d883",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_0_2_index_layer.py",
-   "sha_in_log": "c3255d0396076f26d40faa17ef8aaaf7626fd1345a859c0d2d3130e032a31749",
-   "sha_now": "c3255d0396076f26d40faa17ef8aaaf7626fd1345a859c0d2d3130e032a31749",
+   "sha256_in_log": "c3255d0396076f26d40faa17ef8aaaf7626fd1345a859c0d2d3130e032a31749",
+   "sha256_at_archive_head": "c3255d0396076f26d40faa17ef8aaaf7626fd1345a859c0d2d3130e032a31749",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_1_2_benchmark_audit.py",
-   "sha_in_log": "c522198efc9704c5f163a2e0fccf12e25d37e12aa327071a9e7a8d6a2217336d",
-   "sha_now": "c522198efc9704c5f163a2e0fccf12e25d37e12aa327071a9e7a8d6a2217336d",
+   "sha256_in_log": "c522198efc9704c5f163a2e0fccf12e25d37e12aa327071a9e7a8d6a2217336d",
+   "sha256_at_archive_head": "c522198efc9704c5f163a2e0fccf12e25d37e12aa327071a9e7a8d6a2217336d",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_1_benchmark_taxonomy.py",
-   "sha_in_log": "0b124c1d75cacd79363bb73408dffd012f966c3ecf3d94a4da44b33cc3b40308",
-   "sha_now": "0b124c1d75cacd79363bb73408dffd012f966c3ecf3d94a4da44b33cc3b40308",
+   "sha256_in_log": "0b124c1d75cacd79363bb73408dffd012f966c3ecf3d94a4da44b33cc3b40308",
+   "sha256_at_archive_head": "0b124c1d75cacd79363bb73408dffd012f966c3ecf3d94a4da44b33cc3b40308",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_2_fund_benchmark_mapping.py",
-   "sha_in_log": "950413c76e3afeee7edf1ea9772014b4e9990dfc44eaa77d1498f81d3e34ed9f",
-   "sha_now": "950413c76e3afeee7edf1ea9772014b4e9990dfc44eaa77d1498f81d3e34ed9f",
+   "sha256_in_log": "950413c76e3afeee7edf1ea9772014b4e9990dfc44eaa77d1498f81d3e34ed9f",
+   "sha256_at_archive_head": "950413c76e3afeee7edf1ea9772014b4e9990dfc44eaa77d1498f81d3e34ed9f",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py",
-   "sha_in_log": "154b2d5601448445a28e6dbcc6ecf3d63f3056546ef2fcf9856526ff7a3674b5",
-   "sha_now": "154b2d5601448445a28e6dbcc6ecf3d63f3056546ef2fcf9856526ff7a3674b5",
+   "sha256_in_log": "154b2d5601448445a28e6dbcc6ecf3d63f3056546ef2fcf9856526ff7a3674b5",
+   "sha256_at_archive_head": "154b2d5601448445a28e6dbcc6ecf3d63f3056546ef2fcf9856526ff7a3674b5",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_1_0_benchmark_clause.py",
-   "sha_in_log": "4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830",
-   "sha_now": "4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830",
+   "sha256_in_log": "4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830",
+   "sha256_at_archive_head": "4ade29aa1482b93bae82c4e60735e5fbd0887a96da8eeb493548f4d330368830",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py",
-   "sha_in_log": "589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36",
-   "sha_now": "589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36",
+   "sha256_in_log": "589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36",
+   "sha256_at_archive_head": "589089a45213f46c0bf2d2bda1e32c8f1d77ef289c5cb671faaaa61f4cad7b36",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_2_0_2_partial_change.py",
-   "sha_in_log": "f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844",
-   "sha_now": "f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844",
+   "sha256_in_log": "f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844",
+   "sha256_at_archive_head": "f80c9e504e8756b242a446425e870c263840d635f2f29e3323c18b5dc590b844",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_3_0_coverage.py",
-   "sha_in_log": "e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9",
-   "sha_now": "e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9",
+   "sha256_in_log": "e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9",
+   "sha256_at_archive_head": "e5172776c2106bb153564131d3aabe6ee800c157e2de71da5f714c282377bcc9",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_5_0_1_stats.py",
-   "sha_in_log": "79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a",
-   "sha_now": "79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a",
+   "sha256_in_log": "79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a",
+   "sha256_at_archive_head": "79efa4293ea6b2b170cc916ab9d39c833369d16aa59376e5f7292cd7e881763a",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_5_0_2_evidence.py",
-   "sha_in_log": "d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f",
-   "sha_now": "d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f",
+   "sha256_in_log": "d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f",
+   "sha256_at_archive_head": "d0c6aa3e1039f3b5251c5355b2c62a45ea9151cbd6414dd84ccc318ec909cb7f",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b6_2_3_4_6_0_g004.py",
-   "sha_in_log": "60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821",
-   "sha_now": "60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821",
+   "sha256_in_log": "60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821",
+   "sha256_at_archive_head": "60034a99b81f53fb60af43f5aa61f086b9ff05acaa8178b12c38b48674c57821",
    "match": true
   },
   {
    "log": "pytest_related_output.txt",
    "file": "tests/test_3b7_0_benchmark_engine.py",
-   "sha_in_log": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
-   "sha_now": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "sha256_in_log": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
+   "sha256_at_archive_head": "71b35223d96978246e7079bc028b546a8d2ec84892c5b42bee6c12eda4ddb4fa",
    "match": true
   }
  ],
  "all_source_match": true,
- "production_module_sha256": {
-  "app/fund/benchmark_engine/__init__.py": "587e1fa6ffbef4033e6f4d38559e34b4dbc3e985f7d1539c7c096de7c6010114",
-  "app/fund/benchmark_engine/basis.py": "1ca1a421920fe98dec2c92398b889a467530c09e43cde09b5090b0bdf0141c7c",
-  "app/fund/benchmark_engine/engine.py": "e19d822f103a632ee40a075a699b102faf31133523efe6e2e86bd56fc51d8416",
-  "app/fund/benchmark_engine/evidence.py": "7c2a2ec0e8ee6c097d9f470e5ebf0843f7b21f9e81fa5dc920d3fe06e3e0eb0e",
-  "app/fund/benchmark_engine/integration.py": "3434d80733d2bdfa2b34bb2ec5335e01309df879d3acc669e6eca4332924984b",
-  "app/fund/benchmark_engine/loader.py": "9d4b325ccc5eb878585b54d33853f70386a96d073dfe3ed3fc3d4df88cd99cde",
-  "app/fund/benchmark_engine/service.py": "3f866ba445b481e271c75e54e5f1d8c732376af8a27a361631c3916b3a6afd76",
-  "app/fund/benchmark_engine/timeline.py": "62b87d4157bdaba46c67df834e04d374792eaee0903e286b2656d4127252f847"
+ "source_file_count": 16,
+ "worktree_status_at_execution": {
+  "pytest_special_output.txt": {
+   "before": "?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/",
+   "after": "?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/"
+  },
+  "pytest_related_output.txt": {
+   "before": "M reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt\n  ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/",
+   "after": "M reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt\n  ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/"
+  },
+  "explanation": "执行时工作区**并非**绝对干净。两处可见内容：(1) 专项日志文件在跑相关历史测试时已是「已修改」状态，这是日志生成顺序的正常副产物；(2) 一个既有的未跟踪中间产物目录 phase3B6_2_3_4_6_0/logs/_raw/，非本轮产生。关键是 app/ 与 tests/ 在两次执行前后均无改动。",
+  "code_or_test_dirty": false
  },
- "worktree_clean_excluding_known_untracked": true,
- "conclusion": "PASS"
+ "test_counts": {
+  "special": {
+   "collected": 109,
+   "passed": 109,
+   "failed": 0,
+   "exit_code": "0"
+  },
+  "related": {
+   "collected": 754,
+   "passed": 754,
+   "failed": 0,
+   "exit_code": "0"
+  },
+  "source": "两份原始日志，未手工改写，本轮未重新执行测试"
+ },
+ "gates": {
+  "ready_for_backtest": false,
+  "ready_for_formal_ranking": false,
+  "benchmark_fully_reproducible": false
+ },
+ "conclusion": "PASS",
+ "conclusion_statement": "测试实际执行于 f0d916dc。其后至当前提交 4d098559 的提交仅涉及报告和测试证据归档，生产代码与测试代码没有变化；执行时记录的源文件 SHA256 与当前 HEAD 对应文件全部一致。因此，当前代码与测试执行时的代码逐字节一致。"
 }

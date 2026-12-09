@@ -1,6 +1,8 @@
 # 阶段3B-7.0.4 完整区间归属修复 · 开发报告
 
-**最终提交 HEAD**：`c7c8428f0f524eb00f1f1b53362c1d61de217f4a`
+**测试实际执行 HEAD**：`f0d916dcac5b89bf49787c494d07e75feb53719e`
+**当前归档 HEAD**：`4d098559e469a680c0e51f9dfd2c67648929a802`
+**基线 HEAD**：`4b35c8625e47cc31e09af1bf1e3d620451f791cf`
 **生成时间**：2026-12-09T10:27:04.489769
 
 ---
@@ -54,24 +56,19 @@
 
 ## 二、测试真实执行结果
 
-**在最终提交 HEAD 上执行，工作区干净，日志三处 HEAD 字段全部等于提交 SHA。**
+**测试实际执行于 `f0d916dc`，不是当前 HEAD `4d098559`。**
 
-| 项目 | 数量 | 结果 |
-| --- | ---: | --- |
-| 专项测试 | **109** | **109 passed / 0 failed / exit 0** |
-| 相关历史测试 | **754** | **754 passed / 0 failed / exit 0** |
-
-### 2.1 日志元数据（直接取自日志文件）
+### 2.1 日志元数据（逐项取自日志文件，未手工改写）
 
 | 字段 | 专项 | 相关历史 |
 | --- | --- | --- |
-| `HEAD` | `c7c8428f0f524eb00f1f1b53362c1d61de217f4a` | `c7c8428f0f524eb00f1f1b53362c1d61de217f4a` |
-| `HEAD_BEFORE` | `c7c8428f0f524eb00f1f1b53362c1d61de217f4a` | `c7c8428f0f524eb00f1f1b53362c1d61de217f4a` |
-| `HEAD_AFTER` | `c7c8428f0f524eb00f1f1b53362c1d61de217f4a` | `c7c8428f0f524eb00f1f1b53362c1d61de217f4a` |
+| `HEAD` | `f0d916dcac5b89bf49787c494d07e75feb53719e` | `f0d916dcac5b89bf49787c494d07e75feb53719e` |
+| `HEAD_BEFORE` | `f0d916dcac5b89bf49787c494d07e75feb53719e` | `f0d916dcac5b89bf49787c494d07e75feb53719e` |
+| `HEAD_AFTER` | `f0d916dcac5b89bf49787c494d07e75feb53719e` | `f0d916dcac5b89bf49787c494d07e75feb53719e` |
 | `EXIT_CODE` | `0` | `0` |
 | `COLLECTED` | `collected 109 items` | `collected 754 items` |
-| `START` | `2026-12-09T10:22:45.197647` | `2026-12-09T10:23:25.293523` |
-| `END` | `2026-12-09T10:23:24.725170` | `2026-12-09T10:26:11.177837` |
+| `START` | `2026-12-09T10:27:59.530461` | `2026-12-09T10:28:41.163367` |
+| `END` | `2026-12-09T10:28:40.776041` | `2026-12-09T10:31:52.957784` |
 
 | 计数 | 专项 | 相关历史 |
 | --- | ---: | ---: |
@@ -81,40 +78,62 @@
 | deselected | 0 | 0 |
 | error | 0 | 0 |
 
-### 2.2 代码一致性证明（自指悖论的解法）
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 专项测试 | **109** | **109 passed / 0 failed / exit 0** |
+| 相关历史测试 | **754** | **754 passed / 0 failed / exit 0** |
 
-**这里有一个无法回避的自指问题**：日志里记录的 `HEAD` 是「执行测试时的提交」，
-但提交日志文件本身又会推进 HEAD。两者**永远不可能相等**。
+### 2.2 三个提交之间的关系
 
-因此改用**源文件 SHA256** 证明：
+| 提交 | SHA | 角色 |
+| --- | --- | --- |
+| 基线 | `4b35c862…` | 本轮开工时的仓库 HEAD |
+| **测试执行提交** | `f0d916dc…` | 两份日志中 `HEAD`/`HEAD_BEFORE`/`HEAD_AFTER` 的实际值 |
+| 证据归档提交 | `6ca43c49…` | 生成一致性证明时的仓库 HEAD |
+| **当前归档 HEAD** | `4d098559…` | 本次交付的最终基线 |
+
+`f0d916dc` 之后到 `4d098559` 共有 3 个提交，**全部只动归档材料**：
+
+```
+4d09855 docs(3B-7.0.4): 归档最终 HEAD 一致性证明
+6ca43c4 docs(3B-7.0.4): 补入源文件 SHA256 一致性证明与自指悖论说明
+e4e2831 test(3B-7.0.4): 在最终 HEAD f0d916dc 上重跑专项与相关历史测试日志
+```
+
+`git diff` 实测（`f0d916dc` → `4d098559`）：
+
+| 检查项 | 命令 | 结果 |
+| --- | --- | --- |
+| 全部变更文件 | `git diff --name-only` | **4 个，均为 `reports/evidence/phase3B7_0_4/` 下的归档材料** |
+| 生产代码 | `git diff --stat -- app/` | **空** |
+| 测试代码 | `git diff --stat -- tests/` | **空** |
+
+4 个变更文件分别是：`development_report.md`、`final_head_proof.json`、
+`logs/pytest_special_output.txt`、`logs/pytest_related_output.txt`。
+
+### 2.3 代码一致性证明
+
+**不能声称测试是在 `4d098559` 上执行的**——日志明确写着 `f0d916dc`。
+
+正确的表述是：
+
+> 测试实际执行于 `f0d916dc`。其后至当前提交 `4d098559` 的提交仅涉及报告和
+> 测试证据归档，生产代码与测试代码没有变化；执行时记录的源文件 SHA256 与
+> 当前 HEAD 对应文件全部一致。因此，当前代码与测试执行时的代码逐字节一致。
 
 | 证明项 | 方法 | 结果 |
 | --- | --- | --- |
-| 被测试文件内容 | 日志记录执行时的 SHA256，与当前提交中的文件逐一比对 | **全部一致** |
-| 代码/测试是否变动 | `git diff <执行提交> <最终提交> -- app/ tests/` | **空**（零改动） |
-| 两次提交的实际差异 | `git diff --name-only` | **仅 2 个日志文件** |
+| 生产代码未变 | `git diff --stat f0d916dc 4d098559 -- app/` | **空** |
+| 测试代码未变 | `git diff --stat f0d916dc 4d098559 -- tests/` | **空** |
+| 源文件逐字节一致 | 日志记录的 SHA256 与当前 HEAD 文件逐一比对 | **全部 match** |
 
-证明结果归档在 `final_head_proof.json`，关键字段：
+归档在 `final_head_proof.json`。
 
-```json
-{
- "test_execution_head": "f0d916dc…",
- "final_head": "e4e28316…",
- "head_equal": false,
- "diff_between_execution_and_final": [
-   "reports/evidence/phase3B7_0_4/logs/pytest_related_output.txt",
-   "reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt"
- ],
- "code_or_test_files_changed": [],
- "all_source_match": true,
- "conclusion": "PASS"
-}
-```
+### 2.4 测试执行时的工作区状态（如实记录）
 
-**结论**：测试执行的代码与最终提交的代码**逐字节相同**，
-差异只是日志文件本身被纳入版本库。
+两份日志记录的工作区状态**并不相同**，这里如实列出：
 
-### 2.3 工作区一致性证明
+**专项日志（`pytest_special_output.txt`）**：
 
 ```
 WORKTREE_STATUS_BEFORE:
@@ -124,9 +143,34 @@ WORKTREE_STATUS_AFTER:
 ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
 ```
 
-测试前后工作区状态**完全一致**，仅含一个既有未跟踪目录（`phase3B6_2_3_4_6_0/logs/_raw/`，非本轮产物）。说明执行的是已提交代码，不是未提交的工作区改动。
+**相关历史日志（`pytest_related_output.txt`）**：
 
-### 2.4 新增测试
+```
+WORKTREE_STATUS_BEFORE:
+M reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt
+?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+
+WORKTREE_STATUS_AFTER:
+M reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt
+?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+```
+
+**逐项说明**：
+
+| 条目 | 性质 | 说明 |
+| --- | --- | --- |
+| `?? phase3B6_2_3_4_6_0/logs/_raw/` | **既有未跟踪目录** | 6.0.8.3 阶段的中间产物目录，一直被 `.gitignore` 忽略但目录本身仍在磁盘上。不是本轮产生。 |
+| `M logs/pytest_special_output.txt` | **本轮日志生成过程造成** | 专项测试先跑完并写入该文件，紧接着跑相关历史测试时它已变成「已修改未提交」状态。这是日志生成顺序的正常副产物。 |
+
+**因此不能说「工作区绝对干净」**。准确说法是：
+
+> 执行测试时，工作区没有未提交的**生产代码或测试代码**改动；
+> 唯一被修改的文件是专项日志本身（由前一步骤刚写入），
+> 另有一个既有的未跟踪中间产物目录。
+
+`app/` 与 `tests/` 在两次执行前后均无改动，这正是「执行的是已提交代码」的依据。
+
+### 2.5 新增测试
 
 | 编号 | 覆盖点 |
 | --- | --- |
@@ -188,8 +232,13 @@ WORKTREE_STATUS_AFTER:
 | 代码变更范围 | 1 个生产文件 + 1 个测试文件 |
 | 专项测试 | **109 passed / exit 0** |
 | 相关历史测试 | **754 passed / exit 0** |
-| 日志 HEAD 与提交一致 | **是**（三处字段全等） |
-| 工作区前后干净 | **是** |
+| 测试实际执行提交 | **`f0d916dc`**（日志三处 HEAD 字段全等，均为此值） |
+| 当前归档 HEAD | **`4d098559`** |
+| 两提交间生产代码变化 | **无** |
+| 两提交间测试代码变化 | **无** |
+| 源文件 SHA256 逐一比对 | **全部一致** |
+| 两提交间实际差异 | **仅 4 个归档文件** |
+| 测试执行时工作区是否有代码改动 | **无**（仅有前一步刚写入的日志与既有未跟踪目录） |
 | 数据库写入 | **0 次** |
 | 门禁 | **全部 false** |
 
