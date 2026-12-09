@@ -1,5 +1,117 @@
 # 变更日志
 
+## 2026-12-09 — 阶段3B-7.0 A股场外公募基金复合基准收益计算引擎
+
+**从「审计文档」转向「计算能力」。基线 `c9c85f48…`，未改数据库、未开门禁。**
+
+**一、建成了什么**
+
+一套**能算、但该拦就拦**的复合基准计算引擎。核心不是把几个指数收益相加，
+而是让系统在证据不足时**拒绝计算并说清原因**。
+
+| 模块 | 职责 |
+| --- | --- |
+| `timeline.py` | 基准版本、区间选择、时间线完整性 |
+| `basis.py` | 三类成分口径解析与校验 |
+| `engine.py` | 复合日收益计算、状态与阻断 |
+| `loader.py` | 只读装载现有库表 |
+| `service.py` | 对外评估接口 |
+
+**复用既有表**（`benchmark_composite` / `_component` / `index_master` /
+`index_daily` / `trade_calendar`），**未新建表、未写入数据库**。
+
+**二、计算规则**
+
+```
+benchmark_daily_return = Σ(weight_i × component_daily_return_i)
+```
+
+五项硬性前置条件，任一不满足即阻断：口径明确、数据可用、
+权重合计 100%（容差 1e-4）、日期在已确认版本区间、不用未来数据。
+
+**三、三类成分口径严格分离**
+
+| 成分类型 | 允许口径 |
+| --- | --- |
+| 股票指数 | `price_return` / `total_return` / `net_total_return` |
+| 债券指数 | `full_price_return` / `net_price_return` / `wealth_return` |
+| 现金/固定利率 | `cash_rate`（须带完整计息规则） |
+
+**关键分离**：`index_master.return_basis` 只写入 `index_native_basis`，
+**绝不**当作合同口径。合同口径必须由 `contract_basis` 显式提供，
+缺失即为 `None` 并阻断。
+
+**六项硬性禁止**（均有测试覆盖）：价格↔全收益↔净收益互相替换、
+因代码相似认定口径相同、因存在全收益版本推定合同采用、
+未指定代码时自动挑选、现金规则不全时自行假设。
+
+**四、时间线处理**
+
+| 规则 | 实现 |
+| --- | --- |
+| 旧版结束日无独立证据 | `effective_to` 保持 `None`，**不写「新版生效日-1」** |
+| 中间版本未知 | 相邻版本不首尾相接 → `unknown_gaps` |
+| 当前版本 | 允许开放结束，但须 `status=active` 且为最后一版 |
+| 完整性 | 无空档、无重叠、无开放旧版才 `timeline_complete=True` |
+| 版本选择 | 区分「确定覆盖」与「不确定覆盖」，不擅自择一 |
+
+**五、三态计算结果**
+
+| 状态 | 含义 |
+| --- | --- |
+| `computable` | 全部成分可算且证据充分，给出正式基准收益 |
+| `partial` | 部分成分可算，**不给出**正式基准收益，仅给加权部分值 |
+| `blocked` | 关键证据或数据缺失，禁止计算 |
+
+每个结果带 `blocked_reasons`、`missing_components`、`basis_status`、
+`timeline_status`、`data_quality`、`traceable`。
+
+**六、真实样本全部诚实阻断**
+
+| 基金 | 状态 | 阻断主因 |
+| --- | --- | --- |
+| 001938 | **blocked** | 合同口径未核验；债券成分无指数代码；时间线不完整 |
+| 050002 | **blocked** | 合同未指定指数代码与收益类型；现金缺计息规则 |
+| 161005 | **blocked** | 新版 2026-11-30 生效但旧版结束日 null；中间版本 unknown；新版未入库 |
+
+**可计算样本 0 / 3，阻断 3 / 3。** 这是预期结果——
+证据不足时引擎按设计拒绝计算，而不是猜一个口径算下去。
+
+**特别验证**：161005 旧版结束日**仍为 null**，
+引擎**没有**写成 2026-11-29。
+
+**七、测试**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **39** | **39 passed / exit 0** |
+| 相关历史（11 文件） | **598** | **598 passed / exit 0** |
+
+39 项逐条对应任务要求的 12 项，全部验证**业务结果**而非文档字符串。
+另含真实样本测试、数据库只读校验、AST 反恒真检查。
+
+**未执行全量 4353 项测试。**
+
+**八、门禁**
+
+`ready_for_backtest` / `ready_for_formal_ranking` /
+`benchmark_fully_reproducible` **全部保持 false**。
+
+**九、数据库**
+
+`integrity_check=ok`，`fund_master=120`，`benchmark_composite=15`，
+`components=34`，`foreign_key_check` 空。**写入次数 0。**
+
+**十、交付物**
+
+`app/fund/benchmark_engine/`（5 模块）、
+`tests/test_3b7_0_benchmark_engine.py`（39 项）、
+`reports/evidence/phase3B7_0/development_report.md`、
+`reports/evidence/phase3B7_0/sample_status_report.md`、
+`reports/evidence/phase3B7_0/logs/`（2 份）。
+
+---
+
 ## 2026-12-08 — 阶段3B-6.2.3.4.6.0.8.3 G004最终测试版本执行证明与审计报告精确交叉核验
 
 **测试闭环修复。基线 `4a3b2975…`，不重采证据、不改数据库、不开门禁。**

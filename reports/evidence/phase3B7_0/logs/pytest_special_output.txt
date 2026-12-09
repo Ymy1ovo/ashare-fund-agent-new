@@ -1,0 +1,101 @@
+=== COMMAND ===
+PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b7_0_benchmark_engine.py -v
+=== CWD ===
+D:\ymy\jj-agent
+=== HEAD ===
+c9c85f486a77ab3a69e99924d88a4fb2e8985cde
+=== HEAD_BEFORE ===
+c9c85f486a77ab3a69e99924d88a4fb2e8985cde
+=== HEAD_AFTER ===
+c9c85f486a77ab3a69e99924d88a4fb2e8985cde
+=== HEAD_SHORT ===
+c9c85f486a77
+=== SOURCE_SHA256_BEFORE ===
+  bd2f1f756dd526609333904391209895b5d70207ba05631165f87f36467e90f1  tests/test_3b7_0_benchmark_engine.py
+=== WORKTREE_DIFF_SHA256_BEFORE ===
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+=== WORKTREE_PORCELAIN_SHA256_BEFORE ===
+  fb4e4f65c3ecd1485653ae80445738d1531a57c110bbe85c9f5e8af7a1baf9ae
+=== WORKTREE_STATUS_BEFORE ===
+  ?? app/fund/benchmark_engine/
+  ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+  ?? reports/evidence/phase3B7_0/
+  ?? scripts/report_3b7_0.py
+  ?? scripts/run_3b7_0_logs.py
+  ?? tests/test_3b7_0_benchmark_engine.py
+=== START ===
+2026-12-09T08:42:28.921161
+=== END ===
+2026-12-09T08:42:35.224179
+=== EXIT_CODE ===
+0
+=== SUMMARY ===
+============================= 39 passed in 5.13s ==============================
+=== COLLECTED ===
+collected 39 items
+=== COUNTS ===
+  passed     = 39
+  failed     = 0
+  skipped    = 0
+  deselected = 0
+  warning    = 0
+  error      = 0
+=== TEST_SCOPE ===
+  tests/test_3b7_0_benchmark_engine.py -v
+=== WORKTREE_STATUS_AFTER ===
+  ?? app/fund/benchmark_engine/
+  ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+  ?? reports/evidence/phase3B7_0/
+  ?? scripts/report_3b7_0.py
+  ?? scripts/run_3b7_0_logs.py
+  ?? tests/test_3b7_0_benchmark_engine.py
+
+=== FULL OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- D:\ymy\jj-agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ymy\jj-agent
+plugins: anyio-4.16.0
+collecting ... collected 39 items
+
+tests/test_3b7_0_benchmark_engine.py::test_01_full_evidence_computes_correctly PASSED [  2%]
+tests/test_3b7_0_benchmark_engine.py::test_02_stock_basis_mixed_blocked PASSED [  5%]
+tests/test_3b7_0_benchmark_engine.py::test_02b_net_vs_total_not_interchangeable PASSED [  7%]
+tests/test_3b7_0_benchmark_engine.py::test_03_bond_basis_unknown_blocked PASSED [ 10%]
+tests/test_3b7_0_benchmark_engine.py::test_03b_bond_bases_distinct PASSED [ 12%]
+tests/test_3b7_0_benchmark_engine.py::test_04_no_index_code_specified_blocked PASSED [ 15%]
+tests/test_3b7_0_benchmark_engine.py::test_04b_candidates_not_auto_selected PASSED [ 17%]
+tests/test_3b7_0_benchmark_engine.py::test_05_weight_sum_not_100_blocked PASSED [ 20%]
+tests/test_3b7_0_benchmark_engine.py::test_05b_negative_weight_blocked PASSED [ 23%]
+tests/test_3b7_0_benchmark_engine.py::test_06_cash_rule_incomplete_blocked PASSED [ 25%]
+tests/test_3b7_0_benchmark_engine.py::test_06b_cash_daily_return_no_assumption PASSED [ 28%]
+tests/test_3b7_0_benchmark_engine.py::test_07_version_switch_selects_correctly PASSED [ 30%]
+tests/test_3b7_0_benchmark_engine.py::test_07b_outside_range_not_covered PASSED [ 33%]
+tests/test_3b7_0_benchmark_engine.py::test_08_old_version_end_not_fabricated PASSED [ 35%]
+tests/test_3b7_0_benchmark_engine.py::test_08b_161005_boundary_not_inferred PASSED [ 38%]
+tests/test_3b7_0_benchmark_engine.py::test_09_intermediate_version_unknown_incomplete PASSED [ 41%]
+tests/test_3b7_0_benchmark_engine.py::test_10_missing_data_no_cross_gap PASSED [ 43%]
+tests/test_3b7_0_benchmark_engine.py::test_10b_beyond_last_point_no_extrapolation PASSED [ 46%]
+tests/test_3b7_0_benchmark_engine.py::test_10c_first_day_no_previous_point PASSED [ 48%]
+tests/test_3b7_0_benchmark_engine.py::test_11_future_data_blocked PASSED [ 51%]
+tests/test_3b7_0_benchmark_engine.py::test_12_result_traceable PASSED    [ 53%]
+tests/test_3b7_0_benchmark_engine.py::test_13_partial_when_some_components_missing PASSED [ 56%]
+tests/test_3b7_0_benchmark_engine.py::test_14_price_point_not_double_differenced PASSED [ 58%]
+tests/test_3b7_0_benchmark_engine.py::test_15_range_computation PASSED   [ 61%]
+tests/test_3b7_0_benchmark_engine.py::test_16_infinite_and_zero_close_rejected PASSED [ 64%]
+tests/test_3b7_0_benchmark_engine.py::test_17_native_basis_never_becomes_contract_basis PASSED [ 66%]
+tests/test_3b7_0_benchmark_engine.py::test_18_real_fund_001938_blocked PASSED [ 69%]
+tests/test_3b7_0_benchmark_engine.py::test_19_real_fund_050002_blocked PASSED [ 71%]
+tests/test_3b7_0_benchmark_engine.py::test_20_real_fund_161005_timeline_incomplete PASSED [ 74%]
+tests/test_3b7_0_benchmark_engine.py::test_21_gates_still_closed PASSED  [ 76%]
+tests/test_3b7_0_benchmark_engine.py::test_22_database_readonly PASSED   [ 79%]
+tests/test_3b7_0_benchmark_engine.py::test_23_no_vacuous_assertions PASSED [ 82%]
+tests/test_3b7_0_benchmark_engine.py::test_24_evidence_complete_then_computable PASSED [ 84%]
+tests/test_3b7_0_benchmark_engine.py::test_25_weight_evidence_required PASSED [ 87%]
+tests/test_3b7_0_benchmark_engine.py::test_26_stock_and_bond_same_basis_not_conflict PASSED [ 89%]
+tests/test_3b7_0_benchmark_engine.py::test_27_cross_type_conflict_detected PASSED [ 92%]
+tests/test_3b7_0_benchmark_engine.py::test_28_timeline_open_ended_old_version_detected PASSED [ 94%]
+tests/test_3b7_0_benchmark_engine.py::test_29_engine_does_not_mutate_inputs PASSED [ 97%]
+tests/test_3b7_0_benchmark_engine.py::test_30_no_forward_fill_flag PASSED [100%]
+
+============================= 39 passed in 5.13s ==============================

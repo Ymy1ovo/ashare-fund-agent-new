@@ -1,0 +1,354 @@
+"""复合基准日收益计算核心。
+
+计算规则：
+    benchmark_daily_return = Σ(weight_i × component_daily_return_i)
+
+硬性前置条件（任一不满足即不得计算）：
+1. 每个成分的收益口径明确（:mod:`basis` 判定通过）；
+2. 每个成分的数据序列可用，且**当日与前一有效日都存在**；
+3. 权重有官方证据，且合计在容差内等于 100%；
+4. 计算日期处于**已确认**的基准版本适用区间内；
+5. 不使用未来数据；不跨缺口计算；不做前向填充。
+
+禁止：把点位当收益率、重复差分、缺失日当 0 收益。
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Sequence
+
+from app.fund.benchmark_engine.basis import (
+    BASIS_CASH_RATE, BASIS_UNKNOWN, COMPONENT_BOND_INDEX, COMPONENT_CASH,
+    COMPONENT_FIXED, COMPONENT_STOCK_INDEX, BasisAssessment,
+    assess_component_basis, daily_cash_return, mixed_basis_conflict,
+)
+from app.fund.benchmark_engine.timeline import (
+    BenchmarkVersion, assess_timeline, select_version_for_date,
+)
+
+STATUS_COMPUTABLE = "computable"
+STATUS_PARTIAL = "partial"
+STATUS_BLOCKED = "blocked"
+
+# 权重合计容差：0.5 个基点
+WEIGHT_TOTAL_TOLERANCE = 1e-4
+
+
+class BenchmarkEngineError(ValueError):
+    """引擎内部不可恢复的错误（调用方参数错误等）。"""
+
+
+@dataclass
+class ComponentSeries:
+    """单个成分的输入数据。"""
+    component_id: str
+    component_kind: str
+    weight: float
+    # 指数点位序列（date_str -> close），仅指数类成分使用
+    points: dict = field(default_factory=dict)
+    # 指数自身的收益类型（来自 index_master），**不等于合同口径**
+    index_native_basis: str | None = None
+    index_code: str | None = None
+    index_code_specified_by_contract: bool = False
+    # 合同指定的收益口径
+    contract_basis: str | None = None
+    contract_basis_evidence: str | None = None
+    basis_evidence_level: str | None = None
+    # 现金计息规则
+    cash_rule: dict | None = None
+    weight_evidence: str | None = None
+
+
+@dataclass
+class DailyBenchmarkResult:
+    """单日计算结果与完整诊断信息。"""
+    trade_date: str
+    status: str
+    benchmark_daily_return: float | None = None
+    # 诊断
+    version_id: str | None = None
+    formula: str | None = None
+    version_selected_status: str | None = None
+    blocked_reasons: list = field(default_factory=list)
+    missing_components: list = field(default_factory=list)
+    basis_status: dict = field(default_factory=dict)
+    timeline_status: dict = field(default_factory=dict)
+    data_quality: dict = field(default_factory=dict)
+    component_returns: dict = field(default_factory=dict)
+    weight_total: float | None = None
+    lookback_date: str | None = None
+
+    def as_dict(self) -> dict:
+        return {
+            "trade_date": self.trade_date,
+            "status": self.status,
+            "benchmark_daily_return": self.benchmark_daily_return,
+            "version_id": self.version_id,
+            "formula": self.formula,
+            "version_selected_status": self.version_selected_status,
+            "blocked_reasons": list(self.blocked_reasons),
+            "missing_components": list(self.missing_components),
+            "basis_status": self.basis_status,
+            "timeline_status": self.timeline_status,
+            "data_quality": self.data_quality,
+            "component_returns": self.component_returns,
+            "weight_total": self.weight_total,
+            "lookback_date": self.lookback_date,
+            "traceable": {
+                "version_id": self.version_id,
+                "evidence": self.basis_status,
+                "data_source": self.data_quality,
+            },
+        }
+
+
+def _finite_positive(v) -> bool:
+    if v is None:
+        return False
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(f) and f > 0
+
+
+def _previous_point_date(points: dict, day: str) -> str | None:
+    """取严格早于 ``day`` 的最近一个有效数据日。
+
+    **不填充、不插值**：只在真实存在的日期里找最近一个。
+    """
+    earlier = [d for d, v in points.items() if d < day and _finite_positive(v)]
+    return max(earlier) if earlier else None
+
+
+def _component_daily_return(cs: ComponentSeries, day: str,
+                            result: DailyBenchmarkResult) -> float | None:
+    """计算单个成分在 ``day`` 的简单收益率。
+
+    指数类：``close_day / close_prev - 1``，其中 ``prev`` 必须是
+    序列中**真实存在**的前一有效日期；若不存在则返回 None。
+    现金类：按已确认计息规则算单日。
+    """
+    if cs.component_kind in (COMPONENT_CASH, COMPONENT_FIXED):
+        try:
+            return daily_cash_return(cs.cash_rule or {})
+        except ValueError as exc:
+            result.blocked_reasons.append(
+                "%s 现金收益无法计算: %s" % (cs.component_id, exc))
+            return None
+
+    if cs.component_kind not in (COMPONENT_STOCK_INDEX, COMPONENT_BOND_INDEX):
+        result.blocked_reasons.append(
+            "%s 成分类型 %r 不支持" % (cs.component_id, cs.component_kind))
+        return None
+
+    if day not in cs.points:
+        result.missing_components.append(
+            "%s 在 %s 无行情" % (cs.component_id, day))
+        return None
+    cur = cs.points.get(day)
+    if not _finite_positive(cur):
+        result.missing_components.append(
+            "%s 在 %s 的收盘价不可用" % (cs.component_id, day))
+        return None
+
+    prev_day = _previous_point_date(cs.points, day)
+    if prev_day is None:
+        result.missing_components.append(
+            "%s 在 %s 之前没有可用基准点，无法计算首日收益"
+            % (cs.component_id, day))
+        return None
+    prev = cs.points.get(prev_day)
+    if not _finite_positive(prev):
+        result.missing_components.append(
+            "%s 前一有效点 %s 不可用" % (cs.component_id, prev_day))
+        return None
+
+    result.lookback_date = prev_day
+    r = float(cur) / float(prev) - 1.0
+    if not math.isfinite(r):
+        result.missing_components.append(
+            "%s 收益计算出非有限值" % cs.component_id)
+        return None
+    return r
+
+
+def compute_daily_benchmark(*, trade_date: str,
+                            versions: Sequence[BenchmarkVersion],
+                            components: Sequence[ComponentSeries],
+                            as_of: str | None = None) -> DailyBenchmarkResult:
+    """计算某日的复合基准收益。
+
+    ``as_of``：数据可用截止日（默认等于 ``trade_date``）。
+    若 ``trade_date > as_of`` 视为使用**未来数据**，直接阻断。
+    """
+    res = DailyBenchmarkResult(trade_date=trade_date, status=STATUS_BLOCKED)
+
+    # ---- 0. 未来数据检查 ----
+    cutoff = as_of or trade_date
+    if trade_date > cutoff:
+        res.blocked_reasons.append(
+            "计算日期 %s 晚于数据截止日 %s：禁止使用未来数据"
+            % (trade_date, cutoff))
+        res.timeline_status = assess_timeline(versions, as_of=cutoff).as_dict()
+        return res
+
+    # ---- 1. 版本选择 ----
+    tl = assess_timeline(versions, as_of=cutoff)
+    res.timeline_status = tl.as_dict()
+    sel = select_version_for_date(versions, trade_date)
+    res.version_selected_status = sel["status"]
+    version_ok = sel["status"] == "selected"
+    if not version_ok:
+        res.blocked_reasons.append(sel["reason"])
+        res.data_quality["uncertain_versions"] = sel.get("uncertain", [])
+        # 不立即返回：继续做静态诊断（口径 / 权重），
+        # 让调用方一次看到「版本不确定」之外的其它阻断项。
+    ver = sel.get("version")
+    if ver is not None:
+        res.version_id = ver.version_id
+        res.formula = ver.formula
+    else:
+        res.formula = None
+
+    # ---- 2. 权重校验 ----
+    if not components:
+        res.blocked_reasons.append("没有任何基准成分")
+        return res
+    weights = [float(c.weight) for c in components]
+    total = sum(weights)
+    res.weight_total = total
+    if abs(total - 1.0) > WEIGHT_TOTAL_TOLERANCE:
+        res.blocked_reasons.append(
+            "权重合计 %.6f 不等于 100%%（容差 %.0e），禁止计算"
+            % (total, WEIGHT_TOTAL_TOLERANCE))
+        return res
+    bad_w = [c.component_id for c in components if float(c.weight) < 0]
+    if bad_w:
+        res.blocked_reasons.append("存在负权重: %s" % "、".join(bad_w))
+        return res
+
+    # ---- 3. 口径校验 ----
+    basis_map = {}
+    for cs in components:
+        ba: BasisAssessment = assess_component_basis(
+            component_kind=cs.component_kind,
+            basis=cs.contract_basis,
+            index_code=cs.index_code,
+            index_code_specified_by_contract=
+                cs.index_code_specified_by_contract,
+            evidence_source=cs.contract_basis_evidence,
+            evidence_level=cs.basis_evidence_level,
+            cash_rule=cs.cash_rule,
+        )
+        basis_map[cs.component_id] = ba
+        res.basis_status[cs.component_id] = ba.as_dict()
+        if not ba.known:
+            for p in ba.problems:
+                res.blocked_reasons.append("%s: %s" % (cs.component_id, p))
+
+    # 指数自身口径与合同口径冲突提示（只提示，不阻断——
+    # 因为合同口径优先；但若合同口径缺失则上面已阻断）
+    for cs in components:
+        if (cs.index_native_basis and cs.contract_basis
+                and cs.index_native_basis != cs.contract_basis
+                and cs.contract_basis != BASIS_UNKNOWN):
+            res.data_quality.setdefault("native_basis_notes", []).append(
+                "%s 指数自身口径为 %s，合同指定口径为 %s，按合同口径计算"
+                % (cs.component_id, cs.index_native_basis, cs.contract_basis))
+
+    # 同类成分口径混用
+    conflicts = mixed_basis_conflict(
+        {cs.component_id: (cs.component_kind, cs.contract_basis or BASIS_UNKNOWN)
+         for cs in components})
+    for c in conflicts:
+        res.blocked_reasons.append(c["reason"] + "：" + "、".join(c["components"]))
+    if conflicts:
+        return res
+
+    if res.blocked_reasons:
+        # 口径问题优先（含版本不确定）
+        res.status = STATUS_BLOCKED
+        return res
+    if not version_ok:
+        res.status = STATUS_BLOCKED
+        return res
+
+    # ---- 4. 逐成分计算 ----
+    weighted = 0.0
+    ok_count = 0
+    for cs in components:
+        r = _component_daily_return(cs, trade_date, res)
+        if r is None:
+            continue
+        res.component_returns[cs.component_id] = r
+        weighted += float(cs.weight) * r
+        ok_count += 1
+
+    # ---- 5. 汇总状态 ----
+    n = len(components)
+    res.data_quality["component_count"] = n
+    res.data_quality["computable_count"] = ok_count
+    res.data_quality["missing_count"] = len(res.missing_components)
+
+    if ok_count == n and not res.missing_components:
+        res.status = STATUS_COMPUTABLE
+        res.benchmark_daily_return = weighted
+    elif ok_count > 0:
+        # 有成分缺失：不给出「正式基准收益」
+        res.status = STATUS_PARTIAL
+        res.blocked_reasons.append(
+            "%d/%d 个成分可计算，缺少成分数据，"
+            "不能形成完整正式基准收益" % (ok_count, n))
+        res.data_quality["partial_weighted_return"] = weighted
+        res.benchmark_daily_return = None
+    else:
+        res.status = STATUS_BLOCKED
+        if not res.blocked_reasons:
+            res.blocked_reasons.append("所有成分均无法取得可用数据")
+        res.benchmark_daily_return = None
+
+    return res
+
+
+def compute_range(*, start_date: str, end_date: str,
+                  versions: Sequence[BenchmarkVersion],
+                  components: Sequence[ComponentSeries],
+                  as_of: str | None = None,
+                  calendar: Sequence[str] | None = None) -> dict:
+    """区间计算，返回逐日结果与汇总。
+
+    ``calendar`` 给出应计算的交易日列表；为 None 时使用指数成分
+    全部日期的并集（仅作演示，正式使用应传入交易日历）。
+    """
+    if start_date > end_date:
+        raise BenchmarkEngineError("起始日期晚于结束日期")
+    if calendar is None:
+        days = set()
+        for cs in components:
+            if cs.component_kind in (COMPONENT_STOCK_INDEX,
+                                     COMPONENT_BOND_INDEX):
+                days.update(cs.points.keys())
+        days = sorted(d for d in days if start_date <= d <= end_date)
+    else:
+        days = sorted(d for d in calendar if start_date <= d <= end_date)
+
+    results = []
+    for d in days:
+        results.append(compute_daily_benchmark(
+            trade_date=d, versions=versions, components=components,
+            as_of=as_of).as_dict())
+
+    by_status: dict = {}
+    for r in results:
+        by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+
+    return {
+        "start_date": start_date,
+        "end_date": end_date,
+        "day_count": len(results),
+        "status_counts": by_status,
+        "results": results,
+    }
