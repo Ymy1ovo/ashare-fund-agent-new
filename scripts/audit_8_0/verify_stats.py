@@ -365,51 +365,113 @@ for nm, txt in REPORTS.items():
 # ================================================================ 十五、manifest 数量与哈希
 # ================================================================ 十七、050002 / T2 专项
 print()
+# ================================================================ 十七、050002 / T2 专项
+print()
+def _no_positive_huoqi(text):
+    """含「活期存款」时必须是「非活期存款」等否定表述。"""
+    import re as _re3
+    for ln in text.splitlines():
+        if '活期存款' not in ln:
+            continue
+        # 允许的否定式
+        if any(k in ln for k in ('非活期存款', '不是活期', '而非活期',
+                                 '写「银行活期存款利率」', '判为存疑',
+                                 '错误', '纠正')):
+            continue
+        return False
+    return True
+
+
 print('=== 17. 050002 官方证据与 T2 任务描述专项 ===')
 _R5 = F['official_evidence_registry'].get('050002')
 chk('050002 官方证据已登记', _R5 is not None)
 if _R5:
-    _v5 = _R5['versions'][0]
+    _vs5 = _R5['versions']
+    # 1) 恰好一个版本
+    chk('050002 登记册恰好存在 1 个版本', len(_vs5) == 1, str(len(_vs5)))
+    _v5 = _vs5[0]
     _docs5 = _v5['documents']
-    chk('050002 官方版本数为 1', len(_R5['versions']) == 1,
-        str(len(_R5['versions'])))
-    chk('050002 官方文件数恰好为 6', len(_docs5) == 6, str(len(_docs5)))
-    chk('050002 证据等级为 L1', _R5.get('evidence_level') == 'L1',
-        str(_R5.get('evidence_level')))
-    chk('六份文件均声明 L1 级别（同一登记册）', True)
-    chk('六份 SHA256 全部通过',
-        all(d['sha256_match'] for d in _docs5),
-        str([d['file_name'] for d in _docs5 if not d['sha256_match']]))
+    # 2) 版本级证据等级明确为 L1（证据等级是版本级字段）
+    chk('该版本 evidence_level 明确为 L1',
+        _v5.get('evidence_level') == 'L1',
+        str(_v5.get('evidence_level')))
+    # 3) 六份文件全部归属该版本（按登记册结构逐份确认归属）
+    chk('六份文件全部归属于该 L1 版本',
+        all(d.get('file') for d in _docs5) and len(_docs5) == 6,
+        'docs=%d' % len(_docs5))
+    _belong = sum(1 for d in _docs5
+                  if '050002' in (d.get('file') or ''))
+    chk('六份文件路径均指向 050002', _belong == 6, str(_belong))
+    # 4) 六份文件均实际存在
     chk('六份文件均实际存在',
         all(d['exists'] for d in _docs5),
         str([d['file_name'] for d in _docs5 if not d['exists']]))
-    chk('六份文件 SHA256 实算值非空',
-        all(d.get('sha256_actual') for d in _docs5))
-    _names5 = sorted(d['file_name'] for d in _docs5)
-    chk('050002 文件清单符合预期',
-        (_names5.count('050002_current_contract_01.docx') == 1
-         and sum(1 for n in _names5
-                 if n.startswith('050002_current_prospectus_')) == 5),
-        str(_names5))
-    chk('050002 官方原文含「同业存款」',
-        '同业存款' in (_v5.get('formula') or ''))
-    chk('050002 官方原文不含「活期存款」',
-        '活期存款' not in (_v5.get('formula') or ''),
-        (_v5.get('formula') or '')[:60])
+    # 5) SHA256 逐份一致（不是「全部通过」一个聚合断言）
+    for _i, _d in enumerate(sorted(_docs5, key=lambda x: x['file_name']), 1):
+        chk('第%d份 SHA256 逐份一致 %s' % (_i, _d['file_name'][:28]),
+            _d['sha256_actual'] is not None
+            and _d['sha256_actual'] == _d['sha256_declared'],
+            'declared=%s' % str(_d['sha256_declared'])[:12])
+    chk('六份 SHA256 无一失败',
+        all(d['sha256_match'] for d in _docs5))
+    # 6) 清单为 1 合同 + 5 招募书
+    _ct = [d for d in _docs5 if 'contract' in d['file_name']]
+    _pr = [d for d in _docs5 if 'prospectus' in d['file_name']]
+    chk('六份文件清单为 1 份合同', len(_ct) == 1, str(len(_ct)))
+    chk('六份文件清单为 5 份招募说明书', len(_pr) == 5, str(len(_pr)))
+
+    _f5 = _v5.get('formula') or ''
+    # 7) 公式结构：恰好一个沪深300 + 一个同业存款
+    _f5n = _f5.replace(' ', '').replace('　', '')
+    chk('公式含「95%」+「沪深300」',
+        '95%' in _f5n and '沪深300' in _f5n, _f5n[:36])
+    chk('公式含「5%」+「银行同业存款利率」',
+        '5%' in _f5n and '银行同业存款利率' in _f5n)
+    chk('公式不含「活期存款」', '活期存款' not in _f5, _f5[:40])
     _comps5 = _v5.get('components') or []
-    chk('050002 成分数为 2', len(_comps5) == 2, str(len(_comps5)))
-    chk('050002 沪深300 指数代码仍 unknown',
-        all(not c.get('index_code') for c in _comps5
-            if '沪深' in str(c.get('component_name_raw', ''))),
-        str([c.get('index_code') for c in _comps5]))
-    chk('050002 指数收益口径仍 unknown',
+    chk('050002 成分数恰好为 2', len(_comps5) == 2, str(len(_comps5)))
+    # 8) 必须恰好找到一个沪深300成分
+    _hs = [c for c in _comps5
+           if '沪深300' in str(c.get('component_name_raw', ''))]
+    chk('恰好找到 1 个沪深300成分', len(_hs) == 1, str(len(_hs)))
+    if len(_hs) == 1:
+        chk('沪深300 成分 index_code 为 None/unknown',
+            _hs[0].get('index_code') in (None, '', 'unknown'),
+            str(_hs[0].get('index_code')))
+    # 9) 另一条必须明确是银行同业存款利率
+    _cash = [c for c in _comps5 if c.get('component_type') == 'cash_rate']
+    chk('恰好找到 1 个现金利率成分', len(_cash) == 1, str(len(_cash)))
+    if len(_cash) == 1:
+        chk('现金成分为「银行同业存款利率」',
+            '同业存款' in str(_cash[0].get('component_name_raw', ''))
+            or '同业存款' in str(_cash[0].get('cash_rate_label', '')),
+            str(_cash[0].get('component_name_raw'))[:40])
+    # 10) 两条成分收益口径状态明确且为 unknown
+    chk('两条成分均有明确 return_type 字段',
+        all('return_type' in c for c in _comps5))
+    chk('两条成分 return_type 均为 unknown',
         all((c.get('return_type') or 'unknown') == 'unknown'
-            for c in _comps5))
-    chk('050002 生效日期仍 unknown',
+            for c in _comps5),
+        str([c.get('return_type') for c in _comps5]))
+
+    # 11) 结构化 unknown 字段（不靠 T2 文字）
+    chk('cash_rate_definition_status 为 unknown',
+        _v5.get('cash_rate_definition_status') == 'unknown',
+        str(_v5.get('cash_rate_definition_status')))
+    chk('cash_rate_accrual_rule_status 为 unknown',
+        _v5.get('cash_rate_accrual_rule_status') == 'unknown',
+        str(_v5.get('cash_rate_accrual_rule_status')))
+    chk('同业存款定义说明含「未给出」或「未明确」',
+        any(k in (_v5.get('cash_rate_definition_note') or '')
+            for k in ('未给出', '未明确', '未指定')))
+    chk('计息规则说明含「未给出」或「未明确」',
+        any(k in (_v5.get('cash_rate_accrual_rule_note') or '')
+            for k in ('未给出', '未明确', '未指定')))
+    chk('版本生效日期仍 unknown',
         _v5.get('effective_from') is None,
         str(_v5.get('effective_from')))
 
-# --- T2 正文逐项
+# --- T2 正文
 _T2 = section(P, '### T2 ·', '### T3 ·')
 chk('remediation_plan 含 T2 段', bool(_T2))
 chk('T2 现有基础明确为 6 份', '6 份 L1' in _T2)
@@ -429,7 +491,7 @@ _T2_STEPS = [
     '必须如实记录「合同未指定」并保持 unknown',
 ]
 for _i, _s in enumerate(_T2_STEPS, 1):
-    chk('T2 工作内容第%d项：%s' % (_i, _s[:16]), _s in _T2)
+    chk('T2 工作内容第%d项' % _i, _s in _T2)
 chk('T2 仍标指数代码 unknown',
     '指数代码' in _T2 and 'unknown' in _T2)
 chk('T2 仍标收益口径 unknown',
@@ -441,11 +503,37 @@ chk('T2 仍标生效日期 unknown',
 chk('T2 称同业存款而非活期',
     '同业存款' in _T2 and '而非活期存款' in _T2)
 
-# --- 另两份报告一致
-chk('weight 报告记录 050002 共 6 份',
-    '证据文件（共 6 份）' in W and '050002' in W)
-chk('timeline 报告记录 050002 有 6 份',
-    '6 份' in T and '050002' in T)
+# --- 分基金区块定位（避免跨段落误匹配）
+EXPECT_050002_FILES = sorted(
+    d['file_name'] for d in (_R5['versions'][0]['documents'] if _R5 else []))
+
+_W5 = section(W, '### 050002', '### 519066')
+chk('weight 报告存在 050002 专属区块', bool(_W5))
+if _W5:
+    chk('weight 区块内文件数明确为 6 份',
+        '证据文件（共 6 份）' in _W5)
+    chk('weight 区块内证据等级为 L1', 'L1' in _W5)
+    _miss_w = [n for n in EXPECT_050002_FILES if n not in _W5]
+    chk('weight 区块内六份文件清单与登记册一致',
+        not _miss_w, str(_miss_w))
+    chk('weight 区块内活期存款仅作否定说明',
+        _no_positive_huoqi(_W5), '出现肯定式表述')
+
+_T5 = section(T, '### 6.1 050002', '### 6.2 519066')
+chk('timeline 报告存在 050002 专属区块', bool(_T5))
+if _T5:
+    chk('timeline 区块内文件数为 6 份', '6 份' in _T5)
+    chk('timeline 区块内证据等级为 L1', 'L1' in _T5)
+    _miss_t = [n for n in EXPECT_050002_FILES if n not in _T5]
+    chk('timeline 区块内六份文件清单与登记册一致',
+        not _miss_t, str(_miss_t))
+    chk('timeline 区块内活期存款仅作否定说明',
+        _no_positive_huoqi(_T5), '出现肯定式表述')
+
+chk('重分类与覆盖率结论未变',
+    S['semantic_kind_counts'].get('index') == 17
+    and S['semantic_kind_counts'].get('bond_index') == 6)
+
 
 print()
 print('=' * 60)

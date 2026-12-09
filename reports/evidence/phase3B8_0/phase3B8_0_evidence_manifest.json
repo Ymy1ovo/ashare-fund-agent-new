@@ -1,9 +1,9 @@
 {
  "phase": "3B-8.0.1.1.4",
- "generated_at": "2026-12-09T15:56:33.529457",
- "input_head": "cc1fccd8b241d9b214be1e6cab644ef045ef624d",
+ "generated_at": "2026-12-09T16:04:58.037915",
+ "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
  "generation_id": "3B-8.0.1.1.4",
- "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/negative_test.py\n M scripts/audit_8_0/verify_delivery.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/",
+ "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/negative_test.py\n M scripts/audit_8_0/official_evidence.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/",
  "worktree_summary": {
   "total_lines": 13,
   "tracked_modified": 12,
@@ -13,10 +13,10 @@
   "note": "工作区是否干净以 is_clean 为准；本次提交前会存在 tracked_modified，提交后应为 0。既有未跟踪证据目录不擅自删除。"
  },
  "worktree_snapshot_timing": {
-  "snapshot_taken_at": "2026-12-09T15:56:56.377521",
+  "snapshot_taken_at": "2026-12-09T16:05:17.041922",
   "snapshot_stage": "阶段11（manifest 定稿）",
   "cleanup_stage": "阶段9（manifest 定稿之前）",
-  "cleanup_time": "2026-12-09T15:56:55.297882",
+  "cleanup_time": "2026-12-09T16:05:16.294024",
   "relationship": "cleanup_before_snapshot",
   "relationship_cn": "五个临时文件在阶段9 统一清理完成，本快照采集于清理之后，反映的是清理后的真实工作区状态。",
   "temp_files_remaining_at_snapshot": [],
@@ -80,8 +80,8 @@
   "still_present": [],
   "all_cleared": true,
   "cleanup_completed": true,
-  "cleanup_time": "2026-12-09T15:56:55.297882",
-  "final_verified_at": "2026-12-09T15:56:55.300874",
+  "cleanup_time": "2026-12-09T16:05:16.294024",
+  "final_verified_at": "2026-12-09T16:05:16.296020",
   "source": "pipeline.py 阶段9 真实执行 + manifest 生成时的文件存在性复核"
  },
  "database": {
@@ -107,35 +107,35 @@
  "report_metadata": [
   {
    "file": "phase3B8_0_index_data_audit.md",
-   "input_head": "cc1fccd8b241d9b214be1e6cab644ef045ef624d",
+   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_master_audit.md",
-   "input_head": "cc1fccd8b241d9b214be1e6cab644ef045ef624d",
+   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_remediation_plan.md",
-   "input_head": "cc1fccd8b241d9b214be1e6cab644ef045ef624d",
+   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_timeline_audit.md",
-   "input_head": "cc1fccd8b241d9b214be1e6cab644ef045ef624d",
+   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_weight_evidence_audit.md",
-   "input_head": "cc1fccd8b241d9b214be1e6cab644ef045ef624d",
+   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
@@ -144,40 +144,40 @@
  "this_round_reports": [
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md",
-   "sha256": "ed1bf8f94c219dbb385f5ba11862eaaa7e3cf4fef3798f8cad65f003b4c46f32",
+   "sha256": "8a29c09310632640a8c1b3940fc069a48a6488904e72b635cbf338d3e3d9dc60",
    "bytes": 11688
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_master_audit.md",
-   "sha256": "699e31f389403d3d5ae75102eafa85d985af76e75e048267cb122f7dd7c9ef37",
+   "sha256": "7b4d5b80c1472b46b1d1e71f5a4408ec97c519a5a9856ba4182cc0c331a9accf",
    "bytes": 20414
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md",
-   "sha256": "4ab3a7bf84bf97cace8fab99d428004cb588c52b33c34915912b83e03894fda7",
+   "sha256": "8999c44da86925897cb87b1f72aa22d5d0aeaaebcdaf061bb93094bb8e2a4664",
    "bytes": 12790
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md",
-   "sha256": "b46ba90108d742bce466f61a465ca375a626f76937ff60ede162542b47bfb8e7",
+   "sha256": "d8ff350ab985901faa9965db1478457ba3935051be0fbe026e6cbaa74495e785",
    "bytes": 12990
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md",
-   "sha256": "629ff2161fc9eb4f9d3182e55893e9700ff066d0c7e61d025489084cddd8afb1",
+   "sha256": "4fad7192e06c87c53fc459fb88f7f9d2bd8177d57284b904df9e8aaa20bdd1d3",
    "bytes": 13765
   }
  ],
  "fact_data_file": {
   "file": "reports/evidence/phase3B8_0/_audit_facts.json",
-  "sha256": "2b81406add8fced346ba773074d90ac053ce6251bd841fd0abfe644f672764b1"
+  "sha256": "f555667c4b6a3c5eb3c162673d6780a20427323f713c15deb364e239d302d0c3"
  },
  "audit_verification_log": {
   "file": "reports/evidence/phase3B8_0/audit_verification_log.txt",
-  "sha256": "79720769aa22b82557e2b59c106a7ae45ab8364341b0085bf16579b8cf10597b",
+  "sha256": "9fe612963eb5590e9f91bd3ba1b4e02bf677082f0d0fcfc954277741eb1a2ec2",
   "kind": "content_verification",
-  "checks_total": 156,
-  "checks_passed": 156,
+  "checks_total": 180,
+  "checks_passed": 180,
   "checks_failed": 0,
   "exit_code": 0,
   "generation_id": "3B-8.0.1.1.4",
@@ -225,11 +225,27 @@
     "exit_code": 1,
     "failed_checks": 1,
     "restored": true
+   },
+   {
+    "name": "050002 证据等级 L1 改为 L2",
+    "target_file": "_audit_facts.json",
+    "detected": true,
+    "exit_code": 1,
+    "failed_checks": 1,
+    "restored": true
+   },
+   {
+    "name": "同业存款计息规则 unknown 改为已知",
+    "target_file": "_audit_facts.json",
+    "detected": true,
+    "exit_code": 1,
+    "failed_checks": 1,
+    "restored": true
    }
   ],
-  "injection_count": 5,
+  "injection_count": 7,
   "all_detected": true,
-  "expected_injection_count": 5,
+  "expected_injection_count": 7,
   "all_restored": true,
   "baseline_after_restore_passed": true,
   "note": "注入逐项执行；all_detected 由全部实际结果计算，非手工填写。"

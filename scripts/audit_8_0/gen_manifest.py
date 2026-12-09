@@ -79,7 +79,7 @@ PREEXXISTING_UNTRACKED = (
 
 
 # 负向测试的期望注入项数（与 negative_test.py 保持一致）
-_EXPECTED_INJECTIONS = 5
+_EXPECTED_INJECTIONS = 7
 
 TEMP_FILES = ['_vr.json', '_nr.json', '_dv.json',
               '_frozen.json', '.generation.json']

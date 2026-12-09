@@ -1,7 +1,7 @@
 === 3B-8.0.1.1.4 审计验证日志 ===
-生成时间: 2026-12-09T15:56:33.529457
+生成时间: 2026-12-09T16:04:58.037915
 生成ID: 3B-8.0.1.1.4
-输入 HEAD: cc1fccd8b241d9b214be1e6cab644ef045ef624d
+输入 HEAD: 2f29d57360e9c70eca44ce79db1c37470af331b8
 
 ============================================================
 第一部分：内容验证（scripts/audit_8_0/verify_stats.py）
@@ -138,67 +138,92 @@ OK   顶部与第七节 A 基金数一致
 OK   顶部与第七节 A 版本数一致
 
 === 14. 五份报告元数据统一 ===
-OK   master 输入HEAD = 当前HEAD  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   master 输入HEAD = 当前HEAD  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   master 修订版本 = PHASE  3B-8.0.1.1.4
 OK   master 报告批次 = PHASE  3B-8.0.1.1.4
-OK   weight 输入HEAD = 当前HEAD  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   weight 输入HEAD = 当前HEAD  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   weight 修订版本 = PHASE  3B-8.0.1.1.4
 OK   weight 报告批次 = PHASE  3B-8.0.1.1.4
-OK   timeline 输入HEAD = 当前HEAD  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   timeline 输入HEAD = 当前HEAD  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   timeline 修订版本 = PHASE  3B-8.0.1.1.4
 OK   timeline 报告批次 = PHASE  3B-8.0.1.1.4
-OK   index 输入HEAD = 当前HEAD  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   index 输入HEAD = 当前HEAD  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   index 修订版本 = PHASE  3B-8.0.1.1.4
 OK   index 报告批次 = PHASE  3B-8.0.1.1.4
-OK   plan 输入HEAD = 当前HEAD  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   plan 输入HEAD = 当前HEAD  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   plan 修订版本 = PHASE  3B-8.0.1.1.4
 OK   plan 报告批次 = PHASE  3B-8.0.1.1.4
 
+
 === 17. 050002 官方证据与 T2 任务描述专项 ===
 OK   050002 官方证据已登记
-OK   050002 官方版本数为 1  1
-OK   050002 官方文件数恰好为 6  6
-OK   050002 证据等级为 L1  L1
-OK   六份文件均声明 L1 级别（同一登记册）
-OK   六份 SHA256 全部通过  []
+OK   050002 登记册恰好存在 1 个版本  1
+OK   该版本 evidence_level 明确为 L1  L1
+OK   六份文件全部归属于该 L1 版本  docs=6
+OK   六份文件路径均指向 050002  6
 OK   六份文件均实际存在  []
-OK   六份文件 SHA256 实算值非空
-OK   050002 文件清单符合预期  ['050002_current_contract_01.docx', '050002_current_prospectus_01.docx', '050002_current_prospectus_02.docx', '050002_current_prospectus_03.docx', '050002_current_prospectus_04.docx', '050002_current_prospectus_05.docx']
-OK   050002 官方原文含「同业存款」
-OK   050002 官方原文不含「活期存款」  业绩比较基准是 95% 的沪深 300 指数加 5% 的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波
-OK   050002 成分数为 2  2
-OK   050002 沪深300 指数代码仍 unknown  [None, None]
-OK   050002 指数收益口径仍 unknown
-OK   050002 生效日期仍 unknown  None
+OK   第1份 SHA256 逐份一致 050002_current_contract_01.d  declared=a3ebe6f6f019
+OK   第2份 SHA256 逐份一致 050002_current_prospectus_01  declared=5556b2765602
+OK   第3份 SHA256 逐份一致 050002_current_prospectus_02  declared=1a8e0d4e599a
+OK   第4份 SHA256 逐份一致 050002_current_prospectus_03  declared=47995cfa6541
+OK   第5份 SHA256 逐份一致 050002_current_prospectus_04  declared=be4586aaccb2
+OK   第6份 SHA256 逐份一致 050002_current_prospectus_05  declared=d24c189739ed
+OK   六份 SHA256 无一失败
+OK   六份文件清单为 1 份合同  1
+OK   六份文件清单为 5 份招募说明书  5
+OK   公式含「95%」+「沪深300」  业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。未来若出现
+OK   公式含「5%」+「银行同业存款利率」
+OK   公式不含「活期存款」  业绩比较基准是 95% 的沪深 300 指数加 5% 的银行同业存款利率。 未来
+OK   050002 成分数恰好为 2  2
+OK   恰好找到 1 个沪深300成分  1
+OK   沪深300 成分 index_code 为 None/unknown  None
+OK   恰好找到 1 个现金利率成分  1
+OK   现金成分为「银行同业存款利率」  5%的银行同业存款利率
+OK   两条成分均有明确 return_type 字段
+OK   两条成分 return_type 均为 unknown  ['unknown', 'unknown']
+OK   cash_rate_definition_status 为 unknown  unknown
+OK   cash_rate_accrual_rule_status 为 unknown  unknown
+OK   同业存款定义说明含「未给出」或「未明确」
+OK   计息规则说明含「未给出」或「未明确」
+OK   版本生效日期仍 unknown  None
 OK   remediation_plan 含 T2 段
 OK   T2 现有基础明确为 6 份
 OK   T2 不得出现「0 份官方文件」
 OK   T2 明确禁止重复下载
 OK   T2 明确要求复用既有 raw 归档
-OK   T2 工作内容第1项：检查现有合同及招募说明书原文
-OK   T2 工作内容第2项：提取业绩比较基准完整条款
-OK   T2 工作内容第3项：补充准确页码或 DOCX 段落定
-OK   T2 工作内容第4项：核验沪深300是否明确指定指数代
-OK   T2 工作内容第5项：核验合同是否明确指定价格、全收益
-OK   T2 工作内容第6项：核验「银行同业存款利率」的具体定
-OK   T2 工作内容第7项：必须如实记录「合同未指定」并保持
+OK   T2 工作内容第1项
+OK   T2 工作内容第2项
+OK   T2 工作内容第3项
+OK   T2 工作内容第4项
+OK   T2 工作内容第5项
+OK   T2 工作内容第6项
+OK   T2 工作内容第7项
 OK   T2 仍标指数代码 unknown
 OK   T2 仍标收益口径 unknown
 OK   T2 仍标计息规则 unknown
 OK   T2 仍标生效日期 unknown
 OK   T2 称同业存款而非活期
-OK   weight 报告记录 050002 共 6 份
-OK   timeline 报告记录 050002 有 6 份
+OK   weight 报告存在 050002 专属区块
+OK   weight 区块内文件数明确为 6 份
+OK   weight 区块内证据等级为 L1
+OK   weight 区块内六份文件清单与登记册一致  []
+OK   weight 区块内活期存款仅作否定说明  出现肯定式表述
+OK   timeline 报告存在 050002 专属区块
+OK   timeline 区块内文件数为 6 份
+OK   timeline 区块内证据等级为 L1
+OK   timeline 区块内六份文件清单与登记册一致  []
+OK   timeline 区块内活期存款仅作否定说明  出现肯定式表述
+OK   重分类与覆盖率结论未变
 
 ============================================================
-通过 156 项，失败 0 项
+通过 180 项，失败 0 项
 JSON 结果已写出: _vr.json
 verify_stats EXIT=0
 
 ============================================================
 第二部分：负向测试（scripts/audit_8_0/negative_test.py）
 ============================================================
-[基线] exit=0 | 通过 156 项，失败 0 项
+[基线] exit=0 | 通过 180 项，失败 0 项
 [注入] 现行债券代码改回 unknown             exit=1 |   FAIL - 第七节含现行债券代码 H11009
          FAIL 第七节含现行债券代码 H11009
 [注入] 现行权重改回 platform              exit=1 |   FAIL - 第七节不含「公告未给出完整权重」
@@ -211,8 +236,12 @@ verify_stats EXIT=0
          FAIL 第八节不含 15/15 官方权重证据
 [注入] T2 现有基础改回 0 份                exit=1 |   FAIL - T2 不得出现「0 份官方文件」
          FAIL T2 不得出现「0 份官方文件」
+[注入] 050002 证据等级 L1 改为 L2         exit=1 |   FAIL - 该版本 evidence_level 明确为 L1 L2
+         FAIL 该版本 evidence_level 明确为 L1  L2
+[注入] 同业存款计息规则 unknown 改为已知        exit=1 |   FAIL - cash_rate_accrual_rule_status 为 unknown known
+         FAIL cash_rate_accrual_rule_status 为 unknown  known
 
-[恢复后] exit=0 | 通过 156 项，失败 0 项
+[恢复后] exit=0 | 通过 180 项，失败 0 项
 
 ============================================================
 OK   注入「现行债券代码改回 unknown」被识别（1 项失败）
@@ -220,6 +249,8 @@ OK   注入「现行权重改回 platform」被识别（2 项失败）
 OK   注入「时间线顶部改回 1 个生效日」被识别（1 项失败）
 OK   注入「结论表改回 15/15」被识别（4 项失败）
 OK   注入「T2 现有基础改回 0 份」被识别（1 项失败）
+OK   注入「050002 证据等级 L1 改为 L2」被识别（1 项失败）
+OK   注入「同业存款计息规则 unknown 改为已知」被识别（1 项失败）
 OK   两个文件已全部恢复原始内容
 OK   恢复后基线重新通过
 ============================================================
@@ -231,7 +262,7 @@ negative_test EXIT=0
 第三部分：交付完整性核验（scripts/audit_8_0/verify_delivery.py）
 ============================================================
 === D1. manifest 与内容验证结果一致 ===
-OK   manifest.checks_passed = _vr.checks_passed  manifest=156 vr=156
+OK   manifest.checks_passed = _vr.checks_passed  manifest=180 vr=180
 OK   manifest.checks_failed = _vr.checks_failed  manifest=0 vr=0
 OK   manifest.checks_total = _vr.checks_total
 OK   manifest.exit_code = _vr.exit_code
@@ -242,7 +273,7 @@ OK   日志存在通过/失败数记录
 OK   日志含本轮 generation_id
 === D3. 负向测试四项逐项记录 ===
 OK   manifest 记录负向测试
-OK   注入项数与 negative_test.py 一致  count=5 expected=5
+OK   注入项数与 negative_test.py 一致  count=7 expected=7
 OK   含注入项「现行债券代码」
 OK   含注入项「现行权重」
 OK   含注入项「时间线顶部」
@@ -260,23 +291,23 @@ OK   恢复后基线通过
 === D4. 生成元数据全部一致 ===
 OK   五份报告 generated_at 相同
 OK   phase3B8_0_master_audit.md 有生成时间
-OK   phase3B8_0_master_audit.md 输入HEAD正确  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   phase3B8_0_master_audit.md 输入HEAD正确  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   phase3B8_0_master_audit.md 生成ID正确  3B-8.0.1.1.4
 OK   phase3B8_0_weight_evidence_audit.m 有生成时间
-OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   phase3B8_0_weight_evidence_audit.m 生成ID正确  3B-8.0.1.1.4
 OK   phase3B8_0_timeline_audit.md 有生成时间
-OK   phase3B8_0_timeline_audit.md 输入HEAD正确  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   phase3B8_0_timeline_audit.md 输入HEAD正确  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   phase3B8_0_timeline_audit.md 生成ID正确  3B-8.0.1.1.4
 OK   phase3B8_0_index_data_audit.md 有生成时间
-OK   phase3B8_0_index_data_audit.md 输入HEAD正确  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   phase3B8_0_index_data_audit.md 输入HEAD正确  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   phase3B8_0_index_data_audit.md 生成ID正确  3B-8.0.1.1.4
 OK   phase3B8_0_remediation_plan.md 有生成时间
-OK   phase3B8_0_remediation_plan.md 输入HEAD正确  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   phase3B8_0_remediation_plan.md 输入HEAD正确  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   phase3B8_0_remediation_plan.md 生成ID正确  3B-8.0.1.1.4
-OK   manifest.generated_at 格式合法  2026-12-09T15:55:39.588681
+OK   manifest.generated_at 格式合法  2026-12-09T16:04:58.037915
 OK   manifest.generation_id = 统一ID
-OK   manifest.input_head = 基线 HEAD  cc1fccd8b241d9b214be1e6cab644ef045ef624d
+OK   manifest.input_head = 基线 HEAD  2f29d57360e9c70eca44ce79db1c37470af331b8
 OK   manifest.report_batch = 统一ID
 === D5. 五份报告 SHA256 与 manifest 一致 ===
 OK   SHA256 phase3B8_0_index_data_audit.md
@@ -287,7 +318,7 @@ OK   SHA256 phase3B8_0_weight_evidence_audit.md
 === D6. 工作区状态如实记录 ===
 OK   manifest 记录了工作区状态
 OK   工作区状态已记录
-OK   工作区记录与实测同源（无伪造）  rec=18 cur=18
+OK   工作区记录与实测同源（无伪造）  rec=16 cur=16
 OK   未声称工作区干净（提交前不应为干净）  is_clean=False
 OK   工作区按类区分（已跟踪/新未跟踪/既有未跟踪）
 OK   既有未跟踪证据目录未删除
@@ -301,8 +332,8 @@ verify_delivery EXIT=0
 ============================================================
 第四部分：临时执行文件清理结果（阶段9 统一执行，五项）
 ============================================================
-清理时点: 2026-12-09T15:56:55.297882
-最终检查时点: 2026-12-09T15:56:55.300874
+清理时点: 2026-12-09T16:05:16.294024
+最终检查时点: 2026-12-09T16:05:16.296020
 
 | 文件 | 清理前存在 | 清理阶段 | 实际删除 | 清理后存在 | 最终检查 |
 | --- | --- | --- | --- | --- | --- |
@@ -319,8 +350,8 @@ all_cleared: True
 ============================================================
 本次真实执行结果（四部分分开，不得相加）
 ============================================================
-内容验证    : 共 156 项，通过 156 项，失败 0 项，退出码 0
-负向测试    : 5 项注入，全部识别=True，全部恢复=True，退出码 0
+内容验证    : 共 180 项，通过 180 项，失败 0 项，退出码 0
+负向测试    : 7 项注入，全部识别=True，全部恢复=True，退出码 0
 交付完整性  : 共 56 项，通过 56 项，失败 0 项，退出码 0
 临时文件清理: cleanup_completed=True, all_cleared=True
 
