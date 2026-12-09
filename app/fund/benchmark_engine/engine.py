@@ -446,6 +446,22 @@ def compute_range(*, start_date: str, end_date: str,
 
     by_ver = components_by_version or {}
 
+    # 多版本区间**禁止**使用全局成分：否则同一份成分会在版本间复用，
+    # 等于把新版权重套到旧版日期上。这里直接整段阻断。
+    if len(versions) > 1 and not by_ver:
+        return {
+            "start_date": start_date,
+            "end_date": end_date,
+            "day_count": 0,
+            "status_counts": {},
+            "version_usage": {},
+            "component_binding": "global_forbidden",
+            "blocked_reason": (
+                "区间内有 %d 个基准版本，必须提供 components_by_version；"
+                "禁止用同一份全局成分跨版本复用" % len(versions)),
+            "results": [],
+        }
+
     if calendar is not None:
         days = sorted(d for d in calendar if start_date <= d <= end_date)
     else:
@@ -491,6 +507,23 @@ def compute_range(*, start_date: str, end_date: str,
         else:
             comps = components
             binding = "global"
+            # 单版本可以用全局成分，但必须验证其适用区间覆盖该日
+            bad = []
+            for cs in comps:
+                cf = getattr(cs, "weight_effective_from", None)
+                ct = getattr(cs, "weight_effective_to", None)
+                if cf and d < cf:
+                    bad.append("%s 起始 %s 晚于 %s" % (cs.component_id, cf, d))
+                elif ct and d > ct:
+                    bad.append("%s 结束 %s 早于 %s" % (cs.component_id, ct, d))
+            if bad:
+                row = DailyBenchmarkResult(trade_date=d, status=STATUS_BLOCKED)
+                row.version_id = ver.version_id
+                row.version_selected_status = "selected"
+                row.blocked_reasons.extend(
+                    ["成分适用区间不覆盖当日: " + x for x in bad])
+                results.append(row.as_dict())
+                continue
 
         r = compute_daily_benchmark(
             trade_date=d, versions=versions, components=comps, as_of=as_of)

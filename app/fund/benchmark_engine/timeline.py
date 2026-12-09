@@ -56,6 +56,7 @@ class BenchmarkVersion:
     ``effective_to`` 为 None 表示「原文未给出结束日期」，
     **不是**表示「持续到无限远」。
     """
+    # 业务版本标识（字符串，如 "v1"），用于对外展示与 components_by_version 键
     version_id: str
     formula: str
     effective_from: str | None = None
@@ -67,6 +68,10 @@ class BenchmarkVersion:
     # （旧库结构只有一条 benchmark_raw_text，无法区分版本公式）
     formula_is_shared: bool = False
     components: tuple = ()
+    # 数据库主键（benchmark_version.version_id，整数）。
+    # **与 version_id 是两套东西**：前者是业务ID，后者是表主键。
+    # 为 None 表示库内没有结构化版本记录，无法与成分的 version_id 对应。
+    db_version_id: int | None = None
 
     def start_date(self) -> date | None:
         return _parse(self.effective_from)

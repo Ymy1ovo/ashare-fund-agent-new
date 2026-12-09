@@ -12,9 +12,9 @@ from app.fund.benchmark_engine.service import (  # noqa: E402
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports/evidence/phase3B7_0_2"
-PHASE = "3B-7.0.2"
-HEAD = "2d56b2e3370d0cf370d2ebc69c1c45959a3ee4fd"
+OUT = ROOT / "reports/evidence/phase3B7_0_3"
+PHASE = "3B-7.0.3"
+HEAD = "e16dbc8e2b60426f4316471208c4b454a0fd5317"
 
 SAMPLES = [
     ("001938", "中欧时代先锋",
@@ -155,6 +155,18 @@ def main():
     A("")
     A("另含真实样本测试 `test_18`–`test_22`、只读校验 `test_22`、"
       "AST 反恒真 `test_23`。")
+    A("")
+    A("## 七d. 3B-7.0.3 修复的版本绑定漏洞")
+    A("")
+    A("| # | 问题 | 修复 |")
+    A("| --- | --- | --- |")
+    A("| 1 | 成分 `version_id` 读了但没用 | 非空时强制严格匹配，**不匹配不得退化为按日期匹配** |")
+    A("| 2 | 权重区间双端校验写错（比较的是起始日） | 改为比较权重结束日；新增 7 种边界判定 |")
+    A("| 3 | 多版本区间仍可用全局成分 | 多版本必须提供 `components_by_version`，否则整段阻断 |")
+    A("")
+    A("**版本 ID 的两套标识已明确区分**：`version_id`（业务字符串）与")
+    A("`db_version_id`（数据库主键整数）是两个字段，匹配时两者都可接受，")
+    A("但**绝不混淆**。")
     A("")
     A("## 七c. 3B-7.0.2 修复的四项边界问题")
     A("")

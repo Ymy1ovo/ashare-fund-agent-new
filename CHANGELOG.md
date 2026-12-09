@@ -1,5 +1,116 @@
 # 变更日志
 
+## 2026-12-09 — 阶段3B-7.0.3 基准版本与成分绑定最终修复
+
+**修 3 项版本绑定漏洞。基线 `e16dbc8e…`，未执行迁移、未改数据库、未开门禁。**
+
+**一、成分 `version_id` 真正生效**
+
+原来 `load_components()` 读出了 `version_id`，`components_for_version()` 却从未使用。
+
+| 成分 `version_id` | 判定 |
+| --- | --- |
+| 非空 | **只**允许与版本严格匹配；不匹配即排除，**绝不退化为按日期匹配** |
+| 空 | 按经核验的完整起止区间匹配，标记 `binding="date_inferred"` |
+
+**版本 ID 的两套标识已明确区分**：`version_id`（业务字符串，如 `v1`）
+与 `db_version_id`（数据库主键整数）是两个字段，匹配时两者都可接受，
+但**绝不混淆**。
+
+新增 `diagnostics` 输出排除原因，供报告追溯。
+
+**二、权重区间双端校验修复真实 bug**
+
+**修复前**：
+
+```python
+if vt and cf > vt:      # 比较的是权重"起始"日 vs 版本"结束"日
+    continue
+```
+
+注释写的是「权重结束日不得晚于版本结束日」，实现却拿起始日去比——
+**注释与实现不一致**，真正超界的情况反而漏过。
+
+**修复后**七种边界：
+
+| 情况 | 结果 |
+| --- | --- |
+| 权重结束日 < 版本起始日 | 排除 `weight_ends_before_version_start` |
+| 权重结束日 = 版本结束日 | 通过 |
+| 权重结束日 > 版本结束日 | 排除 `weight_ends_after_version_end` |
+| 版本结束日未知 | 通过（双方都不补齐） |
+| 版本结束日已知但权重结束日未知 | 排除 `weight_end_unknown_version_end_known` |
+| 版本起始日未知 | 只接受区间同样为 None 的成分 |
+| 日期非法 | 排除 `invalid_component_to` / `invalid_component_from` |
+
+日期一律先经 `date.fromisoformat` 校验，**不允许字符串比较绕过**
+（`2026/05/31` 会被判非法，不会按字典序混过）。
+
+**三、多版本区间禁止全局成分**
+
+`compute_range` 新增前置检查：`len(versions) > 1` 且未提供
+`components_by_version` 时**整段阻断**，返回
+`component_binding="global_forbidden"` 与明确原因。
+
+单版本仍可用全局成分，但**逐日校验**每个成分的适用区间是否覆盖当日，
+不覆盖则当日阻断。
+
+**四、库内实测**
+
+`components_for_version` 对 161005 的诊断：
+
+```
+v = BenchmarkVersion('vX','f','2026-01-01','2026-05-31','closed', db_version_id=7)
+选中: []
+排除: [(55,'date_boundary_mismatch'), (56,'date_boundary_mismatch'),
+       (57,'date_boundary_mismatch')]
+```
+
+库内三条成分的 `weight_effective_from` 全为 `None`，无法与任何有明确
+生效日的版本对应，因此**全部排除**。这符合预期——硬匹配就是造假。
+
+**五、测试**
+
+| 项目 | 数量 | 结果 |
+| --- | ---: | --- |
+| 本轮专项 | **93** | **93 passed / exit 0** |
+| 相关历史（18 文件，含 3B-6） | **738** | **738 passed / exit 0** |
+
+原有 73 项全部保留，新增 20 项：version_id 严格匹配、不匹配不退化为
+日期匹配、version_id 正确但日期错、version_id 为空用区间、
+版本起始未知只接受无日期成分、非法日期拒绝、权重区间七种边界、
+多版本无 by_version 整段阻断、单版本区间校验、跨版本实际成分集合
+与计算结果、版本公式隔离、迁移未执行、门禁关闭。
+
+测试断言的是**实际成分集合**（`set(r["component_returns"])`）
+与**实际计算值**，不是函数返回字段名。
+
+**六、数据库与门禁**
+
+`integrity_check=ok`，`foreign_key_check` 空，`fund_master=120`，
+`benchmark_composite=15`，`components=34`。
+**`benchmark_version` 表未创建，成分表未加 `version_id` 列，写入 0 次。**
+三门禁**全部 false**。
+
+**七、真实样本**
+
+| 基金 | 状态 | 可算正式收益 |
+| --- | --- | --- |
+| 001938 | **blocked** | **否** |
+| 050002 | **blocked** | **否** |
+| 161005 | **blocked** | **否** |
+
+**八、交付物**
+
+`app/fund/benchmark_engine/loader.py`（重写 `components_for_version`、
+新增 `_check_range_against_version` / `_parse_day`）、
+`app/fund/benchmark_engine/engine.py`（多版本全局成分阻断、
+单版本区间校验）、`app/fund/benchmark_engine/timeline.py`（新增
+`db_version_id`）、`tests/test_3b7_0_benchmark_engine.py`（93 项）、
+`reports/evidence/phase3B7_0_3/`（开发报告 + 样本状态报告 + 2 份日志）。
+
+---
+
 ## 2026-12-09 — 阶段3B-7.0.2 复合基准引擎剩余边界问题修复
 
 **修 4 项边界问题。基线 `2d56b2e3…`，未改数据库、未开门禁。**

@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import sqlite3
+from datetime import date
 from pathlib import Path
 
 from app.fund.benchmark_engine.basis import (
@@ -248,15 +249,27 @@ def load_contract_index_codes(conn: sqlite3.Connection,
 
 
 def components_for_version(conn: sqlite3.Connection, fund_code: str,
-                           version: BenchmarkVersion | None) -> list:
-    """取出**属于某版本**的成分。
+                           version: BenchmarkVersion | None,
+                           *, diagnostics: dict | None = None) -> list:
+    """取出**严格属于某版本**的成分。
 
-    过滤规则（必须同时核验起止，不能只比起始日）：
-    1. 若成分已带 ``version_id``，必须与版本严格对应；
-    2. 否则成分的 ``weight_effective_from`` 必须等于版本生效日；
-    3. 成分的 ``weight_effective_to`` 若存在，必须不早于版本生效日，
-       且不晚于版本结束日（版本结束日已知时）；
-    4. 版本生效日为 None 时，只接受区间同样为 None 的「未知区间」成分。
+    归属判定（按优先级，命中即定，**不交叉回退**）：
+
+    1. 成分 ``version_id`` 非空时，**只**允许与版本数据库主键相等。
+       不匹配即排除，**绝不退化为按日期匹配**。
+    2. 成分 ``version_id`` 为空时，允许按「经明确核验的完整起止区间」匹配：
+       - 版本生效日已知时，成分 ``weight_effective_from`` 必须**等于**它；
+       - 版本生效日未知（None）时，只接受区间同样为 None 的成分；
+       - 这种「无 version_id 靠区间推断」的归属会被标记
+         ``binding="date_inferred"``，调用方若要严格模式可据此阻断。
+
+    权重区间双端校验（仅对已确定归属的成分执行）：
+    - 权重结束日 < 版本起始日 -> 排除；
+    - 版本结束日已知且权重结束日 > 版本结束日 -> 排除；
+    - 版本结束日已知但权重结束日未知 -> 排除（无法确认完整覆盖）；
+    - 日期非法（无法解析）-> 排除，不允许字符串比较绕过。
+
+    ``diagnostics``：传入 dict 时写入排除原因统计，供报告使用。
     """
     comp = load_composite(conn, fund_code)
     if not comp:
@@ -267,26 +280,128 @@ def components_for_version(conn: sqlite3.Connection, fund_code: str,
 
     vf = version.effective_from
     vt = version.effective_to
+    vdb = version.db_version_id
+    # 版本 ID 的两种形态都要能对上：业务 ID 字符串或数据库主键整数
+    vid_candidates = {str(version.version_id)}
+    if vdb is not None:
+        vid_candidates.add(str(vdb))
 
     out = []
+    reasons = []
+
     for c in allc:
+        cdb = c.get("version_id")
         cf = c.get("weight_effective_from")
         ct = c.get("weight_effective_to")
 
-        if vf is None:
-            if cf is None:
-                out.append(c)
+        # ---- 步骤 1：version_id 优先，且不允许回退 ----
+        if cdb is not None and str(cdb).strip() != "":
+            if str(cdb) not in vid_candidates:
+                reasons.append({
+                    "component_id": c["component_id"],
+                    "reason": "version_id_mismatch",
+                    "component_version_id": cdb,
+                    "version_candidates": sorted(vid_candidates),
+                })
+                continue
+            # version_id 匹配，仍需做日期双端校验（步骤 2）
+        else:
+            # ---- 步骤 2：无 version_id，按区间归属 ----
+            if vf is None:
+                if cf is not None:
+                    reasons.append({
+                        "component_id": c["component_id"],
+                        "reason": "version_start_unknown_but_component_dated",
+                        "component_from": cf,
+                    })
+                    continue
+            else:
+                if cf != vf:
+                    reasons.append({
+                        "component_id": c["component_id"],
+                        "reason": "date_boundary_mismatch",
+                        "component_from": cf,
+                        "version_from": vf,
+                    })
+                    continue
+
+        # ---- 步骤 3：权重区间双端校验 ----
+        bad = _check_range_against_version(cf, ct, vf, vt)
+        if bad:
+            reasons.append({
+                "component_id": c["component_id"],
+                "reason": bad,
+                "component_from": cf, "component_to": ct,
+                "version_from": vf, "version_to": vt,
+            })
             continue
 
-        if cf != vf:
-            continue
-        # 起止双端核验
-        if ct and ct < vf:
-            continue
-        if vt and cf > vt:
-            continue
-        out.append(c)
+        rec = dict(c)
+        rec["binding"] = ("version_id" if (cdb is not None
+                                           and str(cdb).strip() != "")
+                          else "date_inferred")
+        out.append(rec)
+
+    if diagnostics is not None:
+        diagnostics["excluded"] = reasons
+        diagnostics["selected"] = [c["component_id"] for c in out]
+        diagnostics["binding_modes"] = sorted(
+            {c.get("binding") for c in out})
     return out
+
+
+def _parse_day(value) -> str | None:
+    """校验并规范化日日期字符串。非法日期返回 None。"""
+    if value is None or str(value).strip() == "":
+        return None
+    txt = str(value).strip()
+    try:
+        return date.fromisoformat(txt).isoformat()
+    except ValueError:
+        return None
+
+
+def _check_range_against_version(cf, ct, vf, vt) -> str | None:
+    """权重区间 vs 版本区间的双端校验。
+
+    返回 ``None`` 表示通过，否则返回排除原因码。
+    """
+    # 日期合法性：任一非空但无法解析 -> 拒绝（不允许字符串比较绕过）
+    if cf is not None and _parse_day(cf) is None:
+        return "invalid_component_from"
+    if ct is not None and _parse_day(ct) is None:
+        return "invalid_component_to"
+    if vf is not None and _parse_day(vf) is None:
+        return "invalid_version_from"
+    if vt is not None and _parse_day(vt) is None:
+        return "invalid_version_to"
+
+    cfs = _parse_day(cf)
+    cts = _parse_day(ct)
+    vfs = _parse_day(vf)
+    vts = _parse_day(vt)
+
+    # 权重起始日必须与版本起始日一致（无 version_id 时已在步骤2保证；
+    # 有 version_id 时同样要求不早于版本起始）
+    if cfs and vfs and cfs < vfs:
+        return "weight_starts_before_version"
+    if cfs and vts and cfs > vts:
+        return "weight_starts_after_version_end"
+
+    # 权重结束日不得早于版本起始日
+    if cts and vfs and cts < vfs:
+        return "weight_ends_before_version_start"
+
+    # 版本结束日已知时，权重结束日不得超出版本结束日
+    if vts and cts and cts > vts:
+        return "weight_ends_after_version_end"
+
+    # 版本结束日已知但权重结束日未知 -> 无法确认完整覆盖
+    if vts and cts is None:
+        return "weight_end_unknown_version_end_known"
+
+    # 版本结束日未知时不补齐，直接通过（保持双方都未知）
+    return None
 
 
 def build_component_series(conn: sqlite3.Connection, fund_code: str, *,

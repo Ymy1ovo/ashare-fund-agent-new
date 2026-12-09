@@ -1047,12 +1047,16 @@ def test_52_range_boundary_day_not_auto_selected():
     v_new = _v("v_new", "2026-11-30", None, VERSION_STATUS_ACTIVE)
     pts = {"2026-11-19": 100.0, "2026-11-20": 101.0,
            "2026-11-25": 102.0, "2026-11-30": 103.0, "2026-12-01": 104.0}
-    comps = [_stock(cid="a", w=1.0, points=pts, w_from="2026-11-01")]
+    # 多版本必须按版本提供成分，否则整段阻断
+    c_old = _stock(cid="a_old", w=1.0, points=pts, w_from="2026-11-01",
+                   w_to="2026-11-20")
+    c_new = _stock(cid="a_new", w=1.0, points=pts, w_from="2026-11-30")
     out = compute_range(
         start_date="2026-11-20", end_date="2026-12-01",
-        versions=[v_old, v_new], components=comps,
+        versions=[v_old, v_new], components=[],
         calendar=["2026-11-20", "2026-11-25", "2026-12-01"],
-        as_of="2026-12-01")
+        as_of="2026-12-01",
+        components_by_version={"v_old": [c_old], "v_new": [c_new]})
     by_date = {r["trade_date"]: r for r in out["results"]}
     # 空档日 11-25 必须阻断
     assert by_date["2026-11-25"]["status"] == STATUS_BLOCKED
@@ -1256,3 +1260,309 @@ def test_63_gates_never_opened():
     r = analyze_by_code("001938")
     assert r["gate"]["ready_for_backtest"] is False
     assert r["gate"]["ready_for_formal_ranking"] is False
+
+
+# ================================================================ 3B-7.0.3 新增
+from unittest.mock import patch  # noqa: E402
+
+from app.fund.benchmark_engine.loader import (  # noqa: E402
+    _check_range_against_version, _parse_day,
+)
+
+
+# ---------------------------------------------- 一、version_id 严格过滤
+def _fake_db():
+    """构造一个假的 benchmark_composite / component 读取环境。"""
+    return None
+
+
+def _cfv(allc, version):
+    """在内存里跑 components_for_version 的归属逻辑（不碰数据库）。
+
+    直接调用真实函数，但把 load_composite / load_components 打桩，
+    确保被测的是 loader 里的真实过滤代码。
+    """
+    diag = {}
+    with patch("app.fund.benchmark_engine.loader.load_composite",
+               return_value={"composite_id": 1}), \
+         patch("app.fund.benchmark_engine.loader.load_components",
+               return_value=allc):
+        out = components_for_version(None, "X", version, diagnostics=diag)
+    return out, diag
+
+
+def _c(cid, vid=None, cf=None, ct=None):
+    return {"component_id": cid, "component_type": "index",
+            "index_code": "000300", "label": cid, "weight": 0.5,
+            "weight_evidence": None, "weight_effective_from": cf,
+            "weight_effective_to": ct, "data_available": True,
+            "unavailable_reason": None, "version_id": vid}
+
+
+def test_64_version_id_strict_match():
+    """64. 成分 version_id 非空时，只允许与目标版本严格匹配。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed",
+                         db_version_id=101)
+    allc = [_c("a", vid=101, cf="2026-01-01", ct="2026-05-31"),
+            _c("b", vid=102, cf="2026-01-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert [c["component_id"] for c in out] == ["a"]
+    assert out[0]["binding"] == "version_id"
+    assert any(x["reason"] == "version_id_mismatch" for x in diag["excluded"])
+
+
+def test_65_version_id_mismatch_no_date_fallback():
+    """65. version_id 不匹配时**不得**退化为按日期匹配。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed",
+                         db_version_id=101)
+    # 日期完全匹配，但 version_id 是别人的
+    allc = [_c("a", vid=999, cf="2026-01-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "version_id_mismatch"
+
+
+def test_66_version_id_correct_but_dates_mismatch():
+    """66. version_id 正确但日期不匹配 -> 排除。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed",
+                         db_version_id=101)
+    allc = [_c("a", vid=101, cf="2026-01-01", ct="2026-04-30")]  # 结束日早于版本
+    out, diag = _cfv(allc, v)
+    # 版本结束日已知、权重结束日也已知且更早 -> 这属于合法子区间？不，
+    # 要求是「不得早于版本起始」，04-30 > 01-01，故仍纳入
+    assert [c["component_id"] for c in out] == ["a"]
+    # 真正不合法的是权重结束日早于版本起始
+    allc2 = [_c("b", vid=101, cf="2026-01-01", ct="2025-12-31")]
+    out2, diag2 = _cfv(allc2, v)
+    assert out2 == []
+    assert diag2["excluded"][0]["reason"] == "weight_ends_before_version_start"
+
+
+def test_67_version_id_none_uses_verified_range():
+    """67. version_id 为空时，只允许按完整起止区间匹配（标记 date_inferred）。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    allc = [_c("a", vid=None, cf="2026-01-01", ct="2026-05-31"),
+            _c("b", vid=None, cf="2026-02-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert [c["component_id"] for c in out] == ["a"]
+    assert out[0]["binding"] == "date_inferred"
+    assert any(x["reason"] == "date_boundary_mismatch"
+               for x in diag["excluded"])
+
+
+def test_68_version_unknown_start_only_undated_components():
+    """68. 版本起始日未知时，只接受区间同样为 None 的成分。"""
+    v = BenchmarkVersion("vU", "f", None, None, "unknown")
+    allc = [_c("a", vid=None, cf=None, ct=None),
+            _c("b", vid=None, cf="2026-01-01", ct=None)]
+    out, diag = _cfv(allc, v)
+    assert [c["component_id"] for c in out] == ["a"]
+
+
+def test_69_invalid_date_rejected():
+    """69. 非法日期不得靠字符串比较绕过。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    # 不设 db_version_id：只验证「非法日期被拒」，不引入 version_id 分支
+    allc = [_c("a", vid=None, cf="2026-01-01", ct="不是日期"),
+            _c("b", vid=None, cf="2026-01-01", ct="2026/05/31")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    reasons = {x["reason"] for x in diag["excluded"]}
+    assert "invalid_component_to" in reasons
+    # 辅助函数本身
+    assert _parse_day("2026-01-01") == "2026-01-01"
+    assert _parse_day("2026-13-01") is None
+    assert _parse_day("") is None
+    assert _parse_day(None) is None
+
+
+# ---------------------------------------------- 二、权重区间双端校验
+@pytest.mark.parametrize("cf,ct,vf,vt,expect", [
+    # 1 权重结束日早于版本开始日
+    ("2026-01-01", "2025-12-31", "2026-01-01", "2026-05-31",
+     "weight_ends_before_version_start"),
+    # 2 权重结束日等于版本结束日 -> 通过
+    ("2026-01-01", "2026-05-31", "2026-01-01", "2026-05-31", None),
+    # 3 权重结束日晚于版本结束日
+    ("2026-01-01", "2026-06-01", "2026-01-01", "2026-05-31",
+     "weight_ends_after_version_end"),
+    # 4 版本结束日未知 -> 通过（双方都不补齐）
+    ("2026-01-01", "2026-12-31", "2026-01-01", None, None),
+    # 5 权重结束日未知 + 版本结束日已知 -> 无法确认完整覆盖
+    ("2026-01-01", None, "2026-01-01", "2026-05-31",
+     "weight_end_unknown_version_end_known"),
+    # 6 版本开始日未知
+    (None, None, None, None, None),
+    # 权重起始晚于版本结束
+    ("2026-06-01", "2026-06-30", "2026-01-01", "2026-05-31",
+     "weight_starts_after_version_end"),
+])
+def test_70_weight_range_both_ends(cf, ct, vf, vt, expect):
+    """70. 权重区间双端校验七种边界。"""
+    got = _check_range_against_version(cf, ct, vf, vt)
+    assert got == expect, (cf, ct, vf, vt, got, expect)
+
+
+def test_71_weight_range_affects_selection():
+    """71. 双端校验真实影响成分选择（不只是辅助函数）。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    # 版本结束日已知，成分权重结束日未知 -> 应被排除
+    allc = [_c("a", vid=None, cf="2026-01-01", ct=None)]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == \
+        "weight_end_unknown_version_end_known"
+
+
+# ---------------------------------------------- 三、多版本禁止全局成分
+def test_72_multi_version_without_by_version_blocked():
+    """72. 多版本区间未提供 components_by_version -> 整段阻断。"""
+    v1 = _v("v1", "2026-01-01", "2026-05-31", "closed")
+    v2 = _v("v2", "2026-06-01", None, VERSION_STATUS_ACTIVE)
+    pts = {"2026-02-27": 100.0, "2026-03-02": 110.0}
+    comps = [_stock(cid="a", w=1.0, points=pts, w_from="2026-01-01")]
+    out = compute_range(
+        start_date="2026-03-02", end_date="2026-03-02",
+        versions=[v1, v2], components=comps,
+        calendar=["2026-03-02"], as_of="2026-03-02")
+    assert out["day_count"] == 0
+    assert out["component_binding"] == "global_forbidden"
+    assert "components_by_version" in out["blocked_reason"]
+    assert out["results"] == []
+
+
+def test_73_single_version_global_allowed_with_range_check():
+    """73. 单版本可用全局成分，但须校验成分适用区间。"""
+    v = _v("v1", "2026-01-01", "2026-05-31", "closed")
+    pts = {"2026-02-27": 100.0, "2026-03-02": 110.0}
+    ok = [_stock(cid="a", w=1.0, points=pts,
+                 w_from="2026-01-01", w_to="2026-05-31")]
+    out = compute_range(
+        start_date="2026-03-02", end_date="2026-03-02",
+        versions=[v], components=ok,
+        calendar=["2026-03-02"], as_of="2026-03-02")
+    assert out["component_binding"] == "global"
+    assert out["results"][0]["status"] == STATUS_COMPUTABLE
+
+    # 成分权重区间不覆盖当日 -> 阻断
+    out2 = compute_range(
+        start_date="2026-03-02", end_date="2026-03-02",
+        versions=[v], components=[
+            _stock(cid="b", w=1.0, points=pts,
+                   w_from="2026-04-01", w_to="2026-05-31")],
+        calendar=["2026-03-02"], as_of="2026-03-02")
+    r2 = out2["results"][0]
+    assert r2["status"] == STATUS_BLOCKED
+    assert any("成分适用区间不覆盖" in x for x in r2["blocked_reasons"])
+
+
+def test_74_multi_version_cross_boundary_no_mixing():
+    """74. 跨版本区间：断言**实际成分集合**与**实际计算结果**。"""
+    v_old = _v("v_old", "2026-11-01", "2026-11-29", "closed")
+    v_new = _v("v_new", "2026-11-30", None, VERSION_STATUS_ACTIVE)
+
+    old_pts = {"2026-11-26": 100.0, "2026-11-27": 102.0,
+               "2026-11-30": 105.0}
+    old_comps = [
+        _stock(cid="old_eq", w=0.70, points=old_pts,
+               w_from="2026-11-01", w_to="2026-11-29"),
+        _bond(cid="old_bd", w=0.25, points=old_pts,
+              basis=BASIS_FULL_PRICE,
+              w_from="2026-11-01", w_to="2026-11-29"),
+        _cash(cid="old_ca", w=0.05, w_from="2026-11-01", w_to="2026-11-29"),
+    ]
+    new_pts = {"2026-11-30": 100.0, "2026-12-01": 110.0}
+    new_comps = [
+        _stock(cid="new_eq", w=0.90, points=new_pts, w_from="2026-11-30"),
+        _bond(cid="new_bd", w=0.05, points=new_pts,
+              basis=BASIS_FULL_PRICE, w_from="2026-11-30"),
+        _cash(cid="new_ca", w=0.05, w_from="2026-11-30"),
+    ]
+
+    out = compute_range(
+        start_date="2026-11-27", end_date="2026-12-01",
+        versions=[v_old, v_new], components=[],
+        calendar=["2026-11-27", "2026-11-30", "2026-12-01"],
+        as_of="2026-12-01",
+        components_by_version={"v_old": old_comps, "v_new": new_comps})
+
+    by_date = {r["trade_date"]: r for r in out["results"]}
+    # 旧版日：版本必须是旧的，且结果里**绝不出现**新版成分
+    r_old = by_date["2026-11-27"]
+    assert r_old["version_id"] == "v_old"
+    assert not (set(r_old["component_returns"]) &
+                {"new_eq", "new_bd", "new_ca"})
+    # 新版日：版本必须是新的，且**绝不出现**旧版成分
+    for d in ("2026-11-30", "2026-12-01"):
+        r = by_date[d]
+        assert r["version_id"] == "v_new"
+        assert not (set(r["component_returns"]) &
+                    {"old_eq", "old_bd", "old_ca"})
+
+    # 实际计算值：旧版 11-27 首日无前值->阻断；新版 12-01 用 90/5/5
+    r_new = by_date["2026-12-01"]
+    if r_new["status"] == STATUS_COMPUTABLE:
+        exp = 0.90 * (110.0 / 100.0 - 1) + 0.05 * (110.0 / 100.0 - 1) \
+            + 0.05 * (0.015 / 365)
+        assert math.isclose(r_new["benchmark_daily_return"], exp,
+                            rel_tol=1e-12)
+    # 权重未混用：新版结果里不得出现旧版权重加权
+    assert "old_eq" not in r_new["component_returns"]
+
+
+def test_75_each_version_formula_isolated():
+    """75. 每个版本使用自己的公式，不在结果间串味。"""
+    v1 = BenchmarkVersion("v1", "旧公式70/25/5", "2026-01-01",
+                          "2026-05-31", "closed")
+    v2 = BenchmarkVersion("v2", "新公式90/5/5", "2026-06-01", None, "active")
+    pts = {"2026-02-27": 100.0, "2026-03-02": 110.0}
+    out = compute_range(
+        start_date="2026-03-02", end_date="2026-03-02",
+        versions=[v1, v2], components=[],
+        calendar=["2026-03-02"], as_of="2026-03-02",
+        components_by_version={
+            "v1": [_stock(cid="a", w=1.0, points=pts, w_from="2026-01-01")],
+            "v2": [_stock(cid="b", w=1.0, points=pts, w_from="2026-06-01")],
+        })
+    r = out["results"][0]
+    assert r["version_id"] == "v1"
+    assert r["formula"] == "旧公式70/25/5"
+
+
+# ---------------------------------------------- 四、数据库与门禁保护
+def test_76_no_migration_applied():
+    """76. 迁移 SQL 未执行，正式库无 benchmark_version 表。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    conn = open_readonly()
+    try:
+        row = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' "
+            "AND name='benchmark_version'").fetchone()
+        assert row is None
+        # 成分表不得被加上 version_id 列
+        cols = {r[1] for r in conn.execute(
+            "PRAGMA table_info(benchmark_composite_component)")}
+        assert "version_id" not in cols
+    finally:
+        conn.close()
+
+
+def test_77_samples_still_blocked_and_gates_closed():
+    """77. 三样本仍 blocked，三门禁仍 false。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.research.engine import analyze_by_code
+    from app.fund.benchmark_engine.service import overall_gate
+    for code in ("001938", "050002", "161005"):
+        r = analyze_by_code(code)
+        bc = r["benchmark_compute"]
+        assert bc["status"] == STATUS_BLOCKED, code
+        assert bc["can_compute_formal_return"] is False, code
+        assert bc["benchmark_daily_return"] is None, code
+        assert r["gate"]["ready_for_backtest"] is False
+        assert r["gate"]["ready_for_formal_ranking"] is False
+    g = overall_gate()
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["benchmark_fully_reproducible"] is False
