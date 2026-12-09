@@ -43,13 +43,28 @@ INJECTIONS = [
      PLAN),
     ('050002 证据等级 L1 改为 L2',
      '     "evidence_level": "L1",\n'
+     '     "effective_from": null,\n'
+     '     "effective_to": null,\n'
+     '     "version_status": "current",\n'
+     '     "weight_sum": 1.0,\n'
+     '     "weights_verified": true,\n'
      '     "cash_rate_definition_status": "unknown",',
      '     "evidence_level": "L2",\n'
+     '     "effective_from": null,\n'
+     '     "effective_to": null,\n'
+     '     "version_status": "current",\n'
+     '     "weight_sum": 1.0,\n'
+     '     "weights_verified": true,\n'
      '     "cash_rate_definition_status": "unknown",',
      FACTS),
     ('同业存款计息规则 unknown 改为已知',
      '"cash_rate_accrual_rule_status": "unknown"',
      '"cash_rate_accrual_rule_status": "known"',
+     FACTS),
+    ('050002 专用字段注入 519066',
+     '     "version_id": "519066_cv01",',
+     '     "version_id": "519066_cv01",\n'
+     '     "cash_rate_definition_status": "unknown",',
      FACTS),
 ]
 
@@ -160,7 +175,7 @@ def main():
             'kind': 'negative_test',
             'injections': records,
             'injection_count': len(records),
-            'all_detected': (len(records) == 7
+            'all_detected': (len(records) == 8
                              and all(x['detected'] for x in records)),
             'all_restored': both_restored and all(x['restored']
                                                   for x in records),

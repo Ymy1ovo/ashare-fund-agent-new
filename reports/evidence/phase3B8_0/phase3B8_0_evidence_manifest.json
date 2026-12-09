@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.0.1.1.4",
- "generated_at": "2026-12-09T16:04:58.037915",
- "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
+ "generated_at": "2026-12-09T16:29:47.708514",
+ "input_head": "338b78ffb3289924445bba8199028dd9411b6731",
  "generation_id": "3B-8.0.1.1.4",
  "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/negative_test.py\n M scripts/audit_8_0/official_evidence.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/",
  "worktree_summary": {
@@ -13,10 +13,10 @@
   "note": "工作区是否干净以 is_clean 为准；本次提交前会存在 tracked_modified，提交后应为 0。既有未跟踪证据目录不擅自删除。"
  },
  "worktree_snapshot_timing": {
-  "snapshot_taken_at": "2026-12-09T16:05:17.041922",
+  "snapshot_taken_at": "2026-12-09T16:30:12.402508",
   "snapshot_stage": "阶段11（manifest 定稿）",
   "cleanup_stage": "阶段9（manifest 定稿之前）",
-  "cleanup_time": "2026-12-09T16:05:16.294024",
+  "cleanup_time": "2026-12-09T16:30:11.809740",
   "relationship": "cleanup_before_snapshot",
   "relationship_cn": "五个临时文件在阶段9 统一清理完成，本快照采集于清理之后，反映的是清理后的真实工作区状态。",
   "temp_files_remaining_at_snapshot": [],
@@ -80,8 +80,8 @@
   "still_present": [],
   "all_cleared": true,
   "cleanup_completed": true,
-  "cleanup_time": "2026-12-09T16:05:16.294024",
-  "final_verified_at": "2026-12-09T16:05:16.296020",
+  "cleanup_time": "2026-12-09T16:30:11.809740",
+  "final_verified_at": "2026-12-09T16:30:11.811734",
   "source": "pipeline.py 阶段9 真实执行 + manifest 生成时的文件存在性复核"
  },
  "database": {
@@ -107,35 +107,35 @@
  "report_metadata": [
   {
    "file": "phase3B8_0_index_data_audit.md",
-   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
+   "input_head": "338b78ffb3289924445bba8199028dd9411b6731",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_master_audit.md",
-   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
+   "input_head": "338b78ffb3289924445bba8199028dd9411b6731",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_remediation_plan.md",
-   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
+   "input_head": "338b78ffb3289924445bba8199028dd9411b6731",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_timeline_audit.md",
-   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
+   "input_head": "338b78ffb3289924445bba8199028dd9411b6731",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_weight_evidence_audit.md",
-   "input_head": "2f29d57360e9c70eca44ce79db1c37470af331b8",
+   "input_head": "338b78ffb3289924445bba8199028dd9411b6731",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
@@ -144,40 +144,40 @@
  "this_round_reports": [
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md",
-   "sha256": "8a29c09310632640a8c1b3940fc069a48a6488904e72b635cbf338d3e3d9dc60",
+   "sha256": "e97673954833239f8de64010773aecdcd448a0c9e57bf22673dcd114f4f75472",
    "bytes": 11688
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_master_audit.md",
-   "sha256": "7b4d5b80c1472b46b1d1e71f5a4408ec97c519a5a9856ba4182cc0c331a9accf",
+   "sha256": "fee3ec1b7511700a84652bf99d696f3cc063022c0f3c362385e45286a8c25f37",
    "bytes": 20414
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md",
-   "sha256": "8999c44da86925897cb87b1f72aa22d5d0aeaaebcdaf061bb93094bb8e2a4664",
+   "sha256": "308ea6c9cb8a070d72942c12aed92d998e4174dbfbdb119bd98679c64b575da9",
    "bytes": 12790
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md",
-   "sha256": "d8ff350ab985901faa9965db1478457ba3935051be0fbe026e6cbaa74495e785",
+   "sha256": "3db1d7c7617e0ad5fd9d033201a3e3908afc9c971d39841bebe232ff128bf495",
    "bytes": 12990
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md",
-   "sha256": "4fad7192e06c87c53fc459fb88f7f9d2bd8177d57284b904df9e8aaa20bdd1d3",
+   "sha256": "f2f42945a0d98eb6ac8a0bae6b834937a9ff7be22a0ef44700b743463087698b",
    "bytes": 13765
   }
  ],
  "fact_data_file": {
   "file": "reports/evidence/phase3B8_0/_audit_facts.json",
-  "sha256": "f555667c4b6a3c5eb3c162673d6780a20427323f713c15deb364e239d302d0c3"
+  "sha256": "6743b70250c8e39685bd734263663589b441d4be8db32f6052c8c2c319b131d1"
  },
  "audit_verification_log": {
   "file": "reports/evidence/phase3B8_0/audit_verification_log.txt",
-  "sha256": "9fe612963eb5590e9f91bd3ba1b4e02bf677082f0d0fcfc954277741eb1a2ec2",
+  "sha256": "9feeb7e5736aae49c33cec998a0cda3412916e928976bd743cee8ee6a740df49",
   "kind": "content_verification",
-  "checks_total": 180,
-  "checks_passed": 180,
+  "checks_total": 205,
+  "checks_passed": 205,
   "checks_failed": 0,
   "exit_code": 0,
   "generation_id": "3B-8.0.1.1.4",
@@ -239,13 +239,21 @@
     "target_file": "_audit_facts.json",
     "detected": true,
     "exit_code": 1,
+    "failed_checks": 2,
+    "restored": true
+   },
+   {
+    "name": "050002 专用字段注入 519066",
+    "target_file": "_audit_facts.json",
+    "detected": true,
+    "exit_code": 1,
     "failed_checks": 1,
     "restored": true
    }
   ],
-  "injection_count": 7,
+  "injection_count": 8,
   "all_detected": true,
-  "expected_injection_count": 7,
+  "expected_injection_count": 8,
   "all_restored": true,
   "baseline_after_restore_passed": true,
   "note": "注入逐项执行；all_detected 由全部实际结果计算，非手工填写。"

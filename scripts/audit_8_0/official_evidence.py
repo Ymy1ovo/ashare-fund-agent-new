@@ -204,15 +204,6 @@ def load_versions_420():
             'components': v.get('components') or [],
             'documents': docs,
             'evidence_level': v.get('evidence_level'),
-            'cash_rate_definition_status': 'unknown',
-            'cash_rate_definition_note': (
-                '官方招募说明书原文仅写「5% 的银行同业存款利率」，'
-                '未给出该利率的具体定义（适用银行范围、存款期限、'
-                '是否税后），故保持 unknown。'),
-            'cash_rate_accrual_rule_status': 'unknown',
-            'cash_rate_accrual_rule_note': (
-                '官方原文未给出计息规则（计息基数、计息方式、'
-                '付息频率、是否按实际天数折算），故保持 unknown。'),
             'effective_from': v.get('effective_date_from'),
             'effective_to': v.get('effective_date_to'),
             'version_status': v.get('version_status'),
@@ -220,6 +211,18 @@ def load_versions_420():
             'weight_sum': v.get('asset_weight_sum'),
             'weights_verified': True,
         }
+        # 050002 专用：同业存款的定义与计息规则结构化状态。
+        # 仅对该基金注入，避免污染 519066 等其他基金的审计事实。
+        if code == '050002':
+            rec['cash_rate_definition_status'] = 'unknown'
+            rec['cash_rate_definition_note'] = (
+                '官方招募说明书原文仅写「5% 的银行同业存款利率」，'
+                '未给出该利率的具体定义（适用银行范围、存款期限、'
+                '是否税后），故保持 unknown。')
+            rec['cash_rate_accrual_rule_status'] = 'unknown'
+            rec['cash_rate_accrual_rule_note'] = (
+                '官方原文未给出计息规则（计息基数、计息方式、'
+                '付息频率、是否按实际天数折算），故保持 unknown。')
         out.setdefault(code, []).append(rec)
     return out
 

@@ -533,6 +533,89 @@ if _T5:
 chk('重分类与覆盖率结论未变',
     S['semantic_kind_counts'].get('index') == 17
     and S['semantic_kind_counts'].get('bond_index') == 6)
+# ================================================================ 十八、050002 专用字段隔离
+print()
+print('=== 18. 050002 专用利率字段不得污染 519066 ===')
+_R6 = F['official_evidence_registry'].get('519066')
+_050002_ONLY = ('cash_rate_definition_status', 'cash_rate_definition_note',
+                'cash_rate_accrual_rule_status',
+                'cash_rate_accrual_rule_note')
+
+_R5b = F['official_evidence_registry'].get('050002')
+chk('050002 存在 1 个版本', len(_R5b['versions']) == 1 if _R5b else False)
+if _R5b:
+    _v5b = _R5b['versions'][0]
+    chk('050002 cash_rate_definition_status=unknown',
+        _v5b.get('cash_rate_definition_status') == 'unknown',
+        str(_v5b.get('cash_rate_definition_status')))
+    chk('050002 cash_rate_accrual_rule_status=unknown',
+        _v5b.get('cash_rate_accrual_rule_status') == 'unknown',
+        str(_v5b.get('cash_rate_accrual_rule_status')))
+    chk('050002 定义说明含「同业存款」',
+        '同业存款' in (_v5b.get('cash_rate_definition_note') or ''))
+    chk('050002 定义说明含「未给出」',
+        '未给出' in (_v5b.get('cash_rate_definition_note') or ''))
+    chk('050002 计息说明含「未给出」',
+        '未给出' in (_v5b.get('cash_rate_accrual_rule_note') or ''))
+    chk('050002 计息说明覆盖计息基数与方式',
+        '计息基数' in (_v5b.get('cash_rate_accrual_rule_note') or '')
+        and '计息方式' in (_v5b.get('cash_rate_accrual_rule_note') or ''))
+
+chk('519066 已登记', _R6 is not None)
+if _R6:
+    chk('519066 有 2 个版本', len(_R6['versions']) == 2,
+        str(len(_R6['versions'])))
+    for _v in _R6['versions']:
+        _tag = _v.get('version_status')
+        _leaked = [k for k in _050002_ONLY if k in _v]
+        chk('519066 %s 版不含 050002 专用字段' % _tag,
+            not _leaked, str(_leaked))
+    _cur6 = [v for v in _R6['versions']
+             if v.get('version_status') == 'current']
+    _his6 = [v for v in _R6['versions']
+             if v.get('version_status') == 'historical']
+    chk('519066 现行版唯一', len(_cur6) == 1, str(len(_cur6)))
+    if _cur6:
+        _f6 = (_cur6[0].get('formula') or '').replace(' ', '')
+        chk('519066 现行版公式含 中证800*70%',
+            '中证800' in _f6 and '70%' in _f6, _f6[:50])
+        chk('519066 现行版公式含 上证国债*25%',
+            '上证国债' in _f6 and '25%' in _f6)
+        chk('519066 现行版公式含 活期存款基准利率*5%',
+            '活期存款基准利率' in _f6 and '5%' in _f6)
+        chk('519066 现行版为活期存款而非同业存款',
+            '活期存款' in _f6 and '同业存款' not in _f6,
+            _f6[:50])
+        chk('519066 现行版成分数为 3',
+            len(_cur6[0].get('components') or []) == 3,
+            str(len(_cur6[0].get('components') or [])))
+        chk('519066 现行版生效日 2026-07-27',
+            _cur6[0].get('effective_from') == '2026-07-27',
+            str(_cur6[0].get('effective_from')))
+    chk('519066 历史版唯一', len(_his6) == 1, str(len(_his6)))
+    if _his6:
+        _f6h = (_his6[0].get('formula') or '').replace(' ', '')
+        chk('519066 历史版公式含 沪深300*60%',
+            '沪深300' in _f6h and '60%' in _f6h, _f6h[:50])
+        chk('519066 历史版公式含 上证国债*40%',
+            '上证国债' in _f6h and '40%' in _f6h)
+        chk('519066 历史版成分数为 2',
+            len(_his6[0].get('components') or []) == 2,
+            str(len(_his6[0].get('components') or [])))
+        chk('519066 历史版生效日仍 unknown',
+            _his6[0].get('effective_from') is None,
+            str(_his6[0].get('effective_from')))
+    # 519066 证据等级未变
+    chk('519066 两版本证据等级仍为 L1',
+        all(v.get('evidence_level') == 'L1' for v in _R6['versions']),
+        str([v.get('evidence_level') for v in _R6['versions']]))
+    # 519066 成分收益口径仍 unknown（未被擅自补全）
+    chk('519066 成分 return_type 仍全为 unknown',
+        all((c.get('return_type') or 'unknown') == 'unknown'
+            for v in _R6['versions']
+            for c in (v.get('components') or [])))
+
+
 
 
 print()
