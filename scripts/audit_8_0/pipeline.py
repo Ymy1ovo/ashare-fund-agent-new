@@ -82,6 +82,27 @@ def main():
         if f.exists():
             f.unlink()
             print('    已清除旧文件: %s' % stale)
+    # 写占位 manifest：确保 verify_stats 的 manifest 相关检查恒被执行，
+    # 使内容验证项数与报告状态无关（阶段6 会定稿覆盖）。
+    (OUT / 'phase3B8_0_evidence_manifest.json').write_text(
+        json.dumps({
+            'phase': g['generation_id'],
+            'generation_id': g['generation_id'],
+            'generated_at': g['generated_at'],
+            'input_head': g['input_head'],
+            'report_batch': g['generation_id'],
+            'audit_verification_log': {},
+            'negative_test': {},
+            'delivery_verification': {},
+            'coverage_metrics': {},
+            'coverage_semantics': {},
+            'official_fund_evidence': {'funds': []},
+            'report_metadata': [],
+            'this_round_reports': [],
+            'worktree_porcelain': '',
+        }, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8', newline='\n')
+    print('    已写占位 manifest（保证检查项数恒定）')
     for label, script in [
         ('facts', 'audit_data.py'),
         ('master', 'gen_master.py'),

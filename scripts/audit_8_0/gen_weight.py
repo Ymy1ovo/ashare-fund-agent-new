@@ -111,7 +111,7 @@ for code, reg in REG.items():
             rt = c.get('return_type') or 'unknown'
             A('| %s | %s | %s | `%s` |' % (nm, wt, cd, rt))
         A('')
-        A('证据文件：')
+        A('证据文件（共 %d 份）：' % len(v.get('documents') or []))
         A('')
         A('| 文件 | 页码 | 披露日 | SHA256 一致 | 引用原文 |')
         A('| --- | --- | --- | --- | --- |')

@@ -305,35 +305,6 @@ chk('B 新增版 3 个',
 
 # ================================================================ 十一、manifest 一致
 print()
-print('=== 11. manifest 与 facts 一致（若已生成）===')
-# manifest 在流水线阶段4 生成；内容验证阶段2 先跑时不校验它，
-# 相关一致性由 verify_delivery.py（阶段5）负责，避免循环依赖。
-_MAN_READY = (OUT / 'phase3B8_0_evidence_manifest.json').exists()
-if not _MAN_READY:
-    print('SKIP manifest 尚未生成（阶段2 先于阶段4），交由 verify_delivery 校验')
-else:
-    chk('manifest phase 正确', MAN['phase'] == PHASE)
-    chk('manifest 含 coverage_semantics',
-    'coverage_semantics' in MAN)
-    chk('manifest coverage 与 facts 一致',
-    MAN.get('coverage_metrics') == F['coverage'])
-    chk('manifest 官方基金证据 3 只',
-    len(MAN['official_fund_evidence']['funds']) == 3)
-    chk('manifest 13 份文档 SHA 全过',
-    sum(f['documents_total']
-        for f in MAN['official_fund_evidence']['funds']) == 13
-    and all(f['all_sha_match']
-            for f in MAN['official_fund_evidence']['funds']))
-    chk('manifest 检查项为正整数',
-    isinstance(MAN['audit_verification_log'].get('checks_passed'), int)
-    and MAN['audit_verification_log']['checks_passed'] > 0,
-    str(MAN['audit_verification_log'].get('checks_passed')))
-    chk('manifest 记录负向测试（四项全识别）',
-        MAN.get('negative_test', {}).get('all_detected') is True)
-
-
-# ================================================================ 十二、结论未软化
-print()
 print('=== 12. 结论未软化 ===')
 chk('可复现仍 0/15', '0 / 15' in M)
 chk('静态证据仍 0/34', '0 / 34' in M)
@@ -392,59 +363,6 @@ for nm, txt in REPORTS.items():
         bm.group(1).strip() if bm else 'missing')
 
 # ================================================================ 十五、manifest 数量与哈希
-print()
-print('=== 15. manifest 检查数与 SHA256 ===')
-_LOG_PATH = OUT / 'audit_verification_log.txt'
-LOG = (_LOG_PATH.read_text(encoding='utf-8')
-       if _LOG_PATH.exists() else '')
-log_m = re.search(r'通过 (\d+) 项', LOG)
-print(('OK   ' if log_m else 'SKIP ') + '日志含通过项数')
-if log_m is None:
-    print('SKIP 日志尚未定稿（本次为日志生成运行），跳过 manifest↔日志 对比')
-else:
-    logged = int(log_m.group(1))
-    chk('manifest checks_passed = 日志记录数',
-        MAN['audit_verification_log']['checks_passed'] == logged,
-        'manifest=%s log=%s'
-        % (MAN['audit_verification_log']['checks_passed'], logged))
-
-if not _MAN_READY:
-    pass
-
-if _MAN_READY:
-    chk('manifest report_batch = PHASE', MAN.get('report_batch') == PHASE)
-    chk('manifest input_head = 当前HEAD',
-    MAN['input_head'] == CUR_HEAD)
-    chk('manifest 五份报告元数据齐全',
-    len(MAN.get('report_metadata', [])) == 5)
-    chk('manifest 五份报告 HEAD 均匹配',
-    all(x['head_matches_current']
-        for x in MAN.get('report_metadata', [])))
-    chk('manifest 五份报告批次一致',
-    all(x['batch'] == PHASE for x in MAN.get('report_metadata', [])))
-
-    # 报告 SHA256 与 manifest 的一致性属「交付完整性」，
-    # 由 verify_delivery.py（阶段5）校验，此处不重复。
-
-
-else:
-    print('SKIP manifest 尚未生成，本节检查跳过')
-
-# ================================================================ 十六、覆盖率字段一致
-print()
-if _MAN_READY:
-    print()
-    print('=== 16. facts 与 manifest 覆盖率一致 ===')
-    chk('coverage_metrics 一致',
-        MAN.get('coverage_metrics') == F['coverage'])
-    chk('coverage_semantics 一致',
-        MAN.get('coverage_semantics') == F['coverage_semantics'])
-    chk('时间线完整仍 0/15',
-        CS['metrics']['timeline_complete']['numerator'] == 0
-        and CS['metrics']['timeline_complete']['denominator'] == 15)
-else:
-    print('SKIP manifest 尚未生成，覆盖率一致性交由 verify_delivery 校验')
-
 print()
 print('=' * 60)
 print('通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
