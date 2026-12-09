@@ -1,8 +1,9 @@
-=== 3B-8.0.1.1.2 审计一致性验证日志 ===
-生成时间: 2026-12-09T14:24:46
-输入 HEAD: 25da550188392a0ed9a5eb3400f3481d53f6be09
-脚本: scripts/audit_8_0/verify_stats.py
+=== 3B-8.0.1.1.3 审计验证日志 ===
+生成时间: 2026-12-09T14:40:47.748532
+生成ID: 3B-8.0.1.1.3
+输入 HEAD: 4c18adbf761e50d1316085a66000cfbe2b077f9e
 
+=== 阶段2 内容验证（scripts/audit_8_0/verify_stats.py）===
 === 1. 基础数量守恒 ===
 OK   成分总数 34  34
 OK   基金数 15  15
@@ -112,14 +113,14 @@ OK   B 范围 4 基金 6 版本
 OK   A 有生效日 2 个
 OK   B 新增版 3 个
 
-=== 11. manifest 与 facts 一致 ===
+=== 11. manifest 与 facts 一致（若已生成）===
 OK   manifest phase 正确
 OK   manifest 含 coverage_semantics
 OK   manifest coverage 与 facts 一致
 OK   manifest 官方基金证据 3 只
 OK   manifest 13 份文档 SHA 全过
-OK   manifest 检查项至少 103  143
-OK   manifest 记录负向测试
+OK   manifest 检查项为正整数  138
+OK   manifest 记录负向测试（四项全识别）
 
 === 12. 结论未软化 ===
 OK   可复现仍 0/15
@@ -144,35 +145,30 @@ OK   顶部与第七节 A 基金数一致
 OK   顶部与第七节 A 版本数一致
 
 === 14. 五份报告元数据统一 ===
-OK   master 输入HEAD = 当前HEAD  25da550188392a0ed9a5eb3400f3481d53f6be09
-OK   master 修订版本 = PHASE  3B-8.0.1.1.2
-OK   master 报告批次 = PHASE  3B-8.0.1.1.2
-OK   weight 输入HEAD = 当前HEAD  25da550188392a0ed9a5eb3400f3481d53f6be09
-OK   weight 修订版本 = PHASE  3B-8.0.1.1.2
-OK   weight 报告批次 = PHASE  3B-8.0.1.1.2
-OK   timeline 输入HEAD = 当前HEAD  25da550188392a0ed9a5eb3400f3481d53f6be09
-OK   timeline 修订版本 = PHASE  3B-8.0.1.1.2
-OK   timeline 报告批次 = PHASE  3B-8.0.1.1.2
-OK   index 输入HEAD = 当前HEAD  25da550188392a0ed9a5eb3400f3481d53f6be09
-OK   index 修订版本 = PHASE  3B-8.0.1.1.2
-OK   index 报告批次 = PHASE  3B-8.0.1.1.2
-OK   plan 输入HEAD = 当前HEAD  25da550188392a0ed9a5eb3400f3481d53f6be09
-OK   plan 修订版本 = PHASE  3B-8.0.1.1.2
-OK   plan 报告批次 = PHASE  3B-8.0.1.1.2
+OK   master 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
+OK   master 修订版本 = PHASE  3B-8.0.1.1.3
+OK   master 报告批次 = PHASE  3B-8.0.1.1.3
+OK   weight 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
+OK   weight 修订版本 = PHASE  3B-8.0.1.1.3
+OK   weight 报告批次 = PHASE  3B-8.0.1.1.3
+OK   timeline 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
+OK   timeline 修订版本 = PHASE  3B-8.0.1.1.3
+OK   timeline 报告批次 = PHASE  3B-8.0.1.1.3
+OK   index 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
+OK   index 修订版本 = PHASE  3B-8.0.1.1.3
+OK   index 报告批次 = PHASE  3B-8.0.1.1.3
+OK   plan 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
+OK   plan 修订版本 = PHASE  3B-8.0.1.1.3
+OK   plan 报告批次 = PHASE  3B-8.0.1.1.3
 
 === 15. manifest 检查数与 SHA256 ===
 OK   日志含通过项数
-OK   manifest checks_passed = 日志记录数  manifest=143 log=143（注：本次运行 129 项，manifest 由定稿日志生成，两者独立）
+OK   manifest checks_passed = 日志记录数  manifest=138 log=138（注：本次运行 129 项，manifest 由定稿日志生成，两者独立）
 OK   manifest report_batch = PHASE
 OK   manifest input_head = 当前HEAD
 OK   manifest 五份报告元数据齐全
 OK   manifest 五份报告 HEAD 均匹配
 OK   manifest 五份报告批次一致
-OK   SHA256 一致 phase3B8_0_index_data_audit.md  95488dc63189
-OK   SHA256 一致 phase3B8_0_master_audit.md  c37c941b63b1
-OK   SHA256 一致 phase3B8_0_remediation_plan.md  7a49bc8df5cc
-OK   SHA256 一致 phase3B8_0_timeline_audit.md  cdb2b0edf258
-OK   SHA256 一致 phase3B8_0_weight_evidence_audit.md  aad142a0e250
 
 === 16. facts 与 manifest 覆盖率一致 ===
 OK   coverage_metrics 一致
@@ -180,32 +176,37 @@ OK   coverage_semantics 一致
 OK   时间线完整仍 0/15
 
 ============================================================
-通过 143 项，失败 0 项
+通过 138 项，失败 0 项
+JSON 结果已写出: _vr.json
 verify_stats EXIT=0
 
-=== 负向测试 ===
-[基线] exit=0 | 通过 143 项，失败 0 项
-[注入] 现行债券代码改回 unknown             exit=1 |   FAIL - SHA256 一致 phase3B8_0_master_audit.md e86c8aab6a7b
+=== 阶段3 负向测试（scripts/audit_8_0/negative_test.py）===
+[基线] exit=0 | 通过 138 项，失败 0 项
+[注入] 现行债券代码改回 unknown             exit=1 |   FAIL - 第七节含现行债券代码 H11009
          FAIL 第七节含现行债券代码 H11009
-         FAIL SHA256 一致 phase3B8_0_master_audit.md  e86c8aab6a7b
-[注入] 现行权重改回 platform              exit=1 |   FAIL - SHA256 一致 phase3B8_0_master_audit.md 765ebc7ca08e
+[注入] 现行权重改回 platform              exit=1 |   FAIL - 第七节不含「公告未给出完整权重」
          FAIL 第七节权重行不含 platform  ## 七、001938 版本分别列示（据官方证据登记册）
          FAIL 第七节不含「公告未给出完整权重」
-[注入] 时间线顶部改回 1 个生效日               exit=1 |   FAIL - SHA256 一致 phase3B8_0_timeline_audit.md 8b01fb53c52b
+[注入] 时间线顶部改回 1 个生效日               exit=1 |   FAIL - 顶部 A 有生效日 2
          FAIL 顶部 A 有生效日 2
-         FAIL SHA256 一致 phase3B8_0_timeline_audit.md  8b01fb53c52b
-[注入] 结论表改回 15/15                  exit=1 |   FAIL - SHA256 一致 phase3B8_0_master_audit.md 6fd40b7bfad1
+[注入] 结论表改回 15/15                  exit=1 |   FAIL - 静态证据仍 0/34
          FAIL 无残留：15/15 缺少官方权重证据  | 缺少官方权重证据 | 15 / 15 |
          FAIL 第八节不含 15/15 官方权重证据
 
-[恢复后] exit=0 | 通过 143 项，失败 0 项
+[恢复后] exit=0 | 通过 138 项，失败 0 项
 
 ============================================================
-OK   注入「现行债券代码改回 unknown」被正确识别（2 项失败）
-OK   注入「现行权重改回 platform」被正确识别（3 项失败）
-OK   注入「时间线顶部改回 1 个生效日」被正确识别（2 项失败）
-OK   注入「结论表改回 15/15」被正确识别（5 项失败）
+OK   注入「现行债券代码改回 unknown」被识别（1 项失败）
+OK   注入「现行权重改回 platform」被识别（2 项失败）
+OK   注入「时间线顶部改回 1 个生效日」被识别（1 项失败）
+OK   注入「结论表改回 15/15」被识别（4 项失败）
+OK   两个文件已全部恢复原始内容
 OK   恢复后基线重新通过
 ============================================================
 负向测试结论: PASS
+JSON 结果已写出: _nr.json
 negative_test EXIT=0
+
+=== 本次真实执行结果 ===
+内容验证: 共 138 项，通过 138 项，失败 0 项，退出码 0
+负向测试: 4 项注入，全部识别=True，全部恢复=True，退出码 0

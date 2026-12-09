@@ -19,18 +19,22 @@ INJECTIONS = [
      '| 债券成分 | 中证综合债券指数（代码 **`unknown`**） '
      '| 中证综合债指数（代码 **`H11009`**） |',
      '| 债券成分 | 中证综合债券指数（代码 **`unknown`**） '
-     '| 中证综合债指数（代码 **`unknown`**） |'),
+     '| 中证综合债指数（代码 **`unknown`**） |',
+     M),
     ('现行权重改回 platform',
      '| 权重 | **90% / 10%**（官方定期报告） | '
      '**90% / 10%**（现行合同 p51-52） |',
      '| 权重 | **90% / 10%**（platform） | '
-     '**90% / 10%**（公告未给出完整权重） |'),
+     '**90% / 10%**（公告未给出完整权重） |',
+     M),
     ('时间线顶部改回 1 个生效日',
      '| **A 官方证据登记册** | **3** | **5** | **2** |',
-     '| **A 官方证据登记册** | **3** | **5** | **1** |'),
+     '| **A 官方证据登记册** | **3** | **5** | **1** |',
+     TL),
     ('结论表改回 15/15',
      '| 静态数据库权重证据 | **0 / 34**（无一条直接引用官方文件） |',
-     '| 缺少官方权重证据 | 15 / 15 |'),
+     '| 缺少官方权重证据 | 15 / 15 |',
+     M),
 ]
 
 
@@ -46,71 +50,106 @@ def run_verify():
 def main():
     original = M.read_text(encoding='utf-8')
     tl_original = TL.read_text(encoding='utf-8')
-    results = []
+    records = []
     try:
         rc0, tail0, _ = run_verify()
         print('[基线] exit=%d | %s' % (rc0, tail0))
-        results.append(('基线（未注入）', rc0, 0))
 
-        for name, old, new in INJECTIONS:
-            target = TL if '时间线' in name else M
+        for name, old, new, target_path in INJECTIONS:
+            target = target_path
             tgt_orig = target.read_text(encoding='utf-8')
             if old not in tgt_orig:
                 print('[跳过] %s：未找到锚点' % name)
-                results.append((name, None, None))
+                records.append({
+                    'name': name,
+                    'target_file': target.name,
+                    'detected': False,
+                    'exit_code': None,
+                    'failed_checks': 0,
+                    'restored': target.read_text(encoding='utf-8')
+                                == tgt_orig,
+                    'note': '未找到注入锚点',
+                })
                 continue
             target.write_text(tgt_orig.replace(old, new, 1),
                               encoding='utf-8', newline='\n')
             rc, tail, fails = run_verify()
+            target.write_text(tgt_orig, encoding='utf-8', newline='\n')
+            restored = target.read_text(encoding='utf-8') == tgt_orig
             print('[注入] %-28s exit=%d | %s' % (name, rc, tail))
             for f in fails[:2]:
                 print('         %s' % f.strip()[:88])
-            results.append((name, rc, len(fails)))
-            target.write_text(tgt_orig, encoding='utf-8', newline='\n')
-        for name, old, new in []:
-            if old not in original:
-                print('[跳过] %s：未找到锚点' % name)
-                results.append((name, None, None))
-                continue
-            M.write_text(original.replace(old, new, 1),
-                         encoding='utf-8', newline='\n')
-            rc, tail, fails = run_verify()
-            print('[注入] %-24s exit=%d | %s' % (name, rc, tail))
-            for f in fails[:2]:
-                print('         %s' % f.strip()[:88])
-            results.append((name, rc, len(fails)))
-            M.write_text(original, encoding='utf-8', newline='\n')
+            records.append({
+                'name': name,
+                'target_file': target.name,
+                'detected': rc != 0,
+                'exit_code': rc,
+                'failed_checks': len(fails),
+                'restored': restored,
+            })
     finally:
-        # 无论成败都恢复
         M.write_text(original, encoding='utf-8', newline='\n')
         TL.write_text(tl_original, encoding='utf-8', newline='\n')
 
-    # 恢复后必须重新通过
     rc_final, tail_final, _ = run_verify()
     print()
     print('[恢复后] exit=%d | %s' % (rc_final, tail_final))
+    both_restored = (M.read_text(encoding='utf-8') == original
+                     and TL.read_text(encoding='utf-8') == tl_original)
 
     print()
     print('=' * 60)
     ok = True
-    if results[0][1] != 0:
+    if rc0 != 0:
         print('FAIL 基线未通过')
         ok = False
-    for name, rc, nfail in results[1:]:
-        if rc is None:
-            continue
-        if rc == 0:
-            print('FAIL 注入「%s」后仍通过，验证脚本未能识别' % name)
+    for r in records:
+        if r['exit_code'] is None:
+            print('SKIP %s（%s）' % (r['name'], r.get('note', '')))
             ok = False
+            continue
+        if r['detected']:
+            print('OK   注入「%s」被识别（%d 项失败）'
+                  % (r['name'], r['failed_checks']))
         else:
-            print('OK   注入「%s」被正确识别（%d 项失败）' % (name, nfail))
+            print('FAIL 注入「%s」后仍通过' % r['name'])
+            ok = False
+        if not r['restored']:
+            print('FAIL 注入「%s」后文件未恢复' % r['name'])
+            ok = False
+    if not both_restored:
+        print('FAIL 最终文件与原始不一致')
+        ok = False
+    else:
+        print('OK   两个文件已全部恢复原始内容')
     if rc_final != 0:
-        print('FAIL 恢复后未通过，文件可能被污染')
+        print('FAIL 恢复后基线未通过')
         ok = False
     else:
         print('OK   恢复后基线重新通过')
     print('=' * 60)
     print('负向测试结论:', 'PASS' if ok else 'FAIL')
+
+    if '--json-out' in sys.argv:
+        import json as _json
+        outp = Path(sys.argv[sys.argv.index('--json-out') + 1])
+        payload = {
+            'script': 'scripts/audit_8_0/negative_test.py',
+            'kind': 'negative_test',
+            'injections': records,
+            'injection_count': len(records),
+            'all_detected': (len(records) == 4
+                             and all(x['detected'] for x in records)),
+            'all_restored': both_restored and all(x['restored']
+                                                  for x in records),
+            'baseline_before_passed': rc0 == 0,
+            'baseline_after_restore_passed': rc_final == 0,
+            'exit_code': 0 if ok else 1,
+        }
+        outp.write_text(
+            _json.dumps(payload, ensure_ascii=False, indent=1) + '\n',
+            encoding='utf-8', newline='\n')
+        print('JSON 结果已写出:', outp.name)
     return 0 if ok else 1
 
 

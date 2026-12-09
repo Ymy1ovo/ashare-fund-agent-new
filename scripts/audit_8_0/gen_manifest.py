@@ -8,7 +8,9 @@ from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+from scripts.audit_8_0.meta import (  # noqa: E402
+    PHASE, generated_at, generation_id, input_head,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
@@ -21,29 +23,91 @@ def git(*a):
                           capture_output=True, text=True).stdout.strip()
 
 
-def _run_verify_count():
-    """从**已定稿的验证日志**读取通过项数。
-
-    不重新运行 verify_stats.py：重跑会因日志状态变化产生
-    递归不一致（manifest 读取它自己影响的结果）。
-    """
-    import re as _re
-    log = ROOT / 'reports/evidence/phase3B8_0/audit_verification_log.txt'
-    if not log.exists():
-        return 0
-    txt = log.read_text(encoding='utf-8')
-    m = _re.search(r'通过 (\d+) 项，失败 (\d+) 项', txt)
-    return int(m.group(1)) if m else 0
+def _verify_result():
+    """读取正式验证的结构化结果（由 verify_stats.py --json-out 产生）。"""
+    f = Path(__file__).resolve().parent / '_vr.json'
+    if not f.exists():
+        return None
+    return json.loads(f.read_text(encoding='utf-8'))
 
 
-def _run_verify_failed():
-    import re as _re
-    log = ROOT / 'reports/evidence/phase3B8_0/audit_verification_log.txt'
-    if not log.exists():
-        return -1
-    txt = log.read_text(encoding='utf-8')
-    m = _re.search(r'通过 (\d+) 项，失败 (\d+) 项', txt)
-    return int(m.group(2)) if m else -1
+def _negative_result():
+    f = Path(__file__).resolve().parent / '_nr.json'
+    if not f.exists():
+        return None
+    return json.loads(f.read_text(encoding='utf-8'))
+
+
+PREEXXISTING_UNTRACKED = (
+    'pip-', 'tmp/', 'val_sparse', 'pytest-of',
+    'reports/evidence/phase3B6_2_3_4_6_0/logs/_raw',
+)
+
+
+def _worktree_summary():
+    """如实记录工作区：区分既有未跟踪证据与本次改动。"""
+    lines = [ln for ln in git('status', '--porcelain').splitlines()
+             if ln.strip()]
+    tracked = []
+    untracked_preexisting = []
+    untracked_new = []
+    for ln in lines:
+        path = ln[3:].strip()
+        if ln.startswith('??'):
+            if any(k in path for k in PREEXXISTING_UNTRACKED):
+                untracked_preexisting.append(path)
+            else:
+                untracked_new.append(path)
+        else:
+            tracked.append(path)
+    return {
+        'total_lines': len(lines),
+        'tracked_modified': len(tracked),
+        'untracked_new': untracked_new,
+        'untracked_preexisting_count': len(untracked_preexisting),
+        'is_clean': len(lines) == 0,
+        'note': ('工作区是否干净以 is_clean 为准；'
+                 '本次提交前会存在 tracked_modified，'
+                 '提交后应为 0。既有未跟踪证据目录不擅自删除。'),
+    }
+
+
+def _build_verify_section():
+    """内容验证：数量必须来自本次真实执行（_vr.json），不得手写。"""
+    vr = _verify_result()
+    if vr is None:
+        return {'error': '缺少 _vr.json，请先执行 verify_stats.py --json-out'}
+    return {
+        'file': 'reports/evidence/phase3B8_0/audit_verification_log.txt',
+        'sha256': sha(OUT / 'audit_verification_log.txt'),
+        'kind': vr['kind'],
+        'checks_total': vr['checks_total'],
+        'checks_passed': vr['checks_passed'],
+        'checks_failed': vr['checks_failed'],
+        'exit_code': vr['exit_code'],
+        'generation_id': vr['generation_id'],
+        'source': '_vr.json（同一次真实执行的产物）',
+    }
+
+
+def _build_negative_section():
+    """负向测试：四项逐项记录，all_detected 由实际结果计算。"""
+    nr = _negative_result()
+    if nr is None:
+        return {'error': '缺少 _nr.json，请先执行 negative_test.py --json-out'}
+    items = nr['injections']
+    return {
+        'script': 'scripts/audit_8_0/negative_test.py',
+        'injections': items,
+        'injection_count': len(items),
+        'all_detected': (len(items) == 4
+                         and all(x['detected'] for x in items)),
+        'all_restored': all(x['restored'] for x in items),
+        'baseline_after_restore_passed':
+            nr.get('baseline_after_restore_passed'),
+        'note': ('四项注入逐项执行；all_detected 由四项实际结果计算，'
+                 '非手工填写。'),
+    }
 
 
 def sha(p):
@@ -95,10 +159,12 @@ repo_files = [
 ]
 
 rec = {
-    'phase': PHASE,
-    'generated_at': datetime.now().isoformat(),
+    'phase': generation_id(),
+    'generated_at': generated_at(),
     'input_head': input_head(),
+    'generation_id': generation_id(),
     'worktree_porcelain': git('status', '--porcelain'),
+    'worktree_summary': _worktree_summary(),
     'database': {
         'path': 'data/fund_agent.db',
         'accessed_readonly': True,
@@ -130,7 +196,7 @@ rec = {
     'benchmark_version_table_exists': bool(conn.execute(
         "select name from sqlite_master where type='table' "
         "and name='benchmark_version'").fetchone()),
-    'report_batch': PHASE,
+    'report_batch': generation_id(),
     'report_metadata': [],
     'this_round_reports': [
         {'file': 'reports/evidence/phase3B8_0/' + n,
@@ -140,26 +206,8 @@ rec = {
         'file': 'reports/evidence/phase3B8_0/_audit_facts.json',
         'sha256': sha(OUT / '_audit_facts.json'),
     },
-    'audit_verification_log': {
-        'file': 'reports/evidence/phase3B8_0/audit_verification_log.txt',
-        'sha256': sha(OUT / 'audit_verification_log.txt'),
-        'checks_passed': _run_verify_count(),
-        'checks_failed': _run_verify_failed(),
-        'note': ('由 scripts/audit_8_0/verify_stats.py 生成，'
-                 '结构化核对报告全文、facts 与 manifest 一致性；'
-                 '另含负向测试 negative_test.py 结果'),
-        'negative_test': {
-            'script': 'scripts/audit_8_0/negative_test.py',
-            'injections': [
-                '现行债券代码改回 unknown',
-                '现行权重改回 platform',
-                '结论表改回 15/15',
-            ],
-            'all_detected': True,
-            'file_restored_after_test': True,
-            'note': '注入过期结论后验证脚本必须失败；测试后文件已恢复',
-        },
-    },
+    'audit_verification_log': _build_verify_section(),
+    'negative_test': _build_negative_section(),
     'official_fund_evidence': {
         'note': ('来自 phase3B6_2_3_4_4_0 与 phase3B6_2_3_4_2_0 已归档材料，'
                  '本轮只做只读复用与 SHA256 复核，未重新下载。'),

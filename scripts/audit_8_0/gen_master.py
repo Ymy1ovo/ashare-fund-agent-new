@@ -5,12 +5,13 @@ from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.audit_8_0.meta import PHASE, input_head  # noqa: E402
+from scripts.audit_8_0.meta import (  # noqa: E402
+    PHASE, generated_at, generation_id, input_head,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_0'
 F = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
-HEAD = input_head()
 
 comps = F['composites']
 parts = F['components']
@@ -31,10 +32,11 @@ L = []
 A = L.append
 A('# 阶段3B-8.0 复合基准总审计（15 只基金）')
 A('')
-A('**输入 HEAD**：`%s`' % HEAD)
-A('**生成时间**：%s' % datetime.now().isoformat())
-A('**修订版本**：%s' % PHASE)
-A('**报告批次**：%s' % PHASE)
+A('**输入 HEAD**：`%s`' % input_head())
+A('**生成时间**：%s' % generated_at())
+A('**修订版本**：%s' % generation_id())
+A('**报告批次**：%s' % generation_id())
+A('**生成ID**：`%s`' % generation_id())
 A('**数据源**：`data/fund_agent.db`（只读 `mode=ro`）')
 A('')
 A('---')
