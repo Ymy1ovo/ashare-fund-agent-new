@@ -109,77 +109,109 @@ if m:
             bool(m.group(1)) and bool(m.group(2)))
 chk('日志含本轮 generation_id', generation_id() in LOG)
 
-print('=== D3. 负向测试四项逐项记录 ===')
+print('=== D3. 负向测试逐项记录 ===')
 NT = MAN.get('negative_test', {})
+# 预期注入项名称清单（新增注入必须同步更新此处，不允许未知测试项自动放行）
+EXPECTED_INJECTIONS = [
+    '现行债券代码改回 unknown',
+    '现行权重改回 platform',
+    '时间线顶部改回 1 个生效日',
+    '结论表改回 15/15',
+    'T2 现有基础改回 0 份',
+    '050002 证据等级 L1 改为 L2',
+    '同业存款计息规则 unknown 改为已知',
+    '050002 专用字段注入 519066',
+]
 chk('manifest 记录负向测试', isinstance(NT, dict) and 'injections' in NT)
-_exp_n = NT.get('expected_injection_count')
-chk('注入项数与 negative_test.py 一致',
-    _exp_n is not None and NT.get('injection_count') == _exp_n,
-    'count=%s expected=%s' % (NT.get('injection_count'), _exp_n))
-if isinstance(NT.get('injections'), list):
-    names = [x['name'] for x in NT['injections']]
-    for expect in ('现行债券代码', '现行权重', '时间线顶部', '结论表'):
-        chk('含注入项「%s」' % expect,
-            any(expect in n for n in names))
-    chk('每项记录 target_file',
-        all(x.get('target_file') for x in NT['injections']))
-    chk('每项记录 exit_code',
-        all(x.get('exit_code') is not None for x in NT['injections']))
-    chk('每项记录 failed_checks',
-        all('failed_checks' in x for x in NT['injections']))
-    chk('每项记录 restored',
-        all('restored' in x for x in NT['injections']))
-    chk('四项全部被识别', all(x['detected'] for x in NT['injections']))
-    chk('四项全部恢复',
-        all(x['restored'] for x in NT['injections'])
-        and NT.get('all_restored') is True)
-chk('all_detected 由实际计算（=True）', NT.get('all_detected') is True)
-chk('all_detected 与逐项结果一致',
-    NT.get('all_detected')
-    == all(x['detected'] for x in (NT.get('injections') or [])))
+_items = NT.get('injections') or []
+chk('注入项数与预期清单一致',
+    len(_items) == len(EXPECTED_INJECTIONS),
+    'actual=%d expected=%d' % (len(_items), len(EXPECTED_INJECTIONS)))
+chk('manifest injection_count 与预期清单一致',
+    NT.get('injection_count') == len(EXPECTED_INJECTIONS),
+    'count=%s expected=%d' % (NT.get('injection_count'),
+                              len(EXPECTED_INJECTIONS)))
+_actual_names = [x.get('name') for x in _items]
+for _exp in EXPECTED_INJECTIONS:
+    chk('含预期注入项「%s」' % _exp, _exp in _actual_names)
+chk('无预期之外的注入项',
+    not [n for n in _actual_names if n not in EXPECTED_INJECTIONS],
+    str([n for n in _actual_names if n not in EXPECTED_INJECTIONS]))
+# 逐项检查六个字段与四项硬性条件
+for _i, _x in enumerate(_items, 1):
+    _nm = _x.get('name') or ('第%d项' % _i)
+    chk('第%d项 %s：有 target_file' % (_i, _nm[:18]),
+        bool(_x.get('target_file')))
+    chk('第%d项 有 exit_code' % _i, _x.get('exit_code') is not None)
+    chk('第%d项 exit_code 非 0' % _i,
+        _x.get('exit_code') not in (None, 0), str(_x.get('exit_code')))
+    chk('第%d项 failed_checks > 0' % _i,
+        isinstance(_x.get('failed_checks'), int)
+        and _x['failed_checks'] > 0, str(_x.get('failed_checks')))
+    chk('第%d项 detected is True' % _i, _x.get('detected') is True)
+    chk('第%d项 restored is True' % _i, _x.get('restored') is True)
+chk('全部 %d 项均被识别' % len(_items),
+    bool(_items) and all(x.get('detected') for x in _items))
+chk('全部 %d 项均已恢复' % len(_items),
+    bool(_items) and all(x.get('restored') for x in _items))
+chk('manifest all_detected 与逐项结果一致',
+    NT.get('all_detected') == all(x.get('detected') for x in _items))
+chk('manifest all_restored 与逐项结果一致',
+    NT.get('all_restored') == all(x.get('restored') for x in _items))
 chk('负向测试 exit=0', NR['exit_code'] == 0)
 chk('恢复后基线通过', NR.get('baseline_after_restore_passed') is True)
+_rf = NT.get('restored_files')
+_rc = NT.get('restored_file_count')
+chk('manifest 记录恢复文件数', isinstance(_rc, int) and _rc > 0, str(_rc))
+chk('恢复文件数与清单长度一致',
+    isinstance(_rf, list) and isinstance(_rc, int) and len(_rf) == _rc,
+    'list=%s count=%s' % (len(_rf) if isinstance(_rf, list) else None, _rc))
+if isinstance(_rf, list):
+    _expect_restore = ['phase3B8_0_master_audit.md',
+                       'phase3B8_0_timeline_audit.md',
+                       'phase3B8_0_remediation_plan.md',
+                       '_audit_facts.json']
+    chk('恢复清单覆盖全部 4 个受管文件',
+        set(_rf) == set(_expect_restore), str(_rf))
+    for _fn in _expect_restore:
+        # 注入目标文件必须属于恢复清单
+        _hit = any(x.get('target_file') == _fn for x in _items)
+        if _hit:
+            chk('注入目标 %s 已在恢复清单' % _fn[:30], _fn in _rf)
 
 print('=== D4. 生成元数据全部一致 ===')
-chk('五份报告 generated_at 相同', True)
-for n in ['phase3B8_0_master_audit.md', 'phase3B8_0_weight_evidence_audit.md',
-          'phase3B8_0_timeline_audit.md', 'phase3B8_0_index_data_audit.md',
-          'phase3B8_0_remediation_plan.md']:
-    txt = (OUT / n).read_text(encoding='utf-8')
-    ga = re.search(r'\*\*生成时间\*\*：(.+)', txt)
-    hm = re.search(r'\*\*输入 HEAD\*\*：`([0-9a-f]{40})`', txt)
-    gi = re.search(r'\*\*生成ID\*\*：`(.+)`', txt)
-    # 与 manifest 记录的 generated_at 比对（终检时 .generation.json 已清理）
-    # 阶段7 时 manifest 为首轮，generated_at 尚未固化；
-    # 严格比对仅在终检（--strict-cleanup）进行。
-    if '--strict-cleanup' in sys.argv:
-        chk('%s 生成时间统一' % n[:34],
-            ga is not None
-            and ga.group(1).strip() == MAN.get('generated_at'),
-            ga.group(1).strip() if ga else 'missing')
-    else:
-        chk('%s 有生成时间' % n[:34],
-            ga is not None and bool(ga.group(1).strip()))
-    chk('%s 输入HEAD正确' % n[:34],
-        hm is not None and hm.group(1) == EXPECT_HEAD,
-        hm.group(1) if hm else 'missing')
-    chk('%s 生成ID正确' % n[:34],
-        gi is not None and gi.group(1).strip() == generation_id(),
-        gi.group(1).strip() if gi else 'missing')
+REPORTS = ['phase3B8_0_master_audit.md',
+           'phase3B8_0_weight_evidence_audit.md',
+           'phase3B8_0_timeline_audit.md',
+           'phase3B8_0_index_data_audit.md',
+           'phase3B8_0_remediation_plan.md']
+_times = {}
+_parsed = {}
+for _n in REPORTS:
+    _txt = (OUT / _n).read_text(encoding='utf-8')
+    _ga = re.search(r'\*\*生成时间\*\*：(.+)', _txt)
+    _hm = re.search(r'\*\*输入 HEAD\*\*：`([0-9a-f]{40})`', _txt)
+    _gi = re.search(r'\*\*生成ID\*\*：`(.+)`', _txt)
+    _v = _ga.group(1).strip() if _ga else None
+    _times[_n] = _v
+    _parsed[_n] = (_hm.group(1) if _hm else None,
+                   _gi.group(1).strip() if _gi else None)
+    chk('%s 可解析生成时间' % _n[:34], bool(_v), str(_v))
+    chk('%s 输入HEAD正确' % _n[:34],
+        _parsed[_n][0] == EXPECT_HEAD, str(_parsed[_n][0]))
+    chk('%s 生成ID正确' % _n[:34],
+        _parsed[_n][1] == generation_id(), str(_parsed[_n][1]))
 
-# 终检时 .generation.json 已清理，generated_at() 会回退重算；
-# 因此改与 manifest 记录值比对，并要求格式合法。
-import re as _re2
-chk('manifest.generated_at 格式合法',
-    bool(_re2.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}',
-                    MAN.get('generated_at', ''))),
-    MAN.get('generated_at'))
-chk('manifest.generation_id = 统一ID',
-    MAN.get('generation_id') == generation_id())
-chk('manifest.input_head = 基线 HEAD',
-    MAN['input_head'] == EXPECT_HEAD, MAN['input_head'])
-chk('manifest.report_batch = 统一ID',
-    MAN.get('report_batch') == generation_id())
+_nonempty = [v for v in _times.values() if v]
+chk('五份生成时间均非空', len(_nonempty) == 5,
+    '%d/5' % len(_nonempty))
+chk('五份生成时间完全一致',
+    len(set(_nonempty)) == 1, str(sorted(set(_nonempty))))
+if len(set(_nonempty)) == 1:
+    _uniq = _nonempty[0]
+    chk('五份生成时间与 manifest generated_at 一致',
+        _uniq == MAN.get('generated_at'),
+        'reports=%s manifest=%s' % (_uniq, MAN.get('generated_at')))
 
 print('=== D5. 五份报告 SHA256 与 manifest 一致 ===')
 for item in MAN['this_round_reports']:

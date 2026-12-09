@@ -303,6 +303,8 @@ def main():
             'injections': nr['injections'],
             'baseline_after_restore_passed':
                 nr.get('baseline_after_restore_passed'),
+            'restored_files': nr.get('restored_files'),
+            'restored_file_count': nr.get('restored_file_count'),
         },
         'delivery_verification': ({
             'kind': dv['kind'],

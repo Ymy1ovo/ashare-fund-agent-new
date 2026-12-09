@@ -251,6 +251,8 @@ def _build_negative_section():
         'all_detected': all(x['detected'] for x in items) if items else False,
         'expected_injection_count': _EXPECTED_INJECTIONS,
         'all_restored': all(x['restored'] for x in items),
+        'restored_files': nr.get('restored_files'),
+        'restored_file_count': nr.get('restored_file_count'),
         'baseline_after_restore_passed':
             nr.get('baseline_after_restore_passed'),
         'note': ('注入逐项执行；all_detected 由全部实际结果计算，'

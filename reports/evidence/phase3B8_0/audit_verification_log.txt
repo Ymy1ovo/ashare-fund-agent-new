@@ -1,7 +1,7 @@
 === 3B-8.0.1.1.4 审计验证日志 ===
-生成时间: 2026-12-09T16:29:47.708514
+生成时间: 2026-12-09T16:39:44.953877
 生成ID: 3B-8.0.1.1.4
-输入 HEAD: 338b78ffb3289924445bba8199028dd9411b6731
+输入 HEAD: 604c488dc63caff9a6c7711752862f3fd821e911
 
 ============================================================
 第一部分：内容验证（scripts/audit_8_0/verify_stats.py）
@@ -138,19 +138,19 @@ OK   顶部与第七节 A 基金数一致
 OK   顶部与第七节 A 版本数一致
 
 === 14. 五份报告元数据统一 ===
-OK   master 输入HEAD = 当前HEAD  338b78ffb3289924445bba8199028dd9411b6731
+OK   master 输入HEAD = 当前HEAD  604c488dc63caff9a6c7711752862f3fd821e911
 OK   master 修订版本 = PHASE  3B-8.0.1.1.4
 OK   master 报告批次 = PHASE  3B-8.0.1.1.4
-OK   weight 输入HEAD = 当前HEAD  338b78ffb3289924445bba8199028dd9411b6731
+OK   weight 输入HEAD = 当前HEAD  604c488dc63caff9a6c7711752862f3fd821e911
 OK   weight 修订版本 = PHASE  3B-8.0.1.1.4
 OK   weight 报告批次 = PHASE  3B-8.0.1.1.4
-OK   timeline 输入HEAD = 当前HEAD  338b78ffb3289924445bba8199028dd9411b6731
+OK   timeline 输入HEAD = 当前HEAD  604c488dc63caff9a6c7711752862f3fd821e911
 OK   timeline 修订版本 = PHASE  3B-8.0.1.1.4
 OK   timeline 报告批次 = PHASE  3B-8.0.1.1.4
-OK   index 输入HEAD = 当前HEAD  338b78ffb3289924445bba8199028dd9411b6731
+OK   index 输入HEAD = 当前HEAD  604c488dc63caff9a6c7711752862f3fd821e911
 OK   index 修订版本 = PHASE  3B-8.0.1.1.4
 OK   index 报告批次 = PHASE  3B-8.0.1.1.4
-OK   plan 输入HEAD = 当前HEAD  338b78ffb3289924445bba8199028dd9411b6731
+OK   plan 输入HEAD = 当前HEAD  604c488dc63caff9a6c7711752862f3fd821e911
 OK   plan 修订版本 = PHASE  3B-8.0.1.1.4
 OK   plan 报告批次 = PHASE  3B-8.0.1.1.4
 
@@ -282,7 +282,7 @@ OK   注入「T2 现有基础改回 0 份」被识别（1 项失败）
 OK   注入「050002 证据等级 L1 改为 L2」被识别（1 项失败）
 OK   注入「同业存款计息规则 unknown 改为已知」被识别（2 项失败）
 OK   注入「050002 专用字段注入 519066」被识别（1 项失败）
-OK   两个文件已全部恢复原始内容
+OK   已全部恢复原始内容（共 4 个文件）：phase3B8_0_master_audit.md、phase3B8_0_timeline_audit.md、phase3B8_0_remediation_plan.md、_audit_facts.json
 OK   恢复后基线重新通过
 ============================================================
 负向测试结论: PASS
@@ -302,44 +302,99 @@ OK   内容验证实际通过（exit=0）  exit=0 failed=0
 OK   日志含通过/失败数
 OK   日志存在通过/失败数记录
 OK   日志含本轮 generation_id
-=== D3. 负向测试四项逐项记录 ===
+=== D3. 负向测试逐项记录 ===
 OK   manifest 记录负向测试
-OK   注入项数与 negative_test.py 一致  count=8 expected=8
-OK   含注入项「现行债券代码」
-OK   含注入项「现行权重」
-OK   含注入项「时间线顶部」
-OK   含注入项「结论表」
-OK   每项记录 target_file
-OK   每项记录 exit_code
-OK   每项记录 failed_checks
-OK   每项记录 restored
-OK   四项全部被识别
-OK   四项全部恢复
-OK   all_detected 由实际计算（=True）
-OK   all_detected 与逐项结果一致
+OK   注入项数与预期清单一致  actual=8 expected=8
+OK   manifest injection_count 与预期清单一致  count=8 expected=8
+OK   含预期注入项「现行债券代码改回 unknown」
+OK   含预期注入项「现行权重改回 platform」
+OK   含预期注入项「时间线顶部改回 1 个生效日」
+OK   含预期注入项「结论表改回 15/15」
+OK   含预期注入项「T2 现有基础改回 0 份」
+OK   含预期注入项「050002 证据等级 L1 改为 L2」
+OK   含预期注入项「同业存款计息规则 unknown 改为已知」
+OK   含预期注入项「050002 专用字段注入 519066」
+OK   无预期之外的注入项  []
+OK   第1项 现行债券代码改回 unknown：有 target_file
+OK   第1项 有 exit_code
+OK   第1项 exit_code 非 0  1
+OK   第1项 failed_checks > 0  1
+OK   第1项 detected is True
+OK   第1项 restored is True
+OK   第2项 现行权重改回 platform：有 target_file
+OK   第2项 有 exit_code
+OK   第2项 exit_code 非 0  1
+OK   第2项 failed_checks > 0  2
+OK   第2项 detected is True
+OK   第2项 restored is True
+OK   第3项 时间线顶部改回 1 个生效日：有 target_file
+OK   第3项 有 exit_code
+OK   第3项 exit_code 非 0  1
+OK   第3项 failed_checks > 0  1
+OK   第3项 detected is True
+OK   第3项 restored is True
+OK   第4项 结论表改回 15/15：有 target_file
+OK   第4项 有 exit_code
+OK   第4项 exit_code 非 0  1
+OK   第4项 failed_checks > 0  4
+OK   第4项 detected is True
+OK   第4项 restored is True
+OK   第5项 T2 现有基础改回 0 份：有 target_file
+OK   第5项 有 exit_code
+OK   第5项 exit_code 非 0  1
+OK   第5项 failed_checks > 0  1
+OK   第5项 detected is True
+OK   第5项 restored is True
+OK   第6项 050002 证据等级 L1 改为 ：有 target_file
+OK   第6项 有 exit_code
+OK   第6项 exit_code 非 0  1
+OK   第6项 failed_checks > 0  1
+OK   第6项 detected is True
+OK   第6项 restored is True
+OK   第7项 同业存款计息规则 unknown 改：有 target_file
+OK   第7项 有 exit_code
+OK   第7项 exit_code 非 0  1
+OK   第7项 failed_checks > 0  2
+OK   第7项 detected is True
+OK   第7项 restored is True
+OK   第8项 050002 专用字段注入 5190：有 target_file
+OK   第8项 有 exit_code
+OK   第8项 exit_code 非 0  1
+OK   第8项 failed_checks > 0  1
+OK   第8项 detected is True
+OK   第8项 restored is True
+OK   全部 8 项均被识别
+OK   全部 8 项均已恢复
+OK   manifest all_detected 与逐项结果一致
+OK   manifest all_restored 与逐项结果一致
 OK   负向测试 exit=0
 OK   恢复后基线通过
+OK   manifest 记录恢复文件数  4
+OK   恢复文件数与清单长度一致  list=4 count=4
+OK   恢复清单覆盖全部 4 个受管文件  ['phase3B8_0_master_audit.md', 'phase3B8_0_timeline_audit.md', 'phase3B8_0_remediation_plan.md', '_audit_facts.json']
+OK   注入目标 phase3B8_0_master_audit.md 已在恢复清单
+OK   注入目标 phase3B8_0_timeline_audit.md 已在恢复清单
+OK   注入目标 phase3B8_0_remediation_plan.md 已在恢复清单
+OK   注入目标 _audit_facts.json 已在恢复清单
 === D4. 生成元数据全部一致 ===
-OK   五份报告 generated_at 相同
-OK   phase3B8_0_master_audit.md 有生成时间
-OK   phase3B8_0_master_audit.md 输入HEAD正确  338b78ffb3289924445bba8199028dd9411b6731
+OK   phase3B8_0_master_audit.md 可解析生成时间  2026-12-09T16:39:44.953877
+OK   phase3B8_0_master_audit.md 输入HEAD正确  604c488dc63caff9a6c7711752862f3fd821e911
 OK   phase3B8_0_master_audit.md 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_weight_evidence_audit.m 有生成时间
-OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  338b78ffb3289924445bba8199028dd9411b6731
+OK   phase3B8_0_weight_evidence_audit.m 可解析生成时间  2026-12-09T16:39:44.953877
+OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  604c488dc63caff9a6c7711752862f3fd821e911
 OK   phase3B8_0_weight_evidence_audit.m 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_timeline_audit.md 有生成时间
-OK   phase3B8_0_timeline_audit.md 输入HEAD正确  338b78ffb3289924445bba8199028dd9411b6731
+OK   phase3B8_0_timeline_audit.md 可解析生成时间  2026-12-09T16:39:44.953877
+OK   phase3B8_0_timeline_audit.md 输入HEAD正确  604c488dc63caff9a6c7711752862f3fd821e911
 OK   phase3B8_0_timeline_audit.md 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_index_data_audit.md 有生成时间
-OK   phase3B8_0_index_data_audit.md 输入HEAD正确  338b78ffb3289924445bba8199028dd9411b6731
+OK   phase3B8_0_index_data_audit.md 可解析生成时间  2026-12-09T16:39:44.953877
+OK   phase3B8_0_index_data_audit.md 输入HEAD正确  604c488dc63caff9a6c7711752862f3fd821e911
 OK   phase3B8_0_index_data_audit.md 生成ID正确  3B-8.0.1.1.4
-OK   phase3B8_0_remediation_plan.md 有生成时间
-OK   phase3B8_0_remediation_plan.md 输入HEAD正确  338b78ffb3289924445bba8199028dd9411b6731
+OK   phase3B8_0_remediation_plan.md 可解析生成时间  2026-12-09T16:39:44.953877
+OK   phase3B8_0_remediation_plan.md 输入HEAD正确  604c488dc63caff9a6c7711752862f3fd821e911
 OK   phase3B8_0_remediation_plan.md 生成ID正确  3B-8.0.1.1.4
-OK   manifest.generated_at 格式合法  2026-12-09T16:29:06.272126
-OK   manifest.generation_id = 统一ID
-OK   manifest.input_head = 基线 HEAD  338b78ffb3289924445bba8199028dd9411b6731
-OK   manifest.report_batch = 统一ID
+OK   五份生成时间均非空  5/5
+OK   五份生成时间完全一致  ['2026-12-09T16:39:44.953877']
+OK   五份生成时间与 manifest generated_at 一致  reports=2026-12-09T16:39:44.953877 manifest=2026-12-09T16:39:44.953877
 === D5. 五份报告 SHA256 与 manifest 一致 ===
 OK   SHA256 phase3B8_0_index_data_audit.md
 OK   SHA256 phase3B8_0_master_audit.md
@@ -349,22 +404,22 @@ OK   SHA256 phase3B8_0_weight_evidence_audit.md
 === D6. 工作区状态如实记录 ===
 OK   manifest 记录了工作区状态
 OK   工作区状态已记录
-OK   工作区记录与实测同源（无伪造）  rec=18 cur=18
+OK   工作区记录与实测同源（无伪造）  rec=16 cur=16
 OK   未声称工作区干净（提交前不应为干净）  is_clean=False
 OK   工作区按类区分（已跟踪/新未跟踪/既有未跟踪）
 OK   既有未跟踪证据目录未删除
 OK   临时补丁脚本已清理  []
 === D7. 清理结果与快照时序（统一状态机）===
 SKIP D7（预检阶段，清理尚未执行；由阶段12 以 --strict-cleanup 校验）
-交付完整性：通过 56 项，失败 0 项
+交付完整性：通过 111 项，失败 0 项
 JSON 结果已写出: _dv.json
 verify_delivery EXIT=0
 
 ============================================================
 第四部分：临时执行文件清理结果（阶段9 统一执行，五项）
 ============================================================
-清理时点: 2026-12-09T16:30:11.809740
-最终检查时点: 2026-12-09T16:30:11.811734
+清理时点: 2026-12-09T16:40:06.685966
+最终检查时点: 2026-12-09T16:40:06.687961
 
 | 文件 | 清理前存在 | 清理阶段 | 实际删除 | 清理后存在 | 最终检查 |
 | --- | --- | --- | --- | --- | --- |
@@ -383,7 +438,7 @@ all_cleared: True
 ============================================================
 内容验证    : 共 205 项，通过 205 项，失败 0 项，退出码 0
 负向测试    : 8 项注入，全部识别=True，全部恢复=True，退出码 0
-交付完整性  : 共 56 项，通过 56 项，失败 0 项，退出码 0
+交付完整性  : 共 111 项，通过 111 项，失败 0 项，退出码 0
 临时文件清理: cleanup_completed=True, all_cleared=True
 
 说明：前三部分检查对象不同，数量不得相加或合并。

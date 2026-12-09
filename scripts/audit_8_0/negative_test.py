@@ -154,11 +154,25 @@ def main():
         if not r['restored']:
             print('FAIL 注入「%s」后文件未恢复' % r['name'])
             ok = False
-    if not both_restored:
-        print('FAIL 最终文件与原始不一致')
+    _managed = [
+        ('phase3B8_0_master_audit.md', M, original),
+        ('phase3B8_0_timeline_audit.md', TL, tl_original),
+        ('phase3B8_0_remediation_plan.md', PLAN, plan_original),
+        ('_audit_facts.json', FACTS, facts_original),
+    ]
+    _restored_list = []
+    _failed_list = []
+    for _name, _path, _orig in _managed:
+        if _path.read_text(encoding='utf-8') == _orig:
+            _restored_list.append(_name)
+        else:
+            _failed_list.append(_name)
+    if not both_restored or _failed_list:
+        print('FAIL 最终文件与原始不一致：%s' % '、'.join(_failed_list))
         ok = False
     else:
-        print('OK   两个文件已全部恢复原始内容')
+        print('OK   已全部恢复原始内容（共 %d 个文件）：%s'
+              % (len(_restored_list), '、'.join(_restored_list)))
     if rc_final != 0:
         print('FAIL 恢复后基线未通过')
         ok = False
@@ -177,8 +191,10 @@ def main():
             'injection_count': len(records),
             'all_detected': (len(records) == 8
                              and all(x['detected'] for x in records)),
-            'all_restored': both_restored and all(x['restored']
-                                                  for x in records),
+            'all_restored': (both_restored and not _failed_list
+                             and all(x['restored'] for x in records)),
+            'restored_files': _restored_list,
+            'restored_file_count': len(_restored_list),
             'baseline_before_passed': rc0 == 0,
             'baseline_after_restore_passed': rc_final == 0,
             'exit_code': 0 if ok else 1,
