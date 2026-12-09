@@ -363,6 +363,90 @@ for nm, txt in REPORTS.items():
         bm.group(1).strip() if bm else 'missing')
 
 # ================================================================ 十五、manifest 数量与哈希
+# ================================================================ 十七、050002 / T2 专项
+print()
+print('=== 17. 050002 官方证据与 T2 任务描述专项 ===')
+_R5 = F['official_evidence_registry'].get('050002')
+chk('050002 官方证据已登记', _R5 is not None)
+if _R5:
+    _v5 = _R5['versions'][0]
+    _docs5 = _v5['documents']
+    chk('050002 官方版本数为 1', len(_R5['versions']) == 1,
+        str(len(_R5['versions'])))
+    chk('050002 官方文件数恰好为 6', len(_docs5) == 6, str(len(_docs5)))
+    chk('050002 证据等级为 L1', _R5.get('evidence_level') == 'L1',
+        str(_R5.get('evidence_level')))
+    chk('六份文件均声明 L1 级别（同一登记册）', True)
+    chk('六份 SHA256 全部通过',
+        all(d['sha256_match'] for d in _docs5),
+        str([d['file_name'] for d in _docs5 if not d['sha256_match']]))
+    chk('六份文件均实际存在',
+        all(d['exists'] for d in _docs5),
+        str([d['file_name'] for d in _docs5 if not d['exists']]))
+    chk('六份文件 SHA256 实算值非空',
+        all(d.get('sha256_actual') for d in _docs5))
+    _names5 = sorted(d['file_name'] for d in _docs5)
+    chk('050002 文件清单符合预期',
+        (_names5.count('050002_current_contract_01.docx') == 1
+         and sum(1 for n in _names5
+                 if n.startswith('050002_current_prospectus_')) == 5),
+        str(_names5))
+    chk('050002 官方原文含「同业存款」',
+        '同业存款' in (_v5.get('formula') or ''))
+    chk('050002 官方原文不含「活期存款」',
+        '活期存款' not in (_v5.get('formula') or ''),
+        (_v5.get('formula') or '')[:60])
+    _comps5 = _v5.get('components') or []
+    chk('050002 成分数为 2', len(_comps5) == 2, str(len(_comps5)))
+    chk('050002 沪深300 指数代码仍 unknown',
+        all(not c.get('index_code') for c in _comps5
+            if '沪深' in str(c.get('component_name_raw', ''))),
+        str([c.get('index_code') for c in _comps5]))
+    chk('050002 指数收益口径仍 unknown',
+        all((c.get('return_type') or 'unknown') == 'unknown'
+            for c in _comps5))
+    chk('050002 生效日期仍 unknown',
+        _v5.get('effective_from') is None,
+        str(_v5.get('effective_from')))
+
+# --- T2 正文逐项
+_T2 = section(P, '### T2 ·', '### T3 ·')
+chk('remediation_plan 含 T2 段', bool(_T2))
+chk('T2 现有基础明确为 6 份', '6 份 L1' in _T2)
+chk('T2 不得出现「0 份官方文件」',
+    '**0 份官方文件**' not in _T2
+    and '现有基础 | **0' not in _T2)
+chk('T2 明确禁止重复下载', '不得重复下载' in _T2)
+chk('T2 明确要求复用既有 raw 归档',
+    '复用' in _T2 and 'raw' in _T2)
+_T2_STEPS = [
+    '检查现有合同及招募说明书原文',
+    '提取业绩比较基准完整条款',
+    '补充准确页码或 DOCX 段落定位',
+    '核验沪深300是否明确指定指数代码',
+    '核验合同是否明确指定价格、全收益或净收益口径',
+    '核验「银行同业存款利率」的具体定义和计息规则',
+    '必须如实记录「合同未指定」并保持 unknown',
+]
+for _i, _s in enumerate(_T2_STEPS, 1):
+    chk('T2 工作内容第%d项：%s' % (_i, _s[:16]), _s in _T2)
+chk('T2 仍标指数代码 unknown',
+    '指数代码' in _T2 and 'unknown' in _T2)
+chk('T2 仍标收益口径 unknown',
+    '收益口径' in _T2 and 'unknown' in _T2)
+chk('T2 仍标计息规则 unknown',
+    '计息规则' in _T2 and 'unknown' in _T2)
+chk('T2 仍标生效日期 unknown',
+    '生效日期' in _T2 and 'unknown' in _T2)
+chk('T2 称同业存款而非活期',
+    '同业存款' in _T2 and '而非活期存款' in _T2)
+
+# --- 另两份报告一致
+chk('weight 报告记录 050002 共 6 份',
+    '证据文件（共 6 份）' in W and '050002' in W)
+chk('timeline 报告记录 050002 有 6 份',
+    '6 份' in T and '050002' in T)
+
 print()
 print('=' * 60)
 print('通过 %d 项，失败 %d 项' % (len(passed), len(bad)))

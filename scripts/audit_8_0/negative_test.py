@@ -13,6 +13,7 @@ OUT = ROOT / 'reports/evidence/phase3B8_0'
 PY = str(ROOT / '.venv/Scripts/python.exe')
 M = OUT / 'phase3B8_0_master_audit.md'
 TL = OUT / 'phase3B8_0_timeline_audit.md'
+PLAN = OUT / 'phase3B8_0_remediation_plan.md'
 
 INJECTIONS = [
     ('现行债券代码改回 unknown',
@@ -35,6 +36,10 @@ INJECTIONS = [
      '| 静态数据库权重证据 | **0 / 34**（无一条直接引用官方文件） |',
      '| 缺少官方权重证据 | 15 / 15 |',
      M),
+    ('T2 现有基础改回 0 份',
+     '| 现有基础 | **已有 6 份 L1 官方文件，SHA256 已验证**',
+     '| 现有基础 | **0 份官方文件**',
+     PLAN),
 ]
 
 
@@ -50,6 +55,7 @@ def run_verify():
 def main():
     original = M.read_text(encoding='utf-8')
     tl_original = TL.read_text(encoding='utf-8')
+    plan_original = PLAN.read_text(encoding='utf-8')
     records = []
     try:
         rc0, tail0, _ = run_verify()
@@ -90,12 +96,14 @@ def main():
     finally:
         M.write_text(original, encoding='utf-8', newline='\n')
         TL.write_text(tl_original, encoding='utf-8', newline='\n')
+        PLAN.write_text(plan_original, encoding='utf-8', newline='\n')
 
     rc_final, tail_final, _ = run_verify()
     print()
     print('[恢复后] exit=%d | %s' % (rc_final, tail_final))
     both_restored = (M.read_text(encoding='utf-8') == original
-                     and TL.read_text(encoding='utf-8') == tl_original)
+                     and TL.read_text(encoding='utf-8') == tl_original
+                     and PLAN.read_text(encoding='utf-8') == plan_original)
 
     print()
     print('=' * 60)
@@ -138,7 +146,7 @@ def main():
             'kind': 'negative_test',
             'injections': records,
             'injection_count': len(records),
-            'all_detected': (len(records) == 4
+            'all_detected': (len(records) == 5
                              and all(x['detected'] for x in records)),
             'all_restored': both_restored and all(x['restored']
                                                   for x in records),

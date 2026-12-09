@@ -112,8 +112,10 @@ chk('日志含本轮 generation_id', generation_id() in LOG)
 print('=== D3. 负向测试四项逐项记录 ===')
 NT = MAN.get('negative_test', {})
 chk('manifest 记录负向测试', isinstance(NT, dict) and 'injections' in NT)
-chk('注入项为 4 项', NT.get('injection_count') == 4,
-    str(NT.get('injection_count')))
+_exp_n = NT.get('expected_injection_count')
+chk('注入项数与 negative_test.py 一致',
+    _exp_n is not None and NT.get('injection_count') == _exp_n,
+    'count=%s expected=%s' % (NT.get('injection_count'), _exp_n))
 if isinstance(NT.get('injections'), list):
     names = [x['name'] for x in NT['injections']]
     for expect in ('现行债券代码', '现行权重', '时间线顶部', '结论表'):
@@ -132,8 +134,9 @@ if isinstance(NT.get('injections'), list):
         all(x['restored'] for x in NT['injections'])
         and NT.get('all_restored') is True)
 chk('all_detected 由实际计算（=True）', NT.get('all_detected') is True)
-chk('all_detected 与 _nr.json 一致',
-    NT.get('all_detected') == NR['all_detected'])
+chk('all_detected 与逐项结果一致',
+    NT.get('all_detected')
+    == all(x['detected'] for x in (NT.get('injections') or [])))
 chk('负向测试 exit=0', NR['exit_code'] == 0)
 chk('恢复后基线通过', NR.get('baseline_after_restore_passed') is True)
 

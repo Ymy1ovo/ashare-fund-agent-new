@@ -78,6 +78,9 @@ PREEXXISTING_UNTRACKED = (
 )
 
 
+# 负向测试的期望注入项数（与 negative_test.py 保持一致）
+_EXPECTED_INJECTIONS = 5
+
 TEMP_FILES = ['_vr.json', '_nr.json', '_dv.json',
               '_frozen.json', '.generation.json']
 
@@ -236,7 +239,7 @@ def _build_verify_section():
 
 
 def _build_negative_section():
-    """负向测试：四项逐项记录，all_detected 由实际结果计算。"""
+    """负向测试：逐项记录，all_detected 由实际结果计算。"""
     nr = _negative_result()
     if nr is None:
         return {'error': '缺少 _nr.json，请先执行 negative_test.py --json-out'}
@@ -245,12 +248,12 @@ def _build_negative_section():
         'script': 'scripts/audit_8_0/negative_test.py',
         'injections': items,
         'injection_count': len(items),
-        'all_detected': (len(items) == 4
-                         and all(x['detected'] for x in items)),
+        'all_detected': all(x['detected'] for x in items) if items else False,
+        'expected_injection_count': _EXPECTED_INJECTIONS,
         'all_restored': all(x['restored'] for x in items),
         'baseline_after_restore_passed':
             nr.get('baseline_after_restore_passed'),
-        'note': ('四项注入逐项执行；all_detected 由四项实际结果计算，'
+        'note': ('注入逐项执行；all_detected 由全部实际结果计算，'
                  '非手工填写。'),
     }
 
