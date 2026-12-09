@@ -1346,7 +1346,7 @@ def test_67_version_id_none_uses_verified_range():
     out, diag = _cfv(allc, v)
     assert [c["component_id"] for c in out] == ["a"]
     assert out[0]["binding"] == "date_inferred"
-    assert any(x["reason"] == "date_boundary_mismatch"
+    assert any(x["reason"] == "date_range_mismatch"
                for x in diag["excluded"])
 
 
@@ -1406,11 +1406,18 @@ def test_70_weight_range_both_ends(cf, ct, vf, vt, expect):
 def test_71_weight_range_affects_selection():
     """71. 双端校验真实影响成分选择（不只是辅助函数）。"""
     v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
-    # 版本结束日已知，成分权重结束日未知 -> 应被排除
+    # 无 version_id 时先经过完整区间校验：结束日未知 != 版本结束日已知，
+    # 因此在步骤 2 就被 date_range_mismatch 排除（不会走到步骤 3）。
     allc = [_c("a", vid=None, cf="2026-01-01", ct=None)]
     out, diag = _cfv(allc, v)
     assert out == []
-    assert diag["excluded"][0]["reason"] == \
+    assert diag["excluded"][0]["reason"] == "date_range_mismatch"
+    # 权重区间双端校验本身仍生效：用带 version_id 的成分直接验证
+    allc2 = [_c("b", vid=101, cf="2026-01-01", ct=None)]
+    out2, diag2 = _cfv(allc2, BenchmarkVersion(
+        "v1", "f", "2026-01-01", "2026-05-31", "closed", db_version_id=101))
+    assert out2 == []
+    assert diag2["excluded"][0]["reason"] == \
         "weight_end_unknown_version_end_known"
 
 
@@ -1560,6 +1567,185 @@ def test_77_samples_still_blocked_and_gates_closed():
         assert bc["status"] == STATUS_BLOCKED, code
         assert bc["can_compute_formal_return"] is False, code
         assert bc["benchmark_daily_return"] is None, code
+        assert r["gate"]["ready_for_backtest"] is False
+        assert r["gate"]["ready_for_formal_ranking"] is False
+    g = overall_gate()
+    assert g["ready_for_backtest"] is False
+    assert g["ready_for_formal_ranking"] is False
+    assert g["benchmark_fully_reproducible"] is False
+
+
+# ================================================================ 3B-7.0.4 新增
+from app.fund.benchmark_engine.loader import (  # noqa: E402
+    _check_full_range_identity,
+)
+
+
+def test_78_exact_range_allows_date_inferred():
+    """78. 起止完全一致、无 ID -> 允许 date_inferred。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    allc = [_c("a", vid=None, cf="2026-01-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert [c["component_id"] for c in out] == ["a"]
+    assert out[0]["binding"] == "date_inferred"
+    assert diag["excluded"] == []
+
+
+def test_79_same_start_earlier_end_excluded():
+    """79. 起始相同、结束早于版本结束 -> 排除。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    allc = [_c("a", vid=None, cf="2026-01-01", ct="2026-04-30")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "date_range_mismatch"
+    assert diag["excluded"][0]["component_to"] == "2026-04-30"
+    assert diag["excluded"][0]["version_to"] == "2026-05-31"
+
+
+def test_80_same_start_later_end_excluded():
+    """80. 起始相同、结束晚于版本结束 -> 排除。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    allc = [_c("a", vid=None, cf="2026-01-01", ct="2026-06-30")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "date_range_mismatch"
+
+
+def test_81_different_start_same_end_excluded():
+    """81. 起始不同、结束相同 -> 排除。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed")
+    allc = [_c("a", vid=None, cf="2026-02-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "date_range_mismatch"
+
+
+def test_82_version_end_unknown_component_dated_excluded():
+    """82. 版本结束日未知、成分结束日有日期 -> 排除。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", None, "active")
+    allc = [_c("a", vid=None, cf="2026-01-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "date_range_mismatch"
+
+
+def test_83_both_ends_unknown_allowed():
+    """83. 起止两端都未知 -> 通过完整区间校验。"""
+    v = BenchmarkVersion("vU", "f", None, None, "unknown")
+    allc = [_c("a", vid=None, cf=None, ct=None)]
+    out, diag = _cfv(allc, v)
+    assert [c["component_id"] for c in out] == ["a"]
+    assert out[0]["binding"] == "date_inferred"
+
+
+def test_84_version_start_unknown_component_dated_excluded():
+    """84. 版本起始日未知、成分起始日有日期 -> 排除。"""
+    v = BenchmarkVersion("vU", "f", None, None, "unknown")
+    allc = [_c("a", vid=None, cf="2026-01-01", ct=None)]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "date_range_mismatch"
+
+
+@pytest.mark.parametrize("cf,ct,vf,vt,expect", [
+    # 非法成分起始 / 结束
+    ("不是日期", "2026-05-31", "2026-01-01", "2026-05-31",
+     "invalid_component_from"),
+    ("2026-01-01", "2026/05/31", "2026-01-01", "2026-05-31",
+     "invalid_component_to"),
+    # 非法版本日期
+    ("2026-01-01", "2026-05-31", "2026-13-01", "2026-05-31",
+     "invalid_version_from"),
+    ("2026-01-01", "2026-05-31", "2026-01-01", "2026-05-32",
+     "invalid_version_to"),
+])
+def test_85_invalid_dates_rejected(cf, ct, vf, vt, expect):
+    """85. 非法日期必须排除，不得靠字符串比较绕过。"""
+    assert _check_full_range_identity(cf, ct, vf, vt) == expect
+
+
+def test_86_id_mismatch_even_with_exact_dates_excluded():
+    """86. ID 不匹配但日期完全一致 -> 仍然排除。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed",
+                         db_version_id=101)
+    allc = [_c("a", vid=999, cf="2026-01-01", ct="2026-05-31")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "version_id_mismatch"
+
+
+def test_87_id_match_still_runs_range_check():
+    """87. ID 匹配后继续执行原有区间边界校验。"""
+    v = BenchmarkVersion("v1", "f", "2026-01-01", "2026-05-31", "closed",
+                         db_version_id=101)
+    # ID 对，但权重结束日早于版本起始日 -> 步骤3 拦下
+    allc = [_c("a", vid=101, cf="2026-01-01", ct="2025-12-31")]
+    out, diag = _cfv(allc, v)
+    assert out == []
+    assert diag["excluded"][0]["reason"] == "weight_ends_before_version_start"
+    # ID 对，区间也正常 -> 选中
+    allc2 = [_c("b", vid=101, cf="2026-01-01", ct="2026-05-31")]
+    out2, diag2 = _cfv(allc2, v)
+    assert [c["component_id"] for c in out2] == ["b"]
+    assert out2[0]["binding"] == "version_id"
+
+
+def test_88_full_range_identity_helper_direct():
+    """88. 完整区间一致性辅助函数逐条验证。"""
+    # 两端全等
+    assert _check_full_range_identity(
+        "2026-01-01", "2026-05-31", "2026-01-01", "2026-05-31") is None
+    # 两端全空
+    assert _check_full_range_identity(None, None, None, None) is None
+    # 结束端不等
+    assert _check_full_range_identity(
+        "2026-01-01", "2026-04-30", "2026-01-01", "2026-05-31") == \
+        "date_range_mismatch"
+    # 版本结束未知但成分结束有值
+    assert _check_full_range_identity(
+        "2026-01-01", "2026-05-31", "2026-01-01", None) == \
+        "date_range_mismatch"
+    # 版本起始未知但成分起始有值
+    assert _check_full_range_identity(
+        "2026-01-01", None, None, None) == "date_range_mismatch"
+
+
+def test_89_multi_version_still_blocked_without_by_version():
+    """89. 多版本缺 components_by_version 仍整段阻断。"""
+    v1 = _v("v1", "2026-01-01", "2026-05-31", "closed")
+    v2 = _v("v2", "2026-06-01", None, VERSION_STATUS_ACTIVE)
+    pts = {"2026-02-27": 100.0, "2026-03-02": 110.0}
+    comps = [_stock(cid="a", w=1.0, points=pts, w_from="2026-01-01")]
+    out = compute_range(
+        start_date="2026-03-02", end_date="2026-03-02",
+        versions=[v1, v2], components=comps,
+        calendar=["2026-03-02"], as_of="2026-03-02")
+    assert out["day_count"] == 0
+    assert out["component_binding"] == "global_forbidden"
+    assert out["results"] == []
+
+
+def test_90_no_migration_and_gates_closed():
+    """90. 迁移未执行、门禁全关、样本仍阻断。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    conn = open_readonly()
+    try:
+        assert conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' "
+            "AND name='benchmark_version'").fetchone() is None
+        cols = {r[1] for r in conn.execute(
+            "PRAGMA table_info(benchmark_composite_component)")}
+        assert "version_id" not in cols
+        assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+    finally:
+        conn.close()
+    from app.fund.research.engine import analyze_by_code
+    from app.fund.benchmark_engine.service import overall_gate
+    for code in ("001938", "050002", "161005"):
+        r = analyze_by_code(code)
+        assert r["benchmark_compute"]["status"] == STATUS_BLOCKED, code
+        assert r["benchmark_compute"]["benchmark_daily_return"] is None, code
         assert r["gate"]["ready_for_backtest"] is False
         assert r["gate"]["ready_for_formal_ranking"] is False
     g = overall_gate()

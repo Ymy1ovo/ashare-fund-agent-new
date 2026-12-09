@@ -306,24 +306,18 @@ def components_for_version(conn: sqlite3.Connection, fund_code: str,
                 continue
             # version_id 匹配，仍需做日期双端校验（步骤 2）
         else:
-            # ---- 步骤 2：无 version_id，按区间归属 ----
-            if vf is None:
-                if cf is not None:
-                    reasons.append({
-                        "component_id": c["component_id"],
-                        "reason": "version_start_unknown_but_component_dated",
-                        "component_from": cf,
-                    })
-                    continue
-            else:
-                if cf != vf:
-                    reasons.append({
-                        "component_id": c["component_id"],
-                        "reason": "date_boundary_mismatch",
-                        "component_from": cf,
-                        "version_from": vf,
-                    })
-                    continue
+            # ---- 步骤 2：无 version_id，必须完整起止区间一致 ----
+            # 只匹配起始日是不够的：成分结束日早于版本结束日时，
+            # 该成分并未覆盖整个版本区间，不能当作本版本的成分。
+            rng = _check_full_range_identity(cf, ct, vf, vt)
+            if rng is not None:
+                reasons.append({
+                    "component_id": c["component_id"],
+                    "reason": rng,
+                    "component_from": cf, "component_to": ct,
+                    "version_from": vf, "version_to": vt,
+                })
+                continue
 
         # ---- 步骤 3：权重区间双端校验 ----
         bad = _check_range_against_version(cf, ct, vf, vt)
@@ -348,6 +342,60 @@ def components_for_version(conn: sqlite3.Connection, fund_code: str,
         diagnostics["binding_modes"] = sorted(
             {c.get("binding") for c in out})
     return out
+
+
+
+def _check_full_range_identity(cf, ct, vf, vt) -> str | None:
+    """无 version_id 时的完整起止区间一致性校验。
+
+    只有**两端都完全一致**才允许归入该版本：
+
+    | 版本起始 | 成分起始 | 结果 |
+    | --- | --- | --- |
+    | 已知 | 完全相等 | 继续检查结束日 |
+    | 已知 | 不相等或为空 | 排除 |
+    | 未知 | 也为空 | 继续检查结束日 |
+    | 未知 | 有日期 | 排除 |
+
+    | 版本结束 | 成分结束 | 结果 |
+    | --- | --- | --- |
+    | 已知 | 完全相等 | 通过 |
+    | 已知 | 不相等或为空 | 排除 |
+    | 未知 | 也为空 | 通过 |
+    | 未知 | 有日期 | 排除 |
+
+    返回 ``None`` 表示通过，否则返回排除原因码。
+    """
+    # 日期合法性：任一非空但无法解析 -> 拒绝，不允许字符串比较绕过
+    for raw, code in ((cf, "invalid_component_from"),
+                      (ct, "invalid_component_to"),
+                      (vf, "invalid_version_from"),
+                      (vt, "invalid_version_to")):
+        if raw is not None and _parse_day(raw) is None:
+            return code
+
+    cfs = _parse_day(cf)
+    cts = _parse_day(ct)
+    vfs = _parse_day(vf)
+    vts = _parse_day(vt)
+
+    # ---- 起始端 ----
+    if vfs is None:
+        if cfs is not None:
+            return "date_range_mismatch"
+    else:
+        if cfs != vfs:
+            return "date_range_mismatch"
+
+    # ---- 结束端 ----
+    if vts is None:
+        if cts is not None:
+            return "date_range_mismatch"
+    else:
+        if cts != vts:
+            return "date_range_mismatch"
+
+    return None
 
 
 def _parse_day(value) -> str | None:
