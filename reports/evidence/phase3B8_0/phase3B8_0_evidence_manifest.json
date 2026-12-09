@@ -1,98 +1,88 @@
 {
  "phase": "3B-8.0.1.1.4",
- "generated_at": "2026-12-09T15:21:39.441021",
- "input_head": "824d46261e072e6e4d07125b0ce36bc223685587",
+ "generated_at": "2026-12-09T15:30:02.736787",
+ "input_head": "a0c280c558b0eaf6d5b757ca307bdb2699532fea",
  "generation_id": "3B-8.0.1.1.4",
- "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/meta.py\n M scripts/audit_8_0/pipeline.py\n M scripts/audit_8_0/verify_delivery.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? scripts/audit_8_0/_frozen.json",
+ "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/pipeline.py\n M scripts/audit_8_0/verify_delivery.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/",
  "worktree_summary": {
-  "total_lines": 14,
-  "tracked_modified": 12,
-  "untracked_new": [
-   "scripts/audit_8_0/_frozen.json"
-  ],
+  "total_lines": 12,
+  "tracked_modified": 11,
+  "untracked_new": [],
   "untracked_preexisting_count": 1,
   "is_clean": false,
   "note": "工作区是否干净以 is_clean 为准；本次提交前会存在 tracked_modified，提交后应为 0。既有未跟踪证据目录不擅自删除。"
  },
  "worktree_snapshot_timing": {
-  "snapshot_taken_at": "2026-12-09T15:21:58.487827",
-  "snapshot_stage": "manifest 定稿阶段（阶段11）",
-  "cleanup_two_phases": {
-   "phase_1": {
-    "stage": "阶段9（写日志与定稿 manifest 之前）",
-    "files": [
-     "_vr.json",
-     "_nr.json",
-     "_dv.json"
-    ],
-    "reason": "这三项在 manifest 定稿前已无用途"
-   },
-   "phase_2": {
-    "stage": "阶段11 之后（manifest 定稿完成后）",
-    "files": [
-     "_frozen.json",
-     ".generation.json"
-    ],
-    "reason": "_frozen.json 是 manifest 的唯一数据源，.generation.json 提供生成批次信息，两者必须存活到 manifest 写完。"
-   }
-  },
-  "relationship": "partial_cleanup_before_snapshot",
-  "relationship_cn": "快照采集于阶段11；此前阶段9 已清理 3 项临时文件，而 _frozen.json 与 .generation.json 因被 manifest 依赖，必须保留到定稿之后才删除。因此本快照**不是**全部清理后的状态，而是\"清理部分完成\"的中间态。",
-  "temp_files_remaining_at_snapshot": [
-   "_frozen.json"
-  ],
-  "temp_files_all_cleared_at_snapshot": false,
-  "temp_files_cleared_after_snapshot": [
-   "_frozen.json",
-   ".generation.json"
-  ],
-  "final_state_all_cleared": "见 temp_file_cleanup.all_cleared",
-  "verified_by": "实际文件存在性检查（Path.exists）",
-  "not_claimed": "不声称快照采集于全部清理之后；四个原始临时文件中，3 项已在快照前清理，2 项在快照后清理。"
+  "snapshot_taken_at": "2026-12-09T15:30:20.594547",
+  "snapshot_stage": "阶段11（manifest 定稿）",
+  "cleanup_stage": "阶段9（manifest 定稿之前）",
+  "cleanup_time": "2026-12-09T15:30:19.880640",
+  "relationship": "cleanup_before_snapshot",
+  "relationship_cn": "五个临时文件在阶段9 统一清理完成，本快照采集于清理之后，反映的是清理后的真实工作区状态。",
+  "temp_files_remaining_at_snapshot": [],
+  "temp_files_all_cleared_at_snapshot": true,
+  "verified_by": "实际文件存在性检查（Path.exists）"
  },
  "temp_file_cleanup": {
   "targets": [
    {
     "file": "_vr.json",
-    "exists_now": false
+    "existed_before_cleanup": true,
+    "cleanup_stage": "阶段9",
+    "removed": true,
+    "exists_after_cleanup": false,
+    "target_final_state": "not_exists",
+    "reason": "内容验证结果已固化",
+    "final_exists": false
    },
    {
     "file": "_nr.json",
-    "exists_now": false
+    "existed_before_cleanup": true,
+    "cleanup_stage": "阶段9",
+    "removed": true,
+    "exists_after_cleanup": false,
+    "target_final_state": "not_exists",
+    "reason": "负向测试结果已固化",
+    "final_exists": false
    },
    {
     "file": "_dv.json",
-    "exists_now": false
+    "existed_before_cleanup": true,
+    "cleanup_stage": "阶段9",
+    "removed": true,
+    "exists_after_cleanup": false,
+    "target_final_state": "not_exists",
+    "reason": "交付核验结果已固化",
+    "final_exists": false
    },
    {
     "file": "_frozen.json",
-    "exists_now": true
+    "existed_before_cleanup": true,
+    "cleanup_stage": "阶段9",
+    "removed": true,
+    "exists_after_cleanup": false,
+    "target_final_state": "not_exists",
+    "reason": "已读入进程内存",
+    "final_exists": false
    },
    {
     "file": ".generation.json",
-    "exists_now": false
+    "existed_before_cleanup": true,
+    "cleanup_stage": "阶段9",
+    "removed": true,
+    "exists_after_cleanup": false,
+    "target_final_state": "not_exists",
+    "reason": "生成批次已读入内存",
+    "final_exists": false
    }
   ],
-  "exists_now_semantics": "exists_now 为**生成 manifest 这一时刻**的真实检查结果，不是最终交付状态。",
-  "still_present": [
-   "_frozen.json"
-  ],
-  "still_present_at_manifest_write": [
-   "_frozen.json"
-  ],
-  "all_cleared_at_manifest_write": false,
-  "all_cleared": false,
-  "early_phase_files_cleared": true,
-  "late_phase_files": [
-   "_frozen.json",
-   ".generation.json"
-  ],
-  "late_phase_cleanup_stage": "阶段11 之后（manifest 写完之后）",
-  "final_state": {
-   "note": "最终交付时四个临时文件全部不存在；本 manifest 记录的是定稿时刻快照，_frozen.json 与 .generation.json 在定稿后才删除。",
-   "verified_by": "pipeline.py 阶段11 后的清理与原位检查"
-  },
-  "source": "实际文件存在性检查（Path.exists）；清理动作由 pipeline.py 阶段9 与阶段11后 两批执行。日志第四部分记录清理前/已删除/清理后三态。"
+  "target_count": 5,
+  "still_present": [],
+  "all_cleared": true,
+  "cleanup_completed": true,
+  "cleanup_time": "2026-12-09T15:30:19.880640",
+  "final_verified_at": "2026-12-09T15:30:19.882635",
+  "source": "pipeline.py 阶段9 真实执行 + manifest 生成时的文件存在性复核"
  },
  "database": {
   "path": "data/fund_agent.db",
@@ -117,35 +107,35 @@
  "report_metadata": [
   {
    "file": "phase3B8_0_index_data_audit.md",
-   "input_head": "824d46261e072e6e4d07125b0ce36bc223685587",
+   "input_head": "a0c280c558b0eaf6d5b757ca307bdb2699532fea",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_master_audit.md",
-   "input_head": "824d46261e072e6e4d07125b0ce36bc223685587",
+   "input_head": "a0c280c558b0eaf6d5b757ca307bdb2699532fea",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_remediation_plan.md",
-   "input_head": "824d46261e072e6e4d07125b0ce36bc223685587",
+   "input_head": "a0c280c558b0eaf6d5b757ca307bdb2699532fea",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_timeline_audit.md",
-   "input_head": "824d46261e072e6e4d07125b0ce36bc223685587",
+   "input_head": "a0c280c558b0eaf6d5b757ca307bdb2699532fea",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
   },
   {
    "file": "phase3B8_0_weight_evidence_audit.md",
-   "input_head": "824d46261e072e6e4d07125b0ce36bc223685587",
+   "input_head": "a0c280c558b0eaf6d5b757ca307bdb2699532fea",
    "revision": "3B-8.0.1.1.4",
    "batch": "3B-8.0.1.1.4",
    "head_matches_current": true
@@ -154,37 +144,37 @@
  "this_round_reports": [
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md",
-   "sha256": "61f3bbd5ade3206a956cfd0166c42fcac751e153f7f0236641a72c6457bef6ef",
+   "sha256": "796a2bf8410f25c5ceee3237228bf51764a0711ae0a6a1b4c5001f2521dce6bf",
    "bytes": 11688
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_master_audit.md",
-   "sha256": "6ba5feb016ef9960176a4dade606e3ef28d8735dd10f787ef40fb7b39f9c1834",
+   "sha256": "8ffb4119fc1392813d2ab1281582109e39293f5d0170a258be72a72579dda816",
    "bytes": 20414
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md",
-   "sha256": "a730c2f8942df5d58e7a0ee5f36c1d7d60350f236b878811b4fadb22d2f84c5f",
+   "sha256": "229c8e5ea462099ea01593a31a7306fc74dc73a4851d5cad7a1b8e82f0fdf322",
    "bytes": 11725
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md",
-   "sha256": "040e5eeac2410e3023ad8530aa4afaa3c024d099cefc9931235ecd520093deed",
+   "sha256": "d50c000f99a8b3cd180ae946f28e85f9ee2276db78c044f66cab5f23c19c46d8",
    "bytes": 12990
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md",
-   "sha256": "93a83980e04093a95789c04c08ddeceb6392c8ec5a6419682bb4a56a172bfcc6",
+   "sha256": "a2d0e2c068dd3b3703c5fa9348c6b57b9b51d4275ddd421096624be0063602a9",
    "bytes": 13690
   }
  ],
  "fact_data_file": {
   "file": "reports/evidence/phase3B8_0/_audit_facts.json",
-  "sha256": "7da226b8e426043229ab3817f2d3c0397645efdda718c890da9e874ccd7db7b9"
+  "sha256": "7548c020180b602e98206506c3d293fa6b365ddb248b1023341e284ac1315e6b"
  },
  "audit_verification_log": {
   "file": "reports/evidence/phase3B8_0/audit_verification_log.txt",
-  "sha256": "712b620c21273e57d21505d005e1370c9a96718402d11965323a3bd435d21fc8",
+  "sha256": "b0f15578556124f225c799ee66d6cf8e4a56281f319eeb71d4930fe64221c7ec",
   "kind": "content_verification",
   "checks_total": 122,
   "checks_passed": 122,

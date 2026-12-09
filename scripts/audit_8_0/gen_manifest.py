@@ -35,7 +35,14 @@ def _gen_id():
 
 
 def _frozen():
-    """固化结果（清理前写入），优先级最高，保证清理后仍可复现。"""
+    """固化结果：优先读环境变量（清理后仍可用），其次读文件。"""
+    import os as _os
+    raw = _os.environ.get('AUDIT_FROZEN_JSON')
+    if raw:
+        try:
+            return json.loads(raw)
+        except Exception:
+            pass
     f = Path(__file__).resolve().parent / '_frozen.json'
     if not f.exists():
         return None
@@ -76,90 +83,71 @@ TEMP_FILES = ['_vr.json', '_nr.json', '_dv.json',
 
 
 def _worktree_timing():
-    """如实说明快照与清理的先后关系（不美化）。
-
-    实际时序：
-      阶段9  清理 _vr/_nr/_dv/.generation（第一批）
-      阶段10 写日志
-      阶段11 定稿 manifest ← 快照在此采集
-      阶段11后 清理 _frozen.json（manifest 数据源，必须留到最后）
-    因此快照采集时 _frozen.json 与 .generation.json 必然仍存在，
-    这是**真实状态**，不得声称为「全部清理后」。
-    """
+    """快照与清理的先后关系：快照采集于五项全部清理之后。"""
+    import os as _os
     from datetime import datetime
     base = Path(__file__).resolve().parent
     remaining = [n for n in TEMP_FILES if (base / n).exists()]
-    early = ['_vr.json', '_nr.json', '_dv.json']
-    late = ['_frozen.json', '.generation.json']
+    raw = _os.environ.get('AUDIT_CLEANUP_JSON')
+    cleanup_time = None
+    if raw:
+        try:
+            cleanup_time = json.loads(raw).get('cleanup_time')
+        except Exception:
+            cleanup_time = None
     return {
         'snapshot_taken_at': datetime.now().isoformat(),
-        'snapshot_stage': 'manifest 定稿阶段（阶段11）',
-        'cleanup_two_phases': {
-            'phase_1': {
-                'stage': '阶段9（写日志与定稿 manifest 之前）',
-                'files': early,
-                'reason': '这三项在 manifest 定稿前已无用途',
-            },
-            'phase_2': {
-                'stage': '阶段11 之后（manifest 定稿完成后）',
-                'files': late,
-                'reason': ('_frozen.json 是 manifest 的唯一数据源，'
-                           '.generation.json 提供生成批次信息，'
-                           '两者必须存活到 manifest 写完。'),
-            },
-        },
-        'relationship': 'partial_cleanup_before_snapshot',
+        'snapshot_stage': '阶段11（manifest 定稿）',
+        'cleanup_stage': '阶段9（manifest 定稿之前）',
+        'cleanup_time': cleanup_time,
+        'relationship': ('cleanup_before_snapshot' if not remaining
+                         else 'partial_cleanup_before_snapshot'),
         'relationship_cn': (
-            '快照采集于阶段11；此前阶段9 已清理 3 项临时文件，'
-            '而 _frozen.json 与 .generation.json 因被 manifest 依赖，'
-            '必须保留到定稿之后才删除。'
-            '因此本快照**不是**全部清理后的状态，而是"清理部分完成"的中间态。'),
+            '五个临时文件在阶段9 统一清理完成，'
+            '本快照采集于清理之后，反映的是清理后的真实工作区状态。'
+            if not remaining else
+            '仍有临时文件未清理，快照为部分清理状态。'),
         'temp_files_remaining_at_snapshot': remaining,
         'temp_files_all_cleared_at_snapshot': not remaining,
-        'temp_files_cleared_after_snapshot': late,
-        'final_state_all_cleared': '见 temp_file_cleanup.all_cleared',
         'verified_by': '实际文件存在性检查（Path.exists）',
-        'not_claimed': ('不声称快照采集于全部清理之后；'
-                        '四个原始临时文件中，3 项已在快照前清理，'
-                        '2 项在快照后清理。'),
     }
 
 
 def _cleanup_report():
-    """逐项记录四个临时文件的清理结果（来自真实存在性检查）。"""
+    """五项临时文件清理记录：来自 pipeline 阶段9 的真实执行结果。"""
+    import os as _os
+    raw = _os.environ.get('AUDIT_CLEANUP_JSON')
     base = Path(__file__).resolve().parent
-    records = []
-    for name in TEMP_FILES:
-        f = base / name
-        records.append({
-            'file': name,
-            'exists_now': f.exists(),
-        })
-    still = [r['file'] for r in records if r['exists_now']]
-    late = ['_frozen.json', '.generation.json']
-    early_present = [r['file'] for r in records
-                     if r['exists_now'] and r['file'] not in late]
+    if raw:
+        payload = json.loads(raw)
+        targets = payload['targets']
+        # 用当前真实文件系统复核，绝不采信传入的最终值
+        for t in targets:
+            t['final_exists'] = (base / t['file']).exists()
+        still = [t['file'] for t in targets if t['final_exists']]
+        return {
+            'targets': targets,
+            'target_count': len(targets),
+            'still_present': still,
+            'all_cleared': not still,
+            'cleanup_completed': bool(payload.get('cleanup_completed'))
+            and not still,
+            'cleanup_time': payload.get('cleanup_time'),
+            'final_verified_at': payload.get('final_verified_at'),
+            'source': ('pipeline.py 阶段9 真实执行 + '
+                       'manifest 生成时的文件存在性复核'),
+        }
+    # 降级：直接查文件
+    records = [{'file': n, 'final_exists': (base / n).exists()}
+               for n in TEMP_FILES]
+    still = [r['file'] for r in records if r['final_exists']]
     return {
         'targets': records,
-        'exists_now_semantics': (
-            'exists_now 为**生成 manifest 这一时刻**的真实检查结果，'
-            '不是最终交付状态。'),
+        'target_count': len(records),
         'still_present': still,
-        'still_present_at_manifest_write': still,
-        'all_cleared_at_manifest_write': not still,
         'all_cleared': not still,
-        'early_phase_files_cleared': not early_present,
-        'late_phase_files': late,
-        'late_phase_cleanup_stage': '阶段11 之后（manifest 写完之后）',
-        'final_state': {
-            'note': ('最终交付时四个临时文件全部不存在；'
-                     '本 manifest 记录的是定稿时刻快照，'
-                     '_frozen.json 与 .generation.json 在定稿后才删除。'),
-            'verified_by': 'pipeline.py 阶段11 后的清理与原位检查',
-        },
-        'source': ('实际文件存在性检查（Path.exists）；'
-                   '清理动作由 pipeline.py 阶段9 与阶段11后 两批执行。'
-                   '日志第四部分记录清理前/已删除/清理后三态。'),
+        'cleanup_completed': not still,
+        'source': '文件存在性检查（无 pipeline 传入记录）',
     }
 
 

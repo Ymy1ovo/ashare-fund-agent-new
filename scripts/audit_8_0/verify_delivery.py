@@ -207,79 +207,57 @@ existing = [f for f in temp_files if (BASE / f).exists()]
 chk('临时补丁脚本已清理', not existing, str(existing))
 
 _STRICT = '--strict-cleanup' in sys.argv
-print('=== D7. 清理结果与快照时序 ===')
+print('=== D7. 清理结果与快照时序（统一状态机）===')
 if '--strict-cleanup' not in sys.argv:
     print('SKIP D7（预检阶段，清理尚未执行；由阶段12 以 --strict-cleanup 校验）')
 else:
     TIMING = MAN.get('worktree_snapshot_timing', {})
     CLEAN = MAN.get('temp_file_cleanup', {})
     _base = Path(__file__).resolve().parent
-    _residue = [r['file'] for r in CLEAN.get('targets', [])
-                if (_base / r['file']).exists()]
+    EXPECTED = ['_vr.json', '_nr.json', '_dv.json',
+                '_frozen.json', '.generation.json']
 
     chk('manifest 记录快照时点', bool(TIMING.get('snapshot_taken_at')))
-    chk('manifest 记录清理阶段', bool(TIMING.get('cleanup_stage'))
-        or bool(TIMING.get('cleanup_two_phases')))
-    chk('快照时序关系已声明',
-        TIMING.get('relationship') in ('cleanup_before_snapshot',
-                                       'partial_cleanup_before_snapshot'),
+    chk('快照与清理关系为 cleanup_before_snapshot',
+        TIMING.get('relationship') == 'cleanup_before_snapshot',
         TIMING.get('relationship'))
+    chk('快照声明清理后无残留',
+        TIMING.get('temp_files_all_cleared_at_snapshot') is True,
+        str(TIMING.get('temp_files_remaining_at_snapshot')))
 
-    _tp = TIMING.get('cleanup_two_phases')
-    chk('两阶段清理计划已记录', isinstance(_tp, dict))
-    if isinstance(_tp, dict):
-        chk('阶段1 清理 _vr/_nr/_dv',
-            set(_tp['phase_1']['files'])
-            == {'_vr.json', '_nr.json', '_dv.json'},
-            str(_tp['phase_1']['files']))
-        chk('阶段2 清理 _frozen/.generation',
-            set(_tp['phase_2']['files'])
-            == {'_frozen.json', '.generation.json'},
-            str(_tp['phase_2']['files']))
-
-    _snap = TIMING.get('temp_files_remaining_at_snapshot') or []
-    chk('快照残留不超过阶段2 待清理项',
-        set(_snap) <= {'_frozen.json', '.generation.json'}, str(_snap))
-    chk('未声称快照在全部清理之后',
-        TIMING.get('temp_files_all_cleared_at_snapshot') is not True
-        or not _snap,
-        'all_cleared=%s residue=%s'
-        % (TIMING.get('temp_files_all_cleared_at_snapshot'), _snap))
-    chk('声明了快照后仍需清理的文件',
-        bool(TIMING.get('temp_files_cleared_after_snapshot')))
-
-    chk('manifest 记录逐项清理结果（%d 项）'
-        % len(CLEAN.get('targets') or []),
-        isinstance(CLEAN.get('targets'), list)
-        and len(CLEAN['targets']) >= 4,
-        str(len(CLEAN.get('targets') or [])))
+    chk('清理清单恰为 5 项',
+        CLEAN.get('target_count') == 5, str(CLEAN.get('target_count')))
+    _files = [t['file'] for t in (CLEAN.get('targets') or [])]
+    chk('五个文件全部在册', set(_files) == set(EXPECTED), str(_files))
     chk('清理结果来自真实存在性检查',
-        '存在性检查' in (CLEAN.get('source') or ''))
-    # CLEAN 中的 exists_now 是「manifest 定稿时」的状态；
-    # _frozen/.generation 在定稿后才删，故其记录值为 True 属正确。
-    # 只对阶段1 三项要求「记录值=False 且当前=False」。
-    for r in CLEAN.get('targets', []):
-        _cur = (_base / r['file']).exists()
-        if r['file'] in ('_vr.json', '_nr.json', '_dv.json'):
-            chk('实测一致 %s' % r['file'],
-                r['exists_now'] == _cur, 'rec=%s cur=%s'
-                % (r['exists_now'], _cur))
-        else:
-            chk('%s 已记录且当前已清理' % r['file'],
-                not _cur, 'cur=%s' % _cur)
-    chk('manifest 记录了清理完成情况（all_cleared 字段存在）',
-        'all_cleared' in CLEAN, str(CLEAN.get('all_cleared')))
-    chk('当前实测无临时文件残留', not _residue, str(_residue))
+        '存在性检查' in (CLEAN.get('source') or '')
+        or '真实执行' in (CLEAN.get('source') or ''),
+        CLEAN.get('source'))
+    for t in (CLEAN.get('targets') or []):
+        _actual = (_base / t['file']).exists()
+        chk('%s 最终不存在' % t['file'], not _actual, 'actual=%s' % _actual)
+        chk('%s 最终状态记录一致' % t['file'],
+            t.get('final_exists') == _actual,
+            'rec=%s actual=%s' % (t.get('final_exists'), _actual))
+        chk('%s 有清理阶段记录' % t['file'], bool(t.get('cleanup_stage')),
+            str(t.get('cleanup_stage')))
+        chk('%s 记录了清理前状态' % t['file'],
+            'existed_before_cleanup' in t)
+        chk('%s 记录了是否实际删除' % t['file'], 'removed' in t)
+
+    chk('all_cleared=True', CLEAN.get('all_cleared') is True,
+        str(CLEAN.get('all_cleared')))
+    chk('cleanup_completed=True', CLEAN.get('cleanup_completed') is True,
+        str(CLEAN.get('cleanup_completed')))
+    chk('still_present 为空',
+        not (CLEAN.get('still_present') or []),
+        str(CLEAN.get('still_present')))
+    chk('记录了 final_verified_at', bool(CLEAN.get('final_verified_at')))
+    chk('记录了 cleanup_time', bool(CLEAN.get('cleanup_time')))
 
     _wt = MAN.get('worktree_porcelain', '') or ''
-    for name in ('_vr.json', '_nr.json', '_dv.json'):
-        chk('工作区快照不含 %s（阶段1 已清理）' % name, name not in _wt)
-    _late = TIMING.get('temp_files_cleared_after_snapshot') or []
-    for name in ('_frozen.json', '.generation.json'):
-        _in = name in _wt
-        chk('%s 若在快照中则须已声明' % name,
-            (not _in) or (name in _late),
-            'in_snapshot=%s declared=%s' % (_in, name in _late))
+    for name in EXPECTED:
+        chk('工作区快照不含 %s' % name, name not in _wt)
 
 print('交付完整性：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
