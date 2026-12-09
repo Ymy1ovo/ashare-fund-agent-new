@@ -22,7 +22,11 @@ from typing import Sequence
 from app.fund.benchmark_engine.basis import (
     BASIS_CASH_RATE, BASIS_UNKNOWN, COMPONENT_BOND_INDEX, COMPONENT_CASH,
     COMPONENT_FIXED, COMPONENT_STOCK_INDEX, BasisAssessment,
-    assess_component_basis, daily_cash_return, mixed_basis_conflict,
+    assess_component_basis, check_series_matches_contract_basis,
+    daily_cash_return, mixed_basis_conflict,
+)
+from app.fund.benchmark_engine.evidence import (
+    validate_weight_evidence, weight_applies_on,
 )
 from app.fund.benchmark_engine.timeline import (
     BenchmarkVersion, assess_timeline, select_version_for_date,
@@ -52,6 +56,8 @@ class ComponentSeries:
     index_native_basis: str | None = None
     index_code: str | None = None
     index_code_specified_by_contract: bool = False
+    # **实际加载的行情序列**属于哪种口径（必须与合同口径一致）
+    series_basis: str | None = None
     # 合同指定的收益口径
     contract_basis: str | None = None
     contract_basis_evidence: str | None = None
@@ -59,6 +65,9 @@ class ComponentSeries:
     # 现金计息规则
     cash_rule: dict | None = None
     weight_evidence: str | None = None
+    weight_evidence_level: str | None = None
+    weight_effective_from: str | None = None
+    weight_effective_to: str | None = None
 
 
 @dataclass
@@ -230,6 +239,31 @@ def compute_daily_benchmark(*, trade_date: str,
         res.blocked_reasons.append("存在负权重: %s" % "、".join(bad_w))
         return res
 
+    # ---- 2b. 权重证据强制校验（权重合计 100% 不能替代证据）----
+    weight_issues = []
+    for cs in components:
+        v = validate_weight_evidence(
+            cs.weight_evidence, evidence_level=cs.weight_evidence_level,
+            effective_from=cs.weight_effective_from,
+            effective_to=cs.weight_effective_to)
+        res.data_quality.setdefault("weight_evidence", {})[
+            cs.component_id] = v
+        if not v["valid"]:
+            for p_ in v["problems"]:
+                weight_issues.append("%s: %s" % (cs.component_id, p_))
+            continue
+        # 权重适用区间必须覆盖本次计算日
+        if not weight_applies_on(cs.weight_effective_from,
+                                 cs.weight_effective_to, trade_date):
+            weight_issues.append(
+                "%s: 权重适用区间不覆盖 %s（from=%s, to=%s）"
+                % (cs.component_id, trade_date, cs.weight_effective_from,
+                   cs.weight_effective_to))
+    if weight_issues:
+        res.blocked_reasons.extend(weight_issues)
+        res.status = STATUS_BLOCKED
+        return res
+
     # ---- 3. 口径校验 ----
     basis_map = {}
     for cs in components:
@@ -248,6 +282,18 @@ def compute_daily_benchmark(*, trade_date: str,
         if not ba.known:
             for p in ba.problems:
                 res.blocked_reasons.append("%s: %s" % (cs.component_id, p))
+
+        # 指数类成分：合同口径必须与实际加载序列口径一致
+        if cs.component_kind in (COMPONENT_STOCK_INDEX, COMPONENT_BOND_INDEX):
+            chk = check_series_matches_contract_basis(
+                contract_basis=cs.contract_basis,
+                series_basis=cs.series_basis,
+                index_code=cs.index_code)
+            res.data_quality.setdefault("series_basis_check", {})[
+                cs.component_id] = chk
+            if not chk["ok"]:
+                res.blocked_reasons.append(
+                    "%s: %s" % (cs.component_id, chk["reason"]))
 
     # 指数自身口径与合同口径冲突提示（只提示，不阻断——
     # 因为合同口径优先；但若合同口径缺失则上面已阻断）

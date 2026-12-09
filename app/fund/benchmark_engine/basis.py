@@ -236,3 +236,65 @@ def mixed_basis_conflict(component_bases: dict) -> list:
                 "reason": "同类成分口径不一致，禁止混用",
             })
     return conflicts
+
+
+# ---------------------------------------------------------------- 口径与序列一致性
+BASIS_TO_SERIES_BASIS = {
+    BASIS_PRICE: (BASIS_PRICE,),
+    BASIS_TOTAL: (BASIS_TOTAL,),
+    BASIS_NET: (BASIS_NET,),
+    BASIS_FULL_PRICE: (BASIS_FULL_PRICE,),
+    BASIS_NET_PRICE: (BASIS_NET_PRICE,),
+    BASIS_WEALTH: (BASIS_WEALTH,),
+}
+
+
+def check_series_matches_contract_basis(*, contract_basis: str | None,
+                                        series_basis: str | None,
+                                        index_code: str | None) -> dict:
+    """校验「合同指定口径」与实际加载的行情序列口径是否一致。
+
+    **这是本轮最关键的一致性闸门**：不允许出现
+    「用 000300 价格行情算出结果，却标记为 H00300 全收益口径」。
+
+    返回::
+
+        {"ok": bool, "reason": str, "contract_basis":..., "series_basis":...}
+
+    判定：
+    - 合同口径缺失 -> 不 ok（无法确认）
+    - 序列口径缺失 -> 不 ok（不知道拿到的是什么序列）
+    - 两者不等 -> 不 ok，且明确指出不匹配
+    - 现金类 -> 由调用方另行处理，不走本函数
+    """
+    cb = (contract_basis or "").strip() or None
+    sb = (series_basis or "").strip() or None
+    code = index_code or "?"
+
+    if cb is None:
+        return {"ok": False, "contract_basis": cb, "series_basis": sb,
+                "reason": "%s 合同收益口径未取得，无法确认行情序列口径" % code}
+    if cb == BASIS_UNKNOWN:
+        return {"ok": False, "contract_basis": cb, "series_basis": sb,
+                "reason": "%s 合同收益口径为 unknown，禁止计算" % code}
+    if sb is None:
+        return {"ok": False, "contract_basis": cb, "series_basis": sb,
+                "reason": ("%s 已加载行情序列但缺少序列口径标识，"
+                           "无法确认其为 %s" % (code, BASIS_LABELS.get(cb, cb)))}
+    if sb == BASIS_UNKNOWN:
+        return {"ok": False, "contract_basis": cb, "series_basis": sb,
+                "reason": ("%s 行情序列口径为 unknown，"
+                           "不能当作 %s 使用" % (code, BASIS_LABELS.get(cb, cb)))}
+
+    allowed = BASIS_TO_SERIES_BASIS.get(cb, ())
+    if sb not in allowed:
+        return {
+            "ok": False, "contract_basis": cb, "series_basis": sb,
+            "reason": ("合同口径与行情序列不匹配：合同要求 %s（%s），"
+                       "但实际可用序列为 %s（%s），"
+                       "禁止用其它口径的行情冒充" % (
+                           BASIS_LABELS.get(cb, cb), cb,
+                           BASIS_LABELS.get(sb, sb), sb)),
+        }
+    return {"ok": True, "contract_basis": cb, "series_basis": sb,
+            "reason": "口径一致：%s" % BASIS_LABELS.get(cb, cb)}

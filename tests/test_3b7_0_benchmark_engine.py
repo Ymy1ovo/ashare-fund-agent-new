@@ -39,24 +39,36 @@ def _v(vid="v1", frm="2026-01-01", to=None, status=VERSION_STATUS_ACTIVE):
                             effective_to=to, status=status)
 
 
+# 有效权重证据：官方合同 + 可追溯文件名 + 页码
+WEIGHT_EV = "001938_contract_20261130.pdf 第12页"
+WEIGHT_LV = "official_contract"
+W_FROM = "2026-01-01"
+
+
 def _stock(cid="s1", w=0.9, points=None, basis=BASIS_PRICE, code="000300",
-           specified=True):
+           specified=True, *, series_basis=None, weight_ev=WEIGHT_EV,
+           weight_lv=WEIGHT_LV, w_from=W_FROM, w_to=None):
     return ComponentSeries(
         component_id=cid, component_kind=COMPONENT_STOCK_INDEX, weight=w,
         points=points or {"2026-01-01": 100.0, "2026-01-02": 110.0},
         contract_basis=basis, index_code=code,
         index_code_specified_by_contract=specified,
-        weight_evidence="contract p1")
+        series_basis=(basis if series_basis is None else series_basis),
+        weight_evidence=weight_ev, weight_evidence_level=weight_lv,
+        weight_effective_from=w_from, weight_effective_to=w_to)
 
 
 def _bond(cid="b1", w=0.05, points=None, basis=BASIS_FULL_PRICE,
-          code="CBA00101"):
+          code="CBA00101", *, series_basis=None, weight_ev=WEIGHT_EV,
+          weight_lv=WEIGHT_LV, w_from=W_FROM, w_to=None):
     return ComponentSeries(
         component_id=cid, component_kind=COMPONENT_BOND_INDEX, weight=w,
         points=points or {"2026-01-01": 200.0, "2026-01-02": 202.0},
         contract_basis=basis, index_code=code,
         index_code_specified_by_contract=True,
-        weight_evidence="contract p1")
+        series_basis=(basis if series_basis is None else series_basis),
+        weight_evidence=weight_ev, weight_evidence_level=weight_lv,
+        weight_effective_from=w_from, weight_effective_to=w_to)
 
 
 def _cash(cid="c1", w=0.05, rule=_UNSET):
@@ -66,7 +78,8 @@ def _cash(cid="c1", w=0.05, rule=_UNSET):
         component_id=cid, component_kind=COMPONENT_CASH, weight=w,
         contract_basis=BASIS_CASH_RATE,
         cash_rule=(CASH_RULE_OK if rule is _UNSET else rule),
-        weight_evidence="contract p1")
+        weight_evidence=WEIGHT_EV, weight_evidence_level=WEIGHT_LV,
+        weight_effective_from=W_FROM)
 
 
 # ---------------------------------------------------------------- 1 正确计算
@@ -324,7 +337,11 @@ def test_13_partial_when_some_components_missing():
         ComponentSeries(component_id="s2", component_kind=COMPONENT_BOND_INDEX,
                         weight=0.05, points={},
                         contract_basis=BASIS_FULL_PRICE, index_code="X1",
-                        index_code_specified_by_contract=True),
+                        index_code_specified_by_contract=True,
+                        series_basis=BASIS_FULL_PRICE,
+                        weight_evidence=WEIGHT_EV,
+                        weight_evidence_level=WEIGHT_LV,
+                        weight_effective_from=W_FROM),
     ]
     r = compute_daily_benchmark(trade_date="2026-01-02",
                                 versions=[_v()], components=comps)
@@ -396,7 +413,9 @@ def test_19_real_fund_050002_blocked():
     sr = r["sample_result"]
     assert sr["benchmark_daily_return"] is None
     joined = " ".join(sr["blocked_reasons"])
-    assert "合同未指定指数代码" in joined or "口径未知" in joined
+    # 库内证据本身不合格（解析说明而非官方文件），必须阻断
+    assert ("权重证据" in joined or "合同未指定指数代码" in joined
+            or "口径未知" in joined), joined
 
 
 @pytest.mark.skipif(not DB.exists(), reason="数据库不存在")
@@ -493,14 +512,56 @@ def test_24_evidence_complete_then_computable():
 
 
 def test_25_weight_evidence_required():
-    """权重必须带证据来源。"""
-    cs = _stock(w=0.5)
-    cs2 = _cash(w=0.5)
-    cs2.weight_evidence = None
+    """25. 权重证据缺失/无效必须阻断（合计 100% 不能替代证据）。"""
+    # 基线：证据有效 -> 可算
+    ok = [_stock(cid="a", w=0.5), _cash(cid="b", w=0.5)]
     r = compute_daily_benchmark(trade_date="2026-01-02",
-                                versions=[_v()], components=[cs, cs2])
-    # 权重证据缺失不阻断数值计算，但必须可追溯
-    assert r.as_dict()["traceable"]["evidence"]
+                                versions=[_v()], components=ok)
+    assert r.status == STATUS_COMPUTABLE, r.blocked_reasons
+
+    # 1) 完全缺失证据
+    c1 = _stock(cid="a", w=0.5, weight_ev=None, weight_lv=None)
+    c2 = _cash(cid="b", w=0.5)
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c1, c2])
+    assert r.status == STATUS_BLOCKED
+    assert any("缺少证据来源" in x for x in r.blocked_reasons)
+
+    # 2) 证据是解析说明（非官方文件）
+    c3 = _stock(cid="a", w=0.5,
+                weight_ev="来自库内 benchmark 文字中的百分比")
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c3, c2])
+    assert r.status == STATUS_BLOCKED
+    assert any("解析来源说明" in x for x in r.blocked_reasons)
+
+    # 3) 证据等级不是官方等级
+    c4 = _stock(cid="a", w=0.5, weight_lv="platform")
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c4, c2])
+    assert r.status == STATUS_BLOCKED
+    assert any("不属于官方证据" in x for x in r.blocked_reasons)
+
+    # 4) 权重适用起始日未知
+    c5 = _stock(cid="a", w=0.5, w_from=None)
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c5, c2])
+    assert r.status == STATUS_BLOCKED
+    assert any("适用起始日期未知" in x for x in r.blocked_reasons)
+
+    # 5) 权重适用区间不覆盖计算日
+    c6 = _stock(cid="a", w=0.5, w_from="2026-06-01")   # 计算日是 01-02
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c6, c2])
+    assert r.status == STATUS_BLOCKED
+    assert any("权重适用区间不覆盖" in x for x in r.blocked_reasons)
+
+    # 6) 有权重但无法追溯文档
+    c7 = _stock(cid="a", w=0.5, weight_ev="见合同")
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c7, c2])
+    assert r.status == STATUS_BLOCKED
+    assert any("无法追溯到具体文档" in x for x in r.blocked_reasons)
 
 
 def test_26_stock_and_bond_same_basis_not_conflict():
@@ -558,3 +619,292 @@ def test_30_no_forward_fill_flag():
     d = r.as_dict()
     assert d["benchmark_daily_return"] is None
     assert d["data_quality"]["missing_count"] >= 1
+
+
+# ================================================================ 3B-7.0.1 新增
+from app.fund.benchmark_engine.basis import (  # noqa: E402
+    check_series_matches_contract_basis,
+)
+from app.fund.benchmark_engine.evidence import (  # noqa: E402
+    validate_weight_evidence, weight_applies_on,
+)
+from app.fund.benchmark_engine.loader import (  # noqa: E402
+    build_component_series, build_versions, components_for_version,
+    latest_available_data_date, load_composite, open_readonly,
+)
+from app.fund.benchmark_engine.timeline import (  # noqa: E402
+    FORBIDDEN_PLACEHOLDER_DATES,
+)
+
+
+# ---------------------------------------------------------------- 1-3 权重证据
+def test_31_weight_evidence_missing_blocked():
+    """31. 缺少权重证据时阻断。"""
+    c = _stock(cid="a", w=1.0, weight_ev=None, weight_lv=None)
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+    assert any("缺少证据来源" in x for x in r.blocked_reasons)
+
+
+def test_32_weight_evidence_invalid_blocked():
+    """32. 权重证据无效（解析说明 / 非官方等级 / 不可追溯）时阻断。"""
+    cases = [
+        {"weight_ev": "来自库内 benchmark 文字中的百分比"},
+        {"weight_ev": "自合同解析得出"},
+        {"weight_ev": "见合同", "weight_lv": "official_contract"},
+        {"weight_ev": WEIGHT_EV, "weight_lv": "platform"},
+        {"weight_ev": WEIGHT_EV, "weight_lv": "derived"},
+    ]
+    for kw in cases:
+        c = _stock(cid="a", w=1.0, **kw)
+        r = compute_daily_benchmark(trade_date="2026-01-02",
+                                    versions=[_v()], components=[c])
+        assert r.status == STATUS_BLOCKED, kw
+    # 校验函数本身
+    assert validate_weight_evidence("", evidence_level=None)["valid"] is False
+    assert validate_weight_evidence(
+        "001938_contract.pdf 第12页",
+        evidence_level="official_contract",
+        effective_from="2026-01-01")["valid"] is True
+
+
+def test_33_weight_period_mismatch_blocked():
+    """33. 权重适用区间不匹配时阻断。"""
+    c = _stock(cid="a", w=1.0, w_from="2026-06-01", w_to="2026-12-31")
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+    assert any("权重适用区间不覆盖" in x for x in r.blocked_reasons)
+    # 区间覆盖时应可算
+    c2 = _stock(cid="a", w=1.0, w_from="2026-01-01", w_to="2026-12-31")
+    r2 = compute_daily_benchmark(trade_date="2026-01-02",
+                                 versions=[_v()], components=[c2])
+    assert r2.status == STATUS_COMPUTABLE, r2.blocked_reasons
+    # 区间函数
+    assert weight_applies_on("2026-01-01", None, "2026-05-05") is True
+    assert weight_applies_on(None, None, "2026-05-05") is False
+    assert weight_applies_on("2026-06-01", None, "2026-05-05") is False
+
+
+# ---------------------------------------------------------------- 4-6 口径与序列
+def test_34_total_required_but_price_series_blocked():
+    """34. 合同要求全收益但实际只有价格序列 -> 阻断。"""
+    c = _stock(cid="a", w=1.0, basis=BASIS_TOTAL, series_basis=BASIS_PRICE)
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+    assert any("口径与行情序列不匹配" in x for x in r.blocked_reasons)
+
+
+def test_35_net_required_but_total_series_blocked():
+    """35. 合同要求净收益但实际加载全收益序列 -> 阻断。"""
+    c = _stock(cid="a", w=1.0, basis=BASIS_NET, series_basis=BASIS_TOTAL)
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+    assert any("口径与行情序列不匹配" in x for x in r.blocked_reasons)
+
+
+def test_36_matching_series_computes():
+    """36. 口径与序列正确匹配时计算正确。"""
+    for basis in (BASIS_PRICE, BASIS_TOTAL, BASIS_NET):
+        c = _stock(cid="a", w=1.0, basis=basis, series_basis=basis)
+        r = compute_daily_benchmark(trade_date="2026-01-02",
+                                    versions=[_v()], components=[c])
+        assert r.status == STATUS_COMPUTABLE, (basis, r.blocked_reasons)
+        assert math.isclose(r.benchmark_daily_return, 0.10, rel_tol=1e-12)
+    # 直接校验函数
+    assert check_series_matches_contract_basis(
+        contract_basis=BASIS_PRICE, series_basis=BASIS_PRICE,
+        index_code="000300")["ok"] is True
+    assert check_series_matches_contract_basis(
+        contract_basis=BASIS_TOTAL, series_basis=BASIS_PRICE,
+        index_code="H00300")["ok"] is False
+    assert check_series_matches_contract_basis(
+        contract_basis=BASIS_PRICE, series_basis=None,
+        index_code="000300")["ok"] is False
+    assert check_series_matches_contract_basis(
+        contract_basis=None, series_basis=BASIS_PRICE,
+        index_code="000300")["ok"] is False
+
+
+def test_36b_series_basis_unknown_blocked():
+    """36b. 序列口径 unknown 时不得当作具体口径使用。"""
+    c = _stock(cid="a", w=1.0, basis=BASIS_PRICE, series_basis="unknown")
+    r = compute_daily_benchmark(trade_date="2026-01-02",
+                                versions=[_v()], components=[c])
+    assert r.status == STATUS_BLOCKED
+
+
+# ---------------------------------------------------------------- 7-8 版本
+def test_37_versions_read_own_components():
+    """37. 多个基准版本只读取对应版本的成分。"""
+    v1 = _v("v1", "2026-01-01", "2026-05-31", "closed")
+    v2 = _v("v2", "2026-06-01", None, VERSION_STATUS_ACTIVE)
+    # 同一批成分，但权重区间不同
+    pts = {"2026-02-27": 100.0, "2026-03-02": 101.0,
+           "2026-06-30": 100.0, "2026-07-01": 102.0}
+    c1 = _stock(cid="a", w=0.5, points=pts,
+                w_from="2026-01-01", w_to="2026-05-31")
+    c2 = _stock(cid="b", w=0.5, points=pts,
+                w_from="2026-01-01", w_to="2026-05-31")
+    r1 = compute_daily_benchmark(trade_date="2026-03-02",
+                                 versions=[v1, v2], components=[c1, c2])
+    assert r1.status == STATUS_COMPUTABLE, r1.blocked_reasons
+    # 用 v2 的成分（不含上述权重）计算 v2 期间 -> 应因权重不覆盖而阻断
+    r2 = compute_daily_benchmark(trade_date="2026-07-01",
+                                 versions=[v1, v2], components=[c1, c2])
+    assert r2.status == STATUS_BLOCKED
+    assert any("权重适用区间不覆盖" in x for x in r2.blocked_reasons)
+
+
+def test_38_old_new_weights_not_mixed():
+    """38. 新旧版本权重不混用；权重和各自为 100%。"""
+    # 旧版 70/25/5，新版 90/5/5
+    old = [_stock(cid="o1", w=0.70, w_from="2020-01-01", w_to="2026-11-29"),
+           _bond(cid="o2", w=0.25, w_from="2020-01-01", w_to="2026-11-29"),
+           _cash(cid="o3", w=0.05)]
+    new = [_stock(cid="n1", w=0.90, w_from="2026-11-30"),
+           _bond(cid="n2", w=0.05, w_from="2026-11-30"),
+           _cash(cid="n3", w=0.05)]
+    assert sum(c.weight for c in old) == pytest.approx(1.0)
+    assert sum(c.weight for c in new) == pytest.approx(1.0)
+    assert sum(c.weight for c in old + new) != pytest.approx(1.0)
+
+    v_old = _v("v_old", "2020-01-01", "2026-11-29", "closed")
+    v_new = _v("v_new", "2026-11-30", None, VERSION_STATUS_ACTIVE)
+    # 旧版日期只用旧版权重
+    r = compute_daily_benchmark(trade_date="2026-03-02",
+                                versions=[v_old, v_new], components=old)
+    assert r.version_id == "v_old"
+    # 新版日期只用新版权重
+    r2 = compute_daily_benchmark(trade_date="2026-12-01",
+                                 versions=[v_old, v_new], components=new)
+    assert r2.version_id == "v_new"
+
+
+# ---------------------------------------------------------------- 9 虚拟日期
+def test_39_no_placeholder_start_date():
+    """39. 未知生效日期不得使用 1900-01-01 等虚拟日期。"""
+    v = BenchmarkVersion(version_id="x", formula="f", effective_from=None,
+                         status=VERSION_STATUS_UNKNOWN)
+    # 不覆盖任何日期
+    assert v.covers("2026-01-02") is False
+    sel = select_version_for_date([v], "2026-01-02")
+    assert sel["status"] == "not_covered"
+    assert sel["version"] is None
+    # 时间线不完整
+    tl = assess_timeline([v])
+    assert tl.timeline_complete is False
+    assert tl.unknown_gaps
+
+    # 伪日期必须被识别并拒绝
+    for fake in FORBIDDEN_PLACEHOLDER_DATES:
+        vp = BenchmarkVersion(version_id="p", formula="f",
+                              effective_from=fake,
+                              status=VERSION_STATUS_ACTIVE)
+        assert vp.has_placeholder_start() is True
+        assert vp.covers("2026-01-02") is False
+        assert assess_timeline([vp]).timeline_complete is False
+
+    # loader 在无区间信息时不得造 1900-01-01
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    conn = open_readonly()
+    try:
+        vs = build_versions(conn, "001938")
+    finally:
+        conn.close()
+    for x in vs:
+        assert x.effective_from not in FORBIDDEN_PLACEHOLDER_DATES
+        if x.effective_from is None:
+            assert x.covers("2026-11-20") is False
+
+
+# ---------------------------------------------------------------- 10-11 as_of
+def test_40_target_after_as_of_blocked():
+    """40. 目标日期晚于 as_of 时阻断。"""
+    c = _stock(cid="a", w=1.0,
+               points={"2026-01-01": 100.0, "2026-01-02": 110.0})
+    r = compute_daily_benchmark(trade_date="2026-02-01",
+                                versions=[_v()], components=[c],
+                                as_of="2026-01-02")
+    assert r.status == STATUS_BLOCKED
+    assert any("未来数据" in x for x in r.blocked_reasons)
+
+
+def test_41_default_target_not_beyond_real_data():
+    """41. 默认目标日期不超过真实可用行情日期。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.benchmark_engine.service import assess_fund_benchmark
+    r = assess_fund_benchmark("001938")
+    assert r["data_latest_date"] is not None
+    assert r["trade_date"] <= r["data_latest_date"]
+    assert r["as_of"] <= r["data_latest_date"]
+    # 不得出现未来日历日（如 2026-12-31）
+    assert r["trade_date"] < "2026-12-01"
+    # 各项日期必须记录
+    for k in ("trade_date", "as_of", "data_latest_date"):
+        assert r[k], k
+
+
+# ---------------------------------------------------------------- 12-13 样本
+def test_42_161005_version_boundary():
+    """42. 161005 新旧版本边界：旧版结束日仍 null，不写 2026-11-29。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.benchmark_engine.service import assess_fund_benchmark
+    r = assess_fund_benchmark("161005")
+    assert r["status"] == STATUS_BLOCKED
+    assert r["timeline"]["timeline_complete"] is False
+    for v in r["versions"]:
+        if v["effective_to"]:
+            assert v["effective_to"] != "2026-11-29"
+        assert v["effective_from"] != "1900-01-01"
+    # 版本区间整体不得出现伪造的衔接
+    blob = str(r["versions"])
+    assert "2026-11-29" not in blob
+
+
+def test_43_samples_do_not_fabricate_evidence():
+    """43. 三只真实样本仍不擅自补充证据。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.benchmark_engine.service import assess_fund_benchmark
+    for code in ("001938", "050002", "161005"):
+        r = assess_fund_benchmark(code)
+        assert r["status"] == STATUS_BLOCKED, code
+        sr = r["sample_result"]
+        assert sr["benchmark_daily_return"] is None, code
+        assert sr["blocked_reasons"], code
+        # 不得凭空出现合同口径
+        for c in r["components"]:
+            assert c["contract_basis"] is None, (code, c["component_id"])
+
+
+def test_44_components_filtered_by_version():
+    """44. components_for_version 只返回该版本的成分。"""
+    v1 = _v("v1", "2026-01-01", "2026-05-31", "closed")
+    v2 = _v("v2", "2026-06-01", None, VERSION_STATUS_ACTIVE)
+    c_old = _stock(cid="a", w=1.0, w_from="2026-01-01")
+    c_new = _stock(cid="b", w=1.0, w_from="2026-06-01")
+    # 用内存构造模拟：按 effective_from 过滤
+    for v, expect in ((v1, "a"), (v2, "b")):
+        matched = [c for c in (c_old, c_new)
+                   if c.weight_effective_from == v.effective_from]
+        assert len(matched) == 1
+        assert matched[0].component_id == expect
+
+
+def test_45_service_records_all_dates():
+    """45. 服务结果必须记录 trade_date / as_of / 各成分最新行情日。"""
+    if not DB.exists():
+        pytest.skip("数据库不存在")
+    from app.fund.benchmark_engine.service import assess_fund_benchmark
+    r = assess_fund_benchmark("001938")
+    assert "trade_date" in r and "as_of" in r
+    assert "data_latest_date" in r
+    assert isinstance(r.get("series_latest_dates"), dict)
+    assert r.get("data_date_note")

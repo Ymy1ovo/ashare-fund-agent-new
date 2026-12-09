@@ -5,15 +5,13 @@
     index_master / index_daily
     trade_calendar
 
-**不新建表、不改数据**。本模块只读取，并把库内记录转换成
-引擎所需的 :class:`BenchmarkVersion` / :class:`ComponentSeries`。
+**不新建表、不改数据**。
 
-关键映射纪律：
-- ``index_master.return_basis`` 是**指数自身**的收益类型，
-  只写入 ``index_native_basis``，**绝不**当作合同口径；
-- 合同口径必须由 ``contract_basis`` 显式提供，缺失即 ``None``；
-- ``index_code_specified_by_contract`` 由库内是否存在已核验的
-  合同指定代码决定，**不由系统猜测**。
+三条硬性纪律：
+1. ``index_master.return_basis`` 是**指数自身**收益类型，
+   只写入 ``index_native_basis``，**绝不**当作合同口径；
+2. 未知生效日期保持 ``None``，**绝不用 1900-01-01 之类伪日期充数**；
+3. 成分按**版本区间**过滤，不同版本的成分与权重不得混用。
 """
 from __future__ import annotations
 
@@ -21,12 +19,13 @@ import sqlite3
 from pathlib import Path
 
 from app.fund.benchmark_engine.basis import (
-    COMPONENT_BOND_INDEX, COMPONENT_CASH, COMPONENT_FIXED,
+    BASIS_UNKNOWN, COMPONENT_BOND_INDEX, COMPONENT_CASH, COMPONENT_FIXED,
     COMPONENT_STOCK_INDEX,
 )
 from app.fund.benchmark_engine.engine import ComponentSeries
 from app.fund.benchmark_engine.timeline import (
-    VERSION_STATUS_ACTIVE, VERSION_STATUS_UNKNOWN, BenchmarkVersion,
+    VERSION_STATUS_ACTIVE, VERSION_STATUS_CLOSED, VERSION_STATUS_UNKNOWN,
+    BenchmarkVersion,
 )
 
 DEFAULT_DB = Path(__file__).resolve().parents[3] / "data" / "fund_agent.db"
@@ -37,6 +36,7 @@ def open_readonly(db_path: Path | None = None) -> sqlite3.Connection:
     return sqlite3.connect("file:%s?mode=ro" % p.as_posix(), uri=True)
 
 
+# ---------------------------------------------------------------- 行情
 def load_index_points(conn: sqlite3.Connection, index_code: str, *,
                       start: str | None = None,
                       end: str | None = None) -> dict:
@@ -56,30 +56,34 @@ def load_index_points(conn: sqlite3.Connection, index_code: str, *,
 
 def load_index_native_basis(conn: sqlite3.Connection,
                             index_code: str) -> str | None:
+    """指数**自身**的收益类型（不是合同口径）。"""
     row = conn.execute(
         "SELECT return_basis FROM index_master WHERE index_code=?",
         (index_code,)).fetchone()
     return row[0] if row else None
 
 
-def load_contract_index_codes(conn: sqlite3.Connection,
-                              fund_code: str) -> dict:
-    """读取该基金**已核验**的合同指定指数代码。
+def load_index_series_basis(conn: sqlite3.Connection,
+                            index_code: str) -> str | None:
+    """实际入库行情序列的口径。
 
-    只有证据登记为 resolved 且带 source_level 的记录才算数；
-    否则返回空 dict，表示「合同未指定」。
+    现行库结构里，``index_daily`` 没有独立的口径列，
+    其口径由 ``index_master.return_basis`` 决定。
+    若该值为 ``unknown``，则**不能**当作任何具体口径使用。
     """
-    try:
-        rows = conn.execute(
-            "SELECT index_code, evidence_file, source_level, evidence_page "
-            "FROM index_contract_spec WHERE fund_code=?", (fund_code,)
-        ).fetchall()
-    except sqlite3.OperationalError:
-        return {}
-    return {r[0]: {"evidence_file": r[1], "source_level": r[2],
-                   "evidence_page": r[3]} for r in rows}
+    v = load_index_native_basis(conn, index_code)
+    return v or None
 
 
+def load_latest_index_date(conn: sqlite3.Connection,
+                           index_code: str) -> str | None:
+    row = conn.execute(
+        "SELECT MAX(trade_date) FROM index_daily "
+        "WHERE index_code=? AND quality_status='valid'", (index_code,)).fetchone()
+    return row[0] if row and row[0] else None
+
+
+# ---------------------------------------------------------------- 基准登记
 def load_composite(conn: sqlite3.Connection, fund_code: str) -> dict | None:
     row = conn.execute(
         "SELECT composite_id, benchmark_name, benchmark_raw_text, "
@@ -96,25 +100,174 @@ def load_composite(conn: sqlite3.Connection, fund_code: str) -> dict | None:
     }
 
 
-def load_components(conn: sqlite3.Connection,
-                    composite_id: int) -> list:
+def load_components(conn: sqlite3.Connection, composite_id: int) -> list:
     rows = conn.execute(
         "SELECT component_id, component_type, index_code, component_label, "
         "weight, weight_evidence, weight_effective_from, weight_effective_to, "
         "data_available, unavailable_reason "
         "FROM benchmark_composite_component WHERE composite_id=? "
         "ORDER BY component_id", (composite_id,)).fetchall()
+    return [{
+        "component_id": r[0], "component_type": r[1], "index_code": r[2],
+        "label": r[3], "weight": r[4], "weight_evidence": r[5],
+        "weight_effective_from": r[6], "weight_effective_to": r[7],
+        "data_available": bool(r[8]), "unavailable_reason": r[9],
+    } for r in rows]
+
+
+# ---------------------------------------------------------------- 版本
+def build_versions(conn: sqlite3.Connection, fund_code: str) -> list:
+    """构造该基金的基准版本列表。
+
+    **生效日期未知时保持 None**，绝不写 1900-01-01。
+    旧版本结束日期为空时保持 None，绝不写「新版生效日 - 1 天」。
+    """
+    comp = load_composite(conn, fund_code)
+    if not comp:
+        return []
+    rows = conn.execute(
+        "SELECT DISTINCT weight_effective_from FROM "
+        "benchmark_composite_component WHERE composite_id=? "
+        "AND weight_effective_from IS NOT NULL "
+        "ORDER BY weight_effective_from", (comp["composite_id"],)).fetchall()
+    if not rows:
+        # 无任何区间信息 -> 单一版本，生效日期**未知**
+        return [BenchmarkVersion(
+            version_id="v_unbounded",
+            formula=comp["benchmark_raw_text"] or comp["benchmark_name"],
+            effective_from=None,
+            effective_to=None,
+            status=VERSION_STATUS_UNKNOWN,
+            evidence_source=comp["evidence_source"],
+            evidence_level="platform",
+        )]
+    versions = []
+    for i, (start,) in enumerate(rows):
+        erow = conn.execute(
+            "SELECT MAX(weight_effective_to) FROM "
+            "benchmark_composite_component WHERE composite_id=? "
+            "AND weight_effective_from=? AND weight_effective_to IS NOT NULL",
+            (comp["composite_id"], start)).fetchone()
+        end = erow[0] if erow and erow[0] else None
+        last = (i == len(rows) - 1)
+        if end is None:
+            status = VERSION_STATUS_ACTIVE if last else VERSION_STATUS_UNKNOWN
+        else:
+            status = VERSION_STATUS_CLOSED
+        versions.append(BenchmarkVersion(
+            version_id="v%d_%s" % (i + 1, start),
+            formula=comp["benchmark_raw_text"] or comp["benchmark_name"],
+            effective_from=start,
+            effective_to=end,
+            status=status,
+            evidence_source=comp["evidence_source"],
+            evidence_level="platform",
+        ))
+    return versions
+
+
+# ---------------------------------------------------------------- 成分
+_KIND_MAP = {
+    "index": COMPONENT_STOCK_INDEX,
+    "bond_index": COMPONENT_BOND_INDEX,
+    "cash": COMPONENT_CASH,
+    "fixed_rate": COMPONENT_FIXED,
+}
+
+
+def load_contract_index_codes(conn: sqlite3.Connection,
+                              fund_code: str) -> dict:
+    """读取该基金**已核验**的合同指定指数代码。
+
+    表不存在或无记录时返回空 dict，表示「合同未指定」。
+    """
+    try:
+        rows = conn.execute(
+            "SELECT index_code, evidence_file, source_level, evidence_page "
+            "FROM index_contract_spec WHERE fund_code=?", (fund_code,)
+        ).fetchall()
+    except sqlite3.OperationalError:
+        return {}
+    return {r[0]: {"evidence_file": r[1], "source_level": r[2],
+                   "evidence_page": r[3]} for r in rows}
+
+
+def components_for_version(conn: sqlite3.Connection, fund_code: str,
+                           version: BenchmarkVersion | None) -> list:
+    """取出**属于某版本**的成分。
+
+    过滤规则：成分的 ``weight_effective_from`` 必须与版本生效日一致；
+    两者都为 None 时视为同一「未知区间」版本。
+    """
+    comp = load_composite(conn, fund_code)
+    if not comp:
+        return []
+    allc = load_components(conn, comp["composite_id"])
+    if version is None:
+        return allc
+    vf = version.effective_from
+    if vf is None:
+        return [c for c in allc if c["weight_effective_from"] is None]
+    return [c for c in allc if c["weight_effective_from"] == vf]
+
+
+def build_component_series(conn: sqlite3.Connection, fund_code: str, *,
+                           version: BenchmarkVersion | None = None,
+                           start: str | None = None,
+                           end: str | None = None,
+                           contract_bases: dict | None = None,
+                           cash_rules: dict | None = None,
+                           weight_levels: dict | None = None) -> list:
+    """构造成分序列（可选按版本过滤）。
+
+    ``contract_bases`` / ``cash_rules`` / ``weight_levels``
+    必须由调用方从**合同证据**提供；不提供时相关成分会被判为
+    证据不足并阻断——这是预期行为，**不要补默认值**。
+    """
+    comp_rows = components_for_version(conn, fund_code, version)
+    if not comp_rows:
+        return []
+    contract_codes = load_contract_index_codes(conn, fund_code)
+    contract_bases = contract_bases or {}
+    cash_rules = cash_rules or {}
+    weight_levels = weight_levels or {}
+
     out = []
-    for r in rows:
-        out.append({
-            "component_id": r[0], "component_type": r[1],
-            "index_code": r[2], "label": r[3], "weight": r[4],
-            "weight_evidence": r[5],
-            "weight_effective_from": r[6],
-            "weight_effective_to": r[7],
-            "data_available": bool(r[8]),
-            "unavailable_reason": r[9],
-        })
+    for c in comp_rows:
+        kind = _KIND_MAP.get(c["component_type"])
+        if kind is None:
+            continue
+        code = c["index_code"]
+        points = {}
+        native = None
+        series_basis = None
+        if kind in (COMPONENT_STOCK_INDEX, COMPONENT_BOND_INDEX) and code:
+            points = load_index_points(conn, code, start=start, end=end)
+            native = load_index_native_basis(conn, code)
+            series_basis = load_index_series_basis(conn, code)
+        cid = str(c["component_id"])
+        basis = contract_bases.get(cid) or contract_bases.get(code)
+        specified = bool(code and code in contract_codes)
+        code_ev = contract_codes.get(code, {}) or {}
+        out.append(ComponentSeries(
+            component_id=cid,
+            component_kind=kind,
+            weight=float(c["weight"] or 0.0),
+            points=points,
+            index_native_basis=native,
+            index_code=code,
+            index_code_specified_by_contract=specified,
+            series_basis=series_basis,
+            contract_basis=basis,
+            contract_basis_evidence=code_ev.get("evidence_file"),
+            basis_evidence_level=code_ev.get("source_level"),
+            cash_rule=cash_rules.get(cid) or cash_rules.get(c["component_id"]),
+            weight_evidence=c.get("weight_evidence"),
+            weight_evidence_level=weight_levels.get(cid)
+                                 or weight_levels.get(c["component_id"]),
+            weight_effective_from=c.get("weight_effective_from"),
+            weight_effective_to=c.get("weight_effective_to"),
+        ))
     return out
 
 
@@ -126,112 +279,17 @@ def load_trade_days(conn: sqlite3.Connection, start: str,
         (start, end))]
 
 
-def build_versions(conn: sqlite3.Connection, fund_code: str) -> list:
-    """构造该基金的基准版本列表。
+def latest_available_data_date(conn: sqlite3.Connection,
+                               fund_code: str) -> str | None:
+    """该基金**实际可用行情数据**的最新日期。
 
-    只使用库内**已登记**的版本信息。旧版本结束日期若在库内为空，
-    **保持为 None**，绝不写 ``新版生效日 - 1 天``。
+    取所有指数成分 ``index_daily`` 有效行的 MAX(trade_date)，
+    而不是交易日历的末日——后者是「未来预期」而非「已有数据」。
     """
     comp = load_composite(conn, fund_code)
     if not comp:
-        return []
-    rows = conn.execute(
-        "SELECT DISTINCT weight_effective_from FROM "
-        "benchmark_composite_component WHERE composite_id=? "
-        "AND weight_effective_from IS NOT NULL "
-        "ORDER BY weight_effective_from", (comp["composite_id"],)).fetchall()
-    if not rows:
-        # 无区间信息：登记为单一版本，生效日起点未知
-        return [BenchmarkVersion(
-            version_id="v_unknown",
-            formula=comp["benchmark_raw_text"] or comp["benchmark_name"],
-            effective_from="1900-01-01",
-            effective_to=None,
-            status=VERSION_STATUS_UNKNOWN,
-            evidence_source=comp["evidence_source"],
-            evidence_level="platform",
-        )]
-    versions = []
-    for i, (start,) in enumerate(rows):
-        end = None
-        # 库内若显式存了结束日则使用；否则保持 None
-        erow = conn.execute(
-            "SELECT MAX(weight_effective_to) FROM "
-            "benchmark_composite_component WHERE composite_id=? "
-            "AND weight_effective_from=? AND weight_effective_to IS NOT NULL",
-            (comp["composite_id"], start)).fetchone()
-        if erow and erow[0]:
-            end = erow[0]
-        last = (i == len(rows) - 1)
-        versions.append(BenchmarkVersion(
-            version_id="v%d_%s" % (i + 1, start),
-            formula=comp["benchmark_raw_text"] or comp["benchmark_name"],
-            effective_from=start,
-            effective_to=end,
-            status=(VERSION_STATUS_ACTIVE if last and end is None
-                    else (VERSION_STATUS_UNKNOWN if end is None
-                          else "closed")),
-            evidence_source=comp["evidence_source"],
-            evidence_level="platform",
-        ))
-    return versions
-
-
-_KIND_MAP = {
-    "index": COMPONENT_STOCK_INDEX,
-    "bond_index": COMPONENT_BOND_INDEX,
-    "cash": COMPONENT_CASH,
-    "fixed_rate": COMPONENT_FIXED,
-}
-
-
-def build_component_series(conn: sqlite3.Connection, fund_code: str, *,
-                           start: str | None = None,
-                           end: str | None = None,
-                           contract_bases: dict | None = None,
-                           cash_rules: dict | None = None) -> list:
-    """构造成分序列。
-
-    ``contract_bases``：``{component_id 或 index_code: basis}``，
-    由调用方从**合同证据**提供；未提供的成分 ``contract_basis=None``，
-    引擎会因此阻断——这是预期行为，**不要为此补默认值**。
-    """
-    comp = load_composite(conn, fund_code)
-    if not comp:
-        return []
-    contract_codes = load_contract_index_codes(conn, fund_code)
-    contract_bases = contract_bases or {}
-    cash_rules = cash_rules or {}
-
-    out = []
-    for c in load_components(conn, comp["composite_id"]):
-        kind = _KIND_MAP.get(c["component_type"])
-        if kind is None:
-            continue
-        code = c["index_code"]
-        points = {}
-        native = None
-        if kind in (COMPONENT_STOCK_INDEX, COMPONENT_BOND_INDEX) and code:
-            points = load_index_points(conn, code, start=start, end=end)
-            native = load_index_native_basis(conn, code)
-        basis = (contract_bases.get(c["component_id"])
-                 or contract_bases.get(code))
-        specified = bool(code and code in contract_codes)
-        out.append(ComponentSeries(
-            component_id=str(c["component_id"]),
-            component_kind=kind,
-            weight=float(c["weight"] or 0.0),
-            points=points,
-            index_native_basis=native,
-            index_code=code,
-            index_code_specified_by_contract=specified,
-            contract_basis=basis,
-            contract_basis_evidence=(contract_codes.get(code, {}) or {}
-                                     ).get("evidence_file"),
-            basis_evidence_level=(contract_codes.get(code, {}) or {}
-                                  ).get("source_level"),
-            cash_rule=cash_rules.get(c["component_id"])
-                      or cash_rules.get(str(c["component_id"])),
-            weight_evidence=c.get("weight_evidence"),
-        ))
-    return out
+        return None
+    codes = [c["index_code"] for c in load_components(conn, comp["composite_id"])
+             if c["index_code"]]
+    dates = [d for d in (load_latest_index_date(conn, c) for c in codes) if d]
+    return min(dates) if dates else None

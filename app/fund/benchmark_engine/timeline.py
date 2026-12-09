@@ -15,6 +15,11 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Sequence
 
+# 明确禁止的伪日期：出现即判为「伪造生效日」
+FORBIDDEN_PLACEHOLDER_DATES = (
+    "1900-01-01", "1970-01-01", "0001-01-01", "1970-01-02", "0000-00-00",
+)
+
 VERSION_STATUS_ACTIVE = "active"
 VERSION_STATUS_CLOSED = "closed"
 VERSION_STATUS_UNKNOWN = "unknown"
@@ -23,11 +28,18 @@ _DATE_FMT = "%Y-%m-%d"
 
 
 def _parse(value) -> date | None:
+    """解析日期。非法/伪日期返回 None，**不抛异常**。"""
     if value is None or value == "":
         return None
     if isinstance(value, date):
         return value
-    return date.fromisoformat(str(value))
+    txt = str(value).strip()
+    if txt in FORBIDDEN_PLACEHOLDER_DATES:
+        return None
+    try:
+        return date.fromisoformat(txt)
+    except ValueError:
+        return None
 
 
 def _fmt(d: date | None) -> str | None:
@@ -38,12 +50,15 @@ def _fmt(d: date | None) -> str | None:
 class BenchmarkVersion:
     """一个基准版本。
 
-    ``effective_from`` 必须有证据；``effective_to`` 允许为 None
-    （表示「原文未给出结束日期」，**不是**表示「持续到无限远」）。
+    ``effective_from`` **允许为 None**：表示「真实生效日期未取得」。
+    此时该版本**不覆盖任何日期**，也不得被当作「从远古起生效」。
+
+    ``effective_to`` 为 None 表示「原文未给出结束日期」，
+    **不是**表示「持续到无限远」。
     """
     version_id: str
     formula: str
-    effective_from: str
+    effective_from: str | None = None
     effective_to: str | None = None
     status: str = VERSION_STATUS_UNKNOWN
     evidence_source: str | None = None
@@ -53,18 +68,27 @@ class BenchmarkVersion:
     def start_date(self) -> date | None:
         return _parse(self.effective_from)
 
+    def has_placeholder_start(self) -> bool:
+        """生效日是否为人为构造的伪日期。"""
+        if self.effective_from is None:
+            return False
+        return str(self.effective_from).strip() in FORBIDDEN_PLACEHOLDER_DATES
+
     def end_date(self) -> date | None:
         return _parse(self.effective_to)
 
     def covers(self, day: date | str) -> bool:
         """该版本是否覆盖某日。
 
+        **生效日期未知（None）或为伪日期时，一律不覆盖任何日期。**
         ``effective_to`` 为 None 时，只要 day >= from 就算覆盖
         （开放区间）；但调用方必须同时检查 ``status``，
         因为「覆盖」不等于「已确认」。
         """
         d = _parse(day)
         if d is None:
+            return False
+        if self.has_placeholder_start():
             return False
         s = self.start_date()
         if s is None or d < s:
@@ -116,7 +140,7 @@ def assess_timeline(versions: Sequence[BenchmarkVersion], *,
     - 末尾版本允许开放结束，但必须 ``status == active``；
     - 无重叠区间。
     """
-    vs = sorted(versions, key=lambda v: _parse(v.effective_from) or date.min)
+    vs = sorted(versions, key=lambda v: _parse(v.effective_from) or date.max)
     n = len(vs)
     if n == 0:
         return TimelineAssessment(
@@ -129,11 +153,19 @@ def assess_timeline(versions: Sequence[BenchmarkVersion], *,
     overlaps = []
 
     for i, v in enumerate(vs):
+        if v.has_placeholder_start():
+            gaps.append({
+                "version_id": v.version_id,
+                "reason": "effective_from 使用了伪日期 %r，不能作为真实生效日"
+                          % (v.effective_from,),
+            })
+            continue
         s = v.start_date()
         e = v.end_date()
         if s is None:
             gaps.append({"version_id": v.version_id,
-                         "reason": "effective_from 为空"})
+                         "reason": "生效日期未知（effective_from 为 None），"
+                                   "无法确定适用区间"})
             continue
         if e is None:
             if v.status != VERSION_STATUS_ACTIVE:

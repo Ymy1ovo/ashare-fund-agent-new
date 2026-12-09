@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports/evidence/phase3B7_0/logs"
+OUT = ROOT / "reports/evidence/phase3B7_0_1/logs"
 PY = str(ROOT / ".venv/Scripts/python.exe")
 GIT = r"D:\software\Git\Git\cmd\git.exe"
 
@@ -28,6 +28,12 @@ RELATED = [
     "tests/test_3b6_2_3_4_1_0_1_benchmark_dedup.py",
     "tests/test_3b6_2_3_4_2_0_1_benchmark_fix.py",
     "tests/test_3b6_2_3_4_6_0_g004.py",
+    "tests/test_3b6_0_1_benchmark_audit.py",
+    "tests/test_3b6_2_3_4_1_0_benchmark_clause.py",
+    "tests/test_3b6_2_3_4_2_0_2_partial_change.py",
+    "tests/test_3b6_2_3_4_5_0_1_stats.py",
+    "tests/test_3b6_2_3_4_5_0_2_evidence.py",
+    "tests/test_3b6_2_3_4_3_0_coverage.py",
 ]
 
 
