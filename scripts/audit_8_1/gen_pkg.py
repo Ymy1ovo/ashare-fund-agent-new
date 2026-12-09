@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'reports/evidence/phase3B6_2_3_4_4_0/raw'
+RAW2 = ROOT / 'reports/evidence/phase3B6_2_3_4_2_0/raw'
 OUT = ROOT / 'reports/evidence/phase3B8_1'
 PHASE = '3B-8.1.1'
 HEAD = 'ad50ee5d1e79d776a84baab93dac3aac5123733a'
@@ -89,13 +90,40 @@ DOCS = [
     },
 ]
 
+
+DOCS.append({
+    'file': '001938_benchmark_change_notice_01.pdf',
+    'doc_kind': 'benchmark_change_notice',
+    'publisher': '中欧基金管理有限公司',
+    'publish_date': '2026-10-30',
+    'pdf_page': 5,
+    'doc_page': 5,
+    'page_offset': 0,
+    'page_note': 'PDF 页与页脚标注一致',
+    'paragraph_page': 12,
+    'paragraph_page_note': '001938 专属段落（十二条）位于 PDF 第12页，'
+                           '该页仅说明基准要素由中证500更换为中证800，'
+                           '不含生效日期表述',
+    'sha256_declared': '3b011461cd7e4e8cfc355c2ead61565f9745efd32ef3aca0334d7e34e12e23f8',
+    'supports': ['现行基准生效日 2026-11-30（p5 原文）',
+                 '001938 基准要素变更说明（p12）'],
+    'is_direct_official': True,
+    'evidence_level': 'L1',
+    'raw_dir': 'RAW2',
+})
+
 for d in DOCS:
-    p = RAW / d['file']
-    d['raw_path'] = 'reports/evidence/phase3B6_2_3_4_4_0/raw/' + d['file']
-    d['exists'] = p.exists()
-    d['bytes'] = p.stat().st_size if p.exists() else None
+    _base = RAW2 if d.get('raw_dir') == 'RAW2' else RAW
+    d['raw_path'] = (str(_base.relative_to(ROOT)).replace('\\', '/')
+                     + '/' + d['file'])
+    d['exists'] = (_base / d['file']).exists()
+
+for d in DOCS:
+    _base = RAW2 if d.get('raw_dir') == 'RAW2' else RAW
+    p = _base / d['file']
     d['sha256_actual'] = sha(p) if p.exists() else None
     d['sha256_match'] = (d['sha256_actual'] == d['sha256_declared'])
+    d['bytes'] = (_base / d['file']).stat().st_size if d['exists'] else None
 
 # ---------------------------------------------------------------- 版本
 VERSIONS = [
@@ -145,8 +173,12 @@ VERSIONS = [
                           '001938_prospectus_20261130.pdf'],
         'effective_from': '2026-11-30',
         'effective_from_basis': (
-            '基准变更公告原文「上述基金修订后的基金合同、托管协议（如有）'
-            '自2026年11月30日起生效」'),
+            '公告 PDF 第5页原文：「三、上述基金修订后的基金合同、'
+            '托管协议（如有）自2026年11月30日起生效。」'),
+        'effective_from_evidence_file': (
+            '001938_benchmark_change_notice_01.pdf'),
+        'effective_from_evidence_page': 5,
+        'effective_from_evidence_type': '官方原文直接支持',
         'effective_to': None,
         'effective_to_status': 'null（现行版本）',
         'evidence_level': 'L1',
