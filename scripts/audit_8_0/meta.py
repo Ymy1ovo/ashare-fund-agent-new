@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GIT = r'D:\software\Git\Git\cmd\git.exe'
 GEN_FILE = Path(__file__).resolve().parent / '.generation.json'
 
-PHASE = '3B-8.0.1.1.3'
+PHASE = '3B-8.0.1.1.4'
 
 # 历史溯源（说明数据来源，**不是**本轮输入 HEAD）
 SOURCE_PHASE_440 = '3B-6.2.3.4.4.0.1'

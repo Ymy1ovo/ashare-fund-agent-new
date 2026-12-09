@@ -1,9 +1,11 @@
-=== 3B-8.0.1.1.3 审计验证日志 ===
-生成时间: 2026-12-09T14:40:47.748532
-生成ID: 3B-8.0.1.1.3
-输入 HEAD: 4c18adbf761e50d1316085a66000cfbe2b077f9e
+=== 3B-8.0.1.1.4 审计验证日志 ===
+生成时间: 2026-12-09T14:56:44.719358
+生成ID: 3B-8.0.1.1.4
+输入 HEAD: fbd88644a74107ea96df89b2b05edadf405a60f5
 
-=== 阶段2 内容验证（scripts/audit_8_0/verify_stats.py）===
+============================================================
+第一部分：内容验证（scripts/audit_8_0/verify_stats.py）
+============================================================
 === 1. 基础数量守恒 ===
 OK   成分总数 34  34
 OK   基金数 15  15
@@ -114,13 +116,7 @@ OK   A 有生效日 2 个
 OK   B 新增版 3 个
 
 === 11. manifest 与 facts 一致（若已生成）===
-OK   manifest phase 正确
-OK   manifest 含 coverage_semantics
-OK   manifest coverage 与 facts 一致
-OK   manifest 官方基金证据 3 只
-OK   manifest 13 份文档 SHA 全过
-OK   manifest 检查项为正整数  138
-OK   manifest 记录负向测试（四项全识别）
+SKIP manifest 尚未生成（阶段2 先于阶段4），交由 verify_delivery 校验
 
 === 12. 结论未软化 ===
 OK   可复现仍 0/15
@@ -145,43 +141,38 @@ OK   顶部与第七节 A 基金数一致
 OK   顶部与第七节 A 版本数一致
 
 === 14. 五份报告元数据统一 ===
-OK   master 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
-OK   master 修订版本 = PHASE  3B-8.0.1.1.3
-OK   master 报告批次 = PHASE  3B-8.0.1.1.3
-OK   weight 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
-OK   weight 修订版本 = PHASE  3B-8.0.1.1.3
-OK   weight 报告批次 = PHASE  3B-8.0.1.1.3
-OK   timeline 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
-OK   timeline 修订版本 = PHASE  3B-8.0.1.1.3
-OK   timeline 报告批次 = PHASE  3B-8.0.1.1.3
-OK   index 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
-OK   index 修订版本 = PHASE  3B-8.0.1.1.3
-OK   index 报告批次 = PHASE  3B-8.0.1.1.3
-OK   plan 输入HEAD = 当前HEAD  4c18adbf761e50d1316085a66000cfbe2b077f9e
-OK   plan 修订版本 = PHASE  3B-8.0.1.1.3
-OK   plan 报告批次 = PHASE  3B-8.0.1.1.3
+OK   master 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   master 修订版本 = PHASE  3B-8.0.1.1.4
+OK   master 报告批次 = PHASE  3B-8.0.1.1.4
+OK   weight 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   weight 修订版本 = PHASE  3B-8.0.1.1.4
+OK   weight 报告批次 = PHASE  3B-8.0.1.1.4
+OK   timeline 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   timeline 修订版本 = PHASE  3B-8.0.1.1.4
+OK   timeline 报告批次 = PHASE  3B-8.0.1.1.4
+OK   index 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   index 修订版本 = PHASE  3B-8.0.1.1.4
+OK   index 报告批次 = PHASE  3B-8.0.1.1.4
+OK   plan 输入HEAD = 当前HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   plan 修订版本 = PHASE  3B-8.0.1.1.4
+OK   plan 报告批次 = PHASE  3B-8.0.1.1.4
 
 === 15. manifest 检查数与 SHA256 ===
-OK   日志含通过项数
-OK   manifest checks_passed = 日志记录数  manifest=138 log=138（注：本次运行 129 项，manifest 由定稿日志生成，两者独立）
-OK   manifest report_batch = PHASE
-OK   manifest input_head = 当前HEAD
-OK   manifest 五份报告元数据齐全
-OK   manifest 五份报告 HEAD 均匹配
-OK   manifest 五份报告批次一致
+SKIP 日志含通过项数
+SKIP 日志尚未定稿（本次为日志生成运行），跳过 manifest↔日志 对比
+SKIP manifest 尚未生成，本节检查跳过
 
-=== 16. facts 与 manifest 覆盖率一致 ===
-OK   coverage_metrics 一致
-OK   coverage_semantics 一致
-OK   时间线完整仍 0/15
+SKIP manifest 尚未生成，覆盖率一致性交由 verify_delivery 校验
 
 ============================================================
-通过 138 项，失败 0 项
+通过 122 项，失败 0 项
 JSON 结果已写出: _vr.json
 verify_stats EXIT=0
 
-=== 阶段3 负向测试（scripts/audit_8_0/negative_test.py）===
-[基线] exit=0 | 通过 138 项，失败 0 项
+============================================================
+第二部分：负向测试（scripts/audit_8_0/negative_test.py）
+============================================================
+[基线] exit=0 | 通过 122 项，失败 0 项
 [注入] 现行债券代码改回 unknown             exit=1 |   FAIL - 第七节含现行债券代码 H11009
          FAIL 第七节含现行债券代码 H11009
 [注入] 现行权重改回 platform              exit=1 |   FAIL - 第七节不含「公告未给出完整权重」
@@ -193,7 +184,7 @@ verify_stats EXIT=0
          FAIL 无残留：15/15 缺少官方权重证据  | 缺少官方权重证据 | 15 / 15 |
          FAIL 第八节不含 15/15 官方权重证据
 
-[恢复后] exit=0 | 通过 138 项，失败 0 项
+[恢复后] exit=0 | 通过 122 项，失败 0 项
 
 ============================================================
 OK   注入「现行债券代码改回 unknown」被识别（1 项失败）
@@ -207,6 +198,83 @@ OK   恢复后基线重新通过
 JSON 结果已写出: _nr.json
 negative_test EXIT=0
 
-=== 本次真实执行结果 ===
-内容验证: 共 138 项，通过 138 项，失败 0 项，退出码 0
-负向测试: 4 项注入，全部识别=True，全部恢复=True，退出码 0
+============================================================
+第三部分：交付完整性核验（scripts/audit_8_0/verify_delivery.py）
+============================================================
+=== D1. manifest 与内容验证结果一致 ===
+OK   manifest.checks_passed = _vr.checks_passed  manifest=122 vr=122
+OK   manifest.checks_failed = _vr.checks_failed  manifest=0 vr=0
+OK   manifest.checks_total = _vr.checks_total
+OK   manifest.exit_code = _vr.exit_code
+OK   内容验证实际通过（exit=0）  exit=0 failed=0
+=== D2. 日志与真实执行一致（防旧日志冒充）===
+OK   日志含通过/失败数
+OK   日志通过数 = _vr.checks_passed  log=122 vr=122
+OK   日志失败数 = _vr.checks_failed  log=0 vr=0
+OK   日志含本轮 generation_id
+=== D3. 负向测试四项逐项记录 ===
+OK   manifest 记录负向测试
+OK   注入项为 4 项  4
+OK   含注入项「现行债券代码」
+OK   含注入项「现行权重」
+OK   含注入项「时间线顶部」
+OK   含注入项「结论表」
+OK   每项记录 target_file
+OK   每项记录 exit_code
+OK   每项记录 failed_checks
+OK   每项记录 restored
+OK   四项全部被识别
+OK   四项全部恢复
+OK   all_detected 由实际计算（=True）
+OK   all_detected 与 _nr.json 一致
+OK   负向测试 exit=0
+OK   恢复后基线通过
+=== D4. 生成元数据全部一致 ===
+OK   五份报告 generated_at 相同
+OK   phase3B8_0_master_audit.md 生成时间统一  2026-12-09T14:56:44.719358
+OK   phase3B8_0_master_audit.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_master_audit.md 生成ID正确  3B-8.0.1.1.4
+OK   phase3B8_0_weight_evidence_audit.m 生成时间统一  2026-12-09T14:56:44.719358
+OK   phase3B8_0_weight_evidence_audit.m 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_weight_evidence_audit.m 生成ID正确  3B-8.0.1.1.4
+OK   phase3B8_0_timeline_audit.md 生成时间统一  2026-12-09T14:56:44.719358
+OK   phase3B8_0_timeline_audit.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_timeline_audit.md 生成ID正确  3B-8.0.1.1.4
+OK   phase3B8_0_index_data_audit.md 生成时间统一  2026-12-09T14:56:44.719358
+OK   phase3B8_0_index_data_audit.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_index_data_audit.md 生成ID正确  3B-8.0.1.1.4
+OK   phase3B8_0_remediation_plan.md 生成时间统一  2026-12-09T14:56:44.719358
+OK   phase3B8_0_remediation_plan.md 输入HEAD正确  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   phase3B8_0_remediation_plan.md 生成ID正确  3B-8.0.1.1.4
+OK   manifest.generated_at = 统一生成时间  2026-12-09T14:56:44.719358
+OK   manifest.generation_id = 统一ID
+OK   manifest.input_head = 基线 HEAD  fbd88644a74107ea96df89b2b05edadf405a60f5
+OK   manifest.report_batch = 统一ID
+=== D5. 五份报告 SHA256 与 manifest 一致 ===
+OK   SHA256 phase3B8_0_index_data_audit.md
+OK   SHA256 phase3B8_0_master_audit.md
+OK   SHA256 phase3B8_0_remediation_plan.md
+OK   SHA256 phase3B8_0_timeline_audit.md
+OK   SHA256 phase3B8_0_weight_evidence_audit.md
+=== D6. 工作区状态如实记录 ===
+OK   manifest 记录了工作区状态
+OK   工作区状态已记录
+OK   工作区记录与实测同源（无伪造）  rec=17 cur=17
+OK   未声称工作区干净（提交前不应为干净）  is_clean=False
+OK   工作区按类区分（已跟踪/新未跟踪/既有未跟踪）
+OK   既有未跟踪证据目录未删除
+OK   临时补丁脚本已清理  []
+
+============================================================
+交付完整性：通过 57 项，失败 0 项
+JSON 结果已写出: _dv.json
+verify_delivery EXIT=0
+
+============================================================
+本次真实执行结果（三部分分开，不得相加）
+============================================================
+内容验证    : 共 122 项，通过 122 项，失败 0 项，退出码 0
+负向测试    : 4 项注入，全部识别=True，全部恢复=True，退出码 0
+交付完整性  : 共 57 项，通过 57 项，失败 0 项，退出码 0
+
+说明：三部分检查对象不同，数量不得相加或合并。

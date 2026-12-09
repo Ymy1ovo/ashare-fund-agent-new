@@ -39,6 +39,9 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+EXPECT_HEAD = (sys.argv[sys.argv.index('--expect-head') + 1]
+               if '--expect-head' in sys.argv else input_head())
+
 MAN = json.loads(
     (OUT / 'phase3B8_0_evidence_manifest.json').read_text(encoding='utf-8'))
 VR = json.loads((BASE / '_vr.json').read_text(encoding='utf-8'))
@@ -115,7 +118,7 @@ for n in ['phase3B8_0_master_audit.md', 'phase3B8_0_weight_evidence_audit.md',
         ga is not None and ga.group(1).strip() == generated_at(),
         ga.group(1).strip() if ga else 'missing')
     chk('%s 输入HEAD正确' % n[:34],
-        hm is not None and hm.group(1) == input_head(),
+        hm is not None and hm.group(1) == EXPECT_HEAD,
         hm.group(1) if hm else 'missing')
     chk('%s 生成ID正确' % n[:34],
         gi is not None and gi.group(1).strip() == generation_id(),
@@ -126,7 +129,7 @@ chk('manifest.generated_at = 统一生成时间',
 chk('manifest.generation_id = 统一ID',
     MAN.get('generation_id') == generation_id())
 chk('manifest.input_head = 基线 HEAD',
-    MAN['input_head'] == input_head(), MAN['input_head'])
+    MAN['input_head'] == EXPECT_HEAD, MAN['input_head'])
 chk('manifest.report_batch = 统一ID',
     MAN.get('report_batch') == generation_id())
 
@@ -173,4 +176,25 @@ print('=' * 60)
 print('交付完整性：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
+
+if '--json-out' in sys.argv:
+    out_path = Path(sys.argv[sys.argv.index('--json-out') + 1])
+    payload = {
+        'script': 'scripts/audit_8_0/verify_delivery.py',
+        'kind': 'delivery_verification',
+        'generation_id': generation_id(),
+        'generated_at': generated_at(),
+        'input_head': input_head(),
+        'checks_total': len(passed) + len(bad),
+        'checks_passed': len(passed),
+        'checks_failed': len(bad),
+        'exit_code': 1 if bad else 0,
+        'passed_items': passed,
+        'failed_items': bad,
+    }
+    out_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=1) + '\n',
+        encoding='utf-8', newline='\n')
+    print('JSON 结果已写出:', out_path.name)
+
 sys.exit(1 if bad else 0)

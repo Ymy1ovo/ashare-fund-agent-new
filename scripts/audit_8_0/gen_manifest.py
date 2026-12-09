@@ -72,6 +72,37 @@ def _worktree_summary():
     }
 
 
+def _delivery_result():
+    f = Path(__file__).resolve().parent / '_dv.json'
+    if not f.exists():
+        return None
+    return json.loads(f.read_text(encoding='utf-8'))
+
+
+def _build_delivery_section():
+    """交付完整性核验：数量来自本次真实执行（_dv.json），不得手写。
+
+    与内容验证（audit_verification_log）严格分离：
+    两者检查对象不同，数量不可相加或混为一谈。
+    """
+    dv = _delivery_result()
+    if dv is None:
+        return {'error': '缺少 _dv.json，请先执行 verify_delivery.py --json-out'}
+    return {
+        'script': dv['script'],
+        'kind': dv['kind'],
+        'checks_total': dv['checks_total'],
+        'checks_passed': dv['checks_passed'],
+        'checks_failed': dv['checks_failed'],
+        'exit_code': dv['exit_code'],
+        'generation_id': dv['generation_id'],
+        'source': '_dv.json（同一次真实执行的产物）',
+        'separate_from_content_verification': True,
+        'note': ('交付完整性核验与内容验证的检查对象不同，'
+                 '数量不得相加或合并为一个数字。'),
+    }
+
+
 def _build_verify_section():
     """内容验证：数量必须来自本次真实执行（_vr.json），不得手写。"""
     vr = _verify_result()
@@ -111,7 +142,10 @@ def _build_negative_section():
 
 
 def sha(p):
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    p = Path(p)
+    if not p.exists():
+        return None
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 # 本轮产出的报告
@@ -208,6 +242,7 @@ rec = {
     },
     'audit_verification_log': _build_verify_section(),
     'negative_test': _build_negative_section(),
+    'delivery_verification': _build_delivery_section(),
     'official_fund_evidence': {
         'note': ('来自 phase3B6_2_3_4_4_0 与 phase3B6_2_3_4_2_0 已归档材料，'
                  '本轮只做只读复用与 SHA256 复核，未重新下载。'),
