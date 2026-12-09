@@ -66,7 +66,7 @@ repo_files = [
 ]
 
 rec = {
-    'phase': '3B-8.0',
+    'phase': '3B-8.0.1.1',
     'generated_at': datetime.now().isoformat(),
     'input_head': git('rev-parse', 'HEAD'),
     'worktree_porcelain': git('status', '--porcelain'),
@@ -112,10 +112,15 @@ rec = {
     'audit_verification_log': {
         'file': 'reports/evidence/phase3B8_0/audit_verification_log.txt',
         'sha256': sha(OUT / 'audit_verification_log.txt'),
-        'checks_passed': 57,
+        'checks_passed': 109,
         'checks_failed': 0,
         'note': '由 scripts/audit_8_0/verify_stats.py 生成，'
                 '核对三项纠错与基础统计一致性',
+    },
+    'official_fund_evidence': {
+        'note': ('来自 phase3B6_2_3_4_4_0 与 phase3B6_2_3_4_2_0 已归档材料，'
+                 '本轮只做只读复用与 SHA256 复核，未重新下载。'),
+        'funds': [],
     },
     'official_evidence_files': ev_check,
     'official_evidence_summary': {
@@ -160,6 +165,104 @@ rec = {
         },
         {
             'id': 3,
+            'subject': '001938 官方证据回填（3B-8.0.1.1 新增）',
+            'before': ('称「无官方文件」「现行权重 unknown」'
+                       '「现行债券代码 unknown」「现行合同未提取」'
+                       '「旧版官方原文未归档」'),
+            'after': ('复用 phase3B6_2_3_4_4_0 已归档材料，'
+                      '确认 2 个版本、4 份 L1 文档、13 份证据 SHA256 全通过'),
+            'current_formula': '中证800指数收益率*90%+中证综合债指数收益率*10%',
+            'current_index_codes': {'equity': '000906', 'bond': 'H11009'},
+            'current_weights': '90% / 10%',
+            'current_effective_date': '2026-11-30',
+            'previous_formula': '中证500指数收益率*90%+中证综合债券指数收益率*10%',
+            'previous_evidence': [
+                {'file': '001938_annual_report_2025.pdf', 'page': 8,
+                 'publish_date': '2026-03-31',
+                 'sha256': '1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0'},
+                {'file': '001938_interim_report_2026.pdf', 'page': 7,
+                 'publish_date': '2026-08-29',
+                 'sha256': 'ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc'},
+            ],
+            'current_evidence': [
+                {'file': '001938_contract_20261130.pdf', 'page': '51-52',
+                 'publish_date': '2026-11-30',
+                 'sha256': '180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7'},
+                {'file': '001938_prospectus_20261130.pdf', 'page': 54,
+                 'publish_date': '2026-11-30',
+                 'sha256': '7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb'},
+            ],
+            'still_unknown': [
+                '收益口径（价格/全收益、净价/全价/财富）',
+                '旧版生效日期',
+                '旧版结束日期（保持 null）',
+                '2026-10-30 合同的法律适用状态',
+                '旧版中证综合债券指数代码',
+            ],
+            'must_not_do': [
+                '不得把 2026-10-30 当作新基准生效日',
+                '不得把 2026-11-29 当作旧公式最后适用日',
+                '不得把取得权重证据等同于具备回测条件',
+            ],
+        },
+        {
+            'id': 4,
+            'subject': '050002 与 519066 官方证据回填（3B-8.0.1.1 新增）',
+            '050002': {
+                'documents': 6,
+                'evidence_level': 'L1',
+                'official_wording': '95% 的沪深300指数 + 5% 的银行同业存款利率',
+                'correction': ('上一版依库内文本写「银行活期存款利率」，'
+                               '与官方「银行同业存款利率」不符；'
+                               '库内登记为旧版或错误表述'),
+                'effective_date': None,
+                'still_unknown': ['沪深300 指数代码', '收益口径',
+                                  '现金利率数值与计息规则', '生效日期'],
+            },
+            '519066': {
+                'documents': 3,
+                'evidence_level': 'L1',
+                'versions': 2,
+                'current_formula': '中证800*70%+上证国债*25%+活期存款基准利率*5%',
+                'current_effective_date': '2026-07-27',
+                'historical_formula': '沪深300*60%+上证国债*40%',
+                'historical_effective_date': None,
+                'still_unknown': ['收益口径', '指数代码',
+                                  '历史版生效日', '两版衔接证据'],
+            },
+        },
+        {
+            'id': 5,
+            'subject': '覆盖率四口径分离（3B-8.0.1.1 新增）',
+            'note': ('上一版笼统说「权重证据 0%」，本版必须分开陈述：'),
+            'coverage_metrics': {
+                'static_db_records': {'numerator': 0, 'denominator': 34,
+                                      'ratio': 0.0},
+                'official_by_version': {'numerator': 11, 'denominator': 34,
+                                        'ratio': None,
+                                        'note': '分母口径不同，不可直接相比'},
+                'versions_with_effective_date': {'numerator': 2,
+                                                 'denominator': 5,
+                                                 'ratio': 0.4},
+                'timeline_complete': {'numerator': 0, 'denominator': 15,
+                                      'ratio': 0.0},
+            },
+        },
+        {
+            'id': 6,
+            'subject': '000051 展示修正（3B-8.0.1.1 新增）',
+            'before': '1% 仍放在权重列，96% 仍写作「原样权重合计」',
+            'after': ('明确数据库原始存储 weight=0.01；'
+                      '明确该 0.01 在审计语义上不是投资权重；'
+                      '1% 单独作为固定年收益率加项显示；'
+                      '96% 不再称为权重合计；'
+                      '95% 表述为「可识别的资产权重部分」；'
+                      '剩余 5% 去向 unknown；'
+                      '期间折算规则 unknown'),
+            'db_unchanged': True,
+        },
+        {
+            'id': 7,
             'subject': '001938 旧版与现行公式分别列示',
             'before': '把库内中证500与任务描述中证800写成「冲突」',
             'after': ('不冲突：库内是旧版未更新；'
@@ -191,6 +294,32 @@ rec = {
         '未删除任何基金',
     ],
 }
+# 官方基金证据明细（来自事实文件）
+facts = json.loads((OUT / '_audit_facts.json').read_text(encoding='utf-8'))
+for code, reg in facts.get('official_evidence_registry', {}).items():
+    entry = {
+        'fund_code': code,
+        'fund_name': reg.get('fund_name'),
+        'evidence_level': reg.get('evidence_level'),
+        'version_count': len(reg['versions']),
+        'documents': [],
+    }
+    for v in reg['versions']:
+        for d in v.get('documents') or []:
+            entry['documents'].append({
+                'file': d['file_name'],
+                'page': d.get('page'),
+                'publish_date': d.get('publish_date'),
+                'sha256': d.get('sha256_actual'),
+                'sha256_match': d.get('sha256_match'),
+                'bytes': d.get('bytes'),
+            })
+    entry['documents_total'] = len(entry['documents'])
+    entry['all_sha_match'] = all(d['sha256_match'] for d in entry['documents'])
+    rec['official_fund_evidence']['funds'].append(entry)
+
+rec['coverage_metrics'] = facts.get('coverage')
+
 conn.close()
 
 p = OUT / 'phase3B8_0_evidence_manifest.json'

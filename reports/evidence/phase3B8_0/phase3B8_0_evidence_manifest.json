@@ -1,8 +1,8 @@
 {
- "phase": "3B-8.0",
- "generated_at": "2026-12-09T13:07:48.327435",
- "input_head": "3636956a917690d19038c420225848a14d5847d5",
- "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/gen_index.py\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/gen_plan.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? reports/evidence/phase3B8_0/audit_verification_log.txt\n?? scripts/audit_8_0/audit_data.py\n?? scripts/audit_8_0/gen_master.py\n?? scripts/audit_8_0/gen_timeline.py\n?? scripts/audit_8_0/gen_weight.py",
+ "phase": "3B-8.0.1.1",
+ "generated_at": "2026-12-09T13:19:08.234250",
+ "input_head": "594fbd843454aca68f2c6ec446bce417df299027",
+ "worktree_porcelain": "M reports/evidence/phase3B8_0/_audit_facts.json\n M reports/evidence/phase3B8_0/audit_verification_log.txt\n M reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json\n M reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_master_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md\n M reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md\n M reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md\n M scripts/audit_8_0/audit_data.py\n M scripts/audit_8_0/gen_index.py\n M scripts/audit_8_0/gen_manifest.py\n M scripts/audit_8_0/gen_master.py\n M scripts/audit_8_0/gen_plan.py\n M scripts/audit_8_0/gen_timeline.py\n M scripts/audit_8_0/gen_weight.py\n M scripts/audit_8_0/verify_stats.py\n?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/\n?? scripts/audit_8_0/official_evidence.py",
  "database": {
   "path": "data/fund_agent.db",
   "accessed_readonly": true,
@@ -25,40 +25,179 @@
  "this_round_reports": [
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_index_data_audit.md",
-   "sha256": "92b2f530311f238631f5d2e948d305108e4c003d4c348e5203badee648e070f0",
-   "bytes": 10287
+   "sha256": "422612a7576c603c4df86e8a95b235a8cc0689b63ed70f8b87a4466d7832c83b",
+   "bytes": 11094
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_master_audit.md",
-   "sha256": "1681d0e7b61928eab6f9ca404da299c41102fbb826533bbb4beeb6c8a2481c14",
-   "bytes": 16750
+   "sha256": "ece44699810ec3bdf70de0e4eb9b6323670772d8c903b5ed9bb6337bf912599d",
+   "bytes": 18929
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_remediation_plan.md",
-   "sha256": "d35b840f856a8b63ea53c97950d3b185f1be45ff68ba31417d5b8039e5831ab4",
-   "bytes": 10477
+   "sha256": "cbb53e5bac331ac3e3533e065f2879b62211e3ccdce018b064fe0fe93bea173b",
+   "bytes": 11631
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_timeline_audit.md",
-   "sha256": "dc8152cf1115050baa3f38c51574c7bbe75604e9a98ec585c934f293fa5fbe10",
-   "bytes": 8097
+   "sha256": "ff453ecbb6510dee7e0d3169fa28ec1c8ba3192fa218816555e0de720d579ef3",
+   "bytes": 11125
   },
   {
    "file": "reports/evidence/phase3B8_0/phase3B8_0_weight_evidence_audit.md",
-   "sha256": "5e6ce5b294390d9b8bca2553aee1f19c1e3ce20b9ec10d398797d687db73f1bc",
-   "bytes": 7848
+   "sha256": "63e7306c50f7fb7e7fb8c3aadf5a339900fc048f705006f6057a7e4c5244af39",
+   "bytes": 12954
   }
  ],
  "fact_data_file": {
   "file": "reports/evidence/phase3B8_0/_audit_facts.json",
-  "sha256": "a9029abbfa13a66feafe98554c3f944c62a093cbc68fca03f85d10dad27ce8b5"
+  "sha256": "b0e936f32dbaad0a5ed59427f614c5dae2b7fe5d7ee89ec0a8fb037da5dae7c3"
  },
  "audit_verification_log": {
   "file": "reports/evidence/phase3B8_0/audit_verification_log.txt",
-  "sha256": "cab438bf36a71cc89cf51859f575a8f1ef7fe6a16483f655df388c2f0bc77575",
-  "checks_passed": 57,
+  "sha256": "c9848dc829a6313d49e33a41ce6aeb98788ae93df59d3b9ee80d4b1dc11ac6ce",
+  "checks_passed": 109,
   "checks_failed": 0,
   "note": "由 scripts/audit_8_0/verify_stats.py 生成，核对三项纠错与基础统计一致性"
+ },
+ "official_fund_evidence": {
+  "note": "来自 phase3B6_2_3_4_4_0 与 phase3B6_2_3_4_2_0 已归档材料，本轮只做只读复用与 SHA256 复核，未重新下载。",
+  "funds": [
+   {
+    "fund_code": "001938",
+    "fund_name": "中欧时代先锋",
+    "evidence_level": "L1",
+    "version_count": 2,
+    "documents": [
+     {
+      "file": "001938_annual_report_2025.pdf",
+      "page": 8,
+      "publish_date": "2026-03-31",
+      "sha256": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+      "sha256_match": true,
+      "bytes": 2107326
+     },
+     {
+      "file": "001938_interim_report_2026.pdf",
+      "page": 7,
+      "publish_date": "2026-08-29",
+      "sha256": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+      "sha256_match": true,
+      "bytes": 619159
+     },
+     {
+      "file": "001938_contract_20261130.pdf",
+      "page": 51,
+      "publish_date": "2026-11-30",
+      "sha256": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+      "sha256_match": true,
+      "bytes": 411742
+     },
+     {
+      "file": "001938_prospectus_20261130.pdf",
+      "page": 54,
+      "publish_date": "2026-11-30",
+      "sha256": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+      "sha256_match": true,
+      "bytes": 612690
+     }
+    ],
+    "documents_total": 4,
+    "all_sha_match": true
+   },
+   {
+    "fund_code": "050002",
+    "fund_name": null,
+    "evidence_level": "L1",
+    "version_count": 1,
+    "documents": [
+     {
+      "file": "050002_current_prospectus_05.docx",
+      "page": null,
+      "publish_date": null,
+      "sha256": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+      "sha256_match": true,
+      "bytes": 213243
+     },
+     {
+      "file": "050002_current_prospectus_04.docx",
+      "page": null,
+      "publish_date": null,
+      "sha256": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+      "sha256_match": true,
+      "bytes": 216618
+     },
+     {
+      "file": "050002_current_prospectus_03.docx",
+      "page": null,
+      "publish_date": null,
+      "sha256": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+      "sha256_match": true,
+      "bytes": 285295
+     },
+     {
+      "file": "050002_current_prospectus_02.docx",
+      "page": null,
+      "publish_date": null,
+      "sha256": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+      "sha256_match": true,
+      "bytes": 216946
+     },
+     {
+      "file": "050002_current_prospectus_01.docx",
+      "page": null,
+      "publish_date": null,
+      "sha256": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+      "sha256_match": true,
+      "bytes": 295560
+     },
+     {
+      "file": "050002_current_contract_01.docx",
+      "page": null,
+      "publish_date": null,
+      "sha256": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+      "sha256_match": true,
+      "bytes": 97698
+     }
+    ],
+    "documents_total": 6,
+    "all_sha_match": true
+   },
+   {
+    "fund_code": "519066",
+    "fund_name": null,
+    "evidence_level": "L1",
+    "version_count": 2,
+    "documents": [
+     {
+      "file": "519066_current_contract_01.pdf",
+      "page": null,
+      "publish_date": null,
+      "sha256": "64c6fc6aa76df3c03648c5be97422e5c2f49b7c0ec98e017346eca09b7e814c0",
+      "sha256_match": true,
+      "bytes": 648212
+     },
+     {
+      "file": "519066_current_prospectus_01.pdf",
+      "page": null,
+      "publish_date": null,
+      "sha256": "aed9155ec2b28c4b603f5550c132551844820ab8cdce00b4419bdab05783052d",
+      "sha256_match": true,
+      "bytes": 1278016
+     },
+     {
+      "file": "519066_current_prospectus_02.pdf",
+      "page": null,
+      "publish_date": null,
+      "sha256": "0bc95e387378801355bc13dd9ebddc0532e16dbc20f37b9373c6edde06a3bc6d",
+      "sha256_match": true,
+      "bytes": 1269607
+     }
+    ],
+    "documents_total": 3,
+    "all_sha_match": true
+   }
+  ]
  },
  "official_evidence_files": [
   {
@@ -503,6 +642,127 @@
   },
   {
    "id": 3,
+   "subject": "001938 官方证据回填（3B-8.0.1.1 新增）",
+   "before": "称「无官方文件」「现行权重 unknown」「现行债券代码 unknown」「现行合同未提取」「旧版官方原文未归档」",
+   "after": "复用 phase3B6_2_3_4_4_0 已归档材料，确认 2 个版本、4 份 L1 文档、13 份证据 SHA256 全通过",
+   "current_formula": "中证800指数收益率*90%+中证综合债指数收益率*10%",
+   "current_index_codes": {
+    "equity": "000906",
+    "bond": "H11009"
+   },
+   "current_weights": "90% / 10%",
+   "current_effective_date": "2026-11-30",
+   "previous_formula": "中证500指数收益率*90%+中证综合债券指数收益率*10%",
+   "previous_evidence": [
+    {
+     "file": "001938_annual_report_2025.pdf",
+     "page": 8,
+     "publish_date": "2026-03-31",
+     "sha256": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0"
+    },
+    {
+     "file": "001938_interim_report_2026.pdf",
+     "page": 7,
+     "publish_date": "2026-08-29",
+     "sha256": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc"
+    }
+   ],
+   "current_evidence": [
+    {
+     "file": "001938_contract_20261130.pdf",
+     "page": "51-52",
+     "publish_date": "2026-11-30",
+     "sha256": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7"
+    },
+    {
+     "file": "001938_prospectus_20261130.pdf",
+     "page": 54,
+     "publish_date": "2026-11-30",
+     "sha256": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb"
+    }
+   ],
+   "still_unknown": [
+    "收益口径（价格/全收益、净价/全价/财富）",
+    "旧版生效日期",
+    "旧版结束日期（保持 null）",
+    "2026-10-30 合同的法律适用状态",
+    "旧版中证综合债券指数代码"
+   ],
+   "must_not_do": [
+    "不得把 2026-10-30 当作新基准生效日",
+    "不得把 2026-11-29 当作旧公式最后适用日",
+    "不得把取得权重证据等同于具备回测条件"
+   ]
+  },
+  {
+   "id": 4,
+   "subject": "050002 与 519066 官方证据回填（3B-8.0.1.1 新增）",
+   "050002": {
+    "documents": 6,
+    "evidence_level": "L1",
+    "official_wording": "95% 的沪深300指数 + 5% 的银行同业存款利率",
+    "correction": "上一版依库内文本写「银行活期存款利率」，与官方「银行同业存款利率」不符；库内登记为旧版或错误表述",
+    "effective_date": null,
+    "still_unknown": [
+     "沪深300 指数代码",
+     "收益口径",
+     "现金利率数值与计息规则",
+     "生效日期"
+    ]
+   },
+   "519066": {
+    "documents": 3,
+    "evidence_level": "L1",
+    "versions": 2,
+    "current_formula": "中证800*70%+上证国债*25%+活期存款基准利率*5%",
+    "current_effective_date": "2026-07-27",
+    "historical_formula": "沪深300*60%+上证国债*40%",
+    "historical_effective_date": null,
+    "still_unknown": [
+     "收益口径",
+     "指数代码",
+     "历史版生效日",
+     "两版衔接证据"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "subject": "覆盖率四口径分离（3B-8.0.1.1 新增）",
+   "note": "上一版笼统说「权重证据 0%」，本版必须分开陈述：",
+   "coverage_metrics": {
+    "static_db_records": {
+     "numerator": 0,
+     "denominator": 34,
+     "ratio": 0.0
+    },
+    "official_by_version": {
+     "numerator": 11,
+     "denominator": 34,
+     "ratio": null,
+     "note": "分母口径不同，不可直接相比"
+    },
+    "versions_with_effective_date": {
+     "numerator": 2,
+     "denominator": 5,
+     "ratio": 0.4
+    },
+    "timeline_complete": {
+     "numerator": 0,
+     "denominator": 15,
+     "ratio": 0.0
+    }
+   }
+  },
+  {
+   "id": 6,
+   "subject": "000051 展示修正（3B-8.0.1.1 新增）",
+   "before": "1% 仍放在权重列，96% 仍写作「原样权重合计」",
+   "after": "明确数据库原始存储 weight=0.01；明确该 0.01 在审计语义上不是投资权重；1% 单独作为固定年收益率加项显示；96% 不再称为权重合计；95% 表述为「可识别的资产权重部分」；剩余 5% 去向 unknown；期间折算规则 unknown",
+   "db_unchanged": true
+  },
+  {
+   "id": 7,
    "subject": "001938 旧版与现行公式分别列示",
    "before": "把库内中证500与任务描述中证800写成「冲突」",
    "after": "不冲突：库内是旧版未更新；公告证明自 2026-11-30 起变更为中证800",
@@ -530,5 +790,19 @@
   "未修改正式数据库",
   "未打开任何门禁",
   "未删除任何基金"
- ]
+ ],
+ "coverage_metrics": {
+  "funds_total": 15,
+  "funds_with_official_evidence": 3,
+  "funds_official_ratio": 0.2,
+  "versions_total": 5,
+  "versions_with_effective_date": 2,
+  "versions_eff_ratio": 0.4,
+  "official_component_entries": 11,
+  "official_component_with_code": 3,
+  "static_components_total": 34,
+  "documents_total": 13,
+  "documents_sha_verified": 13,
+  "documents_sha_ratio": 1.0
+ }
 }

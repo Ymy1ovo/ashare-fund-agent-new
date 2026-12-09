@@ -8,9 +8,15 @@
 import hashlib
 import json
 import sqlite3
+import sys
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.audit_8_0.official_evidence import (  # noqa: E402
+    coverage_summary, load_registry,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / 'data/fund_agent.db'
@@ -374,8 +380,54 @@ evidence_files = q('''select evidence_id, relative_path, evidence_kind,
   original_manifest_sha256, manifest_verified
   from tr_evidence_files order by evidence_id''')
 
+# ---------------------------------------------------------------- 官方证据
+registry = load_registry()
+cov = coverage_summary(registry, len(composites), len(components))
+
+# 每只基金的官方证据覆盖情况
+fund_evidence = []
+for comp in composites:
+    code = (comp['benchmark_name'] or '').split()[0]
+    reg = registry.get(code)
+    fund_evidence.append({
+        'fund_code': code,
+        'fund_name': (comp['benchmark_name'] or '')[7:],
+        'has_official_evidence': reg is not None,
+        'version_count': len(reg['versions']) if reg else 0,
+        'versions_with_effective_date': (
+            sum(1 for v in reg['versions'] if v.get('effective_from'))
+            if reg else 0),
+        'evidence_level': reg['evidence_level'] if reg else None,
+        'document_count': (sum(len(v['documents']) for v in reg['versions'])
+                           if reg else 0),
+        'docs_sha_all_match': (
+            all(d['sha256_match'] for v in reg['versions']
+                for d in v['documents']) if reg else None),
+    })
+
+# 权重证据：按版本口径统计
+version_weight_evidence = []
+for code, reg in registry.items():
+    for v in reg['versions']:
+        for c in v.get('components') or []:
+            version_weight_evidence.append({
+                'fund_code': code,
+                'version_role': v.get('role') or v.get('version_status'),
+                'component_name': c.get('name') or c.get('component_name_raw'),
+                'weight': c.get('weight'),
+                'weight_ratio': c.get('weight_ratio', c.get('weight')),
+                'index_code': c.get('index_code'),
+                'return_type': c.get('return_type'),
+                'weights_verified': v.get('weights_verified'),
+                'effective_from': v.get('effective_from'),
+            })
+
 out = {
-    'phase': '3B-8.0.1',
+    'phase': '3B-8.0.1.1',
+    'official_evidence_registry': registry,
+    'coverage': cov,
+    'fund_evidence': fund_evidence,
+    'version_weight_evidence': version_weight_evidence,
     'generated_at': datetime.now().isoformat(),
     'source_db': 'data/fund_agent.db',
     'db_readonly': True,
@@ -414,3 +466,14 @@ print('  权重异常(剔除加项后):',
 for _x in stats['weight_anomaly_classification']:
     print('  异常分类:', _x['class'], '|', _x['description'][:48])
 print('  001938 证据SHA一致:', ev938['sha256_match'] if ev938 else 'N/A')
+print()
+print('=== 官方证据覆盖率（四种口径分开）===')
+print('  有官方证据的基金:', cov['funds_with_official_evidence'],
+      '/', cov['funds_total'])
+print('  官方版本数:', cov['versions_total'],
+      '| 有生效日:', cov['versions_with_effective_date'])
+print('  官方文档数:', cov['documents_total'],
+      '| SHA256 通过:', cov['documents_sha_verified'])
+print('  按版本权重条目:', cov['official_component_entries'],
+      '| 其中有指数代码:', cov['official_component_with_code'])
+print('  静态成分记录:', cov['static_components_total'])

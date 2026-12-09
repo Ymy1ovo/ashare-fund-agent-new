@@ -1,6 +1,743 @@
 {
- "phase": "3B-8.0.1",
- "generated_at": "2026-12-09T13:04:48.925224",
+ "phase": "3B-8.0.1.1",
+ "official_evidence_registry": {
+  "001938": {
+   "fund_code": "001938",
+   "fund_name": "中欧时代先锋",
+   "evidence_level": "L1",
+   "source_channel": {
+    "source_channel": "中欧基金管理人官网（www.zofund.com）",
+    "evidence_level": "L1",
+    "retrieval_method": "requests 直接下载（TLS 证书验证开启）",
+    "tls_verification_enabled": true
+   },
+   "versions": [
+    {
+     "role": "旧版（历史）",
+     "formula": "中证500指数收益率*90%+中证综合债券指数收益率*10%",
+     "components": [
+      {
+       "name": "中证500指数",
+       "weight": "90%",
+       "weight_ratio": 0.9,
+       "index_code": "000905",
+       "return_type": "unknown",
+       "return_type_note": "定期报告未说明价格/全收益口径"
+      },
+      {
+       "name": "中证综合债券指数",
+       "weight": "10%",
+       "weight_ratio": 0.1,
+       "index_code": null,
+       "index_code_status": "unknown",
+       "return_type": "unknown",
+       "return_type_note": "定期报告未说明债券口径"
+      }
+     ],
+     "documents": [
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_annual_report_2025.pdf",
+       "file_name": "001938_annual_report_2025.pdf",
+       "exists": true,
+       "bytes": 2107326,
+       "sha256_declared": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+       "sha256_actual": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+       "sha256_match": true,
+       "page": 8,
+       "doc_kind": "annual_report",
+       "publish_date": "2026-03-31",
+       "quote": "业绩比较基准为：中证500指数收益率*90%+中证综合债券指数收益率*10%"
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_interim_report_2026.pdf",
+       "file_name": "001938_interim_report_2026.pdf",
+       "exists": true,
+       "bytes": 619159,
+       "sha256_declared": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+       "sha256_actual": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+       "sha256_match": true,
+       "page": 7,
+       "doc_kind": "interim_report",
+       "publish_date": "2026-08-29",
+       "quote": "注：本基金业绩比较基准为：中证500指数收益率*90%+中证综合债券指数收益率*10%"
+      }
+     ],
+     "effective_from": null,
+     "effective_to": null,
+     "effective_status": "unknown",
+     "evidence_level": "L1",
+     "weights_evidence": "官方定期报告披露（年报 p8、中报 p7）",
+     "weights_verified": true
+    },
+    {
+     "role": "现行版（2026-11-30 起）",
+     "formula": "中证800指数收益率*90%+中证综合债指数收益率*10%",
+     "components": [
+      {
+       "name": "中证800指数",
+       "weight": "90%",
+       "weight_ratio": 0.9,
+       "index_code": "000906",
+       "publisher": "中证指数有限公司",
+       "return_type": "unknown",
+       "return_type_note": "合同原文未说明价格指数/全收益指数口径",
+       "page": "p51-52"
+      },
+      {
+       "name": "中证综合债指数",
+       "weight": "10%",
+       "weight_ratio": 0.1,
+       "index_code": "H11009",
+       "publisher": "中证指数有限公司",
+       "return_type": "unknown",
+       "return_type_note": "合同原文未说明口径",
+       "page": "p51-52"
+      }
+     ],
+     "documents": [
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_contract_20261130.pdf",
+       "file_name": "001938_contract_20261130.pdf",
+       "exists": true,
+       "bytes": 411742,
+       "sha256_declared": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+       "sha256_actual": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+       "sha256_match": true,
+       "page": 51,
+       "doc_kind": "current_contract",
+       "publish_date": "2026-11-30",
+       "quote": "本基金的业绩比较基准为：中证800 指数收益率*90%+中证综合债指数收益率*10%"
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_prospectus_20261130.pdf",
+       "file_name": "001938_prospectus_20261130.pdf",
+       "exists": true,
+       "bytes": 612690,
+       "sha256_declared": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+       "sha256_actual": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+       "sha256_match": true,
+       "page": 54,
+       "doc_kind": "current_prospectus",
+       "publish_date": "2026-11-30",
+       "quote": "中证800指数收益率*90%+中证综合债指数收益率*10%"
+      }
+     ],
+     "effective_from": "2026-11-30",
+     "effective_to": null,
+     "effective_status": "verified",
+     "effective_date_basis": "基准变更公告原文「三、上述基金修订后的基金合同、托管协议（如有）自2026年11月30日起生效」",
+     "evidence_level": "L1",
+     "weights_evidence": "现行合同 p51-52 明确 90%/10%",
+     "weights_verified": true
+    }
+   ],
+   "contract_20261030": {
+    "doc": {
+     "file": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_contract_20261030.pdf",
+     "file_name": "001938_contract_20261030.pdf",
+     "exists": true,
+     "bytes": 390579,
+     "sha256_declared": "44a0f82e264a98e140aad5f92b685d8ed6a60534aad57f735338188dbf4a7cf1",
+     "sha256_actual": "44a0f82e264a98e140aad5f92b685d8ed6a60534aad57f735338188dbf4a7cf1",
+     "sha256_match": true,
+     "page": 51,
+     "doc_kind": "contract_revision",
+     "publish_date": "2026-10-30",
+     "quote": null
+    },
+    "contains_new_formula": true,
+    "legal_applicability_before_20261130": "unknown",
+    "note": "2026-10-30 披露的修订稿已含新基准公式，但其在 2026-11-30 之前的法律适用状态尚未独立确认。",
+    "must_not_do": [
+     "不得把 2026-10-30 合同标记为旧基准公式的适用版本",
+     "不得推断旧公式的结束日期",
+     "不得把 2026-11-29 认定为旧公式最后适用日",
+     "不得把 2026-10-30 当作新基准生效日"
+    ]
+   },
+   "date_semantics": {
+    "2026-10-30": "文件披露日/修订稿发布日期（非基准变更生效日）",
+    "2026-11-30": "基准变更生效日与现行合同生效日",
+    "old_formula_end_date": null,
+    "old_formula_end_date_note": "官方文件未明确旧公式停止适用的具体日期，保留 null"
+   },
+   "full_text_comparison": {
+    "executed": true,
+    "method": "逐页文本提取（pdfplumber）后规范化空白逐页比对",
+    "files": [
+     "001938_contract_20261030.pdf",
+     "001938_contract_20261130.pdf"
+    ],
+    "pages_old": 80,
+    "pages_new": 82,
+    "differing_pages": [
+     1,
+     2,
+     24,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82
+    ],
+    "identical_formula_page": true,
+    "difference_nature": "第51页公式页完全一致；其余11页文本不同，其中仅 p2/p75/p76 含 T 类份额关键词，不声称差异集中在 T 类份额",
+    "report_file": "contract_diff_report.json",
+    "differing_page_count": 11,
+    "nature_confirmed": false
+   }
+  },
+  "050002": {
+   "fund_code": "050002",
+   "fund_name": null,
+   "evidence_level": "L1",
+   "versions": [
+    {
+     "version_id": "050002_cv01",
+     "formula": "业绩比较基准是 95% 的沪深 300 指数加 5% 的银行同业存款利率。 未来若出现标的指数不符合要求（因成份股价格波动等指数编制方法变动之外的因素致使标的指数不符合要求以及法律法规、监管机构另有规定的情形除外）、指数编制机构退出等情形，基金管理人应当自该情形发生之日起十个工作日内向中国证监会报告并提出解决方案，如更换基金标的指数、转换运作方式、与其他基金合并或者终止基金合同等，并在6个月内召",
+     "components": [
+      {
+       "component_name_raw": "95%的沪深300指数",
+       "weight": 0.95,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "未标明价格/全收益/净收益口径，保持 unknown",
+        "条文未出现指数代码，不凭名称推断"
+       ],
+       "component_type": "equity_index",
+       "return_type": "unknown"
+      },
+      {
+       "component_name_raw": "5%的银行同业存款利率",
+       "weight": 0.05,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "现金利率表述为「银行同业存款利率」，未与其他表述合并"
+       ],
+       "component_type": "cash_rate",
+       "return_type": "unknown",
+       "cash_rate_label": "银行同业存款利率"
+      }
+     ],
+     "documents": [
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_05.docx",
+       "file_name": "050002_current_prospectus_05.docx",
+       "exists": true,
+       "bytes": 213243,
+       "sha256_declared": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+       "sha256_actual": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_04.docx",
+       "file_name": "050002_current_prospectus_04.docx",
+       "exists": true,
+       "bytes": 216618,
+       "sha256_declared": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+       "sha256_actual": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_03.docx",
+       "file_name": "050002_current_prospectus_03.docx",
+       "exists": true,
+       "bytes": 285295,
+       "sha256_declared": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+       "sha256_actual": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_02.docx",
+       "file_name": "050002_current_prospectus_02.docx",
+       "exists": true,
+       "bytes": 216946,
+       "sha256_declared": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+       "sha256_actual": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_prospectus_01.docx",
+       "file_name": "050002_current_prospectus_01.docx",
+       "exists": true,
+       "bytes": 295560,
+       "sha256_declared": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+       "sha256_actual": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_current_contract_01.docx",
+       "file_name": "050002_current_contract_01.docx",
+       "exists": true,
+       "bytes": 97698,
+       "sha256_declared": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+       "sha256_actual": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      }
+     ],
+     "effective_from": null,
+     "effective_to": null,
+     "version_status": "current",
+     "evidence_level": "L1",
+     "weight_sum": 1.0,
+     "weights_verified": true
+    }
+   ]
+  },
+  "519066": {
+   "fund_code": "519066",
+   "fund_name": null,
+   "evidence_level": "L1",
+   "versions": [
+    {
+     "version_id": "519066_cv01",
+     "formula": "业绩比较基准 本基金业绩比较基准：中证 800 指数收益率*70%+上证国债指数收益率 *25%+活期存款基准利率*5% 66",
+     "components": [
+      {
+       "component_name_raw": "中证800指数收益率*70%",
+       "weight": 0.7,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "未标明价格/全收益/净收益口径，保持 unknown",
+        "条文未出现指数代码，不凭名称推断"
+       ],
+       "component_type": "equity_index",
+       "return_type": "unknown"
+      },
+      {
+       "component_name_raw": "上证国债指数收益率*25%",
+       "weight": 0.25,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "债券指数未标明净价/全价/财富口径",
+        "条文未出现指数代码，不凭名称推断"
+       ],
+       "component_type": "bond_index",
+       "return_type": "unknown"
+      },
+      {
+       "component_name_raw": "活期存款基准利率*5%66",
+       "weight": 0.05,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "现金利率表述为「活期存款基准利率」，未与其他表述合并"
+       ],
+       "component_type": "cash_rate",
+       "return_type": "unknown",
+       "cash_rate_label": "活期存款基准利率"
+      }
+     ],
+     "documents": [
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_contract_01.pdf",
+       "file_name": "519066_current_contract_01.pdf",
+       "exists": true,
+       "bytes": 648212,
+       "sha256_declared": "64c6fc6aa76df3c03648c5be97422e5c2f49b7c0ec98e017346eca09b7e814c0",
+       "sha256_actual": "64c6fc6aa76df3c03648c5be97422e5c2f49b7c0ec98e017346eca09b7e814c0",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      },
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_prospectus_01.pdf",
+       "file_name": "519066_current_prospectus_01.pdf",
+       "exists": true,
+       "bytes": 1278016,
+       "sha256_declared": "aed9155ec2b28c4b603f5550c132551844820ab8cdce00b4419bdab05783052d",
+       "sha256_actual": "aed9155ec2b28c4b603f5550c132551844820ab8cdce00b4419bdab05783052d",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      }
+     ],
+     "effective_from": "2026-07-27",
+     "effective_to": null,
+     "version_status": "current",
+     "evidence_level": "L1",
+     "weight_sum": 1.0,
+     "weights_verified": true
+    },
+    {
+     "version_id": "519066_cv02",
+     "formula": "业绩比较基准 本基金业绩比较基准为：沪深 300 指数收益率×60%+上证国债指数收益率 ×40%。 66",
+     "components": [
+      {
+       "component_name_raw": "沪深300指数收益率*60%",
+       "weight": 0.6,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "未标明价格/全收益/净收益口径，保持 unknown",
+        "条文未出现指数代码，不凭名称推断"
+       ],
+       "component_type": "equity_index",
+       "return_type": "unknown"
+      },
+      {
+       "component_name_raw": "上证国债指数收益率*40%",
+       "weight": 0.4,
+       "weight_unit": "ratio",
+       "index_code": null,
+       "notes": [
+        "债券指数未标明净价/全价/财富口径",
+        "条文未出现指数代码，不凭名称推断"
+       ],
+       "component_type": "bond_index",
+       "return_type": "unknown"
+      }
+     ],
+     "documents": [
+      {
+       "file": "reports/evidence/phase3B6_2_3_4_2_0/raw/519066_current_prospectus_02.pdf",
+       "file_name": "519066_current_prospectus_02.pdf",
+       "exists": true,
+       "bytes": 1269607,
+       "sha256_declared": "0bc95e387378801355bc13dd9ebddc0532e16dbc20f37b9373c6edde06a3bc6d",
+       "sha256_actual": "0bc95e387378801355bc13dd9ebddc0532e16dbc20f37b9373c6edde06a3bc6d",
+       "sha256_match": true,
+       "page": null,
+       "doc_kind": null,
+       "publish_date": null,
+       "quote": null
+      }
+     ],
+     "effective_from": null,
+     "effective_to": null,
+     "version_status": "historical",
+     "evidence_level": "L1",
+     "weight_sum": 1.0,
+     "weights_verified": true
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "funds_total": 15,
+  "funds_with_official_evidence": 3,
+  "funds_official_ratio": 0.2,
+  "versions_total": 5,
+  "versions_with_effective_date": 2,
+  "versions_eff_ratio": 0.4,
+  "official_component_entries": 11,
+  "official_component_with_code": 3,
+  "static_components_total": 34,
+  "documents_total": 13,
+  "documents_sha_verified": 13,
+  "documents_sha_ratio": 1.0
+ },
+ "fund_evidence": [
+  {
+   "fund_code": "000051",
+   "fund_name": "华夏沪深300ETF联接",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "110020",
+   "fund_name": "易方达沪深300ETF联接",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "161725",
+   "fund_name": "招商中证白酒指数(LOF)",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "007300",
+   "fund_name": "国联安中证半导体ETF联接",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "000478",
+   "fund_name": "建信中证500指数增强",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "000961",
+   "fund_name": "天弘沪深300ETF联接",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "050002",
+   "fund_name": "博时裕富沪深300指数",
+   "has_official_evidence": true,
+   "version_count": 1,
+   "versions_with_effective_date": 0,
+   "evidence_level": "L1",
+   "document_count": 6,
+   "docs_sha_all_match": true
+  },
+  {
+   "fund_code": "001052",
+   "fund_name": "华夏中证500ETF联接",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "001548",
+   "fund_name": "天弘上证50ETF联接",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "110022",
+   "fund_name": "易方达消费行业股票",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "161005",
+   "fund_name": "富国天惠成长混合(LOF)",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "001938",
+   "fund_name": "中欧时代先锋",
+   "has_official_evidence": true,
+   "version_count": 2,
+   "versions_with_effective_date": 1,
+   "evidence_level": "L1",
+   "document_count": 4,
+   "docs_sha_all_match": true
+  },
+  {
+   "fund_code": "012346",
+   "fund_name": "易方达港股通成长混合",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "012344",
+   "fund_name": "嘉实领先优势混合",
+   "has_official_evidence": false,
+   "version_count": 0,
+   "versions_with_effective_date": 0,
+   "evidence_level": null,
+   "document_count": 0,
+   "docs_sha_all_match": null
+  },
+  {
+   "fund_code": "519066",
+   "fund_name": "汇添富蓝筹稳健混合",
+   "has_official_evidence": true,
+   "version_count": 2,
+   "versions_with_effective_date": 1,
+   "evidence_level": "L1",
+   "document_count": 3,
+   "docs_sha_all_match": true
+  }
+ ],
+ "version_weight_evidence": [
+  {
+   "fund_code": "001938",
+   "version_role": "旧版（历史）",
+   "component_name": "中证500指数",
+   "weight": "90%",
+   "weight_ratio": 0.9,
+   "index_code": "000905",
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": null
+  },
+  {
+   "fund_code": "001938",
+   "version_role": "旧版（历史）",
+   "component_name": "中证综合债券指数",
+   "weight": "10%",
+   "weight_ratio": 0.1,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": null
+  },
+  {
+   "fund_code": "001938",
+   "version_role": "现行版（2026-11-30 起）",
+   "component_name": "中证800指数",
+   "weight": "90%",
+   "weight_ratio": 0.9,
+   "index_code": "000906",
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": "2026-11-30"
+  },
+  {
+   "fund_code": "001938",
+   "version_role": "现行版（2026-11-30 起）",
+   "component_name": "中证综合债指数",
+   "weight": "10%",
+   "weight_ratio": 0.1,
+   "index_code": "H11009",
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": "2026-11-30"
+  },
+  {
+   "fund_code": "050002",
+   "version_role": "current",
+   "component_name": "95%的沪深300指数",
+   "weight": 0.95,
+   "weight_ratio": 0.95,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": null
+  },
+  {
+   "fund_code": "050002",
+   "version_role": "current",
+   "component_name": "5%的银行同业存款利率",
+   "weight": 0.05,
+   "weight_ratio": 0.05,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": null
+  },
+  {
+   "fund_code": "519066",
+   "version_role": "current",
+   "component_name": "中证800指数收益率*70%",
+   "weight": 0.7,
+   "weight_ratio": 0.7,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": "2026-07-27"
+  },
+  {
+   "fund_code": "519066",
+   "version_role": "current",
+   "component_name": "上证国债指数收益率*25%",
+   "weight": 0.25,
+   "weight_ratio": 0.25,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": "2026-07-27"
+  },
+  {
+   "fund_code": "519066",
+   "version_role": "current",
+   "component_name": "活期存款基准利率*5%66",
+   "weight": 0.05,
+   "weight_ratio": 0.05,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": "2026-07-27"
+  },
+  {
+   "fund_code": "519066",
+   "version_role": "historical",
+   "component_name": "沪深300指数收益率*60%",
+   "weight": 0.6,
+   "weight_ratio": 0.6,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": null
+  },
+  {
+   "fund_code": "519066",
+   "version_role": "historical",
+   "component_name": "上证国债指数收益率*40%",
+   "weight": 0.4,
+   "weight_ratio": 0.4,
+   "index_code": null,
+   "return_type": "unknown",
+   "weights_verified": true,
+   "effective_from": null
+  }
+ ],
+ "generated_at": "2026-12-09T13:15:59.012360",
  "source_db": "data/fund_agent.db",
  "db_readonly": true,
  "db_sha256": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
