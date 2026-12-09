@@ -1,0 +1,262 @@
+{
+ "phase": "3B-8.1.1",
+ "generated_at": "2026-12-09T16:47:52.416756",
+ "input_head": "ad50ee5d1e79d776a84baab93dac3aac5123733a",
+ "fund_code": "001938",
+ "fund_name": "中欧时代先锋股票型发起式证券投资基金",
+ "documents": [
+  {
+   "file": "001938_contract_20261130.pdf",
+   "doc_kind": "current_contract",
+   "publisher": "中欧基金管理有限公司",
+   "publish_date": "2026-11-30",
+   "pdf_page": 51,
+   "doc_page": 49,
+   "page_offset": 2,
+   "page_note": "PDF 第51页正文页脚标注为「49」，封面与目录占 2 页",
+   "sha256_declared": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+   "supports": [
+    "现行完整公式",
+    "现行权重 90/10"
+   ],
+   "is_direct_official": true,
+   "evidence_level": "L1",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_contract_20261130.pdf",
+   "exists": true,
+   "bytes": 411742,
+   "sha256_actual": "180e70509c9cdc7df5eac2f3f7656de817265926e92c5d803e66eb9350a76dd7",
+   "sha256_match": true
+  },
+  {
+   "file": "001938_prospectus_20261130.pdf",
+   "doc_kind": "current_prospectus",
+   "publisher": "中欧基金管理有限公司",
+   "publish_date": "2026-11-30",
+   "pdf_page": 54,
+   "doc_page": 53,
+   "page_offset": 1,
+   "page_note": "PDF 第54页页脚标注为「第53页 共141页」，首页为「第0页」",
+   "sha256_declared": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+   "supports": [
+    "现行完整公式（与合同一致）"
+   ],
+   "is_direct_official": true,
+   "evidence_level": "L1",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_prospectus_20261130.pdf",
+   "exists": true,
+   "bytes": 612690,
+   "sha256_actual": "7f17667984a992c40d5a342752bcb04fe205012a4f96aa095799fb33afdd9efb",
+   "sha256_match": true
+  },
+  {
+   "file": "001938_annual_report_2025.pdf",
+   "doc_kind": "annual_report",
+   "publisher": "中欧基金管理有限公司",
+   "publish_date": "2026-03-31",
+   "pdf_page": 8,
+   "doc_page": 8,
+   "page_offset": 0,
+   "page_note": "PDF 页与页脚标注一致（第8页 共73页）",
+   "sha256_declared": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+   "supports": [
+    "旧版完整公式"
+   ],
+   "is_direct_official": true,
+   "evidence_level": "L1",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_annual_report_2025.pdf",
+   "exists": true,
+   "bytes": 2107326,
+   "sha256_actual": "1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0",
+   "sha256_match": true
+  },
+  {
+   "file": "001938_interim_report_2026.pdf",
+   "doc_kind": "interim_report",
+   "publisher": "中欧基金管理有限公司",
+   "publish_date": "2026-08-29",
+   "pdf_page": 7,
+   "doc_page": 7,
+   "page_offset": 0,
+   "page_note": "PDF 页与页脚标注一致（第7页 共57页）",
+   "sha256_declared": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+   "supports": [
+    "旧版完整公式（与年报一致）"
+   ],
+   "is_direct_official": true,
+   "evidence_level": "L1",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_interim_report_2026.pdf",
+   "exists": true,
+   "bytes": 619159,
+   "sha256_actual": "ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc",
+   "sha256_match": true
+  },
+  {
+   "file": "001938_contract_20261030.pdf",
+   "doc_kind": "contract_revision",
+   "publisher": "中欧基金管理有限公司",
+   "publish_date": "2026-10-30",
+   "pdf_page": 51,
+   "doc_page": 49,
+   "page_offset": 2,
+   "page_note": "PDF 第51页正文页脚标注为「49」",
+   "sha256_declared": "44a0f82e264a98e140aad5f92b685d8ed6a60534aad57f735338188dbf4a7cf1",
+   "supports": [
+    "已含新公式（法律适用状态 unknown，不作为生效日证据）"
+   ],
+   "is_direct_official": true,
+   "evidence_level": "L1",
+   "raw_path": "reports/evidence/phase3B6_2_3_4_4_0/raw/001938_contract_20261030.pdf",
+   "exists": true,
+   "bytes": 390579,
+   "sha256_actual": "44a0f82e264a98e140aad5f92b685d8ed6a60534aad57f735338188dbf4a7cf1",
+   "sha256_match": true
+  }
+ ],
+ "versions": [
+  {
+   "role": "旧版（历史）",
+   "formula": "中证500指数收益率*90%+中证综合债券指数收益率*10%",
+   "components": [
+    {
+     "name": "中证500指数",
+     "weight": "90%",
+     "weight_ratio": 0.9,
+     "index_code": "000905",
+     "code_source": "指数通用代码；基金合同/定期报告原文未出现代码",
+     "return_type": "unknown",
+     "return_type_note": "定期报告未说明价格/全收益口径"
+    },
+    {
+     "name": "中证综合债券指数",
+     "weight": "10%",
+     "weight_ratio": 0.1,
+     "index_code": null,
+     "code_source": "unknown",
+     "return_type": "unknown",
+     "return_type_note": "定期报告未说明债券口径"
+    }
+   ],
+   "weights_verified": true,
+   "weight_sum": 1.0,
+   "evidence_docs": [
+    "001938_annual_report_2025.pdf",
+    "001938_interim_report_2026.pdf"
+   ],
+   "effective_from": null,
+   "effective_from_status": "unknown",
+   "effective_to": null,
+   "effective_to_status": "null",
+   "evidence_level": "L1"
+  },
+  {
+   "role": "现行版（2026-11-30 起）",
+   "formula": "中证800指数收益率*90%+中证综合债指数收益率*10%",
+   "components": [
+    {
+     "name": "中证800指数",
+     "weight": "90%",
+     "weight_ratio": 0.9,
+     "index_code": "000906",
+     "code_source": "指数通用代码；合同原文未出现代码",
+     "return_type": "unknown",
+     "return_type_note": "合同原文未说明价格/全收益口径"
+    },
+    {
+     "name": "中证综合债指数",
+     "weight": "10%",
+     "weight_ratio": 0.1,
+     "index_code": "H11009",
+     "code_source": "指数通用代码；合同原文未出现代码",
+     "return_type": "unknown",
+     "return_type_note": "合同原文未说明债券口径"
+    }
+   ],
+   "weights_verified": true,
+   "weight_sum": 1.0,
+   "evidence_docs": [
+    "001938_contract_20261130.pdf",
+    "001938_prospectus_20261130.pdf"
+   ],
+   "effective_from": "2026-11-30",
+   "effective_from_basis": "基准变更公告原文「上述基金修订后的基金合同、托管协议（如有）自2026年11月30日起生效」",
+   "effective_to": null,
+   "effective_to_status": "null（现行版本）",
+   "evidence_level": "L1"
+  }
+ ],
+ "indices": [
+  {
+   "index_code": "000906",
+   "name": "中证800指数",
+   "used_in": "现行版股票成分",
+   "identity_confirmed": "inherited",
+   "identity_note": "名称与代码为市场通用对应；本次未取得中证官方编制方案原件",
+   "return_type_confirmed": "unknown",
+   "return_type_note": "未取得中证官方口径文件；合同亦未指定",
+   "contract_specifies_code": false,
+   "official_mapping_doc": false
+  },
+  {
+   "index_code": "H11009",
+   "name": "中证综合债指数",
+   "used_in": "现行版债券成分",
+   "identity_confirmed": "inherited",
+   "identity_note": "名称与代码为市场通用对应；本次未取得中证官方编制方案原件",
+   "return_type_confirmed": "unknown",
+   "return_type_note": "未取得中证官方口径文件；合同亦未指定",
+   "contract_specifies_code": false,
+   "official_mapping_doc": false
+  },
+  {
+   "index_code": "000905",
+   "name": "中证500指数",
+   "used_in": "旧版股票成分",
+   "identity_confirmed": "inherited",
+   "identity_note": "名称与代码为市场通用对应；定期报告未出现代码",
+   "return_type_confirmed": "unknown",
+   "return_type_note": "未取得中证官方口径文件",
+   "contract_specifies_code": false,
+   "official_mapping_doc": false
+  },
+  {
+   "index_code": null,
+   "name": "中证综合债券指数（旧版）",
+   "used_in": "旧版债券成分",
+   "identity_confirmed": "unknown",
+   "identity_note": "定期报告未给出代码，无法确认具体指数",
+   "return_type_confirmed": "unknown",
+   "return_type_note": "未取得官方口径",
+   "contract_specifies_code": false,
+   "official_mapping_doc": false
+  }
+ ],
+ "unknown_fields": [
+  "现行中证800指数（000906）的合同收益口径",
+  "现行中证综合债指数（H11009）的合同收益口径",
+  "旧版中证500指数（000905）的合同收益口径",
+  "旧版中证综合债券指数的代码与收益口径",
+  "旧版公式的实际生效日期",
+  "旧版公式的明确结束日期",
+  "2026-10-30 合同版本在 2026-11-30 之前的法律适用状态"
+ ],
+ "doc_count": 5,
+ "all_sha_match": true,
+ "all_exist": true,
+ "evidence_level_all_L1": true,
+ "weights_verified_both": true,
+ "weight_sums": {
+  "旧版（历史）": 1.0,
+  "现行版（2026-11-30 起）": 1.0
+ },
+ "no_download_performed": true,
+ "no_db_write": true,
+ "protected_unknown": [
+  "现行中证800指数（000906）的合同收益口径",
+  "现行中证综合债指数（H11009）的合同收益口径",
+  "旧版中证500指数（000905）的合同收益口径",
+  "旧版中证综合债券指数的代码与收益口径",
+  "旧版公式的实际生效日期",
+  "旧版公式的明确结束日期",
+  "2026-10-30 合同版本在 2026-11-30 之前的法律适用状态"
+ ]
+}
