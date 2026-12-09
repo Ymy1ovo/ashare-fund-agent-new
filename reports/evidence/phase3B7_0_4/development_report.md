@@ -81,7 +81,40 @@
 | deselected | 0 | 0 |
 | error | 0 | 0 |
 
-### 2.2 工作区一致性证明
+### 2.2 代码一致性证明（自指悖论的解法）
+
+**这里有一个无法回避的自指问题**：日志里记录的 `HEAD` 是「执行测试时的提交」，
+但提交日志文件本身又会推进 HEAD。两者**永远不可能相等**。
+
+因此改用**源文件 SHA256** 证明：
+
+| 证明项 | 方法 | 结果 |
+| --- | --- | --- |
+| 被测试文件内容 | 日志记录执行时的 SHA256，与当前提交中的文件逐一比对 | **全部一致** |
+| 代码/测试是否变动 | `git diff <执行提交> <最终提交> -- app/ tests/` | **空**（零改动） |
+| 两次提交的实际差异 | `git diff --name-only` | **仅 2 个日志文件** |
+
+证明结果归档在 `final_head_proof.json`，关键字段：
+
+```json
+{
+ "test_execution_head": "f0d916dc…",
+ "final_head": "e4e28316…",
+ "head_equal": false,
+ "diff_between_execution_and_final": [
+   "reports/evidence/phase3B7_0_4/logs/pytest_related_output.txt",
+   "reports/evidence/phase3B7_0_4/logs/pytest_special_output.txt"
+ ],
+ "code_or_test_files_changed": [],
+ "all_source_match": true,
+ "conclusion": "PASS"
+}
+```
+
+**结论**：测试执行的代码与最终提交的代码**逐字节相同**，
+差异只是日志文件本身被纳入版本库。
+
+### 2.3 工作区一致性证明
 
 ```
 WORKTREE_STATUS_BEFORE:
@@ -93,7 +126,7 @@ WORKTREE_STATUS_AFTER:
 
 测试前后工作区状态**完全一致**，仅含一个既有未跟踪目录（`phase3B6_2_3_4_6_0/logs/_raw/`，非本轮产物）。说明执行的是已提交代码，不是未提交的工作区改动。
 
-### 2.3 新增测试
+### 2.4 新增测试
 
 | 编号 | 覆盖点 |
 | --- | --- |
