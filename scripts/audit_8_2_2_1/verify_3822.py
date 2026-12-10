@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Phase 3B-8.2.2.1 verify: 18 content checks plus 8 negative tests. Read-only.
+# Phase 3B-8.2.2.1 verify: 20 content checks plus 12 negative tests. Read-only.
 import copy
 import csv
 import hashlib
@@ -30,8 +30,11 @@ DB_SHA_EXPECTED = "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb
 SVC_REL = "app/fund/benchmark_engine/service.py"
 EXP_TR = ["399997CNY02", "H00012", "H00016", "H00300", "H00905", "H00906", "H00922", "H00942", "H20184", "H20539", "H20930", "N00012"]
 EXP_BASIS = {"399997CNY02": "net_total_return", "H00012": "bond_clean_price", "H00016": "gross_total_return", "H00300": "gross_total_return", "H00905": "gross_total_return", "H00906": "gross_total_return", "H00922": "gross_total_return", "H00942": "gross_total_return", "H20184": "gross_total_return", "H20539": "gross_total_return", "H20930": "gross_total_return", "N00012": "bond_interest_reinvestment"}
-EXP_GRADE = {"399997CNY02": "Q3", "H00012": "Q4", "H00016": "Q2", "H00300": "Q2", "H00905": "Q2", "H00906": "Q2", "H00922": "Q2", "H00942": "Q2", "H20184": "Q3", "H20539": "Q2", "H20930": "Q3", "N00012": "Q4"}
-Q2SET = ["H00016", "H00300", "H00905", "H00906", "H00922", "H00942", "H20539"]
+MAPSTAT = {"399997CNY02": "C", "H00012": "B", "H00016": "B", "H00300": "B", "H00905": "B", "H00906": "B", "H00922": "B", "H00942": "B", "H20184": "B", "H20539": "B", "H20930": "B", "N00012": "B"}
+COVERAGE = {"399997CNY02": "known", "H00012": "unknown", "H00016": "known", "H00300": "known", "H00905": "known", "H00906": "known", "H00922": "known", "H00942": "known", "H20184": "known", "H20539": "known", "H20930": "unknown", "N00012": "unknown"}
+MAPVER = {"399997CNY02": 1, "H00012": 0, "H00016": 1, "H00300": 1, "H00905": 1, "H00906": 1, "H00922": 1, "H00942": 1, "H20184": 1, "H20539": 1, "H20930": 1, "N00012": 0}
+EXTRA = {"399997CNY02": ["2004-2008占位行", "复算零超差"], "H00012": ["债券口径需官方发布证据"], "N00012": ["债券口径需官方发布证据"], "H20184": ["2013-06-28零点位异常1处", "复算1处超差如实记录"], "H20930": ["历史起点晚", "复算零超差"], "Q2D": ["数据干净复算零超差", "历史时点可用性缺失"]}
+REQ_KEYS = ["identity_ok", "source_level", "has_independent_cross", "mapping_status", "coverage", "mapping_verified", "has_data_defect", "defect_reason", "has_revision", "extra_reasons"]
 def sha256_file(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -47,9 +50,28 @@ def pick_arg(name, default):
         if i + 1 < len(sys.argv):
             return Path(sys.argv[i + 1])
     return default
-def recompute_hist(tr):
-    hp = HIST_DIR / ("hist_" + tr + "_20040101_20261127.json")
-    raw = json.loads(hp.read_text(encoding="utf-8"))
+def fmt_dash(s):
+    try:
+        return s[0:4] + "-" + s[4:6] + "-" + s[6:8]
+    except Exception:
+        return str(s)
+def defect_reason_of(zrows, mm):
+    parts = []
+    if len(zrows) > 0:
+        first = fmt_dash(zrows[0]) if zrows else ""
+        parts.append(first + "零点位" + str(len(zrows)) + "处")
+    if mm > 0:
+        parts.append("复算mismatch " + str(mm) + "处")
+    if not parts:
+        return "无缺陷（zero=0 mismatch=0）"
+    return "；".join(parts)
+def expected_extra(tr):
+    if tr in EXTRA:
+        return list(EXTRA[tr])
+    return list(EXTRA["Q2D"])
+def analyze_hist(tr, histdir):
+    hp = Path(histdir) / ("hist_" + tr + "_20040101_20261127.json")
+    raw = json.loads(Path(hp).read_text(encoding="utf-8"))
     rows = raw["data"]
     n = len(rows)
     dates = [r.get("tradeDate") for r in rows]
@@ -57,8 +79,20 @@ def recompute_hist(tr):
     dups = sorted(set([d for d in dates if d in seen or seen.add(d)]))
     nullc = sum(1 for r in rows if r.get("close") is None)
     zrows = sorted([r.get("tradeDate") for r in rows if r.get("close") is not None and float(r.get("close")) <= 0])
+    cp_null = sum(1 for r in rows if r.get("changePct") is None)
     rn = 0
     mm = 0
+    md = 0.0
+    best_d = None
+    best_p = 0.0
+    for r in rows:
+        cp = r.get("changePct")
+        if cp is None:
+            continue
+        v = abs(float(cp))
+        if v > abs(best_p):
+            best_p = float(cp)
+            best_d = r.get("tradeDate")
     for i in range(1, n):
         cp = rows[i].get("changePct")
         if cp is None:
@@ -74,8 +108,149 @@ def recompute_hist(tr):
         rn += 1
         if abs((cur - prev) / prev * 100.0 - want) > 0.06:
             mm += 1
-    return {"rows": n, "dmin": min(dates), "dmax": max(dates), "dups": dups, "nullc": nullc, "zrows": zrows, "rn": rn, "mm": mm}
-def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
+        diff = abs((cur - prev) / prev * 100.0 - want)
+        if diff > md:
+            md = diff
+    flat5 = 0
+    longest = 1 if n > 0 else 0
+    cur = 1
+    for i in range(1, n):
+        a = rows[i - 1].get("close")
+        b = rows[i].get("close")
+        eq = False
+        if a is not None and b is not None:
+            try:
+                eq = float(a) == float(b)
+            except Exception:
+                eq = False
+        if eq:
+            cur += 1
+        else:
+            if cur > longest:
+                longest = cur
+            if cur >= 5:
+                flat5 += 1
+            cur = 1
+    if cur > longest:
+        longest = cur
+    if cur >= 5:
+        flat5 += 1
+    bp = Path(HIST_DIR) / ("basic_" + tr + ".json")
+    bmatch = False
+    if bp.exists():
+        try:
+            bd = json.loads(bp.read_text(encoding="utf-8"))["data"]
+            codeok = bd.get("indexCode") == tr
+            hh = rows[0].get("indexNameCnAll") or ""
+            hb = bd.get("indexFullNameCn") or ""
+            nameok = bool(hh and hb and (hh == hb or hh in hb or hb in hh))
+            bmatch = bool(codeok and nameok)
+        except Exception:
+            bmatch = False
+    return {"rows": n, "dmin": min(dates), "dmax": max(dates), "dups": dups, "nullc": nullc, "zrows": zrows, "rn": rn, "mm": mm, "md": md, "flat5": flat5, "longest": longest, "cp_null": cp_null, "best_d": best_d, "best_p": best_p, "bmatch": bmatch}
+def recompute_hist(tr, histdir=None):
+    hd = Path(histdir) if histdir is not None else Path(HIST_DIR)
+    a = analyze_hist(tr, hd)
+    return {"rows": a["rows"], "dmin": a["dmin"], "dmax": a["dmax"], "dups": a["dups"], "nullc": a["nullc"], "zrows": a["zrows"], "rn": a["rn"], "mm": a["mm"]}
+def norm_refetch_rows(raw_rows):
+    out = []
+    for r in raw_rows:
+        td = r.get("tradeDate")
+        if td is None:
+            td = r.get("trade_date")
+        if td is None and r.get("日期"):
+            try:
+                td = str(r.get("日期")).replace("-", "")
+            except Exception:
+                td = None
+        c = r.get("close")
+        if c is None:
+            c = r.get("收盘")
+        cp = r.get("changePct")
+        if cp is None:
+            cp = r.get("涨跌幅")
+        out.append({"tradeDate": td, "close": c, "changePct": cp})
+    return out
+def analyze_refetch(tr, refetchdir):
+    rp = Path(refetchdir) / (tr + "_raw.json")
+    raw = json.loads(Path(rp).read_text(encoding="utf-8"))
+    data = raw.get("data")
+    if not isinstance(data, list):
+        data = []
+    nrows = norm_refetch_rows(data)
+    n = len(nrows)
+    dates = [x.get("tradeDate") for x in nrows]
+    dmin = min(dates) if dates else ""
+    dmax = max(dates) if dates else ""
+    seen = set()
+    dups = []
+    for d in dates:
+        if d in seen and d not in dups:
+            dups.append(d)
+        seen.add(d)
+    dups = sorted(dups)
+    nullc = sum(1 for x in nrows if x.get("close") is None)
+    zrows = sorted([x.get("tradeDate") for x in nrows if x.get("close") is not None and float(x.get("close")) <= 0])
+    rn = 0
+    mm = 0
+    md = 0.0
+    for i in range(1, n):
+        cp = nrows[i].get("changePct")
+        if cp is None:
+            continue
+        try:
+            prev = float(nrows[i - 1].get("close"))
+            cur = float(nrows[i].get("close"))
+            want = float(cp)
+        except Exception:
+            continue
+        if prev == 0:
+            continue
+        rn += 1
+        calc = (cur - prev) / prev * 100.0
+        diff = abs(calc - want)
+        if diff > md:
+            md = diff
+        if diff > 0.06:
+            mm += 1
+    flat5 = 0
+    longest = 1 if n > 0 else 0
+    cur = 1
+    for i in range(1, n):
+        a = nrows[i - 1].get("close")
+        b = nrows[i].get("close")
+        eq = False
+        if a is not None and b is not None:
+            try:
+                eq = float(a) == float(b)
+            except Exception:
+                eq = False
+        if eq:
+            cur += 1
+        else:
+            if cur > longest:
+                longest = cur
+            if cur >= 5:
+                flat5 += 1
+            cur = 1
+    if cur > longest:
+        longest = cur
+    if cur >= 5:
+        flat5 += 1
+    return {"rows": n, "dmin": dmin, "dmax": dmax, "dups": dups, "dup_count": len(dups), "nullc": nullc, "zrows": zrows, "rn": rn, "mm": mm, "md": round(float(md), 6), "flat5": flat5, "longest": longest}
+def build_expected(tr):
+    a = analyze_hist(tr, HIST_DIR)
+    try:
+        revdisk = json.loads(Path(REV_FILE).read_text(encoding="utf-8"))
+    except Exception:
+        revdisk = {}
+    vd = revdisk.get(tr, {})
+    has_defect = bool(len(a["zrows"]) > 0 or a["mm"] > 0)
+    has_rev = bool(int(vd.get("close_diff_rows", 0)) > 0)
+    return {"identity_ok": bool(a["bmatch"]), "source_level": "L3", "has_independent_cross": False, "mapping_status": MAPSTAT.get(tr), "coverage": COVERAGE.get(tr), "mapping_verified": MAPVER.get(tr), "has_data_defect": has_defect, "defect_reason": defect_reason_of(a["zrows"], a["mm"]), "has_revision": has_rev, "extra_reasons": expected_extra(tr)}
+def run_checks(m, rep_text, csv_rows, src_rows, rev_rows, histdir=None, refetchdir=None):
+    hd = Path(histdir) if histdir is not None else Path(HIST_DIR)
+    rd = Path(refetchdir) if refetchdir is not None else Path(REF_DIR)
     passed = []
     failed = []
     def ok(cid):
@@ -103,7 +278,7 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
     c02 = []
     for r in recs:
         f = r.get("file", {})
-        p = HIST_DIR / f.get("name", "")
+        p = Path(HIST_DIR) / f.get("name", "")
         if not p.exists():
             c02.append("missing:" + f.get("name", "?"))
         elif sha256_file(p) != f.get("sha256") or p.stat().st_size != f.get("bytes"):
@@ -154,27 +329,51 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
     else:
         bad("C06", "pub-date", ";".join(c06[:3]))
     c07 = []
-    for tr, g in EXP_GRADE.items():
-        r = bytr.get(tr, {})
-        if r.get("quality", {}).get("grade") != g:
-            c07.append(tr + "=" + str(r.get("quality", {}).get("grade")))
+    for r in recs:
+        tr = r.get("tr_code")
+        ginp = r.get("grading_inputs", None)
+        if not isinstance(ginp, dict) or "values" not in ginp or "provenance" not in ginp:
+            c07.append(tr + ":grading_inputs-shape")
+            continue
+        vals = ginp.get("values")
+        prov = ginp.get("provenance")
+        if not isinstance(vals, dict) or not isinstance(prov, dict):
+            c07.append(tr + ":values-shape")
+            continue
+        missing = [k for k in REQ_KEYS if k not in vals]
+        if missing:
+            c07.append(tr + ":missing-" + ",".join(missing))
+            continue
+        allowed = ["recomputed:raw_hist", "manifest:mapping", "manifest:source", "not_found:unknown"]
+        for k in REQ_KEYS:
+            if k not in prov or prov.get(k) not in allowed:
+                c07.append(tr + ":provenance-" + k)
+                break
         try:
-            ginp = r.get("grading_inputs", {})
-            g2, rs2 = grade(ginp)
-            if g2 != r.get("quality", {}).get("grade"):
-                c07.append(tr + ":recompute=" + str(g2))
-            if not r.get("quality", {}).get("reasons"):
-                c07.append(tr + ":empty-reasons")
+            g2, rs2 = grade(vals)
         except Exception as ex:
             c07.append(tr + ":grade-fail:" + type(ex).__name__)
-    q2got = sorted([t for t in EXP_TR if bytr.get(t, {}).get("quality", {}).get("grade") == "Q2"])
-    if q2got != sorted(Q2SET):
-        c07.append("Q2set=" + ",".join(q2got))
+            continue
+        if g2 != r.get("quality", {}).get("grade"):
+            c07.append(tr + ":grade-mismatch-" + str(g2))
+        if not r.get("quality", {}).get("reasons"):
+            c07.append(tr + ":empty-reasons")
+        try:
+            expv = build_expected(tr)
+        except Exception as ex:
+            c07.append(tr + ":expected-fail:" + type(ex).__name__)
+            continue
+        for k in REQ_KEYS:
+            if vals.get(k) != expv.get(k):
+                c07.append(tr + ":input-" + k)
+                break
     hq = bytr.get("H20184", {}).get("quality", {})
-    if hq.get("grade") != "Q3" or "零点位" not in "".join(hq.get("reasons", [])):
+    if "零点位" not in "".join(hq.get("reasons", [])):
         c07.append("H20184-reason")
-    if bytr.get("H00012", {}).get("quality", {}).get("grade") != "Q4" or bytr.get("N00012", {}).get("quality", {}).get("grade") != "Q4":
-        c07.append("HN-Q4")
+    if bytr.get("H00012", {}).get("quality", {}).get("grade") != "Q4" or "债券" not in "".join(bytr.get("H00012", {}).get("quality", {}).get("reasons", [])):
+        c07.append("H00012-Q4-bond")
+    if bytr.get("N00012", {}).get("quality", {}).get("grade") != "Q4" or "债券" not in "".join(bytr.get("N00012", {}).get("quality", {}).get("reasons", [])):
+        c07.append("N00012-Q4-bond")
     if not c07:
         ok("C07")
     else:
@@ -183,7 +382,7 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
     for r in recs:
         tr = r.get("tr_code")
         try:
-            real = recompute_hist(tr)
+            real = recompute_hist(tr, hd)
         except Exception as ex:
             c08.append(tr + ":recompute-fail:" + type(ex).__name__)
             continue
@@ -304,8 +503,8 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
     for r in recs:
         tr = r.get("tr_code")
         rf = r.get("refetch", {})
-        rp = REF_DIR / rf.get("raw_name", "")
-        mp2 = REF_DIR / rf.get("meta_name", "")
+        rp = Path(rd) / rf.get("raw_name", "")
+        mp2 = Path(rd) / rf.get("meta_name", "")
         if not rp.exists() or not mp2.exists():
             c15.append(tr + ":refetch-missing")
             continue
@@ -314,7 +513,7 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
         if str(rf.get("dmax", "")) < "20261209":
             c15.append(tr + ":dmax=" + str(rf.get("dmax")))
         try:
-            meta = json.loads(mp2.read_text(encoding="utf-8"))
+            meta = json.loads(Path(mp2).read_text(encoding="utf-8"))
             if meta.get("rows") != rf.get("rows") or meta.get("dmax") != rf.get("dmax"):
                 c15.append(tr + ":meta-mismatch")
         except Exception:
@@ -325,7 +524,7 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
         bad("C15", "refetch", ";".join(c15[:3]))
     c16 = []
     try:
-        revdisk = json.loads(REV_FILE.read_text(encoding="utf-8"))
+        revdisk = json.loads(Path(REV_FILE).read_text(encoding="utf-8"))
     except Exception:
         revdisk = {}
         c16.append("rev-file-missing")
@@ -355,7 +554,7 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
         bad("C16", "revision", ";".join(c16[:3]))
     c17 = []
     try:
-        probedisk = json.loads(PROBE_FILE.read_text(encoding="utf-8"))
+        probedisk = json.loads(Path(PROBE_FILE).read_text(encoding="utf-8"))
     except Exception:
         probedisk = {}
         c17.append("probe-file-missing")
@@ -398,6 +597,93 @@ def run_checks(m, rep_text, csv_rows, src_rows, rev_rows):
         ok("C18")
     else:
         bad("C18", "files-counts", ";".join(c18[:3]))
+    c19 = []
+    rfiles = m.get("refetch_files", None)
+    if not isinstance(rfiles, list) or len(rfiles) != 12:
+        c19.append("refetch_files-shape")
+    else:
+        byf = {}
+        for e in rfiles:
+            byf[e.get("tr_code")] = e
+        if set(byf.keys()) != set(EXP_TR):
+            c19.append("refetch_files-trset")
+        else:
+            for tr in EXP_TR:
+                e = byf.get(tr, {})
+                try:
+                    real = analyze_refetch(tr, rd)
+                except Exception as ex:
+                    c19.append(tr + ":refetch-recompute-fail")
+                    continue
+                if e.get("rows") != real["rows"] or e.get("dmin") != real["dmin"] or e.get("dmax") != real["dmax"]:
+                    c19.append(tr + ":rows-range")
+                elif e.get("dup_count") != real["dup_count"] or e.get("null_close") != real["nullc"]:
+                    c19.append(tr + ":dup-null")
+                elif sorted(e.get("zero_rows", [])) != real["zrows"]:
+                    c19.append(tr + ":zero")
+                elif e.get("recompute_n") != real["rn"] or e.get("recompute_mm") != real["mm"]:
+                    c19.append(tr + ":recompute-n-mm")
+                elif abs(float(e.get("max_abs_diff", -1)) - float(real["md"])) > 1e-6:
+                    c19.append(tr + ":maxdiff")
+    if not c19:
+        ok("C19")
+    else:
+        bad("C19", "refetch-recompute", ";".join(c19[:3]))
+    c20 = []
+    for r in recs:
+        tr = r.get("tr_code")
+        d = r.get("data", {})
+        rows_n = d.get("rows", 0)
+        cn = d.get("changepct_null", None)
+        cv = d.get("changepct_valid_rate", None)
+        clv = d.get("close_valid_rate", None)
+        flat = d.get("flat_runs", None)
+        longest = d.get("longest_flat_run", None)
+        basis = d.get("first_row_basis", "")
+        if not isinstance(cn, int) or not isinstance(rows_n, int) or rows_n <= 0:
+            c20.append(tr + ":null-type")
+            continue
+        exp_cv = round(1 - cn / rows_n, 4)
+        if cv != exp_cv:
+            c20.append(tr + ":cp-rate")
+        exp_clv = round(1 - d.get("null_close", 0) / rows_n, 4)
+        if clv != exp_clv:
+            c20.append(tr + ":close-rate")
+        if not isinstance(flat, int) or not isinstance(longest, int):
+            c20.append(tr + ":flat-type")
+            continue
+        if ((longest >= 5) != (flat > 0)) or (longest > rows_n):
+            c20.append(tr + ":flat-self")
+        try:
+            realh = analyze_hist(tr, hd)
+        except Exception:
+            c20.append(tr + ":hist-recompute-fail")
+            continue
+        if longest != realh["longest"] or flat != realh["flat5"]:
+            c20.append(tr + ":longest-mismatch")
+        if d.get("max_abs_1d_pct", {}).get("date") != realh["best_d"] or abs(float(d.get("max_abs_1d_pct", {}).get("pct", 999)) - float(realh["best_p"])) > 1e-9:
+            c20.append(tr + ":maxabs")
+        if not basis or "20040101" not in str(basis):
+            c20.append(tr + ":basis-empty")
+    rfiles2 = m.get("refetch_files", [])
+    byf2 = {}
+    for e in rfiles2:
+        byf2[e.get("tr_code")] = e
+    for tr in EXP_TR:
+        e = byf2.get(tr, {})
+        if not e:
+            continue
+        try:
+            realr = analyze_refetch(tr, rd)
+        except Exception:
+            c20.append(tr + ":refetch-recompute-fail")
+            continue
+        if e.get("longest_flat_run") != realr["longest"] or e.get("flat_runs") != realr["flat5"]:
+            c20.append(tr + ":refetch-longest")
+    if not c20:
+        ok("C20")
+    else:
+        bad("C20", "extended", ";".join(c20[:3]))
     return passed, failed
 def load_all(mp, rp, cp, sp, vp):
     m = json.loads(Path(mp).read_text(encoding="utf-8"))
@@ -416,18 +702,35 @@ def load_all(mp, rp, cp, sp, vp):
         with open(vp, encoding="utf-8-sig", newline="") as f:
             vrows = list(csv.DictReader(f))
     return m, rep_text, csv_text, rows, srows, vrows
-def checks_only_run(mp, rp, cp, sp, vp):
+def checks_only_run(mp, rp, cp, sp, vp, histdir=None, refetchdir=None):
     m, rep_text, csv_text, rows, srows, vrows = load_all(mp, rp, cp, sp, vp)
-    passed, failed = run_checks(m, rep_text, rows, srows, vrows)
+    passed, failed = run_checks(m, rep_text, rows, srows, vrows, histdir, refetchdir)
     for cid in passed:
         print("OK   " + cid)
     for cid, short, detail in failed:
         print("FAIL " + cid + " " + short + (" " + detail if detail else ""))
     print("PASS-N=" + str(len(passed)) + " FAIL-N=" + str(len(failed)))
     return passed, failed
+def copy_hist_all(srcdir, dstdir):
+    d = Path(dstdir)
+    d.mkdir(parents=True, exist_ok=True)
+    for tr in EXP_TR:
+        s = Path(srcdir) / ("hist_" + tr + "_20040101_20261127.json")
+        b = Path(srcdir) / ("basic_" + tr + ".json")
+        shutil.copy(str(s), str(d / s.name))
+        if b.exists():
+            shutil.copy(str(b), str(d / b.name))
+def copy_refetch_all(srcdir, dstdir):
+    d = Path(dstdir)
+    d.mkdir(parents=True, exist_ok=True)
+    for tr in EXP_TR:
+        for suf in ["_raw.json", "_meta.json"]:
+            s = Path(srcdir) / (tr + suf)
+            if s.exists():
+                shutil.copy(str(s), str(d / s.name))
 def neg_tests(m_orig, rep_text, csv_text):
     results = []
-    base_tmp = Path(tempfile.mkdtemp(prefix="neg3821_", dir=tempfile.gettempdir()))
+    base_tmp = Path(tempfile.mkdtemp(prefix="neg3822_", dir=tempfile.gettempdir()))
     rep_base = base_tmp / "report_base.md"
     rep_base.write_text(rep_text, encoding="utf-8", newline="\n")
     csv_base = base_tmp / "matrix_base.csv"
@@ -438,12 +741,18 @@ def neg_tests(m_orig, rep_text, csv_text):
     src_base.write_text(s_txt, encoding="utf-8", newline="\n")
     rev_base = base_tmp / "revision_base.csv"
     rev_base.write_text(v_txt, encoding="utf-8", newline="\n")
-    def run_one(tag, inject, expected, mutate):
+    def run_one(tag, inject, expected, mutate=None, histdir=None, refetchdir=None, note=""):
         d = copy.deepcopy(m_orig)
-        extra = mutate(d)
+        extra = mutate(d) if mutate else ""
+        if note:
+            extra = (extra + ";" + note) if extra else note
         mp = base_tmp / ("manifest_" + tag + ".json")
         mp.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         cmd = [sys.executable, str(AUDIT / "verify_3822.py"), "--checks-only", "--manifest", str(mp), "--report", str(rep_base), "--csv", str(csv_base), "--srccsv", str(src_base), "--revcsv", str(rev_base)]
+        if histdir is not None:
+            cmd = cmd + ["--histdir", str(histdir)]
+        if refetchdir is not None:
+            cmd = cmd + ["--refetchdir", str(refetchdir)]
         r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8")
         fails = []
         for ln in (r.stdout or "").splitlines():
@@ -467,35 +776,22 @@ def neg_tests(m_orig, rep_text, csv_text):
         for r in d["records"]:
             if r["tr_code"] == "H00016":
                 r["source"]["source_level"] = "L1"
-        return "changed=H00016 L3->L1"
+        return "changed=H00016 L3->L1 orig=L3"
     def mu_f2(d):
         for r in d["records"]:
             if r["tr_code"] == "H00300":
                 r["publication"]["publication_status"] = "2026-11-27"
-        return "forged=H00300 publication date"
+        return "forged=H00300 publication date orig=unknown"
     def mu_f3(d):
         for r in d["records"]:
             if r["tr_code"] == "H00905":
                 r["data"]["rows"] = int(r["data"]["rows"]) + 1
-        return "changed=H00905 close rows+1"
-    def mu_f4(d):
-        for r in d["records"]:
-            if r["tr_code"] == "H00300":
-                r["data"]["dup_dates"] = ["20041231"]
-        return "injected=dup date into H00300 manifest only"
-    def mu_f5(d):
-        for r in d["records"]:
-            if r["tr_code"] == "H00906":
-                r["data"]["zero_or_neg_close"] = int(r["data"]["zero_or_neg_close"]) + 1
-                zr = list(r["data"].get("zero_rows", []))
-                zr.append("20200102")
-                r["data"]["zero_rows"] = sorted(zr)
-        return "injected=negative close into H00906 manifest only"
+        return "changed=H00905 rows+1 orig-rows-checked"
     def mu_f6(d):
         for r in d["records"]:
             if r["tr_code"] == "H00016":
                 r["return_basis"] = "net_total_return"
-        return "changed=H00016 change basis field"
+        return "changed=H00016 basis orig=gross_total_return"
     def mu_f7(d):
         for r in d["records"]:
             if r["tr_code"] == "H00300":
@@ -503,26 +799,141 @@ def neg_tests(m_orig, rep_text, csv_text):
         d["second_source"]["available"] = True
         d["second_source"]["conclusion"] = "available"
         d["independent_source_available"] = True
-        return "forged=second source record now claims available"
-    def mu_f8(d):
+        return "forged=second source available orig=False"
+    def mu_f12(d):
         for r in d["records"]:
-            if r["tr_code"] == "H20184":
-                r["data"]["zero_or_neg_close"] = 0
-                r["data"]["zero_rows"] = []
-                r["recompute"]["mismatch_n"] = 0
-                r["grading_inputs"]["has_data_defect"] = False
-                r["quality"]["grade"] = "Q2"
-                r["quality"]["reasons"] = ["cleaned"]
-        return "cleared=H20184 anomaly markers so grade rises to Q2; counts left stale"
+            if r["tr_code"] == "H00300":
+                r["grading_inputs"]["values"]["source_level"] = "L1"
+        return "changed=H00300 grading source_level L3->L1 orig=L3"
     oks = []
     oks.append(run_one("1", "source L3->L1", ["C03"], mu_f1))
     oks.append(run_one("2", "forge publication date", ["C06"], mu_f2))
     oks.append(run_one("3", "tamper hist close point", ["C08"], mu_f3))
-    oks.append(run_one("4", "inject dup date row", ["C08"], mu_f4))
-    oks.append(run_one("5", "inject negative close", ["C08"], mu_f5))
+    hdir4 = base_tmp / "h4"
+    copy_hist_all(HIST_DIR, hdir4)
+    p4 = hdir4 / "hist_H00300_20040101_20261127.json"
+    j4 = json.loads(p4.read_text(encoding="utf-8"))
+    orig_n4 = len(j4["data"])
+    dup_row = dict(j4["data"][10])
+    dup_row["tradeDate"] = j4["data"][20]["tradeDate"]
+    j4["data"].insert(21, dup_row)
+    p4.write_text(json.dumps(j4, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    chk4 = json.loads(p4.read_text(encoding="utf-8"))
+    assert len(chk4["data"]) == orig_n4 + 1, "F4 inject not effective"
+    assert chk4["data"][21]["tradeDate"] == chk4["data"][20]["tradeDate"], "F4 dup not real"
+    oks.append(run_one("4", "inject dup date row file", ["C08"], None, histdir=hdir4, note="orig_n=" + str(orig_n4) + " new_n=" + str(len(chk4["data"])) + " dup=" + str(chk4["data"][20]["tradeDate"])))
+    hdir5 = base_tmp / "h5"
+    copy_hist_all(HIST_DIR, hdir5)
+    p5 = hdir5 / "hist_H00906_20040101_20261127.json"
+    j5 = json.loads(p5.read_text(encoding="utf-8"))
+    idx5 = 100
+    orig_c5 = j5["data"][idx5]["close"]
+    j5["data"][idx5]["close"] = -5.0
+    p5.write_text(json.dumps(j5, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    chk5 = json.loads(p5.read_text(encoding="utf-8"))
+    assert float(chk5["data"][idx5]["close"]) < 0, "F5 inject not effective"
+    oks.append(run_one("5", "inject negative close file", ["C08"], None, histdir=hdir5, note="orig_close=" + str(orig_c5) + " new_close=-5.0 idx=" + str(idx5)))
     oks.append(run_one("6", "tamper change field", ["C05"], mu_f6))
     oks.append(run_one("7", "forge second source record", ["C14", "C17"], mu_f7))
-    oks.append(run_one("8", "clear H20184 anomaly so grade rises", ["C07", "C08", "C09"], mu_f8))
+    hdir8 = base_tmp / "h8"
+    copy_hist_all(HIST_DIR, hdir8)
+    p8 = hdir8 / "hist_H20184_20040101_20261127.json"
+    j8 = json.loads(p8.read_text(encoding="utf-8"))
+    zidx = None
+    for i, rr in enumerate(j8["data"]):
+        cc = rr.get("close")
+        if cc is not None and float(cc) <= 0:
+            zidx = i
+            break
+    assert zidx is not None, "F8 zero not found"
+    orig_zc = j8["data"][zidx]["close"]
+    prev_c = j8["data"][zidx - 1]["close"] if zidx > 0 else 1000.0
+    j8["data"][zidx]["close"] = float(prev_c)
+    p8.write_text(json.dumps(j8, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    chk8 = json.loads(p8.read_text(encoding="utf-8"))
+    assert float(chk8["data"][zidx]["close"]) == float(prev_c), "F8 fix not effective"
+    def mu_f8(d):
+        for r in d["records"]:
+            if r["tr_code"] == "H20184":
+                r["grading_inputs"]["values"]["has_data_defect"] = False
+        return "cleared=H20184 has_data_defect False orig=True; file zero fixed idx=" + str(zidx) + " orig_close=" + str(orig_zc)
+    oks.append(run_one("8", "clear H20184 defect flag", ["C07"], mu_f8))
+    rdir9 = base_tmp / "r9"
+    copy_refetch_all(REF_DIR, rdir9)
+    p9 = rdir9 / "H00300_raw.json"
+    j9 = json.loads(p9.read_text(encoding="utf-8"))
+    idx9 = len(j9["data"]) - 100
+    while idx9 < len(j9["data"]) and j9["data"][idx9].get("涨跌幅") is None:
+        idx9 += 1
+    if idx9 >= len(j9["data"]):
+        idx9 = len(j9["data"]) - 100
+    orig_c9 = j9["data"][idx9]["收盘"]
+    j9["data"][idx9]["收盘"] = float(orig_c9) + 100.0
+    p9.write_text(json.dumps(j9, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    chk9 = json.loads(p9.read_text(encoding="utf-8"))
+    assert float(chk9["data"][idx9]["收盘"]) == float(orig_c9) + 100.0, "F9 inject not effective"
+    def mu_f9(d):
+        for r in d["records"]:
+            if r["tr_code"] == "H00300":
+                for e in d.get("refetch_files", []):
+                    if e.get("tr_code") == "H00300":
+                        e["sha256"] = sha256_file(p9)
+                        e["bytes"] = p9.stat().st_size
+                r["refetch"]["sha256"] = sha256_file(p9)
+                r["refetch"]["bytes"] = p9.stat().st_size
+        return "tampered=H00300 refetch close orig=" + str(orig_c9) + " synced-sha"
+    oks.append(run_one("9", "tamper refetch close", ["C19"], mu_f9, refetchdir=rdir9))
+    rdir10 = base_tmp / "r10"
+    copy_refetch_all(REF_DIR, rdir10)
+    p10 = rdir10 / "H00905_raw.json"
+    j10 = json.loads(p10.read_text(encoding="utf-8"))
+    cnt10 = sum(1 for rr in j10["data"] if rr.get("涨跌幅") is not None)
+    for rr in j10["data"]:
+        rr["涨跌幅"] = None
+        rr["changePct"] = None
+    p10.write_text(json.dumps(j10, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    chk10 = json.loads(p10.read_text(encoding="utf-8"))
+    assert all(rr.get("涨跌幅") is None for rr in chk10["data"]), "F10 inject not effective"
+    def mu_f10(d):
+        for r in d["records"]:
+            if r["tr_code"] == "H00905":
+                for e in d.get("refetch_files", []):
+                    if e.get("tr_code") == "H00905":
+                        e["sha256"] = sha256_file(p10)
+                        e["bytes"] = p10.stat().st_size
+                r["refetch"]["sha256"] = sha256_file(p10)
+                r["refetch"]["bytes"] = p10.stat().st_size
+        return "nulled=H00905 changePct orig_n=" + str(cnt10) + " synced-sha"
+    oks.append(run_one("10", "null refetch changePct", ["C19"], mu_f10, refetchdir=rdir10))
+    rdir11 = base_tmp / "r11"
+    copy_refetch_all(REF_DIR, rdir11)
+    p11 = rdir11 / "H00922_raw.json"
+    j11 = json.loads(p11.read_text(encoding="utf-8"))
+    s11 = len(j11["data"]) - 10
+    prev_v = float(j11["data"][s11 - 1]["收盘"])
+    for k in range(10):
+        j11["data"][s11 + k]["收盘"] = prev_v
+        j11["data"][s11 + k]["close"] = prev_v
+        j11["data"][s11 + k]["涨跌幅"] = 0.0
+        j11["data"][s11 + k]["changePct"] = 0.0
+    j11["data"][s11]["涨跌幅"] = 0.0
+    j11["data"][s11]["changePct"] = 0.0
+    p11.write_text(json.dumps(j11, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    chk11 = json.loads(p11.read_text(encoding="utf-8"))
+    seg = [float(chk11["data"][s11 + k]["收盘"]) for k in range(10)]
+    assert len(set(seg)) == 1, "F11 flat not effective"
+    def mu_f11(d):
+        for r in d["records"]:
+            if r["tr_code"] == "H00922":
+                for e in d.get("refetch_files", []):
+                    if e.get("tr_code") == "H00922":
+                        e["sha256"] = sha256_file(p11)
+                        e["bytes"] = p11.stat().st_size
+                r["refetch"]["sha256"] = sha256_file(p11)
+                r["refetch"]["bytes"] = p11.stat().st_size
+        return "flattened=H00922 10-rows same close=" + str(prev_v) + " synced-sha"
+    oks.append(run_one("11", "flatten refetch 10 rows", ["C20"], mu_f11, refetchdir=rdir11))
+    oks.append(run_one("12", "grading source L1", ["C07"], mu_f12))
     shutil.rmtree(base_tmp, ignore_errors=True)
     return results, all(oks)
 def main():
@@ -531,9 +942,11 @@ def main():
     cp = pick_arg("--csv", DEF_C)
     sp = pick_arg("--srccsv", DEF_S)
     vp = pick_arg("--revcsv", DEF_V)
+    hd = pick_arg("--histdir", HIST_DIR)
+    rd = pick_arg("--refetchdir", REF_DIR)
     only = "--checks-only" in sys.argv
     m, rep_text, csv_text, rows, srows, vrows = load_all(mp, rp, cp, sp, vp)
-    passed, failed = run_checks(m, rep_text, rows, srows, vrows)
+    passed, failed = run_checks(m, rep_text, rows, srows, vrows, hd, rd)
     for cid in passed:
         print("OK   " + cid)
     for cid, short, detail in failed:
@@ -544,8 +957,9 @@ def main():
     results, neg_ok = neg_tests(m, rep_text, csv_text)
     print("NEG-PASS=" + str(sum(1 for x in results if x["verdict"])) + " NEG-FAIL=" + str(sum(1 for x in results if not x["verdict"])))
     m2, rep2, csv2, rows2, srows2, vrows2 = load_all(mp, rp, cp, sp, vp)
-    p2, f2 = run_checks(m2, rep2, rows2, srows2, vrows2)
+    p2, f2 = run_checks(m2, rep2, rows2, srows2, vrows2, HIST_DIR, REF_DIR)
     print("BASELINE-RERUN PASS-N=" + str(len(p2)) + " FAIL-N=" + str(len(f2)))
+    print("recover=baseline-rerun done tmp-cleaned")
     total_ok = (not failed) and neg_ok and (not f2)
     print("FINAL: " + ("PASS" if total_ok else "FAIL"))
     sys.exit(0 if total_ok else 1)

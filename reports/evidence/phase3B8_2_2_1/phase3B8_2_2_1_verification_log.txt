@@ -1,5 +1,5 @@
 phase3B8_2_2_1 verification log
-input_head=1d9ef50dd4da840424a4e9a905b6fd5ceb7ca950
+input_head=74e5bac1b5d49f4641d4ef0ac71cbb013165ad26
 db_sha_readonly=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
 gates_readonly=ready_for_backtest=False ready_for_formal_ranking=False benchmark_fully_reproducible=False
 
@@ -33,7 +33,9 @@ OK   C15
 OK   C16
 OK   C17
 OK   C18
-PASS-N=18 FAIL-N=0
+OK   C19
+OK   C20
+PASS-N=20 FAIL-N=0
 
 ===== verify_3822_full rc=0 =====
 $ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_2_1/verify_3822.py
@@ -55,33 +57,48 @@ OK   C15
 OK   C16
 OK   C17
 OK   C18
-PASS-N=18 FAIL-N=0
+OK   C19
+OK   C20
+PASS-N=20 FAIL-N=0
 [F1] inject=source L3->L1
 [F1] expected=C03 actual=C03 rc=1 extra_n=0 verdict=OK
-[F1] changed=H00016 L3->L1
+[F1] changed=H00016 L3->L1 orig=L3
 [F2] inject=forge publication date
 [F2] expected=C06 actual=C06 rc=1 extra_n=0 verdict=OK
-[F2] forged=H00300 publication date
+[F2] forged=H00300 publication date orig=unknown
 [F3] inject=tamper hist close point
 [F3] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
-[F3] changed=H00905 close rows+1
-[F4] inject=inject dup date row
+[F3] changed=H00905 rows+1 orig-rows-checked
+[F4] inject=inject dup date row file
 [F4] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
-[F4] injected=dup date into H00300 manifest only
-[F5] inject=inject negative close
+[F4] orig_n=5321 new_n=5322 dup=20050128
+[F5] inject=inject negative close file
 [F5] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
-[F5] injected=negative close into H00906 manifest only
+[F5] orig_close=820.82 new_close=-5.0 idx=100
 [F6] inject=tamper change field
 [F6] expected=C05 actual=C05 rc=1 extra_n=0 verdict=OK
-[F6] changed=H00016 change basis field
+[F6] changed=H00016 basis orig=gross_total_return
 [F7] inject=forge second source record
 [F7] expected=C14,C17 actual=C14,C17 rc=1 extra_n=0 verdict=OK
-[F7] forged=second source record now claims available
-[F8] inject=clear H20184 anomaly so grade rises
-[F8] expected=C07,C08,C09 actual=C07,C08,C09 rc=1 extra_n=0 verdict=OK
-[F8] cleared=H20184 anomaly markers so grade rises to Q2; counts left stale
-NEG-PASS=8 NEG-FAIL=0
-BASELINE-RERUN PASS-N=18 FAIL-N=0
+[F7] forged=second source available orig=False
+[F8] inject=clear H20184 defect flag
+[F8] expected=C07 actual=C07 rc=1 extra_n=0 verdict=OK
+[F8] cleared=H20184 has_data_defect False orig=True; file zero fixed idx=2057 orig_close=0.0
+[F9] inject=tamper refetch close
+[F9] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
+[F9] tampered=H00300 refetch close orig=7144.6 synced-sha
+[F10] inject=null refetch changePct
+[F10] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
+[F10] nulled=H00905 changePct orig_n=3468 synced-sha
+[F11] inject=flatten refetch 10 rows
+[F11] expected=C20 actual=C20 rc=1 extra_n=0 verdict=OK
+[F11] flattened=H00922 10-rows same close=11832.44 synced-sha
+[F12] inject=grading source L1
+[F12] expected=C07 actual=C07 rc=1 extra_n=0 verdict=OK
+[F12] changed=H00300 grading source_level L3->L1 orig=L3
+NEG-PASS=12 NEG-FAIL=0
+BASELINE-RERUN PASS-N=20 FAIL-N=0
+recover=baseline-rerun done tmp-cleaned
 FINAL: PASS
 
 FINAL: PASS

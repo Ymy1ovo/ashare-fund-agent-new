@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.2.2.1",
- "generated_at": "2026-12-10T16:50:38",
- "input_head": "1d9ef50dd4da840424a4e9a905b6fd5ceb7ca950",
+ "generated_at": "2026-12-10T17:22:17",
+ "input_head": "74e5bac1b5d49f4641d4ef0ac71cbb013165ad26",
  "candidates_total": 12,
  "counts": {
   "A": 0,
@@ -71,7 +71,15 @@
      "date": "20240926",
      "pct": 9.79
     },
-    "flat_runs": 1,
+    "max_abs_1d": {
+     "date": "20240926",
+     "pct": 9.79
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 0,
+    "changepct_valid_rate": 1.0,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -104,7 +112,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -134,19 +143,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "C",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "2004-2008占位行",
-     "复算零超差"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "C",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "2004-2008占位行",
+      "复算零超差"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q3",
@@ -221,7 +244,15 @@
      "date": "20130510",
      "pct": 0.51
     },
-    "flat_runs": 450,
+    "max_abs_1d": {
+     "date": "20130510",
+     "pct": 0.51
+    },
+    "flat_runs": 5,
+    "longest_flat_run": 6,
+    "changepct_null": 2,
+    "changepct_valid_rate": 0.9994,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -254,7 +285,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=100.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -284,18 +316,32 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "unknown",
-    "mapping_verified": 0,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "债券口径需官方发布证据"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "unknown",
+     "mapping_verified": 0,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "债券口径需官方发布证据"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q4",
@@ -370,7 +416,15 @@
      "date": "20150824",
      "pct": -9.38
     },
-    "flat_runs": 3,
+    "max_abs_1d": {
+     "date": "20150824",
+     "pct": -9.38
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 2106,
+    "changepct_valid_rate": 0.6214,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040116",
@@ -415,7 +469,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": false
+    "first_row_suspect": false,
+    "first_row_basis": "首行20040101 close=1011.35非整数，占位行嫌疑=False（依据：tradeDate==20040101且close为整数才判嫌疑）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -445,19 +500,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -531,7 +600,15 @@
      "date": "20150824",
      "pct": -8.75
     },
-    "flat_runs": 1,
+    "max_abs_1d": {
+     "date": "20150824",
+     "pct": -8.75
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 1862,
+    "changepct_valid_rate": 0.6501,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -576,7 +653,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -606,19 +684,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -692,7 +784,15 @@
      "date": "20240930",
      "pct": 10.41
     },
-    "flat_runs": 1,
+    "max_abs_1d": {
+     "date": "20240930",
+     "pct": 10.41
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 1862,
+    "changepct_valid_rate": 0.6501,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -737,7 +837,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -767,19 +868,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -853,7 +968,15 @@
      "date": "20240930",
      "pct": 8.96
     },
-    "flat_runs": 2,
+    "max_abs_1d": {
+     "date": "20240930",
+     "pct": 8.96
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 1862,
+    "changepct_valid_rate": 0.6501,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -898,7 +1021,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -928,19 +1052,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -1014,7 +1152,15 @@
      "date": "20200203",
      "pct": -8.91
     },
-    "flat_runs": 2,
+    "max_abs_1d": {
+     "date": "20200203",
+     "pct": -8.91
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 1864,
+    "changepct_valid_rate": 0.6497,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -1059,7 +1205,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -1089,19 +1236,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -1175,7 +1336,15 @@
      "date": "20150727",
      "pct": -8.58
     },
-    "flat_runs": 2,
+    "max_abs_1d": {
+     "date": "20150727",
+     "pct": -8.58
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 1864,
+    "changepct_valid_rate": 0.6497,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -1220,7 +1389,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -1250,19 +1420,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -1338,7 +1522,15 @@
      "date": "20241008",
      "pct": 16.61
     },
-    "flat_runs": 2,
+    "max_abs_1d": {
+     "date": "20241008",
+     "pct": 16.61
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 2057,
+    "changepct_valid_rate": 0.6133,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -1383,7 +1575,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": false
+    "first_row_suspect": false,
+    "first_row_basis": "首行20040101 close=994.47非整数，占位行嫌疑=False（依据：tradeDate==20040101且close为整数才判嫌疑）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -1413,25 +1606,40 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": true,
-    "has_revision": false,
-    "defect_reason": "2013-06-28零点位异常1处",
-    "extra_reasons": [
-     "2013-06-28零点位异常1处",
-     "复算1处超差如实记录"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": true,
+     "defect_reason": "2013-06-28零点位1处；复算mismatch 1处",
+     "has_revision": false,
+     "extra_reasons": [
+      "2013-06-28零点位异常1处",
+      "复算1处超差如实记录"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q3",
     "reasons": [
      "来源L3非官方直连",
      "无独立交叉验证",
+     "2013-06-28零点位1处；复算mismatch 1处",
      "2013-06-28零点位异常1处",
      "复算1处超差如实记录"
     ]
@@ -1499,7 +1707,15 @@
      "date": "20240926",
      "pct": 9.79
     },
-    "flat_runs": 3,
+    "max_abs_1d": {
+     "date": "20240926",
+     "pct": 9.79
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 0,
+    "changepct_valid_rate": 1.0,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -1532,7 +1748,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -1562,19 +1779,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "known",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "数据干净复算零超差",
-     "历史时点可用性缺失"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "known",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "数据干净复算零超差",
+      "历史时点可用性缺失"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q2",
@@ -1648,7 +1879,15 @@
      "date": "20250407",
      "pct": -13.72
     },
-    "flat_runs": 33,
+    "max_abs_1d": {
+     "date": "20250407",
+     "pct": -13.72
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 4,
+    "changepct_null": 0,
+    "changepct_valid_rate": 1.0,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -1657,7 +1896,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=3000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -1687,19 +1927,33 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "unknown",
-    "mapping_verified": 1,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "历史起点晚",
-     "复算零超差"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "unknown",
+     "mapping_verified": 1,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "历史起点晚",
+      "复算零超差"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q3",
@@ -1774,7 +2028,15 @@
      "date": "20130218",
      "pct": 0.1
     },
-    "flat_runs": 8,
+    "max_abs_1d": {
+     "date": "20130218",
+     "pct": 0.1
+    },
+    "flat_runs": 0,
+    "longest_flat_run": 2,
+    "changepct_null": 2,
+    "changepct_valid_rate": 0.9994,
+    "close_valid_rate": 1.0,
     "gaps": [
      {
       "from": "20040101",
@@ -1807,7 +2069,8 @@
       "calendar": "unknown"
      }
     ],
-    "first_row_suspect": true
+    "first_row_suspect": true,
+    "first_row_basis": "首行20040101 close=100.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
    },
    "recompute": {
     "formula": "(close-prev)/prev*100",
@@ -1837,18 +2100,32 @@
     }
    },
    "grading_inputs": {
-    "identity_ok": true,
-    "source_level": "L3",
-    "has_independent_cross": false,
-    "mapping_status": "B",
-    "coverage": "unknown",
-    "mapping_verified": 0,
-    "has_data_defect": false,
-    "has_revision": false,
-    "defect_reason": "数据缺陷",
-    "extra_reasons": [
-     "债券口径需官方发布证据"
-    ]
+    "values": {
+     "identity_ok": true,
+     "source_level": "L3",
+     "has_independent_cross": false,
+     "mapping_status": "B",
+     "coverage": "unknown",
+     "mapping_verified": 0,
+     "has_data_defect": false,
+     "defect_reason": "无缺陷（zero=0 mismatch=0）",
+     "has_revision": false,
+     "extra_reasons": [
+      "债券口径需官方发布证据"
+     ]
+    },
+    "provenance": {
+     "identity_ok": "recomputed:raw_hist",
+     "source_level": "manifest:source",
+     "has_independent_cross": "manifest:source",
+     "mapping_status": "manifest:mapping",
+     "coverage": "manifest:mapping",
+     "mapping_verified": "manifest:mapping",
+     "has_data_defect": "recomputed:raw_hist",
+     "defect_reason": "recomputed:raw_hist",
+     "has_revision": "recomputed:raw_hist",
+     "extra_reasons": "manifest:mapping"
+    }
    },
    "quality": {
     "grade": "Q4",
@@ -1912,7 +2189,239 @@
  "second_source": {
   "available": false,
   "conclusion": "unavailable",
-  "note": "CSI官网index-basic-info只给元信息；perf接口缺参400且同源不算独立；新浪zhb_H00300空串、腾讯zhbH00300无匹配；新浪sh000300为价格指数口径不同不得比较"
+  "note": "CSI官网index-basic-info只给元信息；perf接口缺参数400且同源不算独立；新浪zhb_H00300空串、腾讯zhbH00300无匹配；新浪sh000300为价格指数口径不同不得比较"
  },
- "independent_source_available": false
+ "independent_source_available": false,
+ "refetch_files": [
+  {
+   "tr_code": "399997CNY02",
+   "file": "399997CNY02_raw.json",
+   "sha256": "19c82f4f4916f36410d78a6a45198a053e8b83b929b4421e3b16d4248603645e",
+   "bytes": 2097403,
+   "rows": 4358,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 4357,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.005414,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00012",
+   "file": "H00012_raw.json",
+   "sha256": "a1ffac52ac5aa673462c31db43cab31b32d0bc2afe94e76c38f36548f97155b8",
+   "bytes": 1634645,
+   "rows": 3385,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3383,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.013129,
+   "flat_runs": 5,
+   "longest_flat_run": 6,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00016",
+   "file": "H00016_raw.json",
+   "sha256": "d117c6fa8d5fc91ef85e5ede53005c2663535c531e391591667eedc01dfd08d5",
+   "bytes": 2480587,
+   "rows": 5572,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3466,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.026027,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00300",
+   "file": "H00300_raw.json",
+   "sha256": "8845b42d92d067bc734791ab62f30ce23d574905a48c3f6509822f35d3e45340",
+   "bytes": 2409211,
+   "rows": 5330,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3467,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.015307,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00905",
+   "file": "H00905_raw.json",
+   "sha256": "c1f1e4229f3c8c43a02f8de492aca02aa93e9b44d228e6a89974db21a48aad84",
+   "bytes": 2499106,
+   "rows": 5330,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3467,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.010688,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00906",
+   "file": "H00906_raw.json",
+   "sha256": "4bd8cdd4ed5e7c7f10368083f1306991cb357ecb16b88a1bf31cca5e3f17e0aa",
+   "bytes": 2423138,
+   "rows": 5330,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3467,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.015432,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00922",
+   "file": "H00922_raw.json",
+   "sha256": "485fb9f046f0ca35ade872cbedaff0a32592b55001218012b8231d4b37c66475",
+   "bytes": 2484248,
+   "rows": 5330,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3466,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.005246,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H00942",
+   "file": "H00942_raw.json",
+   "sha256": "ba8def8b6a0575c62deddd193c36476ced546a5269337cae3508361f16186307",
+   "bytes": 2622467,
+   "rows": 5330,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3466,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.005126,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H20184",
+   "file": "H20184_raw.json",
+   "sha256": "fa1636be82959448a58ce6a3e9b97b7802ce7af3fd5be93b18b94181bf2b648b",
+   "bytes": 2927133,
+   "rows": 5329,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [
+    "20130628"
+   ],
+   "recompute_n": 3271,
+   "recompute_mm": 1,
+   "max_abs_diff": 100.0,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H20539",
+   "file": "H20539_raw.json",
+   "sha256": "97d0506d4f72c3e0e045f78213fc6ce40ac1940d6f3e1f909b16c5fc8ed4ae1c",
+   "bytes": 2059292,
+   "rows": 4359,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 4358,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.005313,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "H20930",
+   "file": "H20930_raw.json",
+   "sha256": "f2b91fa59da25cf280c845899c3ff4bf16b18f06393a2b30721ba710f46bf07e",
+   "bytes": 1518309,
+   "rows": 3012,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3011,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.026065,
+   "flat_runs": 0,
+   "longest_flat_run": 4,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  },
+  {
+   "tr_code": "N00012",
+   "file": "N00012_raw.json",
+   "sha256": "67acae1222211a0eb1c5959064a05b4255a75968bdaea7efb05e17b807e7a876",
+   "bytes": 1717446,
+   "rows": 3385,
+   "dmin": "20040101",
+   "dmax": "20261209",
+   "dup_count": 0,
+   "dup_dates": [],
+   "null_close": 0,
+   "zero_rows": [],
+   "recompute_n": 3383,
+   "recompute_mm": 0,
+   "max_abs_diff": 0.010616,
+   "flat_runs": 0,
+   "longest_flat_run": 2,
+   "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
+  }
+ ]
 }

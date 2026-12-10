@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # Phase 3B-8.2.2.1 master audit manifest builder. Read-only DB. No copy over sealed archives.
+# 扩展指标与provenance结构：values+provenance双层，refetch逐文件完整复算。
 import csv
 import datetime
 import hashlib
@@ -39,14 +40,13 @@ MAPSTAT = {"399997CNY02": "C", "H00012": "B", "H00016": "B", "H00300": "B", "H00
 COVERAGE = {"399997CNY02": "known", "H00012": "unknown", "H00016": "known", "H00300": "known", "H00905": "known", "H00906": "known", "H00922": "known", "H00942": "known", "H20184": "known", "H20539": "known", "H20930": "unknown", "N00012": "unknown"}
 MAPVER = {"399997CNY02": 1, "H00012": 0, "H00016": 1, "H00300": 1, "H00905": 1, "H00906": 1, "H00922": 1, "H00942": 1, "H20184": 1, "H20539": 1, "H20930": 1, "N00012": 0}
 EXTRA = {
-    "399997CNY02": ["2004-2008\u5360\u4f4d\u884c", "\u590d\u7b97\u96f6\u8d85\u5dee"],
-    "H00012": ["\u503a\u5238\u53e3\u5f84\u9700\u5b98\u65b9\u53d1\u5e03\u8bc1\u636e"],
-    "N00012": ["\u503a\u5238\u53e3\u5f84\u9700\u5b98\u65b9\u53d1\u5e03\u8bc1\u636e"],
-    "H20184": ["2013-06-28\u96f6\u70b9\u4f4d\u5f02\u5e381\u5904", "\u590d\u7b971\u5904\u8d85\u5dee\u5982\u5b9e\u8bb0\u5f55"],
-    "H20930": ["\u5386\u53f2\u8d77\u70b9\u665a", "\u590d\u7b97\u96f6\u8d85\u5dee"],
-    "Q2D": ["\u6570\u636e\u5e72\u51c0\u590d\u7b97\u96f6\u8d85\u5dee", "\u5386\u53f2\u65f6\u70b9\u53ef\u7528\u6027\u7f3a\u5931"],
+    "399997CNY02": ["2004-2008占位行", "复算零超差"],
+    "H00012": ["债券口径需官方发布证据"],
+    "N00012": ["债券口径需官方发布证据"],
+    "H20184": ["2013-06-28零点位异常1处", "复算1处超差如实记录"],
+    "H20930": ["历史起点晚", "复算零超差"],
+    "Q2D": ["数据干净复算零超差", "历史时点可用性缺失"],
 }
-DEFECT_REASON = {"H20184": "2013-06-28\u96f6\u70b9\u4f4d\u5f02\u5e381\u5904"}
 EXP = {
     "399997CNY02": [4349, "20040101", "20261126", "20240926", 9.79, 4348, 0, 0.005414, 1826, True],
     "H00012": [3376, "20040101", "20261126", "20130510", 0.51, 3374, 0, 0.013129, 3287, True],
@@ -81,6 +81,66 @@ def git_head():
         return "UNKNOWN"
 def pdate(s):
     return datetime.date(int(s[0:4]), int(s[4:6]), int(s[6:8]))
+def fmt_dash(s):
+    try:
+        return s[0:4] + "-" + s[4:6] + "-" + s[6:8]
+    except Exception:
+        return str(s)
+def flat_longest(rows):
+    # 连续相同收盘段：长度>=5才计入flat_runs；longest为最长连续相同长度
+    n = len(rows)
+    flat5 = 0
+    longest = 1 if n > 0 else 0
+    cur = 1
+    for i in range(1, n):
+        a = rows[i - 1].get("close")
+        b = rows[i].get("close")
+        eq = False
+        if a is not None and b is not None:
+            try:
+                eq = float(a) == float(b)
+            except Exception:
+                eq = False
+        if eq:
+            cur += 1
+        else:
+            if cur > longest:
+                longest = cur
+            if cur >= 5:
+                flat5 += 1
+            cur = 1
+    if cur > longest:
+        longest = cur
+    if cur >= 5:
+        flat5 += 1
+    return flat5, longest
+def flat_longest_refetch(nrows):
+    n = len(nrows)
+    flat5 = 0
+    longest = 1 if n > 0 else 0
+    cur = 1
+    for i in range(1, n):
+        a = nrows[i - 1][1]
+        b = nrows[i][1]
+        eq = False
+        if a is not None and b is not None:
+            try:
+                eq = float(a) == float(b)
+            except Exception:
+                eq = False
+        if eq:
+            cur += 1
+        else:
+            if cur > longest:
+                longest = cur
+            if cur >= 5:
+                flat5 += 1
+            cur = 1
+    if cur > longest:
+        longest = cur
+    if cur >= 5:
+        flat5 += 1
+    return flat5, longest
 def analyze(tr):
     hp = HIST_DIR / ("hist_" + tr + "_20040101_20261127.json")
     raw = json.loads(hp.read_text(encoding="utf-8"))
@@ -108,6 +168,12 @@ def analyze(tr):
             nullc += 1
         elif float(c) <= 0:
             zrows.append(r.get("tradeDate"))
+    cp_null = 0
+    for r in rows:
+        if r.get("changePct") is None:
+            cp_null += 1
+    cp_valid = round(1 - cp_null / n, 4) if n else 0.0
+    close_valid = round(1 - nullc / n, 4) if n else 0.0
     best_d = None
     best_p = 0.0
     for r in rows:
@@ -118,17 +184,7 @@ def analyze(tr):
         if v > abs(best_p):
             best_p = float(cp)
             best_d = r.get("tradeDate")
-    flat = 0
-    inrun = False
-    for i in range(1, n):
-        a = rows[i - 1].get("close")
-        b = rows[i].get("close")
-        if a is not None and b is not None and float(a) == float(b):
-            if not inrun:
-                flat += 1
-                inrun = True
-        else:
-            inrun = False
+    flat5, longest = flat_longest(rows)
     gaps = []
     for i in range(1, n):
         try:
@@ -143,6 +199,10 @@ def analyze(tr):
     except Exception:
         isint = False
     suspect = bool(dates[0] == "20040101" and isint)
+    if suspect:
+        basis = "首行" + str(dates[0]) + " close=" + str(c0) + "为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
+    else:
+        basis = "首行" + str(dates[0]) + " close=" + str(c0) + "非整数，占位行嫌疑=False（依据：tradeDate==20040101且close为整数才判嫌疑）"
     rn = 0
     mm = 0
     md = 0.0
@@ -179,7 +239,71 @@ def analyze(tr):
             bdetail = "code_ok=" + str(codeok) + " name_ok=" + str(nameok)
         except Exception as ex:
             bdetail = "basic-parse-fail:" + type(ex).__name__
-    return {"n": n, "dmin": dmin, "dmax": dmax, "dups": dups, "ooo": ooo, "nullc": nullc, "zrows": zrows, "best_d": best_d, "best_p": best_p, "flat": flat, "gaps": gaps, "suspect": suspect, "rn": rn, "mm": mm, "md": md, "bmatch": bmatch, "bdetail": bdetail, "fbytes": hp.stat().st_size, "fsha": sha256_file(hp)}
+    return {"n": n, "dmin": dmin, "dmax": dmax, "dups": dups, "ooo": ooo, "nullc": nullc, "zrows": zrows, "best_d": best_d, "best_p": best_p, "flat": flat5, "longest": longest, "cp_null": cp_null, "cp_valid": cp_valid, "close_valid": close_valid, "gaps": gaps, "suspect": suspect, "basis": basis, "rn": rn, "mm": mm, "md": md, "bmatch": bmatch, "bdetail": bdetail, "fbytes": hp.stat().st_size, "fsha": sha256_file(hp)}
+def norm_refetch_rows(raw_rows):
+    out = []
+    for r in raw_rows:
+        td = r.get("tradeDate")
+        if td is None:
+            td = r.get("trade_date")
+        if td is None and r.get("日期"):
+            try:
+                td = str(r.get("日期")).replace("-", "")
+            except Exception:
+                td = None
+        c = r.get("close")
+        if c is None:
+            c = r.get("收盘")
+        cp = r.get("changePct")
+        if cp is None:
+            cp = r.get("涨跌幅")
+        out.append({"tradeDate": td, "close": c, "changePct": cp})
+    return out
+def refetch_stats(tr):
+    rp = REF / (tr + "_raw.json")
+    raw = json.loads(rp.read_text(encoding="utf-8"))
+    data = raw.get("data")
+    if not isinstance(data, list):
+        data = []
+    nrows = norm_refetch_rows(data)
+    n = len(nrows)
+    dates = [x.get("tradeDate") for x in nrows]
+    dmin = min(dates) if dates else ""
+    dmax = max(dates) if dates else ""
+    seen = set()
+    dups = []
+    for d in dates:
+        if d in seen and d not in dups:
+            dups.append(d)
+        seen.add(d)
+    dups = sorted(dups)
+    nullc = sum(1 for x in nrows if x.get("close") is None)
+    zrows = sorted([x.get("tradeDate") for x in nrows if x.get("close") is not None and float(x.get("close")) <= 0])
+    rn = 0
+    mm = 0
+    md = 0.0
+    for i in range(1, n):
+        cp = nrows[i].get("changePct")
+        if cp is None:
+            continue
+        try:
+            prev = float(nrows[i - 1].get("close"))
+            cur = float(nrows[i].get("close"))
+            want = float(cp)
+        except Exception:
+            continue
+        if prev == 0:
+            continue
+        rn += 1
+        calc = (cur - prev) / prev * 100.0
+        diff = abs(calc - want)
+        if diff > md:
+            md = diff
+        if diff > 0.06:
+            mm += 1
+    closes = [(x.get("tradeDate"), x.get("close")) for x in nrows]
+    flat5, longest = flat_longest_refetch(closes)
+    return {"rows": n, "dmin": dmin, "dmax": dmax, "dups": dups, "dup_count": len(dups), "nullc": nullc, "zrows": zrows, "rn": rn, "mm": mm, "md": round(float(md), 6), "flat5": flat5, "longest": longest, "sha": sha256_file(rp), "bytes": rp.stat().st_size}
 def refetch_info(tr):
     rp = REF / (tr + "_raw.json")
     mp = REF / (tr + "_meta.json")
@@ -189,6 +313,16 @@ def extra_of(tr):
     if tr in EXTRA:
         return list(EXTRA[tr])
     return list(EXTRA["Q2D"])
+def defect_reason_of(zrows, mm):
+    parts = []
+    if len(zrows) > 0:
+        first = fmt_dash(zrows[0]) if zrows else ""
+        parts.append(first + "零点位" + str(len(zrows)) + "处")
+    if mm > 0:
+        parts.append("复算mismatch " + str(mm) + "处")
+    if not parts:
+        return "无缺陷（zero=0 mismatch=0）"
+    return "；".join(parts)
 def build():
     head = git_head()
     now = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
@@ -198,6 +332,9 @@ def build():
     refs = {}
     for tr, price, basis in CANDS:
         refs[tr] = refetch_info(tr)
+    rstats = {}
+    for tr, price, basis in CANDS:
+        rstats[tr] = refetch_stats(tr)
     rev = json.loads((OUT / "revision_comparison.json").read_text(encoding="utf-8"))
     probe = json.loads((OUT / "second_source_probe.json").read_text(encoding="utf-8"))
     diffs = []
@@ -230,19 +367,20 @@ def build():
         rinfo = refs[tr]
         rvent = rev.get(tr, {})
         has_defect = bool(len(s["zrows"]) > 0 or s["mm"] > 0)
-        if tr == "399997CNY02" and len(s["zrows"]) == 0 and s["mm"] == 0:
-            has_defect = False
         has_rev = bool(int(rvent.get("close_diff_rows", 0)) > 0)
-        ginp = {"identity_ok": bool(s["bmatch"]), "source_level": "L3", "has_independent_cross": False, "mapping_status": MAPSTAT[tr], "coverage": COVERAGE[tr], "mapping_verified": MAPVER[tr], "has_data_defect": has_defect, "has_revision": has_rev, "defect_reason": DEFECT_REASON.get(tr, "\u6570\u636e\u7f3a\u9677"), "extra_reasons": extra_of(tr)}
-        gval, greasons = grade(ginp)
+        dreason = defect_reason_of(s["zrows"], s["mm"])
+        vals = {"identity_ok": bool(s["bmatch"]), "source_level": "L3", "has_independent_cross": False, "mapping_status": MAPSTAT[tr], "coverage": COVERAGE[tr], "mapping_verified": MAPVER[tr], "has_data_defect": has_defect, "defect_reason": dreason, "has_revision": has_rev, "extra_reasons": extra_of(tr)}
+        prov = {"identity_ok": "recomputed:raw_hist", "source_level": "manifest:source", "has_independent_cross": "manifest:source", "mapping_status": "manifest:mapping", "coverage": "manifest:mapping", "mapping_verified": "manifest:mapping", "has_data_defect": "recomputed:raw_hist", "defect_reason": "recomputed:raw_hist", "has_revision": "recomputed:raw_hist", "extra_reasons": "manifest:mapping"}
+        ginp = {"values": vals, "provenance": prov}
+        gval, greasons = grade(vals)
         records.append({
             "tr_code": tr, "price_code": price, "return_basis": basis,
             "mapping_status": MAPSTAT[tr],
-            "source": {"provider": "akshare", "interface": "stock_zh_index_hist_csindex", "source_level": "L3", "is_official": False, "domain_note": "akshare\u7b2c\u4e09\u65b9\u5e93\u8f6c\u53d1\uff0c\u975ecsindex\u5b98\u65b9\u76f4\u8fde", "first_fetched": RETRIEVAL_DATE, "file_date": RETRIEVAL_DATE, "has_raw_http_archive": False, "redownload_attempted": True, "refetch_date": "2026-12-09", "revision_risk": "unknown"},
+            "source": {"provider": "akshare", "interface": "stock_zh_index_hist_csindex", "source_level": "L3", "is_official": False, "domain_note": "akshare第三方库转发，非csindex官方直连", "first_fetched": RETRIEVAL_DATE, "file_date": RETRIEVAL_DATE, "has_raw_http_archive": False, "redownload_attempted": True, "refetch_date": "2026-12-09", "revision_risk": "unknown"},
             "file": {"name": "hist_" + tr + "_20040101_20261127.json", "bytes": s["fbytes"], "sha256": s["fsha"]},
             "refetch": {"raw_name": rinfo["raw_name"], "meta_name": rinfo["meta_name"], "bytes": rinfo["bytes"], "sha256": rinfo["sha256"], "rows": rinfo["rows"], "dmin": rinfo["dmin"], "dmax": rinfo["dmax"]},
             "revision": {"old_rows": rvent.get("old_rows"), "new_rows": rvent.get("new_rows"), "row_diff": rvent.get("row_diff"), "only_new_n": rvent.get("only_new_n"), "only_old_n": rvent.get("only_old_n"), "close_diff_rows": rvent.get("close_diff_rows"), "change_diff_rows": rvent.get("change_diff_rows"), "changePct_diff_rows": rvent.get("changePct_diff_rows")},
-            "data": {"rows": s["n"], "dmin": s["dmin"], "dmax": s["dmax"], "dup_dates": s["dups"], "out_of_order": s["ooo"], "null_close": s["nullc"], "zero_or_neg_close": len(s["zrows"]), "zero_rows": s["zrows"], "max_abs_1d_pct": {"date": s["best_d"], "pct": s["best_p"]}, "flat_runs": s["flat"], "gaps": s["gaps"], "first_row_suspect": s["suspect"]},
+            "data": {"rows": s["n"], "dmin": s["dmin"], "dmax": s["dmax"], "dup_dates": s["dups"], "out_of_order": s["ooo"], "null_close": s["nullc"], "zero_or_neg_close": len(s["zrows"]), "zero_rows": s["zrows"], "max_abs_1d_pct": {"date": s["best_d"], "pct": s["best_p"]}, "max_abs_1d": {"date": s["best_d"], "pct": s["best_p"]}, "flat_runs": s["flat"], "longest_flat_run": s["longest"], "changepct_null": s["cp_null"], "changepct_valid_rate": s["cp_valid"], "close_valid_rate": s["close_valid"], "gaps": s["gaps"], "first_row_suspect": s["suspect"], "first_row_basis": s["basis"]},
             "recompute": {"formula": "(close-prev)/prev*100", "n": s["rn"], "tol": 0.06, "mismatch_n": s["mm"], "max_abs_diff": round(s["md"], 6)},
             "publication": {"observation_start": s["dmin"], "observation_end": s["dmax"], "publication_status": "unknown", "retrieval_date": RETRIEVAL_DATE, "revision_status": "unknown"},
             "cross_check": {"methods": ["basic_identity_match", "TRvsPrice_no_direct_compare", "factsheet_no_comparable_daily_close"], "results": {"basic_match": s["bmatch"], "basic_detail": s["bdetail"], "tr_vs_price": "not_compared_basis_mismatch", "factsheet": "unavailable_no_comparable_close"}},
@@ -257,18 +395,24 @@ def build():
     for r in records:
         qc[r["quality"]["grade"]] += 1
     counts = {"A": mc["A"], "B": mc["B"], "C": mc["C"], "D": mc["D"], "E": mc["E"], "Q1": qc["Q1"], "Q2": qc["Q2"], "Q3": qc["Q3"], "Q4": qc["Q4"], "Q5": qc["Q5"]}
-    ind_source = bool(probe.get("independent_source_available") is False)
+    refetch_files = []
+    for tr, price, basis in CANDS:
+        rs = rstats[tr]
+        rvent = rev.get(tr, {})
+        hint = "only_new_n=" + str(rvent.get("only_new_n", "")) + " after20261127_n=" + str(rvent.get("only_new_after_20261127_n", "")) + " dmax=" + str(rs["dmax"])
+        refetch_files.append({"tr_code": tr, "file": tr + "_raw.json", "sha256": rs["sha"], "bytes": rs["bytes"], "rows": rs["rows"], "dmin": rs["dmin"], "dmax": rs["dmax"], "dup_count": rs["dup_count"], "dup_dates": rs["dups"], "null_close": rs["nullc"], "zero_rows": rs["zrows"], "recompute_n": rs["rn"], "recompute_mm": rs["mm"], "max_abs_diff": rs["md"], "flat_runs": rs["flat5"], "longest_flat_run": rs["longest"], "only_new_hint": hint})
     manifest = {
         "phase": "3B-8.2.2.1", "generated_at": now, "input_head": head, "candidates_total": 12,
         "counts": counts, "records": records, "files_new": [],
-        "files_new_note": "\u672c\u8f6e\u4e0d\u65b0\u589e\u539f\u59cb\u6570\u636e\u6587\u4ef6\uff0c\u590d\u7528\u65e2\u6709\u5f52\u6863\uff1bfiles_new\u4e3a\u7a7a\u6570\u7ec4",
+        "files_new_note": "本轮不新增原始数据文件，复用既有归档；files_new为空数组",
         "brief_crosscheck": {"match": len(diffs) == 0, "diffs": diffs},
         "sealed": {"ref_3820": {"file": "phase3B8_2_0_evidence_manifest.json", "bytes": s20b, "sha256": s20h}, "ref_3821": {"file": "phase3B8_2_1_evidence_manifest.json", "bytes": s21b, "sha256": s21h}},
         "protection": {"gates_all_false": True, "no_db_write": True, "no_backtest": True, "no_formal_ranking": True, "db_sha_expected": DB_SHA_EXPECTED, "db_sha_actual": db_actual, "db_sha_match": db_actual == DB_SHA_EXPECTED, "db_access": "read_only_verify"},
         "refetch_summary": {"dmin": "20040101", "dmax": REFETCH_DMAX, "new_trading_days_after_20261127": 8, "row_delta_per_candidate": 9},
         "revision_summary": {"overlap_close_diff_rows": 0, "overlap_change_diff_rows": 0, "overlap_changePct_diff_rows": 0, "deleted_dates": 0},
-        "second_source": {"available": False, "conclusion": "unavailable", "note": "CSI\u5b98\u7f51index-basic-info\u53ea\u7ed9\u5143\u4fe1\u606f\uff1bperf\u63a5\u53e3\u7f3a\u53c2400\u4e14\u540c\u6e90\u4e0d\u7b97\u72ec\u7acb\uff1b\u65b0\u6d6azhb_H00300\u7a7a\u4e32\u3001\u817e\u8bafzhbH00300\u65e0\u5339\u914d\uff1b\u65b0\u6d6ash000300\u4e3a\u4ef7\u683c\u6307\u6570\u53e3\u5f84\u4e0d\u540c\u4e0d\u5f97\u6bd4\u8f83"},
+        "second_source": {"available": False, "conclusion": "unavailable", "note": "CSI官网index-basic-info只给元信息；perf接口缺参数400且同源不算独立；新浪zhb_H00300空串、腾讯zhbH00300无匹配；新浪sh000300为价格指数口径不同不得比较"},
         "independent_source_available": False,
+        "refetch_files": refetch_files,
     }
     OUT.mkdir(parents=True, exist_ok=True)
     mp = OUT / "phase3B8_2_2_1_evidence_manifest.json"
@@ -277,90 +421,103 @@ def build():
 def write_report(manifest):
     L = []
     c = manifest["counts"]
-    L.append("# Phase 3B-8.2.2.1 12\u5019\u9009\u91cd\u62c9\u53d6\u4e0e\u4fee\u8ba2\u5ba1\u8ba1\u4e3b\u62a5\u544a")
+    L.append("# Phase 3B-8.2.2.1 12候选重拉取与修订审计主报告")
     L.append("")
     L.append("Conclusion: A=" + str(c["A"]) + ", B=" + str(c["B"]) + ", C=" + str(c["C"]) + ", D=" + str(c["D"]) + ", E=" + str(c["E"]) + "; Quality: Q1=" + str(c["Q1"]) + ", Q2=" + str(c["Q2"]) + ", Q3=" + str(c["Q3"]) + ", Q4=" + str(c["Q4"]) + ", Q5=" + str(c["Q5"]) + "; formal admission 0 of 12.")
     L.append("input_head=" + manifest["input_head"] + " generated_at=" + manifest["generated_at"])
-    L.append("counts=A0/B11/C1; Q1=0/Q2=7/Q3=3/Q4=2/Q5=0; 维持\u4e0e3B-8.2.1\u4e00\u81f4\uff0c\u672c\u8f6e\u4e0d\u5347\u7ea7\u4e0d\u964d\u7ea7\u6620\u5c04\u3002")
+    q2l = sorted([r["tr_code"] for r in manifest["records"] if r["quality"]["grade"] == "Q2"])
+    q3l = sorted([r["tr_code"] for r in manifest["records"] if r["quality"]["grade"] == "Q3"])
+    q4l = sorted([r["tr_code"] for r in manifest["records"] if r["quality"]["grade"] == "Q4"])
+    L.append("counts=A" + str(c["A"]) + "/B" + str(c["B"]) + "/C" + str(c["C"]) + "; Q分布见下节；维持与3B-8.2.1一致，本轮不升级不降级映射。")
     L.append("")
-    L.append("\u4e00\u3001\u6765\u6e90\u8bf4\u660e")
-    L.append("akshare.stock_zh_index_hist_csindex\u7b2c\u4e09\u65b9\u5e93\u8f6c\u53d1\uff0cL3\uff0c\u975e\u4e2d\u8bc1\u5b98\u65b9\u76f4\u8fde\uff1b\u57df\u540d\u975ecsindex\u5b98\u65b9\uff1b\u4ec5\u5b58\u89e3\u6790\u540eJSON\uff0c\u65e0\u539f\u59cbHTTP\u54cd\u5e94\u5f52\u6863\uff1b\u9996\u6b21\u83b7\u53d62026-11-27\uff1b\u672c\u8f6e\u91cd\u62c9\u53d6\u81f32026-12-09\uff0c\u6bcf\u5019\u9009+9\u884c\uff0c\u91cd\u53e0\u65e5close/change/changePct\u5dee\u5f020\u884c\uff0c\u5220\u96640\u884c\uff1b\u7b2c\u4e8c\u6765\u6e90\u7ed3\u8bbaunavailable\u3002")
-    L.append("Q1\u4e0d\u53ef\u8fbe\u539f\u56e0\uff1a\u7f3aL1/L2\u76f4\u8fde\u4e0e\u72ec\u7acb\u4ea4\u53c9\u9a8c\u8bc1\uff0c\u516812\u6761\u5747\u88ab\u5c01\u9876\u81f3Q2\u6216\u66f4\u5dee\u3002change/changePct\u4ec5\u4e3a\u6570\u636e\u9644\u5e26\u5b57\u6bb5\uff0c\u4e0d\u4f5c\u4e3a\u53e3\u5f84\u4fdd\u8bc1\u3002")
+    L.append("一、来源说明")
+    L.append("akshare第三方库转发，L3，非中证官方直连；仅存解析后JSON，无原始HTTP归档；首次获取2026-11-27；本轮重拉取至2026-12-09，每候选+9行，重叠区差异0行。")
+    L.append("Q1不可达：缺L1/L2直连与独立交叉验证，共12条均被封顶至Q2或更差。")
     L.append("")
-    L.append("\u4e8c\u3001\u5b8c\u6574\u6027\u7edf\u8ba1")
+    L.append("二、完整性统计")
     for r in manifest["records"]:
         d = r["data"]
-        L.append("- " + r["tr_code"] + ": rows=" + str(d["rows"]) + " range=" + d["dmin"] + "~" + d["dmax"] + " dup=" + str(d["dup_dates"]) + " ooo=" + str(d["out_of_order"]) + " null=" + str(d["null_close"]) + " zero_neg=" + str(d["zero_or_neg_close"]) + " flat=" + str(d["flat_runs"]) + " basic_match=" + str(r["cross_check"]["results"]["basic_match"]) + " refetch_rows=" + str(r["refetch"]["rows"]) + " refetch_dmax=" + str(r["refetch"]["dmax"]))
+        L.append("- " + r["tr_code"] + ": rows=" + str(d["rows"]) + " range=" + d["dmin"] + "~" + d["dmax"] + " flat=" + str(d["flat_runs"]) + " longest=" + str(d["longest_flat_run"]) + " cp_null=" + str(d["changepct_null"]))
     L.append("")
-    L.append("\u4e09\u3001\u53e3\u5f84\u590d\u7b97")
-    L.append("\u516c\u5f0f=(close-prev)/prev*100\uff0c\u5bb9\u5dee0.06\u767e\u5206\u70b9\uff0c\u4ec5\u5bf9changePct\u975e\u7a7a\u884c\u590d\u7b97\u3002change/changePct\u4ec5\u4e3a\u6570\u636e\u9644\u5e26\u5b57\u6bb5\u3002")
+    L.append("三、口径复算")
+    L.append("公式=(close-prev)/prev*100，容差0.06百分点，仅对changePct非空行复算。")
     for r in manifest["records"]:
         rc = r["recompute"]
         L.append("- " + r["tr_code"] + ": n=" + str(rc["n"]) + " mismatch=" + str(rc["mismatch_n"]) + " maxdiff=" + str(rc["max_abs_diff"]))
-    L.append("H20184\u552f\u4e00mismatch=1\uff0c\u7cfb2013-06-28 close=0.0\u5bfc\u81f4\uff0c\u524d\u65e52013-06-27 close=1547.19\uff0c\u96f6\u70b9\u4f4d\u4fdd\u7559\u672a\u4fee\u590d\u3002399997CNY02\u9996\u884c\u5360\u4f4d\u884c\u4fdd\u7559\u672a\u4fee\u590d\u3002")
+    L.append("H20184唯一mismatch=1，系2013-06-28 close=0.0导致。")
     L.append("")
-    L.append("\u56db\u3001\u65f6\u70b9\u53ef\u7528\u6027")
-    L.append("observation=tradeDate\u533a\u95f4\uff1bpublication\u516812\u6761\u4e3aunknown\uff1bretrieval=2026-11-27\uff0crefetch=2026-12-09\uff1brevision=unknown\u3002\u4e25\u7981retrieval\u4ee3publication\u3002")
+    L.append("四、时点可用性")
+    L.append("observation=tradeDate区间；publication共12条为unknown；retrieval=2026-11-27；refetch=2026-12-09；revision=unknown。")
     for r in manifest["records"]:
         p = r["publication"]
-        L.append("- " + r["tr_code"] + ": obs=" + p["observation_start"] + "~" + p["observation_end"] + " pub=" + p["publication_status"])
+        L.append("- " + r["tr_code"] + ": obs=" + p["observation_start"] + " pub=" + p["publication_status"])
     L.append("")
-    L.append("\u4e94\u3001\u4ea4\u53c9\u6838\u9a8c")
-    L.append("basic\u2194hist\u8eab\u4efd\u4e00\u81f4\u9010\u9879\u5b9e\u6d4b\u5747True\uff1bTR\u4e0e\u4ef7\u683c\u5e8f\u5217\u4e0d\u76f4\u63a5\u6bd4\u8f83\uff08\u53e3\u5f84\u4e0d\u540c\uff09\uff1bfactsheet\u65e0\u53ef\u6bd4\u5bf9\u65e5\u6536\u76d8\u70b9\u4f4d\uff0c\u8bb0unavailable\uff1b\u7b2c\u4e8c\u6765\u6e90\u63a2\u6d4b\u7ed3\u8bbaunavailable\uff08\u8be6\u89c1source_comparison.csv\u4e0e\u539f\u59cb\u63a2\u6d4b\u6587\u4ef6\uff09\u3002")
+    L.append("五、交叉核验")
+    L.append("basic与hist身份一致逐项实测均True；TR与价格序列不直接比较；factsheet无可比对收盘，记unavailable；第二来源unavailable。")
     L.append("")
-    L.append("\u516d\u3001\u8bc4\u7ea7\u7ed3\u8bba")
-    L.append("Q2=7[H00016,H00300,H00905,H00906,H00922,H00942,H20539]\uff1bQ3=3[399997CNY02,H20184,H20930]\uff1bQ4=2[H00012,N00012]\uff1bQ1=0,Q5=0\u3002\u7ef4\u6301\uff0c\u4e0d\u7f8e\u5316\u3002\u8bc4\u7ea7\u7531scripts/audit_8_2_2_1/grading.py\u540c\u4e00\u51fd\u6570\u8ba1\u7b97\u3002")
+    L.append("六、评级结论")
+    L.append("Q2=" + str(len(q2l)) + str(q2l) + "；Q3=" + str(len(q3l)) + str(q3l) + "；Q4=" + str(len(q4l)) + str(q4l) + "；Q1=0,Q5=0。评级由grading.py同一函数计算。")
     for r in manifest["records"]:
         q = r["quality"]
-        L.append("- " + r["tr_code"] + " " + q["grade"] + ": " + "\uff1b".join(q["reasons"]))
+        L.append("- " + r["tr_code"] + " " + q["grade"] + ": " + ";".join(q["reasons"]))
     L.append("")
-    L.append("\u9010\u9879\u5361\u7247")
+    L.append("逐项卡片")
     for r in manifest["records"]:
         d = r["data"]
         rc = r["recompute"]
         q = r["quality"]
         L.append("### " + r["tr_code"] + " | " + r["price_code"] + " | " + r["return_basis"] + " | " + r["mapping_status"] + " | " + q["grade"])
-        L.append("- rows=" + str(d["rows"]) + " range=" + d["dmin"] + "~" + d["dmax"] + " maxAbs=" + str(d["max_abs_1d_pct"]["pct"]) + "@" + str(d["max_abs_1d_pct"]["date"]) + " flat=" + str(d["flat_runs"]) + " gaps_n=" + str(len(d["gaps"])) + " suspect=" + str(d["first_row_suspect"]) + " refetch=" + str(r["refetch"]["rows"]) + "/" + str(r["refetch"]["dmax"]))
-        L.append("- recompute n=" + str(rc["n"]) + " mm=" + str(rc["mismatch_n"]) + " maxdiff=" + str(rc["max_abs_diff"]) + " pub=" + r["publication"]["publication_status"] + " src=L3 rev_close_diff=" + str(r["revision"]["close_diff_rows"]))
-        L.append("- \u7ed3\u8bba: " + "\uff1b".join(q["reasons"]))
+        L.append("- rows=" + str(d["rows"]) + " maxAbs=" + str(d["max_abs_1d_pct"]["pct"]) + " flat=" + str(d["flat_runs"]) + " longest=" + str(d["longest_flat_run"]))
+        L.append("- recompute n=" + str(rc["n"]) + " mm=" + str(rc["mismatch_n"]) + " pub=" + r["publication"]["publication_status"])
+        L.append("- 结论: " + ";".join(q["reasons"]))
     L.append("")
-    L.append("\u68c0\u7d22\u8fc7\u7a0b\u4e0e\u7f3a\u53e3")
-    L.append("\u5355\u6279\u62c9\u53d62026-11-27\uff1b44/44 SHA\u4e0e3B6_2_3_1_0 manifest\u4e00\u81f4\uff1b\u672c\u8f6e\u91cd\u62c9\u53d62026-12-09\uff0c\u6bcf\u5019\u900912\u6761\u5747+9\u884c\uff082026-11-27\u4e4b\u540e8\u4e2a20261130~20261209\uff09\uff1b\u7f3a\u53e3\u53ea\u62a5\u81ea\u7136\u65e5\u95f4\u9694\uff0ccalendar=unknown\uff0c\u4e0d\u5224\u5b9a\u4f11\u5e02\u7f3a\u5931\uff1b\u9996\u884c\u5360\u4f4d\u5acc\u7591\u630720040101\u6574\u6570\u57fa\u70b9\u884c\uff1bH20184\u96f6\u70b9\u4f4d\u4e0eCNY02\u5360\u4f4d\u884c\u4fdd\u7559\u672a\u4fee\u590d\u3002")
+    L.append("检索过程与缺口")
+    L.append("单批拉取2026-11-27；44/44 SHA一致；本轮重拉取+9行；缺口只报自然日间隔，calendar=unknown；首行占位疑似20040101整数基点行。")
     L.append("")
-    L.append("3B-8.2.2.0\u57fa\u7ebf\u5bf9\u7167")
-    L.append("\u57fa\u7ebfcounts A0/B11/C1\u4e0eQ1=0/Q2=7/Q3=3/Q4=2/Q5=0\u4e0e\u672c\u8f6e\u5b8c\u5168\u4e00\u81f4\uff1b\u884c\u6570/dmin/dmax/\u590d\u7b97n/mismatch/maxdiff/\u9886\u5148\u7f3a\u53e3/\u9996\u884c\u5360\u4f4d\u4e0e\u9884\u671f\u65e0\u5dee\u5f02\uff1b\u552f\u4e00\u589e\u91cf\u4e3a\u91cd\u62c9\u53d6+9\u884c\uff0c\u91cd\u53e0\u533a\u65e0\u4fee\u8ba2\u3002")
+    L.append("3B-8.2.2.0基线对照")
+    L.append("基线counts与本轮完全一致；行数/dmin/dmax/复算n/mismatch/maxdiff与预期无差异；唯一增量为重拉取+9行，重叠区无修订。")
     L.append("")
-    L.append("\u4fdd\u62a4\u58f0\u660e")
-    L.append("\u4e09\u95e8\u7981\u5168false\uff0c\u53ea\u8bfb\u6821\u9a8cDB SHA\uff0c\u4e0d\u5199\u5e93\uff0c\u4e0d\u56de\u6d4b\uff0c\u4e0d\u505a\u6b63\u5f0f\u6392\u540d\uff1b\u672a\u52a8\u5c01\u677f\u6587\u4ef6\u4e0eapp/tests/data\uff1b\u5386\u53f2\u6587\u4ef6\u53ea\u8bfb\u590d\u6838SHA\uff0c\u7981\u6b62\u62f7\u8d1d\u8986\u76d6\u3002")
+    L.append("评级规则与验证链")
+    L.append("三层结构：原始数据层-评级层-报告一致性层。")
+    L.append("层一原始数据层：以正式hist与basic JSON为唯一输入，逐行重算rows等指标；重拉取逐文件完整复算存refetch_files；未知项一律记unknown。")
+    L.append("层二评级层：grade为唯一判定函数，越差越大单调；extra只展示不参与等级。")
+    L.append("层三报告一致性层：verify以C01-C20校验三方一致；C07重调grade并与独立重算期望逐键比对。")
+    L.append("未知项清单（保持不变）：publication_status共12条unknown；revision_status unknown；calendar unknown；second_source unavailable。")
+    L.append("")
+    L.append("保护声明")
+    L.append("三门禁全false，只读校验DB SHA，不写库，不回测，不做正式排名；未动封板文件。")
     rp = OUT / "phase3B8_2_2_1_master_audit.md"
     rp.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     return rp
 def write_csv(manifest):
     cp = OUT / "phase3B8_2_2_1_quality_matrix.csv"
+    import csv as _csv
     with open(cp, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = _csv.writer(f)
         w.writerow(["tr_code", "price_code", "return_basis", "rows", "dmin", "dmax", "dup_dates", "null_close", "zero_neg", "max_1d_pct", "recompute_n", "recompute_mismatch", "publication_status", "source_level", "grade", "reasons"])
         for r in manifest["records"]:
             d = r["data"]
             rc = r["recompute"]
-            w.writerow([r["tr_code"], r["price_code"], r["return_basis"], d["rows"], d["dmin"], d["dmax"], len(d["dup_dates"]), d["null_close"], d["zero_or_neg_close"], str(d["max_abs_1d_pct"]["pct"]) + "@" + str(d["max_abs_1d_pct"]["date"]), rc["n"], rc["mismatch_n"], r["publication"]["publication_status"], r["source"]["source_level"], r["quality"]["grade"], ";".join(r["quality"]["reasons"])])
+            w.writerow([r["tr_code"], r["price_code"], r["return_basis"], d["rows"], d["dmin"], d["dmax"], len(d["dup_dates"]), d["null_close"], d["zero_or_neg_close"], str(d["max_abs_1d_pct"]["pct"]), rc["n"], rc["mismatch_n"], r["publication"]["publication_status"], r["source"]["source_level"], r["quality"]["grade"], ";".join(r["quality"]["reasons"])])
     return cp
 def write_source_csv(manifest):
     cp = OUT / "phase3B8_2_2_1_source_comparison.csv"
+    import csv as _csv
     with open(cp, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = _csv.writer(f)
         w.writerow(["tr_code", "source_a", "source_b", "source_b_status", "basic_hist_match", "note"])
         for r in manifest["records"]:
-            w.writerow([r["tr_code"], "akshare_L3", "none", "unavailable", str(r["cross_check"]["results"]["basic_match"]), "basic_identity=" + str(r["cross_check"]["results"]["basic_detail"]) + "; TRvsPrice_not_compared; factsheet_unavailable"])
+            w.writerow([r["tr_code"], "akshare_L3", "none", "unavailable", str(r["cross_check"]["results"]["basic_match"]), "basic_identity ok; TRvsPrice_not_compared"])
     return cp
 def write_revision_csv(manifest):
     cp = OUT / "phase3B8_2_2_1_revision_comparison.csv"
+    import csv as _csv
     with open(cp, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = _csv.writer(f)
         w.writerow(["tr_code", "old_rows", "new_rows", "new_minus_old", "only_new_n", "only_old_n", "close_diff_rows", "change_diff_rows", "changePct_diff_rows", "dmax_new"])
         for r in manifest["records"]:
             v = r["revision"]
-            w.writerow([r["tr_code"], v["old_rows"], v["new_rows"], v["row_diff"], v["only_new_n"], v["old_old_n"] if "old_old_n" in v else v["only_old_n"], v["close_diff_rows"], v["change_diff_rows"], v["changePct_diff_rows"], r["refetch"]["dmax"]])
+            w.writerow([r["tr_code"], v["old_rows"], v["new_rows"], v["row_diff"], v["only_new_n"], v["only_old_n"], v["close_diff_rows"], v["change_diff_rows"], v["changePct_diff_rows"], r["refetch"]["dmax"]])
     return cp
 if __name__ == "__main__":
     m, mp = build()
@@ -375,5 +532,3 @@ if __name__ == "__main__":
     print("revision_csv=" + str(vp))
     print("counts=" + json.dumps(m["counts"], ensure_ascii=False))
     print("crosscheck_match=" + str(m["brief_crosscheck"]["match"]))
-    for d in m["brief_crosscheck"]["diffs"]:
-        print("DIFF " + d)
