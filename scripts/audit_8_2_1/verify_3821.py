@@ -626,27 +626,33 @@ def run_content_checks(m, gen_text, root, skip_db):
         if len(_ctxs) == 0:
             continue
         for _ci, _c0 in enumerate(_ctxs):
+            if not isinstance(_c0, dict):
+                c21_bad.append('ctx-not-dict:' + _fn + ':i' + str(_ci))
+                continue
             _pg = _c0.get('page', 0)
             _cx = _c0.get('context', '')
+            if (not isinstance(_pg, int)) or isinstance(_pg, bool):
+                c21_bad.append('ctx-page-type:' + _fn + ':i' + str(_ci))
+                continue
+            if _pg < 1 or _pg > _pc:
+                c21_bad.append('ctx-page-range:' + _fn + ':i' + str(_ci))
+                continue
             if _pg not in _per:
                 c21_bad.append('ctx-page-missing:' + _fn + ':i' + str(_ci))
-                break
-            if (not isinstance(_pg, int)) or _pg < 1 or _pg > _pc:
-                c21_bad.append('ctx-page-range:' + _fn + ':i' + str(_ci))
-                break
+                continue
             if _pg in (_fln or []):
                 c21_bad.append('ctx-page-failed:' + _fn + ':p' + str(_pg))
-                break
+                continue
             _tx = _per.get(_pg, '')
             if (not isinstance(_tx, str)) or len(_tx.strip()) == 0:
                 c21_bad.append('ctx-page-empty:' + _fn + ':p' + str(_pg))
-                break
-            if not _cx:
+                continue
+            if (not isinstance(_cx, str)) or len(_cx) == 0:
                 c21_bad.append('ctx-empty:' + _fn + ':i' + str(_ci))
-                break
+                continue
             if _cx not in _tx:
                 c21_bad.append('ctx-not-in-page:' + _fn + ':p' + str(_pg) + ':i' + str(_ci))
-                break
+                continue
     if not c21_bad:
         ok('C21')
     else:
@@ -751,10 +757,14 @@ def pick_arg(name, default):
             return Path(sys.argv[i + 1])
     return default
 
-def run_checks_only(manifest_p):
+def _checks_only_cmd(manifest_p):
     cmd = [sys.executable, str(VERIFY_SELF), '--checks-only', '--manifest', str(manifest_p)]
     if '--skip-db' in sys.argv:
         cmd.append('--skip-db')
+    return cmd
+
+def run_checks_only(manifest_p):
+    cmd = _checks_only_cmd(manifest_p)
     r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding='utf-8')
     fails = []
     for ln in (r.stdout or '').splitlines():
@@ -1026,6 +1036,31 @@ def neg_tests(m_orig):
             print('[T14] target=' + pick + ' nctx_before=' + str(n_before) + ' ' + mode)
         return 'obj=nonfirst-context-tamper file=' + pick + ' ' + mode + ' tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
 
+    def _t15_core(d):
+        target = '000016_Index_Methodology_cn.pdf'
+        n_before = 0
+        n_after = 0
+        plit = '000016'
+        php = 1
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') != target:
+                continue
+            n_before = len(f.get('hit_contexts', []) or [])
+            plit = (f.get('searches', {}).get('price_code', {}) or {}).get('literal', '000016')
+            hp = (f.get('searches', {}).get('price_code', {}) or {}).get('hit_pages', [1]) or [1]
+            php = hp[0] if hp else 1
+            f['hit_contexts'].append({'page': php, 'literal': plit, 'context': 'VERIFIER_PROBE_NONEXISTENT_A'})
+            f['hit_contexts'].append({'page': php, 'literal': plit, 'context': 'VERIFIER_PROBE_NONEXISTENT_B'})
+            n_after = len(f.get('hit_contexts', []) or [])
+        return target, n_before, n_after, plit, php
+
+    def mut_t15(d):
+        target, n_before, n_after, plit, php = _t15_core(d)
+        print('[T15] target=' + target + ' nctx_before=' + str(n_before) + ' nctx_after=' + str(n_after))
+        print('[T15] bogus1=VERIFIER_PROBE_NONEXISTENT_A bogus2=VERIFIER_PROBE_NONEXISTENT_B')
+        print('[T15] page=' + str(php) + ' literal=' + str(plit))
+        return 'obj=two-bogus-contexts file=' + target + ' nctx_before=' + str(n_before) + ' nctx_after=' + str(n_after) + ' tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
+
     one('1', 'B-to-A H00016, why stripped', ['C04', 'C09'], mut_t1)
     one('2', 'C-to-A 399997CNY02', ['C04', 'C06', 'C09'], mut_t2)
     one('3', 'delete H00922 record', ['C01', 'C09', 'C10'], mut_t3)
@@ -1040,10 +1075,20 @@ def neg_tests(m_orig):
     one('12', 'missing PDF via tmpdir redirect 000905', ['C02', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21'], mut_t12)
     one('13', 'real-pdf content tamper 000016 000016-to-000017', ['C18', 'C20', 'C21'], mut_t13)
     one('14', 'non-first-context tamper fake second ctx', ['C21'], mut_t14)
+    one('15', 'two-bogus-contexts idx1 idx2', ['C21'], mut_t15)
+    d15ev = copy.deepcopy(m_orig)
+    _t15_core(d15ev)
+    mp15ev = write_tmp_manifest(d15ev, '15ev')
+    cmd15ev = _checks_only_cmd(mp15ev)
+    r15ev = subprocess.run(cmd15ev, cwd=str(ROOT), capture_output=True, text=True, encoding='utf-8')
+    for _ln in (r15ev.stdout or '').splitlines():
+        if _ln.startswith('FAIL'):
+            print('[T15-evidence] ' + _ln)
     shutil.rmtree(base_tmp, ignore_errors=True)
     cleaned = not base_tmp.exists()
     print('[T13] tmp_cleanup_removed_with_base=' + str(cleaned))
     print('[T14] tmp_cleanup_manifest_only_removed_with_base=' + str(cleaned))
+    print('[T15] tmp_cleanup_manifest_only_removed_with_base=' + str(cleaned))
     rc_base, fails_base = run_checks_only(DEFAULT_MANIFEST)
     print('[recover] tmp_cleaned=' + str(cleaned) + ' baseline_after_rc=' + str(rc_base) + ' baseline_after_fails=' + str(len(fails_base)))
     return results, cleaned, rc_base
@@ -1066,7 +1111,7 @@ def main():
     results, cleaned, rc_base = neg_tests(m)
     nok = [r for r in results if r['verdict']]
     print('negative passed ' + str(len(nok)) + ' of ' + str(len(results)))
-    total_ok = (not failed) and (len(nok) == 14) and cleaned and (rc_base == 0)
+    total_ok = (not failed) and (len(nok) == 15) and cleaned and (rc_base == 0)
     print('TOTAL: ' + ('PASS' if total_ok else 'FAIL'))
     sys.exit(0 if total_ok else 1)
 
