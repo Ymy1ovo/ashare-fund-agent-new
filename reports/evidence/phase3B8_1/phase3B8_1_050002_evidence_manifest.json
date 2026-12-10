@@ -1,7 +1,7 @@
 {
- "phase": "3B-8.1.2.2",
- "generated_at": "2026-12-10T09:15:32.356791",
- "input_head": "2f78268220b27ed306dd091291729f22bc0c5c39",
+ "phase": "3B-8.1.2.3",
+ "generated_at": "2026-12-10T09:28:46.741897",
+ "input_head": "a89b03e5b86482e2ada8cfb9bee0848df93e6dc5",
  "fund_code": "050002",
  "fund_name": "博时裕富沪深300指数证券投资基金",
  "fund_name_note": "基金全称取自六份官方 DOCX 原文实测，不再沿用此前由任务提示词带入的错误名称；六份文件均出现该全称，共 6 份直接支持",
@@ -321,7 +321,94 @@
   "qifashi_note": "「发起式」在合同中出现 0 次；招募书中的出现全部位于基金经理简历段，指其曾管理的其他基金，与本基金类型无关。故不得将本基金描述为「发起式」。",
   "significance_corrected_from": "发起式混合型证券投资基金；合同定位为被动式指数基金",
   "significance_corrected_to": "投资风格定位于被动式指数基金；基金类型为契约型开放式",
-  "correction_basis": "基金类型「契约型开放式」见合同段落 390 原文；「发起式」在六份原文中均不指本基金类型。"
+  "correction_basis": "基金类型「契约型开放式」见合同段落 390 原文；「发起式」在六份原文中均不指本基金类型。",
+  "fund_code_trace": {
+   "fund_code": "050002",
+   "fund_code_source": "证据包既有登记代码（来自 3B-8.0 既有证据登记册 official_fund_evidence 的 fund_code 字段，并与六份归档文件名前缀一致）；六份官方 DOCX 原文均未出现该代码，故不作为原文证据",
+   "fund_code_supported_by_official_docx": false,
+   "fund_code_evidence_status": "not_found_in_official_docx",
+   "fund_code_evidence_files": [],
+   "fund_code_evidence_count": 0,
+   "per_file": [
+    {
+     "file": "050002_current_contract_01.docx",
+     "sha256": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+     "code_para_index": null,
+     "code_para_text": null,
+     "code_para_hits": 0,
+     "code_occurrences_in_all_xml_parts": 0,
+     "code_supports": false,
+     "note": "六份全文与全部 XML 部件均无基金代码字面量"
+    },
+    {
+     "file": "050002_current_prospectus_01.docx",
+     "sha256": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+     "code_para_index": null,
+     "code_para_text": null,
+     "code_para_hits": 0,
+     "code_occurrences_in_all_xml_parts": 0,
+     "code_supports": false,
+     "note": "六份全文与全部 XML 部件均无基金代码字面量"
+    },
+    {
+     "file": "050002_current_prospectus_02.docx",
+     "sha256": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+     "code_para_index": null,
+     "code_para_text": null,
+     "code_para_hits": 0,
+     "code_occurrences_in_all_xml_parts": 0,
+     "code_supports": false,
+     "note": "六份全文与全部 XML 部件均无基金代码字面量"
+    },
+    {
+     "file": "050002_current_prospectus_03.docx",
+     "sha256": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+     "code_para_index": null,
+     "code_para_text": null,
+     "code_para_hits": 0,
+     "code_occurrences_in_all_xml_parts": 0,
+     "code_supports": false,
+     "note": "六份全文与全部 XML 部件均无基金代码字面量"
+    },
+    {
+     "file": "050002_current_prospectus_04.docx",
+     "sha256": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+     "code_para_index": null,
+     "code_para_text": null,
+     "code_para_hits": 0,
+     "code_occurrences_in_all_xml_parts": 0,
+     "code_supports": false,
+     "note": "六份全文与全部 XML 部件均无基金代码字面量"
+    },
+    {
+     "file": "050002_current_prospectus_05.docx",
+     "sha256": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+     "code_para_index": null,
+     "code_para_text": null,
+     "code_para_hits": 0,
+     "code_occurrences_in_all_xml_parts": 0,
+     "code_supports": false,
+     "note": "六份全文与全部 XML 部件均无基金代码字面量"
+    }
+   ],
+   "other_verifiable_sources": [
+    {
+     "source": "3B-8.0 既有证据登记册",
+     "locator": "reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json → official_fund_evidence.funds[].fund_code",
+     "value": "050002",
+     "is_official_original_text": false
+    },
+    {
+     "source": "六份归档文件名前缀",
+     "locator": "reports/evidence/phase3B6_2_3_4_2_0/raw/050002_*.docx",
+     "value": "050002",
+     "is_official_original_text": false,
+     "caveat": "文件名不构成官方原文证据，仅作归档标识一致性核对"
+    }
+   ],
+   "note": "基金代码不由六份官方 DOCX 原文直接支持；不得将任务名称、文件名或脚本常量当作官方原文证据。代码证据状态记为 not_found_in_official_docx（原文未取得）。",
+   "hardcoded_constant_removed": true
+  }
  },
  "cross_check_with_phase3B8_0_registry": {
   "source_manifest": "reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json",

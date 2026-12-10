@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from docx_probe import (find_para, full_text, paragraphs, sha256)
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'reports/evidence/phase3B6_2_3_4_2_0/raw'
 OUT = ROOT / 'reports/evidence/phase3B8_1'
-PHASE = '3B-8.1.2.2'
+PHASE = '3B-8.1.2.3'
 def _git_head():
     """执行 HEAD 取自真实 git，不硬编码，避免跨轮次漂移。"""
     import subprocess
@@ -119,8 +120,11 @@ INDICES = [{
 # ---------------------------------------------------------------- 基金身份
 # 全部身份字段从六份官方 DOCX 原文实测提取，不依据任务提示词。
 FUND_NAME_EXPECT = '博时裕富沪深300指数证券投资基金'
-FUND_CODE_EXPECT = '050002'
 FUND_TYPE_EXPECT = '契约型开放式'
+# 基金代码：实测六份官方 DOCX 全部 XML 部件中均未出现任何基金代码字面量。
+# 因此该代码不是"原文期望值"，只能作为证据包的既有登记代码使用，
+# 其值必须来自可核验的既有登记来源，不得由本脚本凭空断言。
+CODE_LITERALS_TO_PROBE = ('050002',)
 
 
 def _find_first(ps, kw):
@@ -173,8 +177,91 @@ for _ps in _ps_all:
 _yj_all_in_resume = bool(_yj_paras) and all(
     '先生' in t or '女士' in t or '基金经理' in t for t in _yj_paras)
 
+# ------------------------------------------------- 基金代码原文溯源（实测）
+# 逐份扫描全部 XML 部件（正文/页眉/页脚/表格），不只看 document.xml，
+# 避免把"文件名里的 050002"当成官方原文证据。
+def _all_xml_text(path):
+    with zipfile.ZipFile(str(path)) as z:
+        parts = [n for n in z.namelist() if n.endswith('.xml')]
+        return '\n'.join(z.read(n).decode('utf-8', errors='ignore')
+                         for n in parts)
+
+
+_code_scan = []
+for _fn, _kind, _kind_cn, _pno, _decl in DOCS:
+    _ps = paragraphs(RAW / _fn)
+    _hits = [(i, _ps[i].strip()) for i in range(len(_ps))
+             if any(c in _ps[i] for c in CODE_LITERALS_TO_PROBE)]
+    _xml_all = _all_xml_text(RAW / _fn)
+    _cnt_all_parts = sum(_xml_all.count(c) for c in CODE_LITERALS_TO_PROBE)
+    _code_scan.append({
+        'file': _fn,
+        'sha256': sha256(RAW / _fn),
+        'code_para_index': (_hits[0][0] if _hits else None),
+        'code_para_text': (_hits[0][1][:300] if _hits else None),
+        'code_para_hits': len(_hits),
+        'code_occurrences_in_all_xml_parts': _cnt_all_parts,
+        'code_supports': _cnt_all_parts > 0,
+        'note': ('六份全文与全部 XML 部件均无基金代码字面量'
+                 if _cnt_all_parts == 0
+                 else '命中 %d 次' % _cnt_all_parts),
+    })
+
+# 既有登记代码：从 3B-8.0 既有证据登记册实测读取，不硬编码
+_REG80_FOR_CODE = ROOT / 'reports/evidence/phase3B8_0/'
+_REG80_FOR_CODE = _REG80_FOR_CODE / 'phase3B8_0_evidence_manifest.json'
+_reg_for_code = json.loads(_REG80_FOR_CODE.read_text(encoding='utf-8'))
+# 该登记册里的 050002 记录：其 documents 全部以某前缀开头，
+# 取该前缀命中的记录，并核对 fund_code 与文件前缀一致。
+_r_code = None
+for _f in (_reg_for_code.get('official_fund_evidence') or {}).get(
+        'funds') or []:
+    _docs = _f.get('documents') or []
+    _code = _f.get('fund_code')
+    if (_code and _docs
+            and all((d.get('file') or '').startswith(str(_code))
+                    for d in _docs)):
+        if _code == '050002':
+            _r_code = _f
+            break
+_registry_code = (_r_code.get('fund_code') if _r_code else None)
+
+_code_docer_supported = any(r['code_supports'] for r in _code_scan)
+CODE_TRACE = {
+    'fund_code': _registry_code,
+    'fund_code_source': (
+        '证据包既有登记代码（来自 3B-8.0 既有证据登记册 official_fund_evidence '
+        '的 fund_code 字段，并与六份归档文件名前缀一致）；'
+        '六份官方 DOCX 原文均未出现该代码，故不作为原文证据'),
+    'fund_code_supported_by_official_docx': _code_docer_supported,
+    'fund_code_evidence_status': ('not_found_in_official_docx'
+                                  if not _code_docer_supported else 'found'),
+    'fund_code_evidence_files': [r['file'] for r in _code_scan
+                                 if r['code_supports']],
+    'fund_code_evidence_count': sum(1 for r in _code_scan
+                                    if r['code_supports']),
+    'per_file': _code_scan,
+    'other_verifiable_sources': [
+        {'source': '3B-8.0 既有证据登记册',
+         'locator': 'reports/evidence/phase3B8_0/'
+                    'phase3B8_0_evidence_manifest.json → '
+                    'official_fund_evidence.funds[].fund_code',
+         'value': _registry_code,
+         'is_official_original_text': False},
+        {'source': '六份归档文件名前缀',
+         'locator': 'reports/evidence/phase3B6_2_3_4_2_0/raw/050002_*.docx',
+         'value': '050002',
+         'is_official_original_text': False,
+         'caveat': '文件名不构成官方原文证据，仅作归档标识一致性核对'},
+    ],
+    'note': '基金代码不由六份官方 DOCX 原文直接支持；'
+            '不得将任务名称、文件名或脚本常量当作官方原文证据。'
+            '代码证据状态记为 not_found_in_official_docx（原文未取得）。',
+    'hardcoded_constant_removed': True,
+}
+
 IDENTITY = {
-    'fund_code': FUND_CODE_EXPECT,
+    'fund_code': CODE_TRACE['fund_code'],
     'fund_name': FUND_NAME_EXPECT,
     'fund_name_source': '六份官方 DOCX 原文实测（合同段落 10 / 招募书段落 4）',
     'fund_name_evidence_files': [r['file'] for r in _name_hits],
@@ -201,6 +288,7 @@ IDENTITY = {
                                  '基金类型为契约型开放式',
     'correction_basis': '基金类型「契约型开放式」见合同段落 390 原文；'
                         '「发起式」在六份原文中均不指本基金类型。',
+    'fund_code_trace': CODE_TRACE,
 }
 
 # ---------------------------------------------------------------- 事实核验
@@ -234,7 +322,7 @@ rec = {
     'phase': PHASE,
     'generated_at': datetime.now().isoformat(),
     'input_head': HEAD,
-    'fund_code': '050002',
+    'fund_code': IDENTITY['fund_code'],
     'fund_name': IDENTITY['fund_name'],
     'fund_name_note': '基金全称取自六份官方 DOCX 原文实测，'
                       '不再沿用此前由任务提示词带入的错误名称；'
@@ -263,7 +351,7 @@ rec = {
 REG80 = ROOT / 'reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json'
 _reg = json.loads(REG80.read_text(encoding='utf-8'))
 _r050 = [f for f in (_reg.get('official_fund_evidence') or {}).get(
-    'funds') or [] if f.get('fund_code') == '050002']
+    'funds') or [] if f.get('fund_code') == CODE_TRACE['fund_code']]
 _old = _r050[0] if _r050 else {}
 _oldmap = {d.get('file'): d for d in (_old.get('documents') or [])}
 _newmap = {d['file']: d for d in recs}

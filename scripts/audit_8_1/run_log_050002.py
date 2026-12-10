@@ -13,7 +13,7 @@ steps = [
     ('重建报告', 'scripts/audit_8_1/gen_report_050002.py'),
     ('验证与负向测试', 'scripts/audit_8_1/verify_050002.py'),
 ]
-parts = ['=== 阶段3B-8.1.2.2 · 050002 证据包验证日志 ===',
+parts = ['=== 阶段3B-8.1.2.3 · 050002 证据包验证日志 ===',
          '生成本地时间: %s' % datetime.now().isoformat(), '']
 rc_all = 0
 for label, script in steps:

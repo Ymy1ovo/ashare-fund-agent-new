@@ -15,7 +15,12 @@ A('')
 A('**输入 HEAD**：`%s`' % M['input_head'])
 A('**生成时间**：%s' % M['generated_at'])
 A('**阶段**：%s' % M['phase'])
-A('**基金代码**：%s' % M['fund_code'])
+_CT = M['fund_identity']['fund_code_trace']
+A('**基金代码**：%s（%s）' % (
+    M['fund_code'],
+    '证据包既有登记代码；六份官方原文未出现该代码'
+    if not _CT['fund_code_supported_by_official_docx']
+    else '六份官方原文直接支持'))
 A('**基金名称**：%s' % M['fund_name'])
 A('**基金类型**：%s（基金合同原文）' % M['fund_identity']['fund_type'])
 A('**英文名称**：%s' % M['fund_identity']['fund_english_name'])
@@ -33,7 +38,8 @@ A('| 基金全称 | **%s** | 合同段落 %s；招募书段落 %s |'
   % (_I['fund_name'],
      _I['per_file'][0]['name_para_index'],
      _I['per_file'][1]['name_para_index']))
-A('| 基金代码 | **%s** | 本证据包登记代码 |' % _I['fund_code'])
+A('| 基金代码 | **%s** | **证据包既有登记代码**（非原文证据，见 0.2 节） |'
+  % _I['fund_code'])
 A('| 基金类型 | **%s** | 合同段落 %s「（三）基金类型」 |'
   % (_I['fund_type'], _I['per_file'][0]['type_para_index']))
 A('| 英文名称 | `%s` | 合同段落 %s |'
@@ -69,6 +75,45 @@ A('> 全部位于**基金经理简历段**（如「博时中证A50指数型发�
   '投资基金」），指其曾管理的其他基金，**与本基金类型无关**。')
 A('> 六份原文中「博时主题行业」出现 **%d 次**。'
   % _I['wrong_name_occurrences_in_official_docs'])
+A('')
+A('### 0.2 基金代码溯源（原文实测）')
+A('')
+_C = _I['fund_code_trace']
+A('> 逐份扫描六份官方 DOCX 的**全部 XML 部件**（正文、页眉、页脚、表格），')
+A('> 而非只看 `word/document.xml`，以防漏检；也**不把文件名中的 050002 '
+  '当作原文证据**。')
+A('')
+A('| 项 | 结果 |')
+A('| --- | --- |')
+A('| 基金代码（证据包既有登记） | **`%s`** |' % _C['fund_code'])
+A('| 六份 DOCX 原文直接支持该代码 | %s |'
+  % ('**是**' if _C['fund_code_supported_by_official_docx'] else '**否**'))
+A('| 代码证据状态 | **`%s`** |' % _C['fund_code_evidence_status'])
+A('| 直接支持的文件数 | **%d / 6** |' % _C['fund_code_evidence_count'])
+A('')
+A('| 文件 | SHA256 前16位 | 代码段落号 | 段落命中数 | 全 XML 部件命中数 | 直接支持 |')
+A('| --- | --- | ---: | ---: | ---: | --- |')
+for _r in _C['per_file']:
+    A('| `%s` | `%s` | %s | %d | **%d** | %s |' % (
+        _r['file'], (_r['sha256'] or '')[:16],
+        _r['code_para_index'] if _r['code_para_index'] is not None else '—',
+        _r['code_para_hits'], _r['code_occurrences_in_all_xml_parts'],
+        '是' if _r['code_supports'] else '**否**'))
+A('')
+A('### 0.3 代码的其他可核验来源')
+A('')
+A('| 来源 | 定位 | 值 | 是否官方原文 |')
+A('| --- | --- | --- | --- |')
+for _s_ in _C['other_verifiable_sources']:
+    A('| %s | `%s` | `%s` | **%s** |' % (
+        _s_['source'], _s_['locator'], _s_['value'],
+        '是' if _s_['is_official_original_text'] else '否'))
+A('')
+A('> **结论**：基金代码 `%s` 是证据包的**既有登记代码**，'
+  '六份官方 DOCX 原文均未出现该代码。' % _C['fund_code'])
+A('> 因此本证据包**不声称**该代码已由官方合同或招募说明书原文直接支持；')
+A('> 代码证据状态记为 `%s`。' % _C['fund_code_evidence_status'])
+A('> 不得将任务名称、归档文件名或脚本常量当作官方原文证据。')
 A('')
 A('## 一、核心结论')
 A('')

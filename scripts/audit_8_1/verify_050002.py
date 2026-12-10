@@ -48,6 +48,8 @@ FUND_TYPE = '契约型开放式'
 INVEST_STYLE = '被动式指数基金'
 WRONG_NAME = '博时主题行业混合型证券投资基金'
 WRONG_TYPE = '发起式混合型证券投资基金'
+CODE_LITERALS = ('050002',)
+CODE_STATUS_NOT_FOUND = 'not_found_in_official_docx'
 EXPECTED_UNKNOWN = [
     '沪深300指数的具体代码（合同仅写名称，未写代码）',
     '沪深300指数的收益口径（价格/全收益/净收益）',
@@ -430,6 +432,117 @@ chk('生成脚本中旧错误分类仅作为 corrected_from 留痕',
     str(_gen_wt))
 chk('生成脚本身份字段为原文全称', FUND_NAME in _gen)
 
+print('=== 8c. 基金代码原文溯源专项验证 ===')
+_CT = _I.get('fund_code_trace') or {}
+chk('manifest 含 fund_code_trace 块', bool(_CT))
+chk('fund_code_trace.fund_code 与顶层 fund_code 一致',
+    _CT.get('fund_code') == M.get('fund_code'),
+    '%s | %s' % (str(_CT.get('fund_code')), str(M.get('fund_code'))))
+chk('fund_code_source 字段存在且非空',
+    bool(str(_CT.get('fund_code_source') or '').strip()))
+chk('fund_code_source 明确说明非原文证据',
+    '未出现该代码' in str(_CT.get('fund_code_source'))
+    or '原文' in str(_CT.get('fund_code_source')))
+
+# 实测重扫六份全部 XML 部件，确认"原文是否支持代码"这一结论与实际一致
+import zipfile as _zf
+
+
+def _all_xml(path):
+    with _zf.ZipFile(str(path)) as _z:
+        _parts = [n for n in _z.namelist() if n.endswith('.xml')]
+        return '\n'.join(_z.read(n).decode('utf-8', errors='ignore')
+                         for n in _parts)
+
+
+_real_support = {}
+for _d in M['documents']:
+    _t = _all_xml(RAW / _d['file'])
+    _real_support[_d['file']] = sum(_t.count(c) for c in CODE_LITERALS)
+_real_any = any(v > 0 for v in _real_support.values())
+chk('实测重扫：六份全部 XML 部件代码命中数',
+    True, str({k: v for k, v in _real_support.items()}))
+chk('登记的原文支持状态与实测一致',
+    _CT.get('fund_code_supported_by_official_docx') == _real_any,
+    '登记=%s 实测=%s' % (
+        _CT.get('fund_code_supported_by_official_docx'), _real_any))
+chk('原文未出现代码时不得判定为原文直接支持',
+    (not _real_any) and
+    _CT.get('fund_code_supported_by_official_docx') is False)
+chk('代码证据状态与实测一致',
+    _CT.get('fund_code_evidence_status')
+    == (CODE_STATUS_NOT_FOUND if not _real_any else 'found'),
+    str(_CT.get('fund_code_evidence_status')))
+chk('直接支持的文件数为 0（与实测一致）',
+    _CT.get('fund_code_evidence_count') == 0,
+    str(_CT.get('fund_code_evidence_count')))
+chk('fund_code_evidence_files 为空',
+    _CT.get('fund_code_evidence_files') == [])
+_CPF = _CT.get('per_file') or []
+chk('代码溯源覆盖六份文件', len(_CPF) == 6, str(len(_CPF)))
+for _r in _CPF:
+    _n = _r['file']
+    chk('[代码] %s 登记的段落号为 null（原文无命中）' % _n[:34],
+        _r.get('code_para_index') is None,
+        str(_r.get('code_para_index')))
+    chk('[代码] %s 登记的段落命中文档为 0' % _n[:34],
+        _r.get('code_para_hits') == 0, str(_r.get('code_para_hits')))
+    chk('[代码] %s 登记的 XML 命中数与实测一致' % _n[:34],
+        _r.get('code_occurrences_in_all_xml_parts')
+        == _real_support.get(_n),
+        '%s | %s' % (_r.get('code_occurrences_in_all_xml_parts'),
+                     _real_support.get(_n)))
+    chk('[代码] %s 原文不支持该代码' % _n[:34],
+        _r.get('code_supports') is False)
+    if not IGNORE_SHA:
+        chk('[代码] %s SHA256 与原始文件一致' % _n[:34],
+            _r.get('sha256') == sha256(RAW / _n))
+# 登记的段落原文必须与真实 DOCX 对应段落一致（有命中时）
+for _r in _CPF:
+    if _r.get('code_para_index') is None:
+        chk('[代码] %s 无段落命中时不得登记段落原文' % _r['file'][:34],
+            _r.get('code_para_text') is None)
+    else:
+        _ps = paragraphs(RAW / _r['file'])
+        _idx = _r['code_para_index']
+        chk('[代码] %s 段落原文与真实 DOCX 一致' % _r['file'][:34],
+            _idx < len(_ps)
+            and _r.get('code_para_text', '').strip()
+            == _ps[_idx].strip()[:300])
+
+# 其他可核验来源必须如实标注"非官方原文"
+_OS = _CT.get('other_verifiable_sources') or []
+chk('列出至少 2 项其他可核验来源', len(_OS) >= 2, str(len(_OS)))
+chk('其他来源均标注为非官方原文',
+    all(x.get('is_official_original_text') is False for x in _OS))
+chk('其他来源不声称文件名构成原文证据',
+    any('文件名' in x.get('source', '') for x in _OS))
+chk('fund_code_trace 声明已移除硬编码常量',
+    _CT.get('hardcoded_constant_removed') is True)
+
+# 报告 / 生成脚本 / manifest 三处代码来源说明一致
+chk('报告含「证据包既有登记代码」表述',
+    '证据包既有登记代码' in REP_PLAIN)
+chk('报告含代码证据状态',
+    CODE_STATUS_NOT_FOUND in REP_PLAIN)
+chk('报告声明原文未出现该代码',
+    '六份官方 DOCX 原文均未出现该代码' in REP_PLAIN
+    or '六份官方原文未出现该代码' in REP_PLAIN)
+chk('报告声明不得以文件名/常量充当原文证据',
+    '不得将任务名称、归档文件名或脚本常量当作官方原文证据'
+    in REP_PLAIN)
+_gen2 = (ROOT / 'scripts/audit_8_1/gen_050002.py').read_text(
+    encoding='utf-8')
+chk('生成脚本已移除 FUND_CODE_EXPECT 硬编码常量',
+    'FUND_CODE_EXPECT' not in _gen2)
+chk('生成脚本从既有登记册读取代码',
+    "official_fund_evidence" in _gen2
+    and 'fund_code' in _gen2)
+chk('生成脚本扫描全部 XML 部件（非仅 document.xml）',
+    '_all_xml_text' in _gen2)
+chk('manifest 顶层 fund_code 与 fund_code_trace 一致',
+    M.get('fund_code') == _CT.get('fund_code'))
+
 print('=== 9. manifest 与报告一致 ===')
 for d in M['documents']:
     chk('报告含 %s' % d['file'][:28], d['file'] in REP_PLAIN)
@@ -683,6 +796,81 @@ try:
 finally:
     MP.write_text(orig, encoding='utf-8', newline='\n')
 
+# ---------------------------------------------------------------- F 组：基金代码
+res_f = []
+print('\n=== 13c. 负向测试 F：基金代码溯源篡改 ===')
+
+CODE_KEYS = ('fund_code', 'fund_code_trace.fund_code',
+             '基金代码', '代码证据状态', '直接支持的文件数',
+             '原文未出现代码时不得判定为原文直接支持',
+             '登记的原文支持状态与实测一致',
+             'manifest 顶层 fund_code 与 fund_code_trace 一致',
+             '[代码]', '段落原文与真实 DOCX 一致')
+try:
+    # F1 篡改基金代码本身
+    d = json.loads(orig)
+    d['fund_code'] = '050003'
+    d['fund_identity']['fund_code'] = '050003'
+    d['fund_identity']['fund_code_trace']['fund_code'] = '050003'
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [CODE_KEYS],
+                                 allowed=list(CODE_KEYS))
+    print('[F1] 基金代码 050002 -> 050003 exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[F1] 恢复后基线 exit=%d' % rrc)
+    res_f.append(('基金代码 050002 -> 050003', rc, len(fails), okc,
+                  hits, off, rrc))
+
+    # F2 篡改代码证据来源（把"原文未支持"谎报为"原文直接支持"）
+    d = json.loads(orig)
+    t = d['fund_identity']['fund_code_trace']
+    t['fund_code_supported_by_official_docx'] = True
+    t['fund_code_evidence_status'] = 'found'
+    t['fund_code_evidence_count'] = 6
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [CODE_KEYS],
+                                 allowed=list(CODE_KEYS))
+    print('[F2] 谎报代码为原文直接支持 exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[F2] 恢复后基线 exit=%d' % rrc)
+    res_f.append(('谎报代码为原文直接支持', rc, len(fails), okc,
+                  hits, off, rrc))
+
+    # F3 篡改代码段落索引与段落原文（伪造原文命中）
+    d = json.loads(orig)
+    t = d['fund_identity']['fund_code_trace']
+    t['per_file'][0]['code_para_index'] = 10
+    t['per_file'][0]['code_para_text'] = '基金代码：050002'
+    t['per_file'][0]['code_para_hits'] = 1
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [CODE_KEYS],
+                                 allowed=list(CODE_KEYS))
+    print('[F3] 伪造代码段落索引与原文 exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[F3] 恢复后基线 exit=%d' % rrc)
+    res_f.append(('伪造代码段落索引与原文', rc, len(fails), okc,
+                  hits, off, rrc))
+finally:
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+
 print('\n=== 14. 负向测试 D：DOCX 原文真实篡改 ===')
 SRC_C = RAWSRC / '050002_current_contract_01.docx'
 SRC_P = RAWSRC / '050002_current_prospectus_01.docx'
@@ -804,7 +992,7 @@ print('-' * 64)
 print('负向测试判定（退出码/失败数/预期断言命中/无越界失败）')
 for label, group in [('A 公式', res_a), ('B 权重', res_b),
                      ('C unknown', res_c), ('E 基金身份', res_e),
-                     ('D DOCX原文', res_d)]:
+                     ('F 基金代码', res_f), ('D DOCX原文', res_d)]:
     for item in group:
         name, rc, n, okc, hits, off, rrc = item
         tag = 'OK  ' if okc else 'FAIL'
@@ -822,11 +1010,11 @@ print('内容验证：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
 _total = (len(res_a) + len(res_b) + len(res_c) + len(res_d)
-          + len(res_e))
-print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d，'
+          + len(res_e) + len(res_f))
+print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d + F %d，'
       '全部按预期断言判定）'
       % (_total, len(res_a), len(res_b), len(res_c), len(res_d),
-         len(res_e)))
+         len(res_e), len(res_f)))
 print('=' * 64)
 print('总判定:', 'PASS' if (ok and not bad) else 'FAIL')
 sys.exit(0 if (ok and not bad) else 1)

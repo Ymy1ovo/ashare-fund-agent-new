@@ -1,5 +1,5 @@
-=== 阶段3B-8.1.2.2 · 050002 证据包验证日志 ===
-生成本地时间: 2026-12-10T09:15:30.108833
+=== 阶段3B-8.1.2.3 · 050002 证据包验证日志 ===
+生成本地时间: 2026-12-10T09:28:44.139866
 
 ================================================================
 >> 重建 manifest  (scripts/audit_8_1/gen_050002.py)
@@ -235,6 +235,66 @@ OK   「发起式」全部位于基金经理简历段（非本基金类型）
 OK   生成脚本不再把错误基金名称当作数据源
 OK   生成脚本中旧错误分类仅作为 corrected_from 留痕  ["'significance_corrected_from': '发起式混合型证券投资基金；'"]
 OK   生成脚本身份字段为原文全称
+=== 8c. 基金代码原文溯源专项验证 ===
+OK   manifest 含 fund_code_trace 块
+OK   fund_code_trace.fund_code 与顶层 fund_code 一致  050002 | 050002
+OK   fund_code_source 字段存在且非空
+OK   fund_code_source 明确说明非原文证据
+OK   实测重扫：六份全部 XML 部件代码命中数  {'050002_current_contract_01.docx': 0, '050002_current_prospectus_01.docx': 0, '050002_current_prospectus_02.docx': 0, '050002_current_prospectus_03.docx': 0, '050002_current_prospectus_04.docx': 0, '050002_current_prospectus_05.docx': 0}
+OK   登记的原文支持状态与实测一致  登记=False 实测=False
+OK   原文未出现代码时不得判定为原文直接支持
+OK   代码证据状态与实测一致  not_found_in_official_docx
+OK   直接支持的文件数为 0（与实测一致）  0
+OK   fund_code_evidence_files 为空
+OK   代码溯源覆盖六份文件  6
+OK   [代码] 050002_current_contract_01.docx 登记的段落号为 null（原文无命中）  None
+OK   [代码] 050002_current_contract_01.docx 登记的段落命中文档为 0  0
+OK   [代码] 050002_current_contract_01.docx 登记的 XML 命中数与实测一致  0 | 0
+OK   [代码] 050002_current_contract_01.docx 原文不支持该代码
+OK   [代码] 050002_current_contract_01.docx SHA256 与原始文件一致
+OK   [代码] 050002_current_prospectus_01.docx 登记的段落号为 null（原文无命中）  None
+OK   [代码] 050002_current_prospectus_01.docx 登记的段落命中文档为 0  0
+OK   [代码] 050002_current_prospectus_01.docx 登记的 XML 命中数与实测一致  0 | 0
+OK   [代码] 050002_current_prospectus_01.docx 原文不支持该代码
+OK   [代码] 050002_current_prospectus_01.docx SHA256 与原始文件一致
+OK   [代码] 050002_current_prospectus_02.docx 登记的段落号为 null（原文无命中）  None
+OK   [代码] 050002_current_prospectus_02.docx 登记的段落命中文档为 0  0
+OK   [代码] 050002_current_prospectus_02.docx 登记的 XML 命中数与实测一致  0 | 0
+OK   [代码] 050002_current_prospectus_02.docx 原文不支持该代码
+OK   [代码] 050002_current_prospectus_02.docx SHA256 与原始文件一致
+OK   [代码] 050002_current_prospectus_03.docx 登记的段落号为 null（原文无命中）  None
+OK   [代码] 050002_current_prospectus_03.docx 登记的段落命中文档为 0  0
+OK   [代码] 050002_current_prospectus_03.docx 登记的 XML 命中数与实测一致  0 | 0
+OK   [代码] 050002_current_prospectus_03.docx 原文不支持该代码
+OK   [代码] 050002_current_prospectus_03.docx SHA256 与原始文件一致
+OK   [代码] 050002_current_prospectus_04.docx 登记的段落号为 null（原文无命中）  None
+OK   [代码] 050002_current_prospectus_04.docx 登记的段落命中文档为 0  0
+OK   [代码] 050002_current_prospectus_04.docx 登记的 XML 命中数与实测一致  0 | 0
+OK   [代码] 050002_current_prospectus_04.docx 原文不支持该代码
+OK   [代码] 050002_current_prospectus_04.docx SHA256 与原始文件一致
+OK   [代码] 050002_current_prospectus_05.docx 登记的段落号为 null（原文无命中）  None
+OK   [代码] 050002_current_prospectus_05.docx 登记的段落命中文档为 0  0
+OK   [代码] 050002_current_prospectus_05.docx 登记的 XML 命中数与实测一致  0 | 0
+OK   [代码] 050002_current_prospectus_05.docx 原文不支持该代码
+OK   [代码] 050002_current_prospectus_05.docx SHA256 与原始文件一致
+OK   [代码] 050002_current_contract_01.docx 无段落命中时不得登记段落原文
+OK   [代码] 050002_current_prospectus_01.docx 无段落命中时不得登记段落原文
+OK   [代码] 050002_current_prospectus_02.docx 无段落命中时不得登记段落原文
+OK   [代码] 050002_current_prospectus_03.docx 无段落命中时不得登记段落原文
+OK   [代码] 050002_current_prospectus_04.docx 无段落命中时不得登记段落原文
+OK   [代码] 050002_current_prospectus_05.docx 无段落命中时不得登记段落原文
+OK   列出至少 2 项其他可核验来源  2
+OK   其他来源均标注为非官方原文
+OK   其他来源不声称文件名构成原文证据
+OK   fund_code_trace 声明已移除硬编码常量
+OK   报告含「证据包既有登记代码」表述
+OK   报告含代码证据状态
+OK   报告声明原文未出现该代码
+OK   报告声明不得以文件名/常量充当原文证据
+OK   生成脚本已移除 FUND_CODE_EXPECT 硬编码常量
+OK   生成脚本从既有登记册读取代码
+OK   生成脚本扫描全部 XML 部件（非仅 document.xml）
+OK   manifest 顶层 fund_code 与 fund_code_trace 一致
 === 9. manifest 与报告一致 ===
 OK   报告含 050002_current_contract_01.d
 OK   报告含 050002_current_prospectus_01
@@ -307,12 +367,29 @@ OK   三门禁全部 false
      FAIL 基金类型 = 契约型开放式  发起式混合型
 [E3] 恢复后基线 exit=0
 
+=== 13c. 负向测试 F：基金代码溯源篡改 ===
+[F1] 基金代码 050002 -> 050003 exit=1 失败2项 命中=['基金代码 = 050002  050003'] 越界=0
+     FAIL 基金代码 = 050002  050003
+     FAIL fund_identity.fund_code = 050002
+[F1] 恢复后基线 exit=0
+[F2] 谎报代码为原文直接支持 exit=1 失败4项 命中=['登记的原文支持状态与实测一致  登记=True 实测=False'] 越界=0
+     FAIL 登记的原文支持状态与实测一致  登记=True 实测=False
+     FAIL 原文未出现代码时不得判定为原文直接支持
+     FAIL 代码证据状态与实测一致  found
+     FAIL 直接支持的文件数为 0（与实测一致）  6
+[F2] 恢复后基线 exit=0
+[F3] 伪造代码段落索引与原文 exit=1 失败3项 命中=['[代码] 050002_current_contract_01.docx 登记的段落号为 null（原文无命中）  10'] 越界=0
+     FAIL [代码] 050002_current_contract_01.docx 登记的段落号为 null（原文无命中）  10
+     FAIL [代码] 050002_current_contract_01.docx 登记的段落命中文档为 0  1
+     FAIL [代码] 050002_current_contract_01.docx 段落原文与真实 DOCX 一致
+[F3] 恢复后基线 exit=0
+
 === 14. 负向测试 D：DOCX 原文真实篡改 ===
 [原始DOCX] 合同 SHA256: a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd
 [原始DOCX] 招募书01 SHA256: 5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846
-[D1] 副本路径: D:\ymy\jj-agent\b81_docx_a7bqso8o\050002_current_contract_01.docx
+[D1] 副本路径: D:\ymy\jj-agent\b81_docx_3qe7my7t\050002_current_contract_01.docx
 [D1] 副本修改前 SHA256: a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd
-[D1] 副本修改后 SHA256: e4ce627ddcc54b69d62ceed5fa07b0321df3579bfdcc4fe4e928c4373100ae91
+[D1] 副本修改后 SHA256: 098c9fea99acdb97df46dad5addbfbfa6ded859db1aae8ea14d6304342aedb89
 [D1] 命中替换数: 4
 [D1] 原件 586: 本基金的业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。
 [D1] 副本 586: 本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。
@@ -327,9 +404,9 @@ OK   三门禁全部 false
 [D1] 命中原文公式断言=['合同段落586 含完整公式  本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。'] 越界=0 禁止项=0
 [D1] 恢复后基线 exit=0
 [D1] 原件SHA复核: True
-[D2] 副本路径: D:\ymy\jj-agent\b81_docx_7a6aht37\050002_current_prospectus_01.docx
+[D2] 副本路径: D:\ymy\jj-agent\b81_docx_u_t03zu5\050002_current_prospectus_01.docx
 [D2] 副本修改前 SHA256: 5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846
-[D2] 副本修改后 SHA256: 1cde355053e835c62170187eee1ad50775e24b9379e88e9bf57e3a8fa4721c31
+[D2] 副本修改后 SHA256: 3f39438febca30060c0427368ecb732e93395e95e2f22de8b91f21939fb69f21
 [D2] 命中替换数: 3
 [D2] 原件 段落4795: 本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
 [D2] 副本 段落4795: 本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。 
@@ -363,12 +440,15 @@ OK   [C unknown] 计息规则 unknown -> known | exit=1 失败1项 命中=['同�
 OK   [E 基金身份] 基金全称改为「博时主题行业混合型证券投资基金」 | exit=1 失败2项 命中=['fund_name 全称 = 博时裕富沪深300指数证券投资基金  博时主题行业混合型证券投资基金'] 越界0 恢复基线exit=0
 OK   [E 基金身份] significance 改回「发起式混合型证券投资基金」 | exit=1 失败4项 命中=['VERSION.significance 不含「发起式」  发起式混合型证券投资基金；合同定位为被动式指数基金'] 越界0 恢复基线exit=0
 OK   [E 基金身份] 基金类型改为「发起式混合型」 | exit=1 失败1项 命中=['基金类型 = 契约型开放式  发起式混合型'] 越界0 恢复基线exit=0
+OK   [F 基金代码] 基金代码 050002 -> 050003 | exit=1 失败2项 命中=['基金代码 = 050002  050003'] 越界0 恢复基线exit=0
+OK   [F 基金代码] 谎报代码为原文直接支持 | exit=1 失败4项 命中=['登记的原文支持状态与实测一致  登记=True 实测=False'] 越界0 恢复基线exit=0
+OK   [F 基金代码] 伪造代码段落索引与原文 | exit=1 失败3项 命中=['[代码] 050002_current_contract_01.docx 登记的段落号为 null（原文无命中）  10'] 越界0 恢复基线exit=0
 OK   [D DOCX原文] 合同 95%->90%（真实DOCX） | exit=1 失败6项 命中=['合同段落586 含完整公式  本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。'] 越界0 恢复基线exit=0
 OK   [D DOCX原文] 招募书 5%->10%（真实DOCX） | exit=1 失败3项 命中=['s_01 段落4795 含完整公式  本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。'] 越界0 恢复基线exit=0
 OK   恢复后基线重新通过
 ----------------------------------------------------------------
-内容验证：通过 213 项，失败 0 项
-负向测试总数: 13（A 3 + B 1 + C 4 + D 2 + E 3，全部按预期断言判定）
+内容验证：通过 272 项，失败 0 项
+负向测试总数: 16（A 3 + B 1 + C 4 + D 2 + E 3 + F 3，全部按预期断言判定）
 ================================================================
 总判定: PASS
 
