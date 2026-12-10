@@ -1,0 +1,332 @@
+=== 阶段3B-8.1.3 · 161005 证据包验证日志 ===
+生成本地时间: 2026-12-10T10:13:26.956021
+
+====================================================================
+>> 重建 manifest  (scripts/audit_8_1/gen_161005.py)
+退出码: 0
+====================================================================
+manifest 已写出
+  详细登记文件数: 7
+  SHA 全过: True
+  旧版: [('沪深300指数', '70%', 0.7), ('中债综合全价指数', '25%', 0.25), ('同业存款利率', '5%', 0.05)]
+  新版: [('沪深300指数', '90%', 0.9), ('中债-国债总全价（1-3年）指数', '5%', 0.05), ('同业存款利率', '5%', 0.05)]
+  既有归档清单: 34 | 全部存在: True | SHA 全过: True | 全 L2: True
+  G004: unresolved
+
+====================================================================
+>> 重建报告  (scripts/audit_8_1/gen_report_161005.py)
+退出码: 0
+====================================================================
+报告已生成
+
+====================================================================
+>> 验证与负向测试  (scripts/audit_8_1/verify_161005.py)
+退出码: 0
+====================================================================
+=== 1. 文件存在与 SHA256 ===
+OK   161005_current_contract_01.pdf 存在
+OK   161005_current_contract_01.pdf SHA256 一致
+OK   161005_history_contract_01.pdf 存在
+OK   161005_history_contract_01.pdf SHA256 一致
+OK   161005_history_contract_02.pdf 存在
+OK   161005_history_contract_02.pdf SHA256 一致
+OK   161005_history_contract_03.pdf 存在
+OK   161005_history_contract_03.pdf SHA256 一致
+OK   161005_current_prospectus_01.pdf 存在
+OK   161005_current_prospectus_01.pdf SHA256 一致
+OK   161005_prospectus_version_01.pdf 存在
+OK   161005_prospectus_version_01.pdf SHA256 一致
+OK   161005_benchmark_change_notice_01.pdf 存在
+OK   161005_benchmark_change_notice_01.pd SHA256 一致
+OK   逐条定位文件数为 7  7
+OK   全部证据等级 L2
+OK   全部 SHA 一致
+OK   未重新下载
+OK   未写数据库
+=== 2. 完整归档清单（34 份）===
+OK   归档清单共 34 份  34
+OK   清单文件全部存在于磁盘
+OK   清单 SHA 与既有登记册全部一致
+OK   清单证据等级全部 L2
+OK   清单无重复文件名
+=== 3. 旧版公式：原始 PDF 实际抽取 ===
+OK   旧版 formula 与规范一致  沪深300指数收益率×70%+中债综合全价指数收益率×25%+同业存款利率×5%
+OK   [旧版] 161005_history_contract_02.pdf 物理页 54 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、
+OK   [旧版] 161005_history_contract_02.pdf 原文不含新版公式
+OK   [旧版] 161005_history_contract_03.pdf 物理页 54 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、
+OK   [旧版] 161005_history_contract_03.pdf 原文不含新版公式
+OK   [旧版] 161005_prospectus_version_01.pdf 物理页 104 原文含完整公式  招募说明书（更新）15%。因证券市场波动、上市公司股票停牌、基金规模变动等基金管理人之外的因素致使基金不符合上述比例限制
+OK   [旧版] 161005_prospectus_version_01.pdf 原文不含新版公式
+=== 4. 新版公式：原始 PDF 实际抽取 ===
+OK   新版 formula 与规范一致  沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%
+OK   [新版] 161005_current_contract_01.pdf 物理页 55 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、
+OK   [新版] 161005_current_contract_01.pdf 原文不含旧版公式
+OK   [新版] 161005_current_prospectus_01.pdf 物理页 104 原文含完整公式  招募说明书（更新）15%。因证券市场波动、上市公司股票停牌、基金规模变动等基金管理人之外的因素致使基金不符合上述比例限制
+OK   [新版] 161005_current_prospectus_01.pdf 原文不含旧版公式
+=== 5. 结构化权重逐项 ===
+OK   旧版成分数 3
+OK   [旧版] 成分0 名称 = 沪深300指数  沪深300指数
+OK   [旧版] 成分0 weight = 70%  70%
+OK   [旧版] 成分0 weight_ratio = 0.70  0.7
+OK   [旧版] 成分1 名称 = 中债综合全价指数  中债综合全价指数
+OK   [旧版] 成分1 weight = 25%  25%
+OK   [旧版] 成分1 weight_ratio = 0.25  0.25
+OK   [旧版] 成分2 名称 = 同业存款利率  同业存款利率
+OK   [旧版] 成分2 weight = 5%  5%
+OK   [旧版] 成分2 weight_ratio = 0.05  0.05
+OK   旧版权重合计 = 1.00
+OK   旧版 weight_sum 字段 = 1.00
+OK   新版成分数 3
+OK   [新版] 成分0 名称 = 沪深300指数  沪深300指数
+OK   [新版] 成分0 weight = 90%  90%
+OK   [新版] 成分0 weight_ratio = 0.90  0.9
+OK   [新版] 成分1 名称 = 中债-国债总全价（1-3年）指数  中债-国债总全价（1-3年）指数
+OK   [新版] 成分1 weight = 5%  5%
+OK   [新版] 成分1 weight_ratio = 0.05  0.05
+OK   [新版] 成分2 名称 = 同业存款利率  同业存款利率
+OK   [新版] 成分2 weight = 5%  5%
+OK   [新版] 成分2 weight_ratio = 0.05  0.05
+OK   新版权重合计 = 1.00
+OK   新版 weight_sum 字段 = 1.00
+=== 6. 指数代码：原始 PDF 实际抽取 ===
+OK   新版合同物理页 56 含 000300
+OK   新版合同物理页 56 含 CBA00623
+OK   新版招募书物理页 105 含 000300
+OK   新版招募书物理页 105 含 CBA00623
+OK   新版沪深300 登记代码 = 000300
+OK   新版债券指数 登记代码 = CBA00623
+OK   新版两成分均标记合同指定代码
+OK   [旧版] 161005_history_contract_02.pdf 公式页不含任何指数代码  []
+OK   [旧版] 161005_history_contract_03.pdf 公式页不含任何指数代码  []
+OK   [旧版] 161005_prospectus_version_01.pdf 公式页不含任何指数代码  []
+OK   [旧版] 成分0 代码为 null
+OK   [旧版] 成分0 未声称合同指定代码
+OK   [旧版] 成分1 代码为 null
+OK   [旧版] 成分1 未声称合同指定代码
+=== 7. 收益口径与同业存款 unknown 保护 ===
+OK   [旧版] 成分0 return_type = unknown  unknown
+OK   [旧版] 成分0 return_type_status = unknown
+OK   [旧版] 成分1 return_type = unknown  unknown
+OK   [旧版] 成分1 return_type_status = unknown
+OK   [新版] 成分0 return_type = unknown  unknown
+OK   [新版] 成分0 return_type_status = unknown
+OK   [新版] 成分1 return_type = unknown  unknown
+OK   [新版] 成分1 return_type_status = unknown
+OK   [旧版] 同业存款 cash_rate_definition = unknown  unknown
+OK   [旧版] 同业存款 applicable_bank = unknown  unknown
+OK   [旧版] 同业存款 deposit_term = unknown  unknown
+OK   [旧版] 同业存款 tax_basis = unknown  unknown
+OK   [旧版] 同业存款 accrual_base = unknown  unknown
+OK   [旧版] 同业存款 day_count_convention = unknown  unknown
+OK   [旧版] 同业存款 sampling_method = unknown  unknown
+OK   [旧版] 同业存款 accrual_rule = unknown  unknown
+OK   [新版] 同业存款 cash_rate_definition = unknown  unknown
+OK   [新版] 同业存款 applicable_bank = unknown  unknown
+OK   [新版] 同业存款 deposit_term = unknown  unknown
+OK   [新版] 同业存款 tax_basis = unknown  unknown
+OK   [新版] 同业存款 accrual_base = unknown  unknown
+OK   [新版] 同业存款 day_count_convention = unknown  unknown
+OK   [新版] 同业存款 sampling_method = unknown  unknown
+OK   [新版] 同业存款 accrual_rule = unknown  unknown
+OK   新旧均称同业存款而非活期存款
+=== 8. 版本日期与时间线（不得臆测）===
+OK   旧版 effective_from 为 null
+OK   旧版 effective_from_status = unknown
+OK   旧版 effective_to 为 null
+OK   旧版 effective_to_status = unknown
+OK   时间线 old_effective_from_status = unknown
+OK   时间线 old_effective_to_status = unknown
+OK   中间版本状态 = unknown
+OK   中间版本没有断言不存在
+OK   时间线未声称可证明无重叠无空档
+OK   新版 effective_from = 2026-11-30
+OK   新版 effective_from_status = confirmed
+OK   旧版结束日未被新版生效日反填
+OK   旧版最早文件不是生效日期
+=== 8b. 公告原文实测（生效日）===
+OK   公告 p1 含「2026年11月30日起调整」
+OK   公告 p6 含「自2026年11月30日起生效」
+OK   公告 p2 含旧版股票权重 70%
+OK   公告 p2 含旧版债券指数名
+OK   公告 p2 含旧版债券权重 25%
+OK   公告 p2 含新版股票权重 90%
+OK   公告 p2 含新版债券指数名（国债总全价）
+OK   公告 p2 含同业存款利率
+OK   公告 p2 含本基金名称片段  True
+OK   manifest 登记公告页数 34
+OK   公告 SHA256 与登记一致
+OK   证据等级为 L2（不冒充 L1）
+OK   未把公告披露日当作生效日
+=== 8c. 过渡稿登记 ===
+OK   过渡稿标记为非独立版本
+OK   过渡稿法律适用状态 unknown
+OK   过渡稿公式类别为 NEW
+OK   过渡稿未被计入版本数
+=== 8d. 基金身份与代码来源 ===
+OK   基金全称与合同原文一致
+OK   基金类别 = 混合型
+OK   运作方式 = 契约型上市开放式
+OK   基金代码 = 161005
+OK   代码不声称原文支持
+OK   代码证据状态 = not_found_in_official_pdf
+OK   新版合同正文无 161005 字面量
+OK   报告说明代码为既有登记代码
+OK   报告声明未以文件名/常量充当原文证据
+=== 9. unknown 清单与 G004 ===
+OK   unknown 字段共 12 项  12
+OK   protected_unknown 与 unknown_fields 一致
+OK   unknown 含旧版生效日期
+OK   unknown 含旧版结束日期
+OK   unknown 含中间版本
+OK   G004 状态 = unresolved
+OK   G004 说明含三项缺口
+=== 10. manifest 与报告一致 ===
+OK   报告含 161005_current_contract_01.pdf
+OK   报告含 161005_history_contract_01.pdf
+OK   报告含 161005_history_contract_02.pdf
+OK   报告含 161005_history_contract_03.pdf
+OK   报告含 161005_current_prospectus_01.pdf
+OK   报告含 161005_prospectus_version_01.pdf
+OK   报告含 161005_benchmark_change_notice_0
+OK   报告含旧版公式
+OK   报告含新版公式
+OK   报告写明全部 L2
+OK   报告声明 G004 unresolved
+OK   报告含页码偏移说明
+OK   报告声明未把 L2 写成 L1
+=== 11. 数据库与门禁 ===
+OK   数据库 SHA256 未变  e204693866438518
+OK   integrity_check=ok
+OK   foreign_key_check 为空
+OK   三门禁全部 false
+
+=== 12. 负向测试 A：公式篡改 ===
+[基线] exit=0
+[A] 旧版股票权重 70%→60%             exit=1 失败1项 命中=1 越界=0
+     FAIL 旧版 formula 与规范一致  沪深300指数收益率×60%+中债综合全价指数收益率×25%+同业存款利率×5%
+     恢复后基线 exit=0
+[A] 旧版债券权重 25%→35%             exit=1 失败1项 命中=1 越界=0
+     FAIL 旧版 formula 与规范一致  沪深300指数收益率×70%+中债综合全价指数收益率×35%+同业存款利率×5%
+     恢复后基线 exit=0
+[A] 新版股票权重 90%→80%             exit=1 失败1项 命中=1 越界=0
+     FAIL 新版 formula 与规范一致  沪深300指数收益率*80%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%
+     恢复后基线 exit=0
+[A] 新版债券权重 5%→15%              exit=1 失败1项 命中=1 越界=0
+     FAIL 新版 formula 与规范一致  沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*15%+同业存款利率*5%
+     恢复后基线 exit=0
+[A] 同业存款改活期存款                  exit=1 失败5项 命中=1 越界=0
+     FAIL 旧版 formula 与规范一致  沪深300指数收益率×70%+中债综合全价指数收益率×25%+活期存款基准利率×5%
+     FAIL 新版 formula 与规范一致  沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*5%+活期存款基准利率*5%
+     FAIL [旧版] 成分2 名称 = 同业存款利率  活期存款基准利率
+     恢复后基线 exit=0
+
+=== 13. 负向测试 B：结构化权重（总和仍 1.0）===
+[B] 旧版 70/25 → 60/35（sum 仍 1.0） exit=1 失败4项 命中=['[旧版] 成分0 weight = 70%  60%'] 越界=0
+     FAIL [旧版] 成分0 weight = 70%  60%
+     FAIL [旧版] 成分0 weight_ratio = 0.70  0.6
+     FAIL [旧版] 成分1 weight = 25%  35%
+     FAIL [旧版] 成分1 weight_ratio = 0.25  0.35
+     恢复后基线 exit=0
+
+=== 14. 负向测试 C：unknown 篡改为 known ===
+[C] 指数代码 unknown→000300              exit=1 失败2项 命中=['[旧版] 成分0 代码为 null']
+     FAIL [旧版] 成分0 代码为 null
+     FAIL [旧版] 成分0 未声称合同指定代码
+     恢复后基线 exit=0
+[C] 指数收益口径 unknown→price             exit=1 失败1项 命中=['[旧版] 成分0 return_type = unknown  price']
+     FAIL [旧版] 成分0 return_type = unknown  price
+     恢复后基线 exit=0
+[C] 债券指数收益口径 unknown→total_return    exit=1 失败1项 命中=['[旧版] 成分1 return_type = unknown  total_return']
+     FAIL [旧版] 成分1 return_type = unknown  total_return
+     恢复后基线 exit=0
+[C] 同业存款定义 unknown→known             exit=1 失败1项 命中=['[旧版] 同业存款 cash_rate_definition = unknown  known']
+     FAIL [旧版] 同业存款 cash_rate_definition = unknown  known
+     恢复后基线 exit=0
+[C] 计息规则 unknown→known               exit=1 失败1项 命中=['[旧版] 同业存款 accrual_rule = unknown  known']
+     FAIL [旧版] 同业存款 accrual_rule = unknown  known
+     恢复后基线 exit=0
+
+=== 15. 负向测试 D：原始 PDF 真实篡改 ===
+[原始PDF] SHA256: a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5
+[D1] 副本路径: D:\ymy\jj-agent\b81_pdf_smjsmivw\161005_current_contract_01.pdf
+[D1] 副本修改前 SHA256: a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5
+[D1] 副本修改后 SHA256: 1ccbe1d5991d46cfcc53626ad9179e535b4c1dcad9e12de016817ff4d044d0db
+[D1] 命中替换数: 1
+[D1] 原件 p55 公式片段: 业绩比较基准：沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%1、业绩比较基准设定的原因（1）基于基金投资范围以及预期投资的主要资产类
+[D1] 副本 p55 公式片段: 业绩比较基准：沪深300指数收益率*80%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%1、业绩比较基准设定的原因（1）基于基金投资范围以及预期投资的主要资产类
+[D1] 副本仍可读: True
+[D1] 验证退出码: 1 | 失败1项
+     FAIL [新版] 161005_current_contract_01.pdf 物理页 55 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）
+[D1] 前置条件(替换>0|SHA变|可读|正文变化): True
+[D1] 命中原文公式断言=['[新版] 161005_current_contract_01.pdf 物理页 55 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界=0 禁止项=0
+[D1] 恢复后基线 exit=0
+[D1] 原件SHA复核: True
+[D2] 副本路径: D:\ymy\jj-agent\b81_pdf_7y209kze\161005_history_contract_02.pdf
+[D2] 副本修改前 SHA256: bc7101069881f9ca78d2152b3234caaa2f21f5004cc1611a8f734deae270dfbb
+[D2] 副本修改后 SHA256: bb21934eff1477a4b6351bb8199c9a8eae39171f952dc9ea9b7a319b6ab89f3a
+[D2] 命中替换数: 1
+[D2] 原件 p54 公式片段: 业绩比较基准为：沪深300指数收益率×70%+中债综合全价指数收益率×25%+同业存款利率×5%。沪深300指数是中证指数有限公司编制的包含上海、深圳两个证券交易所流动性好、规模最
+[D2] 副本 p54 公式片段: 业绩比较基准为：沪深300指数收益率×60%+中债综合全价指数收益率×25%+同业存款利率×5%。沪深300指数是中证指数有限公司编制的包含上海、深圳两个证券交易所流动性好、规模最
+[D2] 副本仍可读: True
+[D2] 验证退出码: 1 | 失败1项
+     FAIL [旧版] 161005_history_contract_02.pdf 物理页 54 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）
+[D2] 前置条件(替换>0|SHA变|可读|正文变化): True
+[D2] 命中原文公式断言=['[旧版] 161005_history_contract_02.pdf 物理页 54 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界=0 禁止项=0
+[D2] 恢复后基线 exit=0
+[D2] 原件SHA复核: True
+[清理] 临时副本目录已删除: True
+OK   负向测试后新版合同原件 SHA256 未变
+OK   负向测试后旧版合同原件 SHA256 未变
+
+=== 16. 负向测试 E：版本日期篡改 ===
+[E] 新版生效日改为 2026-11-29               exit=1 失败2项 命中=['新版 effective_from = 2026-11-30'] 越界=0
+     FAIL 新版 effective_from = 2026-11-30
+     FAIL 未把公告披露日当作生效日
+     恢复后基线 exit=0
+[E] 旧版结束日伪造为 2026-11-29              exit=1 失败3项 命中=['旧版 effective_to 为 null'] 越界=0
+     FAIL 旧版 effective_to 为 null
+     FAIL 旧版 effective_to_status = unknown
+     FAIL 旧版结束日未被新版生效日反填
+     恢复后基线 exit=0
+[E] 旧版生效日 unknown→2023-07-10         exit=1 失败2项 命中=['旧版 effective_from 为 null'] 越界=0
+     FAIL 旧版 effective_from 为 null
+     FAIL 旧版 effective_from_status = unknown
+     恢复后基线 exit=0
+[E] 中间版本 unknown→none                exit=1 失败2项 命中=['中间版本状态 = unknown'] 越界=0
+     FAIL 中间版本状态 = unknown
+     FAIL 中间版本没有断言不存在
+     恢复后基线 exit=0
+
+=== 17. 恢复后基线验证 ===
+[恢复后] exit=0 | manifest 一致=True
+
+==================================================================
+------------------------------------------------------------------
+负向测试判定（退出码/失败数/预期断言命中/无越界失败）
+OK   [A 公式] 旧版股票权重 70%→60% | exit=1 失败1项 命中=['旧版 formula 与规范一致  沪深300指数收益率×60%+中债综合全价指数收益率×25%+同业存款利率×5%'] 越界0 恢复基线exit=0
+OK   [A 公式] 旧版债券权重 25%→35% | exit=1 失败1项 命中=['旧版 formula 与规范一致  沪深300指数收益率×70%+中债综合全价指数收益率×35%+同业存款利率×5%'] 越界0 恢复基线exit=0
+OK   [A 公式] 新版股票权重 90%→80% | exit=1 失败1项 命中=['新版 formula 与规范一致  沪深300指数收益率*80%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%'] 越界0 恢复基线exit=0
+OK   [A 公式] 新版债券权重 5%→15% | exit=1 失败1项 命中=['新版 formula 与规范一致  沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*15%+同业存款利率*5%'] 越界0 恢复基线exit=0
+OK   [A 公式] 同业存款改活期存款 | exit=1 失败5项 命中=['旧版 formula 与规范一致  沪深300指数收益率×70%+中债综合全价指数收益率×25%+活期存款基准利率×5%'] 越界0 恢复基线exit=0
+OK   [B 权重] 旧版 70/25→60/35（sum 仍 1.0） | exit=1 失败4项 命中=['[旧版] 成分0 weight = 70%  60%'] 越界0 恢复基线exit=0
+OK   [C unknown] 指数代码 unknown→000300 | exit=1 失败2项 命中=['[旧版] 成分0 代码为 null'] 越界0 恢复基线exit=0
+OK   [C unknown] 指数收益口径 unknown→price | exit=1 失败1项 命中=['[旧版] 成分0 return_type = unknown  price'] 越界0 恢复基线exit=0
+OK   [C unknown] 债券指数收益口径 unknown→total_return | exit=1 失败1项 命中=['[旧版] 成分1 return_type = unknown  total_return'] 越界0 恢复基线exit=0
+OK   [C unknown] 同业存款定义 unknown→known | exit=1 失败1项 命中=['[旧版] 同业存款 cash_rate_definition = unknown  known'] 越界0 恢复基线exit=0
+OK   [C unknown] 计息规则 unknown→known | exit=1 失败1项 命中=['[旧版] 同业存款 accrual_rule = unknown  known'] 越界0 恢复基线exit=0
+OK   [E 版本日期] 新版生效日改为 2026-11-29 | exit=1 失败2项 命中=['新版 effective_from = 2026-11-30'] 越界0 恢复基线exit=0
+OK   [E 版本日期] 旧版结束日伪造为 2026-11-29 | exit=1 失败3项 命中=['旧版 effective_to 为 null'] 越界0 恢复基线exit=0
+OK   [E 版本日期] 旧版生效日 unknown→2023-07-10 | exit=1 失败2项 命中=['旧版 effective_from 为 null'] 越界0 恢复基线exit=0
+OK   [E 版本日期] 中间版本 unknown→none | exit=1 失败2项 命中=['中间版本状态 = unknown'] 越界0 恢复基线exit=0
+OK   [D PDF原文] 合同物理页55 90%→80%（真实PDF） | exit=1 失败1项 命中=['[新版] 161005_current_contract_01.pdf 物理页 55 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界0 恢复基线exit=0
+OK   [D PDF原文] 旧版合同物理页54 70%→60%（真实PDF） | exit=1 失败1项 命中=['[旧版] 161005_history_contract_02.pdf 物理页 54 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界0 恢复基线exit=0
+OK   恢复后基线重新通过
+------------------------------------------------------------------
+内容验证：通过 164 项，失败 0 项
+负向测试总数: 17（A 5 + B 1 + C 5 + D 2 + E 4，全部按预期断言判定）
+==================================================================
+总判定: PASS
+
+====================================================================
+总判定: PASS
+====================================================================
