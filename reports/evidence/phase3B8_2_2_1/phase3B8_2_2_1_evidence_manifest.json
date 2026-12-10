@@ -1,0 +1,1918 @@
+{
+ "phase": "3B-8.2.2.1",
+ "generated_at": "2026-12-10T16:50:38",
+ "input_head": "1d9ef50dd4da840424a4e9a905b6fd5ceb7ca950",
+ "candidates_total": 12,
+ "counts": {
+  "A": 0,
+  "B": 11,
+  "C": 1,
+  "D": 0,
+  "E": 0,
+  "Q1": 0,
+  "Q2": 7,
+  "Q3": 3,
+  "Q4": 2,
+  "Q5": 0
+ },
+ "records": [
+  {
+   "tr_code": "399997CNY02",
+   "price_code": "399997",
+   "return_basis": "net_total_return",
+   "mapping_status": "C",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_399997CNY02_20040101_20261127.json",
+    "bytes": 1653318,
+    "sha256": "c7d1323cbb21d5f7973de65f97ab2b1fc398ee095786b31c3c3cabf16559f319"
+   },
+   "refetch": {
+    "raw_name": "399997CNY02_raw.json",
+    "meta_name": "399997CNY02_meta.json",
+    "bytes": 2097403,
+    "sha256": "19c82f4f4916f36410d78a6a45198a053e8b83b929b4421e3b16d4248603645e",
+    "rows": 4358,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 4349,
+    "new_rows": 4358,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 4349,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20240926",
+     "pct": 9.79
+    },
+    "flat_runs": 1,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20081231",
+      "days": 1826,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 4348,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.005414
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "C",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "2004-2008占位行",
+     "复算零超差"
+    ]
+   },
+   "quality": {
+    "grade": "Q3",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "净口径C映射",
+     "2004-2008占位行",
+     "复算零超差"
+    ]
+   },
+   "brief_expect": {
+    "rows": 4349,
+    "max_abs_pct": 9.79,
+    "recompute_n": 4348,
+    "recompute_mm": 0,
+    "lead_gap_days": 1826
+   }
+  },
+  {
+   "tr_code": "H00012",
+   "price_code": "000012",
+   "return_basis": "bond_clean_price",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00012_20040101_20261127.json",
+    "bytes": 1285757,
+    "sha256": "cc23ff824f58067ae5a5aaec2d3e63b52eac6d9c075ed321945f68efe106b92a"
+   },
+   "refetch": {
+    "raw_name": "H00012_raw.json",
+    "meta_name": "H00012_meta.json",
+    "bytes": 1634645,
+    "sha256": "a1ffac52ac5aa673462c31db43cab31b32d0bc2afe94e76c38f36548f97155b8",
+    "rows": 3385,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 3376,
+    "new_rows": 3385,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 3376,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20130510",
+     "pct": 0.51
+    },
+    "flat_runs": 450,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20121231",
+      "days": 3287,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3374,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.013129
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "unknown",
+    "mapping_verified": 0,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "债券口径需官方发布证据"
+    ]
+   },
+   "quality": {
+    "grade": "Q4",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "coverage unknown",
+     "mapping_verified=0",
+     "债券口径需官方发布证据"
+    ]
+   },
+   "brief_expect": {
+    "rows": 3376,
+    "max_abs_pct": 0.51,
+    "recompute_n": 3374,
+    "recompute_mm": 0,
+    "lead_gap_days": 3287
+   }
+  },
+  {
+   "tr_code": "H00016",
+   "price_code": "000016",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00016_20040101_20261127.json",
+    "bytes": 1912959,
+    "sha256": "625ba341082a844819f3eb5c1408a069b420d6b325bba145229b0bb6a1c5f898"
+   },
+   "refetch": {
+    "raw_name": "H00016_raw.json",
+    "meta_name": "H00016_meta.json",
+    "bytes": 2480587,
+    "sha256": "d117c6fa8d5fc91ef85e5ede53005c2663535c531e391591667eedc01dfd08d5",
+    "rows": 5572,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5563,
+    "new_rows": 5572,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5563,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20150824",
+     "pct": -9.38
+    },
+    "flat_runs": 3,
+    "gaps": [
+     {
+      "from": "20040116",
+      "to": "20040129",
+      "days": 13,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": false
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3457,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.026027
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5563,
+    "max_abs_pct": -9.38,
+    "recompute_n": 3457,
+    "recompute_mm": 0,
+    "lead_gap_days": 0
+   }
+  },
+  {
+   "tr_code": "H00300",
+   "price_code": "000300",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00300_20040101_20261127.json",
+    "bytes": 1868404,
+    "sha256": "f545659bc59e97a84b596dbe93eea2d4aa3871c5ba11d1a0c6bdaae4983d15ef"
+   },
+   "refetch": {
+    "raw_name": "H00300_raw.json",
+    "meta_name": "H00300_meta.json",
+    "bytes": 2409211,
+    "sha256": "8845b42d92d067bc734791ab62f30ce23d574905a48c3f6509822f35d3e45340",
+    "rows": 5330,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5321,
+    "new_rows": 5330,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5321,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20150824",
+     "pct": -8.75
+    },
+    "flat_runs": 1,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "days": 365,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3458,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.015307
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5321,
+    "max_abs_pct": -8.75,
+    "recompute_n": 3458,
+    "recompute_mm": 0,
+    "lead_gap_days": 365
+   }
+  },
+  {
+   "tr_code": "H00905",
+   "price_code": "000905",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00905_20040101_20261127.json",
+    "bytes": 1959475,
+    "sha256": "4a60d94d8e29bca27b8fcbb719989fa62d358416660724f5ce3c6ad076e8ebb3"
+   },
+   "refetch": {
+    "raw_name": "H00905_raw.json",
+    "meta_name": "H00905_meta.json",
+    "bytes": 2499106,
+    "sha256": "c1f1e4229f3c8c43a02f8de492aca02aa93e9b44d228e6a89974db21a48aad84",
+    "rows": 5330,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5321,
+    "new_rows": 5330,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5321,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20240930",
+     "pct": 10.41
+    },
+    "flat_runs": 1,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "days": 365,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3458,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.010688
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5321,
+    "max_abs_pct": 10.41,
+    "recompute_n": 3458,
+    "recompute_mm": 0,
+    "lead_gap_days": 365
+   }
+  },
+  {
+   "tr_code": "H00906",
+   "price_code": "000906",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00906_20040101_20261127.json",
+    "bytes": 1885540,
+    "sha256": "c7049c15e7be9f9497049be2b748182126b0a0c2ae397b715241c7c3e4b04b57"
+   },
+   "refetch": {
+    "raw_name": "H00906_raw.json",
+    "meta_name": "H00906_meta.json",
+    "bytes": 2423138,
+    "sha256": "4bd8cdd4ed5e7c7f10368083f1306991cb357ecb16b88a1bf31cca5e3f17e0aa",
+    "rows": 5330,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5321,
+    "new_rows": 5330,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5321,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20240930",
+     "pct": 8.96
+    },
+    "flat_runs": 2,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "days": 365,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3458,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.015432
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5321,
+    "max_abs_pct": 8.96,
+    "recompute_n": 3458,
+    "recompute_mm": 0,
+    "lead_gap_days": 365
+   }
+  },
+  {
+   "tr_code": "H00922",
+   "price_code": "000922",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00922_20040101_20261127.json",
+    "bytes": 1941092,
+    "sha256": "374baf3e0a60380d4131cb1f684dd15ca422f2e377bca67f6a2c7801f607bbba"
+   },
+   "refetch": {
+    "raw_name": "H00922_raw.json",
+    "meta_name": "H00922_meta.json",
+    "bytes": 2484248,
+    "sha256": "485fb9f046f0ca35ade872cbedaff0a32592b55001218012b8231d4b37c66475",
+    "rows": 5330,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5321,
+    "new_rows": 5330,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5321,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20200203",
+     "pct": -8.91
+    },
+    "flat_runs": 2,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "days": 365,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3457,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.005246
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5321,
+    "max_abs_pct": -8.91,
+    "recompute_n": 3457,
+    "recompute_mm": 0,
+    "lead_gap_days": 365
+   }
+  },
+  {
+   "tr_code": "H00942",
+   "price_code": "000942",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H00942_20040101_20261127.json",
+    "bytes": 2078941,
+    "sha256": "ea0497aa06442ec527c697b7d90c852533c212173cf92fa6e25ddee661c9ebe0"
+   },
+   "refetch": {
+    "raw_name": "H00942_raw.json",
+    "meta_name": "H00942_meta.json",
+    "bytes": 2622467,
+    "sha256": "ba8def8b6a0575c62deddd193c36476ced546a5269337cae3508361f16186307",
+    "rows": 5330,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5321,
+    "new_rows": 5330,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5321,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20150727",
+     "pct": -8.58
+    },
+    "flat_runs": 2,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20041231",
+      "days": 365,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3457,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.005126
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5321,
+    "max_abs_pct": -8.58,
+    "recompute_n": 3457,
+    "recompute_mm": 0,
+    "lead_gap_days": 365
+   }
+  },
+  {
+   "tr_code": "H20184",
+   "price_code": "H30184",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H20184_20040101_20261127.json",
+    "bytes": 2382392,
+    "sha256": "52ce7738e06362b6cfc841153dd3b53cd0a95b016a969b23329cd18914b9e84d"
+   },
+   "refetch": {
+    "raw_name": "H20184_raw.json",
+    "meta_name": "H20184_meta.json",
+    "bytes": 2927133,
+    "sha256": "fa1636be82959448a58ce6a3e9b97b7802ce7af3fd5be93b18b94181bf2b648b",
+    "rows": 5329,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 5320,
+    "new_rows": 5329,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 5320,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 1,
+    "zero_rows": [
+     "20130628"
+    ],
+    "max_abs_1d_pct": {
+     "date": "20241008",
+     "pct": 16.61
+    },
+    "flat_runs": 2,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20050104",
+      "days": 369,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20050204",
+      "to": "20050216",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20060125",
+      "to": "20060206",
+      "days": 12,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": false
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3262,
+    "tol": 0.06,
+    "mismatch_n": 1,
+    "max_abs_diff": 100.0
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": true,
+    "has_revision": false,
+    "defect_reason": "2013-06-28零点位异常1处",
+    "extra_reasons": [
+     "2013-06-28零点位异常1处",
+     "复算1处超差如实记录"
+    ]
+   },
+   "quality": {
+    "grade": "Q3",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "2013-06-28零点位异常1处",
+     "复算1处超差如实记录"
+    ]
+   },
+   "brief_expect": {
+    "rows": 5320,
+    "max_abs_pct": 16.61,
+    "recompute_n": 3262,
+    "recompute_mm": 1,
+    "lead_gap_days": 369
+   }
+  },
+  {
+   "tr_code": "H20539",
+   "price_code": "399997",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H20539_20040101_20261127.json",
+    "bytes": 1615193,
+    "sha256": "9235ba8d6754f27535480e252ad060c129ca6e0fa49540e1bf1f26f431bc6e66"
+   },
+   "refetch": {
+    "raw_name": "H20539_raw.json",
+    "meta_name": "H20539_meta.json",
+    "bytes": 2059292,
+    "sha256": "97d0506d4f72c3e0e045f78213fc6ce40ac1940d6f3e1f909b16c5fc8ed4ae1c",
+    "rows": 4359,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 4350,
+    "new_rows": 4359,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 4350,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20240926",
+     "pct": 9.79
+    },
+    "flat_runs": 3,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20081231",
+      "days": 1826,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 4349,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.005313
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "known",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "quality": {
+    "grade": "Q2",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "数据干净复算零超差",
+     "历史时点可用性缺失"
+    ]
+   },
+   "brief_expect": {
+    "rows": 4350,
+    "max_abs_pct": 9.79,
+    "recompute_n": 4349,
+    "recompute_mm": 0,
+    "lead_gap_days": 1826
+   }
+  },
+  {
+   "tr_code": "H20930",
+   "price_code": "930930",
+   "return_basis": "gross_total_return",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_H20930_20040101_20261127.json",
+    "bytes": 1210831,
+    "sha256": "188c05599881baafeb151d9108b30a4e4b2d2ae9f0220da27f51e7703bd82bcf"
+   },
+   "refetch": {
+    "raw_name": "H20930_raw.json",
+    "meta_name": "H20930_meta.json",
+    "bytes": 1518309,
+    "sha256": "f2b91fa59da25cf280c845899c3ff4bf16b18f06393a2b30721ba710f46bf07e",
+    "rows": 3012,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 3003,
+    "new_rows": 3012,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 3003,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20250407",
+     "pct": -13.72
+    },
+    "flat_runs": 33,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20141114",
+      "days": 3970,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3002,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.026065
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "unknown",
+    "mapping_verified": 1,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "历史起点晚",
+     "复算零超差"
+    ]
+   },
+   "quality": {
+    "grade": "Q3",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "coverage unknown",
+     "历史起点晚",
+     "复算零超差"
+    ]
+   },
+   "brief_expect": {
+    "rows": 3003,
+    "max_abs_pct": -13.72,
+    "recompute_n": 3002,
+    "recompute_mm": 0,
+    "lead_gap_days": 3970
+   }
+  },
+  {
+   "tr_code": "N00012",
+   "price_code": "000012",
+   "return_basis": "bond_interest_reinvestment",
+   "mapping_status": "B",
+   "source": {
+    "provider": "akshare",
+    "interface": "stock_zh_index_hist_csindex",
+    "source_level": "L3",
+    "is_official": false,
+    "domain_note": "akshare第三方库转发，非csindex官方直连",
+    "first_fetched": "2026-11-27",
+    "file_date": "2026-11-27",
+    "has_raw_http_archive": false,
+    "redownload_attempted": true,
+    "refetch_date": "2026-12-09",
+    "revision_risk": "unknown"
+   },
+   "file": {
+    "name": "hist_N00012_20040101_20261127.json",
+    "bytes": 1368377,
+    "sha256": "d4b0aaf3885df93946f1597e50a43dcee0507fa1c7bce33148ab7bd61015badb"
+   },
+   "refetch": {
+    "raw_name": "N00012_raw.json",
+    "meta_name": "N00012_meta.json",
+    "bytes": 1717446,
+    "sha256": "67acae1222211a0eb1c5959064a05b4255a75968bdaea7efb05e17b807e7a876",
+    "rows": 3385,
+    "dmin": "20040101",
+    "dmax": "20261209"
+   },
+   "revision": {
+    "old_rows": 3376,
+    "new_rows": 3385,
+    "row_diff": 9,
+    "only_new_n": 9,
+    "only_old_n": 0,
+    "close_diff_rows": 0,
+    "change_diff_rows": 0,
+    "changePct_diff_rows": 0
+   },
+   "data": {
+    "rows": 3376,
+    "dmin": "20040101",
+    "dmax": "20261126",
+    "dup_dates": [],
+    "out_of_order": 0,
+    "null_close": 0,
+    "zero_or_neg_close": 0,
+    "zero_rows": [],
+    "max_abs_1d_pct": {
+     "date": "20130218",
+     "pct": 0.1
+    },
+    "flat_runs": 8,
+    "gaps": [
+     {
+      "from": "20040101",
+      "to": "20121231",
+      "days": 3287,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20200123",
+      "to": "20200203",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20230928",
+      "to": "20231009",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20240208",
+      "to": "20240219",
+      "days": 11,
+      "calendar": "unknown"
+     },
+     {
+      "from": "20260213",
+      "to": "20260224",
+      "days": 11,
+      "calendar": "unknown"
+     }
+    ],
+    "first_row_suspect": true
+   },
+   "recompute": {
+    "formula": "(close-prev)/prev*100",
+    "n": 3374,
+    "tol": 0.06,
+    "mismatch_n": 0,
+    "max_abs_diff": 0.010616
+   },
+   "publication": {
+    "observation_start": "20040101",
+    "observation_end": "20261126",
+    "publication_status": "unknown",
+    "retrieval_date": "2026-11-27",
+    "revision_status": "unknown"
+   },
+   "cross_check": {
+    "methods": [
+     "basic_identity_match",
+     "TRvsPrice_no_direct_compare",
+     "factsheet_no_comparable_daily_close"
+    ],
+    "results": {
+     "basic_match": true,
+     "basic_detail": "code_ok=True name_ok=True",
+     "tr_vs_price": "not_compared_basis_mismatch",
+     "factsheet": "unavailable_no_comparable_close"
+    }
+   },
+   "grading_inputs": {
+    "identity_ok": true,
+    "source_level": "L3",
+    "has_independent_cross": false,
+    "mapping_status": "B",
+    "coverage": "unknown",
+    "mapping_verified": 0,
+    "has_data_defect": false,
+    "has_revision": false,
+    "defect_reason": "数据缺陷",
+    "extra_reasons": [
+     "债券口径需官方发布证据"
+    ]
+   },
+   "quality": {
+    "grade": "Q4",
+    "reasons": [
+     "来源L3非官方直连",
+     "无独立交叉验证",
+     "coverage unknown",
+     "mapping_verified=0",
+     "债券口径需官方发布证据"
+    ]
+   },
+   "brief_expect": {
+    "rows": 3376,
+    "max_abs_pct": 0.1,
+    "recompute_n": 3374,
+    "recompute_mm": 0,
+    "lead_gap_days": 3287
+   }
+  }
+ ],
+ "files_new": [],
+ "files_new_note": "本轮不新增原始数据文件，复用既有归档；files_new为空数组",
+ "brief_crosscheck": {
+  "match": true,
+  "diffs": []
+ },
+ "sealed": {
+  "ref_3820": {
+   "file": "phase3B8_2_0_evidence_manifest.json",
+   "bytes": 23936,
+   "sha256": "538968a551d9f52495c813bda55c82ba5b1e0361348330fc741536590770ff3f"
+  },
+  "ref_3821": {
+   "file": "phase3B8_2_1_evidence_manifest.json",
+   "bytes": 31942,
+   "sha256": "d38d9b380adb6ec7ab6f42121337ec752ca5e28b3d69878b89e498433f76a295"
+  }
+ },
+ "protection": {
+  "gates_all_false": true,
+  "no_db_write": true,
+  "no_backtest": true,
+  "no_formal_ranking": true,
+  "db_sha_expected": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "db_sha_actual": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "db_sha_match": true,
+  "db_access": "read_only_verify"
+ },
+ "refetch_summary": {
+  "dmin": "20040101",
+  "dmax": "20261209",
+  "new_trading_days_after_20261127": 8,
+  "row_delta_per_candidate": 9
+ },
+ "revision_summary": {
+  "overlap_close_diff_rows": 0,
+  "overlap_change_diff_rows": 0,
+  "overlap_changePct_diff_rows": 0,
+  "deleted_dates": 0
+ },
+ "second_source": {
+  "available": false,
+  "conclusion": "unavailable",
+  "note": "CSI官网index-basic-info只给元信息；perf接口缺参400且同源不算独立；新浪zhb_H00300空串、腾讯zhbH00300无匹配；新浪sh000300为价格指数口径不同不得比较"
+ },
+ "independent_source_available": false
+}

@@ -1,0 +1,87 @@
+phase3B8_2_2_1 verification log
+input_head=1d9ef50dd4da840424a4e9a905b6fd5ceb7ca950
+db_sha_readonly=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+gates_readonly=ready_for_backtest=False ready_for_formal_ranking=False benchmark_fully_reproducible=False
+
+===== gen_3822 rc=0 =====
+$ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_2_1/gen_3822.py
+manifest=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_1\phase3B8_2_2_1_evidence_manifest.json
+report=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_1\phase3B8_2_2_1_master_audit.md
+csv=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_1\phase3B8_2_2_1_quality_matrix.csv
+source_csv=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_1\phase3B8_2_2_1_source_comparison.csv
+revision_csv=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_1\phase3B8_2_2_1_revision_comparison.csv
+counts={"A": 0, "B": 11, "C": 1, "D": 0, "E": 0, "Q1": 0, "Q2": 7, "Q3": 3, "Q4": 2, "Q5": 0}
+crosscheck_match=True
+
+===== verify_3822_checks_only rc=0 =====
+$ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_2_1/verify_3822.py --checks-only
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+OK   C13
+OK   C14
+OK   C15
+OK   C16
+OK   C17
+OK   C18
+PASS-N=18 FAIL-N=0
+
+===== verify_3822_full rc=0 =====
+$ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_2_1/verify_3822.py
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+OK   C13
+OK   C14
+OK   C15
+OK   C16
+OK   C17
+OK   C18
+PASS-N=18 FAIL-N=0
+[F1] inject=source L3->L1
+[F1] expected=C03 actual=C03 rc=1 extra_n=0 verdict=OK
+[F1] changed=H00016 L3->L1
+[F2] inject=forge publication date
+[F2] expected=C06 actual=C06 rc=1 extra_n=0 verdict=OK
+[F2] forged=H00300 publication date
+[F3] inject=tamper hist close point
+[F3] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
+[F3] changed=H00905 close rows+1
+[F4] inject=inject dup date row
+[F4] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
+[F4] injected=dup date into H00300 manifest only
+[F5] inject=inject negative close
+[F5] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
+[F5] injected=negative close into H00906 manifest only
+[F6] inject=tamper change field
+[F6] expected=C05 actual=C05 rc=1 extra_n=0 verdict=OK
+[F6] changed=H00016 change basis field
+[F7] inject=forge second source record
+[F7] expected=C14,C17 actual=C14,C17 rc=1 extra_n=0 verdict=OK
+[F7] forged=second source record now claims available
+[F8] inject=clear H20184 anomaly so grade rises
+[F8] expected=C07,C08,C09 actual=C07,C08,C09 rc=1 extra_n=0 verdict=OK
+[F8] cleared=H20184 anomaly markers so grade rises to Q2; counts left stale
+NEG-PASS=8 NEG-FAIL=0
+BASELINE-RERUN PASS-N=18 FAIL-N=0
+FINAL: PASS
+
+FINAL: PASS

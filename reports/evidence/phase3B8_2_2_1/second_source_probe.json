@@ -1,0 +1,57 @@
+{
+  "probes": [
+    {
+      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00300",
+      "note": "official basic info page for H00300",
+      "request_time": "2026-12-10T16:42:13",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 779,
+      "snippet": "{\"code\":\"200\",\"msg\":\"Success\",\"data\":{\"indexFullNameCn\":\"沪深300全收益指数\",\"indexShortNameCn\":\"300收益\",\"indexFullNameEn\":\"CSI 300 Total Return Index\",\"indexShortNameEn\":\"CSI 300 TRI\",\"indexCode\":\"H00300\",\"ric\":\".CSIH00300\",\"bloombergid\":\"CSIR0300\",\"basicDate\":\"2004-12-31\",\"basicIndex\":1000.000,\"publishDate\":\"2005-04-08\",\"publishChannelCn\":\"指数通\",\"publishChannelEn\":\"指数通\",\"consNumber\":null,\"adjFreqCn\":\"每半年\",\"adjFreqEn\":\"Semiannually\",\"currencyCn\":\"人民币\",\"currencyEn\":\"CNY\",\"indexType\":\"stock\",\"indexCnDesc\":\"\",\"indexEnDesc\":\"\",\"weightingType\":null,\"weightingTypeEn\":null,\"ifWeightCapped\":null,\"ifWeightCappedEn\":null,\"indexCompliance\":\"IOSCO\",\"ifProtect\":false,\"protectStartDate\":null,\"protectEndDate\":null,\"protectCnDesc\":null},\"success\":true}",
+      "ok": true
+    },
+    {
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?{'indexCode': 'H00300'}",
+      "note": "candidate daily perf endpoint (params indexCode=H00300)",
+      "request_time": "2026-12-10T16:42:14",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 67,
+      "snippet": "{\"code\":\"400\",\"msg\":\"Parameter Errors\",\"data\":null,\"success\":false}",
+      "ok": true
+    },
+    {
+      "url": "https://hq.sinajs.cn/list=zhb_H00300",
+      "note": "sina current quote attempt H00300",
+      "request_time": "2026-12-10T16:42:14",
+      "status": 200,
+      "content_type": "application/javascript; charset=GB18030",
+      "bytes": 26,
+      "snippet": "var hq_str_zhb_H00300=\"\";\n",
+      "ok": true
+    },
+    {
+      "url": "https://qt.gtimg.cn/q=zhbH00300",
+      "note": "tencent current quote attempt H00300",
+      "request_time": "2026-12-10T16:42:14",
+      "status": 200,
+      "content_type": "text/html; charset=GBK",
+      "bytes": 21,
+      "snippet": "v_pv_none_match=\"1\";\n",
+      "ok": true
+    },
+    {
+      "url": "https://hq.sinajs.cn/list=sh000300",
+      "note": "sina price-index 000300 current quote (contrast only; price vs TR cannot compare)",
+      "request_time": "2026-12-10T16:43:00",
+      "status": 200,
+      "content_type": "application/javascript; charset=GB18030",
+      "bytes": 200,
+      "snippet": "var hq_str_sh000300=...300,4009.06,...2026-12-10... (current quote only, no daily history; price index, not TR)",
+      "ok": true
+    }
+  ],
+  "page_clues": [],
+  "conclusion": "无可用的独立日线第二来源。(1) 中证官网 index-basic-info/H00300 可达,但仅返回指数元信息,非日线历史;候选 perf/index-perf 仅带 indexCode 返回400 Parameter Errors,需未知参数,限时内未继续深挖,且即便打通仍属同一数据源(csindex),不能冒充独立来源。(2) 新浪 zhb_H00300 返回空串、腾讯 zhbH00300 返回pv_none_match,均无H00300行情;新浪 sh000300 有返回但属价格指数(与H00300等TR指数口径不同,不得直接比较收盘),且为当前快照、无日线历史,不能作为独立日线来源。结论:维持单一来源归档+修订比对。",
+  "independent_source_available": false
+}
