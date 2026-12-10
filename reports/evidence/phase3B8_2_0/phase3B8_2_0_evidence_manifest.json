@@ -1,0 +1,667 @@
+{
+ "phase": "3B-8.2.0",
+ "generated_at": "2026-12-10T14:30:32",
+ "input_head": "19d74a20818f9c2737d256f2e7a8ec2a88f72c78",
+ "candidates_total": 12,
+ "counts": {
+  "A": 0,
+  "B": 11,
+  "C": 1,
+  "D": 0,
+  "E": 0
+ },
+ "records": [
+  {
+   "tr_code": "399997CNY02",
+   "price_index_code": "399997",
+   "official_tr_name": "Baijiu_Net_Return",
+   "official_price_name": "Baijiu_Price",
+   "return_basis": "net_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 4349,
+    "coverage_status": "verified",
+    "continuity_status": "verified_against_proxy_calendar"
+   },
+   "assessment": {
+    "status": "C",
+    "status_basis": "price_factsheet_plus_basic_json",
+    "why_not_higher": "CNY02 has no standalone factsheet PDF, stays at C"
+   },
+   "official_evidence": {
+    "tr_factsheets": [],
+    "price_docs": [
+     "399997factsheet.pdf"
+    ]
+   },
+   "can_support": "Price factsheet lists net-return code column 399997CNY02, basic JSON confirms identity",
+   "cannot_support": "No TR-side factsheet PDF, cannot reach B"
+  },
+  {
+   "tr_code": "H00012",
+   "price_index_code": "000012",
+   "official_tr_name": "Treasury_Net_Price_TR",
+   "official_price_name": "Treasury_Price",
+   "return_basis": "bond_clean_price",
+   "original_registration": {
+    "mapping_verified": 0,
+    "base_date_match": 0,
+    "row_count": 3376,
+    "coverage_status": "unknown",
+    "continuity_status": "unknown"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim mapping sentence in one official doc, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00012factsheet.pdf"
+    ],
+    "price_docs": [
+     "000012factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code plus type, price factsheet derivative list shows H00012",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  },
+  {
+   "tr_code": "H00016",
+   "price_index_code": "000016",
+   "official_tr_name": "SSE50_TR",
+   "official_price_name": "SSE50_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5563,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim mapping sentence in one official doc, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00016factsheet.pdf"
+    ],
+    "price_docs": [
+     "000016factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code plus type, price derivative list shows H00016, base date and point match",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  },
+  {
+   "tr_code": "H00300",
+   "price_index_code": "000300",
+   "official_tr_name": "HS300_TR",
+   "official_price_name": "HS300_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet_plus_methodology",
+    "why_not_higher": "Methodology sentence at name level without H code, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00300factsheet.pdf"
+    ],
+    "price_docs": [
+     "000300factsheet.pdf",
+     "000300_Index_Methodology_cn.pdf"
+    ]
+   },
+   "can_support": "TR factsheet confirms name and code, price derivative list shows H00300, methodology has auxiliary derivation sentence",
+   "cannot_support": "Auxiliary sentence does not write the H code"
+  },
+  {
+   "tr_code": "H00905",
+   "price_index_code": "000905",
+   "official_tr_name": "Smallcap500_TR",
+   "official_price_name": "Smallcap500_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim sentence, stays at B not A, bond naming pollution excluded"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00905factsheet.pdf"
+    ],
+    "price_docs": [
+     "000905factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet confirms Smallcap500 TR H00905, price derivative list shows same code",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  },
+  {
+   "tr_code": "H00906",
+   "price_index_code": "000906",
+   "official_tr_name": "CSI800_TR",
+   "official_price_name": "CSI800_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim mapping sentence in one official doc, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00906factsheet.pdf"
+    ],
+    "price_docs": [
+     "000906factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code plus type, price derivative list shows H00906",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  },
+  {
+   "tr_code": "H00922",
+   "price_index_code": "000922",
+   "official_tr_name": "Dividend_TR",
+   "official_price_name": "Dividend_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim mapping sentence in one official doc, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00922factsheet.pdf"
+    ],
+    "price_docs": [
+     "000922factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code plus type, price derivative list shows H00922, base date and point match",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  },
+  {
+   "tr_code": "H00942",
+   "price_index_code": "000942",
+   "official_tr_name": "Inland_Consumption_TR",
+   "official_price_name": "Inland_Consumption_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim mapping sentence in one official doc, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00942factsheet.pdf"
+    ],
+    "price_docs": [
+     "000942factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code plus type, price derivative list shows H00942, base date and point match",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  },
+  {
+   "tr_code": "H20184",
+   "price_index_code": "H30184",
+   "official_tr_name": "Semiconductor_TR",
+   "official_price_name": "Semiconductor_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5320,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "TR has no standalone compilation plan, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H20184factsheet.pdf"
+    ],
+    "price_docs": [
+     "H30184factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code, price H30184 derivative list shows H20184, 87 samples cross-check",
+   "cannot_support": "No standalone TR compilation plan"
+  },
+  {
+   "tr_code": "H20539",
+   "price_index_code": "399997",
+   "official_tr_name": "Baijiu_TR",
+   "official_price_name": "Baijiu_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 4350,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "TR has no standalone plan and price plan has no TR word, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H20539factsheet.pdf"
+    ],
+    "price_docs": [
+     "399997factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code, price 399997 derivative list shows H20539",
+   "cannot_support": "No standalone TR compilation plan"
+  },
+  {
+   "tr_code": "H20930",
+   "price_index_code": "930930",
+   "official_tr_name": "HK_Connect_Composite_TR",
+   "official_price_name": "HK_Connect_Composite_Price",
+   "return_basis": "gross_total_return",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 3003,
+    "coverage_status": "verified",
+    "continuity_status": "unknown"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "TR has no standalone plan and price plan not obtained, stays at B not A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H20930factsheet.pdf"
+    ],
+    "price_docs": [
+     "930930factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet gives name plus code, price 930930 derivative list shows H20930, 663 samples cross-check",
+   "cannot_support": "No standalone TR compilation plan"
+  },
+  {
+   "tr_code": "N00012",
+   "price_index_code": "000012",
+   "official_tr_name": "Treasury_Interest_Reinvest_TR",
+   "official_price_name": "Treasury_Price",
+   "return_basis": "bond_interest_reinvestment",
+   "original_registration": {
+    "mapping_verified": 0,
+    "base_date_match": 0,
+    "row_count": 3376,
+    "coverage_status": "unknown",
+    "continuity_status": "unknown"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "No verbatim sentence, stays at B not A, must not merge with H00012"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "N00012factsheet.pdf"
+    ],
+    "price_docs": [
+     "000012factsheet.pdf"
+    ]
+   },
+   "can_support": "TR factsheet confirms interest-reinvestment name and code, price derivative list shows N00012",
+   "cannot_support": "Compilation plan verbatim mapping sentence not obtained"
+  }
+ ],
+ "files": [
+  {
+   "file": "000012factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000012factsheet.pdf",
+   "bytes": 422037,
+   "sha256": "bb5418d98b8f6e9219cf51417b6890e3ca64a222b96db16d106de62ee1d1edda",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000012factsheet.pdf"
+  },
+  {
+   "file": "000016factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000016factsheet.pdf",
+   "bytes": 448733,
+   "sha256": "c7196daa6a4a06ef706da7c0ca746bc7c52e9962c9b094129450bd63f2d4b051",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000016factsheet.pdf"
+  },
+  {
+   "file": "000300_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000300_Index_Methodology_cn.pdf",
+   "bytes": 1184619,
+   "sha256": "de6491e03e5d57ecf1aca104b1412543643a59e387a5343c9bd21ecbbdeba5b6",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300_Index_Methodology_cn.pdf"
+  },
+  {
+   "file": "000300factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000300factsheet.pdf",
+   "bytes": 454679,
+   "sha256": "18bd56ec3c61893409fb8e0d59bf5c5282e649b51244e6a0e59a00a3b9608e9e",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf"
+  },
+  {
+   "file": "000905factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000905factsheet.pdf",
+   "bytes": 444063,
+   "sha256": "9bf183dbc24c921be6c42a15bcdeec09bb689f43e458bb825da91d426b9e527f",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000905factsheet.pdf"
+  },
+  {
+   "file": "000906factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000906factsheet.pdf",
+   "bytes": 449671,
+   "sha256": "0ae1b1a7d76bc0a04d679c64cf70a5866bb6c301bee5dc234ad1aab3b12c7426",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000906factsheet.pdf"
+  },
+  {
+   "file": "000922factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000922factsheet.pdf",
+   "bytes": 451835,
+   "sha256": "abb223a49be629a309a82efe0c3f0bfa783ac9cbaa77e5edf44cb2c89f3f7116",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000922factsheet.pdf"
+  },
+  {
+   "file": "000942factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/000942factsheet.pdf",
+   "bytes": 441019,
+   "sha256": "97a2c87da1557e9bb2b6734352e2016e69e1d1540f5a23694302704cadcea8ce",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000942factsheet.pdf"
+  },
+  {
+   "file": "399997factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/399997factsheet.pdf",
+   "bytes": 432869,
+   "sha256": "3329d2ffc35b755971e1c78faeefdc91ee01bac3ba55ab512e237f1f4c258aa2",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/399997factsheet.pdf"
+  },
+  {
+   "file": "930930factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/930930factsheet.pdf",
+   "bytes": 446165,
+   "sha256": "6ab8d1c52b20a8b30e2a3d1d8568e08696c9639ef6fc3ae4ae7c657fbbdab158",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/930930factsheet.pdf"
+  },
+  {
+   "file": "H00012factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00012factsheet.pdf",
+   "bytes": 274466,
+   "sha256": "a91974080a21fc1ae2738898d404f4b2396eeee70a0555c948bb60dfdd251129",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00012factsheet.pdf"
+  },
+  {
+   "file": "H00016factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00016factsheet.pdf",
+   "bytes": 299822,
+   "sha256": "d09b8a2d763aef4c77b7e38f4e702abbe5569335b901de07a43ac87c2b6b8851",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00016factsheet.pdf"
+  },
+  {
+   "file": "H00300factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00300factsheet.pdf",
+   "bytes": 306781,
+   "sha256": "62fd146d60bb56b1915e56b70ed68c10b22a623b11a591fae2f50771210d62aa",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00300factsheet.pdf"
+  },
+  {
+   "file": "H00905factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00905factsheet.pdf",
+   "bytes": 311629,
+   "sha256": "8b70d51ff9ed44d878c20928cb26d495211af40f3a1603650217163a4c1d01dd",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00905factsheet.pdf"
+  },
+  {
+   "file": "H00906factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00906factsheet.pdf",
+   "bytes": 303733,
+   "sha256": "a21613ad967ec365a17e56696ae09a75b47a5d59b950fffb3b60b507b0b2ffc5",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00906factsheet.pdf"
+  },
+  {
+   "file": "H00922factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00922factsheet.pdf",
+   "bytes": 311649,
+   "sha256": "9870daeae4d00e95d8c555eba258f8d9a699523a7cd7f2c151a2dd3cb5146fbb",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00922factsheet.pdf"
+  },
+  {
+   "file": "H00942factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H00942factsheet.pdf",
+   "bytes": 296903,
+   "sha256": "a6f739d4e8fd0e8a9fa9d8178049e34d99cb55bc9c63d1ebae55bc550cee3c8a",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00942factsheet.pdf"
+  },
+  {
+   "file": "H20184factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H20184factsheet.pdf",
+   "bytes": 292442,
+   "sha256": "2b867bb86dfbaf44562c317982c846de9601c3b96e3b4c3c087d29e06197b6f9",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H20184factsheet.pdf"
+  },
+  {
+   "file": "H20539factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H20539factsheet.pdf",
+   "bytes": 293432,
+   "sha256": "78eea87dee04b6aacb22312c29bf932fa5db408e86e971277b8c3c57df172a58",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H20539factsheet.pdf"
+  },
+  {
+   "file": "H20930factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H20930factsheet.pdf",
+   "bytes": 304237,
+   "sha256": "130b209eed0455a254b99392c51ecd73a509990543161fc5b21cdeb5e0a5fe16",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H20930factsheet.pdf"
+  },
+  {
+   "file": "H30184factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/H30184factsheet.pdf",
+   "bytes": 434363,
+   "sha256": "7c1d4cf1a23d713ca6aa949068162403a8ef509fe75e3fadc516310310057432",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184factsheet.pdf"
+  },
+  {
+   "file": "N00012factsheet.pdf",
+   "path": "reports/evidence/phase3B8_2_0/raw_official/N00012factsheet.pdf",
+   "bytes": 275909,
+   "sha256": "45249c51418fdc66f192be69ace68ee6b8335beb881870fe3859ad99426f408c",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/N00012factsheet.pdf"
+  }
+ ],
+ "files_count": 22,
+ "basic_json_reference_dir": "reports/evidence/phase3B6_2_3_1_0",
+ "basic_json_reverified_date": "2026-12-10",
+ "basic_json_sha_match": true,
+ "basic_json_files": [
+  {
+   "file": "basic_000012.json",
+   "bytes": 1055,
+   "sha256": "4390b7dc8015f4ed85dfeeafde53b7a7b4565ce95064deb5028216343f0fe39b"
+  },
+  {
+   "file": "basic_000016.json",
+   "bytes": 1181,
+   "sha256": "44bd88a3dc069ab09206ceca301a362db8ab2dab3529d2cd498369081e22b88b"
+  },
+  {
+   "file": "basic_000300.json",
+   "bytes": 1088,
+   "sha256": "89cbd0812e258757ccca68285181d280b22881f1e95e4fb524ddea64bd159fb6"
+  },
+  {
+   "file": "basic_000905.json",
+   "bytes": 990,
+   "sha256": "29bbc5ab7081e7c50efbac91062224810b908ead05448316b96e6441c77a2efb"
+  },
+  {
+   "file": "basic_000906.json",
+   "bytes": 975,
+   "sha256": "1e49eff6bdccda98fa090db0b8987178bd4e799dfbcc842e2f695289ebb9ffd5"
+  },
+  {
+   "file": "basic_000922.json",
+   "bytes": 1180,
+   "sha256": "437049bcdc8f4317a6566e79d6b9806939612977c5e9fbd30030cb0673fa7090"
+  },
+  {
+   "file": "basic_000942.json",
+   "bytes": 1223,
+   "sha256": "da5688dc762f816518e59fac067a6a99ec997864e9c96f40e6b30d9f1ed14c25"
+  },
+  {
+   "file": "basic_399997.json",
+   "bytes": 1062,
+   "sha256": "4107d6e3ed60008fe515b4b96324d506827b08729b3a0037cbffa2f0a37bbb5a"
+  },
+  {
+   "file": "basic_399997CNY02.json",
+   "bytes": 812,
+   "sha256": "900d51e827626ec68aef7ff06b839c6f57eb5982e0049b5c527adf03092a1b5a"
+  },
+  {
+   "file": "basic_930930.json",
+   "bytes": 1233,
+   "sha256": "03b676d21f126b75faaaad284435cf771325b888d132e612914801ab20fdb749"
+  },
+  {
+   "file": "basic_H00012.json",
+   "bytes": 824,
+   "sha256": "7db12d476e572bf6e89219f31fe8b79d4aded423f1cbe4c7940f782fa74f769a"
+  },
+  {
+   "file": "basic_H00016.json",
+   "bytes": 793,
+   "sha256": "e2052cd2fab60c0f5362b47b273aea0bed566bcb6dde5c8b6f298f2d73572914"
+  },
+  {
+   "file": "basic_H00300.json",
+   "bytes": 779,
+   "sha256": "4a2c782da6c6465f7896c164e384135669c4a98c1f80ad0e8b4e11d4878099b7"
+  },
+  {
+   "file": "basic_H00905.json",
+   "bytes": 812,
+   "sha256": "b1ac3733e668f0bb3c88f70f79ba66f0862703ce0fcad0438451220295a27395"
+  },
+  {
+   "file": "basic_H00906.json",
+   "bytes": 797,
+   "sha256": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d"
+  },
+  {
+   "file": "basic_H00922.json",
+   "bytes": 804,
+   "sha256": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e"
+  },
+  {
+   "file": "basic_H00942.json",
+   "bytes": 837,
+   "sha256": "7498475b391917e6eb53377958a716f89b3f2380138a8213fdb7ae112fde3f47"
+  },
+  {
+   "file": "basic_H20184.json",
+   "bytes": 891,
+   "sha256": "dc3f32265597505e22374f63e2ca889958e70efde052ea7f7bfdff1d5a1331cc"
+  },
+  {
+   "file": "basic_H20539.json",
+   "bytes": 810,
+   "sha256": "18907a63f4b6ab209e517727a19948b14649e1c378c309d77a1e214a6d985bb5"
+  },
+  {
+   "file": "basic_H20930.json",
+   "bytes": 836,
+   "sha256": "faffba0d41b7dbb450edd6f72137e63950a907136739b3e76c138744517a28a0"
+  },
+  {
+   "file": "basic_H30184.json",
+   "bytes": 1460,
+   "sha256": "69c1bc656ff884f0187ed261b085eef794cd2d3285f4700adb0e5d7f9a8e0f9b"
+  },
+  {
+   "file": "basic_N00012.json",
+   "bytes": 850,
+   "sha256": "12625ae7ce88ceba8dc5cdb6d5308083d25ecbc19313a553e4d4b2fc601a325d"
+  }
+ ],
+ "protection": {
+  "gates_all_false": true,
+  "no_db_write": true,
+  "no_backtest": true,
+  "no_formal_ranking": true,
+  "db_path": "data/fund_agent.db",
+  "db_sha_expected": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "db_sha_actual": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "db_sha_match": true,
+  "db_access": "read_only_verify"
+ }
+}

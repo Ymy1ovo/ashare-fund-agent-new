@@ -1,0 +1,77 @@
+=== phase3B8_2_0 verification log ===
+local time: 2026-12-10T14:30:32.187316
+
+================================================================
+>> gen manifest and report
+cmd: D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_0/gen_3820.py
+exit: 0
+================================================================
+files_count=22 counts={"A": 0, "B": 11, "C": 1, "D": 0, "E": 0} db_match=True
+
+================================================================
+>> verify checks-only
+cmd: D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_0/verify_3820.py --checks-only
+exit: 0
+================================================================
+=== 3820 content checks ===
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+PASS-N=12 FAIL-N=0
+
+================================================================
+>> verify full with negative tests
+cmd: D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_0/verify_3820.py
+exit: 0
+================================================================
+=== 3820 content checks ===
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+PASS-N=12 FAIL-N=0
+
+=== 3820 negative tests ===
+[baseline] exit=0 fails=0
+[T1] inject=B->A H00016, why stripped
+[T1] expected=C05,C09 actual=C05,C09 rc=1 extra_n=0 verdict=OK
+[T1] changed=H00016 B->A, why stripped, no direct_mapping_quote added
+[T3] inject=delete H00922 record
+[T3] expected=C01,C09 actual=C01,C09 rc=1 extra_n=0 verdict=OK
+[T3] deleted=H00922, remaining_n=11
+[T4] inject=evidence url to third-party domain
+[T4] expected=C04 actual=C04 rc=1 extra_n=0 verdict=OK
+[T4] url=000012factsheet.pdf -> https://www.cs.com.cn/static/000012factsheet.pdf
+[T5] inject=CNY02 C->A
+[T5] expected=C05,C09,C11 actual=C05,C09,C11 rc=1 extra_n=0 verdict=OK
+[T5] changed=399997CNY02 C->A, no direct_mapping_quote added
+[T6] inject=manifest sha zeroed for 000012factsheet
+[T6] expected=C02 actual=C02 rc=1 extra_n=0 verdict=OK
+[T6] sha=000012factsheet.pdf manifest-sha -> 64 zeros, real file untouched
+[T2] inject=H00016factsheet.pdf copy plus one flipped byte
+[T2] expected=C02 actual=C02 rc=1 extra_n=0 verdict=OK
+[T2] bytes=299822 sha_before=d09b8a2d763aef4c sha_after=7faa90d86f6751ee orig_intact=True
+[recover] tmp_cleaned=True baseline_after_rc=0 baseline_after_fails=0
+negative passed 6 of 6
+TOTAL: PASS
+
+================================================================
+TOTAL: PASS
+================================================================
