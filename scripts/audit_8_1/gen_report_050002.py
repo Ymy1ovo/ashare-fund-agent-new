@@ -91,6 +91,42 @@ for i, d in enumerate(M['documents'], 1):
         i, d['file'], d['doc_kind_cn'], d['total_paragraphs'],
         d['sha256_actual'], '一致' if d['sha256_match'] else '不一致'))
 A('')
+A('## 四之二、与 3B-8.0 既有证据登记册独立交叉核验')
+A('')
+A('> 交叉核验对象：`%s`' % M['cross_check_with_phase3B8_0_registry'][
+    'source_manifest'])
+A('> 该登记册 SHA256：`%s`'
+  % M['cross_check_with_phase3B8_0_registry']['source_manifest_sha256'])
+A('')
+A('| 项 | 既有登记册 | 当前 manifest | 结论 |')
+A('| --- | --- | --- | --- |')
+_X = M['cross_check_with_phase3B8_0_registry']
+A('| 050002 记录数 | %d | — | 恰好 1 条 |' % _X['old_registry_record_count'])
+A('| 文件数 | **%d** | **%d** | 恰好 6 份 |'
+  % (_X['old_registry_document_count'],
+     _X['current_manifest_document_count']))
+A('| 合同份数 | 1 | 1 | 一致 |')
+A('| 招募说明书份数 | 5 | 5 | 一致 |')
+A('| 证据等级 | `%s` | `L1` | 一致 |' % _X['old_registry_evidence_level'])
+A('| 文件名集合 | — | — | **完全一致**（缺失 %s / 新增 %s / 重复 %s） |'
+  % (_X['missing_files'], _X['extra_files'], _X['duplicate_files']))
+A('| 逐份全部匹配 | — | — | **%d / %d** |'
+  % (_X['files_fully_matched'], _X['old_registry_document_count']))
+A('')
+A('> **匹配规则**：%s' % _X['matching_rule'])
+A('> %s' % _X['note'])
+A('')
+A('| # | 文件 | 既有登记册 SHA256 | 当前实测 SHA256 | 声明=既有 | 实测=既有 | 字节 | L1 |')
+A('| ---: | --- | --- | --- | --- | --- | --- | --- |')
+for _i, _r in enumerate(_X['per_file'], 1):
+    A('| %d | `%s` | `%s` | `%s` | %s | %s | %s | %s |' % (
+        _i, _r['file'], (_r['old_registry_sha256'] or '')[:16],
+        (_r['current_file_actual_sha256'] or '')[:16],
+        '是' if _r['declared_matches_old'] else '**否**',
+        '是' if _r['actual_matches_old'] else '**否**',
+        '是' if _r['bytes_match'] else '**否**',
+        '是' if _r['is_L1'] else '**否**'))
+A('')
 A('## 五、四项 unknown（严格保留）')
 A('')
 A('| # | 字段 | 状态 | 原文情况 |')

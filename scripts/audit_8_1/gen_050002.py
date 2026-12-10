@@ -1,4 +1,5 @@
 """3B-8.1.2：生成 050002 合同基准证据包（manifest + 报告）。"""
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -10,7 +11,21 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'reports/evidence/phase3B6_2_3_4_2_0/raw'
 OUT = ROOT / 'reports/evidence/phase3B8_1'
 PHASE = '3B-8.1.2'
-HEAD = '4ea06ae5797e2e18848ee9ce5e9ab29abf4e6a35'
+def _git_head():
+    """执行 HEAD 取自真实 git，不硬编码，避免跨轮次漂移。"""
+    import subprocess
+    try:
+        r = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=str(ROOT),
+                           capture_output=True, text=True, encoding='utf-8')
+        h = (r.stdout or '').strip()
+        if len(h) == 40 and r.returncode == 0:
+            return h
+    except Exception:
+        pass
+    return 'UNKNOWN'
+
+
+HEAD = _git_head()
 
 FORMULA = '95%的沪深300指数加5%的银行同业存款利率'
 
@@ -152,7 +167,68 @@ rec = {
                      '定位单位为段落序号'),
     'protected_unknown': UNKNOWNS,
 }
-import json
+# ------------------------------------------- 与 3B-8.0 既有登记册独立交叉核验
+# 按文件名匹配（既有登记册内数组顺序与当前 manifest 不同，不得依赖顺序）
+REG80 = ROOT / 'reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json'
+_reg = json.loads(REG80.read_text(encoding='utf-8'))
+_r050 = [f for f in (_reg.get('official_fund_evidence') or {}).get(
+    'funds') or [] if f.get('fund_code') == '050002']
+_old = _r050[0] if _r050 else {}
+_oldmap = {d.get('file'): d for d in (_old.get('documents') or [])}
+_newmap = {d['file']: d for d in recs}
+_rows, _n_ok = [], 0
+for _n in sorted(_oldmap):
+    _o, _nw = _oldmap[_n], _newmap.get(_n)
+    _act = sha256(RAW / _n) if (RAW / _n).exists() else None
+    _row = {
+        'file': _n,
+        'old_registry_sha256': _o.get('sha256'),
+        'current_file_actual_sha256': _act,
+        'current_manifest_declared_sha256': (
+            _nw or {}).get('sha256_declared'),
+        'old_registry_bytes': _o.get('bytes'),
+        'current_bytes': (_nw or {}).get('bytes'),
+        'evidence_level': (_nw or {}).get('evidence_level'),
+        'declared_matches_old': (
+            (_nw or {}).get('sha256_declared') == _o.get('sha256')),
+        'actual_matches_old': _act == _o.get('sha256'),
+        'bytes_match': (_nw or {}).get('bytes') == _o.get('bytes'),
+        'is_L1': (_nw or {}).get('evidence_level') == 'L1',
+    }
+    _row['all_pass'] = all((_row['declared_matches_old'],
+                            _row['actual_matches_old'],
+                            _row['bytes_match'], _row['is_L1']))
+    if _row['all_pass']:
+        _n_ok += 1
+    _rows.append(_row)
+
+cross_8_0 = {
+    'source_manifest': 'reports/evidence/phase3B8_0/'
+                       'phase3B8_0_evidence_manifest.json',
+    'source_manifest_sha256': sha256(REG80),
+    'matching_rule': 'by_file_name（既有登记册数组顺序与当前 manifest 不同，'
+                     '按文件名一一匹配，不依赖顺序）',
+    'old_registry_record_count': len(_r050),
+    'old_registry_document_count': len(_oldmap),
+    'current_manifest_document_count': len(_newmap),
+    'old_registry_evidence_level': _old.get('evidence_level'),
+    'old_registry_version_count': _old.get('version_count'),
+    'one_contract': len([n for n in _oldmap if 'contract' in n]) == 1,
+    'five_prospectuses': len([n for n in _oldmap if 'prospectus' in n]) == 5,
+    'name_sets_identical': set(_oldmap) == set(_newmap),
+    'missing_files': sorted(set(_oldmap) - set(_newmap)),
+    'extra_files': sorted(set(_newmap) - set(_oldmap)),
+    'duplicate_files': sorted([n for n in _newmap
+                               if [d['file'] for d in recs].count(n) > 1]),
+    'per_file': _rows,
+    'files_fully_matched': _n_ok,
+    'all_files_matched': (_n_ok == len(_oldmap) == len(_newmap) != 0),
+    'declared_equals_actual_independently_checked': True,
+    'note': '不依赖新 manifest 内部的 sha256_declared == sha256_actual；'
+            '每份文件同时与 3B-8.0 既有登记册独立比对。',
+}
+rec['cross_check_with_phase3B8_0_registry'] = cross_8_0
+
 (OUT / 'phase3B8_1_050002_evidence_manifest.json').write_text(
     json.dumps(rec, ensure_ascii=False, indent=1) + '\n',
     encoding='utf-8', newline='\n')

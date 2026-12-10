@@ -1,5 +1,5 @@
 === 阶段3B-8.1.2 · 050002 证据包验证日志 ===
-生成本地时间: 2026-12-09T17:32:59.925798
+生成本地时间: 2026-12-10T08:57:24.420836
 
 ================================================================
 >> 重建 manifest  (scripts/audit_8_1/gen_050002.py)
@@ -73,7 +73,40 @@ OK   manifest 公式可在 s_03 定位
 OK   manifest 公式可在 s_04 定位
 OK   manifest 公式可在 s_05 定位
 OK   六份文件公式全一致
-=== 5. 结构化权重逐项 ===
+=== 5. 结构化基准版本字段完整保护 ===
+OK   versions 恰好 1 个版本  1
+OK   版本 formula 严格等于规范公式  95%的沪深300指数加5%的银行同业存款利率
+OK   公式不含「活期存款」
+OK   formula_canonical 与 versions[0].formula 一致  95%的沪深300指数加5%的银行同业存款利率 | 95%的沪深300指数加5%的银行同业存款利率
+OK   成分数恰好 2  2
+OK   成分0 名称 = 沪深300指数  沪深300指数
+OK   成分0 weight = 95%  95%
+OK   成分0 weight_ratio = 0.95  0.95
+OK   成分1 名称 = 银行同业存款利率  银行同业存款利率
+OK   成分1 weight = 5%  5%
+OK   成分1 weight_ratio = 0.05  0.05
+OK   effective_from 为 null  None
+OK   effective_from_status = unknown  unknown
+OK   effective_to 为 null  None
+OK   effective_to_status = unknown  unknown
+OK   unknown_fields 恰好 6 项  6
+OK   protected_unknown 恰好 6 项  6
+OK   unknown_fields 与预期清单逐项逐字一致  []
+OK   protected_unknown 与预期清单逐项逐字一致  []
+OK   unknown_fields[1] 逐字一致
+OK   protected_unknown[1] 逐字一致
+OK   unknown_fields[2] 逐字一致
+OK   protected_unknown[2] 逐字一致
+OK   unknown_fields[3] 逐字一致
+OK   protected_unknown[3] 逐字一致
+OK   unknown_fields[4] 逐字一致
+OK   protected_unknown[4] 逐字一致
+OK   unknown_fields[5] 逐字一致
+OK   protected_unknown[5] 逐字一致
+OK   unknown_fields[6] 逐字一致
+OK   protected_unknown[6] 逐字一致
+OK   版本公式可在合同原文定位
+=== 6. 结构化权重逐项 ===
 OK   股票成分 weight_ratio = 0.95  0.95
 OK   股票成分 weight 文本为 95%  95%
 OK   现金成分 weight_ratio = 0.05  0.05
@@ -82,7 +115,7 @@ OK   单项之和恰为 1.0  1.0
 OK   weight_sum = 1.0
 OK   股票 0.95 与合同原文 95% 一致
 OK   现金 0.05 与合同原文 5% 一致
-=== 6. 四项 unknown 保护 ===
+=== 7. 四项 unknown 保护 ===
 OK   指数代码 unknown
 OK   指数代码状态 unknown
 OK   指数收益口径 unknown
@@ -97,7 +130,79 @@ OK   基准表述为同业存款而非活期
 OK   报告声明活期存款属募集退款条款
 OK   报告未把同业存款写成活期
 OK   报告未擅自指定指数代码
-=== 7. manifest 与报告一致 ===
+=== 8. 与 3B-8.0 既有证据登记册独立交叉核验 ===
+OK   既有登记册中 050002 记录恰好 1 条  1
+OK   既有登记册 050002 文件数恰好 6  6
+OK   既有登记册 version_count = 1  1
+OK   既有登记册证据等级 L1  L1
+OK   既有登记册无重复文件名  []
+OK   既有登记册含 1 份合同
+OK   既有登记册含 5 份招募说明书  5
+OK   既有登记册 all_sha_match 为真
+OK   当前 manifest 无重复文件名  []
+OK   当前 manifest 含 1 份合同
+OK   当前 manifest 含 5 份招募说明书
+OK   无遗漏文件（既有登记册 → 当前）  []
+OK   无新增文件（当前 → 既有登记册）  []
+OK   文件名一一对应（按名匹配，不依赖顺序）
+OK   [名匹配] 050002_current_contract_01.docx 在册
+OK   [声明SHA] 050002_current_contract_01.docx 与既有登记册一致
+OK   [等级] 050002_current_contract_01.docx 当前 manifest 为 L1
+OK   [字节] 050002_current_contract_01.docx 与既有登记册一致  97698 | 97698
+OK   [实测SHA] 050002_current_contract_01.docx 与既有登记册一致
+OK   [实测SHA] 050002_current_contract_01.docx 与当前声明一致
+OK   [名匹配] 050002_current_prospectus_01.docx 在册
+OK   [声明SHA] 050002_current_prospectus_01.docx 与既有登记册一致
+OK   [等级] 050002_current_prospectus_01.docx 当前 manifest 为 L1
+OK   [字节] 050002_current_prospectus_01.docx 与既有登记册一致  295560 | 295560
+OK   [实测SHA] 050002_current_prospectus_01.docx 与既有登记册一致
+OK   [实测SHA] 050002_current_prospectus_01.docx 与当前声明一致
+OK   [名匹配] 050002_current_prospectus_02.docx 在册
+OK   [声明SHA] 050002_current_prospectus_02.docx 与既有登记册一致
+OK   [等级] 050002_current_prospectus_02.docx 当前 manifest 为 L1
+OK   [字节] 050002_current_prospectus_02.docx 与既有登记册一致  216946 | 216946
+OK   [实测SHA] 050002_current_prospectus_02.docx 与既有登记册一致
+OK   [实测SHA] 050002_current_prospectus_02.docx 与当前声明一致
+OK   [名匹配] 050002_current_prospectus_03.docx 在册
+OK   [声明SHA] 050002_current_prospectus_03.docx 与既有登记册一致
+OK   [等级] 050002_current_prospectus_03.docx 当前 manifest 为 L1
+OK   [字节] 050002_current_prospectus_03.docx 与既有登记册一致  285295 | 285295
+OK   [实测SHA] 050002_current_prospectus_03.docx 与既有登记册一致
+OK   [实测SHA] 050002_current_prospectus_03.docx 与当前声明一致
+OK   [名匹配] 050002_current_prospectus_04.docx 在册
+OK   [声明SHA] 050002_current_prospectus_04.docx 与既有登记册一致
+OK   [等级] 050002_current_prospectus_04.docx 当前 manifest 为 L1
+OK   [字节] 050002_current_prospectus_04.docx 与既有登记册一致  216618 | 216618
+OK   [实测SHA] 050002_current_prospectus_04.docx 与既有登记册一致
+OK   [实测SHA] 050002_current_prospectus_04.docx 与当前声明一致
+OK   [名匹配] 050002_current_prospectus_05.docx 在册
+OK   [声明SHA] 050002_current_prospectus_05.docx 与既有登记册一致
+OK   [等级] 050002_current_prospectus_05.docx 当前 manifest 为 L1
+OK   [字节] 050002_current_prospectus_05.docx 与既有登记册一致  213243 | 213243
+OK   [实测SHA] 050002_current_prospectus_05.docx 与既有登记册一致
+OK   [实测SHA] 050002_current_prospectus_05.docx 与当前声明一致
+--- 交叉核验逐份明细（既有登记册 SHA vs 当前实测 SHA）---
+    既有登记册: reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json
+    登记册 SHA256: ea5d45d8901c87f50d3a07875ca9b4e2c44bd3a14342ef5acdbdbdb32db2798c
+    文件                                       既有登记册 SHA256                                                       当前文件实测 SHA256                                                     
+    050002_current_contract_01.docx          a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd   a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd  
+    050002_current_prospectus_01.docx        5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846   5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846  
+    050002_current_prospectus_02.docx        1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd   1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd  
+    050002_current_prospectus_03.docx        47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a   47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a  
+    050002_current_prospectus_04.docx        be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c   be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c  
+    050002_current_prospectus_05.docx        d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc   d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc  
+OK   manifest 含 3B-8.0 交叉核验块
+OK   交叉核验 source_manifest_sha256 与实测一致  ea5d45d8901c87f5
+OK   交叉核验 记录数 与重算一致  1
+OK   交叉核验 文件数 与重算一致
+OK   交叉核验 缺失/新增/重复 与重算一致
+OK   交叉核验 files_fully_matched 与重算一致  6
+OK   交叉核验 all_files_matched 为真
+OK   交叉核验 六份 per_file 条目全部 all_pass
+OK   交叉核验 逐份 actual_matches_old 全为真
+OK   交叉核验 逐份 declared_matches_old 全为真
+OK   交叉核验 明确不依赖内部声明=实测
+=== 9. manifest 与报告一致 ===
 OK   报告含 050002_current_contract_01.d
 OK   报告含 050002_current_prospectus_01
 OK   报告含 050002_current_prospectus_02
@@ -109,85 +214,111 @@ OK   报告说明 DOCX 无 PDF 页码
 OK   报告声明未重新下载
 OK   manifest 声明未下载
 OK   manifest 声明未写库
-=== 8. 数据库与门禁 ===
+=== 10. 数据库与门禁 ===
 OK   数据库 SHA256 未变  e204693866438518
 OK   integrity_check=ok
 OK   foreign_key_check 为空
 OK   三门禁全部 false
 
-=== 9. 负向测试 A：manifest 公式篡改 ===
+=== 11. 负向测试 A：公式篡改 ===
 [基线] exit=0
-[A] 95% 改为 90%               exit=1 失败1项
-     FAIL 股票成分 weight 文本为 95%  90%
-[A] 5% 改为 10%                exit=1 失败1项
-     FAIL 现金成分 weight 文本为 5%  10%
-[A] 公式改活期存款                  exit=1 失败1项
+[A] 95% 改为 90%                 exit=1 失败2项 命中=1 越界=0
+     FAIL manifest 公式 = 规范公式  90%的沪深300指数加5%的银行同业存款利率
+     FAIL 版本 formula 严格等于规范公式  90%的沪深300指数加5%的银行同业存款利率
+     恢复后基线 exit=0
+[A] 5% 改为 10%                  exit=1 失败2项 命中=1 越界=0
+     FAIL manifest 公式 = 规范公式  95%的沪深300指数加10%的银行同业存款利率
+     FAIL 版本 formula 严格等于规范公式  95%的沪深300指数加10%的银行同业存款利率
+     恢复后基线 exit=0
+[A] 银行同业存款利率改成活期存款             exit=1 失败3项 命中=1 越界=0
      FAIL manifest 公式 = 规范公式  95%的沪深300指数加5%的活期存款基准利率
+     FAIL 版本 formula 严格等于规范公式  95%的沪深300指数加5%的活期存款基准利率
+     FAIL 公式不含「活期存款」
+     恢复后基线 exit=0
 
-=== 10. 负向测试 B：结构化权重 95/5 -> 90/10 ===
-[B] 95/5 -> 90/10（sum 仍 1.0） exit=1 失败6项
-     FAIL 股票成分 weight_ratio = 0.95  0.9
-     FAIL 股票成分 weight 文本为 95%  90%
-     FAIL 现金成分 weight_ratio = 0.05  0.1
+=== 12. 负向测试 B：结构化权重 95/5 -> 90/10 ===
+[B] 95/5 -> 90/10（weight_sum 仍 1.0） exit=1 失败10项 命中=['成分0 weight = 95%  90%', '成分1 weight = 5%  10%'] 越界=0
+     FAIL 成分0 weight = 95%  90%
+     FAIL 成分0 weight_ratio = 0.95  0.9
+     FAIL 成分1 weight = 5%  10%
+     FAIL 成分1 weight_ratio = 0.05  0.1
+     恢复后基线 exit=0
 
-=== 11. 负向测试 C：unknown 篡改为 known ===
-[C] 指数代码 unknown -> 000300       exit=1 失败2项
+=== 13. 负向测试 C：unknown 篡改为 known ===
+[C] 指数代码 unknown -> 000300         exit=1 失败2项 命中=['指数代码 unknown']
      FAIL 指数代码 unknown
      FAIL 指数代码状态 unknown
-[C] 指数收益口径 unknown -> price      exit=1 失败1项
+     恢复后基线 exit=0
+[C] 指数收益口径 unknown -> price        exit=1 失败1项 命中=['指数收益口径 unknown']
      FAIL 指数收益口径 unknown
-[C] 同业存款定义 unknown -> known      exit=1 失败1项
+     恢复后基线 exit=0
+[C] 同业存款定义 unknown -> known        exit=1 失败1项 命中=['同业存款定义 unknown']
      FAIL 同业存款定义 unknown
-[C] 计息规则 unknown -> known        exit=1 失败1项
+     恢复后基线 exit=0
+[C] 计息规则 unknown -> known          exit=1 失败1项 命中=['同业存款计息规则 unknown']
      FAIL 同业存款计息规则 unknown
+     恢复后基线 exit=0
 
-=== 12. 负向测试 D：DOCX 原文真实篡改 ===
+=== 14. 负向测试 D：DOCX 原文真实篡改 ===
 [原始DOCX] 合同 SHA256: a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd
 [原始DOCX] 招募书01 SHA256: 5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846
-[D1] 副本路径: D:\ymy\jj-agent\b81_docx_88_zenik\050002_current_contract_01.docx
+[D1] 副本路径: D:\ymy\jj-agent\b81_docx_x6_a05c7\050002_current_contract_01.docx
 [D1] 副本修改前 SHA256: a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd
-[D1] 副本修改后 SHA256: f8df775afa4b03aa830a404680edd879df473e86ac85b18ed0a84e22b6dbdf4f
+[D1] 副本修改后 SHA256: bad7e2a7854642d0c57a38c7c3259dd8e47cd1186dbd56f2778187828de45cd3
 [D1] 命中替换数: 4
 [D1] 原件 586: 本基金的业绩比较基准是95%的沪深300指数加5%的银行同业存款利率。
 [D1] 副本 586: 本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。
-[D1] 副本仍可读: True
-[D1] 验证退出码: 1 | 失败5项
+[D1] 副本仍可读: True (段落数 926)
+[D1] 验证退出码: 1 | 失败6项
      FAIL 合同段落586 含完整公式  本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。
      FAIL 合同段落586 含 95%
      FAIL manifest 公式可在合同全文定位
      FAIL 六份文件公式全一致
-[D2] 副本路径: D:\ymy\jj-agent\b81_docx_ee0dchkp\050002_current_prospectus_01.docx
+     FAIL 版本公式可在合同原文定位
+[D1] 前置条件(替换>0|SHA变|可读|段落变化): True
+[D1] 命中原文公式断言=['合同段落586 含完整公式  本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。'] 越界=0 禁止项=0
+[D1] 恢复后基线 exit=0
+[D1] 原件SHA复核: True
+[D2] 副本路径: D:\ymy\jj-agent\b81_docx_jk19wma1\050002_current_prospectus_01.docx
 [D2] 副本修改前 SHA256: 5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846
-[D2] 副本修改后 SHA256: 8ba7b8ea4bdba267c4b9ae972eccc10e8c2dbf47ac9df22a7e7f1e9661e8bfb4
+[D2] 副本修改后 SHA256: d5c6a77269f900b4687ce720617a39611caa6f943656b1f20c7d96be3ab3fbc7
 [D2] 命中替换数: 3
 [D2] 原件 段落4795: 本基金的业绩比较基准为95%的沪深300指数加5%的银行同业存款利率。 
 [D2] 副本 段落4795: 本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。 
+[D2] 副本仍可读: True (段落数 6261)
 [D2] 验证退出码: 1 | 失败3项
      FAIL s_01 段落4795 含完整公式  本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。
      FAIL manifest 公式可在 s_01 定位
      FAIL 六份文件公式全一致
+[D2] 前置条件(替换>0|SHA变|可读|段落变化): True
+[D2] 命中原文公式断言=['s_01 段落4795 含完整公式  本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。'] 越界=0 禁止项=0
+[D2] 恢复后基线 exit=0
+[D2] 原件SHA复核: True
 [清理] 临时副本目录已删除: True
 OK   负向测试后合同原件 SHA256 未变  a3ebe6f6f0199156
 OK   负向测试后招募书原件 SHA256 未变  5556b276560207e3
 
-=== 13. 恢复后基线验证 ===
+=== 15. 恢复后基线验证 ===
 [恢复后] exit=0 | manifest 一致=True
 
 ================================================================
-OK   [A 公式] 注入「95% 改为 90%」被识别（1 项失败）
-OK   [A 公式] 注入「5% 改为 10%」被识别（1 项失败）
-OK   [A 公式] 注入「公式改活期存款」被识别（1 项失败）
-OK   [B 权重] 注入「95/5 -> 90/10（sum 仍 1.0）」被识别（6 项失败）
-OK   [C unknown] 注入「指数代码 unknown -> 000300」被识别（2 项失败）
-OK   [C unknown] 注入「指数收益口径 unknown -> price」被识别（1 项失败）
-OK   [C unknown] 注入「同业存款定义 unknown -> known」被识别（1 项失败）
-OK   [C unknown] 注入「计息规则 unknown -> known」被识别（1 项失败）
-OK   [D DOCX原文] 注入「合同 95%->90%（真实DOCX）」被识别（5 项失败）
-OK   [D DOCX原文] 注入「招募书 5%->10%（真实DOCX）」被识别（3 项失败）
+----------------------------------------------------------------
+负向测试判定（退出码/失败数/预期断言命中/无越界失败）
+OK   [A 公式] 95% 改为 90% | exit=1 失败2项 命中=['manifest 公式 = 规范公式  90%的沪深300指数加5%的银行同业存款利率'] 越界0 恢复基线exit=0
+OK   [A 公式] 5% 改为 10% | exit=1 失败2项 命中=['manifest 公式 = 规范公式  95%的沪深300指数加10%的银行同业存款利率'] 越界0 恢复基线exit=0
+OK   [A 公式] 银行同业存款利率改成活期存款 | exit=1 失败3项 命中=['manifest 公式 = 规范公式  95%的沪深300指数加5%的活期存款基准利率'] 越界0 恢复基线exit=0
+OK   [B 权重] 95/5 -> 90/10（sum 仍 1.0） | exit=1 失败10项 命中=['成分0 weight = 95%  90%', '成分1 weight = 5%  10%'] 越界0 恢复基线exit=0
+OK   [C unknown] 指数代码 unknown -> 000300 | exit=1 失败2项 命中=['指数代码 unknown'] 越界0 恢复基线exit=0
+OK   [C unknown] 指数收益口径 unknown -> price | exit=1 失败1项 命中=['指数收益口径 unknown'] 越界0 恢复基线exit=0
+OK   [C unknown] 同业存款定义 unknown -> known | exit=1 失败1项 命中=['同业存款定义 unknown'] 越界0 恢复基线exit=0
+OK   [C unknown] 计息规则 unknown -> known | exit=1 失败1项 命中=['同业存款计息规则 unknown'] 越界0 恢复基线exit=0
+OK   [D DOCX原文] 合同 95%->90%（真实DOCX） | exit=1 失败6项 命中=['合同段落586 含完整公式  本基金的业绩比较基准是90%的沪深300指数加5%的银行同业存款利率。'] 越界0 恢复基线exit=0
+OK   [D DOCX原文] 招募书 5%->10%（真实DOCX） | exit=1 失败3项 命中=['s_01 段落4795 含完整公式  本基金的业绩比较基准为95%的沪深300指数加10%的银行同业存款利率。'] 越界0 恢复基线exit=0
 OK   恢复后基线重新通过
+----------------------------------------------------------------
+内容验证：通过 181 项，失败 0 项
+负向测试总数: 10（A 3 + B 1 + C 4 + D 2，全部按预期断言判定）
 ================================================================
-通过 88 项，失败 0 项
-负向测试总数: 10（A 3 + B 1 + C 4 + D 2）
 总判定: PASS
 
 ================================================================

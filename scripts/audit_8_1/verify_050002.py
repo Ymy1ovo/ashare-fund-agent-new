@@ -1,4 +1,9 @@
-"""3B-8.1.2：050002 证据包验证（含四组负向测试）。
+"""3B-8.1.2（修复版）：050002 证据包验证。
+
+本轮新增三处验证缺口修复：
+  5  结构化基准版本字段完整保护（逐项、逐字）
+  8  与 3B-8.0 既有证据登记册独立交叉核验（按文件名匹配）
+  11-14 负向测试按"预期失败断言"判定，不只看退出码
 原则：公式、权重、unknown 必须从原始 DOCX 实际抽取后验证。
 """
 import json
@@ -24,6 +29,9 @@ def _arg(name, default):
 RAW = _arg('--raw', ROOT / 'reports/evidence/phase3B6_2_3_4_2_0/raw')
 RAWSRC = ROOT / 'reports/evidence/phase3B6_2_3_4_2_0/raw'
 IGNORE_SHA = '--ignore-docx-sha' in sys.argv
+# 负向注入的子验证跳过重复的数据库 pragma 检查（单次 integrity_check
+# 在本库上约 11 秒，注入 20+ 轮无意义重复）；基线仍完整检查。
+SKIP_DB = '--skip-db' in sys.argv
 
 OUT = ROOT / 'reports/evidence/phase3B8_1'
 MP = OUT / 'phase3B8_1_050002_evidence_manifest.json'
@@ -31,9 +39,18 @@ M = json.loads(MP.read_text(encoding='utf-8'))
 REP = (OUT / 'phase3B8_1_050002_contract_clause.md').read_text(
     encoding='utf-8')
 REP_PLAIN = REP.replace('**', '').replace('`', '')
+REG80 = ROOT / 'reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json'
 DB = ROOT / 'data/fund_agent.db'
 DB_SHA = 'e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b'
 FORMULA = '95%的沪深300指数加5%的银行同业存款利率'
+EXPECTED_UNKNOWN = [
+    '沪深300指数的具体代码（合同仅写名称，未写代码）',
+    '沪深300指数的收益口径（价格/全收益/净收益）',
+    '银行同业存款利率的具体定义（适用银行、期限、税前税后）',
+    '银行同业存款利率的计息规则（基数、天数、采样、付息、折算）',
+    '该版本业绩比较基准的实际生效日期',
+    '该版本业绩比较基准的结束日期',
+]
 
 bad, passed = [], []
 
@@ -95,7 +112,59 @@ for d in M['documents'][1:]:
 chk('六份文件公式全一致',
     all(FORMULA in full_text(RAW / d['file']) for d in M['documents']))
 
-print('=== 5. 结构化权重逐项 ===')
+print('=== 5. 结构化基准版本字段完整保护 ===')
+_V = M.get('versions') or []
+chk('versions 恰好 1 个版本', len(_V) == 1, str(len(_V)))
+_v0 = _V[0] if _V else {}
+chk('版本 formula 严格等于规范公式',
+    _v0.get('formula') == FORMULA, str(_v0.get('formula'))[:52])
+chk('公式不含「活期存款」', '活期存款' not in str(_v0.get('formula')))
+chk('formula_canonical 与 versions[0].formula 一致',
+    M.get('formula_canonical') == _v0.get('formula'),
+    '%s | %s' % (str(M.get('formula_canonical'))[:26],
+                 str(_v0.get('formula'))[:26]))
+_vc = _v0.get('components') or []
+chk('成分数恰好 2', len(_vc) == 2, str(len(_vc)))
+_st = _vc[0] if len(_vc) > 0 else {}
+_ca = _vc[1] if len(_vc) > 1 else {}
+chk('成分0 名称 = 沪深300指数', _st.get('name') == '沪深300指数',
+    str(_st.get('name')))
+chk('成分0 weight = 95%', _st.get('weight') == '95%', str(_st.get('weight')))
+chk('成分0 weight_ratio = 0.95',
+    abs(float(_st.get('weight_ratio', -1)) - 0.95) < 1e-9,
+    str(_st.get('weight_ratio')))
+chk('成分1 名称 = 银行同业存款利率',
+    _ca.get('name') == '银行同业存款利率', str(_ca.get('name')))
+chk('成分1 weight = 5%', _ca.get('weight') == '5%', str(_ca.get('weight')))
+chk('成分1 weight_ratio = 0.05',
+    abs(float(_ca.get('weight_ratio', -1)) - 0.05) < 1e-9,
+    str(_ca.get('weight_ratio')))
+chk('effective_from 为 null', _v0.get('effective_from') is None,
+    str(_v0.get('effective_from')))
+chk('effective_from_status = unknown',
+    _v0.get('effective_from_status') == 'unknown',
+    str(_v0.get('effective_from_status')))
+chk('effective_to 为 null', _v0.get('effective_to') is None,
+    str(_v0.get('effective_to')))
+chk('effective_to_status = unknown',
+    _v0.get('effective_to_status') == 'unknown',
+    str(_v0.get('effective_to_status')))
+_un = M.get('unknown_fields') or []
+_pu = M.get('protected_unknown') or []
+chk('unknown_fields 恰好 6 项', len(_un) == 6, str(len(_un)))
+chk('protected_unknown 恰好 6 项', len(_pu) == 6, str(len(_pu)))
+chk('unknown_fields 与预期清单逐项逐字一致', _un == EXPECTED_UNKNOWN,
+    str([x for x in EXPECTED_UNKNOWN if x not in _un]))
+chk('protected_unknown 与预期清单逐项逐字一致', _pu == EXPECTED_UNKNOWN,
+    str([x for x in EXPECTED_UNKNOWN if x not in _pu]))
+for _i, _exp in enumerate(EXPECTED_UNKNOWN, 1):
+    chk('unknown_fields[%d] 逐字一致' % _i,
+        (_un[_i - 1:_i] or [None])[0] == _exp)
+    chk('protected_unknown[%d] 逐字一致' % _i,
+        (_pu[_i - 1:_i] or [None])[0] == _exp)
+chk('版本公式可在合同原文定位', FORMULA in _full_c)
+
+print('=== 6. 结构化权重逐项 ===')
 _c = M['versions'][0]['components']
 chk('股票成分 weight_ratio = 0.95',
     abs(_c[0]['weight_ratio'] - 0.95) < 1e-9, str(_c[0]['weight_ratio']))
@@ -114,7 +183,7 @@ chk('股票 0.95 与合同原文 95% 一致',
 chk('现金 0.05 与合同原文 5% 一致',
     abs(_c[1]['weight_ratio'] - 0.05) < 1e-9 and '5%' in _586)
 
-print('=== 6. 四项 unknown 保护 ===')
+print('=== 7. 四项 unknown 保护 ===')
 chk('指数代码 unknown', _c[0]['index_code'] is None)
 chk('指数代码状态 unknown', _c[0]['index_code_status'] == 'unknown')
 chk('指数收益口径 unknown', _c[0]['return_type'] == 'unknown')
@@ -144,7 +213,112 @@ chk('报告未把同业存款写成活期',
 chk('报告未擅自指定指数代码',
     '合同指定 000300' not in REP_PLAIN or '不成立' in REP_PLAIN)
 
-print('=== 7. manifest 与报告一致 ===')
+print('=== 8. 与 3B-8.0 既有证据登记册独立交叉核验 ===')
+_reg = json.loads(REG80.read_text(encoding='utf-8'))
+_funds = (_reg.get('official_fund_evidence') or {}).get('funds') or []
+_r050 = [f for f in _funds if f.get('fund_code') == '050002']
+chk('既有登记册中 050002 记录恰好 1 条', len(_r050) == 1, str(len(_r050)))
+_old = _r050[0] if _r050 else {}
+_old_docs = _old.get('documents') or []
+chk('既有登记册 050002 文件数恰好 6', len(_old_docs) == 6,
+    str(len(_old_docs)))
+chk('既有登记册 version_count = 1', _old.get('version_count') == 1,
+    str(_old.get('version_count')))
+chk('既有登记册证据等级 L1', _old.get('evidence_level') == 'L1',
+    str(_old.get('evidence_level')))
+_old_by_name, _old_dup = {}, []
+for _d in _old_docs:
+    _n = _d.get('file')
+    if _n in _old_by_name:
+        _old_dup.append(_n)
+    _old_by_name[_n] = _d
+chk('既有登记册无重复文件名', not _old_dup, str(_old_dup))
+chk('既有登记册含 1 份合同',
+    len([n for n in _old_by_name if 'contract' in n]) == 1)
+chk('既有登记册含 5 份招募说明书',
+    len([n for n in _old_by_name if 'prospectus' in n]) == 5,
+    str(len([n for n in _old_by_name if 'prospectus' in n])))
+chk('既有登记册 all_sha_match 为真', _old.get('all_sha_match') is True)
+_new_by_name, _new_dup = {}, []
+for _d in M['documents']:
+    _n = _d['file']
+    if _n in _new_by_name:
+        _new_dup.append(_n)
+    _new_by_name[_n] = _d
+chk('当前 manifest 无重复文件名', not _new_dup, str(_new_dup))
+chk('当前 manifest 含 1 份合同',
+    len([n for n in _new_by_name if 'contract' in n]) == 1)
+chk('当前 manifest 含 5 份招募说明书',
+    len([n for n in _new_by_name if 'prospectus' in n]) == 5)
+_missing = sorted(set(_old_by_name) - set(_new_by_name))
+_extra = sorted(set(_new_by_name) - set(_old_by_name))
+chk('无遗漏文件（既有登记册 → 当前）', not _missing, str(_missing))
+chk('无新增文件（当前 → 既有登记册）', not _extra, str(_extra))
+chk('文件名一一对应（按名匹配，不依赖顺序）',
+    set(_new_by_name) == set(_old_by_name))
+for _n in sorted(_old_by_name):
+    _o = _old_by_name[_n]
+    _nw = _new_by_name.get(_n)
+    chk('[名匹配] %s 在册' % _n[:34], _nw is not None)
+    if _nw is None:
+        continue
+    chk('[声明SHA] %s 与既有登记册一致' % _n[:34],
+        _nw.get('sha256_declared') == _o.get('sha256'))
+    chk('[等级] %s 当前 manifest 为 L1' % _n[:34],
+        _nw.get('evidence_level') == 'L1')
+    chk('[字节] %s 与既有登记册一致' % _n[:34],
+        _nw.get('bytes') == _o.get('bytes'),
+        '%s | %s' % (_nw.get('bytes'), _o.get('bytes')))
+    if not IGNORE_SHA:
+        _fp = RAW / _n
+        _act = sha256(_fp) if _fp.exists() else None
+        chk('[实测SHA] %s 与既有登记册一致' % _n[:34],
+            _act == _o.get('sha256'))
+        chk('[实测SHA] %s 与当前声明一致' % _n[:34],
+            _act == _nw.get('sha256_declared'))
+
+print('--- 交叉核验逐份明细（既有登记册 SHA vs 当前实测 SHA）---')
+print('    既有登记册: %s' % str(REG80.relative_to(ROOT)).replace('\\', '/'))
+print('    登记册 SHA256: %s' % sha256(REG80))
+print('    %-40s %-66s %-66s' % ('文件', '既有登记册 SHA256',
+                                 '当前文件实测 SHA256'))
+for _n in sorted(_old_by_name):
+    _act = sha256(RAW / _n) if (RAW / _n).exists() else None
+    print('    %-40s %-66s %-66s' % (_n, _old_by_name[_n].get('sha256'), _act))
+
+# manifest 里登记的交叉核验块必须与本次独立重算一致（不得手写）
+_XM = M.get('cross_check_with_phase3B8_0_registry') or {}
+chk('manifest 含 3B-8.0 交叉核验块', bool(_XM))
+chk('交叉核验 source_manifest_sha256 与实测一致',
+    _XM.get('source_manifest_sha256') == sha256(REG80),
+    str(_XM.get('source_manifest_sha256'))[:16])
+chk('交叉核验 记录数 与重算一致',
+    _XM.get('old_registry_record_count') == len(_r050),
+    str(_XM.get('old_registry_record_count')))
+chk('交叉核验 文件数 与重算一致',
+    _XM.get('old_registry_document_count') == len(_old_docs)
+    and _XM.get('current_manifest_document_count') == len(M['documents']))
+chk('交叉核验 缺失/新增/重复 与重算一致',
+    _XM.get('missing_files') == _missing
+    and _XM.get('extra_files') == _extra
+    and _XM.get('duplicate_files') == sorted(_new_dup))
+chk('交叉核验 files_fully_matched 与重算一致',
+    _XM.get('files_fully_matched')
+    == len([r for r in (_XM.get('per_file') or []) if r.get('all_pass')]),
+    str(_XM.get('files_fully_matched')))
+chk('交叉核验 all_files_matched 为真',
+    _XM.get('all_files_matched') is True)
+chk('交叉核验 六份 per_file 条目全部 all_pass',
+    len(_XM.get('per_file') or []) == 6
+    and all(r.get('all_pass') for r in _XM['per_file']))
+chk('交叉核验 逐份 actual_matches_old 全为真',
+    all(r.get('actual_matches_old') for r in (_XM.get('per_file') or [])))
+chk('交叉核验 逐份 declared_matches_old 全为真',
+    all(r.get('declared_matches_old') for r in (_XM.get('per_file') or [])))
+chk('交叉核验 明确不依赖内部声明=实测',
+    _XM.get('declared_equals_actual_independently_checked') is True)
+
+print('=== 9. manifest 与报告一致 ===')
 for d in M['documents']:
     chk('报告含 %s' % d['file'][:28], d['file'] in REP_PLAIN)
 chk('报告含完整公式', FORMULA in REP_PLAIN)
@@ -153,15 +327,18 @@ chk('报告声明未重新下载', '是否重新下载文件' in REP_PLAIN)
 chk('manifest 声明未下载', M['no_download_performed'] is True)
 chk('manifest 声明未写库', M['no_db_write'] is True)
 
-print('=== 8. 数据库与门禁 ===')
+print('=== 10. 数据库与门禁 ===')
 _dbh = sha256(DB)
 chk('数据库 SHA256 未变', _dbh == DB_SHA, _dbh[:16])
-c = sqlite3.connect('file:%s?mode=ro' % DB.as_posix(), uri=True)
-chk('integrity_check=ok',
-    c.execute('pragma integrity_check').fetchone()[0] == 'ok')
-chk('foreign_key_check 为空',
-    len(c.execute('pragma foreign_key_check').fetchall()) == 0)
-c.close()
+if SKIP_DB:
+    print('SKIP 数据库 pragma（负向注入子验证，基线已完整检查）')
+else:
+    c = sqlite3.connect('file:%s?mode=ro' % DB.as_posix(), uri=True)
+    chk('integrity_check=ok',
+        c.execute('pragma integrity_check').fetchone()[0] == 'ok')
+    chk('foreign_key_check 为空',
+        len(c.execute('pragma foreign_key_check').fetchall()) == 0)
+    c.close()
 sys.path.insert(0, str(ROOT))
 from app.fund.benchmark_engine.service import overall_gate
 g = overall_gate()
@@ -175,46 +352,93 @@ if '--checks-only' in sys.argv:
     sys.exit(1 if bad else 0)
 
 
-def run_verify(extra=None):
+def run_verify(extra=None, skip_db=False):
     cmd = [str(ROOT / '.venv/Scripts/python.exe'),
            'scripts/audit_8_1/verify_050002.py', '--checks-only']
+    if skip_db:
+        cmd.append('--skip-db')
     if extra:
         cmd += extra
     r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
                        encoding='utf-8')
-    return r.returncode, [ln for ln in r.stdout.splitlines()
-                          if ln.startswith('FAIL')]
+    fails = [ln[5:].strip() for ln in r.stdout.splitlines()
+             if ln.startswith('FAIL ') or ln.startswith('FAIL   ')]
+    return r.returncode, fails
 
 
-print('\n=== 9. 负向测试 A：manifest 公式篡改 ===')
+# ---------------------------------------------------------------- 判定器
+FORMULA_KEYS = ('版本 formula 严格等于规范公式',
+                'formula_canonical 与 versions[0].formula 一致',
+                '公式不含「活期存款」',
+                'manifest 公式 = 规范公式',
+                '版本公式可在合同原文定位',
+                'manifest 公式可在合同全文定位',
+                '六份文件公式全一致',
+                '报告含完整公式',
+                '合同段落586 含完整公式',
+                ' 段落',
+                '不含活期存款')
+
+
+def judge(rc, fails, groups, allowed=None, forbidden=()):
+    """判定一次注入是否"按预期被识别"。
+
+    groups: 元组列表；每组至少要命中一个失败检查名。
+    要求：退出码非 0、失败数 > 0、每组都有命中、无越界失败、无禁止失败。
+    """
+    allowed = allowed if allowed else [k for g in groups for k in g]
+    hits = [[f for f in fails if any(k in f for k in g)] for g in groups]
+    group_ok = all(bool(h) for h in hits)
+    off = [f for f in fails if not any(k in f for k in allowed)]
+    forb = [f for f in fails if any(k in f for k in forbidden)]
+    okc = (rc != 0 and len(fails) > 0 and group_ok
+           and not off and not forb)
+    return okc, [h[0] for h in hits if h], off, forb
+
+
+print('\n=== 11. 负向测试 A：公式篡改 ===')
 orig = MP.read_text(encoding='utf-8')
 res_a, res_b, res_c, res_d = [], [], [], []
+ATOM_WEIGHT = ('股票成分 weight_ratio = 0.95', '股票成分 weight 文本为 95%',
+               '成分0 weight', '股票 0.95 与合同原文 95% 一致')
+CASH_WEIGHT = ('现金成分 weight_ratio = 0.05', '现金成分 weight 文本为 5%',
+               '成分1 weight', '现金 0.05 与合同原文 5% 一致')
+# 原文被改动后必然连带失败的公式定位类断言（均为与本注入同源的检查）
+FORMULA_LOCATE = ('合同段落586 含 95%', '合同段落586 含 5%',
+                  'manifest 公式可在', '版本公式可在合同原文定位')
 try:
     rc0, _ = run_verify()
     print('[基线] exit=%d' % rc0)
 
     MUT_A = [
         ('95% 改为 90%',
-         'M["versions"][0]["components"][0]["weight"] = "90%"'),
+         '95%的沪深300指数加5%的银行同业存款利率',
+         '90%的沪深300指数加5%的银行同业存款利率'),
         ('5% 改为 10%',
-         'M["versions"][0]["components"][1]["weight"] = "10%"'),
-        ('公式改活期存款',
-         'M["formula_canonical"] = '
-         '"95%的沪深300指数加5%的活期存款基准利率"'),
+         '95%的沪深300指数加5%的银行同业存款利率',
+         '95%的沪深300指数加10%的银行同业存款利率'),
+        ('银行同业存款利率改成活期存款',
+         '95%的沪深300指数加5%的银行同业存款利率',
+         '95%的沪深300指数加5%的活期存款基准利率'),
     ]
-    for name, mut in MUT_A:
+    for name, _o, _n in MUT_A:
         d = json.loads(orig)
-        exec(mut, {'M': d})
+        d['formula_canonical'] = _n
+        d['versions'][0]['formula'] = _n
         MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
                       encoding='utf-8', newline='\n')
-        rc, fails = run_verify()
+        rc, fails = run_verify(skip_db=True)
         MP.write_text(orig, encoding='utf-8', newline='\n')
-        print('[A] %-24s exit=%d 失败%d项' % (name, rc, len(fails)))
-        for f in fails[:2]:
-            print('     ' + f.strip()[:72])
-        res_a.append((name, rc, len(fails)))
+        okc, hits, off, forb = judge(rc, fails, [FORMULA_KEYS])
+        print('[A] %-26s exit=%d 失败%d项 命中=%d 越界=%d'
+              % (name, rc, len(fails), len(hits), len(off)))
+        for f in fails[:3]:
+            print('     FAIL ' + f[:70])
+        rrc, _ = run_verify(skip_db=True)
+        print('     恢复后基线 exit=%d' % rrc)
+        res_a.append((name, rc, len(fails), okc, hits, off, rrc))
 
-    print('\n=== 10. 负向测试 B：结构化权重 95/5 -> 90/10 ===')
+    print('\n=== 12. 负向测试 B：结构化权重 95/5 -> 90/10 ===')
     d = json.loads(orig)
     d['versions'][0]['components'][0]['weight_ratio'] = 0.90
     d['versions'][0]['components'][0]['weight'] = '90%'
@@ -223,88 +447,155 @@ try:
     d['weight_sum'] = 1.0
     MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
                   encoding='utf-8', newline='\n')
-    rc, fails = run_verify()
+    rc, fails = run_verify(skip_db=True)
     MP.write_text(orig, encoding='utf-8', newline='\n')
-    print('[B] 95/5 -> 90/10（sum 仍 1.0） exit=%d 失败%d项'
-          % (rc, len(fails)))
-    for f in fails[:3]:
-        print('     ' + f.strip()[:72])
-    res_b.append(('95/5 -> 90/10（sum 仍 1.0）', rc, len(fails)))
+    okc, hits, off, forb = judge(rc, fails, [ATOM_WEIGHT, CASH_WEIGHT])
+    print('[B] 95/5 -> 90/10（weight_sum 仍 1.0） exit=%d 失败%d项 '
+          '命中=%s 越界=%d' % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:70])
+    rrc, _ = run_verify(skip_db=True)
+    print('     恢复后基线 exit=%d' % rrc)
+    res_b.append(('95/5 -> 90/10（sum 仍 1.0）', rc, len(fails), okc, hits,
+                  off, rrc))
 
-    print('\n=== 11. 负向测试 C：unknown 篡改为 known ===')
+    print('\n=== 13. 负向测试 C：unknown 篡改为 known ===')
     MUT_C = [
         ('指数代码 unknown -> 000300',
-         'M["versions"][0]["components"][0]["index_code"] = "000300"\n'
-         'M["versions"][0]["components"][0]["index_code_status"] = "known"'),
+         lambda x: (x['versions'][0]['components'][0].__setitem__(
+             'index_code', '000300'),
+             x['versions'][0]['components'][0].__setitem__(
+                 'index_code_status', 'known')),
+         ('指数代码 unknown', '指数代码状态 unknown')),
         ('指数收益口径 unknown -> price',
-         'M["versions"][0]["components"][0]["return_type"] = "price"'),
+         lambda x: x['versions'][0]['components'][0].__setitem__(
+             'return_type', 'price'),
+         ('指数收益口径 unknown',)),
         ('同业存款定义 unknown -> known',
-         'M["versions"][0]["components"][1]["cash_rate_definition"] = "known"'),
+         lambda x: x['versions'][0]['components'][1].__setitem__(
+             'cash_rate_definition', 'known'),
+         ('同业存款定义 unknown',)),
         ('计息规则 unknown -> known',
-         'M["versions"][0]["components"][1]["cash_rate_accrual_rule"] = "known"'),
+         lambda x: x['versions'][0]['components'][1].__setitem__(
+             'cash_rate_accrual_rule', 'known'),
+         ('同业存款计息规则 unknown',)),
     ]
-    for name, mut in MUT_C:
+    for name, mut, keys in MUT_C:
         d = json.loads(orig)
-        exec(mut, {'M': d})
+        mut(d)
         MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
                       encoding='utf-8', newline='\n')
-        rc, fails = run_verify()
+        rc, fails = run_verify(skip_db=True)
         MP.write_text(orig, encoding='utf-8', newline='\n')
-        print('[C] %-28s exit=%d 失败%d项' % (name, rc, len(fails)))
-        for f in fails[:2]:
-            print('     ' + f.strip()[:72])
-        res_c.append((name, rc, len(fails)))
+        okc, hits, off, forb = judge(rc, fails, [keys],
+                                     allowed=list(keys) + list(FORMULA_KEYS))
+        print('[C] %-30s exit=%d 失败%d项 命中=%s'
+              % (name, rc, len(fails), hits))
+        for f in fails[:3]:
+            print('     FAIL ' + f[:70])
+        rrc, _ = run_verify(skip_db=True)
+        print('     恢复后基线 exit=%d' % rrc)
+        res_c.append((name, rc, len(fails), okc, hits, off, rrc))
 finally:
     MP.write_text(orig, encoding='utf-8', newline='\n')
 
-print('\n=== 12. 负向测试 D：DOCX 原文真实篡改 ===')
+print('\n=== 14. 负向测试 D：DOCX 原文真实篡改 ===')
 SRC_C = RAWSRC / '050002_current_contract_01.docx'
 SRC_P = RAWSRC / '050002_current_prospectus_01.docx'
 SHA_C0, SHA_P0 = sha256(SRC_C), sha256(SRC_P)
 print('[原始DOCX] 合同 SHA256: %s' % SHA_C0)
 print('[原始DOCX] 招募书01 SHA256: %s' % SHA_P0)
+D_FORBID = (' 存在', '可解析', 'SHA256 一致', 'SHA256 未变')
 tmpdirs = []
 try:
-    # D1 合同 95% -> 90%
+    # ---- D1 合同 95% -> 90%
     d1 = make_tmpdir()
     tmpdirs.append(d1)
     for f in RAWSRC.glob('050002*.docx'):
         shutil.copy2(f, d1 / f.name)
     dst1 = d1 / SRC_C.name
+    _before_para = paragraphs(SRC_C)[586]
     n1, b1, a1 = tamper_docx(SRC_C, dst1, '95%', '90%')
+    _dst_ps = paragraphs(dst1)
+    _after_para = _dst_ps[586] if len(_dst_ps) > 586 else ''
     print('[D1] 副本路径: %s' % dst1)
     print('[D1] 副本修改前 SHA256: %s' % b1)
     print('[D1] 副本修改后 SHA256: %s' % a1)
     print('[D1] 命中替换数: %d' % n1)
-    print('[D1] 原件 586: %s' % paragraphs(SRC_C)[586][:56])
-    print('[D1] 副本 586: %s' % paragraphs(dst1)[586][:56])
-    print('[D1] 副本仍可读: %s' % (len(paragraphs(dst1)) > 500))
-    rc1, f1 = run_verify(['--raw', str(d1), '--ignore-docx-sha'])
+    print('[D1] 原件 586: %s' % _before_para[:60])
+    print('[D1] 副本 586: %s' % _after_para[:60])
+    print('[D1] 副本仍可读: %s (段落数 %d)'
+          % (len(_dst_ps) > 500, len(_dst_ps)))
+    rc1, f1 = run_verify(['--raw', str(d1), '--ignore-docx-sha'],
+                         skip_db=True)
     print('[D1] 验证退出码: %d | 失败%d项' % (rc1, len(f1)))
-    for f in f1[:4]:
-        print('     ' + f.strip()[:74])
-    res_d.append(('合同 95%->90%（真实DOCX）', rc1, len(f1)))
+    for f in f1[:5]:
+        print('     FAIL ' + f[:74])
+    c1 = (n1 > 0 and b1 != a1 and len(_dst_ps) > 500
+          and '95%' in _before_para and '90%' in _after_para
+          and '95%' not in _after_para)
+    print('[D1] 前置条件(替换>0|SHA变|可读|段落变化): %s' % c1)
+    ok1, hit1, off1, forb1 = judge(
+        rc1, f1, [('合同段落586 含完整公式', '版本公式可在合同原文定位')],
+        allowed=(list(FORMULA_KEYS) + list(ATOM_WEIGHT)
+                 + list(CASH_WEIGHT) + list(FORMULA_LOCATE)),
+        forbidden=D_FORBID)
+    print('[D1] 命中原文公式断言=%s 越界=%d 禁止项=%d'
+          % (hit1, len(off1), len(forb1)))
+    for f in forb1[:3]:
+        print('     禁止 FAIL ' + f[:66])
+    rrc, _ = run_verify(skip_db=True)
+    print('[D1] 恢复后基线 exit=%d' % rrc)
+    res_d.append(('合同 95%->90%（真实DOCX）', rc1, len(f1),
+                  bool(ok1 and c1), hit1, off1, rrc))
+    print('[D1] 原件SHA复核: %s' % (sha256(SRC_C) == SHA_C0))
 
-    # D2 招募书 5% -> 10%
+    # ---- D2 招募书 5% -> 10%
     d2 = make_tmpdir()
     tmpdirs.append(d2)
     for f in RAWSRC.glob('050002*.docx'):
         shutil.copy2(f, d2 / f.name)
     dst2 = d2 / SRC_P.name
+    _i = M['documents'][1]['para_index']
+    _p0_ps = paragraphs(SRC_P)
+    _pb = _p0_ps[_i] if _i < len(_p0_ps) else ''
     n2, b2, a2 = tamper_docx(SRC_P, dst2, '5%的银行同业存款利率',
                              '10%的银行同业存款利率')
+    _p2_ps = paragraphs(dst2)
+    _pa = _p2_ps[_i] if _i < len(_p2_ps) else ''
     print('[D2] 副本路径: %s' % dst2)
     print('[D2] 副本修改前 SHA256: %s' % b2)
     print('[D2] 副本修改后 SHA256: %s' % a2)
     print('[D2] 命中替换数: %d' % n2)
-    _i = M['documents'][1]['para_index']
-    print('[D2] 原件 段落%d: %s' % (_i, paragraphs(SRC_P)[_i][:56]))
-    print('[D2] 副本 段落%d: %s' % (_i, paragraphs(dst2)[_i][:56]))
-    rc2, f2 = run_verify(['--raw', str(d2), '--ignore-docx-sha'])
+    print('[D2] 原件 段落%d: %s' % (_i, _pb[:60]))
+    print('[D2] 副本 段落%d: %s' % (_i, _pa[:60]))
+    print('[D2] 副本仍可读: %s (段落数 %d)'
+          % (len(_p2_ps) > 500, len(_p2_ps)))
+    rc2, f2 = run_verify(['--raw', str(d2), '--ignore-docx-sha'],
+                         skip_db=True)
     print('[D2] 验证退出码: %d | 失败%d项' % (rc2, len(f2)))
-    for f in f2[:4]:
-        print('     ' + f.strip()[:74])
-    res_d.append(('招募书 5%->10%（真实DOCX）', rc2, len(f2)))
+    for f in f2[:5]:
+        print('     FAIL ' + f[:74])
+    c2 = (n2 > 0 and b2 != a2 and len(_p2_ps) > 500
+          and '5%的银行同业存款利率' in _pb
+          and '10%的银行同业存款利率' in _pa
+          and '5%的银行同业存款利率' not in _pa)
+    print('[D2] 前置条件(替换>0|SHA变|可读|段落变化): %s' % c2)
+    ok2, hit2, off2, forb2 = judge(
+        rc2, f2, [('s_01 段落%d 含完整公式' % _i,
+                   'manifest 公式可在 s_01 定位')],
+        allowed=(list(FORMULA_KEYS) + list(ATOM_WEIGHT)
+                 + list(CASH_WEIGHT) + list(FORMULA_LOCATE)),
+        forbidden=D_FORBID)
+    print('[D2] 命中原文公式断言=%s 越界=%d 禁止项=%d'
+          % (hit2, len(off2), len(forb2)))
+    for f in forb2[:3]:
+        print('     禁止 FAIL ' + f[:66])
+    rrc, _ = run_verify(skip_db=True)
+    print('[D2] 恢复后基线 exit=%d' % rrc)
+    res_d.append(('招募书 5%->10%（真实DOCX）', rc2, len(f2),
+                  bool(ok2 and c2), hit2, off2, rrc))
+    print('[D2] 原件SHA复核: %s' % (sha256(SRC_P) == SHA_P0))
 finally:
     for t in tmpdirs:
         shutil.rmtree(t, ignore_errors=True)
@@ -316,7 +607,7 @@ chk('负向测试后合同原件 SHA256 未变', sha256(SRC_C) == SHA_C0,
 chk('负向测试后招募书原件 SHA256 未变', sha256(SRC_P) == SHA_P0,
     sha256(SRC_P)[:16])
 
-print('\n=== 13. 恢复后基线验证 ===')
+print('\n=== 15. 恢复后基线验证 ===')
 rc_f, _ = run_verify()
 intact = MP.read_text(encoding='utf-8') == orig
 print('[恢复后] exit=%d | manifest 一致=%s' % (rc_f, intact))
@@ -325,27 +616,29 @@ print('\n' + '=' * 64)
 ok = (rc0 == 0)
 if not ok:
     print('FAIL 基线未通过')
+print('-' * 64)
+print('负向测试判定（退出码/失败数/预期断言命中/无越界失败）')
 for label, group in [('A 公式', res_a), ('B 权重', res_b),
                      ('C unknown', res_c), ('D DOCX原文', res_d)]:
     for item in group:
-        name, rc, n = item[0], item[1], item[2]
-        if rc == 0:
-            print('FAIL [%s] 注入「%s」未被识别' % (label, name))
+        name, rc, n, okc, hits, off, rrc = item
+        tag = 'OK  ' if okc else 'FAIL'
+        print('%s [%s] %s | exit=%d 失败%d项 命中=%s 越界%d 恢复基线exit=%d'
+              % (tag, label, name, rc, n, hits, len(off), rrc))
+        if not okc:
             ok = False
-        else:
-            print('OK   [%s] 注入「%s」被识别（%d 项失败）'
-                  % (label, name, n))
 if rc_f != 0 or not intact:
     print('FAIL 恢复后未通过')
     ok = False
 else:
     print('OK   恢复后基线重新通过')
-print('=' * 64)
-print('通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
+print('-' * 64)
+print('内容验证：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
 _total = len(res_a) + len(res_b) + len(res_c) + len(res_d)
-print('负向测试总数: %d（A %d + B %d + C %d + D %d）'
+print('负向测试总数: %d（A %d + B %d + C %d + D %d，全部按预期断言判定）'
       % (_total, len(res_a), len(res_b), len(res_c), len(res_d)))
+print('=' * 64)
 print('总判定:', 'PASS' if (ok and not bad) else 'FAIL')
 sys.exit(0 if (ok and not bad) else 1)
