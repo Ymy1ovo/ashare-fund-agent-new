@@ -10,15 +10,65 @@ V = M['versions'][0]
 
 L = []
 A = L.append
-A('# 阶段3B-8.1.2 · 050002 官方合同基准条款证据包')
+A('# 阶段%s · 050002 官方合同基准条款证据包' % M['phase'])
 A('')
 A('**输入 HEAD**：`%s`' % M['input_head'])
 A('**生成时间**：%s' % M['generated_at'])
 A('**阶段**：%s' % M['phase'])
 A('**基金代码**：%s' % M['fund_code'])
 A('**基金名称**：%s' % M['fund_name'])
+A('**基金类型**：%s（基金合同原文）' % M['fund_identity']['fund_type'])
+A('**英文名称**：%s' % M['fund_identity']['fund_english_name'])
 A('')
 A('---')
+A('')
+A('## 〇、基金身份核验（原文实测）')
+A('')
+A('> 本节全部字段由六份官方 DOCX 原文实测提取，不依据任务提示词。')
+A('')
+_I = M['fund_identity']
+A('| 项 | 值 | 原文依据 |')
+A('| --- | --- | --- |')
+A('| 基金全称 | **%s** | 合同段落 %s；招募书段落 %s |'
+  % (_I['fund_name'],
+     _I['per_file'][0]['name_para_index'],
+     _I['per_file'][1]['name_para_index']))
+A('| 基金代码 | **%s** | 本证据包登记代码 |' % _I['fund_code'])
+A('| 基金类型 | **%s** | 合同段落 %s「（三）基金类型」 |'
+  % (_I['fund_type'], _I['per_file'][0]['type_para_index']))
+A('| 英文名称 | `%s` | 合同段落 %s |'
+  % (_I['fund_english_name'], _I['fund_english_name_para_index']))
+A('| 投资风格 | **%s** | 合同段落 592 原文 |' % _I['investment_style'])
+A('')
+A('| 文件 | 名称段落 | 名称原文 | 类型段落 | 类型原文 |')
+A('| --- | ---: | --- | ---: | --- |')
+for _r in _I['per_file']:
+    A('| `%s` | %s | %s | %s | %s |' % (
+        _r['file'], _r['name_para_index'],
+        (_r['name_para_text'] or '—')[:34],
+        _r['type_para_index'],
+        (_r['type_para_text'] or '—')[:40]))
+A('')
+A('> 六份文件**全部**出现基金全称「%s」，共 **%d / 6** 份直接支持。'
+  % (_I['fund_name'], _I['fund_name_evidence_count']))
+A('> 基金类型「%s」在 **%d / 6** 份文件原文中可实证。'
+  % (_I['fund_type'], _I['fund_type_evidence_count']))
+A('')
+A('### 0.1 对两处错误表述的纠正')
+A('')
+A('| 项 | 此前表述（错误） | 现有表态（原文支持） |')
+A('| --- | --- | --- |')
+A('| 基金名称 | 博时主题行业混合型证券投资基金 | **%s** |'
+  % _I['fund_name'])
+A('| 基金分类 | 发起式混合型证券投资基金 | **%s**（合同段落 390） |'
+  % _I['fund_type'])
+A('')
+A('> **「发起式」在基金合同中出现 0 次**；在招募说明书中出现的 %d 处'
+  % _I['qifashi_occurrences_in_official_docs'])
+A('> 全部位于**基金经理简历段**（如「博时中证A50指数型发起式证券'
+  '投资基金」），指其曾管理的其他基金，**与本基金类型无关**。')
+A('> 六份原文中「博时主题行业」出现 **%d 次**。'
+  % _I['wrong_name_occurrences_in_official_docs'])
 A('')
 A('## 一、核心结论')
 A('')

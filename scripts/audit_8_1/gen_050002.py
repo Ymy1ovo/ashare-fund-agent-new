@@ -1,5 +1,6 @@
 """3B-8.1.2：生成 050002 合同基准证据包（manifest + 报告）。"""
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -10,7 +11,7 @@ from docx_probe import (find_para, full_text, paragraphs, sha256)
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'reports/evidence/phase3B6_2_3_4_2_0/raw'
 OUT = ROOT / 'reports/evidence/phase3B8_1'
-PHASE = '3B-8.1.2'
+PHASE = '3B-8.1.2.2'
 def _git_head():
     """执行 HEAD 取自真实 git，不硬编码，避免跨轮次漂移。"""
     import subprocess
@@ -98,7 +99,8 @@ VERSION = {
     'effective_to': None,
     'effective_to_status': 'unknown',
     'evidence_level': 'L1',
-    'significance': '发起式混合型证券投资基金；合同定位为被动式指数基金',
+    'significance': '投资风格定位于被动式指数基金（合同段落 592）；'
+                    '基金类型为契约型开放式（合同段落 390）',
 }
 
 INDICES = [{
@@ -113,6 +115,93 @@ INDICES = [{
     'contract_specifies_code': False,
     'official_mapping_doc': False,
 }]
+
+# ---------------------------------------------------------------- 基金身份
+# 全部身份字段从六份官方 DOCX 原文实测提取，不依据任务提示词。
+FUND_NAME_EXPECT = '博时裕富沪深300指数证券投资基金'
+FUND_CODE_EXPECT = '050002'
+FUND_TYPE_EXPECT = '契约型开放式'
+
+
+def _find_first(ps, kw):
+    for i, t in enumerate(ps):
+        if kw in t:
+            return i, t.strip()
+    return None, None
+
+
+_identity = []
+for _fn, _kind, _kind_cn, _pno, _decl in DOCS:
+    _ps = paragraphs(RAW / _fn)
+    _ni, _nt = _find_first(_ps, FUND_NAME_EXPECT)
+    # 基金类型：合同用「（三）基金类型」标题 + 下一段给出值；
+    # 招募书用「本基金为契约型开放式」/「本基金运作方式为契约型开放式」。
+    # 两者都以原文「契约型开放式」为实证，故按该字面量定位。
+    _ti = _find_first(_ps, FUND_TYPE_EXPECT)[0]
+    _tval = FUND_TYPE_EXPECT if _ti is not None else None
+    _identity.append({
+        'file': _fn,
+        'doc_kind_cn': _kind_cn,
+        'sha256': sha256(RAW / _fn),
+        'name_para_index': _ni,
+        'name_para_text': (_nt[:200] if _nt else None),
+        'name_supports_full_name': bool(_nt and FUND_NAME_EXPECT in _nt),
+        'type_para_index': _ti,
+        'type_para_text': (_ps[_ti].strip()[:200]
+                           if _ti is not None and _ti < len(_ps) else None),
+        'type_supports_fund_type': _tval == FUND_TYPE_EXPECT,
+    })
+
+_name_hits = [r for r in _identity if r['name_supports_full_name']]
+_type_hits = [r for r in _identity if r['type_supports_fund_type']]
+
+# 英文名称取自合同原文（段落 388）
+_en_i, _en_t = _find_first(paragraphs(RAW / '050002_current_contract_01.docx'),
+                           'Bosera Yufu')
+_en_i2, _en_t2 = _find_first(
+    paragraphs(RAW / '050002_current_contract_01.docx'), 'Index Fund')
+if _en_t2 and (not _en_t or len(_en_t2) < len(_en_t)):
+    _en_i, _en_t = _en_i2, _en_t2
+# 是否出现过错误名称（全六份原文均不得出现）
+_ps_all = [paragraphs(RAW / f) for f, *_ in DOCS]
+_wrong_name_hits = sum(1 for ps in _ps_all for t in ps if '博时主题行业' in t)
+_wrong_sig_hits = sum(1 for ps in _ps_all for t in ps if '发起式' in t)
+# "发起式"出现位置必须全部位于基金经理简历段（提及他人管理的其他基金）
+_yj_paras = []
+for _ps in _ps_all:
+    _yj_paras += [t for t in _ps if '发起式' in t]
+_yj_all_in_resume = bool(_yj_paras) and all(
+    '先生' in t or '女士' in t or '基金经理' in t for t in _yj_paras)
+
+IDENTITY = {
+    'fund_code': FUND_CODE_EXPECT,
+    'fund_name': FUND_NAME_EXPECT,
+    'fund_name_source': '六份官方 DOCX 原文实测（合同段落 10 / 招募书段落 4）',
+    'fund_name_evidence_files': [r['file'] for r in _name_hits],
+    'fund_name_evidence_count': len(_name_hits),
+    'fund_english_name': (re.sub(r'<[^>]+>', '', _en_t).strip()
+                          if _en_t else None),
+    'fund_english_name_para_index': _en_i,
+    'fund_type': FUND_TYPE_EXPECT,
+    'fund_type_source': '基金合同「（三）基金类型」原文',
+    'fund_type_evidence_files': [r['file'] for r in _type_hits],
+    'fund_type_evidence_count': len(_type_hits),
+    'investment_style': '被动式指数基金',
+    'investment_style_source': '基金合同投资风格段落 592 原文',
+    'per_file': _identity,
+    'wrong_name_occurrences_in_official_docs': _wrong_name_hits,
+    'qifashi_occurrences_in_official_docs': _wrong_sig_hits,
+    'qifashi_all_in_manager_resume': _yj_all_in_resume,
+    'qifashi_note': '「发起式」在合同中出现 0 次；招募书中的出现全部位于'
+                    '基金经理简历段，指其曾管理的其他基金，与本基金类型无关。'
+                    '故不得将本基金描述为「发起式」。',
+    'significance_corrected_from': '发起式混合型证券投资基金；'
+                                   '合同定位为被动式指数基金',
+    'significance_corrected_to': '投资风格定位于被动式指数基金；'
+                                 '基金类型为契约型开放式',
+    'correction_basis': '基金类型「契约型开放式」见合同段落 390 原文；'
+                        '「发起式」在六份原文中均不指本基金类型。',
+}
 
 # ---------------------------------------------------------------- 事实核验
 _contract_full = full_text(RAW / '050002_current_contract_01.docx')
@@ -146,10 +235,11 @@ rec = {
     'generated_at': datetime.now().isoformat(),
     'input_head': HEAD,
     'fund_code': '050002',
-    'fund_name': ('博时主题行业混合型证券投资基金'
-                  '（以官方文件原文名称为准）'),
-    'fund_name_note': '官方文件未在本轮提取段落中出现完整注册全称，'
-                      '故按任务给定名称登记，未覆盖或改写文件原文',
+    'fund_name': IDENTITY['fund_name'],
+    'fund_name_note': '基金全称取自六份官方 DOCX 原文实测，'
+                      '不再沿用此前由任务提示词带入的错误名称；'
+                      '六份文件均出现该全称，共 %d 份直接支持'
+                      % IDENTITY['fund_name_evidence_count'],
     'documents': recs,
     'versions': [VERSION],
     'indices': INDICES,
@@ -166,6 +256,7 @@ rec = {
     'no_pdf_pages': ('六份官方文件均为 DOCX，无 PDF 页码；'
                      '定位单位为段落序号'),
     'protected_unknown': UNKNOWNS,
+    'fund_identity': IDENTITY,
 }
 # ------------------------------------------- 与 3B-8.0 既有登记册独立交叉核验
 # 按文件名匹配（既有登记册内数组顺序与当前 manifest 不同，不得依赖顺序）

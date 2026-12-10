@@ -25,7 +25,8 @@ def paragraphs(path):
         xml = z.read('word/document.xml').decode('utf-8', errors='ignore')
     out = []
     for p in re.findall(r'<w:p[ >].*?</w:p>', xml, re.S):
-        t = ''.join(re.findall(r'<w:t[^>]*>(.*?)</w:t>', p, re.S))
+        # 必须限定 w:t 后跟 '>' 或空白，否则会误吃 <w:tab>/<w:tbl>
+        t = ''.join(re.findall(r'<w:t(?:\s[^>]*)?>(.*?)</w:t>', p, re.S))
         out.append(_unescape(t))
     return out
 

@@ -1,10 +1,10 @@
 {
- "phase": "3B-8.1.2",
- "generated_at": "2026-12-10T08:57:25.278427",
- "input_head": "fdb4eb5511c8ea03d80fd157b8516ca7919a7f60",
+ "phase": "3B-8.1.2.2",
+ "generated_at": "2026-12-10T09:15:32.356791",
+ "input_head": "2f78268220b27ed306dd091291729f22bc0c5c39",
  "fund_code": "050002",
- "fund_name": "博时主题行业混合型证券投资基金（以官方文件原文名称为准）",
- "fund_name_note": "官方文件未在本轮提取段落中出现完整注册全称，故按任务给定名称登记，未覆盖或改写文件原文",
+ "fund_name": "博时裕富沪深300指数证券投资基金",
+ "fund_name_note": "基金全称取自六份官方 DOCX 原文实测，不再沿用此前由任务提示词带入的错误名称；六份文件均出现该全称，共 6 份直接支持",
  "documents": [
   {
    "file": "050002_current_contract_01.docx",
@@ -172,7 +172,7 @@
    "effective_to": null,
    "effective_to_status": "unknown",
    "evidence_level": "L1",
-   "significance": "发起式混合型证券投资基金；合同定位为被动式指数基金"
+   "significance": "投资风格定位于被动式指数基金（合同段落 592）；基金类型为契约型开放式（合同段落 390）"
   }
  ],
  "indices": [
@@ -219,6 +219,110 @@
   "该版本业绩比较基准的实际生效日期",
   "该版本业绩比较基准的结束日期"
  ],
+ "fund_identity": {
+  "fund_code": "050002",
+  "fund_name": "博时裕富沪深300指数证券投资基金",
+  "fund_name_source": "六份官方 DOCX 原文实测（合同段落 10 / 招募书段落 4）",
+  "fund_name_evidence_files": [
+   "050002_current_contract_01.docx",
+   "050002_current_prospectus_01.docx",
+   "050002_current_prospectus_02.docx",
+   "050002_current_prospectus_03.docx",
+   "050002_current_prospectus_04.docx",
+   "050002_current_prospectus_05.docx"
+  ],
+  "fund_name_evidence_count": 6,
+  "fund_english_name": "Bosera Yufu  CSI 300 Index Fund",
+  "fund_english_name_para_index": 388,
+  "fund_type": "契约型开放式",
+  "fund_type_source": "基金合同「（三）基金类型」原文",
+  "fund_type_evidence_files": [
+   "050002_current_contract_01.docx",
+   "050002_current_prospectus_01.docx",
+   "050002_current_prospectus_02.docx",
+   "050002_current_prospectus_03.docx",
+   "050002_current_prospectus_04.docx",
+   "050002_current_prospectus_05.docx"
+  ],
+  "fund_type_evidence_count": 6,
+  "investment_style": "被动式指数基金",
+  "investment_style_source": "基金合同投资风格段落 592 原文",
+  "per_file": [
+   {
+    "file": "050002_current_contract_01.docx",
+    "doc_kind_cn": "基金合同",
+    "sha256": "a3ebe6f6f0199156a3f792f08b891a97f4849aec5c4850c751d6f131895710bd",
+    "name_para_index": 10,
+    "name_para_text": "博时裕富沪深300指数证券投资基金",
+    "name_supports_full_name": true,
+    "type_para_index": 390,
+    "type_para_text": "契约型开放式",
+    "type_supports_fund_type": true
+   },
+   {
+    "file": "050002_current_prospectus_01.docx",
+    "doc_kind_cn": "招募说明书",
+    "sha256": "5556b276560207e3b4a0012ff97e1c7dc4a833edaa29c8a31fef780c05047846",
+    "name_para_index": 4,
+    "name_para_text": "博时裕富沪深300指数证券投资基金",
+    "name_supports_full_name": true,
+    "type_para_index": 17,
+    "type_para_text": "博时裕富沪深300指数证券投资基金（以下简称“本基金”）经中国证券监督管理委员会证监基金字[2003]83号文批准公开发行。本基金的基金合同于2003年8月26日正式生效。本基金为契约型开放式。",
+    "type_supports_fund_type": true
+   },
+   {
+    "file": "050002_current_prospectus_02.docx",
+    "doc_kind_cn": "招募说明书",
+    "sha256": "1a8e0d4e599a617a99dbb0b420c751ac147e5382d57d522b0856a6b99a4dc5fd",
+    "name_para_index": 4,
+    "name_para_text": "博时裕富沪深300指数证券投资基金",
+    "name_supports_full_name": true,
+    "type_para_index": 17,
+    "type_para_text": "博时裕富沪深300指数证券投资基金（以下简称“本基金”）经中国证券监督管理委员会证监基金字[2003]83号文批准公开发行。本基金的基金合同于2003年8月26日正式生效。本基金为契约型开放式。",
+    "type_supports_fund_type": true
+   },
+   {
+    "file": "050002_current_prospectus_03.docx",
+    "doc_kind_cn": "招募说明书",
+    "sha256": "47995cfa6541cfbeef1bd10e8f5176f0fad6501f59895bb757db9702ae3e7d4a",
+    "name_para_index": 4,
+    "name_para_text": "博时裕富沪深300指数证券投资基金",
+    "name_supports_full_name": true,
+    "type_para_index": 17,
+    "type_para_text": "博时裕富沪深300指数证券投资基金（以下简称“本基金”）经中国证券监督管理委员会证监基金字[2003]83号文批准公开发行。本基金的基金合同于2003年8月26日正式生效。本基金为契约型开放式。",
+    "type_supports_fund_type": true
+   },
+   {
+    "file": "050002_current_prospectus_04.docx",
+    "doc_kind_cn": "招募说明书",
+    "sha256": "be4586aaccb2cb268b1203091def14ddffbf88fc4bf76ed49858e10b446df24c",
+    "name_para_index": 4,
+    "name_para_text": "博时裕富沪深300指数证券投资基金",
+    "name_supports_full_name": true,
+    "type_para_index": 17,
+    "type_para_text": "博时裕富沪深300指数证券投资基金（以下简称“本基金”）经中国证券监督管理委员会证监基金字[2003]83号文批准公开发行。本基金的基金合同于2003年8月26日正式生效。本基金为契约型开放式。",
+    "type_supports_fund_type": true
+   },
+   {
+    "file": "050002_current_prospectus_05.docx",
+    "doc_kind_cn": "招募说明书",
+    "sha256": "d24c189739ed4d9d45fd2d0aed34bd8ae4747064ae5395b82cec7f5670581ebc",
+    "name_para_index": 4,
+    "name_para_text": "博时裕富沪深300指数证券投资基金",
+    "name_supports_full_name": true,
+    "type_para_index": 17,
+    "type_para_text": "博时裕富沪深300指数证券投资基金（以下简称“本基金”）经中国证券监督管理委员会证监基金字[2003]83号文批准公开发行。本基金的基金合同于2003年8月26日正式生效。本基金为契约型开放式。",
+    "type_supports_fund_type": true
+   }
+  ],
+  "wrong_name_occurrences_in_official_docs": 0,
+  "qifashi_occurrences_in_official_docs": 9,
+  "qifashi_all_in_manager_resume": true,
+  "qifashi_note": "「发起式」在合同中出现 0 次；招募书中的出现全部位于基金经理简历段，指其曾管理的其他基金，与本基金类型无关。故不得将本基金描述为「发起式」。",
+  "significance_corrected_from": "发起式混合型证券投资基金；合同定位为被动式指数基金",
+  "significance_corrected_to": "投资风格定位于被动式指数基金；基金类型为契约型开放式",
+  "correction_basis": "基金类型「契约型开放式」见合同段落 390 原文；「发起式」在六份原文中均不指本基金类型。"
+ },
  "cross_check_with_phase3B8_0_registry": {
   "source_manifest": "reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json",
   "source_manifest_sha256": "ea5d45d8901c87f50d3a07875ca9b4e2c44bd3a14342ef5acdbdbdb32db2798c",

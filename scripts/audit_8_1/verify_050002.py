@@ -43,6 +43,11 @@ REG80 = ROOT / 'reports/evidence/phase3B8_0/phase3B8_0_evidence_manifest.json'
 DB = ROOT / 'data/fund_agent.db'
 DB_SHA = 'e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b'
 FORMULA = '95%的沪深300指数加5%的银行同业存款利率'
+FUND_NAME = '博时裕富沪深300指数证券投资基金'
+FUND_TYPE = '契约型开放式'
+INVEST_STYLE = '被动式指数基金'
+WRONG_NAME = '博时主题行业混合型证券投资基金'
+WRONG_TYPE = '发起式混合型证券投资基金'
 EXPECTED_UNKNOWN = [
     '沪深300指数的具体代码（合同仅写名称，未写代码）',
     '沪深300指数的收益口径（价格/全收益/净收益）',
@@ -318,6 +323,113 @@ chk('交叉核验 逐份 declared_matches_old 全为真',
 chk('交叉核验 明确不依赖内部声明=实测',
     _XM.get('declared_equals_actual_independently_checked') is True)
 
+print('=== 8b. 基金身份专项验证（原文实测） ===')
+_I = M.get('fund_identity') or {}
+chk('manifest 含 fund_identity 块', bool(_I))
+chk('fund_name 全称 = 博时裕富沪深300指数证券投资基金',
+    M.get('fund_name') == FUND_NAME, str(M.get('fund_name')))
+chk('fund_identity.fund_name 与顶层 fund_name 一致',
+    _I.get('fund_name') == M.get('fund_name'))
+chk('基金代码 = 050002', M.get('fund_code') == '050002',
+    str(M.get('fund_code')))
+chk('fund_identity.fund_code = 050002',
+    _I.get('fund_code') == '050002')
+chk('基金类型 = 契约型开放式',
+    _I.get('fund_type') == FUND_TYPE, str(_I.get('fund_type')))
+chk('投资风格 = 被动式指数基金',
+    _I.get('investment_style') == INVEST_STYLE,
+    str(_I.get('investment_style')))
+chk('VERSION.significance 不含「发起式」',
+    '发起式' not in str(_v0.get('significance')),
+    str(_v0.get('significance'))[:60])
+chk('VERSION.significance 不含「混合型」',
+    '混合型' not in str(_v0.get('significance')))
+chk('VERSION.significance 含被动式指数基金',
+    '被动式指数基金' in str(_v0.get('significance')))
+chk('VERSION.significance 含契约型开放式',
+    '契约型开放式' in str(_v0.get('significance')))
+
+# 名称/类型必须在原始 DOCX 中实测命中（不只看 manifest 自述）
+_ipf = _I.get('per_file') or []
+chk('fund_identity 覆盖六份文件', len(_ipf) == 6, str(len(_ipf)))
+chk('六份文件名称均直接支持全称',
+    len(_ipf) == 6 and all(r.get('name_supports_full_name')
+                           for r in _ipf))
+chk('六份文件类型均直接支持契约型开放式',
+    len(_ipf) == 6 and all(r.get('type_supports_fund_type')
+                           for r in _ipf))
+_name_recheck, _type_recheck = [], []
+for _d in M['documents']:
+    _ps = paragraphs(RAW / _d['file'])
+    _hit_n = [i for i, t in enumerate(_ps) if FUND_NAME in t]
+    _hit_t = [i for i, t in enumerate(_ps) if FUND_TYPE in t]
+    if not _hit_n:
+        _name_recheck.append(_d['file'])
+    if not _hit_t:
+        _type_recheck.append(_d['file'])
+chk('实测重查：六份原文均含基金全称', not _name_recheck,
+    str(_name_recheck))
+chk('实测重查：六份原文均含契约型开放式', not _type_recheck,
+    str(_type_recheck))
+chk('登记的名称段落号与实际命中一致',
+    all(r['name_para_index'] in
+        [i for i, t in enumerate(paragraphs(RAW / r['file']))
+         if FUND_NAME in t] for r in _ipf))
+
+# 错误名称与错误分类不得出现在 manifest / 报告
+# 允许作为「纠错留痕」出现在 corrected_from 字段；不得作为结论出现。
+_M_CONCL = json.loads(json.dumps(M, ensure_ascii=False))
+for _k in ('significance_corrected_from',):
+    if isinstance(_M_CONCL.get('fund_identity'), dict):
+        _M_CONCL['fund_identity'].pop(_k, None)
+_M_CONCL_TXT = json.dumps(_M_CONCL, ensure_ascii=False)
+chk('manifest 不含错误基金名称（纠错留痕字段除外）',
+    WRONG_NAME not in _M_CONCL_TXT,
+    str([k for k in _M_CONCL_TXT.split('"') if WRONG_NAME in k][:2]))
+chk('manifest 不含错误分类作为结论（纠错留痕字段除外）',
+    WRONG_TYPE not in _M_CONCL_TXT)
+chk('manifest 的旧错误分类仅存在于 corrected_from 留痕字段',
+    _I.get('significance_corrected_from') == WRONG_TYPE + '；'
+    '合同定位为被动式指数基金',
+    str(_I.get('significance_corrected_from'))[:60])
+chk('报告标题区基金全称正确',
+    ('**基金名称**：%s' % FUND_NAME) in REP)
+_wrong_type_lines = [ln for ln in REP_PLAIN.splitlines()
+                     if WRONG_TYPE in ln]
+chk('报告未把「发起式混合型证券投资基金」当作结论'
+    '（仅允许出现在纠错对照表）',
+    all(('此前表述' in ln) or ('错误' in ln) or ln.lstrip().startswith('|')
+        for ln in _wrong_type_lines),
+    str(_wrong_type_lines[:2]))
+_real_wrong = [ln for ln in REP_PLAIN.splitlines()
+               if WRONG_NAME in ln and '此前表述' not in ln
+               and '| 基金名称 |' not in ln]
+chk('报告未把错误名称当作结论（仅允许出现在纠错对照表）',
+    not _real_wrong, str(_real_wrong[:2]))
+chk('报告含基金类型说明', ('**基金类型**：%s' % FUND_TYPE) in REP)
+chk('报告含英文名称', 'Bosera Yufu' in REP)
+chk('报告声明「发起式」在合同中 0 次',
+    '「发起式」在基金合同中出现 0 次' in REP_PLAIN)
+chk('报告声明「发起式」出现于基金经理简历段',
+    '基金经理简历段' in REP_PLAIN)
+chk('六份原文中「博时主题行业」出现 0 次',
+    _I.get('wrong_name_occurrences_in_official_docs') == 0,
+    str(_I.get('wrong_name_occurrences_in_official_docs')))
+chk('「发起式」全部位于基金经理简历段（非本基金类型）',
+    _I.get('qifashi_all_in_manager_resume') is True)
+_gen = (ROOT / 'scripts/audit_8_1/gen_050002.py').read_text(
+    encoding='utf-8')
+chk('生成脚本不再把错误基金名称当作数据源', WRONG_NAME not in _gen)
+_gen_wt = [ln.strip() for ln in _gen.splitlines() if WRONG_TYPE in ln]
+chk('生成脚本中旧错误分类仅作为 corrected_from 留痕',
+    all('significance_corrected_from' in ln
+        or ln.startswith("'发起式") or ln.startswith('"发起式')
+        or ln.endswith("'；") or '合同定位为被动式指数基金' in ln
+        or ln.startswith("'") or ln.startswith('"')
+        for ln in _gen_wt) and len(_gen_wt) <= 2,
+    str(_gen_wt))
+chk('生成脚本身份字段为原文全称', FUND_NAME in _gen)
+
 print('=== 9. manifest 与报告一致 ===')
 for d in M['documents']:
     chk('报告含 %s' % d['file'][:28], d['file'] in REP_PLAIN)
@@ -499,6 +611,78 @@ try:
 finally:
     MP.write_text(orig, encoding='utf-8', newline='\n')
 
+# ---------------------------------------------------------------- E 组：基金身份
+res_e = []
+print('\n=== 13b. 负向测试 E：基金身份篡改 ===')
+
+IDENT_NAME_KEYS = ('fund_name 全称 = 博时裕富沪深300指数证券投资基金',
+                   'fund_identity.fund_name 与顶层 fund_name 一致',
+                   'manifest 不含错误基金名称',
+                   '报告标题区基金全称正确')
+IDENT_TYPE_KEYS = ('基金类型 = 契约型开放式',
+                   'VERSION.significance 不含「发起式」',
+                   'VERSION.significance 不含「混合型」',
+                   'VERSION.significance 含契约型开放式',
+                   'manifest 不含错误分类')
+try:
+    # E1 基金全称改为错误名称
+    d = json.loads(orig)
+    d['fund_name'] = WRONG_NAME
+    d['fund_identity']['fund_name'] = WRONG_NAME
+    d['fund_identity']['fund_name_evidence_count'] = 6
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [IDENT_NAME_KEYS],
+                                 allowed=list(IDENT_NAME_KEYS))
+    print('[E1] 基金全称改为错误名称 exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[E1] 恢复后基线 exit=%d' % rrc)
+    res_e.append(('基金全称改为「%s」' % WRONG_NAME, rc, len(fails), okc,
+                  hits, off, rrc))
+
+    # E2 significance 改回含「发起式」的错误分类
+    d = json.loads(orig)
+    d['versions'][0]['significance'] = WRONG_TYPE + '；合同定位为被动式指数基金'
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [IDENT_TYPE_KEYS],
+                                 allowed=list(IDENT_TYPE_KEYS))
+    print('[E2] significance 改回「发起式混合型」 exit=%d 失败%d项 命中=%s '
+          '越界=%d' % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[E2] 恢复后基线 exit=%d' % rrc)
+    res_e.append(('significance 改回「%s」' % WRONG_TYPE, rc, len(fails),
+                  okc, hits, off, rrc))
+
+    # E3 基金类型改为未经原文支持的值
+    d = json.loads(orig)
+    d['fund_identity']['fund_type'] = '发起式混合型'
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [('基金类型 = 契约型开放式',)],
+                                 allowed=['基金类型 = 契约型开放式'])
+    print('[E3] 基金类型改为「发起式混合型」 exit=%d 失败%d项 命中=%s '
+          '越界=%d' % (rc, len(fails), hits, len(off)))
+    for f in fails[:4]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[E3] 恢复后基线 exit=%d' % rrc)
+    res_e.append(('基金类型改为「发起式混合型」', rc, len(fails), okc,
+                  hits, off, rrc))
+finally:
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+
 print('\n=== 14. 负向测试 D：DOCX 原文真实篡改 ===')
 SRC_C = RAWSRC / '050002_current_contract_01.docx'
 SRC_P = RAWSRC / '050002_current_prospectus_01.docx'
@@ -619,7 +803,8 @@ if not ok:
 print('-' * 64)
 print('负向测试判定（退出码/失败数/预期断言命中/无越界失败）')
 for label, group in [('A 公式', res_a), ('B 权重', res_b),
-                     ('C unknown', res_c), ('D DOCX原文', res_d)]:
+                     ('C unknown', res_c), ('E 基金身份', res_e),
+                     ('D DOCX原文', res_d)]:
     for item in group:
         name, rc, n, okc, hits, off, rrc = item
         tag = 'OK  ' if okc else 'FAIL'
@@ -636,9 +821,12 @@ print('-' * 64)
 print('内容验证：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
-_total = len(res_a) + len(res_b) + len(res_c) + len(res_d)
-print('负向测试总数: %d（A %d + B %d + C %d + D %d，全部按预期断言判定）'
-      % (_total, len(res_a), len(res_b), len(res_c), len(res_d)))
+_total = (len(res_a) + len(res_b) + len(res_c) + len(res_d)
+          + len(res_e))
+print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d，'
+      '全部按预期断言判定）'
+      % (_total, len(res_a), len(res_b), len(res_c), len(res_d),
+         len(res_e)))
 print('=' * 64)
 print('总判定:', 'PASS' if (ok and not bad) else 'FAIL')
 sys.exit(0 if (ok and not bad) else 1)
