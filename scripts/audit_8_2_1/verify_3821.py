@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-'''Phase 3B-8.2.1 verify: 14 content checks plus 6 negative tests.
+'''Phase 3B-8.2.1 verify: 24 content checks plus 12 negative tests.
 
 Style follows verify_3820: C-checks, judge by expected fails, checks-only,
 skip-db, self-subprocess run. Database is read-only.
@@ -17,6 +17,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
+import pdfplumber
+
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT_DIR = ROOT / 'scripts' / 'audit_8_2_1'
 DEFAULT_MANIFEST = ROOT / 'reports' / 'evidence' / 'phase3B8_2_1' / 'phase3B8_2_1_evidence_manifest.json'
@@ -32,6 +34,61 @@ EXPECTED_TR = ['399997CNY02', 'H00012', 'H00016', 'H00300', 'H00905', 'H00906', 
 EXPECTED_NEW_FILES = ['000016_Index_Methodology_cn.pdf', '000905_Index_Methodology_cn.pdf', '000922_Index_Methodology_cn.pdf', '000942_Index_Methodology_cn.pdf', '20231208175434-399997_Index_Methodology_cn.pdf', 'H30184_Index_Methodology_cn.pdf']
 REQUIRED_NOT_FOUND = ['H20184_Index_Methodology_cn.pdf', 'H20539_Index_Methodology_cn.pdf', 'H20930_Index_Methodology_cn.pdf', 'H00300_Index_Methodology_cn.pdf', '930930_Index_Methodology_cn.pdf', '000012_Index_Methodology_cn.pdf']
 SERVICE_REL = 'app/fund/benchmark_engine/service.py'
+SUPPLEMENT_REPORT = ROOT / 'reports' / 'evidence' / 'phase3B8_2_1' / 'phase3B8_2_1_tr_mapping_supplement.md'
+FULLTEXT_METHOD_EXPECTED = '逐页extract_text全册扫描，非单页结果'
+
+def scan_pdf_all(p):
+    res = {
+        'page_count': 0,
+        'extracted_pages': 0,
+        'failed_pages': 0,
+        'failed_page_numbers': [],
+        'per_page_text': {},
+        'readable': False,
+        'error': None,
+    }
+    q = Path(p)
+    if not q.exists():
+        res['error'] = 'file_not_found'
+        return res
+    try:
+        pdf = pdfplumber.open(str(q))
+    except Exception as e:
+        res['error'] = 'open_failed:' + type(e).__name__
+        return res
+    try:
+        res['readable'] = True
+        n = len(pdf.pages)
+        res['page_count'] = n
+        for i in range(n):
+            try:
+                t = pdf.pages[i].extract_text() or ''
+                res['per_page_text'][i + 1] = t
+                if t.strip():
+                    res['extracted_pages'] += 1
+                else:
+                    res['failed_pages'] += 1
+                    res['failed_page_numbers'].append(i + 1)
+            except Exception:
+                res['failed_pages'] += 1
+                res['failed_page_numbers'].append(i + 1)
+                res['per_page_text'][i + 1] = ''
+    finally:
+        try:
+            pdf.close()
+        except Exception:
+            pass
+    return res
+
+def fts_path_for(entry, files_new_by_name, root):
+    p = entry.get('path', '') or ''
+    if p:
+        return resolve_p(p, root)
+    fn = entry.get('file', '')
+    e2 = files_new_by_name.get(fn)
+    if e2 is not None:
+        return resolve_p(e2.get('path', ''), root)
+    return root / RAW_NEW_SUB / fn
 
 def sha256_file(p):
     h = hashlib.sha256()
@@ -356,6 +413,312 @@ def run_content_checks(m, gen_text, root, skip_db):
         ok('C14')
     else:
         bad('C14', 'notfound-registry', ';'.join(c14_bad[:3]))
+
+    fts = m.get('full_text_scan', {})
+    fts_files = fts.get('files', []) if isinstance(fts.get('files', []), list) else []
+    files_new_by_name = {}
+    for _f in files_new:
+        files_new_by_name[_f.get('file', '')] = _f
+    fts_by_name = {}
+    for _f in fts_files:
+        fts_by_name[_f.get('file', '')] = _f
+
+    c15_bad = []
+    if not isinstance(fts, dict) or fts.get('method', '') != FULLTEXT_METHOD_EXPECTED:
+        c15_bad.append('method-mismatch')
+    if len(fts_files) != 6 or set(fts_by_name.keys()) != set(EXPECTED_NEW_FILES):
+        c15_bad.append('fts-fileset')
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c15_bad.append('missing-fts:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        _s = scan_pdf_all(str(_p))
+        if not _s.get('readable') or _s.get('page_count', 0) <= 0:
+            c15_bad.append('unreadable:' + _fn + ':' + str(_s.get('error')))
+    if not c15_bad:
+        ok('C15')
+    else:
+        bad('C15', 'fts-openable', ';'.join(c15_bad[:3]))
+
+    c16_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c16_bad.append('missing-entry:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        if not Path(_p).exists():
+            c16_bad.append('missing-file:' + _fn)
+            continue
+        try:
+            _ah = sha256_file(Path(_p))
+            _ab = Path(_p).stat().st_size
+        except Exception:
+            c16_bad.append('unreadable:' + _fn)
+            continue
+        if _ah != _e.get('sha256', '') or _ab != _e.get('bytes', -1):
+            c16_bad.append('fts-sha-bytes:' + _fn)
+            continue
+    if not c16_bad:
+        ok('C16')
+    else:
+        bad('C16', 'fts-sha-bytes', ';'.join(c16_bad[:3]))
+
+    c17_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c17_bad.append('missing-fts:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        _s = scan_pdf_all(str(_p))
+        if not _s.get('readable'):
+            c17_bad.append('unreadable:' + _fn)
+            continue
+        if _s.get('page_count', -1) != _e.get('page_count', -2):
+            c17_bad.append('page-count:' + _fn)
+            continue
+        if _s.get('extracted_pages', -1) != _e.get('extracted_pages', -2):
+            c17_bad.append('extracted:' + _fn)
+            continue
+        if _s.get('failed_pages', -1) != _e.get('failed_pages', -2):
+            c17_bad.append('failed:' + _fn)
+            continue
+        if sorted(_s.get('failed_page_numbers', [])) != sorted(_e.get('failed_page_numbers', []) or []):
+            c17_bad.append('failed-pages-list:' + _fn)
+            continue
+        _complete_actual = (_s.get('failed_pages', 1) == 0 and _s.get('extracted_pages', -1) == _s.get('page_count', -2) and _s.get('page_count', 0) > 0)
+        if bool(_e.get('extraction_complete', False)) != _complete_actual:
+            c17_bad.append('complete-flag:' + _fn)
+            continue
+        if not _complete_actual:
+            if _e.get('evidence_status', '') != 'scan_incomplete':
+                c17_bad.append('incomplete-not-marked:' + _fn)
+    if not c17_bad:
+        ok('C17')
+    else:
+        bad('C17', 'full-scan-complete', ';'.join(c17_bad[:3]))
+
+    c18_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c18_bad.append('missing-fts:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        _s = scan_pdf_all(str(_p))
+        if not _s.get('readable'):
+            c18_bad.append('unreadable:' + _fn)
+            continue
+        _per = _s.get('per_page_text') or {}
+        _lit = _e.get('searches', {}).get('price_code', {}).get('literal', '')
+        if not _lit:
+            c18_bad.append('no-price-literal:' + _fn)
+            continue
+        _tot = 0
+        for _pno in sorted(_per):
+            _tot = _tot + (_per[_pno] or '').count(_lit)
+        _man_tot = _e.get('searches', {}).get('price_code', {}).get('total_hits', None)
+        if _tot != _man_tot:
+            c18_bad.append('price-hits:' + _fn + ':' + str(_man_tot) + '->' + str(_tot))
+    if not c18_bad:
+        ok('C18')
+    else:
+        bad('C18', 'price-hits-match', ';'.join(c18_bad[:3]))
+
+    c19_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c19_bad.append('missing-fts:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        _s = scan_pdf_all(str(_p))
+        if not _s.get('readable'):
+            c19_bad.append('unreadable:' + _fn)
+            continue
+        _per = _s.get('per_page_text') or {}
+        for _t in _e.get('searches', {}).get('tr_codes', []) or []:
+            _lit = _t.get('literal', '')
+            _tot = 0
+            for _pno in sorted(_per):
+                _tot = _tot + (_per[_pno] or '').count(_lit)
+            if _tot != _t.get('total_hits', None):
+                c19_bad.append('tr-hits:' + _fn + ':' + _lit + ':' + str(_t.get('total_hits')) + '->' + str(_tot))
+                break
+    if not c19_bad:
+        ok('C19')
+    else:
+        bad('C19', 'tr-hits-match', ';'.join(c19_bad[:3]))
+
+    c20_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c20_bad.append('missing-fts:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        _s = scan_pdf_all(str(_p))
+        if not _s.get('readable'):
+            c20_bad.append('unreadable:' + _fn)
+            continue
+        _per = _s.get('per_page_text') or {}
+        _sch = _e.get('searches', {}) or {}
+        _lits = []
+        _lits.append((_sch.get('price_code', {}) or {}).get('literal', ''))
+        for _t in _sch.get('tr_codes', []) or []:
+            _lits.append(_t.get('literal', ''))
+        for _kw, _kv in (_sch.get('keywords', {}) or {}).items():
+            _lits.append(_kw)
+        for _lit in _lits:
+            if not _lit:
+                continue
+            _pages = []
+            for _pno in sorted(_per):
+                if _lit in (_per[_pno] or ''):
+                    _pages.append(_pno)
+            _man_pages = None
+            if _lit == (_sch.get('price_code', {}) or {}).get('literal', ''):
+                _man_pages = (_sch.get('price_code', {}) or {}).get('hit_pages', None)
+            else:
+                for _t in _sch.get('tr_codes', []) or []:
+                    if _t.get('literal', '') == _lit:
+                        _man_pages = _t.get('hit_pages', None)
+                        break
+                if _man_pages is None:
+                    _man_pages = (_sch.get('keywords', {}) or {}).get(_lit, {}).get('hit_pages', None)
+            if sorted(_pages) != sorted(_man_pages or []):
+                c20_bad.append('hit-pages:' + _fn + ':' + _lit)
+                break
+    if not c20_bad:
+        ok('C20')
+    else:
+        bad('C20', 'hit-pages-match', ';'.join(c20_bad[:3]))
+
+    c21_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c21_bad.append('missing-fts:' + _fn)
+            continue
+        _p = fts_path_for(_e, files_new_by_name, root)
+        _s = scan_pdf_all(str(_p))
+        if not _s.get('readable'):
+            c21_bad.append('unreadable:' + _fn)
+            continue
+        _per = _s.get('per_page_text') or {}
+        _ctxs = _e.get('hit_contexts', []) or []
+        _sch = _e.get('searches', {}) or {}
+        _has_hit = False
+        _pt = (_sch.get('price_code', {}) or {}).get('total_hits', 0)
+        if isinstance(_pt, int) and _pt > 0:
+            _has_hit = True
+        for _t in _sch.get('tr_codes', []) or []:
+            if isinstance(_t.get('total_hits', 0), int) and _t.get('total_hits', 0) > 0:
+                _has_hit = True
+        if _has_hit and len(_ctxs) == 0:
+            c21_bad.append('ctx-empty-but-hits:' + _fn)
+            continue
+        if len(_ctxs) == 0:
+            continue
+        _c0 = _ctxs[0]
+        _pg = _c0.get('page', 0)
+        _cx = _c0.get('context', '')
+        _tx = _per.get(_pg, None)
+        if _tx is None:
+            c21_bad.append('ctx-page-missing:' + _fn)
+            continue
+        if not _cx or _cx not in _tx:
+            c21_bad.append('ctx-not-in-page:' + _fn + ':p' + str(_pg))
+    if not c21_bad:
+        ok('C21')
+    else:
+        bad('C21', 'hit-context-match', ';'.join(c21_bad[:3]))
+
+    c22_bad = []
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c22_bad.append('missing-fts:' + _fn)
+            continue
+        _pc = _e.get('page_count', -1)
+        _ex = _e.get('extracted_pages', -2)
+        _fl = _e.get('failed_pages', -3)
+        _fln = _e.get('failed_page_numbers', []) or []
+        _cp = bool(_e.get('extraction_complete', False))
+        _should = (_fl == 0 and _ex == _pc and len(_fln) == 0 and _pc > 0)
+        if _cp != _should:
+            c22_bad.append('complete-iff-failed0:' + _fn)
+    if not c22_bad:
+        ok('C22')
+    else:
+        bad('C22', 'no-partial-as-full', ';'.join(c22_bad[:3]))
+
+    c23_bad = []
+    for _r in recs:
+        if _r.get('assessment', {}).get('status') != 'B':
+            continue
+        _w = _r.get('assessment', {}).get('why_not_higher', '') or ''
+        if '不升A' not in _w:
+            c23_bad.append(str(_r.get('tr_code', '?')) + ':why-missing')
+            continue
+        _q = _r.get('direct_mapping_quote', '')
+        if isinstance(_q, str) and len(_q.strip()) > 0:
+            c23_bad.append(str(_r.get('tr_code', '?')) + ':direct-quote-used')
+    if not c23_bad:
+        ok('C23')
+    else:
+        bad('C23', 'same-page-not-mapping', ';'.join(c23_bad[:4]))
+
+    c24_bad = []
+    if counts != {'A': 0, 'B': 11, 'C': 1, 'D': 0, 'E': 0}:
+        c24_bad.append('counts-unexpected')
+    try:
+        _rep = SUPPLEMENT_REPORT.read_text(encoding='utf-8')
+    except Exception:
+        _rep = ''
+        c24_bad.append('report-unreadable')
+    for _fn in EXPECTED_NEW_FILES:
+        if _fn not in _rep:
+            c24_bad.append('report-missing-file:' + _fn)
+            break
+    if '逐页extract_text全册扫描' not in _rep and '独立全文抽取' not in _rep:
+        c24_bad.append('report-missing-method')
+    for _fn in EXPECTED_NEW_FILES:
+        _e = fts_by_name.get(_fn)
+        if _e is None:
+            c24_bad.append('missing-fts:' + _fn)
+            break
+        _sch = _e.get('searches', {}) or {}
+        if (_sch.get('price_code', {}) or {}).get('total_hits', -1) != 1:
+            c24_bad.append('hits-pattern-price:' + _fn)
+            break
+        for _t in _sch.get('tr_codes', []) or []:
+            if _t.get('total_hits', -1) != 0:
+                c24_bad.append('hits-pattern-tr:' + _fn + ':' + str(_t.get('literal', '')))
+                break
+        else:
+            for _kv in (_sch.get('keywords', {}) or {}).values():
+                if _kv.get('total_hits', -1) != 0:
+                    c24_bad.append('hits-pattern-kw:' + _fn)
+                    break
+            continue
+        break
+    for _r in recs:
+        _nrr = _r.get('new_retrieval', {}) or {}
+        _ff = _nrr.get('files_found', []) or []
+        if len(_ff) == 0:
+            continue
+        _qq = _nrr.get('quote_or_extraction_result', '') or ''
+        if '1次' not in _qq or '0次' not in _qq:
+            c24_bad.append('quote-pattern:' + str(_r.get('tr_code', '?')))
+            break
+    if not c24_bad:
+        ok('C24')
+    else:
+        bad('C24', 'report-manifest-scan', ';'.join(c24_bad[:3]))
     return passed, failed
 def print_results(passed, failed):
     for cid in passed:
@@ -457,12 +820,104 @@ def neg_tests(m_orig):
                 f['sha256'] = '0' * 64
         return 'sha=000016 methodology manifest-sha to 64 zeros, real file untouched'
 
+    def mut_t7(d):
+        old = None
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == '000016_Index_Methodology_cn.pdf':
+                old = f['searches']['price_code']['total_hits']
+                f['searches']['price_code']['total_hits'] = old + 1
+        return 'obj=full_text_scan.files[000016].searches.price_code.total_hits old=' + str(old) + ' new=' + str(old + 1 if isinstance(old, int) else old) + ' tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
+
+    def mut_t8(d):
+        old = None
+        lit = ''
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == '000016_Index_Methodology_cn.pdf':
+                for t in f['searches']['tr_codes']:
+                    if t.get('literal') == 'H00016':
+                        old = t.get('total_hits')
+                        lit = 'H00016'
+                        t['total_hits'] = (old + 1) if isinstance(old, int) else 1
+        return 'obj=full_text_scan.files[000016].searches.tr_codes[H00016].total_hits old=' + str(old) + ' new=1 lit=' + lit + ' tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
+
+    def mut_t9(d):
+        old = None
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == '000016_Index_Methodology_cn.pdf':
+                old = f.get('extracted_pages')
+                f['extracted_pages'] = (old - 1) if isinstance(old, int) else old
+        return 'obj=full_text_scan.files[000016].extracted_pages old=' + str(old) + ' new=' + str((old - 1) if isinstance(old, int) else old) + ' tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
+
+    def mut_t10(d):
+        old = None
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == '000016_Index_Methodology_cn.pdf':
+                old = list(f['searches']['price_code'].get('hit_pages', []))
+                f['searches']['price_code']['hit_pages'] = [2]
+        return 'obj=full_text_scan.files[000016].searches.price_code.hit_pages old=' + str(old) + ' new=[2] tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
+
+    def mut_t11(d):
+        from pypdf import PdfReader, PdfWriter
+        target = '000016_Index_Methodology_cn.pdf'
+        src = ROOT / RAW_NEW_SUB / target
+        sub = base_tmp / 't11'
+        sub.mkdir(parents=True, exist_ok=True)
+        dst = sub / target
+        r = PdfReader(str(src))
+        w = PdfWriter()
+        for i in range(len(r.pages) - 1):
+            w.add_page(r.pages[i])
+        with open(dst, 'wb') as fo:
+            w.write(fo)
+        nh = sha256_file(dst)
+        nb = dst.stat().st_size
+        npages = len(r.pages) - 1
+        old_sha = ''
+        old_bytes = 0
+        old_pages = 0
+        for f in d['files_new']:
+            if f['file'] == target:
+                old_sha = f.get('sha256', '')
+                old_bytes = f.get('bytes', 0)
+                f['sha256'] = nh
+                f['bytes'] = nb
+                f['path'] = str(dst)
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == target:
+                old_pages = f.get('page_count', 0)
+                f['sha256'] = nh
+                f['bytes'] = nb
+                f['path'] = str(dst)
+                f['page_count'] = npages
+        return 'obj=tmp-copy-delete-last-page file=' + target + ' old_sha=' + str(old_sha)[:16] + ' new_sha=' + str(nh)[:16] + ' old_bytes=' + str(old_bytes) + ' new_bytes=' + str(nb) + ' old_pages=' + str(old_pages) + ' new_pages=' + str(npages) + ' hits-retained extracted-retained tmp=' + str(sub) + ' cleaned=rmtree-base recover=baseline-rerun sha-excluded'
+
+    def mut_t12(d):
+        target = '000905_Index_Methodology_cn.pdf'
+        sub = base_tmp / 't12'
+        sub.mkdir(parents=True, exist_ok=True)
+        miss = sub / target
+        if miss.exists():
+            miss.unlink()
+        for f in d['files_new']:
+            if f['file'] == target:
+                f['path'] = str(miss)
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == target:
+                f['path'] = str(miss)
+        return 'obj=missing-file file=' + target + ' miss=' + str(miss) + ' tmp=' + str(sub) + ' cleaned=rmtree-base recover=baseline-rerun'
+
     one('1', 'B-to-A H00016, why stripped', ['C04', 'C09'], mut_t1)
     one('2', 'C-to-A 399997CNY02', ['C04', 'C06', 'C09'], mut_t2)
     one('3', 'delete H00922 record', ['C01', 'C09', 'C10'], mut_t3)
     one('4', 'evidence url to third-party domain', ['C08'], mut_t4)
     one('5', 'H-N merge basis', ['C07'], mut_t5)
     one('6', 'manifest sha zeroed for 000016 methodology', ['C02'], mut_t6)
+    one('7', 'tamper price hits 000016 1-to-2', ['C18', 'C24'], mut_t7)
+    one('8', 'tamper TR hits H00016 0-to-1', ['C19', 'C24'], mut_t8)
+    one('9', 'extracted_pages shrink 000016', ['C17', 'C22'], mut_t9)
+    one('10', 'hit pages tamper price 000016 [1]-to-[2]', ['C20'], mut_t10)
+    one('11', 'tmp copy delete last page keep hits', ['C17', 'C22'], mut_t11)
+    one('12', 'missing PDF via tmpdir redirect 000905', ['C02', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21'], mut_t12)
     shutil.rmtree(base_tmp, ignore_errors=True)
     cleaned = not base_tmp.exists()
     rc_base, fails_base = run_checks_only(DEFAULT_MANIFEST)
@@ -487,7 +942,7 @@ def main():
     results, cleaned, rc_base = neg_tests(m)
     nok = [r for r in results if r['verdict']]
     print('negative passed ' + str(len(nok)) + ' of ' + str(len(results)))
-    total_ok = (not failed) and (len(nok) == 6) and cleaned and (rc_base == 0)
+    total_ok = (not failed) and (len(nok) == 12) and cleaned and (rc_base == 0)
     print('TOTAL: ' + ('PASS' if total_ok else 'FAIL'))
     sys.exit(0 if total_ok else 1)
 

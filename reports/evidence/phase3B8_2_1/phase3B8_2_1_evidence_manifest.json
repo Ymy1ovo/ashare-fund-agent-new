@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.2.1",
- "generated_at": "2026-12-10T14:56:09",
- "input_head": "c44b05974c1c2ec5c212497376e52d252c65f2d2",
+ "generated_at": "2026-12-10T15:21:57",
+ "input_head": "05d82404f160365cff2ab0e0de9363091ec3458b",
  "candidates_total": 12,
  "counts": {
   "A": 0,
@@ -628,6 +628,310 @@
   }
  ],
  "files_new_count": 6,
+ "full_text_scan": {
+  "method": "逐页extract_text全册扫描，非单页结果",
+  "files": [
+   {
+    "file": "000016_Index_Methodology_cn.pdf",
+    "path": "reports/evidence/phase3B8_2_1/raw_official_new/000016_Index_Methodology_cn.pdf",
+    "sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df",
+    "bytes": 138004,
+    "page_count": 2,
+    "extracted_pages": 2,
+    "failed_pages": 0,
+    "failed_page_numbers": [],
+    "extraction_complete": true,
+    "searches": {
+     "price_code": {
+      "literal": "000016",
+      "total_hits": 1,
+      "hit_pages": [
+       1
+      ]
+     },
+     "tr_codes": [
+      {
+       "literal": "H00016",
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     ],
+     "keywords": {
+      "全收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "净收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "辅指数": {
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     }
+    },
+    "hit_contexts": [
+     {
+      "page": 1,
+      "literal": "000016",
+      "context": "\n指数名称：上证 50指数\n指数简称：上证 50\n英文名称：SSE 50 Index\n英文简称：SSE 50\n指数代码：000016\n二、指数基日和基点\n该指数以2003 年12月31日为基日，以 1000点为基点。\n三、样本选取方法\n1、样本空间\n上"
+     }
+    ],
+    "evidence_status": "verified_no_mapping_sentence"
+   },
+   {
+    "file": "000905_Index_Methodology_cn.pdf",
+    "path": "reports/evidence/phase3B8_2_1/raw_official_new/000905_Index_Methodology_cn.pdf",
+    "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+    "bytes": 185201,
+    "page_count": 3,
+    "extracted_pages": 3,
+    "failed_pages": 0,
+    "failed_page_numbers": [],
+    "extraction_complete": true,
+    "searches": {
+     "price_code": {
+      "literal": "000905",
+      "total_hits": 1,
+      "hit_pages": [
+       1
+      ]
+     },
+     "tr_codes": [
+      {
+       "literal": "H00905",
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     ],
+     "keywords": {
+      "全收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "净收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "辅指数": {
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     }
+    },
+    "hit_contexts": [
+     {
+      "page": 1,
+      "literal": "000905",
+      "context": " 200 000904\n指数 Index\n中证小盘500 CSI Smallcap 500\n中证500 CSI 500 000905/399905\n指数 Index\n中证中小盘 CSI Small&Midcap\n中证700 CSI 700 000907"
+     }
+    ],
+    "evidence_status": "verified_no_mapping_sentence"
+   },
+   {
+    "file": "000922_Index_Methodology_cn.pdf",
+    "path": "reports/evidence/phase3B8_2_1/raw_official_new/000922_Index_Methodology_cn.pdf",
+    "sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991",
+    "bytes": 1137267,
+    "page_count": 3,
+    "extracted_pages": 3,
+    "failed_pages": 0,
+    "failed_page_numbers": [],
+    "extraction_complete": true,
+    "searches": {
+     "price_code": {
+      "literal": "000922",
+      "total_hits": 1,
+      "hit_pages": [
+       1
+      ]
+     },
+     "tr_codes": [
+      {
+       "literal": "H00922",
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     ],
+     "keywords": {
+      "全收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "净收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "辅指数": {
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     }
+    },
+    "hit_contexts": [
+     {
+      "page": 1,
+      "literal": "000922",
+      "context": "红利指数\n指数简称：中证红利\n英文名称：CSIDividend Index\n英文简称：CSIDividend\n指数代码：000922\n二、指数基日和基点\n该指数以2004年12月31日为基日，以1000点为基点。\n三、样本选取方法\n1、样本空间\n中证全"
+     }
+    ],
+    "evidence_status": "verified_no_mapping_sentence"
+   },
+   {
+    "file": "000942_Index_Methodology_cn.pdf",
+    "path": "reports/evidence/phase3B8_2_1/raw_official_new/000942_Index_Methodology_cn.pdf",
+    "sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba",
+    "bytes": 145567,
+    "page_count": 3,
+    "extracted_pages": 3,
+    "failed_pages": 0,
+    "failed_page_numbers": [],
+    "extraction_complete": true,
+    "searches": {
+     "price_code": {
+      "literal": "000942",
+      "total_hits": 1,
+      "hit_pages": [
+       1
+      ]
+     },
+     "tr_codes": [
+      {
+       "literal": "H00942",
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     ],
+     "keywords": {
+      "全收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "净收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "辅指数": {
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     }
+    },
+    "hit_contexts": [
+     {
+      "page": 1,
+      "literal": "000942",
+      "context": "指数简称 英文名称 英文简称 指数代码\n中证内地消费\nCSIChinaMainland\n内地消费 CNConsumer 000942/399942\n主题指数 ConsumerIndex\nCSIChinaMainland\n中证内地资源\n内地资源 Natu"
+     }
+    ],
+    "evidence_status": "verified_no_mapping_sentence"
+   },
+   {
+    "file": "20231208175434-399997_Index_Methodology_cn.pdf",
+    "path": "reports/evidence/phase3B8_2_1/raw_official_new/20231208175434-399997_Index_Methodology_cn.pdf",
+    "sha256": "62450948684c293063b2fac3307afe40e581d33f38c0d0708b9d1da1099a90ab",
+    "bytes": 334506,
+    "page_count": 2,
+    "extracted_pages": 2,
+    "failed_pages": 0,
+    "failed_page_numbers": [],
+    "extraction_complete": true,
+    "searches": {
+     "price_code": {
+      "literal": "399997",
+      "total_hits": 1,
+      "hit_pages": [
+       1
+      ]
+     },
+     "tr_codes": [
+      {
+       "literal": "H20539",
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      {
+       "literal": "399997CNY02",
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     ],
+     "keywords": {
+      "全收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "净收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "辅指数": {
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     }
+    },
+    "hit_contexts": [
+     {
+      "page": 1,
+      "literal": "399997",
+      "context": "中证白酒指数\n指数简称：中证白酒\n英文名称：CSI Liquor Index\n英文简称：CSI Liquor\n指数代码：399997\n二、指数基日和基点\n该指数以2008年12月31日为基日，以1000点为基点。\n三、样本选取方法\n1、样本空间\n同中证"
+     }
+    ],
+    "evidence_status": "verified_no_mapping_sentence"
+   },
+   {
+    "file": "H30184_Index_Methodology_cn.pdf",
+    "path": "reports/evidence/phase3B8_2_1/raw_official_new/H30184_Index_Methodology_cn.pdf",
+    "sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7",
+    "bytes": 457088,
+    "page_count": 2,
+    "extracted_pages": 2,
+    "failed_pages": 0,
+    "failed_page_numbers": [],
+    "extraction_complete": true,
+    "searches": {
+     "price_code": {
+      "literal": "H30184",
+      "total_hits": 1,
+      "hit_pages": [
+       1
+      ]
+     },
+     "tr_codes": [
+      {
+       "literal": "H20184",
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     ],
+     "keywords": {
+      "全收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "净收益": {
+       "total_hits": 0,
+       "hit_pages": []
+      },
+      "辅指数": {
+       "total_hits": 0,
+       "hit_pages": []
+      }
+     }
+    },
+    "hit_contexts": [
+     {
+      "page": 1,
+      "literal": "H30184",
+      "context": "onductor Equipment Index\n英文简称：All Share Semiconductors\n指数代码：H30184\n二、指数基日和基点\n该指数以2004年12月31日为基日，以1000点为基点。\n三、样本选取方法\n1、样本空间\n同中证"
+     }
+    ],
+    "evidence_status": "verified_no_mapping_sentence"
+   }
+  ]
+ },
  "official_source_not_found": [
   {
    "file": "H20184_Index_Methodology_cn.pdf",

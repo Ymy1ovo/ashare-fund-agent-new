@@ -21,7 +21,17 @@ OK   C11
 OK   C12
 OK   C13
 OK   C14
-PASS-N=14 FAIL-N=0
+OK   C15
+OK   C16
+OK   C17
+OK   C18
+OK   C19
+OK   C20
+OK   C21
+OK   C22
+OK   C23
+OK   C24
+PASS-N=24 FAIL-N=0
 
 ===== verify_3821_full rc=0 =====
 $ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_1/verify_3821.py
@@ -40,7 +50,17 @@ OK   C11
 OK   C12
 OK   C13
 OK   C14
-PASS-N=14 FAIL-N=0
+OK   C15
+OK   C16
+OK   C17
+OK   C18
+OK   C19
+OK   C20
+OK   C21
+OK   C22
+OK   C23
+OK   C24
+PASS-N=24 FAIL-N=0
 
 === 3821 negative tests ===
 [baseline] exit=0 fails=0
@@ -62,8 +82,26 @@ PASS-N=14 FAIL-N=0
 [T6] inject=manifest sha zeroed for 000016 methodology
 [T6] expected=C02 actual=C02 rc=1 extra_n=0 verdict=OK
 [T6] sha=000016 methodology manifest-sha to 64 zeros, real file untouched
+[T7] inject=tamper price hits 000016 1-to-2
+[T7] expected=C18,C24 actual=C18,C24 rc=1 extra_n=0 verdict=OK
+[T7] obj=full_text_scan.files[000016].searches.price_code.total_hits old=1 new=2 tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun
+[T8] inject=tamper TR hits H00016 0-to-1
+[T8] expected=C19,C24 actual=C19,C24 rc=1 extra_n=0 verdict=OK
+[T8] obj=full_text_scan.files[000016].searches.tr_codes[H00016].total_hits old=0 new=1 lit=H00016 tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun
+[T9] inject=extracted_pages shrink 000016
+[T9] expected=C17,C22 actual=C17,C22 rc=1 extra_n=0 verdict=OK
+[T9] obj=full_text_scan.files[000016].extracted_pages old=2 new=1 tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun
+[T10] inject=hit pages tamper price 000016 [1]-to-[2]
+[T10] expected=C20 actual=C20 rc=1 extra_n=0 verdict=OK
+[T10] obj=full_text_scan.files[000016].searches.price_code.hit_pages old=[1] new=[2] tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun
+[T11] inject=tmp copy delete last page keep hits
+[T11] expected=C17,C22 actual=C17,C22 rc=1 extra_n=0 verdict=OK
+[T11] obj=tmp-copy-delete-last-page file=000016_Index_Methodology_cn.pdf old_sha=e8f1ce6045b7f913 new_sha=5bfc2b2631f06203 old_bytes=138004 new_bytes=97912 old_pages=2 new_pages=1 hits-retained extracted-retained tmp=D:\ymy\jj-agent\neg3821_y63qlg1d\t11 cleaned=rmtree-base recover=baseline-rerun sha-excluded
+[T12] inject=missing PDF via tmpdir redirect 000905
+[T12] expected=C02,C15,C16,C17,C18,C19,C20,C21 actual=C02,C15,C16,C17,C18,C19,C20,C21 rc=1 extra_n=0 verdict=OK
+[T12] obj=missing-file file=000905_Index_Methodology_cn.pdf miss=D:\ymy\jj-agent\neg3821_y63qlg1d\t12\000905_Index_Methodology_cn.pdf tmp=D:\ymy\jj-agent\neg3821_y63qlg1d\t12 cleaned=rmtree-base recover=baseline-rerun
 [recover] tmp_cleaned=True baseline_after_rc=0 baseline_after_fails=0
-negative passed 6 of 6
+negative passed 12 of 12
 TOTAL: PASS
 
 FINAL: PASS
