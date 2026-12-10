@@ -20,6 +20,7 @@ REF3820_MANIFEST = ROOT / 'reports' / 'evidence' / 'phase3B8_2_0' / 'phase3B8_2_
 REF3820_REPORT = ROOT / 'reports' / 'evidence' / 'phase3B8_2_0' / 'phase3B8_2_0_tr_mapping_evidence.md'
 DB_PATH = ROOT / 'data' / 'fund_agent.db'
 DB_SHA_EXPECTED = 'e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b'
+INPUT_HEAD_REQUIRED = '593cf2b1d97c2db1c67a0b25435b94688a697ecd'
 STATIC_BASE = 'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/'
 PUBLISHER = 'ZHONGZHENG_Index_Co_Ltd'
 RETRIEVAL_DATE = '2026-12-10'
@@ -331,7 +332,7 @@ def build_full_text_scan(raw_dir, files_new):
 
 def main():
     now = datetime.datetime.now().isoformat(timespec='seconds')
-    head = git_head()
+    head = INPUT_HEAD_REQUIRED
     files_new = []
     new_index = {}
     for p in sorted(RAW_NEW.glob('*.pdf')):

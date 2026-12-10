@@ -31,7 +31,8 @@ OK   C21
 OK   C22
 OK   C23
 OK   C24
-PASS-N=24 FAIL-N=0
+OK   C25
+PASS-N=25 FAIL-N=0
 
 ===== verify_3821_full rc=0 =====
 $ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_1/verify_3821.py
@@ -60,7 +61,8 @@ OK   C21
 OK   C22
 OK   C23
 OK   C24
-PASS-N=24 FAIL-N=0
+OK   C25
+PASS-N=25 FAIL-N=0
 
 === 3821 negative tests ===
 [baseline] exit=0 fails=0
@@ -96,10 +98,10 @@ PASS-N=24 FAIL-N=0
 [T10] obj=full_text_scan.files[000016].searches.price_code.hit_pages old=[1] new=[2] tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun
 [T11] inject=tmp copy delete last page keep hits
 [T11] expected=C17,C22 actual=C17,C22 rc=1 extra_n=0 verdict=OK
-[T11] obj=tmp-copy-delete-last-page file=000016_Index_Methodology_cn.pdf old_sha=e8f1ce6045b7f913 new_sha=5bfc2b2631f06203 old_bytes=138004 new_bytes=97912 old_pages=2 new_pages=1 hits-retained extracted-retained tmp=D:\ymy\jj-agent\neg3821_crvq__eo\t11 cleaned=rmtree-base recover=baseline-rerun sha-excluded
+[T11] obj=tmp-copy-delete-last-page file=000016_Index_Methodology_cn.pdf old_sha=e8f1ce6045b7f913 new_sha=5bfc2b2631f06203 old_bytes=138004 new_bytes=97912 old_pages=2 new_pages=1 hits-retained extracted-retained tmp=D:\ymy\jj-agent\neg3821_452z62gr\t11 cleaned=rmtree-base recover=baseline-rerun sha-excluded
 [T12] inject=missing PDF via tmpdir redirect 000905
 [T12] expected=C02,C15,C16,C17,C18,C19,C20,C21 actual=C02,C15,C16,C17,C18,C19,C20,C21 rc=1 extra_n=0 verdict=OK
-[T12] obj=missing-file file=000905_Index_Methodology_cn.pdf miss=D:\ymy\jj-agent\neg3821_crvq__eo\t12\000905_Index_Methodology_cn.pdf tmp=D:\ymy\jj-agent\neg3821_crvq__eo\t12 cleaned=rmtree-base recover=baseline-rerun
+[T12] obj=missing-file file=000905_Index_Methodology_cn.pdf miss=D:\ymy\jj-agent\neg3821_452z62gr\t12\000905_Index_Methodology_cn.pdf tmp=D:\ymy\jj-agent\neg3821_452z62gr\t12 cleaned=rmtree-base recover=baseline-rerun
 [T13] file=000016_Index_Methodology_cn.pdf
 [T13] orig_sha=e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df
 [T13] raw_count_old=12 raw_count_new=11
@@ -114,7 +116,7 @@ PASS-N=24 FAIL-N=0
 [T13] orig_sha_recheck=e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df unchanged=True
 [T13] inject=real-pdf content tamper 000016 000016-to-000017
 [T13] expected=C18,C20,C21 actual=C18,C20,C21 rc=1 extra_n=0 verdict=OK
-[T13] obj=tmp-content-tamper file=000016_Index_Methodology_cn.pdf old_sha=e8f1ce6045b7f913 new_sha=33c48f703b1469c5 mod_page=1 manifest_hits=1 tmp_hits_old=0 tmp=D:\ymy\jj-agent\neg3821_crvq__eo\t13 cleaned=rmtree-base recover=baseline-rerun sha-synced
+[T13] obj=tmp-content-tamper file=000016_Index_Methodology_cn.pdf old_sha=e8f1ce6045b7f913 new_sha=33c48f703b1469c5 mod_page=1 manifest_hits=1 tmp_hits_old=0 tmp=D:\ymy\jj-agent\neg3821_452z62gr\t13 cleaned=rmtree-base recover=baseline-rerun sha-synced
 [T14] ctx_counts=000016_Index_Methodology_cn.pdf:1;000905_Index_Methodology_cn.pdf:1;000922_Index_Methodology_cn.pdf:1;000942_Index_Methodology_cn.pdf:1;20231208175434-399997_Index_Methodology_cn.pdf:1;H30184_Index_Methodology_cn.pdf:1
 [T14] target=000016_Index_Methodology_cn.pdf nctx_before=1 append-fake-second page=1 literal=000016
 [T14] inject=non-first-context tamper fake second ctx
@@ -127,6 +129,8 @@ PASS-N=24 FAIL-N=0
 [T15] expected=C21 actual=C21 rc=1 extra_n=0 verdict=OK
 [T15] obj=two-bogus-contexts file=000016_Index_Methodology_cn.pdf nctx_before=1 nctx_after=3 tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun
 [T15-evidence] FAIL C21 hit-context-match ctx-not-in-page:000016_Index_Methodology_cn.pdf:p1:i1;ctx-not-in-page:000016_Index_Methodology_cn.pdf:p1:i2
+[T15] detail-has-filename=True has-i1=True has-i2=True only-C21=True
+[T15] detail-verdict=OK
 [T13] tmp_cleanup_removed_with_base=True
 [T14] tmp_cleanup_manifest_only_removed_with_base=True
 [T15] tmp_cleanup_manifest_only_removed_with_base=True

@@ -641,11 +641,11 @@ def run_content_checks(m, gen_text, root, skip_db):
                 c21_bad.append('ctx-page-missing:' + _fn + ':i' + str(_ci))
                 continue
             if _pg in (_fln or []):
-                c21_bad.append('ctx-page-failed:' + _fn + ':p' + str(_pg))
+                c21_bad.append('ctx-page-failed:' + _fn + ':p' + str(_pg) + ':i' + str(_ci))
                 continue
             _tx = _per.get(_pg, '')
             if (not isinstance(_tx, str)) or len(_tx.strip()) == 0:
-                c21_bad.append('ctx-page-empty:' + _fn + ':p' + str(_pg))
+                c21_bad.append('ctx-page-empty:' + _fn + ':p' + str(_pg) + ':i' + str(_ci))
                 continue
             if (not isinstance(_cx, str)) or len(_cx) == 0:
                 c21_bad.append('ctx-empty:' + _fn + ':i' + str(_ci))
@@ -740,6 +740,35 @@ def run_content_checks(m, gen_text, root, skip_db):
         ok('C24')
     else:
         bad('C24', 'report-manifest-scan', ';'.join(c24_bad[:3]))
+
+    c25_bad = []
+    _c25_pin = '593cf2b1d97c2db1c67a0b25435b94688a697ecd'
+    if m.get('input_head', '') != _c25_pin:
+        c25_bad.append('input-head-mismatch')
+    try:
+        _c25_man_text = json.dumps(m, ensure_ascii=False)
+    except Exception:
+        _c25_man_text = ''
+        c25_bad.append('manifest-dump-failed')
+    if _c25_pin not in _c25_man_text:
+        c25_bad.append('manifest-missing-pin')
+    try:
+        _c25_rep_text = SUPPLEMENT_REPORT.read_text(encoding='utf-8')
+    except Exception:
+        _c25_rep_text = ''
+        c25_bad.append('report-unreadable')
+    if _c25_pin not in _c25_rep_text:
+        c25_bad.append('report-missing-pin')
+    if 'af4b8a7' in _c25_man_text:
+        c25_bad.append('manifest-has-old-head')
+    if 'af4b8a7' in _c25_rep_text:
+        c25_bad.append('report-has-old-head')
+    if _c25_pin not in (gen_text or ''):
+        c25_bad.append('gen-missing-pin')
+    if not c25_bad:
+        ok('C25')
+    else:
+        bad('C25', 'input-head-pinned', ';'.join(c25_bad[:3]))
     return passed, failed
 def print_results(passed, failed):
     for cid in passed:
@@ -1081,9 +1110,28 @@ def neg_tests(m_orig):
     mp15ev = write_tmp_manifest(d15ev, '15ev')
     cmd15ev = _checks_only_cmd(mp15ev)
     r15ev = subprocess.run(cmd15ev, cwd=str(ROOT), capture_output=True, text=True, encoding='utf-8')
+    _t15_detail_lines = []
     for _ln in (r15ev.stdout or '').splitlines():
         if _ln.startswith('FAIL'):
             print('[T15-evidence] ' + _ln)
+            _t15_detail_lines.append(_ln)
+    _t15_detail_text = '\n'.join(_t15_detail_lines)
+    _t15_has_filename = '000016_Index_Methodology_cn.pdf' in _t15_detail_text
+    _t15_has_i1 = ':i1' in _t15_detail_text
+    _t15_has_i2 = ':i2' in _t15_detail_text
+    _t15_fail_cids = []
+    for _ln in _t15_detail_lines:
+        _mm = re.match(r'FAIL\s+(C\d\d)\b', _ln)
+        if _mm:
+            _t15_fail_cids.append(_mm.group(1))
+    _t15_only_c21 = set(_t15_fail_cids) == {'C21'}
+    _t15_detail_ok = bool(_t15_has_filename and _t15_has_i1 and _t15_has_i2 and _t15_only_c21)
+    print('[T15] detail-has-filename=' + str(_t15_has_filename) + ' has-i1=' + str(_t15_has_i1) + ' has-i2=' + str(_t15_has_i2) + ' only-C21=' + str(_t15_only_c21))
+    for _r in results:
+        if _r.get('tag') == '15':
+            _r['verdict'] = bool(_r.get('verdict') and _t15_detail_ok)
+            _r['detail_ok'] = _t15_detail_ok
+    print('[T15] detail-verdict=' + ('OK' if _t15_detail_ok else 'FAIL'))
     shutil.rmtree(base_tmp, ignore_errors=True)
     cleaned = not base_tmp.exists()
     print('[T13] tmp_cleanup_removed_with_base=' + str(cleaned))
