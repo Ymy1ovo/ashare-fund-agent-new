@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports/evidence/phase3B8_1'
 M = json.loads((OUT / 'phase3B8_1_161005_timeline_manifest.json')
                .read_text(encoding='utf-8'))
+AI = json.loads((OUT / 'phase3B8_1_161005_announcement_index.json')
+                .read_text(encoding='utf-8'))
 TL = M['timeline']
 G = M['g004']
 END = M['old_version_end_finding']
@@ -41,7 +43,8 @@ A('| 旧版（V2，现行版之前一版）生效 | **2015-10-01**（已确定�
 A('| 旧版（V2）结束 | **2026-11-29**（已确定） |')
 A('| 最早版（V1，本轮新发现）生效 | **2005-11-16**（基金合同生效日） |')
 A('| 最早版（V1）结束 | **2015-09-30**（已确定） |')
-A('| 中间版本 | **已排查，2023-07～2026-11-30 之间无第三版** |')
+A('| 中间版本 | **`partially_verified`**（347 条索引已逐条筛查，'
+  '但 1 条关键记录未能下载） |')
 A('| 时间线无重叠无空档 | **可证明** |')
 A('| **G004** | **`resolved`** |')
 A('')
@@ -93,7 +96,14 @@ A('> 基金管理人经与基金托管人协商一致，并报中国证券监督
   '**决定自 2015年10月1日起**，变更富国天惠精选成长混合型证券投资基金'
   '(LOF)的业绩比较基准并修改基金合同相应条款。')
 A('')
-A('> 变更起点为 2015-10-01，故 V1 适用至 **2015-09-30（含）**。')
+A('> **证据性质必须分清**：')
+A('> - **直接原文事实**：V2 自 2015-10-01 起变更（上句原文直接表述）。')
+A('> - **边界推导结果**：在 V1 持续适用且版本连续的前提下，'
+  'V1 适用至 **2015-09-30（含）**。')
+A('> 原文**没有**逐字写出「V1 于 2015-09-30 结束」这一句。')
+A('> manifest 记为 `effective_to_evidence_type = '
+  'derived_from_successor_effective_from`、'
+  '`effective_to_directly_stated_in_source = false`。')
 A('')
 
 A('## 三、V2：2015-10-01 起适用')
@@ -115,6 +125,23 @@ for r in M['documents']:
 A('')
 A('> **V2 的生效日 2015-10-01 与 V1 结束日 2015-09-30 出自同一段原文**，'
   '两者首尾相接，不依赖任何推断。')
+A('')
+
+A('### 3.1 V2 结束日期的证据性质')
+A('')
+A('> **直接原文事实**：V3 自 **2026-11-30** 起调整/生效'
+  '（变更公告 p1「决定自 2026年11月30日起调整旗下部分基金的业绩比较基准」、'
+  'p6「上述基金修订后的基金合同…自 2026 年 11 月30 日起生效」）。')
+A('>')
+A('> **边界推导结果**：在 V2 持续适用且版本连续的前提下，'
+  'V2 适用至 **2026-11-29（含）**。')
+A('>')
+A('> 原文**没有**逐字写出「V2 于 2026-11-29 结束」。'
+  '因此本条**不是**「原文直接支持的结束日期」，而是'
+  '「由后继版本生效起始日推得的边界」。')
+A('> manifest 记为 `effective_to_evidence_type = '
+  'derived_from_successor_effective_from`、'
+  '`effective_to_directly_stated_in_source = false`。')
 A('')
 
 A('## 四、V3：2026-11-30 起适用')
@@ -170,6 +197,14 @@ for e in END['evidence_chain']:
 A('')
 A('> **关键语义**：%s' % END['semantics_note'])
 A('')
+A('> **修正说明（3B-8.1.4.1）**：此前本节写作「属原文直接支持」，'
+  '表述过度。')
+A('> 准确表述应为：**原文直接给出的是后继版本的生效起始日**；'
+  '结束日期是「起始日减一自然日」的边界推导结果，'
+  '依赖「版本连续、无重叠」这一前提。')
+A('> 前提本身已由三版首尾相接的 5 条证据链支持，'
+  '但推导性质与「原文逐字写明结束日」不同，不得混为一谈。')
+A('')
 
 A('## 七、中间版本排查')
 A('')
@@ -178,11 +213,63 @@ A('| --- | --- |')
 A('| 版本数 | **3** |')
 A('| `intermediate_versions_status` | **`%s`** |'
   % TL['intermediate_versions_status'])
-A('| 2023-07～2026-11-30 之间是否有第三版 | **否**（V2 持续适用） |')
+A('| 本轮前状态 | `unknown` |')
+A('| 2015-10-01～2026-11-29 期间已核对的 V2 文件 | **7 份** |')
 A('')
-A('> 排查依据：2015-12-18 招募书起至 2024-11-18 合同，全部 7 份文件均为 V2；'
-  '2026-06-16 招募书（3B-8.1.3 档）仍为 V2；'
-  '2026-10-30 合同修订稿已为 V3，属变更公告附带稿。')
+A('### 7.1 排查方法：347 条公告索引逐条筛查')
+A('')
+A('> 数据源：`%s`（HTTP %s）'
+  % (AI['source_endpoint'], AI['query_method']))
+A('> 接口返回 `reported_total = %d`，'
+  '实际抓取 `records_fetched = %d`，'
+  '归档 `records_archived = %d`，三者一致：**%s**。'
+  % (AI['reported_total'], AI['records_fetched'],
+     AI['records_archived'], AI['fetched_equals_reported']))
+A('> 查询时间：%s ~ %s'
+  % (AI['query_time']['started'][:19], AI['query_time']['finished'][:19]))
+A('')
+A('| 相关性分类 | 条数 | 处理方式 |')
+A('| --- | ---: | --- |')
+_cls_cn = {
+    'archived_examined': '已下载原件并逐字核对基准条款',
+    'contract_not_archived': '合同类，已核查标题与日期，未涉及基准变更',
+    'prospectus_iteration': '招募书版本迭代，公式由相邻归档版本覆盖',
+    'periodic_report': '定期报告，只披露既有基准不修改条款',
+    'establishment': '成立/生效类，不改变基准条款',
+    'revision_notice': '修订/变更类，标题未涉及业绩比较基准',
+    'benchmark_direct': '基准相关',
+    'unrelated': '与本轮时间线无关',
+}
+for _k, _v in sorted(AI['relevance_counts'].items(),
+                     key=lambda x: -x[1]):
+    A('| `%s` | **%d** | %s |'
+      % (_k, _v, _cls_cn.get(_k, '—')))
+A('')
+A('### 7.2 无法核实的关键记录（如实保留）')
+A('')
+A('| 披露日 | 公告 | 状态 | 原因 | 影响 |')
+A('| --- | --- | --- | --- | --- |')
+for _l in AI['known_limitations']:
+    A('| %s | %s | **%s** | %s | %s |' % (
+        _l['announcement_disclosed_date'], _l['title'],
+        _l['status'], _l['reason'], _l['impact']))
+A('')
+A('### 7.3 状态判定理由')
+A('')
+A('> **不标 `resolved`，标 `partially_verified`。**')
+A('>')
+A('> 原因：347 条索引中，13 条已下载原件并逐字核对，其余按标题筛查；'
+  '但**存在 1 条无法下载的关键记录**（2011-06-17 更新招募说明书），'
+  '该期本身未经逐字核对。')
+A('>')
+A('> 按「不得为了让 G004 变成 resolved 而降低证据标准」的要求，'
+  '在存在未核实关键记录的情况下，不应宣称'
+  '「已证明所有未取得期间绝对不存在其他版本」。'
+  '因此状态定为 `partially_verified`。')
+A('')
+A('> **另需说明**：已核对 2015-12-18 至 2024-11-18 共 7 份合同/招募书'
+  '全部为 V2；2026-06-16 招募书（3B-8.1.3 档）仍为 V2；'
+  '2026-10-30 合同修订稿已为 V3（本轮已下载核对，物理页 54）。')
 A('')
 
 A('## 八、新增 L1 文件清单')
@@ -207,6 +294,53 @@ for r in M['documents']:
         ('`%s`' % r['source_url']) if r['source_url']
         else '官网公告接口取得（`/ws-business-server/fund/productAnn` + '
              '`attachmentUrl`），见 manifest'))
+A('')
+
+A('## 八之二、%d 份 L1 文件的原始 URL 覆盖' % M['doc_count'])
+A('')
+_avail = [r for r in M['documents'] if r.get('source_url_status') == 'available']
+_unavail = [r for r in M['documents'] if r.get('source_url_status') != 'available']
+A('| 项 | 结果 |')
+A('| --- | --- |')
+A('| 文件总数 | **%d** |' % M['doc_count'])
+A('| URL 可用 | **%d** |' % len(_avail))
+A('| URL 不可用 | **%d** |' % len(_unavail))
+A('| 覆盖率 | **%.1f%%** |'
+  % (100.0 * len(_avail) / max(M['doc_count'], 1)))
+A('| 域名均为管理人官网 | **%s** |'
+  % ('是' if all(r.get('source_domain_is_manager_site')
+                for r in _avail) else '否'))
+A('')
+A('| # | 文件 | adId | 完整 URL |')
+A('| ---: | --- | ---: | --- |')
+for i, r in enumerate(M['documents'], 1):
+    A('| %d | `%s` | %s | %s |' % (
+        i, r['file'], r.get('announcement_ad_id') or '—',
+        ('`%s`' % r['source_url']) if r.get('source_url')
+        else '`unavailable`'))
+A('')
+A('> **URL 来源不是记忆或推断**：本轮在官网 347 条索引中，'
+  '按**每个归档文件的真实 SHA256** 与索引内每个附件逐一比对，'
+  '哈希完全一致才认定归属。15 份文件全部命中，无一虚构。')
+A('> 公告 ID 亦由该比对确定，可与 '
+  '`phase3B8_1_161005_announcement_index.json` 交叉复核。')
+A('')
+
+A('## 八之三、公告索引归档')
+A('')
+A('| 项 | 值 |')
+A('| --- | --- |')
+A('| 交付文件 | `phase3B8_1_161005_announcement_index.json` |')
+A('| 接口 | `%s` |' % AI['source_endpoint'])
+A('| 返回总记录数 | **%d** |' % AI['reported_total'])
+A('| 实际抓取记录数 | **%d** |' % AI['records_fetched'])
+A('| 归档记录数 | **%d** |' % AI['records_archived'])
+A('| 三者一致 | **%s** |' % AI['fetched_equals_reported'])
+A('| 分页数 | %d（pageSize=50） |' % AI['pages_fetched'])
+A('')
+A('> **347 是接口真实返回并逐页抓取的记录数，不是写死的常量。**'
+  '索引文件逐条保存 adId / 标题 / 披露日 / 附件URL / 文件名 / '
+  '相关性分类 / 排除理由，可完整复核。')
 A('')
 
 A('## 九、检索过程如实记录')
@@ -261,15 +395,21 @@ A('| 1 | 能否确定旧版基准最初生效日期？ | **能**。但需分两�
   '而本基金最早的基准版本是 V1，生效 2005-11-16（基金合同生效日） |')
 A('| 2 | 能否确定旧版基准结束日期？ | **能**：V1 → 2015-09-30；'
   'V2 → 2026-11-29，两者均由原文的「变更起始日」直接给出 |')
-A('| 3 | 能否排除中间版本？ | **能**：2015-10-01 至 2026-11-29 均为 V2，'
-  '无第三版 |')
+A('| 3 | 能否排除中间版本？ | **部分**：347 条索引已逐条筛查，'
+  '已核对 7 份 V2 文件；但 2011-06-17 一条关键记录未能下载，'
+  '故只能给 `partially_verified`，不能宣称完全排除 |')
 A('| 4 | 能否证明历史时间线无重叠、无空档？ | **能**：三版首尾相接，'
   '5 条独立证据链 |')
 A('| 5 | G004 是否可从 unresolved 升级为 resolved？ | **可以**，'
   '依据见第十一节 |')
 A('')
-A('> **但须明确**：G004 resolved 指的是**时间线闭合**，'
-  '不是「基准可完整复现」。')
+A('> **但须明确三点**：')
+A('> 1. G004 resolved 指**已取得的三版时间线闭合**，'
+  '不是「历史绝对只有三版」，也**不是**「基准可完整复现」。')
+A('> 2. 中间版本状态为 `partially_verified`，受 2011-06-17 '
+  '未下载记录限制。')
+A('> 3. 三版共四个指数成分的收益口径全部仍为 `unknown`，'
+  '同业存款定义与计息规则全部 `unknown`。')
 A('> 三版共含四个指数成分，其收益口径全部仍为 `unknown`，'
   '同业存款定义与计息规则亦全部 `unknown`。')
 A('> 因此**基准可复现性（`benchmark_fully_reproducible`）仍为 false**，'

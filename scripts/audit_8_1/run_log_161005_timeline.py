@@ -9,6 +9,7 @@ OUT = ROOT / 'reports/evidence/phase3B8_1'
 PY = str(ROOT / '.venv/Scripts/python.exe')
 
 steps = [
+    ('重建公告索引', 'scripts/audit_8_1/gen_161005_ann_index.py'),
     ('重建时间线 manifest', 'scripts/audit_8_1/gen_161005_timeline.py'),
     ('重建补证报告', 'scripts/audit_8_1/gen_report_161005_timeline.py'),
     ('验证与负向测试', 'scripts/audit_8_1/verify_161005_timeline.py'),

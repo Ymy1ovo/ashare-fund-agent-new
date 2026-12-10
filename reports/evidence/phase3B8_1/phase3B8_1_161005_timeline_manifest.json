@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.1.4",
- "generated_at": "2026-12-10T13:26:32.198017",
- "input_head": "0f258c0a7f794746f9338312907a1b69c502a506",
+ "generated_at": "2026-12-10T13:40:38.356383",
+ "input_head": "80e15c3b0bb4a5cc49b47cdc263b9987f22e94a9",
  "fund_code": "161005",
  "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
  "scope_note": "本轮为 G004 时间线定向补证，不重做 3B-8.1.3",
@@ -37,7 +37,12 @@
    "bytes": 557326,
    "sha256": "8737a8a55bd21cb7cafaf66ee0a9c88ccca946dadcd12ad5e8fbdd538cc52b6b",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 59266,
+   "attachment_url_path": "/olddate/105660.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_prospectus_2005-09-16.pdf",
@@ -70,7 +75,12 @@
    "bytes": 377772,
    "sha256": "9143e9dc67aa327a0a72c1cd3bafb8a6f1376f02b7a272cdb7fcac560bd476ef",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 59263,
+   "attachment_url_path": "/olddate/105662.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_effective_notice_2005-11-17.pdf",
@@ -80,7 +90,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": "https://www.fullgoal.com.cn/wbs-file/wsnotice/20051117/2f56c3f43cc6440e9c9c9ab74bf55197",
+   "source_url": "https://www.fullgoal.com.cn/wbs-file/wsnotice/20051117/2f56c3f43cc6440e9c9c9ab74bf55197.pdf",
    "document_cover_date": "二〇〇五年十一月十七日",
    "announcement_disclosed_date": "2005-11-17",
    "clause_page_physical": null,
@@ -96,7 +106,12 @@
    "bytes": 64668,
    "sha256": "8f600f563499920c628dca1891e81d2ea627d1b986af7140ee7e20dac160f086",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 59287,
+   "attachment_url_path": "/wbs-file/wsnotice/20051117/2f56c3f43cc6440e9c9c9ab74bf55197.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_2017-03-23.pdf",
@@ -106,7 +121,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/fck/userfiles/file/1490232643048-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2017-03-23",
    "clause_page_physical": 52,
@@ -126,7 +141,12 @@
    "bytes": 1114105,
    "sha256": "cd7e9f0ea9c2541dead79e795e986df1777c6f336f345b21f6002d7b8752a7d8",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 65385,
+   "attachment_url_path": "/upload/fck/userfiles/file/1490232643048-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_2018-03-24.pdf",
@@ -136,7 +156,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/fck/userfiles/file/1521879061931-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2018-03-24",
    "clause_page_physical": 54,
@@ -156,7 +176,12 @@
    "bytes": 1135313,
    "sha256": "4de136feb897488beaccbae17c799af0219c73a079d2eefd6c878b545288d671",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 67150,
+   "attachment_url_path": "/upload/fck/userfiles/file/1521879061931-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_2020-01-21.pdf",
@@ -166,7 +191,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/pdf/1579591519472-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2020-01-21",
    "clause_page_physical": 54,
@@ -186,7 +211,12 @@
    "bytes": 1148733,
    "sha256": "d05fd84b9b10afe67ffaf5b3273271f5df7bd9fc40ce0c3a23ab74969ce06064",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 72551,
+   "attachment_url_path": "/upload/pdf/1579591519472-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_2020-12-26.pdf",
@@ -196,7 +226,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/pdf/1608948561526-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2020-12-26",
    "clause_page_physical": 54,
@@ -212,7 +242,12 @@
    "bytes": 538444,
    "sha256": "b73e4a3fea9135e97398653fd3229652dacf98ae5999bdc733d10482864a55f5",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 76364,
+   "attachment_url_path": "/upload/pdf/1608948561526-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_2023-07-08.pdf",
@@ -222,7 +257,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/fck/userfiles/file/1688803914629-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2023-07-08",
    "clause_page_physical": 54,
@@ -242,7 +277,12 @@
    "bytes": 1234421,
    "sha256": "d539337cfc86117b4befecd31ac0f666bdb8bed56b9acbf04da4c60ff9ec4dad",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 86136,
+   "attachment_url_path": "/upload/fck/userfiles/file/1688803914629-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_contract_2024-11-18.pdf",
@@ -252,7 +292,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/fck/userfiles/file/1731892675667-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2024-11-18",
    "clause_page_physical": 54,
@@ -272,7 +312,78 @@
    "bytes": 1558264,
    "sha256": "328d2e82eeda01fe6ee3bfb1e01adb64fe8cd3371ee1af0ea0e472f6c810ea89",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 94840,
+   "attachment_url_path": "/upload/fck/userfiles/file/1731892675667-fuguotianhuijingxuanchengzhanghunhexingzhengquantouzijijin(LOF)jijinhetong.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
+  },
+  {
+   "file": "161005_contract_2026-10-30.pdf",
+   "raw_path": "reports/evidence/phase3B8_1/raw_161005_timeline/161005_contract_2026-10-30.pdf",
+   "doc_kind": "fund_contract",
+   "title": "基金合同（2026年10月，变更公告附带的修订稿）",
+   "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
+   "evidence_level": "L1",
+   "evidence_channel": "fund_manager_official_website",
+   "source_url": "https://www.fullgoal.com.cn/wbs-file/wsnotice/20261030/55e8aeb1c3784a40a26fa75b2b1db596.pdf",
+   "document_cover_date": null,
+   "announcement_disclosed_date": "2026-10-30",
+   "clause_page_physical": 54,
+   "clause_page_footer": "3-52",
+   "page_offset_physical_minus_footer": 2,
+   "formula_class": "V3",
+   "formula_in_document": "沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*5%+同业存款利率*5%",
+   "formula_fragments_found": [
+    "沪深300指数收益率*90%",
+    "中债-国债总全价（1-3年）指数收益率*5%",
+    "同业存款利率*5%"
+   ],
+   "formula_verified_by_extraction": true,
+   "pdf_font_cid_broken": false,
+   "extraction_note": "正常抽取",
+   "is_standalone_benchmark_version": false,
+   "bytes": 1311523,
+   "sha256": "4863ba56e78c069063a665fc89103dec468ca094b9fc198ff558065e58980f8f",
+   "exists": true,
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 109317,
+   "attachment_url_path": "/wbs-file/wsnotice/20261030/55e8aeb1c3784a40a26fa75b2b1db596.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
+  },
+  {
+   "file": "161005_contract_summary_2005-09-16.pdf",
+   "raw_path": "reports/evidence/phase3B8_1/raw_161005_timeline/161005_contract_summary_2005-09-16.pdf",
+   "doc_kind": "contract_summary",
+   "title": "基金合同摘要（2005年首发）",
+   "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
+   "evidence_level": "L1",
+   "evidence_channel": "fund_manager_official_website",
+   "source_url": "https://www.fullgoal.com.cn/olddate/105659.pdf",
+   "document_cover_date": null,
+   "announcement_disclosed_date": "2005-09-16",
+   "clause_page_physical": null,
+   "clause_page_footer": null,
+   "page_offset_physical_minus_footer": null,
+   "formula_class": null,
+   "formula_in_document": null,
+   "formula_fragments_found": [],
+   "formula_verified_by_extraction": false,
+   "pdf_font_cid_broken": false,
+   "extraction_note": "正常抽取",
+   "is_standalone_benchmark_version": false,
+   "bytes": 70607,
+   "sha256": "0cd625b67b2392755c400efac799832bc0698f8d5f0e1cb542b38873344c5a67",
+   "exists": true,
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 59267,
+   "attachment_url_path": "/olddate/105659.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_prospectus_2015-06-10.pdf",
@@ -282,7 +393,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/fck/userfiles/file/2015-06-09-175126-fgthjxczhhxzqtzjj(LOF)gxzmsmszw(2015nd1h).pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2015-06-10",
    "clause_page_physical": 77,
@@ -305,7 +416,12 @@
    "bytes": 1433979,
    "sha256": "ef6264dcbd8cbcdbcb7a5769e2db074ec43763e5a2736782442d688204b7757d",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 63118,
+   "attachment_url_path": "/upload/fck/userfiles/file/2015-06-09-175126-fgthjxczhhxzqtzjj(LOF)gxzmsmszw(2015nd1h).pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_prospectus_2015-12-18.pdf",
@@ -315,7 +431,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/fck/userfiles/file/1463106162546-clean-fgthjxczhhxzqtzjj(LOF)gxzmsmszw(2015nd2h).pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2015-12-18",
    "clause_page_physical": 77,
@@ -335,7 +451,12 @@
    "bytes": 1854483,
    "sha256": "7c7ddde47dbac531edbcc17589d72215567963c51dfa1a7aad1ebbb6a954ec6f",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 63866,
+   "attachment_url_path": "/upload/fck/userfiles/file/1463106162546-clean-fgthjxczhhxzqtzjj(LOF)gxzmsmszw(2015nd2h).pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_halfyear_2015.pdf",
@@ -345,7 +466,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/pdf/2015-08-27-152825-fgthjxczhhxzqtzjje0ywnbndbgzy.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2015-08-27",
    "clause_page_physical": 5,
@@ -368,7 +489,12 @@
    "bytes": 666302,
    "sha256": "9b076b276b55863294699ffd89e145ad7468f57f7407fe7d4da8d7ad59a04d38",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 63527,
+   "attachment_url_path": "/upload/pdf/2015-08-27-152825-fgthjxczhhxzqtzjje0ywnbndbgzy.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   },
   {
    "file": "161005_q4report_2015-12-31.pdf",
@@ -378,7 +504,7 @@
    "publisher": "富国基金管理有限公司（官网 fullgoal.com.cn）",
    "evidence_level": "L1",
    "evidence_channel": "fund_manager_official_website",
-   "source_url": null,
+   "source_url": "https://www.fullgoal.com.cn/upload/pdf/2016-01-20-104246-fgthjxczhhxzqtzjje0ywnd4jdbg.pdf",
    "document_cover_date": null,
    "announcement_disclosed_date": "2016-01-20",
    "clause_page_physical": 3,
@@ -398,14 +524,19 @@
    "bytes": 267142,
    "sha256": "554598185abd0d7d41ea7437b7a2392cce9da8d57438cc376a7a9bf95bfc476d",
    "exists": true,
-   "locate_mode": "PDF 物理页"
+   "locate_mode": "PDF 物理页",
+   "announcement_ad_id": 63977,
+   "attachment_url_path": "/upload/pdf/2016-01-20-104246-fgthjxczhhxzqtzjje0ywnd4jdbg.pdf",
+   "source_url_status": "available",
+   "source_domain": "www.fullgoal.com.cn",
+   "source_domain_is_manager_site": true
   }
  ],
- "doc_count": 13,
+ "doc_count": 15,
  "all_exist": true,
  "all_sha_recorded": true,
  "all_formula_verified": true,
- "formula_verified_file_count": 11,
+ "formula_verified_file_count": 12,
  "formula_cid_broken_files": [
   "161005_contract_2020-12-26.pdf"
  ],
@@ -478,6 +609,9 @@
    "effective_from_semantics": "生效日期来源为基金合同生效公告对「基金合同生效日」的明确表述。该合同正文载明的业绩比较基准即为本版本，故本版本基准自合同生效日起适用。公告未再单独表述「业绩比较基准于X日生效」。",
    "effective_to": "2015-09-30",
    "effective_to_status": "confirmed",
+   "effective_to_evidence_type": "derived_from_successor_effective_from",
+   "effective_to_derivation_rule": "后继版本 V2 的生效起始日为 2015-10-01（原文直接表述「决定自2015年10月1日起变更」），且版本连续无重叠，故 V1 适用至其前一自然日 2015-09-30（含）。本文未在原文中逐字出现「V1 于 2015-09-30 结束」。",
+   "effective_to_directly_stated_in_source": false,
    "effective_to_evidence": [
     {
      "file": "161005_q4report_2015-12-31.pdf",
@@ -557,6 +691,9 @@
    ],
    "effective_to": "2026-11-29",
    "effective_to_status": "confirmed",
+   "effective_to_evidence_type": "derived_from_successor_effective_from",
+   "effective_to_derivation_rule": "后继版本 V3 的生效起始日为 2026-11-30（公告 p1 原文「决定自2026年11月30日起调整」、p6「自2026年11月30日起生效」），且版本连续无重叠，故 V2 适用至其前一自然日 2026-11-29（含）。原文未逐字写出「V2 于 2026-11-29 结束」。",
+   "effective_to_directly_stated_in_source": false,
    "effective_to_evidence": [
     {
      "file": "161005_benchmark_change_notice_01.pdf",
@@ -633,6 +770,9 @@
    "effective_from_status": "confirmed",
    "effective_to": null,
    "effective_to_status": "open",
+   "effective_to_evidence_type": "not_applicable_current_version",
+   "effective_to_derivation_rule": "现行有效版本，无结束日期",
+   "effective_to_directly_stated_in_source": false,
    "evidence_level": "L2"
   }
  ],
@@ -648,14 +788,22 @@
   "old_version_effective_from_status": "confirmed",
   "old_version_effective_to": "2026-11-29",
   "old_version_effective_to_status": "confirmed",
+  "old_version_effective_to_evidence_type": "derived_from_successor_effective_from",
+  "old_version_effective_to_directly_stated_in_source": false,
+  "old_version_effective_to_derivation_rule": "由 V3 生效起始日 2026-11-30 减一自然日推得；原文未逐字表述 V2 结束日期",
   "earliest_version_id": "V1",
   "earliest_version_effective_from": "2005-11-16",
   "earliest_version_effective_from_status": "confirmed",
   "earliest_version_effective_to": "2015-09-30",
   "earliest_version_effective_to_status": "confirmed",
-  "intermediate_versions_status": "resolved",
-  "intermediate_versions_note": "本轮已查明：2023-07 至 2026-11-30 之间不存在第三个基准版本，V2 自 2015-10-01 起持续适用至 2026-11-29；此前未知的更早版本 V1 已被发现并定位（2005-11-16 至 2015-09-30）。",
+  "earliest_version_effective_to_evidence_type": "derived_from_successor_effective_from",
+  "earliest_version_effective_to_directly_stated_in_source": false,
+  "earliest_version_effective_to_derivation_rule": "由 V2 生效起始日 2015-10-01 减一自然日推得；原文未逐字表述 V1 结束日期",
+  "intermediate_versions_status": "partially_verified",
+  "intermediate_versions_previous": "unknown",
+  "intermediate_versions_note": "本轮以官网 347 条公告索引逐条筛查为基础：13 条合同类与招募书类关键记录已下载原件并逐字核对；其余 334 条按标题判定与本轮基准时间线无关或为定期报告/版本迭代。但存在 1 条无法下载的关键记录（2011-06-17 更新招募说明书，URL 含控制字符），该期本身未经逐字核对，故不宣称「已证明所有未取得期间绝对不存在其他版本」，状态定为 partially_verified 而非 resolved。",
   "timeline_can_prove_no_overlap_or_gap": true,
+  "timeline_proof_scope_note": "「无重叠、无空档」指已取得的 V1/V2/V3 三版之间首尾相接，不指「已验证历史上不存在未被发现的第四版本」；后者受 2011-06-17 未下载记录限制，见 intermediate_versions_status。",
   "timeline_proof": [
    "V1 生效 2005-11-16 = 基金合同生效日（生效公告原文）",
    "V1 结束 2015-09-30；V2 起始 2015-10-01（同一份 2015Q4 报告原文同时给出变更起始日，两者首尾相接无空档、无重叠）",
@@ -698,12 +846,12 @@
   "new_version_note": "此前仅知 V2/V3 两版；本轮新发现 2005 年首发版 V1（中信标普300 70% + 中信国债指数 25% + 同业存款利率 5%），这是本轮最重要的发现：历史基准版本数为 3，不是 2。"
  },
  "search_log": {
-  "search_time": "2026-12-10T13:26:32.198017",
+  "search_time": "2026-12-10T13:40:38.356383",
   "channels": [
    {
     "channel": "富国基金官网 fullgoal.com.cn",
     "method": "产品页 /fundDetail/161005/index.html + 公告接口 /ws-business-server/fund/productAnn",
-    "result": "取得全量 347 条公告索引（2005-2026），锁定 13 份关键文件并下载原件",
+    "result": "取得全量 347 条公告索引（2005-2026），锁定 15 份关键文件并下载原件",
     "evidence_level": "L1"
    },
    {

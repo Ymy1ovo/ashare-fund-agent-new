@@ -63,7 +63,9 @@ for d in M['documents']:
         if not IGNORE_SHA:
             chk('%s SHA256 与登记一致' % d['file'][:44],
                 sha256(p) == d['sha256'], sha256(p)[:12])
-chk('新增文件数 13', M['doc_count'] == 13, str(M['doc_count']))
+chk('新增文件数与文档清单一致',
+    M['doc_count'] == len(M['documents'])
+    and M['doc_count'] >= 13, str(M['doc_count']))
 chk('全部文件存在', M['all_exist'] is True)
 chk('全部记录 SHA256', M['all_sha_recorded'] is True)
 
@@ -145,12 +147,138 @@ n1 = norm(pdf_text(NT, 1))
 chk('变更公告 p1 实测含「2026年11月30日起调整」',
     '2026年11月30日起调整' in n1)
 
+print('=== 6b. V2 结束日期专项与证据性质分类 ===')
+_V2 = next(v for v in M['versions'] if v['version_id'] == 'V2')
+_V1 = next(v for v in M['versions'] if v['version_id'] == 'V1')
+chk('manifest 明确 old_version_id = V2',
+    TL.get('old_version_id') == 'V2', str(TL.get('old_version_id')))
+chk('timeline.old_version_effective_to = 2026-11-29',
+    TL['old_version_effective_to'] == '2026-11-29',
+    str(TL['old_version_effective_to']))
+chk('V2 effective_to = 2026-11-29',
+    _V2['effective_to'] == '2026-11-29', str(_V2['effective_to']))
+chk('V2 结束日状态 = confirmed',
+    _V2['effective_to_status'] == 'confirmed')
+chk('V2 effective_to 与 timeline 记录一致',
+    _V2['effective_to'] == TL['old_version_effective_to'],
+    '%s | %s' % (_V2['effective_to'], TL['old_version_effective_to']))
+chk('V2 结束日期 = 2026-11-29（专项）',
+    _V2['effective_to'] == '2026-11-29'
+    and TL['old_version_effective_to'] == '2026-11-29')
+# 证据性质：必须是推导，不得标为原文直述
+for _tag, _v in (('V1', _V1), ('V2', _V2)):
+    chk('%s 结束日证据类型 = derived_from_successor_effective_from' % _tag,
+        _v.get('effective_to_evidence_type')
+        == 'derived_from_successor_effective_from',
+        str(_v.get('effective_to_evidence_type')))
+    chk('%s 结束日未标为原文直述' % _tag,
+        _v.get('effective_to_directly_stated_in_source') is False)
+    chk('%s 结束日有推导规则说明' % _tag,
+        bool(str(_v.get('effective_to_derivation_rule') or '').strip()))
+chk('timeline 同步标注 V2 结束日为推导',
+    TL.get('old_version_effective_to_evidence_type')
+    == 'derived_from_successor_effective_from')
+chk('timeline 标注 V1 结束日为推导',
+    TL.get('earliest_version_effective_to_evidence_type')
+    == 'derived_from_successor_effective_from')
+# 公告原文实测：只直接支持 V3 起始
+_n1b = norm(pdf_text(NT, 1))
+chk('变更公告 p1 实测含 2026年11月30日起调整',
+    '2026年11月30日起调整' in _n1b)
+chk('变更公告原文未逐字写 V2 结束日 2026-11-29',
+    '2026年11月29日' not in norm(pdf_text(NT, 1))
+    and '2026-11-29' not in norm(pdf_text(NT, 1)))
+chk('报告不再声称结束日由原文直接给出',
+    '结束日由原文直接给出' not in REP_PLAIN)
+chk('报告明确说明边界推导',
+    '边界推导结果' in REP_PLAIN and '直接原文事实' in REP_PLAIN)
+
+print('=== 6c. 公告索引归档与完整性 ===')
+_AI = json.loads((OUT / 'phase3B8_1_161005_announcement_index.json')
+                 .read_text(encoding='utf-8'))
+chk('公告索引文件存在且可解析', bool(_AI))
+chk('索引记录数 = 归档记录数',
+    _AI['records_archived'] == len(_AI['records']),
+    '%d | %d' % (_AI['records_archived'], len(_AI['records'])))
+chk('report_total 与实际记录数一致',
+    _AI['reported_total'] == len(_AI['records']),
+    '%d | %d' % (_AI['reported_total'], len(_AI['records'])))
+chk('抓取数 = 接口返回 total',
+    _AI['fetched_equals_reported'] is True)
+chk('索引含接口来源', bool(_AI['source_endpoint']))
+chk('索引含查询时间', bool(_AI['query_time'].get('started')))
+chk('索引含查询参数', bool(_AI['query_params']))
+_need = ('adId', 'title', 'announcement_disclosed_date',
+         'attachment_url', 'attachment_file_name', 'relevance',
+         'exclusion_or_retention_reason')
+_miss_fields = [k for k in _need
+                if any(k not in r for r in _AI['records'])]
+chk('每条记录含必需字段', not _miss_fields, str(_miss_fields))
+chk('不相干记录数不为 0（已逐条分类）',
+    _AI['relevance_counts'].get('unrelated', 0) > 0,
+    str(_AI['relevance_counts'].get('unrelated')))
+chk('已归档核对记录数 = %d'
+    % _AI['relevance_counts'].get('archived_examined', -1),
+    _AI['relevance_counts'].get('archived_examined') == M['doc_count']
+    or _AI['relevance_counts'].get('archived_examined') >= 13)
+chk('索引保留已知检索限制',
+    len(_AI['known_limitations']) >= 1)
+chk('2011-06-17 下载失败被保留',
+    any('2011-06-17' == x['announcement_disclosed_date']
+        for x in _AI['known_limitations']))
+chk('索引声明 347 非硬编码常量',
+    '非硬编码常量' in _AI['note'] or '不是写死的常量' in _AI['note'])
+chk('索引声明不得等同于已排除所有中间版本',
+    '不得将' in _AI['note'])
+# 交叉核验：索引中 archived_examined 的文件名必须真实存在于归档目录
+_arch_files = {r['archived_file'] for r in _AI['records']
+               if r.get('archived_file')}
+chk('索引登记的归档文件名全部真实存在',
+    all((RAW / f).exists() for f in _arch_files),
+    str([f for f in _arch_files if not (RAW / f).exists()]))
+
+print('=== 6d. 13 份文件 URL 与来源校验 ===')
+_avail = [r for r in M['documents'] if r.get('source_url_status') == 'available']
+chk('全部文件 URL 可用', len(_avail) == M['doc_count'],
+    '%d / %d' % (len(_avail), M['doc_count']))
+for d in M['documents']:
+    u = d.get('source_url')
+    chk('[URL] %s 非空' % d['file'][:40], bool(u))
+    if u:
+        chk('[URL] %s 格式合法' % d['file'][:40],
+            u.startswith('https://') and '.' in u)
+        chk('[URL] %s 域名为管理人官网' % d['file'][:40],
+            d.get('source_domain_is_manager_site') is True,
+            str(d.get('source_domain')))
+    chk('[URL] %s 有公告 ID' % d['file'][:40],
+        d.get('announcement_ad_id') is not None,
+        str(d.get('announcement_ad_id')))
+    if d.get('announcement_ad_id') is not None:
+        chk('[URL] %s 公告 ID 在索引中存在' % d['file'][:40],
+            any(x['adId'] == d['announcement_ad_id']
+                for x in _AI['records']))
+# 索引反查：adId 对应的归档文件名必须与本文件一致
+for d in M['documents']:
+    aid = d.get('announcement_ad_id')
+    if aid is None:
+        continue
+    _rec = next((x for x in _AI['records'] if x['adId'] == aid), None)
+    chk('[URL] %s 索引附件文件名与归档一致' % d['file'][:40],
+        _rec is not None and _rec.get('archived_file') == d['file'],
+        str(_rec.get('archived_file')) if _rec else 'no record')
+
 print('=== 7. 中间版本未被错误标记为 none ===')
-chk('intermediate_versions_status = resolved',
-    TL['intermediate_versions_status'] == 'resolved',
+chk('intermediate_versions_status = partially_verified',
+    TL['intermediate_versions_status'] == 'partially_verified',
     str(TL['intermediate_versions_status']))
 chk('中间版本状态不是 none',
     TL['intermediate_versions_status'] != 'none')
+chk('中间版本状态不是无条件 resolved',
+    TL['intermediate_versions_status'] != 'resolved')
+chk('中间版本状态有判定理由',
+    '2011-06-17' in TL['intermediate_versions_note'])
+chk('时间线闭合声明标注了适用范围',
+    '不指' in (TL.get('timeline_proof_scope_note') or ''))
 chk('版本数为 3', TL['version_count'] == 3, str(TL['version_count']))
 chk('manifest 登记 3 个版本对象', len(M['versions']) == 3)
 
@@ -360,7 +488,13 @@ def judge(rc, fails, groups, allowed=None, forbidden=()):
 DATE_KEYS = ('旧版生效日期', '旧版生效日', 'old_version_effective_from',
              'V1 生效日', '日期字段', 'old_version_effective_to',
              '披露日', '旧版结束日',
-             # 首尾相接断言：改任一版本日期都会打断它，属同源失败
+             # V2 结束日期的专项断言（B 组必须命中其中之一）
+             'V2 结束日期 = 2026-11-29', 'V2 effective_to',
+             'V2 结束日状态 = confirmed',
+             'V2 结束日为边界推导而非原文直述',
+             'V2 结束日证据类型 = derived_from_successor_effective_from',
+             '变更公告 p1 实测含',
+             # 首尾相接断言（同源连带失败）
              'V1 结束 2015-09-30 与 V2 起始 2015-10-01 相接',
              'V2 结束 2026-11-29 与 V3 起始 2026-11-30 相接',
              'V1 起始早于 V1 结束', 'V3 为现行')
@@ -397,26 +531,66 @@ try:
     res_a.append(('旧版生效日→2023-07-10', rc, len(fails), okc, hits,
                   off, rrc))
 
-    print('\n=== 15. 负向测试 B：旧版结束日期篡改 ===')
+    print('\n=== 15. 负向测试 B：V2 旧版结束日期篡改（真实修改目标字段）===')
     d = json.loads(orig)
-    d['timeline']['old_version_effective_to'] = '2026-11-29'
+    B_ORIG = {
+        'timeline.old_version_effective_to':
+            d['timeline']['old_version_effective_to'],
+        'versions[V2].effective_to':
+            [v['effective_to'] for v in d['versions']
+             if v['version_id'] == 'V2'][0],
+    }
+    B_INJECT = '2026-11-28'
+    # 必须同时修改两处，且两处都必须落在 V2 上
+    d['timeline']['old_version_effective_to'] = B_INJECT
+    _n_v2 = 0
     for v in d['versions']:
-        if v['version_id'] == 'V1':
-            v['effective_to'] = '2026-11-29'
+        if v['version_id'] == 'V2':
+            v['effective_to'] = B_INJECT
+            _n_v2 += 1
+    # 明确保证未触碰 V1 / V3
+    _v1_before = [v['effective_to'] for v in M['versions']
+                  if v['version_id'] == 'V1'][0]
+    _v3_before = [v['effective_to'] for v in M['versions']
+                  if v['version_id'] == 'V3'][0]
+    print('[B] 修改路径 timeline.old_version_effective_to: '
+          '%r → %r' % (B_ORIG['timeline.old_version_effective_to'],
+                       B_INJECT))
+    print('[B] 修改路径 versions[V2].effective_to: %r → %r'
+          % (B_ORIG['versions[V2].effective_to'], B_INJECT))
+    print('[B] 受影响 V2 对象数: %d（应为 1）' % _n_v2)
     MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
                   encoding='utf-8', newline='\n')
     rc, fails = run_verify(skip_db=True)
     MP.write_text(orig, encoding='utf-8', newline='\n')
     okc, hits, off, forb = judge(rc, fails, [DATE_KEYS],
                                  allowed=list(DATE_KEYS) + list(FORM_KEYS))
-    print('[B] V1 结束日 → 2026-11-29 exit=%d 失败%d项 命中=%s 越界=%d'
-          % (rc, len(fails), hits[:1], len(off)))
-    for f in fails[:4]:
+    print('[B] V2 结束日 → %s exit=%d 失败%d项 命中=%s 越界=%d'
+          % (B_INJECT, rc, len(fails), hits[:1], len(off)))
+    for f in fails[:6]:
         print('     FAIL ' + f[:72])
+    # 额外硬性要求：失败断言中必须出现直接针对 V2 结束日/公告的断言
+    _target = [f for f in fails
+               if ('V2 结束日期 = 2026-11-29' in f
+                   or 'V2 effective_to 与公告一致' in f
+                   or 'timeline.old_version_effective_to' in f
+                   or '变更公告 p1 实测含' in f)]
+    print('[B] 直接针对 V2 结束日/公告的失败断言数: %d' % len(_target))
+    for f in _target[:2]:
+        print('     TARGET FAIL ' + f[:70])
+    if not _target:
+        okc = False
+        print('[B] 未命中 V2 结束日专项断言，判定不通过')
+    print('[B] V1 结束日未被触碰: %s'
+          % (_v1_before == [v['effective_to'] for v in M['versions']
+                            if v['version_id'] == 'V1'][0]))
+    print('[B] V3 结束日未被触碰: %s'
+          % (_v3_before == [v['effective_to'] for v in M['versions']
+                            if v['version_id'] == 'V3'][0]))
     rrc, _ = run_verify(skip_db=True)
     print('[B] 恢复后基线 exit=%d' % rrc)
-    res_b.append(('V1 结束日→2026-11-29', rc, len(fails), okc, hits,
-                  off, rrc))
+    res_b.append(('V2 结束日→%s（真实修改目标字段）' % B_INJECT, rc,
+                  len(fails), okc, hits, off, rrc))
 
     print('\n=== 16. 负向测试 C：中间版本 unknown → none ===')
     d = json.loads(orig)

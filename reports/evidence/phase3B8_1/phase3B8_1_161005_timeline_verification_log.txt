@@ -1,12 +1,20 @@
 === 阶段3B-8.1.4 · 161005 G004 时间线补证验证日志 ===
-生成本地时间: 2026-12-10T13:26:27.691011
+生成本地时间: 2026-12-10T13:40:34.955380
+
+====================================================================
+>> 重建公告索引  (scripts/audit_8_1/gen_161005_ann_index.py)
+退出码: 0
+====================================================================
+公告索引已归档
+  reported_total: 347 | records_archived: 347 | 一致: True
+  相关性分布: {'unrelated': 112, 'prospectus_iteration': 66, 'contract_not_archived': 4, 'archived_examined': 15, 'periodic_report': 148, 'establishment': 2}
 
 ====================================================================
 >> 重建时间线 manifest  (scripts/audit_8_1/gen_161005_timeline.py)
 退出码: 0
 ====================================================================
 timeline manifest 已写出
-  文档数: 13 | 全存在: True | 公式实测全过: True
+  文档数: 15 | 全存在: True | 公式实测全过: True
   版本数: 3 -> [('V1', '2005-11-16', '2015-09-30'), ('V2', '2015-10-01', '2026-11-29'), ('V3', '2026-11-30', None)]
   旧版结束日: 2026-11-29 confirmed
   G004: resolved
@@ -49,6 +57,12 @@ OK   161005_contract_2023-07-08.pdf SHA256 与登记一致  d539337cfc86
 OK   161005_contract_2024-11-18.pdf 存在
 OK   161005_contract_2024-11-18.pdf 字节数与登记一致
 OK   161005_contract_2024-11-18.pdf SHA256 与登记一致  328d2e82eeda
+OK   161005_contract_2026-10-30.pdf 存在
+OK   161005_contract_2026-10-30.pdf 字节数与登记一致
+OK   161005_contract_2026-10-30.pdf SHA256 与登记一致  4863ba56e78c
+OK   161005_contract_summary_2005-09-16.pdf 存在
+OK   161005_contract_summary_2005-09-16.pdf 字节数与登记一致
+OK   161005_contract_summary_2005-09-16.pdf SHA256 与登记一致  0cd625b67b23
 OK   161005_prospectus_2015-06-10.pdf 存在
 OK   161005_prospectus_2015-06-10.pdf 字节数与登记一致
 OK   161005_prospectus_2015-06-10.pdf SHA256 与登记一致  ef6264dcbd8c
@@ -61,7 +75,7 @@ OK   161005_halfyear_2015.pdf SHA256 与登记一致  9b076b276b55
 OK   161005_q4report_2015-12-31.pdf 存在
 OK   161005_q4report_2015-12-31.pdf 字节数与登记一致
 OK   161005_q4report_2015-12-31.pdf SHA256 与登记一致  554598185abd
-OK   新增文件数 13  13
+OK   新增文件数与文档清单一致  15
 OK   全部文件存在
 OK   全部记录 SHA256
 === 2. 原始文件未被覆盖（3B-8.1.3 归档） ===
@@ -87,6 +101,10 @@ OK   161005_contract_2023-07-08.pdf 等级 = L1
 OK   161005_contract_2023-07-08.pdf 渠道为管理人官网
 OK   161005_contract_2024-11-18.pdf 等级 = L1
 OK   161005_contract_2024-11-18.pdf 渠道为管理人官网
+OK   161005_contract_2026-10-30.pdf 等级 = L1
+OK   161005_contract_2026-10-30.pdf 渠道为管理人官网
+OK   161005_contract_summary_2005-09-16.pdf 等级 = L1
+OK   161005_contract_summary_2005-09-16.pdf 渠道为管理人官网
 OK   161005_prospectus_2015-06-10.pdf 等级 = L1
 OK   161005_prospectus_2015-06-10.pdf 渠道为管理人官网
 OK   161005_prospectus_2015-12-18.pdf 等级 = L1
@@ -117,9 +135,139 @@ OK   旧版结束日状态 = confirmed
 OK   结束日另有独立证据链
 OK   证据链明确声明非反推
 OK   变更公告 p1 实测含「2026年11月30日起调整」
+=== 6b. V2 结束日期专项与证据性质分类 ===
+OK   manifest 明确 old_version_id = V2  V2
+OK   timeline.old_version_effective_to = 2026-11-29  2026-11-29
+OK   V2 effective_to = 2026-11-29  2026-11-29
+OK   V2 结束日状态 = confirmed
+OK   V2 effective_to 与 timeline 记录一致  2026-11-29 | 2026-11-29
+OK   V2 结束日期 = 2026-11-29（专项）
+OK   V1 结束日证据类型 = derived_from_successor_effective_from  derived_from_successor_effective_from
+OK   V1 结束日未标为原文直述
+OK   V1 结束日有推导规则说明
+OK   V2 结束日证据类型 = derived_from_successor_effective_from  derived_from_successor_effective_from
+OK   V2 结束日未标为原文直述
+OK   V2 结束日有推导规则说明
+OK   timeline 同步标注 V2 结束日为推导
+OK   timeline 标注 V1 结束日为推导
+OK   变更公告 p1 实测含 2026年11月30日起调整
+OK   变更公告原文未逐字写 V2 结束日 2026-11-29
+OK   报告不再声称结束日由原文直接给出
+OK   报告明确说明边界推导
+=== 6c. 公告索引归档与完整性 ===
+OK   公告索引文件存在且可解析
+OK   索引记录数 = 归档记录数  347 | 347
+OK   report_total 与实际记录数一致  347 | 347
+OK   抓取数 = 接口返回 total
+OK   索引含接口来源
+OK   索引含查询时间
+OK   索引含查询参数
+OK   每条记录含必需字段  []
+OK   不相干记录数不为 0（已逐条分类）  112
+OK   已归档核对记录数 = 15
+OK   索引保留已知检索限制
+OK   2011-06-17 下载失败被保留
+OK   索引声明 347 非硬编码常量
+OK   索引声明不得等同于已排除所有中间版本
+OK   索引登记的归档文件名全部真实存在  []
+=== 6d. 13 份文件 URL 与来源校验 ===
+OK   全部文件 URL 可用  15 / 15
+OK   [URL] 161005_contract_2005-09-16.pdf 非空
+OK   [URL] 161005_contract_2005-09-16.pdf 格式合法
+OK   [URL] 161005_contract_2005-09-16.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2005-09-16.pdf 有公告 ID  59266
+OK   [URL] 161005_contract_2005-09-16.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_prospectus_2005-09-16.pdf 非空
+OK   [URL] 161005_prospectus_2005-09-16.pdf 格式合法
+OK   [URL] 161005_prospectus_2005-09-16.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_prospectus_2005-09-16.pdf 有公告 ID  59263
+OK   [URL] 161005_prospectus_2005-09-16.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_effective_notice_2005-11 非空
+OK   [URL] 161005_contract_effective_notice_2005-11 格式合法
+OK   [URL] 161005_contract_effective_notice_2005-11 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_effective_notice_2005-11 有公告 ID  59287
+OK   [URL] 161005_contract_effective_notice_2005-11 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2017-03-23.pdf 非空
+OK   [URL] 161005_contract_2017-03-23.pdf 格式合法
+OK   [URL] 161005_contract_2017-03-23.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2017-03-23.pdf 有公告 ID  65385
+OK   [URL] 161005_contract_2017-03-23.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2018-03-24.pdf 非空
+OK   [URL] 161005_contract_2018-03-24.pdf 格式合法
+OK   [URL] 161005_contract_2018-03-24.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2018-03-24.pdf 有公告 ID  67150
+OK   [URL] 161005_contract_2018-03-24.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2020-01-21.pdf 非空
+OK   [URL] 161005_contract_2020-01-21.pdf 格式合法
+OK   [URL] 161005_contract_2020-01-21.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2020-01-21.pdf 有公告 ID  72551
+OK   [URL] 161005_contract_2020-01-21.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2020-12-26.pdf 非空
+OK   [URL] 161005_contract_2020-12-26.pdf 格式合法
+OK   [URL] 161005_contract_2020-12-26.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2020-12-26.pdf 有公告 ID  76364
+OK   [URL] 161005_contract_2020-12-26.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2023-07-08.pdf 非空
+OK   [URL] 161005_contract_2023-07-08.pdf 格式合法
+OK   [URL] 161005_contract_2023-07-08.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2023-07-08.pdf 有公告 ID  86136
+OK   [URL] 161005_contract_2023-07-08.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2024-11-18.pdf 非空
+OK   [URL] 161005_contract_2024-11-18.pdf 格式合法
+OK   [URL] 161005_contract_2024-11-18.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2024-11-18.pdf 有公告 ID  94840
+OK   [URL] 161005_contract_2024-11-18.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2026-10-30.pdf 非空
+OK   [URL] 161005_contract_2026-10-30.pdf 格式合法
+OK   [URL] 161005_contract_2026-10-30.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_2026-10-30.pdf 有公告 ID  109317
+OK   [URL] 161005_contract_2026-10-30.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_summary_2005-09-16.pdf 非空
+OK   [URL] 161005_contract_summary_2005-09-16.pdf 格式合法
+OK   [URL] 161005_contract_summary_2005-09-16.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_contract_summary_2005-09-16.pdf 有公告 ID  59267
+OK   [URL] 161005_contract_summary_2005-09-16.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_prospectus_2015-06-10.pdf 非空
+OK   [URL] 161005_prospectus_2015-06-10.pdf 格式合法
+OK   [URL] 161005_prospectus_2015-06-10.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_prospectus_2015-06-10.pdf 有公告 ID  63118
+OK   [URL] 161005_prospectus_2015-06-10.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_prospectus_2015-12-18.pdf 非空
+OK   [URL] 161005_prospectus_2015-12-18.pdf 格式合法
+OK   [URL] 161005_prospectus_2015-12-18.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_prospectus_2015-12-18.pdf 有公告 ID  63866
+OK   [URL] 161005_prospectus_2015-12-18.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_halfyear_2015.pdf 非空
+OK   [URL] 161005_halfyear_2015.pdf 格式合法
+OK   [URL] 161005_halfyear_2015.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_halfyear_2015.pdf 有公告 ID  63527
+OK   [URL] 161005_halfyear_2015.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_q4report_2015-12-31.pdf 非空
+OK   [URL] 161005_q4report_2015-12-31.pdf 格式合法
+OK   [URL] 161005_q4report_2015-12-31.pdf 域名为管理人官网  www.fullgoal.com.cn
+OK   [URL] 161005_q4report_2015-12-31.pdf 有公告 ID  63977
+OK   [URL] 161005_q4report_2015-12-31.pdf 公告 ID 在索引中存在
+OK   [URL] 161005_contract_2005-09-16.pdf 索引附件文件名与归档一致  161005_contract_2005-09-16.pdf
+OK   [URL] 161005_prospectus_2005-09-16.pdf 索引附件文件名与归档一致  161005_prospectus_2005-09-16.pdf
+OK   [URL] 161005_contract_effective_notice_2005-11 索引附件文件名与归档一致  161005_contract_effective_notice_2005-11-17.pdf
+OK   [URL] 161005_contract_2017-03-23.pdf 索引附件文件名与归档一致  161005_contract_2017-03-23.pdf
+OK   [URL] 161005_contract_2018-03-24.pdf 索引附件文件名与归档一致  161005_contract_2018-03-24.pdf
+OK   [URL] 161005_contract_2020-01-21.pdf 索引附件文件名与归档一致  161005_contract_2020-01-21.pdf
+OK   [URL] 161005_contract_2020-12-26.pdf 索引附件文件名与归档一致  161005_contract_2020-12-26.pdf
+OK   [URL] 161005_contract_2023-07-08.pdf 索引附件文件名与归档一致  161005_contract_2023-07-08.pdf
+OK   [URL] 161005_contract_2024-11-18.pdf 索引附件文件名与归档一致  161005_contract_2024-11-18.pdf
+OK   [URL] 161005_contract_2026-10-30.pdf 索引附件文件名与归档一致  161005_contract_2026-10-30.pdf
+OK   [URL] 161005_contract_summary_2005-09-16.pdf 索引附件文件名与归档一致  161005_contract_summary_2005-09-16.pdf
+OK   [URL] 161005_prospectus_2015-06-10.pdf 索引附件文件名与归档一致  161005_prospectus_2015-06-10.pdf
+OK   [URL] 161005_prospectus_2015-12-18.pdf 索引附件文件名与归档一致  161005_prospectus_2015-12-18.pdf
+OK   [URL] 161005_halfyear_2015.pdf 索引附件文件名与归档一致  161005_halfyear_2015.pdf
+OK   [URL] 161005_q4report_2015-12-31.pdf 索引附件文件名与归档一致  161005_q4report_2015-12-31.pdf
 === 7. 中间版本未被错误标记为 none ===
-OK   intermediate_versions_status = resolved  resolved
+OK   intermediate_versions_status = partially_verified  partially_verified
 OK   中间版本状态不是 none
+OK   中间版本状态不是无条件 resolved
+OK   中间版本状态有判定理由
+OK   时间线闭合声明标注了适用范围
 OK   版本数为 3  3
 OK   manifest 登记 3 个版本对象
 === 8. 三版公式与权重逐项对照原文 ===
@@ -166,6 +314,7 @@ OK   [原文] 161005_contract_2018-03-24.pdf 物理页 54 含 V2 全部片段  [
 OK   [原文] 161005_contract_2020-01-21.pdf 物理页 54 含 V2 全部片段  []
 OK   [原文] 161005_contract_2023-07-08.pdf 物理页 54 含 V2 全部片段  []
 OK   [原文] 161005_contract_2024-11-18.pdf 物理页 54 含 V2 全部片段  []
+OK   [原文] 161005_contract_2026-10-30.pdf 物理页 54 含 V3 全部片段  []
 OK   [原文] 161005_prospectus_2015-06-10.pdf 物理页 77 含 V1 全部片段  []
 OK   [原文] 161005_prospectus_2015-12-18.pdf 物理页 77 含 V2 全部片段  []
 OK   [原文] 161005_halfyear_2015.pdf 物理页 5 含 V1 全部片段  []
@@ -202,6 +351,8 @@ OK   报告含 161005_contract_2020-01-21.pdf
 OK   报告含 161005_contract_2020-12-26.pdf
 OK   报告含 161005_contract_2023-07-08.pdf
 OK   报告含 161005_contract_2024-11-18.pdf
+OK   报告含 161005_contract_2026-10-30.pdf
+OK   报告含 161005_contract_summary_2005-09-16.pdf
 OK   报告含 161005_prospectus_2015-06-10.pdf
 OK   报告含 161005_prospectus_2015-12-18.pdf
 OK   报告含 161005_halfyear_2015.pdf
@@ -231,14 +382,26 @@ OK   三门禁全部 false
      FAIL V1 结束 2015-09-30 与 V2 起始 2015-10-01 相接
 [A] 恢复后基线 exit=0
 
-=== 15. 负向测试 B：旧版结束日期篡改 ===
-[B] V1 结束日 → 2026-11-29 exit=1 失败1项 命中=['V1 结束 2015-09-30 与 V2 起始 2015-10-01 相接'] 越界=0
-     FAIL V1 结束 2015-09-30 与 V2 起始 2015-10-01 相接
+=== 15. 负向测试 B：V2 旧版结束日期篡改（真实修改目标字段）===
+[B] 修改路径 timeline.old_version_effective_to: '2026-11-29' → '2026-11-28'
+[B] 修改路径 versions[V2].effective_to: '2026-11-29' → '2026-11-28'
+[B] 受影响 V2 对象数: 1（应为 1）
+[B] V2 结束日 → 2026-11-28 exit=1 失败5项 命中=['旧版结束日期 = 2026-11-29  2026-11-28'] 越界=0
+     FAIL 旧版结束日期 = 2026-11-29  2026-11-28
+     FAIL timeline.old_version_effective_to = 2026-11-29  2026-11-28
+     FAIL V2 effective_to = 2026-11-29  2026-11-28
+     FAIL V2 结束日期 = 2026-11-29（专项）
+     FAIL V2 结束 2026-11-29 与 V3 起始 2026-11-30 相接
+[B] 直接针对 V2 结束日/公告的失败断言数: 2
+     TARGET FAIL timeline.old_version_effective_to = 2026-11-29  2026-11-28
+     TARGET FAIL V2 结束日期 = 2026-11-29（专项）
+[B] V1 结束日未被触碰: True
+[B] V3 结束日未被触碰: True
 [B] 恢复后基线 exit=0
 
 === 16. 负向测试 C：中间版本 unknown → none ===
-[C] 中间版本 → none exit=1 失败2项 命中=['intermediate_versions_status = resolved  none'] 越界=0
-     FAIL intermediate_versions_status = resolved  none
+[C] 中间版本 → none exit=1 失败2项 命中=['intermediate_versions_status = partially_verified  none'] 越界=0
+     FAIL intermediate_versions_status = partially_verified  none
      FAIL 中间版本状态不是 none
 [C] 恢复后基线 exit=0
 
@@ -250,7 +413,7 @@ OK   三门禁全部 false
 
 === 18. 负向测试 E：真实 PDF 篡改（副本）===
 [原始PDF] SHA256: 8737a8a55bd21cb7cafaf66ee0a9c88ccca946dadcd12ad5e8fbdd538cc52b6b
-[E] 副本路径: D:\ymy\jj-agent\b81_pdf_pjv6tn69\161005_contract_2005-09-16.pdf
+[E] 副本路径: D:\ymy\jj-agent\b81_pdf_f3o3vj7v\161005_contract_2005-09-16.pdf
 [E] 副本修改前 SHA256: 8737a8a55bd21cb7cafaf66ee0a9c88ccca946dadcd12ad5e8fbdd538cc52b6b
 [E] 副本修改后 SHA256: 17ee755e399308134a1a77b3ca8629d5eaf8cd74115461d2848273590d0560e2
 [E] 命中替换数: 1
@@ -274,13 +437,13 @@ OK   负向测试后 2005 合同原件 SHA256 未变
 ------------------------------------------------------------------
 负向测试判定（退出码/失败数/预期断言命中/无越界失败）
 OK   [A 旧版生效日] 旧版生效日→2023-07-10 | exit=1 失败3项 命中=['旧版生效日期 = 2015-10-01  2023-07-10'] 越界0 恢复基线exit=0
-OK   [B 旧版结束日] V1 结束日→2026-11-29 | exit=1 失败1项 命中=['V1 结束 2015-09-30 与 V2 起始 2015-10-01 相接'] 越界0 恢复基线exit=0
-OK   [C 中间版本] 中间版本→none | exit=1 失败2项 命中=['intermediate_versions_status = resolved  none'] 越界0 恢复基线exit=0
+OK   [B 旧版结束日] V2 结束日→2026-11-28（真实修改目标字段） | exit=1 失败5项 命中=['旧版结束日期 = 2026-11-29  2026-11-28'] 越界0 恢复基线exit=0
+OK   [C 中间版本] 中间版本→none | exit=1 失败2项 命中=['intermediate_versions_status = partially_verified  none'] 越界0 恢复基线exit=0
 OK   [D L1/L2 等级] L2 伪装 L1 | exit=1 失败2项 命中=['161005_contract_2005-09-16.pdf 渠道为管理人官网'] 越界0 恢复基线exit=0
 OK   [E 真实PDF] V1 合同 p50 70%→60%（真实PDF·CID改写） | exit=1 失败2项 命中=["[原文] 161005_contract_2005-09-16.pdf 物理页 50 含 V1 全部片段  ['70%']"] 越界0 恢复基线exit=0
 OK   恢复后基线重新通过
 ------------------------------------------------------------------
-内容验证：通过 189 项，失败 0 项
+内容验证：通过 329 项，失败 0 项
 负向测试总数: 5（A 1 + B 1 + C 1 + D 1 + E 1，全部按预期断言判定）
 ==================================================================
 总判定: PASS

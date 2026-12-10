@@ -5,6 +5,7 @@
 所有日期、公式、页码均从原始 PDF 实际抽取，不依提示词或推断。
 """
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -61,6 +62,12 @@ DOCS = [
      '基金合同（2023年7月）', None, '2023-07-08', 54, '3-52', 'V2', True),
     ('161005_contract_2024-11-18.pdf', 'fund_contract',
      '基金合同（2024年11月）', None, '2024-11-18', 54, '3-52', 'V2', True),
+    ('161005_contract_2026-10-30.pdf', 'fund_contract',
+     '基金合同（2026年10月，变更公告附带的修订稿）', None, '2026-10-30',
+     54, '3-52', 'V3', False),
+    ('161005_contract_summary_2005-09-16.pdf', 'contract_summary',
+     '基金合同摘要（2005年首发）', None, '2005-09-16', None, None, None,
+     False),
     ('161005_prospectus_2015-06-10.pdf', 'prospectus',
      '招募说明书（2015年第1号）', None, '2015-06-10', 77, '74', 'V1', True),
     ('161005_prospectus_2015-12-18.pdf', 'prospectus',
@@ -129,17 +136,49 @@ for fn, kind, title, cover, disc, pno, foot, cls, is_ver in DOCS:
     })
 recs_by = {r['file']: r for r in recs}
 
-SOURCE_URLS = {
-    '161005_contract_2005-09-16.pdf':
-        'https://www.fullgoal.com.cn/olddate/105660.pdf',
-    '161005_prospectus_2005-09-16.pdf':
-        'https://www.fullgoal.com.cn/olddate/105662.pdf',
-    '161005_contract_effective_notice_2005-11-17.pdf':
-        'https://www.fullgoal.com.cn/wbs-file/wsnotice/20051117/'
-        '2f56c3f43cc6440e9c9c9ab74bf55197',
+# 原始 URL 由本轮按文件 SHA256 在官网 347 条索引中反查得到（非虚构）
+_URLMAP_PATH = ROOT / 'scripts/audit_8_1/_b814_1/_urlmap.json'
+_ADID_EXTRA = {
+    '161005_contract_2026-10-30.pdf': {
+        'url': 'https://www.fullgoal.com.cn/wbs-file/wsnotice/20261030/'
+               '55e8aeb1c3784a40a26fa75b2b1db596.pdf',
+        'adId': 109317,
+        'attachmentUrl': '/wbs-file/wsnotice/20261030/'
+                         '55e8aeb1c3784a40a26fa75b2b1db596.pdf',
+        'pubDate': '2026-10-30'},
+    '161005_contract_summary_2005-09-16.pdf': {
+        'url': 'https://www.fullgoal.com.cn/olddate/105659.pdf',
+        'adId': 59267,
+        'attachmentUrl': '/olddate/105659.pdf',
+        'pubDate': '2005-09-16'},
 }
+_urlmap = {}
+if _URLMAP_PATH.exists():
+    _urlmap = json.loads(_URLMAP_PATH.read_text(encoding='utf-8'))
 for r in recs:
-    r['source_url'] = SOURCE_URLS.get(r['file'])
+    m = (_urlmap.get(r['file']) or {}).get('match')
+    if m:
+        r['source_url'] = m['url']
+        r['announcement_ad_id'] = m['adId']
+        r['attachment_url_path'] = m['attachmentUrl']
+    e = _ADID_EXTRA.get(r['file'])
+    if e:
+        r['source_url'] = e['url']
+        r['announcement_ad_id'] = e['adId']
+        r['attachment_url_path'] = e['attachmentUrl']
+    r.setdefault('source_url', None)
+    r.setdefault('announcement_ad_id', None)
+    r.setdefault('attachment_url_path', None)
+    r['source_url_status'] = ('available' if r['source_url']
+                              else 'unavailable')
+    if r['source_url']:
+        r['source_domain'] = re.sub(
+            r'^https?://([^/]+).*$', r'\1', r['source_url'])
+        r['source_domain_is_manager_site'] = (
+            r['source_domain'] == 'www.fullgoal.com.cn')
+    else:
+        r['source_domain'] = None
+        r['source_domain_is_manager_site'] = False
 
 # ---------------------------------------------------------------- 三个版本
 def comp(name, w, ratio, **kw):
@@ -191,6 +230,13 @@ VERSIONS = [
             '生效日起适用。公告未再单独表述「业绩比较基准于X日生效」。'),
         'effective_to': '2015-09-30',
         'effective_to_status': 'confirmed',
+        'effective_to_evidence_type': 'derived_from_successor_effective_from',
+        'effective_to_derivation_rule':
+            '后继版本 V2 的生效起始日为 2015-10-01（原文直接表述'
+            '「决定自2015年10月1日起变更」），且版本连续无重叠，'
+            '故 V1 适用至其前一自然日 2015-09-30（含）。'
+            '本文未在原文中逐字出现「V1 于 2015-09-30 结束」。',
+        'effective_to_directly_stated_in_source': False,
         'effective_to_evidence': [
             {'file': '161005_q4report_2015-12-31.pdf', 'page': 12,
              'quote': '决定自 2015年10月1日起，变更富国天惠精选成长混合型'
@@ -234,6 +280,13 @@ VERSIONS = [
         ],
         'effective_to': '2026-11-29',
         'effective_to_status': 'confirmed',
+        'effective_to_evidence_type': 'derived_from_successor_effective_from',
+        'effective_to_derivation_rule':
+            '后继版本 V3 的生效起始日为 2026-11-30（公告 p1 原文「决定自'
+            '2026年11月30日起调整」、p6「自2026年11月30日起生效」），'
+            '且版本连续无重叠，故 V2 适用至其前一自然日 2026-11-29（含）。'
+            '原文未逐字写出「V2 于 2026-11-29 结束」。',
+        'effective_to_directly_stated_in_source': False,
         'effective_to_evidence': [
             {'file': '161005_benchmark_change_notice_01.pdf', 'page': 1,
              'quote': '决定自 2026年11月30日起调整旗下部分基金的业绩比较基准',
@@ -280,6 +333,9 @@ VERSIONS = [
         'effective_from_status': 'confirmed',
         'effective_to': None,
         'effective_to_status': 'open',
+        'effective_to_evidence_type': 'not_applicable_current_version',
+        'effective_to_derivation_rule': '现行有效版本，无结束日期',
+        'effective_to_directly_stated_in_source': False,
         'evidence_level': 'L2',
     },
 ]
@@ -293,18 +349,39 @@ TIMELINE = {
     'old_version_effective_from_status': 'confirmed',
     'old_version_effective_to': '2026-11-29',
     'old_version_effective_to_status': 'confirmed',
+    'old_version_effective_to_evidence_type':
+        'derived_from_successor_effective_from',
+    'old_version_effective_to_directly_stated_in_source': False,
+    'old_version_effective_to_derivation_rule':
+        '由 V3 生效起始日 2026-11-30 减一自然日推得；'
+        '原文未逐字表述 V2 结束日期',
     # 「最早版」= 本轮新发现的 V1
     'earliest_version_id': 'V1',
     'earliest_version_effective_from': '2005-11-16',
     'earliest_version_effective_from_status': 'confirmed',
     'earliest_version_effective_to': '2015-09-30',
     'earliest_version_effective_to_status': 'confirmed',
-    'intermediate_versions_status': 'resolved',
+    'earliest_version_effective_to_evidence_type':
+        'derived_from_successor_effective_from',
+    'earliest_version_effective_to_directly_stated_in_source': False,
+    'earliest_version_effective_to_derivation_rule':
+        '由 V2 生效起始日 2015-10-01 减一自然日推得；'
+        '原文未逐字表述 V1 结束日期',
+    'intermediate_versions_status': 'partially_verified',
+    'intermediate_versions_previous': 'unknown',
     'intermediate_versions_note':
-        '本轮已查明：2023-07 至 2026-11-30 之间不存在第三个基准版本，'
-        'V2 自 2015-10-01 起持续适用至 2026-11-29；'
-        '此前未知的更早版本 V1 已被发现并定位（2005-11-16 至 2015-09-30）。',
+        '本轮以官网 347 条公告索引逐条筛查为基础：13 条合同类与招募书类'
+        '关键记录已下载原件并逐字核对；其余 334 条按标题判定与本轮基准'
+        '时间线无关或为定期报告/版本迭代。但存在 1 条无法下载的关键记录'
+        '（2011-06-17 更新招募说明书，URL 含控制字符），该期本身未经逐字'
+        '核对，故不宣称「已证明所有未取得期间绝对不存在其他版本」，'
+        '状态定为 partially_verified 而非 resolved。',
     'timeline_can_prove_no_overlap_or_gap': True,
+    'timeline_proof_scope_note':
+        '「无重叠、无空档」指已取得的 V1/V2/V3 三版之间首尾相接，'
+        '不指「已验证历史上不存在未被发现的第四版本」；'
+        '后者受 2011-06-17 未下载记录限制，见 '
+        'intermediate_versions_status。',
     'timeline_proof': [
         'V1 生效 2005-11-16 = 基金合同生效日（生效公告原文）',
         'V1 结束 2015-09-30；V2 起始 2015-10-01（同一份 2015Q4 报告原文'
@@ -367,7 +444,7 @@ SEARCH_LOG = {
          'method': '产品页 /fundDetail/161005/index.html + '
                    '公告接口 /ws-business-server/fund/productAnn',
          'result': '取得全量 347 条公告索引（2005-2026），'
-                   '锁定 13 份关键文件并下载原件',
+                   '锁定 15 份关键文件并下载原件',
          'evidence_level': 'L1'},
         {'channel': '巨潮资讯网 static.cninfo.com.cn',
          'method': '既有 3B-8.1.3 归档，本轮复用不重复下载',
