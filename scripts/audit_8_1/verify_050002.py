@@ -543,6 +543,57 @@ chk('生成脚本扫描全部 XML 部件（非仅 document.xml）',
 chk('manifest 顶层 fund_code 与 fund_code_trace 一致',
     M.get('fund_code') == _CT.get('fund_code'))
 
+print('=== 8d. 身份章节证据来源表述一致性 ===')
+# 要求 1：不得再出现"本节全部字段由原文实测提取"这类笼统表述
+_VAGUE = [
+    '本节全部字段由六份官方 DOCX 原文实测提取',
+    '本节全部字段由六份官方DOCX原文实测提取',
+    '全部字段由六份官方 DOCX 原文实测提取',
+    '全部字段均由六份官方 DOCX 原文实测提取',
+]
+_hit_vague = [v for v in _VAGUE if v in REP_PLAIN]
+chk('报告不得出现「全部字段由原文实测提取」笼统表述',
+    not _hit_vague, str(_hit_vague))
+chk('报告不得声称本节全部字段均不依据任务提示词外的来源',
+    '本节全部字段' not in REP_PLAIN,
+    str([ln.strip()[:48] for ln in REP_PLAIN.splitlines()
+         if '本节全部字段' in ln][:2]))
+
+# 要求 2：必须明确区分"原文证据字段"与"既有登记来源的基金代码"
+chk('报告明确列出原文实测的身份字段范围',
+    '基金名称、基金类型、英文名称及投资风格' in REP_PLAIN)
+chk('报告明确说明这些字段依据六份官方 DOCX 原文实测提取',
+    '依据六份官方 DOCX 原文实测提取' in REP_PLAIN)
+chk('报告明确说明基金代码来自 3B-8.0 既有证据登记册',
+    '基金代码 050002 来自 3B-8.0 既有证据登记册' in REP_PLAIN
+    or ('基金代码' in REP_PLAIN and '3B-8.0 既有证据登记册' in REP_PLAIN))
+chk('报告明确说明六份原文均未出现该代码',
+    '六份官方 DOCX 原文均未出现该代码' in REP_PLAIN)
+chk('报告指向 0.2 节查阅代码来源与证据状态',
+    '见 0.2 节' in REP_PLAIN)
+# 两类来源必须在同一节内可区分，不能混为一谈
+_sec0 = REP_PLAIN.split('## 〇、基金身份核验')[1].split('## 一、核心结论')[0] \
+    if '## 〇、基金身份核验' in REP_PLAIN else ''
+chk('身份章节内同时出现原文来源与登记册来源两种说明',
+    ('原文实测提取' in _sec0) and ('3B-8.0 既有证据登记册' in _sec0))
+chk('身份章节不把基金代码归入原文依据',
+    not any('| 基金代码 |' in ln and '原文依据' in ln and '非原文证据' not in ln
+            for ln in _sec0.splitlines()))
+chk('报告标题区基金代码带有非原文来源说明',
+    '证据包既有登记代码' in REP_PLAIN)
+# 8c 已有的代码证据状态必须与此表述一致
+chk('表述与 fund_code_trace 证据状态一致',
+    (M['fund_identity']['fund_code_trace']
+     ['fund_code_supported_by_official_docx'] is False)
+    and ('六份官方 DOCX 原文均未出现该代码' in REP_PLAIN))
+# 生成脚本也不得残留笼统表述
+_genr = (ROOT / 'scripts/audit_8_1/gen_report_050002.py').read_text(
+    encoding='utf-8')
+chk('生成脚本不得残留笼统表述',
+    '本节全部字段由六份官方 DOCX 原文实测提取' not in _genr)
+chk('生成脚本含正确的区分性表述',
+    '基金代码 050002 来自 3B-8.0 既有证据登记册' in _genr)
+
 print('=== 9. manifest 与报告一致 ===')
 for d in M['documents']:
     chk('报告含 %s' % d['file'][:28], d['file'] in REP_PLAIN)

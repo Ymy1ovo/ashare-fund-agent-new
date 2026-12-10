@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.1.2.3",
- "generated_at": "2026-12-10T09:28:46.741897",
- "input_head": "a89b03e5b86482e2ada8cfb9bee0848df93e6dc5",
+ "generated_at": "2026-12-10T09:35:12.794875",
+ "input_head": "2786ab3ca9646fce63a7d718d3b3e19ef7cdc8c0",
  "fund_code": "050002",
  "fund_name": "博时裕富沪深300指数证券投资基金",
  "fund_name_note": "基金全称取自六份官方 DOCX 原文实测，不再沿用此前由任务提示词带入的错误名称；六份文件均出现该全称，共 6 份直接支持",
