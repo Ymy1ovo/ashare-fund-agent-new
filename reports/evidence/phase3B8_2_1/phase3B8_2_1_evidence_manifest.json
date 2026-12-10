@@ -1,0 +1,714 @@
+{
+ "phase": "3B-8.2.1",
+ "generated_at": "2026-12-10T14:56:09",
+ "input_head": "c44b05974c1c2ec5c212497376e52d252c65f2d2",
+ "candidates_total": 12,
+ "counts": {
+  "A": 0,
+  "B": 11,
+  "C": 1,
+  "D": 0,
+  "E": 0
+ },
+ "records": [
+  {
+   "tr_code": "399997CNY02",
+   "price_index_code": "399997",
+   "return_basis": "net_total_return",
+   "official_tr_name": "Baijiu_Net_Return",
+   "official_price_name": "Baijiu_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 4349,
+    "coverage_status": "verified",
+    "continuity_status": "verified_against_proxy_calendar"
+   },
+   "assessment": {
+    "status": "C",
+    "status_basis": "price_factsheet_plus_basic_json",
+    "why_not_higher": "CNY02无独立factsheet PDF,维持C"
+   },
+   "official_evidence": {
+    "tr_factsheets": [],
+    "price_docs": [
+     "399997factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "399997CNY02",
+     "399997",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "20231208175434-399997_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "62450948684c293063b2fac3307afe40e581d33f38c0d0708b9d1da1099a90ab",
+    "quote_or_extraction_result": "价格家族编制方案逐字抽取:仅含399997代码1次,H20539与CNY02代码0次,全收益净收益辅指数及TR字样0次;CNY02仍无独立factsheet,维持C",
+    "can_support": "价格端factsheet净收益代码列列示399997CNY02,basic JSON确认身份;价格家族方案佐证价格口径",
+    "cannot_support": "无TR端factsheet PDF,价格方案无TR字样,到不了B,维持C"
+   },
+   "final_status": "C"
+  },
+  {
+   "tr_code": "H00012",
+   "price_index_code": "000012",
+   "return_basis": "bond_clean_price",
+   "official_tr_name": "Treasury_Net_Price_TR",
+   "official_price_name": "Treasury_Price",
+   "original_registration": {
+    "mapping_verified": 0,
+    "base_date_match": 0,
+    "row_count": 3376,
+    "coverage_status": "unknown",
+    "continuity_status": "unknown"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00012factsheet.pdf"
+    ],
+    "price_docs": [
+     "000012factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00012",
+     "000012",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [],
+    "sha256": "",
+    "quote_or_extraction_result": "000012编制方案未取得,登记为official_source_not_found;双边factsheet互印存在,但无同一文档逐字句,不升A",
+    "can_support": "TR端factsheet给出名称代码类型,价格端衍生清单列示H00012",
+    "cannot_support": "无同一文档同时写出双方代码并陈述派生关系的逐字句,000012方案未取得,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H00016",
+   "price_index_code": "000016",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "SSE50_TR",
+   "official_price_name": "SSE50_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5563,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00016factsheet.pdf"
+    ],
+    "price_docs": [
+     "000016factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00016",
+     "000016",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "000016_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df",
+    "quote_or_extraction_result": "家族编制方案逐字抽取:仅含000016价格代码1次,H00016代码0次,全收益净收益辅指数0次,无逐字映射句,不升A",
+    "can_support": "TR端给出名称代码类型,价格端衍生清单列示H00016,基日基点相符;家族方案佐证价格口径",
+    "cannot_support": "无同一文档逐字句,家族方案抽取H代码0次,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H00300",
+   "price_index_code": "000300",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "HS300_TR",
+   "official_price_name": "HS300_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet_plus_methodology",
+    "why_not_higher": "辅指数句仅名称层面无H代码,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00300factsheet.pdf"
+    ],
+    "price_docs": [
+     "000300factsheet.pdf",
+     "000300_Index_Methodology_cn.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00300",
+     "000300",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [],
+    "sha256": "",
+    "quote_or_extraction_result": "000300编制方案p6辅指数句抽取确认无H00300与N00300代码,仅名称层面;H00300独立方案未取得,登记为official_source_not_found,不升A",
+    "can_support": "TR端确认名称代码,价格端衍生清单列示H00300;000300方案辅指数句名称层面佐证",
+    "cannot_support": "辅指数句无H代码,H00300独立方案未取得,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H00905",
+   "price_index_code": "000905",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "Smallcap500_TR",
+   "official_price_name": "Smallcap500_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A,第三方债券命名污染已排除"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00905factsheet.pdf"
+    ],
+    "price_docs": [
+     "000905factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00905",
+     "000905",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "000905_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+    "quote_or_extraction_result": "家族编制方案逐字抽取:仅含000905价格代码1次,H00905代码0次,全收益净收益辅指数0次;官方H00905事实单证伪D质疑,第三方债券命名污染已排除,不升A",
+    "can_support": "TR端确认中证500全收益H00905,价格端衍生清单列示同代码;第三方债券命名污染已排除",
+    "cannot_support": "无同一文档逐字句,家族方案抽取H代码0次,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H00906",
+   "price_index_code": "000906",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "CSI800_TR",
+   "official_price_name": "CSI800_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00906factsheet.pdf"
+    ],
+    "price_docs": [
+     "000906factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00906",
+     "000906",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [],
+    "sha256": "",
+    "quote_or_extraction_result": "000906家族编制方案本轮未检索;双边factsheet互印存在,但无同一文档逐字句,不升A",
+    "can_support": "TR端给出名称代码类型,价格端衍生清单列示H00906",
+    "cannot_support": "无同一文档逐字句,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H00922",
+   "price_index_code": "000922",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "Dividend_TR",
+   "official_price_name": "Dividend_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00922factsheet.pdf"
+    ],
+    "price_docs": [
+     "000922factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00922",
+     "000922",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "000922_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991",
+    "quote_or_extraction_result": "家族编制方案逐字抽取:仅含000922价格代码1次,H00922代码0次,全收益净收益辅指数0次,无逐字映射句,不升A",
+    "can_support": "TR端给出名称代码类型,价格端衍生清单列示H00922,基日基点相符;家族方案佐证价格口径",
+    "cannot_support": "无同一文档逐字句,家族方案抽取H代码0次,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H00942",
+   "price_index_code": "000942",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "Inland_Consumption_TR",
+   "official_price_name": "Inland_Consumption_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5321,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H00942factsheet.pdf"
+    ],
+    "price_docs": [
+     "000942factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H00942",
+     "000942",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "000942_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba",
+    "quote_or_extraction_result": "家族编制方案逐字抽取:仅含000942价格代码1次,H00942代码0次,全收益净收益辅指数0次,无逐字映射句,不升A",
+    "can_support": "TR端给出名称代码类型,价格端衍生清单列示H00942,基日基点相符;家族方案佐证价格口径",
+    "cannot_support": "无同一文档逐字句,家族方案抽取H代码0次,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H20184",
+   "price_index_code": "H30184",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "Semiconductor_TR",
+   "official_price_name": "Semiconductor_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 5320,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "TR无独立编制方案,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H20184factsheet.pdf"
+    ],
+    "price_docs": [
+     "H30184factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H20184",
+     "H30184",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "H30184_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7",
+    "quote_or_extraction_result": "H30184家族编制方案逐字抽取:仅含H30184价格代码1次,H20184代码0次,全收益净收益辅指数0次;H20184独立方案未取得,不升A",
+    "can_support": "TR端给出名称代码,价格H30184衍生清单列示H20184,87样本交叉核对;H30184家族方案佐证价格口径",
+    "cannot_support": "H20184无独立编制方案,家族方案抽取H代码0次,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H20539",
+   "price_index_code": "399997",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "Baijiu_TR",
+   "official_price_name": "Baijiu_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 4350,
+    "coverage_status": "verified",
+    "continuity_status": "has_unresolved_suspicion"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "TR无独立方案且价格方案无TR字样,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H20539factsheet.pdf"
+    ],
+    "price_docs": [
+     "399997factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H20539",
+     "399997",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [
+     "20231208175434-399997_Index_Methodology_cn.pdf"
+    ],
+    "sha256": "62450948684c293063b2fac3307afe40e581d33f38c0d0708b9d1da1099a90ab",
+    "quote_or_extraction_result": "价格家族编制方案逐字抽取:仅含399997代码1次,H20539代码0次,TR字样0次;H20539独立方案未取得,不升A",
+    "can_support": "TR端给出名称代码,价格399997衍生清单列示H20539;价格家族方案佐证价格口径",
+    "cannot_support": "H20539无独立方案且价格方案无TR字样,不升A;未解决备注:第三方转载称价格为H30539与登记399997不一致,第三方不计证据,映射不变"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "H20930",
+   "price_index_code": "930930",
+   "return_basis": "gross_total_return",
+   "official_tr_name": "HK_Connect_Composite_TR",
+   "official_price_name": "HK_Connect_Composite_Price",
+   "original_registration": {
+    "mapping_verified": 1,
+    "base_date_match": 1,
+    "row_count": 3003,
+    "coverage_status": "verified",
+    "continuity_status": "unknown"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "TR无独立方案且价格方案未取得,不升A"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "H20930factsheet.pdf"
+    ],
+    "price_docs": [
+     "930930factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "H20930",
+     "930930",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [],
+    "sha256": "",
+    "quote_or_extraction_result": "930930编制方案未取得,标准名与592_930930及日期前缀变体均登记为official_source_not_found;双边factsheet互印维持B,不升A",
+    "can_support": "TR端给出名称代码,价格930930衍生清单列示H20930,663样本交叉核对",
+    "cannot_support": "H20930无独立方案且价格方案未取得,不升A"
+   },
+   "final_status": "B"
+  },
+  {
+   "tr_code": "N00012",
+   "price_index_code": "000012",
+   "return_basis": "bond_interest_reinvestment",
+   "official_tr_name": "Treasury_Interest_Reinvest_TR",
+   "official_price_name": "Treasury_Price",
+   "original_registration": {
+    "mapping_verified": 0,
+    "base_date_match": 0,
+    "row_count": 3376,
+    "coverage_status": "unknown",
+    "continuity_status": "unknown"
+   },
+   "assessment": {
+    "status": "B",
+    "status_basis": "bilateral_factsheet",
+    "why_not_higher": "双边互印但无逐字映射句,不升A,不得与H00012合并"
+   },
+   "official_evidence": {
+    "tr_factsheets": [
+     "N00012factsheet.pdf"
+    ],
+    "price_docs": [
+     "000012factsheet.pdf"
+    ]
+   },
+   "new_retrieval": {
+    "keywords": [
+     "N00012",
+     "000012",
+     "Index Methodology"
+    ],
+    "sites": [
+     "oss-ch.csindex.com.cn"
+    ],
+    "dates": [
+     "2026-12-10"
+    ],
+    "files_found": [],
+    "sha256": "",
+    "quote_or_extraction_result": "000012编制方案未取得,登记为official_source_not_found;双边factsheet互印存在,口径为利息再投资,与H00012分离,不升A",
+    "can_support": "TR端确认利息再投资名称代码,价格端衍生清单列示N00012",
+    "cannot_support": "无同一文档逐字句,不升A;不得与H00012合并"
+   },
+   "final_status": "B"
+  }
+ ],
+ "files_new": [
+  {
+   "file": "000016_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_1/raw_official_new/000016_Index_Methodology_cn.pdf",
+   "bytes": 138004,
+   "sha256": "e8f1ce6045b7f91305fb28a1c898f61fceae8e2159ce665742d12fa4f8ceb5df",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000016_Index_Methodology_cn.pdf"
+  },
+  {
+   "file": "000905_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_1/raw_official_new/000905_Index_Methodology_cn.pdf",
+   "bytes": 185201,
+   "sha256": "6109ad8390fdad70ed807c799309f7d5cabc1cd949d45754704c7a8acf4d1933",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000905_Index_Methodology_cn.pdf"
+  },
+  {
+   "file": "000922_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_1/raw_official_new/000922_Index_Methodology_cn.pdf",
+   "bytes": 1137267,
+   "sha256": "6b8053f02ca87a0e32f79075fbe1ca107b5b952c4ca5bd4afb5b8ff4666f4991",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000922_Index_Methodology_cn.pdf"
+  },
+  {
+   "file": "000942_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_1/raw_official_new/000942_Index_Methodology_cn.pdf",
+   "bytes": 145567,
+   "sha256": "e2893e60254074f9988a2f9e851f46ab3d0710b116eb078b337e138c317bf0ba",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000942_Index_Methodology_cn.pdf"
+  },
+  {
+   "file": "20231208175434-399997_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_1/raw_official_new/20231208175434-399997_Index_Methodology_cn.pdf",
+   "bytes": 334506,
+   "sha256": "62450948684c293063b2fac3307afe40e581d33f38c0d0708b9d1da1099a90ab",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175434-399997_Index_Methodology_cn.pdf"
+  },
+  {
+   "file": "H30184_Index_Methodology_cn.pdf",
+   "path": "reports/evidence/phase3B8_2_1/raw_official_new/H30184_Index_Methodology_cn.pdf",
+   "bytes": 457088,
+   "sha256": "8b7de8a81c93e5f7d7b2f052484d90a465fdb67c9b322bee5a8f14e3bc0179e7",
+   "publisher": "ZHONGZHENG_Index_Co_Ltd",
+   "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184_Index_Methodology_cn.pdf"
+  }
+ ],
+ "files_new_count": 6,
+ "official_source_not_found": [
+  {
+   "file": "H20184_Index_Methodology_cn.pdf",
+   "attempted_urls": [
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H20184_Index_Methodology_cn.pdf"
+   ],
+   "tried_dates": [
+    "2026-12-10"
+   ],
+   "status": "official_source_not_found_404"
+  },
+  {
+   "file": "H20539_Index_Methodology_cn.pdf",
+   "attempted_urls": [
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H20539_Index_Methodology_cn.pdf"
+   ],
+   "tried_dates": [
+    "2026-12-10"
+   ],
+   "status": "official_source_not_found_404"
+  },
+  {
+   "file": "H20930_Index_Methodology_cn.pdf",
+   "attempted_urls": [
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H20930_Index_Methodology_cn.pdf"
+   ],
+   "tried_dates": [
+    "2026-12-10"
+   ],
+   "status": "official_source_not_found_404"
+  },
+  {
+   "file": "H00300_Index_Methodology_cn.pdf",
+   "attempted_urls": [
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H00300_Index_Methodology_cn.pdf"
+   ],
+   "tried_dates": [
+    "2026-12-10"
+   ],
+   "status": "official_source_not_found_404"
+  },
+  {
+   "file": "930930_Index_Methodology_cn.pdf",
+   "attempted_urls": [
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/930930_Index_Methodology_cn.pdf",
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/592_930930_Index_Methodology_cn.pdf",
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175434-930930_Index_Methodology_cn.pdf"
+   ],
+   "tried_dates": [
+    "2026-12-10"
+   ],
+   "status": "official_source_not_found_404"
+  },
+  {
+   "file": "000012_Index_Methodology_cn.pdf",
+   "attempted_urls": [
+    "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000012_Index_Methodology_cn.pdf"
+   ],
+   "tried_dates": [
+    "2026-12-10"
+   ],
+   "status": "official_source_not_found_404"
+  }
+ ],
+ "sealed_3820": {
+  "manifest_path": "reports/evidence/phase3B8_2_0/phase3B8_2_0_evidence_manifest.json",
+  "manifest_sha256": "538968a551d9f52495c813bda55c82ba5b1e0361348330fc741536590770ff3f",
+  "manifest_bytes": 23936,
+  "report_path": "reports/evidence/phase3B8_2_0/phase3B8_2_0_tr_mapping_evidence.md",
+  "report_sha256": "07dbcf05a155c110d88187915a60c3382936e8510e08782dced62085f7f94b54",
+  "report_bytes": 15872
+ },
+ "protection": {
+  "gates_all_false": true,
+  "no_db_write": true,
+  "no_backtest": true,
+  "no_formal_ranking": true,
+  "db_path": "data/fund_agent.db",
+  "db_sha_expected": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "db_sha_actual": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+  "db_sha_match": true,
+  "db_access": "read_only_verify"
+ }
+}

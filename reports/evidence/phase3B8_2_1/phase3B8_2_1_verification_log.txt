@@ -1,0 +1,69 @@
+phase3B8_2_1 verification log
+
+===== gen_3821 rc=0 =====
+$ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_1/gen_3821.py
+files_new_count=6 counts={"A": 0, "B": 11, "C": 1, "D": 0, "E": 0} db_match=True
+
+===== verify_3821_checks_only rc=0 =====
+$ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_1/verify_3821.py --checks-only
+=== 3821 content checks ===
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+OK   C13
+OK   C14
+PASS-N=14 FAIL-N=0
+
+===== verify_3821_full rc=0 =====
+$ D:\ymy\jj-agent\.venv\Scripts\python.exe scripts/audit_8_2_1/verify_3821.py
+=== 3821 content checks ===
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+OK   C13
+OK   C14
+PASS-N=14 FAIL-N=0
+
+=== 3821 negative tests ===
+[baseline] exit=0 fails=0
+[T1] inject=B-to-A H00016, why stripped
+[T1] expected=C04,C09 actual=C04,C09 rc=1 extra_n=0 verdict=OK
+[T1] changed=H00016 B-to-A plus final A, why stripped, no direct_mapping_quote added
+[T2] inject=C-to-A 399997CNY02
+[T2] expected=C04,C06,C09 actual=C04,C06,C09 rc=1 extra_n=0 verdict=OK
+[T2] changed=399997CNY02 C-to-A plus final A, no direct_mapping_quote added
+[T3] inject=delete H00922 record
+[T3] expected=C01,C09,C10 actual=C01,C09,C10 rc=1 extra_n=0 verdict=OK
+[T3] deleted=H00922, remaining_n=11
+[T4] inject=evidence url to third-party domain
+[T4] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
+[T4] url=000016 methodology to third-party host
+[T5] inject=H-N merge basis
+[T5] expected=C07 actual=C07 rc=1 extra_n=0 verdict=OK
+[T5] merged=N00012 basis set to H00012 basis
+[T6] inject=manifest sha zeroed for 000016 methodology
+[T6] expected=C02 actual=C02 rc=1 extra_n=0 verdict=OK
+[T6] sha=000016 methodology manifest-sha to 64 zeros, real file untouched
+[recover] tmp_cleaned=True baseline_after_rc=0 baseline_after_fails=0
+negative passed 6 of 6
+TOTAL: PASS
+
+FINAL: PASS
