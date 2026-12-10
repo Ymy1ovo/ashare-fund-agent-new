@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.1.4",
- "generated_at": "2026-12-10T13:54:51.384672",
- "input_head": "3479923daa4b3295b4541579302bbc5c66b1de09",
+ "generated_at": "2026-12-10T14:01:41.830852",
+ "input_head": "cdcb4b358995fc8ce8aae119b99c9f4e9f7abddf",
  "fund_code": "161005",
  "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
  "scope_note": "本轮为 G004 时间线定向补证，不重做 3B-8.1.3",
@@ -847,7 +847,7 @@
   "new_version_note": "此前仅知 V2/V3 两版；本轮新发现 2005 年首发版 V1（中信标普300 70% + 中信国债指数 25% + 同业存款利率 5%），这是本轮最重要的发现：历史基准版本数为 3，不是 2。"
  },
  "search_log": {
-  "search_time": "2026-12-10T13:54:51.384672",
+  "search_time": "2026-12-10T14:01:41.830852",
   "channels": [
    {
     "channel": "富国基金官网 fullgoal.com.cn",

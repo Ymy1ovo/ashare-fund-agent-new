@@ -342,6 +342,72 @@ for _tag, _v in (('V1', _V1), ('V2', _V2)):
         % _tag,
         _v.get('effective_to_directly_stated_in_source') is False)
 
+print('=== 6f. 核心结论日期证据性质专项（3B-8.1.4.3）===')
+# 取报告「〇、核心结论」章节
+_HEAD = REP_PLAIN.split('## 〇、核心结论')[-1].split('## 一、')[0] \
+    if '## 〇、核心结论' in REP_PLAIN else ''
+chk('报告存在核心结论章节', bool(_HEAD))
+
+_BAD_HEAD = (
+    '均已由官方原文确定',
+    'V2结束日均已由官方原文确定',
+    'V2 结束日 2026-11-29 均已由官方原文确定',
+    'V2 结束日 2026-11-29 均已',
+    'V2 结束日期由官方原文直接确定',
+    '结束日期由官方原文确定',
+)
+_hb = [x for x in _BAD_HEAD if x in REP_PLAIN]
+chk('报告全文不含「均已由官方原文确定」类错误表述',
+    not _hb, str(_hb))
+_hh = [x for x in _BAD_HEAD if x in _HEAD]
+chk('核心结论章节不含该类错误表述', not _hh, str(_hh))
+
+chk('核心结论明确 V2 生效起始日有官方原文直接证据',
+    '2015-10-01' in _HEAD
+    and ('官方报告原文直接证据' in _HEAD
+         or '官方原文直接证据' in _HEAD))
+chk('核心结论明确 V2 结束日期为推导',
+    '2026-11-29' in _HEAD and '推导' in _HEAD)
+chk('核心结论明确 V2 结束日非公告逐字记载',
+    '并非公告逐字记载' in _HEAD
+    or '非原文逐字记载' in _HEAD)
+chk('核心结论明确推导前提为版本连续无重叠',
+    '连续' in _HEAD and '无重叠' in _HEAD)
+chk('核心结论未把结束日与生效日合并为同一证据级别',
+    not ('均已由' in _HEAD))
+
+# 结论表逐项检查
+chk('结论表标注 V2 生效为官方原文直接证据',
+    '官方报告原文直接证据' in REP_PLAIN)
+chk('结论表标注 V2 结束为推导',
+    '由 V3 生效起始日推导' in REP_PLAIN
+    or '由 V3 官方生效起始日' in REP_PLAIN)
+chk('结论表标注 V1 结束为推导',
+    '由 V2 生效起始日推导' in REP_PLAIN)
+
+# 时间线表：不得统一写「已确认」作为证据性质
+_S5 = REP_PLAIN.split('## 五、逐版本时间线')[-1].split('### 5.1')[0] \
+    if '## 五、逐版本时间线' in REP_PLAIN else ''
+chk('时间线表存在', bool(_S5))
+chk('时间线表区分「生效日证据性质」与「结束日证据性质」',
+    '生效日证据性质' in _S5 and '结束日证据性质' in _S5)
+chk('时间线表标注 V2 结束日为推导',
+    '推导（后继版生效起始日减一自然日）' in _S5)
+chk('时间线表状态列不使用「已确认」统一概括',
+    '状态列不使用「已确认」' in _S5)
+chk('时间线表未出现「已确认」作为唯一状态值',
+    _S5.count('| 已确认 |') == 0)
+
+# 生成脚本一致性
+_gr2 = (ROOT / 'scripts/audit_8_1/gen_report_161005_timeline.py').read_text(
+    encoding='utf-8')
+chk('报告生成脚本不含「均已由官方原文确定」',
+    '均已由官方原文确定' not in _gr2)
+chk('报告生成脚本含分层表述',
+    '官方报告原文直接证据' in _gr2 and '并非公告逐字记载' in _gr2)
+chk('报告生成脚本含时间线证据性质分列',
+    '结束日证据性质' in _gr2)
+
 print('=== 7. 中间版本未被错误标记为 none ===')
 chk('intermediate_versions_status = partially_verified',
     TL['intermediate_versions_status'] == 'partially_verified',
@@ -822,6 +888,76 @@ try:
 finally:
     MP.write_text(orig, encoding='utf-8', newline='\n')
 
+# ------------------------------------------------- H 组：核心结论篡改
+res_h = []
+print('\n=== 18c. 负向测试 H：核心结论日期证据性质篡改 ===')
+
+HEAD_KEYS = ('核心结论', '均已由官方原文确定', '生效起始日有官方原文直接证据',
+             '结束日期为推导', '并非公告逐字记载', '版本连续无重叠',
+             '结论表标注', '时间线表', '报告生成脚本不含',
+             '报告全文不含')
+try:
+    _REP_BAK2 = RP.read_text(encoding='utf-8')
+    # H1 把核心结论改成「V2 结束日期由官方原文直接确定」
+    _bad = _REP_BAK2.replace(
+        'V2 结束日期 2026-11-29 是根据 V3 官方生效起始日 2026-11-30，'
+        '在「版本连续适用、无重叠」前提下推导得到，并非公告逐字记载。',
+        'V2 结束日期 2026-11-29 由官方原文直接确定。')
+    _bad = _bad.replace(
+        '（由 V3 生效起始日推导，非原文逐字记载）',
+        '（已由官方原文确定）')
+    _n_h1 = 1 if _bad != _REP_BAK2 else 0
+    print('[H1] 报告副本核心结论 → 「V2 结束日期由官方原文直接确定」'
+          '（改动生效: %s）' % bool(_n_h1))
+    try:
+        RP.write_text(_bad, encoding='utf-8', newline='\n')
+        rc, fails = run_verify(skip_db=True)
+    finally:
+        RP.write_text(_REP_BAK2, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [HEAD_KEYS],
+                                 allowed=list(HEAD_KEYS) + list(SEM_KEYS))
+    if not _n_h1:
+        okc = False
+        print('[H1] 未产生实际文本改动，判定不通过')
+    print('[H1] exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits[:1], len(off)))
+    for f in fails[:6]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[H1] 恢复后基线 exit=%d' % rrc)
+    res_h.append(('核心结论→V2结束日由原文直接确定', rc, len(fails), okc,
+                  hits, off, rrc))
+
+    # H2 把核心结论改回「均已由官方原文确定」（原残留表述）
+    _bad2 = _REP_BAK2.replace(
+        'V2 生效起始日 2015-10-01 有官方报告原文直接证据；'
+        'V2 结束日期 2026-11-29 是根据 V3 官方生效起始日 2026-11-30，'
+        '在「版本连续适用、无重叠」前提下推导得到，并非公告逐字记载。',
+        'V2 生效日 2015-10-01、V2 结束日 2026-11-29 均已由官方原文确定。')
+    _n2 = 1 if _bad2 != _REP_BAK2 else 0
+    print('[H2] 报告副本核心结论 → 原残留句「均已由官方原文确定」'
+          '（改动生效: %s）' % bool(_n2))
+    try:
+        RP.write_text(_bad2, encoding='utf-8', newline='\n')
+        rc, fails = run_verify(skip_db=True)
+    finally:
+        RP.write_text(_REP_BAK2, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [HEAD_KEYS],
+                                 allowed=list(HEAD_KEYS) + list(SEM_KEYS))
+    if not _n2:
+        okc = False
+        print('[H2] 未产生实际文本改动，判定不通过')
+    print('[H2] exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits[:1], len(off)))
+    for f in fails[:6]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[H2] 恢复后基线 exit=%d' % rrc)
+    res_h.append(('核心结论→原残留「均已由官方原文确定」', rc,
+                  len(fails), okc, hits, off, rrc))
+finally:
+    pass
+
 print('\n=== 19. 恢复后基线验证 ===')
 rc_f, _ = run_verify()
 intact = MP.read_text(encoding='utf-8') == orig
@@ -835,7 +971,8 @@ print('-' * 66)
 print('负向测试判定（退出码/失败数/预期断言命中/无越界失败）')
 for label, group in [('A 旧版生效日', res_a), ('B 旧版结束日', res_b),
                      ('C 中间版本', res_c), ('D L1/L2 等级', res_d),
-                     ('E 真实PDF', res_e), ('G 语义残留', res_g)]:
+                     ('E 真实PDF', res_e), ('G 语义残留', res_g),
+                     ('H 核心结论', res_h)]:
     for item in group:
         name, rc, n, okc, hits, off, rrc = item
         print('%s [%s] %s | exit=%d 失败%d项 命中=%s 越界%d 恢复基线exit=%d'
@@ -853,11 +990,11 @@ print('内容验证：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
 _total = (len(res_a) + len(res_b) + len(res_c) + len(res_d)
-          + len(res_e) + len(res_g))
-print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d + G %d，'
-      '全部按预期断言判定）'
+          + len(res_e) + len(res_g) + len(res_h))
+print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d + G %d '
+      '+ H %d，全部按预期断言判定）'
       % (_total, len(res_a), len(res_b), len(res_c), len(res_d),
-         len(res_e), len(res_g)))
+         len(res_e), len(res_g), len(res_h)))
 print('=' * 66)
 print('总判定:', 'PASS' if (ok and not bad) else 'FAIL')
 sys.exit(0 if (ok and not bad) else 1)
