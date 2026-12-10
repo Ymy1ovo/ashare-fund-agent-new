@@ -152,8 +152,13 @@ _ADID_EXTRA = {
         'attachmentUrl': '/olddate/105659.pdf',
         'pubDate': '2005-09-16'},
 }
+# 与件同目录的 _source_map.json 为持久化来源映射（按 SHA256 反查得到），
+# 使 manifest 可独立重建，不依赖任何临时目录。
+_SRC_MAP = RAW / '_source_map.json'
 _urlmap = {}
-if _URLMAP_PATH.exists():
+if _SRC_MAP.exists():
+    _urlmap = json.loads(_SRC_MAP.read_text(encoding='utf-8'))
+elif _URLMAP_PATH.exists():
     _urlmap = json.loads(_URLMAP_PATH.read_text(encoding='utf-8'))
 for r in recs:
     m = (_urlmap.get(r['file']) or {}).get('match')
@@ -161,11 +166,6 @@ for r in recs:
         r['source_url'] = m['url']
         r['announcement_ad_id'] = m['adId']
         r['attachment_url_path'] = m['attachmentUrl']
-    e = _ADID_EXTRA.get(r['file'])
-    if e:
-        r['source_url'] = e['url']
-        r['announcement_ad_id'] = e['adId']
-        r['attachment_url_path'] = e['attachmentUrl']
     r.setdefault('source_url', None)
     r.setdefault('announcement_ad_id', None)
     r.setdefault('attachment_url_path', None)
@@ -404,7 +404,10 @@ TIMELINE = {
 
 OLD_VERSION_END_FINDING = {
     'question': '旧版（V2）基准结束日期是否有明确官方证据？',
-    'answer': 'yes',
+    'answer': 'derived',
+    'answer_note': '可由官方原文记载的后继版本生效起始日推导确定，'
+                   '但原文未逐字写出该结束日期；'
+                   '证据类型为 derived_from_successor_effective_from。',
     'evidence_chain': [
         {'file': '161005_q4report_2015-12-31.pdf', 'page': 12,
          'quote': '决定自 2015年10月1日起，变更…业绩比较基准…',
@@ -416,17 +419,22 @@ OLD_VERSION_END_FINDING = {
                     '故 V2 结束日为 2026-11-29'},
     ],
     'semantics_note':
-        '本轮结论不是用「新版生效日反推」，而是同一段原文同时表述了'
-        '「自某日起变更」，该句直接给出了变更起点，结束日由「起点前一自然日」'
-        '唯一确定，属原文直接支持。',
+        '官方公告直接支持的是：V3 自 2026-11-30 起调整/生效'
+        '（公告 p1「决定自 2026年11月30日起调整旗下部分基金的业绩比较基准」、'
+        'p6「上述基金修订后的基金合同…自 2026 年 11 月30 日起生效」）。'
+        'V2 结束日期 2026-11-29 不是公告逐字记载，而是根据后继版本生效起始日'
+        '（2026-11-30）减一自然日推导得出。该推导依赖「版本连续适用、'
+        'V1/V2/V3 无重叠」这一前提，前提本身由三版首尾相接的证据链支持。'
+        '公告原文没有逐字写出「V2 于 2026-11-29 结束」。',
 }
 
 G004 = {
     'status': 'resolved',
     'status_reason':
-        '三项缺口均已由官方原文闭合：旧版(V2)生效日 2015-10-01'
-        '（2015Q4 报告 p12 原文）；旧版(V2)结束日 2026-11-29'
-        '（变更公告 p1/p6 原文给出的 2026-11-30 变更起点）；'
+        '三项缺口均已闭合：旧版(V2)生效日 2015-10-01'
+        '（2015Q4 报告 p12 原文直接表述）；旧版(V2)结束日 2026-11-29'
+        '（由变更公告 p1/p6 明确记载的 V3 生效起始日 2026-11-30 '
+        '减一自然日推导，非原文逐字记载）；'
         '更早版本 V1 已发现并定位（2005 首发合同 + 2005-11-17 生效公告）；'
         '三版时间线首尾相接，可证明无重叠、无空档。',
     'previous_status': 'unresolved',
@@ -506,6 +514,9 @@ rec = {
     'search_log': SEARCH_LOG,
     'unknown_fields': UNKNOWNS,
     'protected_unknown': UNKNOWNS,
+    'source_map_file': 'reports/evidence/phase3B8_1/'
+                       'raw_161005_timeline/_source_map.json',
+    'source_map_sha256': (sha256(_SRC_MAP) if _SRC_MAP.exists() else None),
     'no_db_write': True,
     'no_backtest': True,
     'no_formal_ranking': True,

@@ -9,7 +9,10 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / 'scripts/audit_8_1/_b814_1/raw_index.json'
+SRC = (ROOT / 'reports/evidence/phase3B8_1/raw_161005_timeline'
+       / '_announcement_raw_index.json')
+if not SRC.exists():
+    SRC = ROOT / 'scripts/audit_8_1/_b814_1/raw_index.json'
 OUT = ROOT / 'reports/evidence/phase3B8_1'
 RAWTL = OUT / 'raw_161005_timeline'
 
@@ -23,15 +26,16 @@ for p in RAWTL.glob('*.pdf'):
     archived[hashlib.sha256(p.read_bytes()).hexdigest()] = p.name
 
 # 本轮已落盘文件的 adId（由 _urlmap.json 按 SHA 反查得到）
-_urlmap = json.loads((ROOT / 'scripts/audit_8_1/_b814_1/_urlmap.json')
-                     .read_text(encoding='utf-8'))
+_SM = (ROOT / 'reports/evidence/phase3B8_1/raw_161005_timeline'
+       / '_source_map.json')
+_urlmap = json.loads(_SM.read_text(encoding='utf-8')) if _SM.exists() \
+    else json.loads((ROOT / 'scripts/audit_8_1/_b814_1/_urlmap.json')
+                    .read_text(encoding='utf-8'))
 archived_adid = {}
 for fn, v in _urlmap.items():
     if v.get('match'):
         archived_adid[v['match']['adId']] = fn
-# 本轮额外补齐的两份（同样由官网索引按 SHA/URL 确认）
-archived_adid[109317] = '161005_contract_2026-10-30.pdf'
-archived_adid[59267] = '161005_contract_summary_2005-09-16.pdf'
+# _source_map.json 已覆盖全部 15 份（按 SHA256 反查确认）
 
 K_BENCH = ('业绩比较基准', '比较基准', '基准')
 K_CONTRACT = ('基金合同',)

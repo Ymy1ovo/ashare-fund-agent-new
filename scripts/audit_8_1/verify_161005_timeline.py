@@ -138,9 +138,10 @@ chk('旧版结束日状态 = confirmed',
     TL['old_version_effective_to_status'] == 'confirmed')
 _END = M['old_version_end_finding']
 chk('结束日另有独立证据链', len(_END['evidence_chain']) >= 2)
-chk('证据链明确声明非反推',
-    '不是用「新版生效日反推」' in _END['semantics_note']
-    or '不是用' in _END['semantics_note'])
+chk('证据链明确声明结束日为推导而非原文直述',
+    ('推导' in _END['semantics_note'])
+    and ('没有逐字写出' in _END['semantics_note']
+         or '未逐字写出' in _END['semantics_note']))
 # 公告原文实测支持 2026-11-30 变更起点
 NT = RAW813 / '161005_benchmark_change_notice_01.pdf'
 n1 = norm(pdf_text(NT, 1))
@@ -266,6 +267,80 @@ for d in M['documents']:
     chk('[URL] %s 索引附件文件名与归档一致' % d['file'][:40],
         _rec is not None and _rec.get('archived_file') == d['file'],
         str(_rec.get('archived_file')) if _rec else 'no record')
+
+print('=== 6e. 结束日期语义残留专项（3B-8.1.4.2）===')
+_END2 = M['old_version_end_finding']
+_SEM = str(_END2.get('semantics_note') or '')
+_BAD_PHRASES = ('属原文直接支持', '结束日由原文直接支持',
+                '原文明确给出V2结束日', '原文明确给出 V2 结束日',
+                '结束日期由原文直接支持')
+_sem_bad = [x for x in _BAD_PHRASES if x in _SEM]
+chk('semantics_note 不含「属原文直接支持」类错误表述',
+    not _sem_bad, str(_sem_bad))
+chk('semantics_note 明确 V3 起始日为官方直接支持',
+    '2026-11-30' in _SEM and ('直接支持' in _SEM or '直接' in _SEM))
+chk('semantics_note 明确 V2 结束日为推导',
+    '推导' in _SEM)
+chk('semantics_note 明确依赖版本连续无重叠前提',
+    '前提' in _SEM and ('无重叠' in _SEM or '连续' in _SEM))
+chk('semantics_note 明确原文未逐字写出 V2 结束日',
+    '没有逐字写出' in _SEM or '未逐字写出' in _SEM)
+chk('old_version_end_finding.answer 不是简单 yes',
+    str(_END2.get('answer')) != 'yes', str(_END2.get('answer')))
+chk('old_version_end_finding 含 answer_note 说明推导性质',
+    bool(str(_END2.get('answer_note') or '').strip()))
+
+# 报告第六节专项
+_S6 = REP_PLAIN.split('## 六、旧版结束日期的证据性质')[-1] \
+    .split('## 七、')[0] if '## 六、旧版结束日期的证据性质' in REP_PLAIN else ''
+chk('报告第六节存在', bool(_S6))
+_s6_bad = [x for x in _BAD_PHRASES if x in _S6]
+chk('报告第六节不含「属原文直接支持」类表述',
+    not _s6_bad, str(_s6_bad))
+chk('报告第六节同时出现「直接原文事实」',
+    '直接原文事实' in _S6)
+chk('报告第六节同时出现「边界推导结果」',
+    '边界推导结果' in _S6)
+chk('报告第六节声明原文未逐字写出 V2 结束日',
+    '没有逐字写出' in _S6 or '未逐字写出' in _S6)
+chk('报告第六节标注 2026-11-29 为推导',
+    '2026-11-29' in _S6 and '推导' in _S6)
+chk('报告第六节标注 2026-11-30 为原文直接记载',
+    '2026-11-30' in _S6)
+chk('报告全文不含「属原文直接支持」',
+    '属原文直接支持' not in REP_PLAIN)
+chk('报告已移除「修正说明」这类追加式旧表述',
+    '此前本节写作' not in REP_PLAIN)
+
+# 三处一致性：manifest / 报告 / 生成脚本
+_gs = (ROOT / 'scripts/audit_8_1/gen_161005_timeline.py').read_text(
+    encoding='utf-8')
+_gr = (ROOT / 'scripts/audit_8_1/gen_report_161005_timeline.py').read_text(
+    encoding='utf-8')
+chk('manifest 生成脚本不含「属原文直接支持」',
+    '属原文直接支持' not in _gs)
+chk('报告生成脚本不含「属原文直接支持」',
+    '属原文直接支持' not in _gr)
+chk('manifest 生成脚本含推导语义',
+    'derived_from_successor_effective_from' in _gs
+    or '推导' in _gs)
+chk('报告生成脚本含「直接原文事实」与「边界推导结果」',
+    '直接原文事实' in _gr and '边界推导结果' in _gr)
+chk('三处语义一致：均声明原文未逐字写出',
+    ('没有逐字写出' in _SEM
+     and ('没有逐字写出' in _S6))
+    and ('没有逐字写出' in _gs or '未逐字写出' in _gs))
+# 结构性字段必须持续成立
+for _tag, _v in (('V1', _V1), ('V2', _V2)):
+    chk('[持续] %s effective_to_evidence_type 仍为 derivert 值' % _tag
+        if False else
+        '[持续] %s effective_to_evidence_type 仍为 derived' % _tag,
+        _v.get('effective_to_evidence_type')
+        == 'derived_from_successor_effective_from',
+        str(_v.get('effective_to_evidence_type')))
+    chk('[持续] %s effective_to_directly_stated_in_source 仍为 false'
+        % _tag,
+        _v.get('effective_to_directly_stated_in_source') is False)
 
 print('=== 7. 中间版本未被错误标记为 none ===')
 chk('intermediate_versions_status = partially_verified',
@@ -687,6 +762,66 @@ try:
 finally:
     MP.write_text(orig, encoding='utf-8', newline='\n')
 
+# ------------------------------------------------- G 组：语义残留篡改
+res_g = []
+print('\n=== 18b. 负向测试 G：结束日期语义表述篡改 ===')
+
+SEM_KEYS = ('semantics_note', '属原文直接支持',
+            '报告第六节', '报告全文不含', 'answer',
+            '三处语义一致', 'manifest 生成脚本不含',
+            '报告生成脚本不含', '直接原文事实', '边界推导结果',
+            # 同源连带断言：改动语义说明必然一起失败的检查
+            '证据链明确声明结束日为推导而非原文直述',
+            '报告明确说明边界推导',
+            '报告第六节声明原文未逐字写出',
+            '报告已移除「修正说明」',
+            'old_version_end_finding')
+try:
+    # G1 把 manifest 的 semantics_note 篡改为「属原文直接支持」
+    d = json.loads(orig)
+    d['old_version_end_finding']['semantics_note'] = (
+        '结束日由「起点前一自然日」唯一确定，属原文直接支持。')
+    MP.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n',
+                  encoding='utf-8', newline='\n')
+    rc, fails = run_verify(skip_db=True)
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [SEM_KEYS],
+                                 allowed=list(SEM_KEYS))
+    print('[G1] manifest semantics_note → 「属原文直接支持」 '
+          'exit=%d 失败%d项 命中=%s 越界=%d'
+          % (rc, len(fails), hits[:1], len(off)))
+    for f in fails[:5]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[G1] 恢复后基线 exit=%d' % rrc)
+    res_g.append(('manifest 语义→属原文直接支持', rc, len(fails), okc,
+                  hits, off, rrc))
+
+    # G2 在报告副本中把正确推导说明替换为错误的直接支持表述
+    _REP_BAK = RP.read_text(encoding='utf-8')
+    try:
+        _bad = _REP_BAK.replace(
+            '边界推导结果',
+            '原文直接支持结果').replace(
+            '公告原文没有逐字写出「V2 于 2026-11-29 结束」。',
+            'V2 结束日期由公告原文直接记载。')
+        RP.write_text(_bad, encoding='utf-8', newline='\n')
+        rc, fails = run_verify(skip_db=True)
+    finally:
+        RP.write_text(_REP_BAK, encoding='utf-8', newline='\n')
+    okc, hits, off, forb = judge(rc, fails, [SEM_KEYS],
+                                 allowed=list(SEM_KEYS))
+    print('[G2] 报告副本改为「原文直接支持」 exit=%d 失败%d项 '
+          '命中=%s 越界=%d' % (rc, len(fails), hits[:1], len(off)))
+    for f in fails[:5]:
+        print('     FAIL ' + f[:72])
+    rrc, _ = run_verify(skip_db=True)
+    print('[G2] 恢复后基线 exit=%d' % rrc)
+    res_g.append(('报告语义→原文直接记载', rc, len(fails), okc,
+                  hits, off, rrc))
+finally:
+    MP.write_text(orig, encoding='utf-8', newline='\n')
+
 print('\n=== 19. 恢复后基线验证 ===')
 rc_f, _ = run_verify()
 intact = MP.read_text(encoding='utf-8') == orig
@@ -700,7 +835,7 @@ print('-' * 66)
 print('负向测试判定（退出码/失败数/预期断言命中/无越界失败）')
 for label, group in [('A 旧版生效日', res_a), ('B 旧版结束日', res_b),
                      ('C 中间版本', res_c), ('D L1/L2 等级', res_d),
-                     ('E 真实PDF', res_e)]:
+                     ('E 真实PDF', res_e), ('G 语义残留', res_g)]:
     for item in group:
         name, rc, n, okc, hits, off, rrc = item
         print('%s [%s] %s | exit=%d 失败%d项 命中=%s 越界%d 恢复基线exit=%d'
@@ -718,11 +853,11 @@ print('内容验证：通过 %d 项，失败 %d 项' % (len(passed), len(bad)))
 for b in bad:
     print('  FAIL -', b)
 _total = (len(res_a) + len(res_b) + len(res_c) + len(res_d)
-          + len(res_e))
-print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d，'
+          + len(res_e) + len(res_g))
+print('负向测试总数: %d（A %d + B %d + C %d + D %d + E %d + G %d，'
       '全部按预期断言判定）'
       % (_total, len(res_a), len(res_b), len(res_c), len(res_d),
-         len(res_e)))
+         len(res_e), len(res_g)))
 print('=' * 66)
 print('总判定:', 'PASS' if (ok and not bad) else 'FAIL')
 sys.exit(0 if (ok and not bad) else 1)

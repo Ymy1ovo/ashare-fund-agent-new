@@ -1,5 +1,5 @@
 === 阶段3B-8.1.4 · 161005 G004 时间线补证验证日志 ===
-生成本地时间: 2026-12-10T13:40:34.955380
+生成本地时间: 2026-12-10T13:54:47.771943
 
 ====================================================================
 >> 重建公告索引  (scripts/audit_8_1/gen_161005_ann_index.py)
@@ -133,7 +133,7 @@ OK   2015Q4 报告 p12 实测含「业绩比较基准」
 OK   旧版结束日期 = 2026-11-29  2026-11-29
 OK   旧版结束日状态 = confirmed
 OK   结束日另有独立证据链
-OK   证据链明确声明非反推
+OK   证据链明确声明结束日为推导而非原文直述
 OK   变更公告 p1 实测含「2026年11月30日起调整」
 === 6b. V2 结束日期专项与证据性质分类 ===
 OK   manifest 明确 old_version_id = V2  V2
@@ -262,6 +262,32 @@ OK   [URL] 161005_prospectus_2015-06-10.pdf 索引附件文件名与归档一致
 OK   [URL] 161005_prospectus_2015-12-18.pdf 索引附件文件名与归档一致  161005_prospectus_2015-12-18.pdf
 OK   [URL] 161005_halfyear_2015.pdf 索引附件文件名与归档一致  161005_halfyear_2015.pdf
 OK   [URL] 161005_q4report_2015-12-31.pdf 索引附件文件名与归档一致  161005_q4report_2015-12-31.pdf
+=== 6e. 结束日期语义残留专项（3B-8.1.4.2）===
+OK   semantics_note 不含「属原文直接支持」类错误表述  []
+OK   semantics_note 明确 V3 起始日为官方直接支持
+OK   semantics_note 明确 V2 结束日为推导
+OK   semantics_note 明确依赖版本连续无重叠前提
+OK   semantics_note 明确原文未逐字写出 V2 结束日
+OK   old_version_end_finding.answer 不是简单 yes  derived
+OK   old_version_end_finding 含 answer_note 说明推导性质
+OK   报告第六节存在
+OK   报告第六节不含「属原文直接支持」类表述  []
+OK   报告第六节同时出现「直接原文事实」
+OK   报告第六节同时出现「边界推导结果」
+OK   报告第六节声明原文未逐字写出 V2 结束日
+OK   报告第六节标注 2026-11-29 为推导
+OK   报告第六节标注 2026-11-30 为原文直接记载
+OK   报告全文不含「属原文直接支持」
+OK   报告已移除「修正说明」这类追加式旧表述
+OK   manifest 生成脚本不含「属原文直接支持」
+OK   报告生成脚本不含「属原文直接支持」
+OK   manifest 生成脚本含推导语义
+OK   报告生成脚本含「直接原文事实」与「边界推导结果」
+OK   三处语义一致：均声明原文未逐字写出
+OK   [持续] V1 effective_to_evidence_type 仍为 derived  derived_from_successor_effective_from
+OK   [持续] V1 effective_to_directly_stated_in_source 仍为 false
+OK   [持续] V2 effective_to_evidence_type 仍为 derived  derived_from_successor_effective_from
+OK   [持续] V2 effective_to_directly_stated_in_source 仍为 false
 === 7. 中间版本未被错误标记为 none ===
 OK   intermediate_versions_status = partially_verified  partially_verified
 OK   中间版本状态不是 none
@@ -413,7 +439,7 @@ OK   三门禁全部 false
 
 === 18. 负向测试 E：真实 PDF 篡改（副本）===
 [原始PDF] SHA256: 8737a8a55bd21cb7cafaf66ee0a9c88ccca946dadcd12ad5e8fbdd538cc52b6b
-[E] 副本路径: D:\ymy\jj-agent\b81_pdf_f3o3vj7v\161005_contract_2005-09-16.pdf
+[E] 副本路径: D:\ymy\jj-agent\b81_pdf_x4ylnxek\161005_contract_2005-09-16.pdf
 [E] 副本修改前 SHA256: 8737a8a55bd21cb7cafaf66ee0a9c88ccca946dadcd12ad5e8fbdd538cc52b6b
 [E] 副本修改后 SHA256: 17ee755e399308134a1a77b3ca8629d5eaf8cd74115461d2848273590d0560e2
 [E] 命中替换数: 1
@@ -430,6 +456,20 @@ OK   三门禁全部 false
 OK   负向测试后 2005 合同原件 SHA256 未变
 [清理] 临时副本目录已删除: True
 
+=== 18b. 负向测试 G：结束日期语义表述篡改 ===
+[G1] manifest semantics_note → 「属原文直接支持」 exit=1 失败7项 命中=['证据链明确声明结束日为推导而非原文直述'] 越界=0
+     FAIL 证据链明确声明结束日为推导而非原文直述
+     FAIL semantics_note 不含「属原文直接支持」类错误表述  ['属原文直接支持']
+     FAIL semantics_note 明确 V3 起始日为官方直接支持
+     FAIL semantics_note 明确 V2 结束日为推导
+     FAIL semantics_note 明确依赖版本连续无重叠前提
+[G1] 恢复后基线 exit=0
+[G2] 报告副本改为「原文直接支持」 exit=1 失败3项 命中=['报告明确说明边界推导'] 越界=0
+     FAIL 报告明确说明边界推导
+     FAIL 报告第六节同时出现「边界推导结果」
+     FAIL 三处语义一致：均声明原文未逐字写出
+[G2] 恢复后基线 exit=0
+
 === 19. 恢复后基线验证 ===
 [恢复后] exit=0 | manifest 一致=True
 
@@ -441,10 +481,12 @@ OK   [B 旧版结束日] V2 结束日→2026-11-28（真实修改目标字段）
 OK   [C 中间版本] 中间版本→none | exit=1 失败2项 命中=['intermediate_versions_status = partially_verified  none'] 越界0 恢复基线exit=0
 OK   [D L1/L2 等级] L2 伪装 L1 | exit=1 失败2项 命中=['161005_contract_2005-09-16.pdf 渠道为管理人官网'] 越界0 恢复基线exit=0
 OK   [E 真实PDF] V1 合同 p50 70%→60%（真实PDF·CID改写） | exit=1 失败2项 命中=["[原文] 161005_contract_2005-09-16.pdf 物理页 50 含 V1 全部片段  ['70%']"] 越界0 恢复基线exit=0
+OK   [G 语义残留] manifest 语义→属原文直接支持 | exit=1 失败7项 命中=['证据链明确声明结束日为推导而非原文直述'] 越界0 恢复基线exit=0
+OK   [G 语义残留] 报告语义→原文直接记载 | exit=1 失败3项 命中=['报告明确说明边界推导'] 越界0 恢复基线exit=0
 OK   恢复后基线重新通过
 ------------------------------------------------------------------
-内容验证：通过 329 项，失败 0 项
-负向测试总数: 5（A 1 + B 1 + C 1 + D 1 + E 1，全部按预期断言判定）
+内容验证：通过 354 项，失败 0 项
+负向测试总数: 7（A 1 + B 1 + C 1 + D 1 + E 1 + G 2，全部按预期断言判定）
 ==================================================================
 总判定: PASS
 

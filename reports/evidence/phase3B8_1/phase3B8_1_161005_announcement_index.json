@@ -1,12 +1,12 @@
 {
  "phase": "3B-8.1.4.1",
- "generated_at": "2026-12-10T13:40:35.130990",
+ "generated_at": "2026-12-10T13:54:47.973085",
  "source_endpoint": "https://www.fullgoal.com.cn/ws-business-server/fund/productAnn",
  "source_url": "https://www.fullgoal.com.cn/fundDetail/161005/index.html",
  "query_method": "GET",
  "query_time": {
-  "started": "2026-12-10T13:33:00.691951",
-  "finished": "2026-12-10T13:33:02.965424"
+  "started": "2026-12-10T13:54:36.985587",
+  "finished": "2026-12-10T13:54:37.644316"
  },
  "query_params": {
   "productCode": "161005",
