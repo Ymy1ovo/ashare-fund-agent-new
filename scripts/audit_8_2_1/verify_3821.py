@@ -609,6 +609,8 @@ def run_content_checks(m, gen_text, root, skip_db):
             c21_bad.append('unreadable:' + _fn)
             continue
         _per = _s.get('per_page_text') or {}
+        _pc = _s.get('page_count', 0)
+        _fln = _s.get('failed_page_numbers', []) or []
         _ctxs = _e.get('hit_contexts', []) or []
         _sch = _e.get('searches', {}) or {}
         _has_hit = False
@@ -623,15 +625,28 @@ def run_content_checks(m, gen_text, root, skip_db):
             continue
         if len(_ctxs) == 0:
             continue
-        _c0 = _ctxs[0]
-        _pg = _c0.get('page', 0)
-        _cx = _c0.get('context', '')
-        _tx = _per.get(_pg, None)
-        if _tx is None:
-            c21_bad.append('ctx-page-missing:' + _fn)
-            continue
-        if not _cx or _cx not in _tx:
-            c21_bad.append('ctx-not-in-page:' + _fn + ':p' + str(_pg))
+        for _ci, _c0 in enumerate(_ctxs):
+            _pg = _c0.get('page', 0)
+            _cx = _c0.get('context', '')
+            if _pg not in _per:
+                c21_bad.append('ctx-page-missing:' + _fn + ':i' + str(_ci))
+                break
+            if (not isinstance(_pg, int)) or _pg < 1 or _pg > _pc:
+                c21_bad.append('ctx-page-range:' + _fn + ':i' + str(_ci))
+                break
+            if _pg in (_fln or []):
+                c21_bad.append('ctx-page-failed:' + _fn + ':p' + str(_pg))
+                break
+            _tx = _per.get(_pg, '')
+            if (not isinstance(_tx, str)) or len(_tx.strip()) == 0:
+                c21_bad.append('ctx-page-empty:' + _fn + ':p' + str(_pg))
+                break
+            if not _cx:
+                c21_bad.append('ctx-empty:' + _fn + ':i' + str(_ci))
+                break
+            if _cx not in _tx:
+                c21_bad.append('ctx-not-in-page:' + _fn + ':p' + str(_pg) + ':i' + str(_ci))
+                break
     if not c21_bad:
         ok('C21')
     else:
@@ -906,6 +921,111 @@ def neg_tests(m_orig):
                 f['path'] = str(miss)
         return 'obj=missing-file file=' + target + ' miss=' + str(miss) + ' tmp=' + str(sub) + ' cleaned=rmtree-base recover=baseline-rerun'
 
+    def mut_t13(d):
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import DecodedStreamObject, NameObject
+        target = '000016_Index_Methodology_cn.pdf'
+        src = ROOT / RAW_NEW_SUB / target
+        raw = src.read_bytes()
+        orig_sha = sha256_file(src)
+        old = b'000016'
+        new = b'000017'
+        old_s = old.decode()
+        new_s = new.decode()
+        print('[T13] file=' + target)
+        print('[T13] orig_sha=' + str(orig_sha))
+        print('[T13] raw_count_old=' + str(raw.count(old)) + ' raw_count_new=' + str(raw.count(new)))
+        man_hits = None
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == target:
+                man_hits = f.get('searches', {}).get('price_code', {}).get('total_hits', None)
+        s0 = scan_pdf_all(str(src))
+        t0 = (s0.get('per_page_text', {}) or {}).get(1, '')
+        before_hits = t0.count(old_s)
+        j0 = t0.find(old_s)
+        before_frag = t0[max(0, j0 - 40):j0 + 40] if j0 >= 0 else ''
+        sub = base_tmp / 't13'
+        sub.mkdir(parents=True, exist_ok=True)
+        dst = sub / target
+        dst.write_bytes(raw.replace(old, new))
+        s1 = scan_pdf_all(str(dst))
+        t1 = (s1.get('per_page_text', {}) or {}).get(1, '')
+        pre1 = bool(s1.get('readable')) and (s1.get('page_count', -1) == s0.get('page_count', -2)) and (new_s in t1) and (t1.count(old_s) != man_hits)
+        print('[T13] attempt1=raw-equal-length-replace openable=' + str(bool(s1.get('readable'))) + ' pages=' + str(s1.get('page_count')) + ' orig_pages=' + str(s0.get('page_count')) + ' has_new=' + str(new_s in t1) + ' old_hits=' + str(t1.count(old_s)) + ' manifest_hits=' + str(man_hits) + ' precheck=' + ('PASS' if pre1 else 'FAIL'))
+        mod_page = 1
+        if not pre1:
+            print('[T13] retry=decoded-content-stream-equal-length-replace reason=raw-hits-all-in-xref-no-text-change')
+            r = PdfReader(str(src))
+            w = PdfWriter()
+            for pg in r.pages:
+                w.add_page(pg)
+            for i in range(len(w.pages)):
+                dd = w.pages[i].get_contents().get_data()
+                if old in dd:
+                    nd = dd.replace(old, new)
+                    so = DecodedStreamObject()
+                    so.set_data(nd)
+                    ref = w._add_object(so)
+                    w.pages[i][NameObject('/Contents')] = ref
+                    mod_page = i + 1
+            with open(dst, 'wb') as fo:
+                w.write(fo)
+            s1 = scan_pdf_all(str(dst))
+            t1 = (s1.get('per_page_text', {}) or {}).get(mod_page, '')
+            pre1 = bool(s1.get('readable')) and (s1.get('page_count', -1) == s0.get('page_count', -2)) and (new_s in t1) and (t1.count(old_s) != man_hits)
+            print('[T13] attempt2 openable=' + str(bool(s1.get('readable'))) + ' pages=' + str(s1.get('page_count')) + ' has_new=' + str(new_s in t1) + ' old_hits=' + str(t1.count(old_s)) + ' manifest_hits=' + str(man_hits) + ' precheck=' + ('PASS' if pre1 else 'FAIL'))
+        new_sha = sha256_file(dst)
+        new_bytes = dst.stat().st_size
+        after_hits_old = t1.count(old_s)
+        after_hits_new = t1.count(new_s)
+        j1 = t1.find(new_s)
+        after_frag = t1[max(0, j1 - 40):j1 + 40] if j1 >= 0 else ''
+        orig_sha_re = sha256_file(src)
+        print('[T13] codecs old=' + old_s + ' new=' + new_s + ' mod_page=' + str(mod_page))
+        print('[T13] before_frag=' + before_frag.replace(chr(10), '|'))
+        print('[T13] after_frag=' + after_frag.replace(chr(10), '|'))
+        print('[T13] before_hits_old=' + str(before_hits) + ' after_hits_old=' + str(after_hits_old) + ' after_hits_new=' + str(after_hits_new) + ' manifest_hits=' + str(man_hits))
+        print('[T13] tmp_sha=' + str(new_sha) + ' tmp_bytes=' + str(new_bytes))
+        print('[T13] orig_sha_recheck=' + str(orig_sha_re) + ' unchanged=' + str(orig_sha_re == orig_sha))
+        for f in d['files_new']:
+            if f['file'] == target:
+                f['sha256'] = new_sha
+                f['bytes'] = new_bytes
+                f['path'] = str(dst)
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') == target:
+                f['sha256'] = new_sha
+                f['bytes'] = new_bytes
+                f['path'] = str(dst)
+        return 'obj=tmp-content-tamper file=' + target + ' old_sha=' + str(orig_sha)[:16] + ' new_sha=' + str(new_sha)[:16] + ' mod_page=' + str(mod_page) + ' manifest_hits=' + str(man_hits) + ' tmp_hits_old=' + str(after_hits_old) + ' tmp=' + str(sub) + ' cleaned=rmtree-base recover=baseline-rerun sha-synced'
+
+    def mut_t14(d):
+        pairs = []
+        for f in d.get('full_text_scan', {}).get('files', []):
+            pairs.append((f.get('file', ''), len(f.get('hit_contexts', []) or [])))
+        pairs.sort(key=lambda kv: kv[1], reverse=True)
+        print('[T14] ctx_counts=' + ';'.join([k + ':' + str(v) for k, v in pairs]))
+        pick = pairs[0][0] if pairs else '000016_Index_Methodology_cn.pdf'
+        topn = pairs[0][1] if pairs else 0
+        if topn <= 1:
+            pick = '000016_Index_Methodology_cn.pdf'
+        mode = ''
+        for f in d.get('full_text_scan', {}).get('files', []):
+            if f.get('file') != pick:
+                continue
+            ctxs = f.get('hit_contexts', []) or []
+            n_before = len(ctxs)
+            plit = (f.get('searches', {}).get('price_code', {}) or {}).get('literal', '000016')
+            php = (f.get('searches', {}).get('price_code', {}) or {}).get('hit_pages', [1]) or [1]
+            if len(ctxs) <= 1:
+                f['hit_contexts'].append({'page': php[0], 'literal': plit, 'context': 'VERIFIER_PROBE_NONEXISTENT_000016'})
+                mode = 'append-fake-second page=' + str(php[0]) + ' literal=' + str(plit)
+            else:
+                ctxs[1]['context'] = 'VERIFIER_PROBE_NONEXISTENT_000016'
+                mode = 'corrupt-second-ctx i=1'
+            print('[T14] target=' + pick + ' nctx_before=' + str(n_before) + ' ' + mode)
+        return 'obj=nonfirst-context-tamper file=' + pick + ' ' + mode + ' tmp=manifest-only cleaned=rmtree-base recover=baseline-rerun'
+
     one('1', 'B-to-A H00016, why stripped', ['C04', 'C09'], mut_t1)
     one('2', 'C-to-A 399997CNY02', ['C04', 'C06', 'C09'], mut_t2)
     one('3', 'delete H00922 record', ['C01', 'C09', 'C10'], mut_t3)
@@ -918,8 +1038,12 @@ def neg_tests(m_orig):
     one('10', 'hit pages tamper price 000016 [1]-to-[2]', ['C20'], mut_t10)
     one('11', 'tmp copy delete last page keep hits', ['C17', 'C22'], mut_t11)
     one('12', 'missing PDF via tmpdir redirect 000905', ['C02', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21'], mut_t12)
+    one('13', 'real-pdf content tamper 000016 000016-to-000017', ['C18', 'C20', 'C21'], mut_t13)
+    one('14', 'non-first-context tamper fake second ctx', ['C21'], mut_t14)
     shutil.rmtree(base_tmp, ignore_errors=True)
     cleaned = not base_tmp.exists()
+    print('[T13] tmp_cleanup_removed_with_base=' + str(cleaned))
+    print('[T14] tmp_cleanup_manifest_only_removed_with_base=' + str(cleaned))
     rc_base, fails_base = run_checks_only(DEFAULT_MANIFEST)
     print('[recover] tmp_cleaned=' + str(cleaned) + ' baseline_after_rc=' + str(rc_base) + ' baseline_after_fails=' + str(len(fails_base)))
     return results, cleaned, rc_base
@@ -942,7 +1066,7 @@ def main():
     results, cleaned, rc_base = neg_tests(m)
     nok = [r for r in results if r['verdict']]
     print('negative passed ' + str(len(nok)) + ' of ' + str(len(results)))
-    total_ok = (not failed) and (len(nok) == 12) and cleaned and (rc_base == 0)
+    total_ok = (not failed) and (len(nok) == 14) and cleaned and (rc_base == 0)
     print('TOTAL: ' + ('PASS' if total_ok else 'FAIL'))
     sys.exit(0 if total_ok else 1)
 
