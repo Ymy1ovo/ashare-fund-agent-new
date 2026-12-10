@@ -1,0 +1,77 @@
+phase3B8_2_2_0 verification log
+input_head=4a00910509c431e23f032cc5ff14e30e778d5527
+db_sha_readonly=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+gates_readonly=ready_for_backtest=False ready_for_formal_ranking=False benchmark_fully_reproducible=False
+
+===== gen_3822 rc=0 =====
+$ D:\software\Python311\python.exe scripts/audit_8_2_2_0/gen_3822.py
+manifest=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_0\phase3B8_2_2_0_evidence_manifest.json
+report=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_0\phase3B8_2_2_0_master_audit.md
+csv=D:\ymy\jj-agent\reports\evidence\phase3B8_2_2_0\phase3B8_2_2_0_quality_matrix.csv
+counts={"A": 0, "B": 11, "C": 1, "D": 0, "E": 0, "Q1": 0, "Q2": 7, "Q3": 3, "Q4": 2, "Q5": 0}
+crosscheck_match=True
+
+===== verify_3822_checks_only rc=0 =====
+$ D:\software\Python311\python.exe scripts/audit_8_2_2_0/verify_3822.py --checks-only
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+OK   C13
+OK   C14
+PASS-N=14 FAIL-N=0
+
+===== verify_3822_full rc=0 =====
+$ D:\software\Python311\python.exe scripts/audit_8_2_2_0/verify_3822.py
+OK   C01
+OK   C02
+OK   C03
+OK   C04
+OK   C05
+OK   C06
+OK   C07
+OK   C08
+OK   C09
+OK   C10
+OK   C11
+OK   C12
+OK   C13
+OK   C14
+PASS-N=14 FAIL-N=0
+[T1] inject=source L3->L1
+[T1] expected=C03 actual=C03 rc=1 extra_n=0 verdict=OK
+[T1] changed=H00016 L3->L1
+[T2] inject=delete candidate
+[T2] expected=C01,C07,C09 actual=C01,C07,C09 rc=1 extra_n=0 verdict=OK
+[T2] deleted=H00922 remaining=11
+[T3] inject=inject dup date
+[T3] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
+[T3] injected=dup date into H00300 manifest only
+[T4] inject=basis tamper
+[T4] expected=C05 actual=C05 rc=1 extra_n=0 verdict=OK
+[T4] changed=H00016 basis
+[T5] inject=forge publication date
+[T5] expected=C06 actual=C06 rc=1 extra_n=0 verdict=OK
+[T5] forged=H00300 publication date
+[T6] inject=rows tamper
+[T6] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
+[T6] changed=H00905 rows+1
+[T7] inject=zero sha
+[T7] expected=C02 actual=C02 rc=1 extra_n=0 verdict=OK
+[T7] zeroed=H00906 sha, file untouched
+[T8] inject=Q4->Q2
+[T8] expected=C07,C09 actual=C07,C09 rc=1 extra_n=0 verdict=OK
+[T8] changed=N00012 Q4->Q2 with counts adjusted
+NEG-PASS=8 NEG-FAIL=0
+BASELINE-RERUN PASS-N=14 FAIL-N=0
+FINAL: PASS
+
+FINAL: PASS
