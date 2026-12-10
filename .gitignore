@@ -135,3 +135,9 @@ tmp*/
 # ---- 测试证据日志必须入库（阶段验收要求）----
 !reports/evidence/**/logs/
 !reports/evidence/**/logs/*.txt
+
+# 3B-8.1.3 全文扫描缓存（本地产物，不入库）
+scripts/audit_8_1/.scan_cache/
+b81_pdf_*/
+b81_docx_*/
+b813_scan_cache/

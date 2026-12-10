@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pdf_probe import norm, pdf_text, sha256
+from pdf_probe import (norm, pdf_all_text, pdf_text,
+                       scan_literals, sha256)
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'reports/evidence/phase3B6_2_3_4_0/raw'
@@ -437,6 +438,124 @@ rec['inventory_all_sha_match'] = all(i['sha_match'] for i in INVENTORY)
 rec['inventory_evidence_level_all_L2'] = all(
     i['evidence_level'] == 'L2' for i in INVENTORY)
 
+# ------------------------------------------------------ 全文扫描登记
+# 全文扫描：逐份 PDF 全部物理页实际抽取，不以公式页结果代替全文。
+CODE_SCAN_FILES = [
+    '161005_current_contract_01.pdf',
+    '161005_history_contract_01.pdf',
+    '161005_history_contract_02.pdf',
+    '161005_history_contract_03.pdf',
+    '161005_current_prospectus_01.pdf',
+    '161005_prospectus_version_01.pdf',
+]
+OLD_IDX_FILES = [
+    '161005_history_contract_02.pdf',
+    '161005_history_contract_03.pdf',
+    '161005_prospectus_version_01.pdf',
+]
+INDEX_LITERALS = ['000300', 'CBA00623', 'H00300', 'N00300', '399300']
+
+print('  全文扫描中（九份 PDF 逐页抽取，约 1-2 分钟）...')
+_CODE_SCAN, _IDX_SCAN = [], []
+for _fn in CODE_SCAN_FILES:
+    _fp = RAW / _fn
+    _r = pdf_all_text(_fp)
+    _sc = scan_literals(_r, ['161005'])['161005']
+    _CODE_SCAN.append({
+        'file': _fn,
+        'sha256': sha256(_fp) if _fp.exists() else None,
+        'page_count': _r['page_count'],
+        'extracted_pages': _r['extracted_pages'],
+        'failed_pages': _r['failed_pages'],
+        'failed_page_numbers': _r['failed_page_numbers'],
+        'extraction_complete': _r['extraction_complete'],
+        'readable': _r['readable'],
+        'searched_literal': '161005',
+        'total_hits': _sc['total_hits'],
+        'hit_pages': _sc['hit_pages'],
+        'hit_contexts': _sc['contexts'],
+        'evidence_status': (
+            'not_found_in_official_pdf'
+            if (_r['extraction_complete'] and _sc['total_hits'] == 0)
+            else ('found_in_official_pdf' if _sc['total_hits'] > 0
+                  else 'scan_incomplete')),
+    })
+
+for _fn in OLD_IDX_FILES:
+    _fp = RAW / _fn
+    _r = pdf_all_text(_fp)
+    _sc = scan_literals(_r, INDEX_LITERALS)
+    _per = []
+    for _lit in INDEX_LITERALS:
+        _e = _sc[_lit]
+        _per.append({
+            'literal': _lit,
+            'total_hits': _e['total_hits'],
+            'hit_pages': _e['hit_pages'],
+            'hit_contexts': _e['contexts'],
+            'is_index_identity_evidence': False,
+            'identity_note': '命中若存在须按原文上下文判断是否为「合同指定该指数'
+                             '代码」的证据；出现数字本身不构成指定证据',
+        })
+    _IDX_SCAN.append({
+        'file': _fn,
+        'sha256': sha256(_fp) if _fp.exists() else None,
+        'page_count': _r['page_count'],
+        'extracted_pages': _r['extracted_pages'],
+        'failed_pages': _r['failed_pages'],
+        'failed_page_numbers': _r['failed_page_numbers'],
+        'extraction_complete': _r['extraction_complete'],
+        'readable': _r['readable'],
+        'searched_literals': INDEX_LITERALS,
+        'total_hits_all_literals': sum(x['total_hits'] for x in _per),
+        'per_literal': _per,
+        'evidence_status': (
+            'not_found_in_official_pdf'
+            if (_r['extraction_complete']
+                and sum(x['total_hits'] for x in _per) == 0)
+            else ('found_in_official_pdf'
+                  if sum(x['total_hits'] for x in _per) > 0
+                  else 'scan_incomplete')),
+    })
+
+FULL_SCAN = {
+    'method': 'pdfplumber 逐页 extract_text()，覆盖全部物理页',
+    'scope_note': '全文扫描结果，非公式页单页结果',
+    'fund_code_scan': {
+        'literal': '161005',
+        'files': _CODE_SCAN,
+        'file_count': len(_CODE_SCAN),
+        'total_pages': sum(x['page_count'] for x in _CODE_SCAN),
+        'total_extracted': sum(x['extracted_pages'] for x in _CODE_SCAN),
+        'total_failed': sum(x['failed_pages'] for x in _CODE_SCAN),
+        'all_complete': all(x['extraction_complete'] for x in _CODE_SCAN),
+        'total_hits': sum(x['total_hits'] for x in _CODE_SCAN),
+        'conclusion': (
+            '六份 PDF 全部物理页扫描完成且 161005 命中为 0，'
+            '维持 not_found_in_official_pdf'
+            if (all(x['extraction_complete'] for x in _CODE_SCAN)
+                and sum(x['total_hits'] for x in _CODE_SCAN) == 0)
+            else '扫描不完整或存在命中，见逐文件明细'),
+    },
+    'old_index_code_scan': {
+        'literals': INDEX_LITERALS,
+        'files': _IDX_SCAN,
+        'file_count': len(_IDX_SCAN),
+        'total_pages': sum(x['page_count'] for x in _IDX_SCAN),
+        'total_extracted': sum(x['extracted_pages'] for x in _IDX_SCAN),
+        'total_failed': sum(x['failed_pages'] for x in _IDX_SCAN),
+        'all_complete': all(x['extraction_complete'] for x in _IDX_SCAN),
+        'total_hits': sum(x['total_hits_all_literals'] for x in _IDX_SCAN),
+        'conclusion': (
+            '三份旧版 PDF 全部物理页扫描完成且五个代码命中均为 0，'
+            '维持旧版指数代码 unknown'
+            if (all(x['extraction_complete'] for x in _IDX_SCAN)
+                and sum(x['total_hits_all_literals'] for x in _IDX_SCAN) == 0)
+            else '扫描不完整或存在命中，见逐文件明细'),
+    },
+}
+rec['full_text_scan'] = FULL_SCAN
+
 (OUT / 'phase3B8_1_161005_evidence_manifest.json').write_text(
     json.dumps(rec, ensure_ascii=False, indent=1) + '\n',
     encoding='utf-8', newline='\n')
@@ -451,4 +570,14 @@ print('  既有归档清单:', rec['inventory_count'],
       '| 全部存在:', rec['inventory_all_exist'],
       '| SHA 全过:', rec['inventory_all_sha_match'],
       '| 全 L2:', rec['inventory_evidence_level_all_L2'])
+print('  全文扫描[基金代码]: 页数',
+      FULL_SCAN['fund_code_scan']['total_pages'],
+      '| 完整:', FULL_SCAN['fund_code_scan']['all_complete'],
+      '| 命中:', FULL_SCAN['fund_code_scan']['total_hits'])
+print('  全文扫描[旧版指数]: 页数',
+      FULL_SCAN['old_index_code_scan']['total_pages'],
+      '| 完整:',
+      FULL_SCAN['old_index_code_scan']['all_complete'],
+      '| 命中:',
+      FULL_SCAN['old_index_code_scan']['total_hits'])
 print('  G004:', rec['g004_status'])

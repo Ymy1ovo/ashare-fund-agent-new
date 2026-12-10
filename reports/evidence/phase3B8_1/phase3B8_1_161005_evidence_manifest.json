@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.1.3",
- "generated_at": "2026-12-10T10:13:29.524815",
- "input_head": "0d29bba2adff3dcd8db1a90d8c8f2c31b192caff",
+ "generated_at": "2026-12-10T11:33:27.798970",
+ "input_head": "3e85d7ea2536ba212c68247c7d6e0885cadf0c90",
  "fund_code": "161005",
  "fund_name": "富国天惠精选成长混合型证券投资基金（LOF）",
  "fund_identity": {
@@ -1000,5 +1000,312 @@
  "inventory_count": 34,
  "inventory_all_exist": true,
  "inventory_all_sha_match": true,
- "inventory_evidence_level_all_L2": true
+ "inventory_evidence_level_all_L2": true,
+ "full_text_scan": {
+  "method": "pdfplumber 逐页 extract_text()，覆盖全部物理页",
+  "scope_note": "全文扫描结果，非公式页单页结果",
+  "fund_code_scan": {
+   "literal": "161005",
+   "files": [
+    {
+     "file": "161005_current_contract_01.pdf",
+     "sha256": "a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5",
+     "page_count": 86,
+     "extracted_pages": 86,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literal": "161005",
+     "total_hits": 0,
+     "hit_pages": [],
+     "hit_contexts": [],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_history_contract_01.pdf",
+     "sha256": "c4c67d135aeac27af6f8f475785a1028dc3608d72f5d15404686ef5888a44b7e",
+     "page_count": 81,
+     "extracted_pages": 81,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literal": "161005",
+     "total_hits": 0,
+     "hit_pages": [],
+     "hit_contexts": [],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_history_contract_02.pdf",
+     "sha256": "bc7101069881f9ca78d2152b3234caaa2f21f5004cc1611a8f734deae270dfbb",
+     "page_count": 80,
+     "extracted_pages": 80,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literal": "161005",
+     "total_hits": 0,
+     "hit_pages": [],
+     "hit_contexts": [],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_history_contract_03.pdf",
+     "sha256": "d74ce372c2674622c5f003b0d42d09cea0e39f15a4b28324fda843be6fe9e5b9",
+     "page_count": 80,
+     "extracted_pages": 80,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literal": "161005",
+     "total_hits": 0,
+     "hit_pages": [],
+     "hit_contexts": [],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_current_prospectus_01.pdf",
+     "sha256": "aded29ca10feb96d213a2e8059312b6a00d26a3aeffdbee6aca0b0c278c1d2cd",
+     "page_count": 181,
+     "extracted_pages": 181,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literal": "161005",
+     "total_hits": 0,
+     "hit_pages": [],
+     "hit_contexts": [],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_prospectus_version_01.pdf",
+     "sha256": "32dad677bfea7ef5e41a66f2bdc3fab33bb9c6c55892fbf5700b0ff9e9673baa",
+     "page_count": 177,
+     "extracted_pages": 177,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literal": "161005",
+     "total_hits": 0,
+     "hit_pages": [],
+     "hit_contexts": [],
+     "evidence_status": "not_found_in_official_pdf"
+    }
+   ],
+   "file_count": 6,
+   "total_pages": 685,
+   "total_extracted": 685,
+   "total_failed": 0,
+   "all_complete": true,
+   "total_hits": 0,
+   "conclusion": "六份 PDF 全部物理页扫描完成且 161005 命中为 0，维持 not_found_in_official_pdf"
+  },
+  "old_index_code_scan": {
+   "literals": [
+    "000300",
+    "CBA00623",
+    "H00300",
+    "N00300",
+    "399300"
+   ],
+   "files": [
+    {
+     "file": "161005_history_contract_02.pdf",
+     "sha256": "bc7101069881f9ca78d2152b3234caaa2f21f5004cc1611a8f734deae270dfbb",
+     "page_count": 80,
+     "extracted_pages": 80,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literals": [
+      "000300",
+      "CBA00623",
+      "H00300",
+      "N00300",
+      "399300"
+     ],
+     "total_hits_all_literals": 0,
+     "per_literal": [
+      {
+       "literal": "000300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "CBA00623",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "H00300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "N00300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "399300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      }
+     ],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_history_contract_03.pdf",
+     "sha256": "d74ce372c2674622c5f003b0d42d09cea0e39f15a4b28324fda843be6fe9e5b9",
+     "page_count": 80,
+     "extracted_pages": 80,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literals": [
+      "000300",
+      "CBA00623",
+      "H00300",
+      "N00300",
+      "399300"
+     ],
+     "total_hits_all_literals": 0,
+     "per_literal": [
+      {
+       "literal": "000300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "CBA00623",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "H00300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "N00300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "399300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      }
+     ],
+     "evidence_status": "not_found_in_official_pdf"
+    },
+    {
+     "file": "161005_prospectus_version_01.pdf",
+     "sha256": "32dad677bfea7ef5e41a66f2bdc3fab33bb9c6c55892fbf5700b0ff9e9673baa",
+     "page_count": 177,
+     "extracted_pages": 177,
+     "failed_pages": 0,
+     "failed_page_numbers": [],
+     "extraction_complete": true,
+     "readable": true,
+     "searched_literals": [
+      "000300",
+      "CBA00623",
+      "H00300",
+      "N00300",
+      "399300"
+     ],
+     "total_hits_all_literals": 0,
+     "per_literal": [
+      {
+       "literal": "000300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "CBA00623",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "H00300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "N00300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      },
+      {
+       "literal": "399300",
+       "total_hits": 0,
+       "hit_pages": [],
+       "hit_contexts": [],
+       "is_index_identity_evidence": false,
+       "identity_note": "命中若存在须按原文上下文判断是否为「合同指定该指数代码」的证据；出现数字本身不构成指定证据"
+      }
+     ],
+     "evidence_status": "not_found_in_official_pdf"
+    }
+   ],
+   "file_count": 3,
+   "total_pages": 337,
+   "total_extracted": 337,
+   "total_failed": 0,
+   "all_complete": true,
+   "total_hits": 0,
+   "conclusion": "三份旧版 PDF 全部物理页扫描完成且五个代码命中均为 0，维持旧版指数代码 unknown"
+  }
+ }
 }

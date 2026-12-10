@@ -1,16 +1,19 @@
 === 阶段3B-8.1.3 · 161005 证据包验证日志 ===
-生成本地时间: 2026-12-10T10:13:26.956021
+生成本地时间: 2026-12-10T11:33:25.726273
 
 ====================================================================
 >> 重建 manifest  (scripts/audit_8_1/gen_161005.py)
 退出码: 0
 ====================================================================
+  全文扫描中（九份 PDF 逐页抽取，约 1-2 分钟）...
 manifest 已写出
   详细登记文件数: 7
   SHA 全过: True
   旧版: [('沪深300指数', '70%', 0.7), ('中债综合全价指数', '25%', 0.25), ('同业存款利率', '5%', 0.05)]
   新版: [('沪深300指数', '90%', 0.9), ('中债-国债总全价（1-3年）指数', '5%', 0.05), ('同业存款利率', '5%', 0.05)]
   既有归档清单: 34 | 全部存在: True | SHA 全过: True | 全 L2: True
+  全文扫描[基金代码]: 页数 685 | 完整: True | 命中: 0
+  全文扫描[旧版指数]: 页数 337 | 完整: True | 命中: 0
   G004: unresolved
 
 ====================================================================
@@ -172,6 +175,137 @@ OK   代码证据状态 = not_found_in_official_pdf
 OK   新版合同正文无 161005 字面量
 OK   报告说明代码为既有登记代码
 OK   报告声明未以文件名/常量充当原文证据
+=== 8e. 基金代码 161005 全文扫描（全部物理页） ===
+OK   manifest 含 full_text_scan 块
+OK   manifest 声明扫描方法为逐页全量
+OK   manifest 声明非单页结果
+OK   基金代码扫描覆盖 6 份文件  6
+OK   [代码] 161005_current_contract_01.pdf 登记页数=86 实测页数=86
+OK   [代码] 161005_current_contract_01.pdf 登记提取页数=86 实测=86
+OK   [代码] 161005_current_contract_01.pdf 登记失败页数=0 实测=0
+OK   [代码] 161005_current_contract_01.pdf 登记完整性与实测一致  True | True
+OK   [代码] 161005_current_contract_01.pdf 登记命中数=0 实测=0  0
+OK   [代码] 161005_current_contract_01.pdf 登记命中页码与实测一致  []
+OK   [代码] 161005_current_contract_01.pdf 扫描已覆盖全部物理页  86+0/86
+OK   [代码] 161005_current_contract_01.pdf 登记 SHA256 与实测一致
+OK   [代码] 161005_history_contract_01.pdf 登记页数=81 实测页数=81
+OK   [代码] 161005_history_contract_01.pdf 登记提取页数=81 实测=81
+OK   [代码] 161005_history_contract_01.pdf 登记失败页数=0 实测=0
+OK   [代码] 161005_history_contract_01.pdf 登记完整性与实测一致  True | True
+OK   [代码] 161005_history_contract_01.pdf 登记命中数=0 实测=0  0
+OK   [代码] 161005_history_contract_01.pdf 登记命中页码与实测一致  []
+OK   [代码] 161005_history_contract_01.pdf 扫描已覆盖全部物理页  81+0/81
+OK   [代码] 161005_history_contract_01.pdf 登记 SHA256 与实测一致
+OK   [代码] 161005_history_contract_02.pdf 登记页数=80 实测页数=80
+OK   [代码] 161005_history_contract_02.pdf 登记提取页数=80 实测=80
+OK   [代码] 161005_history_contract_02.pdf 登记失败页数=0 实测=0
+OK   [代码] 161005_history_contract_02.pdf 登记完整性与实测一致  True | True
+OK   [代码] 161005_history_contract_02.pdf 登记命中数=0 实测=0  0
+OK   [代码] 161005_history_contract_02.pdf 登记命中页码与实测一致  []
+OK   [代码] 161005_history_contract_02.pdf 扫描已覆盖全部物理页  80+0/80
+OK   [代码] 161005_history_contract_02.pdf 登记 SHA256 与实测一致
+OK   [代码] 161005_history_contract_03.pdf 登记页数=80 实测页数=80
+OK   [代码] 161005_history_contract_03.pdf 登记提取页数=80 实测=80
+OK   [代码] 161005_history_contract_03.pdf 登记失败页数=0 实测=0
+OK   [代码] 161005_history_contract_03.pdf 登记完整性与实测一致  True | True
+OK   [代码] 161005_history_contract_03.pdf 登记命中数=0 实测=0  0
+OK   [代码] 161005_history_contract_03.pdf 登记命中页码与实测一致  []
+OK   [代码] 161005_history_contract_03.pdf 扫描已覆盖全部物理页  80+0/80
+OK   [代码] 161005_history_contract_03.pdf 登记 SHA256 与实测一致
+OK   [代码] 161005_current_prospectus_01.p 登记页数=181 实测页数=181
+OK   [代码] 161005_current_prospectus_01.p 登记提取页数=181 实测=181
+OK   [代码] 161005_current_prospectus_01.p 登记失败页数=0 实测=0
+OK   [代码] 161005_current_prospectus_01.p 登记完整性与实测一致  True | True
+OK   [代码] 161005_current_prospectus_01.p 登记命中数=0 实测=0  0
+OK   [代码] 161005_current_prospectus_01.p 登记命中页码与实测一致  []
+OK   [代码] 161005_current_prospectus_01.p 扫描已覆盖全部物理页  181+0/181
+OK   [代码] 161005_current_prospectus_01.p 登记 SHA256 与实测一致
+OK   [代码] 161005_prospectus_version_01.p 登记页数=177 实测页数=177
+OK   [代码] 161005_prospectus_version_01.p 登记提取页数=177 实测=177
+OK   [代码] 161005_prospectus_version_01.p 登记失败页数=0 实测=0
+OK   [代码] 161005_prospectus_version_01.p 登记完整性与实测一致  True | True
+OK   [代码] 161005_prospectus_version_01.p 登记命中数=0 实测=0  0
+OK   [代码] 161005_prospectus_version_01.p 登记命中页码与实测一致  []
+OK   [代码] 161005_prospectus_version_01.p 扫描已覆盖全部物理页  177+0/177
+OK   [代码] 161005_prospectus_version_01.p 登记 SHA256 与实测一致
+OK   基金代码扫描总页数与实测一致  685 | 685
+OK   基金代码扫描全量完整  []
+OK   基金代码全文命中总数为 0  0
+OK   manifest 登记的命中总数与实测一致  0
+OK   全部文件 evidence_status 均为 not_found
+OK   代码结论仅在扫描完整时成立
+OK   manifest 未把单页结果充当全文结果  685
+=== 8f. 旧版指数代码全文扫描（全部物理页） ===
+OK   旧版指数扫描覆盖 3 份文件  3
+OK   检索代码清单为五个  ['000300', 'CBA00623', 'H00300', 'N00300', '399300']
+OK   [指数] 161005_history_contract_02.pdf 登记页数=80 实测=80
+OK   [指数] 161005_history_contract_02.pdf 登记提取页数=80 实测=80
+OK   [指数] 161005_history_contract_02.pdf 登记完整性与实测一致
+OK   [指数] 161005_history_contract_02.pdf 扫描覆盖全部物理页
+OK   [指数] %s 登记五个代码  ['000300', '399300', 'CBA00623', 'H00300', 'N00300']
+OK   [指数] 161005_history_contract_02.pdf 000300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_02.pdf 000300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_02.pdf 000300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_02.pdf CBA00623 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_02.pdf CBA00623 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_02.pdf CBA00623 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_02.pdf H00300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_02.pdf H00300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_02.pdf H00300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_02.pdf N00300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_02.pdf N00300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_02.pdf N00300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_02.pdf 399300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_02.pdf 399300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_02.pdf 399300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_03.pdf 登记页数=80 实测=80
+OK   [指数] 161005_history_contract_03.pdf 登记提取页数=80 实测=80
+OK   [指数] 161005_history_contract_03.pdf 登记完整性与实测一致
+OK   [指数] 161005_history_contract_03.pdf 扫描覆盖全部物理页
+OK   [指数] %s 登记五个代码  ['000300', '399300', 'CBA00623', 'H00300', 'N00300']
+OK   [指数] 161005_history_contract_03.pdf 000300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_03.pdf 000300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_03.pdf 000300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_03.pdf CBA00623 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_03.pdf CBA00623 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_03.pdf CBA00623 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_03.pdf H00300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_03.pdf H00300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_03.pdf H00300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_03.pdf N00300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_03.pdf N00300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_03.pdf N00300 未把命中直接当指数身份证据
+OK   [指数] 161005_history_contract_03.pdf 399300 登记命中=0 实测=0  0
+OK   [指数] 161005_history_contract_03.pdf 399300 登记命中页码与实测一致
+OK   [指数] 161005_history_contract_03.pdf 399300 未把命中直接当指数身份证据
+OK   [指数] 161005_prospectus_version_01.p 登记页数=177 实测=177
+OK   [指数] 161005_prospectus_version_01.p 登记提取页数=177 实测=177
+OK   [指数] 161005_prospectus_version_01.p 登记完整性与实测一致
+OK   [指数] 161005_prospectus_version_01.p 扫描覆盖全部物理页
+OK   [指数] %s 登记五个代码  ['000300', '399300', 'CBA00623', 'H00300', 'N00300']
+OK   [指数] 161005_prospectus_version_01.p 000300 登记命中=0 实测=0  0
+OK   [指数] 161005_prospectus_version_01.p 000300 登记命中页码与实测一致
+OK   [指数] 161005_prospectus_version_01.p 000300 未把命中直接当指数身份证据
+OK   [指数] 161005_prospectus_version_01.p CBA00623 登记命中=0 实测=0  0
+OK   [指数] 161005_prospectus_version_01.p CBA00623 登记命中页码与实测一致
+OK   [指数] 161005_prospectus_version_01.p CBA00623 未把命中直接当指数身份证据
+OK   [指数] 161005_prospectus_version_01.p H00300 登记命中=0 实测=0  0
+OK   [指数] 161005_prospectus_version_01.p H00300 登记命中页码与实测一致
+OK   [指数] 161005_prospectus_version_01.p H00300 未把命中直接当指数身份证据
+OK   [指数] 161005_prospectus_version_01.p N00300 登记命中=0 实测=0  0
+OK   [指数] 161005_prospectus_version_01.p N00300 登记命中页码与实测一致
+OK   [指数] 161005_prospectus_version_01.p N00300 未把命中直接当指数身份证据
+OK   [指数] 161005_prospectus_version_01.p 399300 登记命中=0 实测=0  0
+OK   [指数] 161005_prospectus_version_01.p 399300 登记命中页码与实测一致
+OK   [指数] 161005_prospectus_version_01.p 399300 未把命中直接当指数身份证据
+OK   旧版指数扫描总页数与实测一致
+OK   旧版指数扫描全量完整  []
+OK   旧版五个代码全文命中总数为 0  0
+OK   manifest 登记旧版指数命中总数与实测一致  0
+OK   旧版结论仅在扫描完整时成立
+OK   旧版指数代码仍为 unknown  [None, None]
+OK   旧版 unknown 结论有完整全文扫描支撑
+OK   新版代码仍为原文直接证据
 === 9. unknown 清单与 G004 ===
 OK   unknown 字段共 12 项  12
 OK   protected_unknown 与 unknown_fields 一致
@@ -229,9 +363,10 @@ OK   三门禁全部 false
      恢复后基线 exit=0
 
 === 14. 负向测试 C：unknown 篡改为 known ===
-[C] 指数代码 unknown→000300              exit=1 失败2项 命中=['[旧版] 成分0 代码为 null']
+[C] 指数代码 unknown→000300              exit=1 失败3项 命中=['[旧版] 成分0 代码为 null']
      FAIL [旧版] 成分0 代码为 null
      FAIL [旧版] 成分0 未声称合同指定代码
+     FAIL 旧版指数代码仍为 unknown  ['000300', None]
      恢复后基线 exit=0
 [C] 指数收益口径 unknown→price             exit=1 失败1项 命中=['[旧版] 成分0 return_type = unknown  price']
      FAIL [旧版] 成分0 return_type = unknown  price
@@ -248,7 +383,7 @@ OK   三门禁全部 false
 
 === 15. 负向测试 D：原始 PDF 真实篡改 ===
 [原始PDF] SHA256: a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5
-[D1] 副本路径: D:\ymy\jj-agent\b81_pdf_smjsmivw\161005_current_contract_01.pdf
+[D1] 副本路径: D:\ymy\jj-agent\b81_pdf_6_b9sd80\161005_current_contract_01.pdf
 [D1] 副本修改前 SHA256: a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5
 [D1] 副本修改后 SHA256: 1ccbe1d5991d46cfcc53626ad9179e535b4c1dcad9e12de016817ff4d044d0db
 [D1] 命中替换数: 1
@@ -261,7 +396,7 @@ OK   三门禁全部 false
 [D1] 命中原文公式断言=['[新版] 161005_current_contract_01.pdf 物理页 55 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界=0 禁止项=0
 [D1] 恢复后基线 exit=0
 [D1] 原件SHA复核: True
-[D2] 副本路径: D:\ymy\jj-agent\b81_pdf_7y209kze\161005_history_contract_02.pdf
+[D2] 副本路径: D:\ymy\jj-agent\b81_pdf_76211qho\161005_history_contract_02.pdf
 [D2] 副本修改前 SHA256: bc7101069881f9ca78d2152b3234caaa2f21f5004cc1611a8f734deae270dfbb
 [D2] 副本修改后 SHA256: bb21934eff1477a4b6351bb8199c9a8eae39171f952dc9ea9b7a319b6ab89f3a
 [D2] 命中替换数: 1
@@ -297,6 +432,39 @@ OK   负向测试后旧版合同原件 SHA256 未变
      FAIL 中间版本没有断言不存在
      恢复后基线 exit=0
 
+=== 16b. 负向测试 F：全文扫描结果篡改 ===
+[F1] 伪造 total_hits=1 exit=1 失败3项 命中=['[代码] 161005_current_contract_01.pdf 登记命中数=1 实测=0  0'] 越界=0
+     FAIL [代码] 161005_current_contract_01.pdf 登记命中数=1 实测=0  0
+     FAIL [代码] 161005_current_contract_01.pdf 登记命中页码与实测一致  []
+     FAIL manifest 登记的命中总数与实测一致  1
+[F1] 恢复后基线 exit=0
+[F2] extracted_pages < page_count exit=1 失败1项 命中=['[代码] 161005_history_contract_01.pdf 登记提取页数=71 实测=81'] 越界=0
+     FAIL [代码] 161005_history_contract_01.pdf 登记提取页数=71 实测=81
+[F2] 恢复后基线 exit=0
+[F3] 伪造旧版 000300 命中 exit=1 失败3项 命中=['[指数] 161005_history_contract_02.pdf 000300 登记命中=3 实测=0  0'] 越界=0
+     FAIL [指数] 161005_history_contract_02.pdf 000300 登记命中=3 实测=0  0
+     FAIL [指数] 161005_history_contract_02.pdf 000300 登记命中页码与实测一致
+     FAIL manifest 登记旧版指数命中总数与实测一致  3
+[F3] 恢复后基线 exit=0
+
+[F4] 真实 PDF 注入：在临时副本中注入 161005 字面量
+[F4] 副本路径: D:\ymy\jj-agent\b81_pdf_tf9g0lyc\161005_current_contract_01.pdf
+[F4] 副本修改前 SHA256: a0dec50040070cc1243380c89411c5c6f5ce8da5867f6c16eb867c7a8644bde5
+[F4] 副本修改后 SHA256: 2e6fc8e3cc7703c3e51ac5312edf86427c0db2428f735fbd829d6f1573eab838
+[F4] 命中替换数: 1
+[F4] 副本全文扫描 161005 命中数: 1 页码: [56]
+[F4] 前置条件(替换>0|SHA变|全文真命中|原件未变): True
+[F4] 验证退出码: 1 | 失败5项
+     FAIL 新版合同物理页 56 含 000300
+     FAIL [代码] 161005_current_contract_01.pdf 登记命中数=0 实测=1  1
+     FAIL [代码] 161005_current_contract_01.pdf 登记命中页码与实测一致  [56]
+     FAIL 基金代码全文命中总数为 0  1
+     FAIL manifest 登记的命中总数与实测一致  0
+[F4] 命中全文扫描断言=['[代码] 161005_current_contract_01.pdf 登记命中数=0 实测=1  1'] 越界=0 禁止项=0
+[F4] 恢复后基线 exit=0
+[F4] 原件SHA复核: True
+[F4] 临时副本已删除: True
+
 === 17. 恢复后基线验证 ===
 [恢复后] exit=0 | manifest 一致=True
 
@@ -309,7 +477,7 @@ OK   [A 公式] 新版股票权重 90%→80% | exit=1 失败1项 命中=['新版
 OK   [A 公式] 新版债券权重 5%→15% | exit=1 失败1项 命中=['新版 formula 与规范一致  沪深300指数收益率*90%+中债-国债总全价（1-3年）指数收益率*15%+同业存款利率*5%'] 越界0 恢复基线exit=0
 OK   [A 公式] 同业存款改活期存款 | exit=1 失败5项 命中=['旧版 formula 与规范一致  沪深300指数收益率×70%+中债综合全价指数收益率×25%+活期存款基准利率×5%'] 越界0 恢复基线exit=0
 OK   [B 权重] 旧版 70/25→60/35（sum 仍 1.0） | exit=1 失败4项 命中=['[旧版] 成分0 weight = 70%  60%'] 越界0 恢复基线exit=0
-OK   [C unknown] 指数代码 unknown→000300 | exit=1 失败2项 命中=['[旧版] 成分0 代码为 null'] 越界0 恢复基线exit=0
+OK   [C unknown] 指数代码 unknown→000300 | exit=1 失败3项 命中=['[旧版] 成分0 代码为 null'] 越界0 恢复基线exit=0
 OK   [C unknown] 指数收益口径 unknown→price | exit=1 失败1项 命中=['[旧版] 成分0 return_type = unknown  price'] 越界0 恢复基线exit=0
 OK   [C unknown] 债券指数收益口径 unknown→total_return | exit=1 失败1项 命中=['[旧版] 成分1 return_type = unknown  total_return'] 越界0 恢复基线exit=0
 OK   [C unknown] 同业存款定义 unknown→known | exit=1 失败1项 命中=['[旧版] 同业存款 cash_rate_definition = unknown  known'] 越界0 恢复基线exit=0
@@ -318,12 +486,16 @@ OK   [E 版本日期] 新版生效日改为 2026-11-29 | exit=1 失败2项 命�
 OK   [E 版本日期] 旧版结束日伪造为 2026-11-29 | exit=1 失败3项 命中=['旧版 effective_to 为 null'] 越界0 恢复基线exit=0
 OK   [E 版本日期] 旧版生效日 unknown→2023-07-10 | exit=1 失败2项 命中=['旧版 effective_from 为 null'] 越界0 恢复基线exit=0
 OK   [E 版本日期] 中间版本 unknown→none | exit=1 失败2项 命中=['中间版本状态 = unknown'] 越界0 恢复基线exit=0
+OK   [F 全文扫描] 伪造基金代码 total_hits=1 | exit=1 失败3项 命中=['[代码] 161005_current_contract_01.pdf 登记命中数=1 实测=0  0'] 越界0 恢复基线exit=0
+OK   [F 全文扫描] extracted_pages 改小于 page_count | exit=1 失败1项 命中=['[代码] 161005_history_contract_01.pdf 登记提取页数=71 实测=81'] 越界0 恢复基线exit=0
+OK   [F 全文扫描] 伪造旧版 000300 命中 | exit=1 失败3项 命中=['[指数] 161005_history_contract_02.pdf 000300 登记命中=3 实测=0  0'] 越界0 恢复基线exit=0
+OK   [F 全文扫描] 真实PDF注入161005（副本） | exit=1 失败5项 命中=['[代码] 161005_current_contract_01.pdf 登记命中数=0 实测=1  1'] 越界0 恢复基线exit=0
 OK   [D PDF原文] 合同物理页55 90%→80%（真实PDF） | exit=1 失败1项 命中=['[新版] 161005_current_contract_01.pdf 物理页 55 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界0 恢复基线exit=0
 OK   [D PDF原文] 旧版合同物理页54 70%→60%（真实PDF） | exit=1 失败1项 命中=['[旧版] 161005_history_contract_02.pdf 物理页 54 原文含完整公式  富国天惠精选成长混合型证券投资基金（LOF）—基金合同6、买卖与基金管理人、基金托管人有控股关系的股东或者与基金管理人、'] 越界0 恢复基线exit=0
 OK   恢复后基线重新通过
 ------------------------------------------------------------------
-内容验证：通过 164 项，失败 0 项
-负向测试总数: 17（A 5 + B 1 + C 5 + D 2 + E 4，全部按预期断言判定）
+内容验证：通过 293 项，失败 0 项
+负向测试总数: 21（A 5 + B 1 + C 5 + D 2 + E 4 + F 4，全部按预期断言判定）
 ==================================================================
 总判定: PASS
 

@@ -288,6 +288,87 @@ A('> **公告能证明什么、不能证明什么**：能证明其明确披露�
   '生效日期。')
 A('')
 
+FTS = M['full_text_scan']
+FC = FTS['fund_code_scan']
+OC = FTS['old_index_code_scan']
+A('## 十一之二、全文扫描结果（全部物理页）')
+A('')
+A('> 本节为**整册逐页扫描**结果，**不是公式页单页结果**。')
+A('> 方法：%s。' % FTS['method'])
+A('')
+A('### 11.2.1 基金代码 161005 全文扫描')
+A('')
+A('| 文件 | 总页数 | 提取页 | 失败页 | 扫描完整 | 161005 命中 | 命中页 | 结论 |')
+A('| --- | ---: | ---: | ---: | --- | ---: | --- | --- |')
+for e in FC['files']:
+    A('| `%s` | %d | %d | %d | %s | **%d** | %s | `%s` |' % (
+        e['file'], e['page_count'], e['extracted_pages'], e['failed_pages'],
+        '是' if e['extraction_complete'] else '**否**',
+        e['total_hits'],
+        e['hit_pages'] if e['hit_pages'] else '—',
+        e['evidence_status']))
+A('')
+A('| 汇总 | 值 |')
+A('| --- | --- |')
+A('| 扫描文件数 | **%d** |' % FC['file_count'])
+A('| 物理页总数 | **%d** |' % FC['total_pages'])
+A('| 成功提取页数 | **%d** |' % FC['total_extracted'])
+A('| 失败页数 | **%d** |' % FC['total_failed'])
+A('| 扫描是否完整 | **%s** |' % ('是' if FC['all_complete'] else '否'))
+A('| 161005 全文命中总数 | **%d** |' % FC['total_hits'])
+A('')
+A('> **结论**：%s' % FC['conclusion'])
+A('')
+A('### 11.2.2 旧版指数代码全文扫描')
+A('')
+A('检索代码：%s（五个）' % '、'.join('`%s`' % x for x in
+                                    OC['literals']))
+A('')
+for e in OC['files']:
+    A('**`%s`** — 总页数 %d，提取 %d，失败 %d，扫描完整：**%s**'
+      % (e['file'], e['page_count'], e['extracted_pages'],
+         e['failed_pages'], '是' if e['extraction_complete'] else '**否**'))
+    A('')
+    A('| 代码 | 命中数 | 命中页码 | 是否指数身份证据 |')
+    A('| --- | ---: | --- | --- |')
+    for x in e['per_literal']:
+        A('| `%s` | **%d** | %s | %s |' % (
+            x['literal'], x['total_hits'],
+            x['hit_pages'] if x['hit_pages'] else '—',
+            '是' if x['is_index_identity_evidence'] else '否'))
+    A('')
+A('| 汇总 | 值 |')
+A('| --- | --- |')
+A('| 扫描文件数 | **%d** |' % OC['file_count'])
+A('| 物理页总数 | **%d** |' % OC['total_pages'])
+A('| 成功提取页数 | **%d** |' % OC['total_extracted'])
+A('| 失败页数 | **%d** |' % OC['total_failed'])
+A('| 扫描是否完整 | **%s** |' % ('是' if OC['all_complete'] else '否'))
+A('| 五个代码全文命中总数 | **%d** |' % OC['total_hits'])
+A('')
+A('> **结论**：%s' % OC['conclusion'])
+A('')
+A('### 11.2.3 扫描覆盖率与不可提取页面处理')
+A('')
+A('| 项 | 值 |')
+A('| --- | --- |')
+A('| 基金代码扫描覆盖率 | **%d / %d 页 = %.1f%%** |'
+  % (FC['total_extracted'], FC['total_pages'],
+     100.0 * FC['total_extracted'] / max(FC['total_pages'], 1)))
+A('| 旧版指数扫描覆盖率 | **%d / %d 页 = %.1f%%** |'
+  % (OC['total_extracted'], OC['total_pages'],
+     100.0 * OC['total_extracted'] / max(OC['total_pages'], 1)))
+A('| 不可提取页面 | **%d 页**（两组合计） |'
+  % (FC['total_failed'] + OC['total_failed']))
+A('')
+A('> **判定规则**：只有整册扫描成功且命中数为 0，才允许保留 '
+  '`not_found_in_official_pdf`。')
+A('> 若有页面无法提取，必须标记 `scan_incomplete`，'
+  '**不得**据此得出「全文未出现」的结论。')
+A('> 本轮两组合计失败页数为 %d，扫描完整，结论成立。'
+  % (FC['total_failed'] + OC['total_failed']))
+A('')
+
 A('## 十二、证据覆盖矩阵')
 A('')
 A('| 结论 | 证据文件 | 定位 | 等级 |')
@@ -302,6 +383,8 @@ A('| 新版生效日 | `161005_benchmark_change_notice_01.pdf` | p1 + p6 | L2 |'
 A('| 旧版生成日期 | **无** | — | — |')
 A('| 旧版结束日期 | **无** | — | — |')
 A('| 中间版本 | **无** | — | — |')
+A('| 161005 代码未出现 | 六份 PDF 全文 685 页 | 全文扫描 | — |')
+A('| 旧版指数代码未出现 | 三份 PDF 全文 337 页 | 全文扫描 | — |')
 A('')
 
 A('## 十三、缺失文件与 unknown 字段')

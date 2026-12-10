@@ -106,3 +106,92 @@ def tamper_page_text(src, dst, pno, find, repl):
 
 def make_tmpdir():
     return Path(tempfile.mkdtemp(prefix='b81_pdf_'))
+
+
+def pdf_all_text(path, max_pages=None):
+    """整册逐页抽取，用于全文扫描（不得只抽指定页）。
+
+    返回 dict：
+      page_count          PDF 实际物理页数
+      extracted_pages     成功抽取页数
+      failed_pages        抽取失败页数（异常或空文本不计入 extracted）
+      failed_page_numbers 失败页物理页码列表
+      per_page_text       {物理页: 文本}
+      full_text           全部页拼接（未归一化）
+      extraction_complete 是否整册全部成功
+      readable            文件是否可打开
+      error               不可打开时的异常摘要
+    """
+    res = {
+        'page_count': 0,
+        'extracted_pages': 0,
+        'failed_pages': 0,
+        'failed_page_numbers': [],
+        'per_page_text': {},
+        'full_text': '',
+        'extraction_complete': False,
+        'readable': False,
+        'error': None,
+    }
+    p = Path(path)
+    if not p.exists():
+        res['error'] = 'file_not_found'
+        return res
+    try:
+        pdf = pdfplumber.open(str(p))
+    except Exception as e:
+        res['error'] = 'open_failed: %s' % type(e).__name__
+        return res
+    try:
+        res['readable'] = True
+        n = len(pdf.pages)
+        res['page_count'] = n
+        limit = n if max_pages is None else min(n, max_pages)
+        chunks = []
+        for i in range(limit):
+            try:
+                t = pdf.pages[i].extract_text() or ''
+                res['per_page_text'][i + 1] = t
+                if t.strip():
+                    res['extracted_pages'] += 1
+                else:
+                    res['failed_pages'] += 1
+                    res['failed_page_numbers'].append(i + 1)
+                chunks.append(t)
+            except Exception:
+                res['failed_pages'] += 1
+                res['failed_page_numbers'].append(i + 1)
+                res['per_page_text'][i + 1] = ''
+                chunks.append('')
+        res['full_text'] = '\n'.join(chunks)
+        res['extraction_complete'] = (
+            res['failed_pages'] == 0 and res['extracted_pages'] == n)
+    finally:
+        try:
+            pdf.close()
+        except Exception:
+            pass
+    return res
+
+
+def scan_literals(all_text_res, literals):
+    """在整册扫描结果里统计若干字面量的命中次数与页码。
+
+    返回 {literal: {'total_hits': int, 'hit_pages': [物理页], 'contexts': [...]}}
+    """
+    out = {}
+    per = all_text_res.get('per_page_text') or {}
+    for lit in literals:
+        pages, total, ctxs = [], 0, []
+        for pno in sorted(per):
+            t = per[pno] or ''
+            c = t.count(lit)
+            if c:
+                total += c
+                pages.append(pno)
+                j = t.find(lit)
+                seg = norm(t[max(0, j - 60):j + 60])
+                ctxs.append({'page': pno, 'context': seg})
+        out[lit] = {'total_hits': total, 'hit_pages': pages,
+                    'contexts': ctxs}
+    return out
