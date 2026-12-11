@@ -1,13 +1,53 @@
 {
   "tr_code": "H00906",
   "conclusion": "official_data_unavailable",
+  "surveyed_paths": {
+    "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00906",
+    "perf_urls": [
+      "https://www.csindex.com.cn/csindex-home/indexInfo/index-perf/H00906?startDate=20240101&endDate=20240110",
+      "https://www.csindex.com.cn/csindex-home/index/perf/H00906?startDate=20240101&endDate=20240110"
+    ],
+    "detail_url": "https://www.csindex.com.cn/zh-CN/indices/index-detail/H00906",
+    "detail_links_found": [],
+    "site_pages": [
+      "https://www.csindex.com.cn/zh-CN",
+      "https://www.csindex.com.cn/zh-CN/indices",
+      "https://www.csindex.com.cn/zh-CN/service",
+      "https://www.csindex.com.cn/zh-CN/product"
+    ],
+    "site_links_found": []
+  },
   "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00906",
   "basic_http": 200,
   "basic_content_type": "application/json;charset=UTF-8",
   "basic_sha256": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d",
   "basic_bytes": 797,
+  "basic_has_daily_field": false,
   "perf_http": 404,
   "perf2_http": 404,
+  "perf_sha256": [
+    "2cec8a38b029b12875b48dc0a000465ded6b2a1297da29b991a627335757139e",
+    "98e80218e233cb8a6f14bfc0a7d99d1db45754229c1759e797b1458f4bd792b9"
+  ],
+  "detail_http": 200,
+  "detail_sha256": "73bb0933738e7857fb8d547e08db0a443b36960c8de6d54504101c430830d741",
+  "detail_bytes": 19563,
+  "detail_is_js_shell": true,
+  "detail_data_keywords": [],
+  "detail_downloads": [],
+  "site_links_found": [],
+  "service_page_note": "see master_audit retrieval path; no public entry found",
   "has_daily_close": false,
-  "reason": "meta 200 no daily, perf 404, no bypass"
+  "need_login": false,
+  "need_login_evidence": "12 basic-info＋12详情页＋perf探测公开返回无认证挑战",
+  "need_auth": "unknown",
+  "need_auth_reason": "公开页面未确认批量历史日数据授权要求,未见数据服务页明示许可要求;禁止无证据写false",
+  "caliber_determinable": true,
+  "caliber_source": "basic-info.indexType=stock",
+  "caliber_note": "口径已知≠历史行情可获取",
+  "pubdate_determinable": "unknown",
+  "pubdate_note": "publishDate=2007-01-15是指数发布(设立)日期,而非每日行情发布日期;禁止用其证明日度可获取",
+  "revision_info": "unknown",
+  "revision_note": "无修订记录≠未发生修订",
+  "reason": "meta 200 no daily field, perf 404/404, detail JS shell no daily no download, site pages no public entry"
 }

@@ -18562,3 +18562,12 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 12候选逐项探测中证官网：元信息接口可达，历史日度接口/下载功能未找到；perf类接口缺参或同源不算独立；新浪/腾讯无TR口径可用源。
 - 结论：official_data_unavailable=12，其余四类均为0；官方数据实际取得0份，未编造、未绕过访问控制。
 - 现有L3证据等级保留；内容14项通过，负向8项全部命中预期；恢复后基线通过；DB只读一致，三门禁false。
+
+## 2026-12-11 — 阶段3B-8.2.3.0补强：官网检索覆盖扩展与结论口径收紧
+
+**只改 scripts/audit_8_2_3_0/ 与 reports/evidence/phase3B8_2_3_0/。不改 app/、tests/、data/、正式数据库与门禁；不改3B-8.2.0/3B-8.2.1/3B-8.2.2.x/3B6_2_3_1_0封板与原始文件。**
+
+- 检索补强：保留basic-info＋双perf基线，新增12详情页GET（均为JS壳静态HTML，如实记录无日数据）、详情页下载链接提取（同域、每候选最多2个，本轮0条故跟进0请求）、站点级页面（首页/指数页/常规service与product地址，均为JS壳，结论为未找到公开入口）；每个请求存原始响应并记URL/时间/方式/状态/类型/摘要/响应SHA256，见probe_raw/与probe_index.json；404只记接口未命中，不解释为数据不存在；简介/编制方案不算日度数据。
+- 字段证据修复：need_login=false（12 basic-info＋12详情页＋perf公开返回无认证挑战）；need_auth=unknown（公开页面未确认授权要求，禁止无证据写false）；has_daily_close=false（元信息无日字段＋双perf 404＋详情页无下载入口）；caliber=true但注明口径已知≠历史行情可获取；pubdate改unknown（publishDate是指数发布日期而非每日行情发布日期）；revision_info保持unknown（无修订记录≠未发生修订）。
+- 验证器补强：C12改读service.py overall_gate三项（ready_for_backtest/ready_for_formal_ranking/benchmark_fully_reproducible全False），manifest保护门禁同步三键；C8要求每条surveyed_paths含detail/basic/双perf/详情页下载链接/站点级引用、每码去重URL≥4、unavailable须has_daily_close=false且失败记录存在、报告含三句声明；C9加matrix与manifest的need_auth/need_login逐条一致；C6扩展详情/下载行has_close=false一致；新增C15逐行核对url+tr_code有据可查；N1–N8同步更新，新增N9（need_auth=true篡改预期C7）、N10（pubdate=true篡改预期C10）、N11（删failure文件预期C6+C8）、N12（unavailable改unknown未同步counts预期C3），全部真改临时副本并记录预期/实际/越界0，恢复后基线通过。
+- 全流程FINAL:PASS（gen rc=0、checks-only rc=0、full rc=0；内容15/15；负向13/13含恢复确认；恢复后基线rc=0）；结论分布available=0/partial=0/requires_authorization=0/unavailable=12/unknown=0；本轮实际新增探测请求52个（分码48＋站点级4，下载跟进0）；DB只读SHA一致，三门禁False；封板目录零改动。
