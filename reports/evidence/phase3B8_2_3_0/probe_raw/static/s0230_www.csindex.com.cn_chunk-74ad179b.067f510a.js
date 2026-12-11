@@ -1,0 +1,1 @@
+(window["webpackJsonp"]=window["webpackJsonp"]||[]).push([["chunk-74ad179b"],{82072:function(e,n,c){"use strict";c.r(n);var t=function(){var e=this,n=e.$createElement,c=e._self._c||n;return c("div",[e._v("Fund")])},u=[],a={name:"index"},i=a,r=c("0c7c"),s=Object(r["a"])(i,t,u,!1,null,"5e8f96ee",null);n["default"]=s.exports}}]);

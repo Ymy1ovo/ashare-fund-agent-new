@@ -18571,3 +18571,12 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 字段证据修复：need_login=false（12 basic-info＋12详情页＋perf公开返回无认证挑战）；need_auth=unknown（公开页面未确认授权要求，禁止无证据写false）；has_daily_close=false（元信息无日字段＋双perf 404＋详情页无下载入口）；caliber=true但注明口径已知≠历史行情可获取；pubdate改unknown（publishDate是指数发布日期而非每日行情发布日期）；revision_info保持unknown（无修订记录≠未发生修订）。
 - 验证器补强：C12改读service.py overall_gate三项（ready_for_backtest/ready_for_formal_ranking/benchmark_fully_reproducible全False），manifest保护门禁同步三键；C8要求每条surveyed_paths含detail/basic/双perf/详情页下载链接/站点级引用、每码去重URL≥4、unavailable须has_daily_close=false且失败记录存在、报告含三句声明；C9加matrix与manifest的need_auth/need_login逐条一致；C6扩展详情/下载行has_close=false一致；新增C15逐行核对url+tr_code有据可查；N1–N8同步更新，新增N9（need_auth=true篡改预期C7）、N10（pubdate=true篡改预期C10）、N11（删failure文件预期C6+C8）、N12（unavailable改unknown未同步counts预期C3），全部真改临时副本并记录预期/实际/越界0，恢复后基线通过。
 - 全流程FINAL:PASS（gen rc=0、checks-only rc=0、full rc=0；内容15/15；负向13/13含恢复确认；恢复后基线rc=0）；结论分布available=0/partial=0/requires_authorization=0/unavailable=12/unknown=0；本轮实际新增探测请求52个（分码48＋站点级4，下载跟进0）；DB只读SHA一致，三门禁False；封板目录零改动。
+
+## 2026-12-11 — 阶段3B-8.2.3.0二次补强：前端动态追踪与字段状态重估
+
+**只改 scripts/audit_8_2_3_0/ 与 reports/evidence/phase3B8_2_3_0/。不改 app/、tests/、data/、正式数据库与门禁；不改3B-8.2.0/3B-8.2.1/3B-8.2.2.x/3B6_2_3_1_0封板与原始文件。完成后未提交。**
+
+- 前端动态追踪：从已归档16个HTML提取全部script[src]+link[href]去重275个，逐个合法GET存probe_raw/static/并记URL/状态/类型/字节/SHA256（attempts注明static-resource）；从JS文本正则识别官方API路径3个（/csindex-home/、getsecurityIndustrySearchData、index-sample-information-trade-date-new），记录发现来源文件:行号片段（<=200字，已脱敏），仅探测官方HTML/JS实际发现接口各一次（404只记404，登录/授权/付费墙只记录不绕过）；静态失败记失败行不假设完成。
+- 字段重估：判定规则统一12个（充分调查basic+详情页+双perf+JS发现接口+站点级页面后仍无日度且无gated迹象才unavailable，发现官方授权通道附URL才requires_authorization，关键缺失记unknown）；need_login全unknown（公开端点不能外推，历史服务未查明）；caliber全true但改引官方全称原文indexFullNameCn（净收益/净价/全收益/利息再投资各口径，禁只引indexType）；has_daily_close全false附逐项证据；pubdate/revision保持unknown；has_full_range/has_return_field无日度则false；H00012/N00012与399997CNY02/H20539独立记录结论。
+- 验证器：保留C1-C15并更新（C15覆盖静态+JS逐行有据，行数与manifest一致不硬编码），新增C16资源引用完整性、C17归档SHA交叉、C18接口必有discovery_source、C19状态字段证据一致、C20未知完整性；N1-N12保留更新预期，新增N13篡改need_login、N14篡改caliber、N15删JS归档、N16未知改未同步，全部真改临时副本判定并记预期/实际/退出码/越界0，恢复后基线通过。
+- 全流程FINAL:PASS（gen rc=0、checks-only rc=0、full rc=0；内容20/20；负向18/18含恢复确认；恢复后基线rc=0）；结论分布available=0/partial=0/requires_authorization=0/unavailable=12/unknown=0；实际GET总数330（分码48+站点4+静态275+JS接口3）；DB只读SHA一致，三门禁False；封板目录零改动。

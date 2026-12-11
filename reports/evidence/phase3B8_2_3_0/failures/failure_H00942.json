@@ -15,7 +15,46 @@
       "https://www.csindex.com.cn/zh-CN/service",
       "https://www.csindex.com.cn/zh-CN/product"
     ],
-    "site_links_found": []
+    "site_links_found": [],
+    "static_refs_total": 275,
+    "static_refs_sample": [
+      "https://www.csindex.com.cn/favicon.ico",
+      "https://www.csindex.com.cn/static/css/app.0b301bd3.css",
+      "https://www.csindex.com.cn/static/css/chunk-009ba85a.bfd24283.css",
+      "https://www.csindex.com.cn/static/css/chunk-0109ce16.fd7cdcd3.css",
+      "https://www.csindex.com.cn/static/css/chunk-0203296e.643b7234.css",
+      "https://www.csindex.com.cn/static/css/chunk-046ac79d.6246e02c.css",
+      "https://www.csindex.com.cn/static/css/chunk-0548ac74.7c8f88f5.css",
+      "https://www.csindex.com.cn/static/css/chunk-062ca1c8.a637e7fa.css"
+    ],
+    "js_apis_found": [
+      {
+        "url": "https://www.csindex.com.cn/csindex-home",
+        "discovery_source": "s0194_www.csindex.com.cn_chunk-4fcf7355.676161ad.js:1 (window[\"webpackJsonp\"]=window[\"webpackJsonp\"]||[]).push([[\"chunk-4fcf7355\"],{1816:function(t,e,i){\"use strict\";i(\"d9fb\")},6093:function(t,e,i){\"use strict\";i(\"a630\"),i(\"3ca3\"),i(\"d81d\");e[\"a\"]={watch"
+      },
+      {
+        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData",
+        "discovery_source": "s0194_www.csindex.com.cn_chunk-4fcf7355.676161ad.js:1 (window[\"webpackJsonp\"]=window[\"webpackJsonp\"]||[]).push([[\"chunk-4fcf7355\"],{1816:function(t,e,i){\"use strict\";i(\"d9fb\")},6093:function(t,e,i){\"use strict\";i(\"a630\"),i(\"3ca3\"),i(\"d81d\");e[\"a\"]={watch"
+      },
+      {
+        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new",
+        "discovery_source": "s0217_www.csindex.com.cn_chunk-6af41558.b383b8cb.js:1 (window[\"webpackJsonp\"]=window[\"webpackJsonp\"]||[]).push([[\"chunk-6af41558\"],{\"01a6\":function(t,e,n){\"use strict\";n.r(e);var i=function(){var t=this,e=t.$createElement,n=t._self._c||e;return n(\"div\",{"
+      }
+    ],
+    "js_api_http": [
+      {
+        "url": "https://www.csindex.com.cn/csindex-home",
+        "http": 404
+      },
+      {
+        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData",
+        "http": 200
+      },
+      {
+        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new",
+        "http": 200
+      }
+    ]
   },
   "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00942",
   "basic_http": 200,
@@ -23,6 +62,7 @@
   "basic_sha256": "7498475b391917e6eb53377958a716f89b3f2380138a8213fdb7ae112fde3f47",
   "basic_bytes": 837,
   "basic_has_daily_field": false,
+  "basic_full_name_cn": "中证内地消费主题全收益指数",
   "perf_http": 404,
   "perf2_http": 404,
   "perf_sha256": [
@@ -36,18 +76,26 @@
   "detail_data_keywords": [],
   "detail_downloads": [],
   "site_links_found": [],
-  "service_page_note": "see master_audit retrieval path; no public entry found",
+  "static_total": 275,
+  "js_api_total": 3,
+  "service_page_note": "见master检索路径; 站点级页面+JS追踪后仍无公开日度入口; 若遇登录/授权/付费墙只记录不绕过, 本轮未见gated",
   "has_daily_close": false,
-  "need_login": false,
-  "need_login_evidence": "12 basic-info＋12详情页＋perf探测公开返回无认证挑战",
+  "has_daily_close_evidence": "元信息无日字段(keys=close,closePrice,dailyClose,tradingDay,navDate,has_day=False)+双perf 404/404无日收盘+详情页JS壳无下载入口(0)+JS接口3个无日收盘",
+  "need_login": "unknown",
+  "need_login_evidence": "公开basic/detail/perf开放(200/404无401/403)不能外推到历史日度服务; JS追踪未发现可观测的日度数据服务(发现3个官方接口, 无可用日收盘)",
   "need_auth": "unknown",
-  "need_auth_reason": "公开页面未确认批量历史日数据授权要求,未见数据服务页明示许可要求;禁止无证据写false",
+  "need_auth_reason": "公开页面未确认批量历史日数据授权要求, 未见数据服务页明示许可要求; 禁止无证据写false",
   "caliber_determinable": true,
-  "caliber_source": "basic-info.indexType=stock",
-  "caliber_note": "口径已知≠历史行情可获取",
+  "caliber_source": "basic-info.indexFullNameCn=中证内地消费主题全收益指数",
+  "caliber_note": "官方全称原文载明口径; 口径已知不等于历史行情可获取",
   "pubdate_determinable": "unknown",
-  "pubdate_note": "publishDate=2009-10-28是指数发布(设立)日期,而非每日行情发布日期;禁止用其证明日度可获取",
+  "pubdate_note": "publishDate=2009-10-28是指数发布(设立)日期, 而非每日行情发布日期; 禁止用其证明日度可获取",
   "revision_info": "unknown",
-  "revision_note": "无修订记录≠未发生修订",
-  "reason": "meta 200 no daily field, perf 404/404, detail JS shell no daily no download, site pages no public entry"
+  "revision_note": "无修订记录不等于未发生修订",
+  "has_full_range": false,
+  "has_full_range_reason": "无可用日度故无全区间",
+  "has_return_field": false,
+  "has_return_field_reason": "无可用日度故无收益字段",
+  "reason": "meta 200 no daily field, perf 404/404, detail JS shell no daily no download, static 275 js-api 3 no daily, site pages no public entry",
+  "unavailable_evidence": "公开渠道充分调查(basic+详情页+双perf+JS发现接口3+站点级页面4+静态资源275)后仍无可用日度且无gated服务迹象"
 }

@@ -1,0 +1,1 @@
+(window["webpackJsonp"]=window["webpackJsonp"]||[]).push([["chunk-2d0ae977"],{"0b5d":function(a,c,e){"use strict";e.r(c);var n=e("d0ff"),t=(e("99af"),e("216f")),d=e("30c2");c["default"]=t["b"].apply(void 0,["BText"].concat(Object(n["a"])(d["a"].BText)))}}]);

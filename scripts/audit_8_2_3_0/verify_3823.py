@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# verify_3823 checks C1-C15 + negatives N1-N12
+# verify_3823 checks C1-C20 + negatives N1-N16
 import csv, hashlib, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -9,6 +9,8 @@ EXP = ['399997CNY02','H00012','H00016','H00300','H00905','H00906','H00922','H009
 SEALED = ['reports/evidence/phase3B8_2_0','reports/evidence/phase3B8_2_1','reports/evidence/phase3B8_2_2_0','reports/evidence/phase3B8_2_2_1','reports/evidence/phase3B6_2_3_1_0']
 GATE_KEYS = ['ready_for_backtest','ready_for_formal_ranking','benchmark_fully_reproducible']
 SHARED_COLS = ['source_tier','url','need_login','need_auth','has_daily_close','has_full_range','has_return_field','caliber_determinable','pubdate_determinable','revision_info','conclusion']
+ALLOW_HOSTS = ('www.csindex.com.cn','csindex.com.cn','oss-ch.csindex.com.cn')
+CALIBER_KW = ['全收益','净收益','全价','净价','价格','利息','再投资','收益']
 def sha_file(p):
     h = hashlib.sha256()
     f = open(p,'rb')
@@ -103,6 +105,8 @@ def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
                 c6 = False; m6 = 'no failure '+r.get('tr_code'); break
             if r.get('has_daily_close')!=False:
                 c6 = False; m6 = 'flag not false '+r.get('tr_code'); break
+            if r.get('has_full_range')!=False or r.get('has_return_field')!=False:
+                c6 = False; m6 = 'range/return not false '+r.get('tr_code'); break
     res['C6'] = (c6, 'unavail ok' if c6 else m6)
     c7 = True; m7 = 'avail vacuous/ok'
     for r in recs:
@@ -130,6 +134,8 @@ def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
             c8 = False; m8 = 'surveyed missing dual perf '+r.get('tr_code'); break
         if 'detail_links_found' not in s or 'site_pages' not in s or not s.get('site_pages'):
             c8 = False; m8 = 'surveyed missing download/site refs '+r.get('tr_code'); break
+        if 'js_apis_found' not in s or 'static_refs_total' not in s:
+            c8 = False; m8 = 'surveyed missing static/js refs '+r.get('tr_code'); break
         urls = set([a.get('url') for a in att if a.get('tr_code')==r.get('tr_code')])
         if len(urls)<4:
             c8 = False; m8 = 'dedup urls<4 '+r.get('tr_code'); break
@@ -201,36 +207,207 @@ def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
     res['C13'] = (c13, m13)
     pats = [r'password',r'passwd',r'token',r'secret',r'\bkey\b',r'api_key',r'apikey']
     c14 = True; m14 = 'no secret'
-    for p in [master_p, manifest_p, matrix_p, attempts_p, comp_p]:
-        t = open(p, encoding='utf-8', errors='ignore').read()
+    check_files = [master_p, manifest_p, matrix_p, attempts_p, comp_p, str(ev_dir / 'probe_index.json')]
+    for p in check_files:
+        try:
+            t = open(p, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            c14 = False; m14 = 'read fail '+str(p); break
         for pat in pats:
             if re.search(pat, t, re.IGNORECASE):
-                c14 = False; m14 = 'secret in '+Path(p).name+' '+pat; break
+                # allowlist: probe_index discovery_source redacted marker contains 'secret-pattern' word secret -> skip that marker
+                # check if the only hit is the redaction marker
+                tmp = re.sub(r'\[redacted-secret-pattern\]', '', t)
+                if re.search(pat, tmp, re.IGNORECASE):
+                    c14 = False; m14 = 'secret in '+Path(p).name+' '+pat; break
         if not c14:
             break
     res['C14'] = (c14, m14)
     c15 = True; m15 = 'probe coverage ok'
     try:
         idx = load_json(ev_dir / 'probe_index.json')
-        have = set([(e.get('tr_code'),e.get('url')) for e in idx])
-        for e in idx:
-            if not (ev_dir / str(e.get('file',''))).exists():
-                c15 = False; m15 = 'index file missing '+str(e.get('file')); break
-        if c15:
-            for a in att:
-                if (a.get('tr_code'),a.get('url')) not in have:
-                    c15 = False; m15 = 'row without probe record '+str(a.get('tr_code'))+' '+str(a.get('url')); break
+        if len(att)!=len(idx):
+            c15 = False; m15 = 'attempts(%d)!=probe_index(%d)' % (len(att), len(idx))
+        else:
+            have = set([(e.get('tr_code'),e.get('url')) for e in idx])
+            for e in idx:
+                fp = ev_dir / str(e.get('file',''))
+                if not fp.exists():
+                    c15 = False; m15 = 'index file missing '+str(e.get('file')); break
+                if sha_file(fp)!=e.get('sha256'):
+                    c15 = False; m15 = 'index sha mismatch '+str(e.get('file')); break
+            if c15:
+                att_map = {(a.get('tr_code'),a.get('url')):a for a in att}
+                idx_map = {(e.get('tr_code'),e.get('url')):e for e in idx}
+                if set(att_map.keys())!=set(idx_map.keys()):
+                    c15 = False; m15 = 'attempt/probe key mismatch'
+                else:
+                    for k, a in att_map.items():
+                        e = idx_map[k]
+                        if a.get('resp_sha256')!=e.get('sha256'):
+                            c15 = False; m15 = 'sha cross mismatch '+str(k); break
+                        # static/js-api必须在note/restriction中注明
+                        if e.get('kind') in ('static-resource','js-api'):
+                            if e.get('kind') not in str(a.get('restriction','')) and e.get('kind') not in str(a.get('note','')):
+                                c15 = False; m15 = 'static/js note missing '+str(k); break
+                    if c15 and len(recs)!=12:
+                        c15 = False; m15 = 'manifest records!=12'
     except Exception as e:
-        c15 = False; m15 = 'probe_index fail'
+        c15 = False; m15 = 'probe_index fail '+repr(e)[:120]
     res['C15'] = (c15, m15)
+    # C16 HTML资源引用提取完整性
+    c16 = True; m16 = 'static refs complete'
+    try:
+        idx2 = load_json(ev_dir / 'probe_index.json')
+        static_urls_idx = set([e.get('url') for e in idx2 if e.get('kind')=='static-resource'])
+        scr_re = re.compile(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']', re.I)
+        lnk_re = re.compile(r'<link[^>]+href\s*=\s*["\']([^"\']+)["\']', re.I)
+        import urllib.parse as uparse2
+        extracted = set()
+        html_files = []
+        for code in EXP:
+            html_files.append((ev_dir / ('probe_raw/detail_'+code+'.html'), 'https://www.csindex.com.cn/zh-CN/indices/index-detail/'+code))
+        for sid in ['home','index_list','service','product']:
+            html_files.append((ev_dir / ('probe_raw/site_'+sid+'.html'), 'https://www.csindex.com.cn/'))
+        for fp, base in html_files:
+            if not fp.exists():
+                c16 = False; m16 = 'html missing '+fp.name; break
+            html = open(fp, encoding='utf-8', errors='ignore').read()
+            raws = []
+            for pat in (scr_re, lnk_re):
+                for m in pat.finditer(html):
+                    raw = m.group(1).strip()
+                    if not raw or raw.startswith(('javascript:','mailto:','tel:','data:')):
+                        continue
+                    raws.append(raw)
+            for raw in raws:
+                full = uparse2.urljoin(base, raw)
+                pu = uparse2.urlparse(full)
+                if pu.scheme not in ('http','https'):
+                    continue
+                extracted.add(full)
+        if c16:
+            if extracted!=static_urls_idx:
+                miss = sorted(list(extracted-static_urls_idx))[:3]
+                extra = sorted(list(static_urls_idx-extracted))[:3]
+                c16 = False; m16 = 'static url mismatch miss=%s extra=%s' % (miss, extra)
+    except Exception as e:
+        c16 = False; m16 = 'c16 fail '+repr(e)[:120]
+    res['C16'] = (c16, m16)
+    # C17 JS/CSS归档SHA交叉一致
+    c17 = True; m17 = 'static sha cross ok'
+    try:
+        idx3 = load_json(ev_dir / 'probe_index.json')
+        att3 = load_csv(attempts_p)
+        att_map3 = {(a.get('tr_code'),a.get('url')):a for a in att3}
+        for e in idx3:
+            if e.get('kind') in ('static-resource','js-api'):
+                fp = ev_dir / str(e.get('file',''))
+                if not fp.exists():
+                    c17 = False; m17 = 'static file missing '+str(e.get('file')); break
+                if sha_file(fp)!=e.get('sha256'):
+                    c17 = False; m17 = 'static sha mismatch '+str(e.get('file')); break
+                k = (e.get('tr_code'),e.get('url'))
+                a = att_map3.get(k)
+                if not a or a.get('resp_sha256')!=e.get('sha256'):
+                    c17 = False; m17 = 'static attempts sha mismatch '+str(k); break
+    except Exception as e:
+        c17 = False; m17 = 'c17 fail'
+    res['C17'] = (c17, m17)
+    # C18 API必须有discovery_source
+    c18 = True; m18 = 'api discovery ok'
+    try:
+        idx4 = load_json(ev_dir / 'probe_index.json')
+        js_entries = [e for e in idx4 if e.get('kind')=='js-api']
+        if len(js_entries)==0:
+            c18 = False; m18 = 'no js-api entries'
+        else:
+            for e in js_entries:
+                ds = str(e.get('discovery_source',''))
+                if not ds or ':' not in ds:
+                    c18 = False; m18 = 'api no discovery_source '+e.get('url',''); break
+                if len(ds) > 300:
+                    c18 = False; m18 = 'discovery too long '+e.get('url',''); break
+                frag = ds.split(' ',1)[1] if ' ' in ds else ds
+                if len(frag) > 200:
+                    c18 = False; m18 = 'fragment>200 '+e.get('url',''); break
+                for pat in pats:
+                    if re.search(pat, ds, re.IGNORECASE) and '[redacted' not in ds:
+                        c18 = False; m18 = 'secret in discovery '+e.get('url',''); break
+                host = e.get('url','')
+                import urllib.parse as uparse3
+                h = uparse3.urlparse(host).hostname or ''
+                if h not in ALLOW_HOSTS:
+                    c18 = False; m18 = 'api non-official host '+host; break
+    except Exception as e:
+        c18 = False; m18 = 'c18 fail'
+    res['C18'] = (c18, m18)
+    # C19 状态与字段证据一致
+    c19 = True; m19 = 'field evidence ok'
+    for r in recs:
+        code = r.get('tr_code')
+        ff = ev_dir / ('failures/failure_' + str(code) + '.json')
+        try:
+            F = load_json(str(ff))
+        except Exception:
+            if r.get('conclusion')=='official_data_unavailable':
+                c19 = False; m19 = 'no failure '+str(code); break
+            else:
+                continue
+        conc = r.get('conclusion')
+        if conc=='official_data_unavailable':
+            if '充分调查' not in str(F.get('unavailable_evidence',''))+str(F.get('reason','')):
+                c19 = False; m19 = 'unavail no full-survey evidence '+str(code); break
+            if nval(r.get('need_login'))!='unknown':
+                c19 = False; m19 = 'need_login must be unknown '+str(code); break
+            if not str(F.get('need_login_evidence','')):
+                c19 = False; m19 = 'need_login no reason '+str(code); break
+            if r.get('caliber_determinable') is True:
+                src = str(F.get('caliber_source',''))+str(r.get('caliber_source',''))
+                if 'indexFullNameCn=' not in src:
+                    c19 = False; m19 = 'caliber no full-name source '+str(code); break
+                mfull = re.search(r'indexFullNameCn=(.+)', src)
+                fn = mfull.group(1) if mfull else ''
+                if not any(k in fn for k in CALIBER_KW):
+                    c19 = False; m19 = 'caliber full-name no caliber kw '+str(code); break
+            elif nval(r.get('caliber_determinable'))=='unknown':
+                if not str(F.get('caliber_note','')):
+                    c19 = False; m19 = 'caliber unknown no reason '+str(code); break
+            else:
+                c19 = False; m19 = 'caliber bad value '+str(code); break
+            if not str(F.get('has_daily_close_evidence','')):
+                c19 = False; m19 = 'no daily evidence '+str(code); break
+        elif conc=='unknown':
+            if not str(F.get('unknown_reason','')):
+                c19 = False; m19 = 'unknown no缺据说明(need unknown_reason) '+str(code); break
+        elif conc=='official_data_requires_authorization':
+            txt = json.dumps(F, ensure_ascii=False) + json.dumps(get_surveyed(r), ensure_ascii=False)
+            if 'http' not in txt:
+                c19 = False; m19 = 'auth no URL evidence '+str(code); break
+    res['C19'] = (c19, m19)
+    # C20 unknown不得被自动升级(计数一致即可, 不强制分布; 且unavailable不得残留unknown_reason)
+    c20 = True; m20 = 'unknown integrity ok'
+    unk_recs = [r for r in recs if r.get('conclusion')=='unknown']
+    if mc.get('unknown',0)!=len(unk_recs):
+        c20 = False; m20 = 'unknown count mismatch'
+    else:
+        for r in recs:
+            if r.get('conclusion')=='official_data_unavailable':
+                ff = ev_dir / ('failures/failure_' + str(r.get('tr_code')) + '.json')
+                try:
+                    F = load_json(str(ff))
+                    if 'unknown_reason' in F and '缺' in str(F.get('unknown_reason','')):
+                        c20 = False; m20 = 'unavail keeps unknown_reason '+str(r.get('tr_code')); break
+                except Exception:
+                    pass
+    res['C20'] = (c20, m20)
     return res
 def run_one(mp, mxp, atp, cpp, msp, evd):
     return validate_paths(mp, mxp, atp, cpp, msp, evd)
 def judge(exp_ids, results):
     failed = set([k for k,v in results.items() if not v[0]])
     exp = set(exp_ids)
-    hit = exp.issubset(failed)
-    return hit and len(failed - exp)==0, 'failed='+str(sorted(failed))+' exp='+str(sorted(exp))+' over='+str(sorted(failed-exp))
+    return exp.issubset(failed) and len(failed - exp)==0, 'failed='+str(sorted(failed))+' exp='+str(sorted(exp))+' over='+str(sorted(failed-exp))
 def copy_base(tmp):
     mp = tmp / 'manifest.json'; mxp = tmp / 'matrix.csv'; atp = tmp / 'attempts.csv'; cpp = tmp / 'comp.csv'; msp = tmp / 'master.md'
     shutil.copy(str(EV / 'official_data_manifest.json'), str(mp))
@@ -323,7 +500,7 @@ def neg_tests():
         rows = [x for x in load_csv(mxp) if x['tr_code']!='H00922']
         wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C1','C3','C4','C9','C10'], r)
+        ok, msg = judge(['C1','C3','C4','C9','C10','C15'], r)
         outs.append(('N6_delete_candidate', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
@@ -339,7 +516,7 @@ def neg_tests():
         M['records'].append(merged)
         wman(mp, M)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C1','C3','C4','C5','C6','C8','C9','C10'], r)
+        ok, msg = judge(['C1','C3','C4','C5','C6','C8','C9','C10','C15','C19'], r)
         outs.append(('N7_merge_HN', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
@@ -386,7 +563,7 @@ def neg_tests2():
         bak = fp.read_bytes()
         fp.unlink()
         r = run_one(EV/'official_data_manifest.json',EV/'official_source_matrix.csv',EV/'acquisition_attempts.csv',EV/'source_comparison.csv',EV/'master_audit.md',EV)
-        ok, msg = judge(['C6','C8'], r)
+        ok, msg = judge(['C6','C8','C19'], r)
         outs.append(('N11_del_failure', ok, msg))
     finally:
         if bak is not None:
@@ -406,8 +583,78 @@ def neg_tests2():
                 x['conclusion'] = 'unknown'
         wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C3'], r)
+        ok, msg = judge(['C3','C19','C20'], r)
         outs.append(('N12_unavail_unknown_nosync', ok and base_ok(), msg))
+    return outs
+def neg_tests3():
+    outs = []
+    with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
+        tmp = Path(td)
+        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        M = load_json(mp)
+        for x in M['records']:
+            if x['tr_code']=='H00012':
+                x['need_login'] = False
+        wman(mp, M)
+        r = run_one(mp, mxp, atp, cpp, msp, EV)
+        ok, msg = judge(['C9','C10','C19'], r)
+        outs.append(('N13_tamper_need_login', ok and base_ok(), msg))
+    with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
+        tmp = Path(td)
+        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        M = load_json(mp)
+        for x in M['records']:
+            if x['tr_code']=='H00300':
+                x['caliber_determinable'] = False
+        wman(mp, M)
+        r = run_one(mp, mxp, atp, cpp, msp, EV)
+        ok, msg = judge(['C10','C19'], r)
+        outs.append(('N14_tamper_caliber', ok and base_ok(), msg))
+    # N15 delete a JS archive file (real file, restore after)
+    try:
+        idx = load_json(EV / 'probe_index.json')
+        js_entries = [e for e in idx if e.get('kind')=='js-api']
+        target_rel = js_entries[0].get('file') if js_entries else None
+        if not target_rel:
+            statics = [e for e in idx if e.get('kind')=='static-resource' and str(e.get('file','')).endswith('.js')]
+            target_rel = statics[0].get('file') if statics else None
+        fp = EV / target_rel if target_rel else None
+        bak = fp.read_bytes() if fp and fp.exists() else None
+        if fp and fp.exists():
+            fp.unlink()
+        r = run_one(EV/'official_data_manifest.json',EV/'official_source_matrix.csv',EV/'acquisition_attempts.csv',EV/'source_comparison.csv',EV/'master_audit.md',EV)
+        ok, msg = judge(['C15','C17'], r)
+        outs.append(('N15_del_js_archive', ok, msg))
+        if bak is not None:
+            fp.write_bytes(bak)
+        outs.append(('N15_restore_baseline', base_ok(), 'baseline after restore'))
+    except Exception as e:
+        outs.append(('N15_del_js_archive', False, 'setup fail '+repr(e)[:120]))
+    with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
+        tmp = Path(td)
+        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        M = load_json(mp)
+        # 先构造一条unknown(同步计数), 再把它改回unavailable但不同步证据/计数
+        for x in M['records']:
+            if x['tr_code']=='H00922':
+                x['conclusion'] = 'unknown'
+        M['counts'] = {'official_daily_data_available':0,'official_partial_data_available':0,'official_data_requires_authorization':0,'official_data_unavailable':11,'unknown':1}
+        wman(mp, M)
+        rows = load_csv(mxp)
+        for x in rows:
+            if x['tr_code']=='H00922':
+                x['conclusion'] = 'unknown'
+        wcsv(mxp, rows)
+        # 第二步: 把这条unknown改回unavailable, 但不改counts(不同步证据)
+        M2 = load_json(mp)
+        for x in M2['records']:
+            if x['tr_code']=='H00922':
+                x['conclusion'] = 'official_data_unavailable'
+        wman(mp, M2)
+        # matrix保持unknown, counts保持11/1 -> C3计数不一致 + C10漂移 + C19未知缺据
+        r = run_one(mp, mxp, atp, cpp, msp, EV)
+        ok, msg = judge(['C3','C10','C20'], r)
+        outs.append(('N16_unknown_to_unavail_nosync', ok and base_ok(), msg))
     return outs
 def main():
     mode = 'full'
@@ -424,7 +671,7 @@ def main():
     print('checks ' + str(okc) + '/' + str(len(base)))
     if mode=='checks-only':
         sys.exit(0 if okc==len(base) else 1)
-    negs = neg_tests() + neg_tests2()
+    negs = neg_tests() + neg_tests2() + neg_tests3()
     print('NEGATIVES:')
     okn = 0
     for name, ok, msg in negs:

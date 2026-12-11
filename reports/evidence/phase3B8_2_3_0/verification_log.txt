@@ -1,5 +1,5 @@
-run_log_3823 start 2026-12-11T09:50:44.770304+08:00
-HEAD=fb36b26d6624a4cac82e4d62621a2d261d4fbc8b
+run_log_3823 start 2026-12-11T10:10:24.645784+08:00
+HEAD=fa7e85df14318a7f2d39c36b279cc2299402d2ec
 DB_SHA=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
 GIT_STATUS_BEGIN
 M CHANGELOG.md
@@ -19,26 +19,15 @@ M CHANGELOG.md
  M reports/evidence/phase3B8_2_3_0/master_audit.md
  M reports/evidence/phase3B8_2_3_0/official_data_manifest.json
  M reports/evidence/phase3B8_2_3_0/official_source_matrix.csv
+ M reports/evidence/phase3B8_2_3_0/probe_index.json
  M reports/evidence/phase3B8_2_3_0/verification_log.txt
  M scripts/audit_8_2_3_0/gen_3823.py
  M scripts/audit_8_2_3_0/verify_3823.py
 ?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
-?? reports/evidence/phase3B8_2_3_0/probe_index.json
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_399997CNY02.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00012.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00016.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00300.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00905.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00906.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00922.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H00942.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H20184.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H20539.html
-?? reports/evidence/phase3B8_2_3_0/probe_raw/detail_H20930.html
-?? reports/evidence/phase3B8_2_3
+?? reports/evidence/phase3B8_2_3_0/probe_raw/static/
 GIT_STATUS_END
 GEN rc=0
-GEN_OK head=fb36b26d6624a4cac82e4d62621a2d261d4fbc8b codes=12 attempts=52 site_links=0
+GEN_OK head=fa7e85df14318a7f2d39c36b279cc2299402d2ec codes=12 attempts=330 site_links=0 static=275 jsapi=3
 
 VERIFY_CHECKS_ONLY rc=0
 CHECKS:
@@ -49,7 +38,12 @@ C12 PASS gates false
 C13 PASS sealed clean
 C14 PASS no secret
 C15 PASS probe coverage ok
+C16 PASS static refs complete
+C17 PASS static sha cross ok
+C18 PASS api discovery ok
+C19 PASS field evidence ok
 C2 PASS vocab ok
+C20 PASS unknown integrity ok
 C3 PASS counts match
 C4 PASS tier url ok
 C5 PASS probe ok
@@ -57,7 +51,7 @@ C6 PASS unavail ok
 C7 PASS avail vacuous/ok
 C8 PASS surveyed ok
 C9 PASS independent+login/auth match ok
-checks 15/15
+checks 20/20
 
 VERIFY_FULL rc=0
 CHECKS:
@@ -68,7 +62,12 @@ C12 PASS gates false
 C13 PASS sealed clean
 C14 PASS no secret
 C15 PASS probe coverage ok
+C16 PASS static refs complete
+C17 PASS static sha cross ok
+C18 PASS api discovery ok
+C19 PASS field evidence ok
 C2 PASS vocab ok
+C20 PASS unknown integrity ok
 C3 PASS counts match
 C4 PASS tier url ok
 C5 PASS probe ok
@@ -76,21 +75,26 @@ C6 PASS unavail ok
 C7 PASS avail vacuous/ok
 C8 PASS surveyed ok
 C9 PASS independent+login/auth match ok
-checks 15/15
+checks 20/20
 NEGATIVES:
 N1_forge_available PASS failed=['C10', 'C3', 'C7'] exp=['C10', 'C3', 'C7'] over=[]
 N2_forge_url PASS failed=['C10', 'C4'] exp=['C10', 'C4'] over=[]
 N3_forge_points PASS failed=['C3', 'C7'] exp=['C3', 'C7'] over=[]
 N4_tier_drift PASS failed=['C10', 'C4'] exp=['C10', 'C4'] over=[]
 N5_forge_auth PASS failed=['C3', 'C7'] exp=['C3', 'C7'] over=[]
-N6_delete_candidate PASS failed=['C1', 'C10', 'C3', 'C4', 'C9'] exp=['C1', 'C10', 'C3', 'C4', 'C9'] over=[]
-N7_merge_HN PASS failed=['C1', 'C10', 'C3', 'C4', 'C5', 'C6', 'C8', 'C9'] exp=['C1', 'C10', 'C3', 'C4', 'C5', 'C6', 'C8', 'C9'] over=[]
+N6_delete_candidate PASS failed=['C1', 'C10', 'C15', 'C3', 'C4', 'C9'] exp=['C1', 'C10', 'C15', 'C3', 'C4', 'C9'] over=[]
+N7_merge_HN PASS failed=['C1', 'C10', 'C15', 'C19', 'C3', 'C4', 'C5', 'C6', 'C8', 'C9'] exp=['C1', 'C10', 'C15', 'C19', 'C3', 'C4', 'C5', 'C6', 'C8', 'C9'] over=[]
 N8_tamper_gate PASS failed=['C12'] exp=['C12'] over=[]
 N9_need_auth_true PASS failed=['C7'] exp=['C7'] over=[]
 N10_pubdate_true PASS failed=['C10'] exp=['C10'] over=[]
-N11_del_failure PASS failed=['C6', 'C8'] exp=['C6', 'C8'] over=[]
+N11_del_failure PASS failed=['C19', 'C6', 'C8'] exp=['C19', 'C6', 'C8'] over=[]
 N11_restore_baseline PASS baseline after restore
-N12_unavail_unknown_nosync PASS failed=['C3'] exp=['C3'] over=[]
-negatives 13/13
+N12_unavail_unknown_nosync PASS failed=['C19', 'C20', 'C3'] exp=['C19', 'C20', 'C3'] over=[]
+N13_tamper_need_login PASS failed=['C10', 'C19', 'C9'] exp=['C10', 'C19', 'C9'] over=[]
+N14_tamper_caliber PASS failed=['C10', 'C19'] exp=['C10', 'C19'] over=[]
+N15_del_js_archive PASS failed=['C15', 'C17'] exp=['C15', 'C17'] over=[]
+N15_restore_baseline PASS baseline after restore
+N16_unknown_to_unavail_nosync PASS failed=['C10', 'C20', 'C3'] exp=['C10', 'C20', 'C3'] over=[]
+negatives 18/18
 
 FINAL:PASS
