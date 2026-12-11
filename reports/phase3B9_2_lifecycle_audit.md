@@ -12,7 +12,7 @@
 | 1 | 基金本体总数 | 120 | `SELECT COUNT(*) FROM fund_master` |
 | 2 | 份额总数 | 149（覆盖 120 本体，即每本体至少 1 份额） | `SELECT COUNT(*) FROM fund_share_classes`；`COUNT(DISTINCT fund_id)=120` |
 | 3 | 有成立日期数 | 78/120；按状态：terminated 0/41，unknown 78/79（缺 1 为 fund_id 22 天弘余额宝货币） | `WHERE established_date IS NOT NULL AND established_date!=''` 分组 `lifecycle_status` |
-| 4 | 有终止日期数 | master 口径 0/120；events 口径 terminated 事件有 event_date 29/41（空 12），announcement_date 41/41 | master：`WHERE terminated_date IS NOT NULL AND terminated_date!=''`=0；events：`WHERE event_type='terminated'` 分组统计 event_date/announcement_date 非空 |
+| 4 | 有终止日期数 | master 口径 0/120；events 口径 terminated 事件中**数据库记录的** event_date 有 29/41（空 12，未经官方原件确认是否为真实生效日），announcement_date 41/41 | master：`WHERE terminated_date IS NOT NULL AND terminated_date!=''`=0；events：`WHERE event_type='terminated'` 分组统计 event_date/announcement_date 非空 |
 | 5 | 有清算日期数 | 0（schema 无该列，无法记录） | `PRAGMA table_info(fund_master)`/`fund_share_classes`/`fund_lifecycle_events` 均无 `liquidation_date` 列 |
 | 6 | 有生命周期事件数 | 去重基金 49/120；事件 49 条 | `COUNT(DISTINCT fund_id) FROM fund_lifecycle_events`=49；8 established 对应 fund 8 个 + 41 terminated 对应 41 个，无交集 |
 | 7 | 事件类型分布 | established 8，terminated 41；merger/transformation/split/pause/suspend/name/code 类 0 | `GROUP BY event_type FROM fund_lifecycle_events`（仅 2 类） |
@@ -20,7 +20,7 @@
 | 9 | 有终止前历史净值数 | 0/41；41 基金名下份额净值行全部为 0；最后净值日期 41/41 空 | 逐 fund_id：`fund_share_classes→fund_nav_daily` 按 share_class_id 统计，41 基金 `nav_n=0, MAX(nav_date)=NULL`；反向验证：`fund_nav_daily` 245656 行去重 86 份额，其 JOIN fund_master 状态 100% 为 unknown（79 只 unknown 状态基金有净值记录，41 只 terminated 基金 0 覆盖；有净值记录不等于已确认存续） |
 | 10 | 能确认合并去向数 | 0 | `fund_lifecycle_events.successor_fund_id IS NOT NULL`=0；`fund_master` 无 `successor_fund_id` 列 |
 | 11 | 状态 unknown 数 | 79/120 | `GROUP BY lifecycle_status`：terminated 41，unknown 79 |
-| 12 | 事件日期与公告日期冲突数 | 0（定义 announcement_date < event_date 为冲突）；另：announcement=event 0 条，announcement>event 29 条，event_date 空 12 条 | `WHERE announcement_date < event_date`=0 行；`=`=0 行 |
+| 12 | 事件日期与公告日期冲突数 | 0（定义 announcement_date < event_date 为冲突，比较对象均为**数据库记录值**，非官方确认事件生效日）；另：announcement=event 0 条，announcement>event 29 条，event_date 空 12 条 | `WHERE announcement_date < event_date`=0 行；`=`=0 行 |
 | 13 | 事件证据等级分布 | B 41（全部 terminated，来源 `dfcfw.announcement.calibrated`）；third_party 8（全部 established，来源 `akshare.fund_individual_basic_info_xq`，URL/公告日期全空） | `GROUP BY evidence_level/source` |
 
 补充口径：NAV 总量 245656 行口径 `SELECT COUNT(*) FROM fund_nav_daily`；去重份额 86 口径 `COUNT(DISTINCT share_class_id)`；份额表 terminated_date 非空 0/149。
@@ -56,7 +56,7 @@
 ## 4. 证据链与净值完整性（全量 41 + 抽样说明）
 
 - 全量 41 逐基金明细见矩阵 `phase3B9_2_lifecycle_coverage_matrix.csv`（本体口径 120 行，含口径说明行）。每行含：代码/名称/状态/成立/终止/清算/事件类型/最后净值日期/官方原件/证据等级/去向/未解决问题。
-- 总体：event_date 有 29/41（缺 12：fund 24/26/29/30/34/37/39/40/48/59/60/61，仅有 announcement_date）；announcement_date 41/41 全有；URL 41/41 全有（第三方）；SHA 0/41；官方原件 0/41；证据等级 B 41/41；日期冲突 0/41；最终去向可确认 0/41。公告发布日期均晚于事件生效日期（29 条可比对全部满足 announcement > event），符合“公告不得当事件生效日期”的取证纪律，12 条因 event_date 缺失无法比对、不得用公告日期回填生效日期。
+- 总体：**数据库记录的** event_date 有 29/41（缺 12：fund 24/26/29/30/34/37/39/40/48/59/60/61，仅有 announcement_date）；announcement_date 41/41 全有；URL 41/41 全有（第三方）；SHA 0/41；官方原件 0/41；证据等级 B 41/41；日期冲突 0/41；最终去向可确认 0/41。29 条可比较记录中，数据库记录的 announcement_date 晚于数据库记录的 event_date；由于官方原件 0/41，尚不能确认这些 event_date 均为真实生效日期（合同终止日/最后运作日）。12 条因 event_date 缺失无法比对，保持 unknown，不得用公告日期回填生效日期。
 - 净值：41 终止基金最后净值日期 41/41 空（名下份额 NAV 行数 0）；净值缺口 = 终止前全部缺失；清算期是否继续公布无法判断（无数据）；终止前收益不可计算（无数据，不得推断）。反向全量统计：NAV 245656 行 / 86 份额全部归属 `lifecycle_status='unknown'` 的 79 只基金（有净值记录不等于已确认存续），41 只 terminated 基金净值为 0、覆盖率为 0。
 - 抽样复核（3 条，原文 detail 已含标题）：fund 23（000007 鹏华国有企业债，event 2018-08-08/ann 2018-10-09，清算报告）；fund 31（000091 信诚新双盈分级，event 2020-06-23/ann 2020-07-23，合同终止公告）；fund 41（010080 中欧优势成长，event 2026-01-20/ann 2026-07-31，二次清算报告；该组日期为库内原文，审计不作修正，但日期需回源核验，当前仅有第三方转载线索，不能作为官方确认的事件日期）。三条 URL/SHA/证据等级状态与全量一致（有 URL、无 SHA、B 级）。
 
