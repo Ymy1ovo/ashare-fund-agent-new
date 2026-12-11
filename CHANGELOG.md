@@ -18601,3 +18601,12 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 任务五（交付物）：新增historical_api_probe.csv；manifest新增new_files与counts_note；三处counts一致（unknown=12，未变化，原因见master counts note）。
 - 任务六（验证器）：C21–C25与N17/N18/N19保持；内容25/25、负向22/22、extra_n=0；全流程FINAL:PASS。
 - DB只读SHA一致，三门禁False；封板目录零改动。
+
+## 2026-12-11 — 阶段3B-9.0：场外公募基金策略研究可行性评估与路线设计
+
+**只新增研究报告与矩阵文档。不改 app/、tests/、data/、数据库与门禁；不做回测、不排名。**
+
+- 12个策略方向评级：DESCRIPTIVE_ONLY=4、RESEARCH_CANDIDATE=1（C1长期业绩稳定性筛选）、BLOCKED=7、BACKTEST_ELIGIBLE=0；无虚高。
+- 五个数据缺口：费率历史有效期缺失、清盘名单不全、TR官方日度unknown、基准未复现、规模与费率历史时点不可用。
+- 回测准入统一规则覆盖12项检查；严格区分计算/研究/回测/正式排名/人工投资辅助五个层级。
+- DB SHA `e2046938…` 只读一致；三门禁 false。
