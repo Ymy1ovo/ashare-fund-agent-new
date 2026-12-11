@@ -1,0 +1,46 @@
+Phase3B9.7.2 验证日志（数据库 SHA256 历史指纹一致性核验）
+生成时间: 2026-12-11T19:30+08:00（手动记录，见验证脚本输出）
+基线 HEAD: db12459f94cce7680a2ccbcdafdc2e6abf9f618b
+验证脚本: /d/ymy/Temp/v972b.py
+验证退出码: 0（0=全部通过）
+
+=== 逐项结果 ===
+PASS V1_sha_64 len=64
+PASS V2_sha_match
+PASS V3_size
+PASS V4_integrity
+PASS V5_acc83
+PASS V6_dr0
+PASS V7_hist_no_trunc trunc=0 in 288 files
+PASS V8_full_present full=18
+PASS V9_short_is_60
+PASS V10_exhibit_labeled
+PASS V11_rep_marks_unverifiable
+PASS V12_no_overclaim
+PASS V13_gate_ready_for_backtest
+PASS V13_gate_ready_for_formal_ranking
+PASS V13_gate_benchmark_fully_reproducible
+NEGATIVES:
+PASS N1_trunc_detected
+PASS N2_fake_backup_claim
+PASS N3_size_mismatch_detected
+PASS N4_baseline_intact
+checks 19/19
+
+=== 说明 ===
+- V7 扫描 reports/*.md|txt 共 288 个文件（排除本轮新审计报告自身含有的标注证物），零截断变体。
+- 旧脚本 v972.py 曾把新报告中的标注证物误报为 FAIL，恰好证明检查器对截断形态敏感；已修正为历史文件零容忍 + 新报告证物需带标注说明。
+- N2 确认：不存在 fund_agent_backup_3b9_6_20261211.db；data/ 下最新备份为 2026-11-26（334,032,896 字节），早于当前库。
+
+=== 数据库只读状态 ===
+路径: D:/ymy/jj-agent/data/fund_agent.db
+连接: sqlite3.connect("file:...?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b（64 位，未变）
+大小: 401461248 字节（未变）
+acc_nav 缺失(net_value): 83（未变）；daily_return 非空: 0（未变）；integrity_check: ok
+未执行任何 INSERT/UPDATE/DELETE。
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
