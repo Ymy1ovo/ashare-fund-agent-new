@@ -1,0 +1,10 @@
+﻿fund_code,fund_name,fund_type,aum_records,date_span,field_types,source_grade,official_evidence,disclosed_coverage,pit_usability,issue
+000015,华夏纯债债券,债券型-长债,124,2013-03-15~2026-09-30,aum_total(124)+shares_total(108)/共124,C_第三方结构化(天天基金规模变动页),0,0/124,unknown,平台观测日期(季末=108/124 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+110022,易方达消费行业股票,股票型,100,2010-08-23~2026-09-30,aum_total(100)+shares_total(64)/共100,C_第三方结构化(天天基金规模变动页),0,0/100,unknown,平台观测日期(季末=65/100 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+161005,富国天惠成长混合(LOF),混合型-偏股,84,2005-12-31~2026-09-30,aum_total(84)+shares_total(84)/共84,C_第三方结构化(天天基金规模变动页),0,0/84,unknown,平台观测日期(季末=84/84 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+110020,易方达沪深300ETF联接,指数型-股票,70,2009-12-31~2026-09-30,aum_total(70)+shares_total(68)/共70,C_第三方结构化(天天基金规模变动页),0,0/70,unknown,平台观测日期(季末=68/70 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+000051,华夏沪深300ETF联接,指数型-股票,69,2009-09-30~2026-09-30,aum_total(69)+shares_total(69)/共69,C_第三方结构化(天天基金规模变动页),0,0/69,unknown,平台观测日期(季末=69/69 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+007300,国联安中证半导体ETF联接,指数型-股票,62,2019-06-26~2026-09-30,aum_total(62)+shares_total(60)/共62,C_第三方结构化(天天基金规模变动页),0,0/62,unknown,平台观测日期(季末=60/62 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+000198,天弘余额宝货币,货币型-普通货币,58,2013-05-30~2026-09-30,aum_total(58)+shares_total(53)/共58,C_第三方结构化(天天基金规模变动页),0,0/58,unknown,平台观测日期(季末=54/58 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+000478,建信中证500指数增强,指数型-股票,58,2014-01-30~2026-09-30,aum_total(58)+shares_total(51)/共58,C_第三方结构化(天天基金规模变动页),0,0/58,unknown,平台观测日期(季末=51/58 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false
+161725,招商中证白酒指数(LOF),指数型-股票,50,2015-12-31~2026-09-30,aum_total(50)+shares_total(50)/共50,C_第三方结构化(天天基金规模变动页),0,0/50,unknown,平台观测日期(季末=49/50 季末对齐)；period_end 未核实、披露日全空 → pit_usable=false

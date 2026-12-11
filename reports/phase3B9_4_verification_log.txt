@@ -1,0 +1,64 @@
+Phase3B9.4 验证日志
+生成时间: 2026-12-11T15:46:31
+验证脚本: D:/ymy/Temp/verify94.py
+验证退出码: 0（0=全部通过）
+
+=== 逐项结果 ===
+PASS 1a_holdings_rows_12 rows=12
+PASS 1b_report_says_12
+PASS 2_all_codes_in_master missing=[]
+PASS 3_scope_independent
+PASS 4_quarterly_is_top10
+PASS 4b_no_top10_as_full bad=0
+PASS 5_period_vs_pub_separate
+PASS 6_no_pit_without_disclosed bad=0
+PASS 6b_scale_disclosed_all_zero
+PASS 7_no_official_for_thirdparty bad=0
+PASS 7b_holdings_official_only_2
+PASS 8_no_current_backfill
+PASS 8b_snapshot_flagged
+PASS 9_unknown_preserved
+PASS 10a_675_consistent
+PASS 10b_9funds_consistent
+PASS 10c_matrix_total_675
+PASS 11_db_sha_unchanged e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+PASS 11b_db_sha_in_report
+PASS 12_gate_ready_for_backtest
+PASS 12_gate_ready_for_formal_ranking
+PASS 12_gate_benchmark_fully_reproducible
+PASS 13_no_holdings_table
+PASS 14_aum_unit_mixed
+PASS 15_disclosed_all_null
+PASS 16_null_fundid_675
+
+checks 26/26
+
+=== 数据库只读状态 ===
+路径: data/fund_agent.db
+连接方式: sqlite3.connect("file:data/fund_agent.db?mode=ro", uri=True)  —— 只读
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+大小: 401461248 字节
+mtime: 2026-12-01T09:09:24
+审计前后 SHA 一致: 是（基线 e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b）
+
+=== 交付文件 SHA256 ===
+reports/phase3B9_4_holdings_scale_audit.md  d03c3afa40d7c98ed6fc4b63e2846e069c14933d12852f93e13dd6466d4bba9b  11329 bytes
+reports/phase3B9_4_holdings_coverage_matrix.csv  e80be0865b4c7642346de618cfe8d11009cfe6c828b754792fdeb38a87d1b88d  3112 bytes
+reports/phase3B9_4_scale_coverage_matrix.csv  b35460d23d2cc5af8d14393cd9e2b4fc1d605f1e731bc13356e0975438235aff  2733 bytes
+reports/phase3B9_4_evidence_roadmap.md  21b94256804212d6a687784adde0507537cc765a395346da447516638052b4b1  4206 bytes
+
+=== 负向验证 ===
+本轮未构造负向注入测试（纯只读文档审计阶段，无生成器可供注入）。
+替代手段：验证脚本内对五类典型错误做断言式检查，实际结果见上方逐项：
+  4b_no_top10_as_full      — 前十大是否被误标为全部持仓
+  6_no_pit_without_disclosed — 缺披露日是否被标为时点可用
+  7_no_official_for_thirdparty — 第三方是否被标为官方原件
+  8_no_current_backfill    — 当前规模是否被回填历史
+  9_unknown_preserved      — unknown 是否被填 0
+以上五项的实际 PASS/FAIL 以上方"逐项结果"为准，本文件不做二次断言。
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
+（只读确认 app/fund/benchmark_engine/service.py::overall_gate，未修改）
