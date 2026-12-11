@@ -18619,3 +18619,12 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 149份额覆盖：无证据137/阶梯不完整8/当前已知历史未知2/确认不收取1/仅第三方1；FEE_GRADE A0/B8/C4/D0/UNKNOWN137。
 - 可准确还原申购赎回成本的份额数：0（放宽到当前费率试算：赎回11/申购0）。
 - DB SHA `e2046938…` 只读一致；三门禁 false。
+
+## 2026-12-11 — 阶段3B-9.1 取证审计四项修复（仅改 4 文件，不重新调查不新增数据）
+
+**只改 `reports/phase3B9_1_fee_data_audit.md`、`reports/phase3B9_1_fee_coverage_matrix.csv`、`reports/phase3B9_1_fee_evidence_roadmap.md` 与本文件末尾；不碰 `app/`、`tests/`、`data/` 写入、`reports/evidence/` 及其他报告；DB 全程只读 `file:data/fund_agent.db?mode=ro`，未导入未回测，门禁只读确认三项 False。**
+
+- 修复1（A-分布矛盾）：`SELECT fee_type,evidence_level,COUNT(*)` 真值为 custody/A-=8、C=4、management/A-=3、C=9（A-合计11，share_class_id [14,16,17,20,21,23,24,25]）；主报告分布表误写管理4/托管9已更正为管理3/托管8并加注抄写错误说明；§2.5 新增 11 条明细（基金代码/份额/费率/日期/来源逐条核对）；三文档统一。
+- 修复2（确认不收取严格化）：矩阵 149 行逐行修正，24 格确认+255 格无（申赎列）→279 格未知/无证据，7 格销售 0.0 追加第三方待确认，000198 覆盖由确认不收取改为当前已知历史未知；覆盖由 2/1 变为 3/0（无证据137/阶梯8/当前已知3/确认0/仅第三方1）；17 条零费率统一为第三方显示零费率待官方确认；110022 rate NULL 保持 NULL 未填 0。
+- 修复3（FEE_GRADE 定义统一）：官方原件=4、A-转发=3、F10=第三方；五个概念 1有记录2有第三方佐证3有官方转发文本4已取官方原件（本轮0）5有效区间可确认（本轮0）；B 要求官方原件故 8 份额由 B 降级至 C；新计数 A0/B0/C12/D0/UNKNOWN137；90 条复核 C=79（含 17 零待确认+1 NULL）/A-=11（管理3+托管8转发件）/原件0。
+- 修复4（DB 前后证明）：审计前 SHA 无可信记录明确写无审计前记录；审计后 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`（分块 1MB），大小 401461248 字节，只读 URI `file:data/fund_agent.db?mode=ro`，本轮仅 SELECT 理论未变、现值供下轮比对；门禁 `overall_gate()` 三项 False 只读确认。
