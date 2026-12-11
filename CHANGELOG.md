@@ -18535,3 +18535,22 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增重拉取文件逐项完整复算与扩展指标（changePct空值/有效率、收盘有效率、平坦区间数与最长段、最大单日涨跌、修订字段、首行占位依据）。
 - F4/F5改为真实原始数据临时副本篡改（插入重复日期、注入负收盘），F8改为篡改真实评级输入并由重算发现不一致；新增F9-F12（重拉取close篡改、changePct置空、制造平坦区间、source_level篡改），全部命中预期断言且无越界，恢复后基线通过。
 - 内容检查20项通过；负向测试12项通过；Q分布Q1=0/Q2=7/Q3=3/Q4=2/Q5=0（规则算出，未写死）；数据库SHA只读一致，三门禁保持false。
+
+## 2026-12-11 — 阶段3B-8.2.2.1 验证器全量比对与负向扩展补强
+
+**只改本阶段verify/gen脚本与本阶段交付物。不改 app/、tests/、data/、正式数据库与门禁；不改3B-8.2.0/3B-8.2.1/3B6_2_3_1_0封板与原始文件。**
+
+- C15扩展：SHA/大小/dmax/meta后追加逐文件完整analyze_refetch独立入口检查，失败/rows为0/dmin或dmax为空记entry-fail。
+- C19扩展为全量逐项比对：rows/dmin/dmax/dup_count/dup_dates/ooo/date_fmt_bad/null_close/zero_rows/changepct_null/changepct_valid_rate/close_valid_rate/max_abs_1d/recompute_n/recompute_mm/max_abs_diff/flat_runs/longest_flat_run/gaps/from-to-days/first_row_suspect/first_row_basis含日期，缺失字段判失败。
+- C20扩展：hist新增ooo一致、date_fmt_bad一致、gaps列表一致、suspect一致且basis含日期；保留既有全部子项；refetch保留longest比对。
+- C07去硬编码：删除H20184-reason/H00012-Q4-bond/N00012-Q4-bond三处按代码写死断言与MAPSTAT/COVERAGE/MAPVER/EXTRA四字典，改为运行时从封板证据读取（mapping_status取3821各record.assessment.status；mapping_verified取original_registration.mapping_verified；coverage取 phase3B8_0 _audit_facts.json tr_quality按verified转known/unknown转unknown；extra用manifest记录值逐键比对），封板缺失即判失败；新增通用规则重算reasons须被manifest记录reasons包含。
+- F4/F8按新口径重写并确认仅由注入引起；新增F13全量倒序/F14 changePct全置空/F15异常涨幅10倍/F16首行占位篡改，预期均为C19且同步sha/bytes，全部命中且越界为0；F11因C19新增flat-longest检查同步触发C19+C20，属注入引起已扩展预期并注明原因；F1-F3/F5-F7/F9-F10/F12逻辑一行未动。
+- 评级规则不变，评级输入全部来自重算或封板证据，无按代码预设等级表；counts为A0/B11/C1/D0/E0，Q分布为Q1=0/Q2=7/Q3=3/Q4=2/Q5=0，与规则重算自然一致。
+- 全流程FINAL:PASS（gen rc=0、checks-only rc=0、full rc=0；C01-C20共20项全过；F1-F16共16项全过；恢复后基线rc=0、tmp已清理）；报告时间戳与manifest generated_at一致；DB只读SHA一致，三门禁false。
+
+## 2026-12-11 — 阶段3B-8.2.2.3：重拉取数据完整质量检查与验证器独立性补强
+
+- C07改写：删除按指数查表的预期等级逻辑；mapping_status/mapping_verified取自3B-8.2.1封板，coverage取自3B-8.0事实表；重算reasons须被记录reasons包含。
+- C15新增逐文件完整复算入口；C19扩展为20项全量比对（ooo/date_fmt/changepct_null/valid_rate/max_abs/gaps/suspect/basis）；C20新增hist的ooo/date_fmt/gaps/suspect一致性检查。
+- F4/F5/F8改为真实临时副本篡改；新增F13（倒序）、F14（changePct全置空）、F15（10倍异常涨幅）、F16（首行+0.5），全部同步SHA/字节，预期均为C19。
+- 内容20/20，负向16/16，恢复后基线通过；Q分布不变（Q1=0/Q2=7/Q3=3/Q4=2/Q5=0）；DB只读一致，三门禁false。

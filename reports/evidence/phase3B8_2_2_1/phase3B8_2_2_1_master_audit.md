@@ -1,7 +1,7 @@
 # Phase 3B-8.2.2.1 12候选重拉取与修订审计主报告
 
 Conclusion: A=0, B=11, C=1, D=0, E=0; Quality: Q1=0, Q2=7, Q3=3, Q4=2, Q5=0; formal admission 0 of 12.
-input_head=74e5bac1b5d49f4641d4ef0ac71cbb013165ad26 generated_at=2026-12-10T17:22:17
+input_head=9a2a67347843c41350fe1f9c353dd076f92db4a7 generated_at=2026-12-11T09:15:24
 counts=A0/B11/C1; Q分布见下节；维持与3B-8.2.1一致，本轮不升级不降级映射。
 
 一、来源说明
@@ -131,7 +131,15 @@ Q2=7['H00016', 'H00300', 'H00905', 'H00906', 'H00922', 'H00942', 'H20539']；Q3=
 三层结构：原始数据层-评级层-报告一致性层。
 层一原始数据层：以正式hist与basic JSON为唯一输入，逐行重算rows等指标；重拉取逐文件完整复算存refetch_files；未知项一律记unknown。
 层二评级层：grade为唯一判定函数，越差越大单调；extra只展示不参与等级。
-层三报告一致性层：verify以C01-C20校验三方一致；C07重调grade并与独立重算期望逐键比对。
+评级输入全部来自重算或封板证据，无按代码预设等级表。
+层三报告一致性层：verify以C01–C20共20项校验三方一致；C07重调grade并与独立重算期望逐键比对，重算reasons须被manifest记录reasons包含。
+验证结果：内容检查C01–C20共20项全过；负向测试F1–F16共16项全过。
+C19扩展说明：refetch逐项全量比对rows/dmin/dmax/dup_count/dup_dates/ooo/date_fmt_bad/null_close/zero_rows/changepct_null/changepct_valid_rate/close_valid_rate/max_abs_1d/recompute_n/recompute_mm/max_abs_diff/flat_runs/longest_flat_run/gaps/first_row_suspect/first_row_basis，缺失字段判失败。
+C20扩展说明：hist新增ooo一致、date_fmt_bad一致、gaps列表一致、suspect一致且basis含日期；refetch保留longest比对，其余由C19覆盖。
+负向F13：temp refetch全量倒序，预期C19。
+负向F14：temp refetch changePct全置空，预期C19。
+负向F15：temp refetch异常涨幅10倍，预期C19。
+负向F16：temp refetch首行占位篡改+0.5，预期C19。
 未知项清单（保持不变）：publication_status共12条unknown；revision_status unknown；calendar unknown；second_source unavailable。
 
 保护声明

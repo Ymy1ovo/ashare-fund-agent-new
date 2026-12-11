@@ -1,7 +1,7 @@
 {
  "phase": "3B-8.2.2.1",
- "generated_at": "2026-12-10T17:22:17",
- "input_head": "74e5bac1b5d49f4641d4ef0ac71cbb013165ad26",
+ "generated_at": "2026-12-11T09:15:24",
+ "input_head": "9a2a67347843c41350fe1f9c353dd076f92db4a7",
  "candidates_total": 12,
  "counts": {
   "A": 0,
@@ -64,6 +64,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -237,6 +239,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -409,6 +413,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -593,6 +599,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -777,6 +785,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -961,6 +971,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -1145,6 +1157,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -1329,6 +1343,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -1513,6 +1529,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 1,
     "zero_rows": [
@@ -1700,6 +1718,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -1872,6 +1892,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -2021,6 +2043,8 @@
     "dmax": "20261126",
     "dup_dates": [],
     "out_of_order": 0,
+    "date_fmt_bad": 0,
+    "date_fmt_bad_dates": [],
     "null_close": 0,
     "zero_or_neg_close": 0,
     "zero_rows": [],
@@ -2203,13 +2227,57 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 0,
+   "changepct_valid_rate": 1.0,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20240926",
+    "pct": 9.79
+   },
    "recompute_n": 4357,
    "recompute_mm": 0,
    "max_abs_diff": 0.005414,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20081231",
+     "days": 1826,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2222,13 +2290,57 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 2,
+   "changepct_valid_rate": 0.9994,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20130510",
+    "pct": 0.51
+   },
    "recompute_n": 3383,
    "recompute_mm": 0,
    "max_abs_diff": 0.013129,
    "flat_runs": 5,
    "longest_flat_run": 6,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20121231",
+     "days": 3287,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=100.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2241,13 +2353,69 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 2106,
+   "changepct_valid_rate": 0.622,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20150824",
+    "pct": -9.38
+   },
    "recompute_n": 3466,
    "recompute_mm": 0,
    "max_abs_diff": 0.026027,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040116",
+     "to": "20040129",
+     "days": 13,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": false,
+   "first_row_basis": "首行20040101 close=1011.35非整数，占位行嫌疑=False（依据：tradeDate==20040101且close为整数才判嫌疑）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2260,13 +2428,69 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 1862,
+   "changepct_valid_rate": 0.6507,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20150824",
+    "pct": -8.75
+   },
    "recompute_n": 3467,
    "recompute_mm": 0,
    "max_abs_diff": 0.015307,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20041231",
+     "days": 365,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2279,13 +2503,69 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 1862,
+   "changepct_valid_rate": 0.6507,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20240930",
+    "pct": 10.41
+   },
    "recompute_n": 3467,
    "recompute_mm": 0,
    "max_abs_diff": 0.010688,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20041231",
+     "days": 365,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2298,13 +2578,69 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 1862,
+   "changepct_valid_rate": 0.6507,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20240930",
+    "pct": 8.96
+   },
    "recompute_n": 3467,
    "recompute_mm": 0,
    "max_abs_diff": 0.015432,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20041231",
+     "days": 365,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2317,13 +2653,69 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 1864,
+   "changepct_valid_rate": 0.6503,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20200203",
+    "pct": -8.91
+   },
    "recompute_n": 3466,
    "recompute_mm": 0,
    "max_abs_diff": 0.005246,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20041231",
+     "days": 365,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2336,13 +2728,69 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 1864,
+   "changepct_valid_rate": 0.6503,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20150727",
+    "pct": -8.58
+   },
    "recompute_n": 3466,
    "recompute_mm": 0,
    "max_abs_diff": 0.005126,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20041231",
+     "days": 365,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2355,15 +2803,71 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [
     "20130628"
    ],
+   "changepct_null": 2057,
+   "changepct_valid_rate": 0.614,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20241008",
+    "pct": 16.61
+   },
    "recompute_n": 3271,
    "recompute_mm": 1,
    "max_abs_diff": 100.0,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20050104",
+     "days": 369,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20050204",
+     "to": "20050216",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20060125",
+     "to": "20060206",
+     "days": 12,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": false,
+   "first_row_basis": "首行20040101 close=994.47非整数，占位行嫌疑=False（依据：tradeDate==20040101且close为整数才判嫌疑）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2376,13 +2880,57 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 0,
+   "changepct_valid_rate": 1.0,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20240926",
+    "pct": 9.79
+   },
    "recompute_n": 4358,
    "recompute_mm": 0,
    "max_abs_diff": 0.005313,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20081231",
+     "days": 1826,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=1000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2395,13 +2943,33 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 0,
+   "changepct_valid_rate": 1.0,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20250407",
+    "pct": -13.72
+   },
    "recompute_n": 3011,
    "recompute_mm": 0,
    "max_abs_diff": 0.026065,
    "flat_runs": 0,
    "longest_flat_run": 4,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20141114",
+     "days": 3970,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=3000.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   },
   {
@@ -2414,13 +2982,57 @@
    "dmax": "20261209",
    "dup_count": 0,
    "dup_dates": [],
+   "ooo": 0,
+   "date_fmt_bad": 0,
+   "date_fmt_bad_dates": [],
    "null_close": 0,
    "zero_rows": [],
+   "changepct_null": 2,
+   "changepct_valid_rate": 0.9994,
+   "close_valid_rate": 1.0,
+   "max_abs_1d": {
+    "date": "20130218",
+    "pct": 0.1
+   },
    "recompute_n": 3383,
    "recompute_mm": 0,
    "max_abs_diff": 0.010616,
    "flat_runs": 0,
    "longest_flat_run": 2,
+   "gaps": [
+    {
+     "from": "20040101",
+     "to": "20121231",
+     "days": 3287,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20200123",
+     "to": "20200203",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20230928",
+     "to": "20231009",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20240208",
+     "to": "20240219",
+     "days": 11,
+     "calendar": "unknown"
+    },
+    {
+     "from": "20260213",
+     "to": "20260224",
+     "days": 11,
+     "calendar": "unknown"
+    }
+   ],
+   "first_row_suspect": true,
+   "first_row_basis": "首行20040101 close=100.0为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）",
    "only_new_hint": "only_new_n=9 after20261127_n=8 dmax=20261209"
   }
  ]

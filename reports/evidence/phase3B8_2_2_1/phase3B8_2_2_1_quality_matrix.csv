@@ -1,13 +1,13 @@
-﻿tr_code,price_code,return_basis,rows,dmin,dmax,dup_dates,null_close,zero_neg,max_1d_pct,recompute_n,recompute_mismatch,publication_status,source_level,grade,reasons
-399997CNY02,399997,net_total_return,4349,20040101,20261126,0,0,0,9.79,4348,0,unknown,L3,Q3,来源L3非官方直连;无独立交叉验证;净口径C映射;2004-2008占位行;复算零超差
-H00012,000012,bond_clean_price,3376,20040101,20261126,0,0,0,0.51,3374,0,unknown,L3,Q4,来源L3非官方直连;无独立交叉验证;coverage unknown;mapping_verified=0;债券口径需官方发布证据
-H00016,000016,gross_total_return,5563,20040101,20261126,0,0,0,-9.38,3457,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H00300,000300,gross_total_return,5321,20040101,20261126,0,0,0,-8.75,3458,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H00905,000905,gross_total_return,5321,20040101,20261126,0,0,0,10.41,3458,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H00906,000906,gross_total_return,5321,20040101,20261126,0,0,0,8.96,3458,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H00922,000922,gross_total_return,5321,20040101,20261126,0,0,0,-8.91,3457,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H00942,000942,gross_total_return,5321,20040101,20261126,0,0,0,-8.58,3457,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H20184,H30184,gross_total_return,5320,20040101,20261126,0,0,1,16.61,3262,1,unknown,L3,Q3,来源L3非官方直连;无独立交叉验证;2013-06-28零点位1处；复算mismatch 1处;2013-06-28零点位异常1处;复算1处超差如实记录
-H20539,399997,gross_total_return,4350,20040101,20261126,0,0,0,9.79,4349,0,unknown,L3,Q2,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
-H20930,930930,gross_total_return,3003,20040101,20261126,0,0,0,-13.72,3002,0,unknown,L3,Q3,来源L3非官方直连;无独立交叉验证;coverage unknown;历史起点晚;复算零超差
-N00012,000012,bond_interest_reinvestment,3376,20040101,20261126,0,0,0,0.1,3374,0,unknown,L3,Q4,来源L3非官方直连;无独立交叉验证;coverage unknown;mapping_verified=0;债券口径需官方发布证据
+﻿tr_code,price_code,return_basis,rows,dmin,dmax,dup_dates,null_close,zero_neg,max_1d_pct,recompute_n,recompute_mismatch,publication_status,source_level,grade,out_of_order,date_fmt_bad,changepct_null,changepct_valid_rate,close_valid_rate,flat_runs,longest_flat_run,gaps_n,first_row_suspect,reasons
+399997CNY02,399997,net_total_return,4349,20040101,20261126,0,0,0,9.79,4348,0,unknown,L3,Q3,0,0,0,1.0,1.0,0,2,5,True,来源L3非官方直连;无独立交叉验证;净口径C映射;2004-2008占位行;复算零超差
+H00012,000012,bond_clean_price,3376,20040101,20261126,0,0,0,0.51,3374,0,unknown,L3,Q4,0,0,2,0.9994,1.0,5,6,5,True,来源L3非官方直连;无独立交叉验证;coverage unknown;mapping_verified=0;债券口径需官方发布证据
+H00016,000016,gross_total_return,5563,20040101,20261126,0,0,0,-9.38,3457,0,unknown,L3,Q2,0,0,2106,0.6214,1.0,0,2,7,False,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H00300,000300,gross_total_return,5321,20040101,20261126,0,0,0,-8.75,3458,0,unknown,L3,Q2,0,0,1862,0.6501,1.0,0,2,7,True,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H00905,000905,gross_total_return,5321,20040101,20261126,0,0,0,10.41,3458,0,unknown,L3,Q2,0,0,1862,0.6501,1.0,0,2,7,True,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H00906,000906,gross_total_return,5321,20040101,20261126,0,0,0,8.96,3458,0,unknown,L3,Q2,0,0,1862,0.6501,1.0,0,2,7,True,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H00922,000922,gross_total_return,5321,20040101,20261126,0,0,0,-8.91,3457,0,unknown,L3,Q2,0,0,1864,0.6497,1.0,0,2,7,True,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H00942,000942,gross_total_return,5321,20040101,20261126,0,0,0,-8.58,3457,0,unknown,L3,Q2,0,0,1864,0.6497,1.0,0,2,7,True,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H20184,H30184,gross_total_return,5320,20040101,20261126,0,0,1,16.61,3262,1,unknown,L3,Q3,0,0,2057,0.6133,1.0,0,2,7,False,来源L3非官方直连;无独立交叉验证;2013-06-28零点位1处；复算mismatch 1处;2013-06-28零点位异常1处;复算1处超差如实记录
+H20539,399997,gross_total_return,4350,20040101,20261126,0,0,0,9.79,4349,0,unknown,L3,Q2,0,0,0,1.0,1.0,0,2,5,True,来源L3非官方直连;无独立交叉验证;数据干净复算零超差;历史时点可用性缺失
+H20930,930930,gross_total_return,3003,20040101,20261126,0,0,0,-13.72,3002,0,unknown,L3,Q3,0,0,0,1.0,1.0,0,4,1,True,来源L3非官方直连;无独立交叉验证;coverage unknown;历史起点晚;复算零超差
+N00012,000012,bond_interest_reinvestment,3376,20040101,20261126,0,0,0,0.1,3374,0,unknown,L3,Q4,0,0,2,0.9994,1.0,0,2,5,True,来源L3非官方直连;无独立交叉验证;coverage unknown;mapping_verified=0;债券口径需官方发布证据

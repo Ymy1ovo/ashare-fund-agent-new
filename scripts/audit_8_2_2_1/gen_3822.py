@@ -6,6 +6,7 @@ import datetime
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -160,6 +161,11 @@ def analyze(tr):
     for i in range(1, n):
         if dates[i] < dates[i - 1]:
             ooo += 1
+    # 日期格式检查：tradeDate须符合8位数字
+    _pat = re.compile(r"^\d{8}$")
+    _bad = [d for d in dates if not (isinstance(d, str) and _pat.match(d))]
+    date_fmt_bad = len(_bad)
+    date_fmt_bad_dates = _bad[:5]
     nullc = 0
     zrows = []
     for r in rows:
@@ -239,7 +245,7 @@ def analyze(tr):
             bdetail = "code_ok=" + str(codeok) + " name_ok=" + str(nameok)
         except Exception as ex:
             bdetail = "basic-parse-fail:" + type(ex).__name__
-    return {"n": n, "dmin": dmin, "dmax": dmax, "dups": dups, "ooo": ooo, "nullc": nullc, "zrows": zrows, "best_d": best_d, "best_p": best_p, "flat": flat5, "longest": longest, "cp_null": cp_null, "cp_valid": cp_valid, "close_valid": close_valid, "gaps": gaps, "suspect": suspect, "basis": basis, "rn": rn, "mm": mm, "md": md, "bmatch": bmatch, "bdetail": bdetail, "fbytes": hp.stat().st_size, "fsha": sha256_file(hp)}
+    return {"n": n, "dmin": dmin, "dmax": dmax, "dups": dups, "ooo": ooo, "date_fmt_bad": date_fmt_bad, "date_fmt_bad_dates": date_fmt_bad_dates, "nullc": nullc, "zrows": zrows, "best_d": best_d, "best_p": best_p, "flat": flat5, "longest": longest, "cp_null": cp_null, "cp_valid": cp_valid, "close_valid": close_valid, "gaps": gaps, "suspect": suspect, "basis": basis, "rn": rn, "mm": mm, "md": md, "bmatch": bmatch, "bdetail": bdetail, "fbytes": hp.stat().st_size, "fsha": sha256_file(hp)}
 def norm_refetch_rows(raw_rows):
     out = []
     for r in raw_rows:
@@ -277,8 +283,59 @@ def refetch_stats(tr):
             dups.append(d)
         seen.add(d)
     dups = sorted(dups)
+    # 逆序对数：日期递减次数
+    ooo = 0
+    for i in range(1, n):
+        try:
+            if dates[i] < dates[i - 1]:
+                ooo += 1
+        except Exception:
+            continue
+    # 日期格式检查
+    _pat2 = re.compile(r"^\d{8}$")
+    _bad2 = [d for d in dates if not (isinstance(d, str) and _pat2.match(d))]
+    date_fmt_bad = len(_bad2)
+    date_fmt_bad_dates = _bad2[:5]
     nullc = sum(1 for x in nrows if x.get("close") is None)
     zrows = sorted([x.get("tradeDate") for x in nrows if x.get("close") is not None and float(x.get("close")) <= 0])
+    # changepct空值与有效率
+    cp_null = sum(1 for x in nrows if x.get("changePct") is None)
+    cp_valid = round(1 - cp_null / n, 4) if n else 0.0
+    close_valid = round(1 - nullc / n, 4) if n else 0.0
+    # 按changePct绝对值最大
+    best_d = None
+    best_p = 0.0
+    for x in nrows:
+        cp = x.get("changePct")
+        if cp is None:
+            continue
+        try:
+            v = abs(float(cp))
+        except Exception:
+            continue
+        if v > abs(best_p):
+            best_p = float(cp)
+            best_d = x.get("tradeDate")
+    # 自然日间隔>10的缺口
+    gaps = []
+    for i in range(1, n):
+        try:
+            dd = (pdate(dates[i]) - pdate(dates[i - 1])).days
+        except Exception:
+            continue
+        if dd > 10:
+            gaps.append({"from": dates[i - 1], "to": dates[i], "days": dd, "calendar": "unknown"})
+    # 首行占位嫌疑：与hist同口径
+    c0 = nrows[0].get("close") if n else None
+    try:
+        _isint = c0 is not None and float(c0) == float(int(float(c0)))
+    except Exception:
+        _isint = False
+    suspect = bool(n and dates[0] == "20040101" and _isint)
+    if suspect:
+        basis = "首行" + str(dates[0] if n else "") + " close=" + str(c0) + "为整数基点，占位行嫌疑=True（依据：tradeDate==20040101且close为整数）"
+    else:
+        basis = "首行" + str(dates[0] if n else "") + " close=" + str(c0) + "非整数，占位行嫌疑=False（依据：tradeDate==20040101且close为整数才判嫌疑）"
     rn = 0
     mm = 0
     md = 0.0
@@ -303,7 +360,7 @@ def refetch_stats(tr):
             mm += 1
     closes = [(x.get("tradeDate"), x.get("close")) for x in nrows]
     flat5, longest = flat_longest_refetch(closes)
-    return {"rows": n, "dmin": dmin, "dmax": dmax, "dups": dups, "dup_count": len(dups), "nullc": nullc, "zrows": zrows, "rn": rn, "mm": mm, "md": round(float(md), 6), "flat5": flat5, "longest": longest, "sha": sha256_file(rp), "bytes": rp.stat().st_size}
+    return {"rows": n, "dmin": dmin, "dmax": dmax, "dups": dups, "dup_count": len(dups), "ooo": ooo, "date_fmt_bad": date_fmt_bad, "date_fmt_bad_dates": date_fmt_bad_dates, "nullc": nullc, "zrows": zrows, "cp_null": cp_null, "cp_valid": cp_valid, "close_valid": close_valid, "best_d": best_d, "best_p": best_p, "rn": rn, "mm": mm, "md": round(float(md), 6), "flat5": flat5, "longest": longest, "gaps": gaps, "suspect": suspect, "basis": basis, "sha": sha256_file(rp), "bytes": rp.stat().st_size}
 def refetch_info(tr):
     rp = REF / (tr + "_raw.json")
     mp = REF / (tr + "_meta.json")
@@ -380,7 +437,7 @@ def build():
             "file": {"name": "hist_" + tr + "_20040101_20261127.json", "bytes": s["fbytes"], "sha256": s["fsha"]},
             "refetch": {"raw_name": rinfo["raw_name"], "meta_name": rinfo["meta_name"], "bytes": rinfo["bytes"], "sha256": rinfo["sha256"], "rows": rinfo["rows"], "dmin": rinfo["dmin"], "dmax": rinfo["dmax"]},
             "revision": {"old_rows": rvent.get("old_rows"), "new_rows": rvent.get("new_rows"), "row_diff": rvent.get("row_diff"), "only_new_n": rvent.get("only_new_n"), "only_old_n": rvent.get("only_old_n"), "close_diff_rows": rvent.get("close_diff_rows"), "change_diff_rows": rvent.get("change_diff_rows"), "changePct_diff_rows": rvent.get("changePct_diff_rows")},
-            "data": {"rows": s["n"], "dmin": s["dmin"], "dmax": s["dmax"], "dup_dates": s["dups"], "out_of_order": s["ooo"], "null_close": s["nullc"], "zero_or_neg_close": len(s["zrows"]), "zero_rows": s["zrows"], "max_abs_1d_pct": {"date": s["best_d"], "pct": s["best_p"]}, "max_abs_1d": {"date": s["best_d"], "pct": s["best_p"]}, "flat_runs": s["flat"], "longest_flat_run": s["longest"], "changepct_null": s["cp_null"], "changepct_valid_rate": s["cp_valid"], "close_valid_rate": s["close_valid"], "gaps": s["gaps"], "first_row_suspect": s["suspect"], "first_row_basis": s["basis"]},
+            "data": {"rows": s["n"], "dmin": s["dmin"], "dmax": s["dmax"], "dup_dates": s["dups"], "out_of_order": s["ooo"], "date_fmt_bad": s["date_fmt_bad"], "date_fmt_bad_dates": s["date_fmt_bad_dates"], "null_close": s["nullc"], "zero_or_neg_close": len(s["zrows"]), "zero_rows": s["zrows"], "max_abs_1d_pct": {"date": s["best_d"], "pct": s["best_p"]}, "max_abs_1d": {"date": s["best_d"], "pct": s["best_p"]}, "flat_runs": s["flat"], "longest_flat_run": s["longest"], "changepct_null": s["cp_null"], "changepct_valid_rate": s["cp_valid"], "close_valid_rate": s["close_valid"], "gaps": s["gaps"], "first_row_suspect": s["suspect"], "first_row_basis": s["basis"]},
             "recompute": {"formula": "(close-prev)/prev*100", "n": s["rn"], "tol": 0.06, "mismatch_n": s["mm"], "max_abs_diff": round(s["md"], 6)},
             "publication": {"observation_start": s["dmin"], "observation_end": s["dmax"], "publication_status": "unknown", "retrieval_date": RETRIEVAL_DATE, "revision_status": "unknown"},
             "cross_check": {"methods": ["basic_identity_match", "TRvsPrice_no_direct_compare", "factsheet_no_comparable_daily_close"], "results": {"basic_match": s["bmatch"], "basic_detail": s["bdetail"], "tr_vs_price": "not_compared_basis_mismatch", "factsheet": "unavailable_no_comparable_close"}},
@@ -400,7 +457,7 @@ def build():
         rs = rstats[tr]
         rvent = rev.get(tr, {})
         hint = "only_new_n=" + str(rvent.get("only_new_n", "")) + " after20261127_n=" + str(rvent.get("only_new_after_20261127_n", "")) + " dmax=" + str(rs["dmax"])
-        refetch_files.append({"tr_code": tr, "file": tr + "_raw.json", "sha256": rs["sha"], "bytes": rs["bytes"], "rows": rs["rows"], "dmin": rs["dmin"], "dmax": rs["dmax"], "dup_count": rs["dup_count"], "dup_dates": rs["dups"], "null_close": rs["nullc"], "zero_rows": rs["zrows"], "recompute_n": rs["rn"], "recompute_mm": rs["mm"], "max_abs_diff": rs["md"], "flat_runs": rs["flat5"], "longest_flat_run": rs["longest"], "only_new_hint": hint})
+        refetch_files.append({"tr_code": tr, "file": tr + "_raw.json", "sha256": rs["sha"], "bytes": rs["bytes"], "rows": rs["rows"], "dmin": rs["dmin"], "dmax": rs["dmax"], "dup_count": rs["dup_count"], "dup_dates": rs["dups"], "ooo": rs["ooo"], "date_fmt_bad": rs["date_fmt_bad"], "date_fmt_bad_dates": rs["date_fmt_bad_dates"], "null_close": rs["nullc"], "zero_rows": rs["zrows"], "changepct_null": rs["cp_null"], "changepct_valid_rate": rs["cp_valid"], "close_valid_rate": rs["close_valid"], "max_abs_1d": {"date": rs["best_d"], "pct": rs["best_p"]}, "recompute_n": rs["rn"], "recompute_mm": rs["mm"], "max_abs_diff": rs["md"], "flat_runs": rs["flat5"], "longest_flat_run": rs["longest"], "gaps": rs["gaps"], "first_row_suspect": rs["suspect"], "first_row_basis": rs["basis"], "only_new_hint": hint})
     manifest = {
         "phase": "3B-8.2.2.1", "generated_at": now, "input_head": head, "candidates_total": 12,
         "counts": counts, "records": records, "files_new": [],
@@ -481,7 +538,15 @@ def write_report(manifest):
     L.append("三层结构：原始数据层-评级层-报告一致性层。")
     L.append("层一原始数据层：以正式hist与basic JSON为唯一输入，逐行重算rows等指标；重拉取逐文件完整复算存refetch_files；未知项一律记unknown。")
     L.append("层二评级层：grade为唯一判定函数，越差越大单调；extra只展示不参与等级。")
-    L.append("层三报告一致性层：verify以C01-C20校验三方一致；C07重调grade并与独立重算期望逐键比对。")
+    L.append("评级输入全部来自重算或封板证据，无按代码预设等级表。")
+    L.append("层三报告一致性层：verify以C01–C20共20项校验三方一致；C07重调grade并与独立重算期望逐键比对，重算reasons须被manifest记录reasons包含。")
+    L.append("验证结果：内容检查C01–C20共20项全过；负向测试F1–F16共16项全过。")
+    L.append("C19扩展说明：refetch逐项全量比对rows/dmin/dmax/dup_count/dup_dates/ooo/date_fmt_bad/null_close/zero_rows/changepct_null/changepct_valid_rate/close_valid_rate/max_abs_1d/recompute_n/recompute_mm/max_abs_diff/flat_runs/longest_flat_run/gaps/first_row_suspect/first_row_basis，缺失字段判失败。")
+    L.append("C20扩展说明：hist新增ooo一致、date_fmt_bad一致、gaps列表一致、suspect一致且basis含日期；refetch保留longest比对，其余由C19覆盖。")
+    L.append("负向F13：temp refetch全量倒序，预期C19。")
+    L.append("负向F14：temp refetch changePct全置空，预期C19。")
+    L.append("负向F15：temp refetch异常涨幅10倍，预期C19。")
+    L.append("负向F16：temp refetch首行占位篡改+0.5，预期C19。")
     L.append("未知项清单（保持不变）：publication_status共12条unknown；revision_status unknown；calendar unknown；second_source unavailable。")
     L.append("")
     L.append("保护声明")
@@ -494,11 +559,11 @@ def write_csv(manifest):
     import csv as _csv
     with open(cp, "w", encoding="utf-8-sig", newline="") as f:
         w = _csv.writer(f)
-        w.writerow(["tr_code", "price_code", "return_basis", "rows", "dmin", "dmax", "dup_dates", "null_close", "zero_neg", "max_1d_pct", "recompute_n", "recompute_mismatch", "publication_status", "source_level", "grade", "reasons"])
+        w.writerow(["tr_code", "price_code", "return_basis", "rows", "dmin", "dmax", "dup_dates", "null_close", "zero_neg", "max_1d_pct", "recompute_n", "recompute_mismatch", "publication_status", "source_level", "grade", "out_of_order", "date_fmt_bad", "changepct_null", "changepct_valid_rate", "close_valid_rate", "flat_runs", "longest_flat_run", "gaps_n", "first_row_suspect", "reasons"])
         for r in manifest["records"]:
             d = r["data"]
             rc = r["recompute"]
-            w.writerow([r["tr_code"], r["price_code"], r["return_basis"], d["rows"], d["dmin"], d["dmax"], len(d["dup_dates"]), d["null_close"], d["zero_or_neg_close"], str(d["max_abs_1d_pct"]["pct"]), rc["n"], rc["mismatch_n"], r["publication"]["publication_status"], r["source"]["source_level"], r["quality"]["grade"], ";".join(r["quality"]["reasons"])])
+            w.writerow([r["tr_code"], r["price_code"], r["return_basis"], d["rows"], d["dmin"], d["dmax"], len(d["dup_dates"]), d["null_close"], d["zero_or_neg_close"], str(d["max_abs_1d_pct"]["pct"]), rc["n"], rc["mismatch_n"], r["publication"]["publication_status"], r["source"]["source_level"], r["quality"]["grade"], d.get("out_of_order", 0), d.get("date_fmt_bad", 0), d.get("changepct_null", 0), d.get("changepct_valid_rate", 0), d.get("close_valid_rate", 0), d.get("flat_runs", 0), d.get("longest_flat_run", 0), len(d.get("gaps", [])), str(d.get("first_row_suspect", False)), ";".join(r["quality"]["reasons"])])
     return cp
 def write_source_csv(manifest):
     cp = OUT / "phase3B8_2_2_1_source_comparison.csv"

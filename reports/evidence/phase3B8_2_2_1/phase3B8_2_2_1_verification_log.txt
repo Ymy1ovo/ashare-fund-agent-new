@@ -1,5 +1,5 @@
 phase3B8_2_2_1 verification log
-input_head=74e5bac1b5d49f4641d4ef0ac71cbb013165ad26
+input_head=9a2a67347843c41350fe1f9c353dd076f92db4a7
 db_sha_readonly=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
 gates_readonly=ready_for_backtest=False ready_for_formal_ranking=False benchmark_fully_reproducible=False
 
@@ -71,7 +71,7 @@ PASS-N=20 FAIL-N=0
 [F3] changed=H00905 rows+1 orig-rows-checked
 [F4] inject=inject dup date row file
 [F4] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
-[F4] orig_n=5321 new_n=5322 dup=20050128
+[F4] src_idx=0 src_cp=0.0 dst_idx=20 orig_n=5321 new_n=5322 dup=20050128 reason=cp-nonempty-abs-lt5-order-kept
 [F5] inject=inject negative close file
 [F5] expected=C08 actual=C08 rc=1 extra_n=0 verdict=OK
 [F5] orig_close=820.82 new_close=-5.0 idx=100
@@ -82,8 +82,8 @@ PASS-N=20 FAIL-N=0
 [F7] expected=C14,C17 actual=C14,C17 rc=1 extra_n=0 verdict=OK
 [F7] forged=second source available orig=False
 [F8] inject=clear H20184 defect flag
-[F8] expected=C07 actual=C07 rc=1 extra_n=0 verdict=OK
-[F8] cleared=H20184 has_data_defect False orig=True; file zero fixed idx=2057 orig_close=0.0
+[F8] expected=C07,C08 actual=C07,C08 rc=1 extra_n=0 verdict=OK
+[F8] cleared=H20184 has_data_defect False orig=True; file zero fixed idx=2057 orig_close=0.0 prev_close=1547.19 manifest grade/reasons/zero kept
 [F9] inject=tamper refetch close
 [F9] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
 [F9] tampered=H00300 refetch close orig=7144.6 synced-sha
@@ -91,12 +91,24 @@ PASS-N=20 FAIL-N=0
 [F10] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
 [F10] nulled=H00905 changePct orig_n=3468 synced-sha
 [F11] inject=flatten refetch 10 rows
-[F11] expected=C20 actual=C20 rc=1 extra_n=0 verdict=OK
+[F11] expected=C19,C20 actual=C19,C20 rc=1 extra_n=0 verdict=OK
 [F11] flattened=H00922 10-rows same close=11832.44 synced-sha
 [F12] inject=grading source L1
 [F12] expected=C07 actual=C07 rc=1 extra_n=0 verdict=OK
 [F12] changed=H00300 grading source_level L3->L1 orig=L3
-NEG-PASS=12 NEG-FAIL=0
+[F13] inject=temp refetch full reverse
+[F13] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
+[F13] reversed=H00300 full data reversed first=20040101 last=20261209 sha_before=8845b42d92d067bc734791ab62f30ce23d574905a48c3f6509822f35d3e45340 sha_after=0108d5f374c4b077b75242febca372e3fa39e070dfedfe897569cfaf5a2bde04 short=8845b42d92d0->0108d5f374c4 synced-sha;file=H00300_raw.json sha_before=8845b42d92d067bc734791ab62f30ce23d574905a48c3f6509822f35d3e45340 sha_after=0108d5f374c4b077b75242febca372e3fa39e070dfedfe897569cfaf5a2bde04
+[F14] inject=temp refetch changePct all null
+[F14] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
+[F14] nulled=H00905 all changePct None cp_null=5330 rows=5330 sha_before=c1f1e4229f3c8c43a02f8de492aca02aa93e9b44d228e6a89974db21a48aad84 sha_after=ac9ebb44bf2f1eecd8b07af1346419d85ea929c4d5024fafc48258496b612cf9 short=c1f1e4229f3c->ac9ebb44bf2f synced-sha;file=H00905_raw.json sha_before=c1f1e4229f3c8c43a02f8de492aca02aa93e9b44d228e6a89974db21a48aad84 sha_after=ac9ebb44bf2f1eecd8b07af1346419d85ea929c4d5024fafc48258496b612cf9
+[F15] inject=temp refetch close x10
+[F15] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
+[F15] blowup=H00906 idx=1864 orig_close=2599.24 new_close=25992.399999999998 md_before=0.015432 md_after=898.699349 sha_before=4bd8cdd4ed5e7c7f10368083f1306991cb357ecb16b88a1bf31cca5e3f17e0aa sha_after=7127eecdfc3cb7d766ebe2b7d240d81ae3e655ded9551f526eac04460a8b0caa short=4bd8cdd4ed5e->7127eecdfc3c synced-sha;file=H00906_raw.json sha_before=4bd8cdd4ed5e7c7f10368083f1306991cb357ecb16b88a1bf31cca5e3f17e0aa sha_after=7127eecdfc3cb7d766ebe2b7d240d81ae3e655ded9551f526eac04460a8b0caa
+[F16] inject=temp refetch first-row suspect flip
+[F16] expected=C19 actual=C19 rc=1 extra_n=0 verdict=OK
+[F16] suspect_flip=H00922 first_close 1000.0->1000.5 True->False sha_before=485fb9f046f0ca35ade872cbedaff0a32592b55001218012b8231d4b37c66475 sha_after=4bb94602e3e9225182e95f175ecdcca432a478baef6d165d314b00e7b5726e4c short=485fb9f046f0->4bb94602e3e9 synced-sha;file=H00922_raw.json sha_before=485fb9f046f0ca35ade872cbedaff0a32592b55001218012b8231d4b37c66475 sha_after=4bb94602e3e9225182e95f175ecdcca432a478baef6d165d314b00e7b5726e4c
+NEG-PASS=16 NEG-FAIL=0
 BASELINE-RERUN PASS-N=20 FAIL-N=0
 recover=baseline-rerun done tmp-cleaned
 FINAL: PASS
