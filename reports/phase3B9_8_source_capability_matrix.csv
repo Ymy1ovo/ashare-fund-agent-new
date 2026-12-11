@@ -1,0 +1,10 @@
+﻿source,nav,nav_date,published_at,source_updated_at,hist_first_observed,grade,basis
+akshare.fund_open_fund_info_em（单位净值走势）,是,是,否,否,否,L4_third_party_structured,data_source_tests实测列：净值日期/单位净值/日增长率（4178行样本）；无时间戳列
+akshare.fund_open_fund_info_em（累计净值走势）,是,是,否,否,否,L4_third_party_structured,phase3B3可行性报告实测列：净值日期/累计净值；无时间戳列
+fund_nav_daily.ingested_at（本库）,-,-,否,批量导入时间（3个批次日）,否,L4_third_party_structured,全表仅2026-11-19/23/24三个批次值；同一批次覆盖数万条，不能作为逐条首次观察时间
+嘉实官网fundNav页（jsfund.cn/main/fund/000005/fundNav.shtml）,是,是,否,否,否,L1_potential_unverified,本轮+3B-9.7.1两轮验证：页活着（HTTP200）、有起止日期查询；页内无公布/发布时间字段；数据经Thinkive funcNo=741012签名接口，未签名探测空结果，未逆向签名
+华夏官网基金页（chinaamc.com/fund/000001/index.shtml）,是,是,否,否,否,L1_potential_unverified,本轮验证：页活着（HTTP200，GBK），有历史净值tab；全文零“公布/发布时间/更新时间”
+天弘/易方达/富国/招商/博时官网,未验证,未验证,未验证,未验证,否,UNKNOWN,仅验证首页可达（HTTP200）；净值查询路径未逐站追踪，不做肯定或否定断言
+定期报告/巨潮公告,部分（季末）,是,否,否,否,L1_partial,定期报告只含季末净值，无逐日；公告发布日不等于净值首次公开时间
+tr_evidence_files/cal_source（本库）,否,-,否,否,否,不适用,34+7个文件全部是宽基指数与交易日历，无场外基金净值原始响应
+原始HTTP响应归档,无,-,-,-,-,缺失,reports/evidence与data/*.json无任何净值接口原始响应留存

@@ -1,0 +1,62 @@
+Phase3B9.8 验证日志（近期净值实际公布时间与时点可用性抽样审计）
+生成时间: 2026-12-11（验证脚本 /d/ymy/Temp/v98.py，退出码 0）
+基线 HEAD: e5430d4792d4400f1f1ee277f7ead4bc88323c3
+
+=== 逐项结果 ===
+PASS V1_sha e2046938664385181b4a...
+PASS V2_size
+PASS V3_integrity
+PASS V4_acc83
+PASS V5_dr0
+PASS V6_sample50 rows=50
+PASS V7_strata {'普通指数基金': 8, 'ETF联接基金': 10, '主动权益基金': 7, '债券基金': 10, '混合基金': 8, '货币基金': 7}
+PASS V8_lof3
+PASS V9_no_dup_fund
+PASS V10_ac_rule
+PASS V11_obs1000 rows=1000
+PASS V12_all_navdateonly
+PASS V13_no_pubtime
+PASS V14_no_candidate
+PASS V15_obs_funds50
+PASS V16_money140
+PASS V17_cap9 rows=9
+PASS V18_no_pub_cap
+PASS V19_rep_answers8
+PASS V20_rep_no_t1
+PASS V21_gate_ready_for_backtest
+PASS V21_gate_ready_for_formal_ranking
+PASS V21_gate_benchmark_fully_reproducible
+NEGATIVES:
+PASS N1_fake_published_detected
+PASS N2_filled_pubtime_detected
+PASS N3_dup_fund_detected
+PASS N4_baseline_intact
+checks 27/27
+
+=== 分类统计（与 CSV 一致）===
+VERIFIED_PUBLISHED_AT = 0
+VERIFIED_FIRST_OBSERVED = 0
+SOURCE_UPDATED_ONLY = 0
+ANNOUNCEMENT_DATE_ONLY = 0
+NAV_DATE_ONLY = 1000
+UNKNOWN = 0（1000 条至少有 nav_date）
+样本基金 50 只（计本体不计份额；A/C 取记录多者；LOF 3 只单独标识；012346 因跨境日历 excluded 并说明）
+
+=== 官方渠道调查记录（只读）===
+- AKShare 单位/累计净值接口 schema 实测：仅日期+净值（+日增长率），无发布时间列
+- 嘉实 fundNav 页：HTTP 200，有起止日期查询；Thinkive funcNo=741012 签名接口；未签名探测空结果；页内零发布时间字段
+- 华夏 000001 页：HTTP 200（GBK）；有历史净值tab；零"公布/发布时间/更新时间"
+- 天弘/易方达/富国/招商/博时：首页可达；净值查询路径未逐站追踪，标记未验证
+- 定期报告/巨潮：仅季末净值；公告发布日不等于净值首次公开时间
+- 原始 HTTP 响应归档：无；tr_evidence_files/cal_source 均为指数与日历
+
+=== 数据库只读状态 ===
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b（64 位，未变）
+大小: 401461248 字节（未变）；integrity_check: ok
+acc_nav 缺失(net_value): 83（未变）；daily_return 非空: 0（未变）
+未执行任何 INSERT/UPDATE/DELETE；未新增表/字段。
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
