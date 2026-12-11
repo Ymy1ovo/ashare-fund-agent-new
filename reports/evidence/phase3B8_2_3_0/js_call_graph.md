@@ -23,10 +23,10 @@ background wording note: "GET /perf/indexCsiDsPe" is the wrapper path argument; 
 | encapsulation d | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 152277 | 1 | module 3191 d export |
 | encapsulation K | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 428813 | 1 | indices K wrapper |
 | http wrapper | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 388778 | 1 | module 8298 axios baseURL /csindex-home |
-| business call | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | Vue method def |
-| alias source | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | a comma-expr last item 3191 |
-| param source | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | preloadLineData first/last dates strip slash |
-| response parse | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | fields tradeDate+peg no close |
+| business call | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e24efb5ca432e99 | 24668 | 1 | Vue method def getHistoryIndex(indexCode,startDate,endDate) |
+| alias source | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e24efb5ca432e99 | 21967 | 1 | a=(n("d81d"),...,n("3191")) comma-expr last item 3191 |
+| param source | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e24efb5ca432e99 | 26540 | 1 | preloadLineData first/last dates strip slash, Object(a["d"]) call at 24718 |
+| response parse | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e24efb5ca432e99 | 24973 | 1 | e.data.map(e.peg) min/max + [date,e.peg] chart; fields tradeDate+peg, no close/changePct |
 
 
 ## 1. config object location: RESOLVED
