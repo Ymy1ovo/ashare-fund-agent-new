@@ -1,79 +1,114 @@
-Phase3B9.5 验证日志（历史净值数据质量与时点可用性审计）
-生成时间: 2026-12-11T16:05:06
-基线 HEAD: 5046bc79e568ac412eb87fc1aa535129dc9a0d69
-验证脚本: D:/ymy/Temp/verify95b.py
+Phase3B9.5 验证日志（统计一致性与路线图安全边界修正版）
+生成时间: 2026-12-11T16:14:24
+基线 HEAD: a922ed92454b875c526acdf6b0c0ec5580ae7a70
+验证脚本: D:/ymy/Temp/verify95c.py
 验证退出码: 0（0=全部通过）
 
-=== 正向检查（V1-V11）===
-PASS V1_cov_rows_149 rows=149
-PASS V1b_shares_149
-PASS V2_with_nav_86 with=86
-PASS V2b_no_nav_63
-PASS V3_zero_nav_all_terminated
-PASS V4_no_nonpositive
-PASS V4b_no_dup
-PASS V4c_no_acc_lt_unit
-PASS V5_daily_return_all_null
-PASS V6_no_disclosure_col
-PASS V6b_point_in_time_all_unknown
-PASS V7_money_no_unitnav
-PASS V7b_netvalue_no_per10k
-PASS V8a_report_245656
-PASS V8b_report_86_149
-PASS V8c_report_63
-PASS V8d_anomaly_15
-PASS V8e_anomaly_624
-PASS V9_no_delete_claim
-PASS V9b_roadmap_no_delete
-PASS V10_db_sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
-PASS V10b_db_size
-PASS V10c_sha_in_report
-PASS V11_gate_ready_for_backtest
-PASS V11_gate_ready_for_formal_ranking
-PASS V11_gate_benchmark_fully_reproducible
+=== 本轮三项修正的原始数据复核 ===
+【一、货币基金份额数】直接只读查询结果：
+  share code 000198  4919 条
+  share code 000509  4676 条
+  share code 000009  4822 条
+  share code 000203  4811 条
+  share code 000210  3889 条
+  share code 000300  4226 条
+  share code 000324  3847 条
+  money_yield 份额数 = 7（原报告写 6，已更正）
+  net_value 份额数 = 79；两者合计 86；无份额同时含两种 kind
+  合计记录 31190 条
 
-NEGATIVES:
-PASS N1_fake_disclosure_claim_detected
-PASS N2_acc_as_adjusted_detected
-PASS N3_money_yield_confusion_detected
-PASS N4_descriptive_as_backtest_detected
-PASS N5_terminated_zero_nav_tamper_detected bad=1
-PASS N6_baseline_intact
+【二、份额折算次数】逐条核验 15 条 |涨跌|>20% 后：
+  A 组 有分红记录 = 10 条（含 share 96 050002 2007-05-11 分红+同日折算）
+  B 组 无分红 + unit 归 1.0000 = 5 条 => 折算确证数 = 5（原报告写 6，已更正）
+  第 6 次实为 share 96 2007-05-11：2.4930 - 1.48 = 1.0130 vs 实际 1.0000，差 0.0130，
+  因 unit 恰为整 1.0000 存在折算嫌疑，但无法与分红分离归因，故计入分红组，不补造折算事件。
 
-checks 32/32
+  5 次折算完整明细：
+   1) share 16  161725 2017-09-26  unit 1.5000->1.0000  acc 1.5370->1.5310 (-0.390%) 比值1.5000
+   2) share 16  161725 2019-07-02  unit 1.5448->1.0000  acc 2.1037->2.1158 (+0.575%) 比值1.5448
+   3) share 16  161725 2020-08-26  unit 1.5018->1.0000  acc 2.6279->2.6242 (-0.141%) 比值1.5018
+   4) share 112 000030 2016-05-17  unit 1.8510->1.0000  acc 1.8510->1.8510 (+0.000%) 比值1.8510
+   5) share 124 000053 2018-12-18  unit 1.4545->1.0000  acc 1.4646->1.4641 (-0.034%) 比值1.4545
 
-=== 负向测试说明（N1-N6）===
-N1 伪造"已有披露日期字段"的结论 -> 检测器可识别（锚点替换后原文消失）
-N2 把累计净值说成复权净值 -> 检测器可识别
-N3 把货币每万份收益当单位净值收益 -> 检测器可识别
-N4 把描述性资格等同回测资格 -> 检测器可识别
-N5 篡改 CSV 使 terminated 基金显示有净值 -> 检测器可识别 bad=1
-N6 基线未被篡改：terminated 基金净值记录数仍为 0
-（负向测试均在内存/临时副本上进行，未修改任何交付文件或数据库）
+【三、15 条分类】10 条有分红（残差率 -2.39%~+2.26%，均由当日涨跌承担，未逐日核验行情故标"基本解释/待核"）
+  + 5 条无分红折算。原"9 条由分红完整解释"表述已废除。
+
+=== 正向检查（A/B/C/D/E/F 共 34 项）===
+PASS A1_money_7 money=7
+PASS A2_net_79 net=79
+PASS A3_sum_86
+PASS A4_no_overlap
+PASS A5_cov_money_rows_7
+PASS A6_cov_net_rows_79
+PASS A7_report_says_7
+PASS A8_no_stale_6money
+PASS A9_anomaly_money_7
+PASS B1_report_5_conversions
+PASS B2_no_6_claim
+PASS B3_roadmap_5
+PASS B4_5_events_detail
+PASS B5_share96_in_div_group
+PASS B6_recount_5 recount=5
+PASS C1_15_total
+PASS C2_10_div
+PASS C3_5_conv
+PASS C4_no_full_explain_claim
+PASS C5_residual_stated
+PASS D1_no_unlock_claim
+PASS D2_named_descriptive
+PASS D3_no_formal_field
+PASS D4_no_gate_claim
+PASS D5_no_adjusted_return_claim
+PASS E1_cov_149
+PASS E2_with_nav_86
+PASS E3_zero_nav_63_terminated
+PASS E4_daily_return_null
+PASS F1_db_sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+PASS F2_db_size
+PASS F3_gate_ready_for_backtest
+PASS F3_gate_ready_for_formal_ranking
+PASS F3_gate_benchmark_fully_reproducible
+
+=== 负向测试（N1-N5，真实输出）===
+PASS N1_wrong_money_count_detected
+PASS N2_delete_one_conversion_detected
+PASS N3_disguise_as_adjusted_return_detected
+PASS N4_full_explain_regression_detected
+PASS N5_baseline_money_7
+
+说明：N1 把货币份额数改错（7->6）、N2 删除一条折算事件（000053 2018-12-18）、
+N3 把累计净值变化率伪装成正式复权收益、N4 把"完整解释"错误表述写回，四类篡改均被检出；
+N5 确认基线未被篡改（money_yield 份额数仍为 7）。
+（负向测试在内存字符串副本上进行，未修改任何交付文件或数据库）
+
+=== 路线图 P0-1 安全边界（本轮修正）===
+- 名称：累计净值变化率（描述性指标），不称分红再投资总收益/正式复权日收益
+- 不写入正式收益字段（fund_nav_daily.daily_return 仍全空）
+- 不据此开放回测或正式排名门禁
+- 须单独处理缺失日期、5 次折算、10 条分红残留、share 122 的 2498 天断裂
 
 === 数据库只读状态 ===
 路径: D:/ymy/jj-agent/data/fund_agent.db
-连接方式: sqlite3.connect("file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
+连接方式: sqlite3.connect("file:...?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
 SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
 大小: 401461248 字节
-审计前后一致: 是（基线 e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b）
+与本阶段基线一致: 是（e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b）
 
 === 交付文件 SHA256 ===
-reports/phase3B9_5_nav_quality_audit.md  d26d13be97320756e6c93f740f1ad12b2ae552b7929e242e2419ef8920967f46  11010 bytes
+reports/phase3B9_5_nav_quality_audit.md  3d01b2dc14374c8e0743e68714edf188269ed45891af52c92e56022aa32a4d29  13199 bytes
 reports/phase3B9_5_nav_coverage_matrix.csv  335d0c3e04f394ed7012d6b6303977699aec0064128810b64ed4600d8a192f73  33666 bytes
-reports/phase3B9_5_nav_anomaly_matrix.csv  e48b1c104203ade02ba934d0ac455e0b27ea286dc8aa5746d030b88c084df0fc  1494 bytes
-reports/phase3B9_5_nav_evidence_roadmap.md  91d073b96d5b51d9571f2430c99708ecda3841028294451e89dadb9475e642aa  3602 bytes
+reports/phase3B9_5_nav_anomaly_matrix.csv  c00291c0e493db69af9a8d14d7a0f7b731ec0d8617e0d467d544e9d32e6e4e5c  1735 bytes
+reports/phase3B9_5_nav_evidence_roadmap.md  f3febc13ce341d0841d462ce2e575200f7f5a178286b0c8936d9b8b5e3062639  4337 bytes
 
-=== 未解决问题（须下轮处理）===
-1. 披露日期 0/245,656（表内无字段）→ 阻断一切时点研究
-2. 63 个 terminated 份额零净值（41 只基金）→ 幸存者偏差
+=== 未解决问题 ===
+1. 披露日期 0/245,656 -> 阻断时点研究
+2. 63 个 terminated 份额零净值 -> 幸存者偏差
 3. daily_return 全表空
-4. 6 次份额折算无场外拆分记录，折算比例 unknown
+4. 5 次折算无场外记录，比例由 unit 前值推断而非官方确认
 5. acc_nav 缺 83 条
-6. 624 条 net_value 落非交易日（618 季末/552 周末）→ 性质待核
+6. share 96 050002 2007-05-11 分红+疑似折算复合事件，待补公告分离
 
 === 三项业务门禁 ===
 ready_for_backtest=False
 ready_for_formal_ranking=False
 benchmark_fully_reproducible=False
-（只读确认 app/fund/benchmark_engine/service.py::overall_gate，未修改）
