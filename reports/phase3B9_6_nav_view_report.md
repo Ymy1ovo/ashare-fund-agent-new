@@ -1,5 +1,8 @@
 # 阶段3B-9.6 场外基金描述性净值分析视图 — 技术实现与口径报告
 
+> 修订：3B-9.6.1 修复「区间累计净值变化绕过内部质量检查」与「历史断裂区间边界判定不完整」两个缺陷。
+> 修订基线 HEAD：`679fd874e590d790354a2576447605e14e4a302a`
+
 - 基线 HEAD：`4d84c70b73c73d80af00c339a5c25e9b03349146`
 - 数据库：`data/fund_agent.db`（只读 `mode=ro`）
 - DB SHA256：`e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`；大小 401461248 字节；`PRAGMA integrity_check` = `ok`
@@ -48,6 +51,88 @@ $$	ext{cumulative\_nav\_change\_rate} = \frac{acc\_{nav}_{current}}{acc\_{nav}_{
 | 6 | 任一端 `acc_nav` ≤ 0 | `blocked_nonpositive_acc_nav` |
 
 通过全部校验才输出 `ok` 与变化率。每条输出保留：`previous_nav_date`、`current_nav_date`、`previous_acc_nav`、`current_acc_nav`、`observation_days`、`cumulative_nav_change_rate`、`calculation_status`、`exclusion_reason`、`data_quality_flags`。
+
+## 3A. 3B-9.6.1 缺陷修复（区间计算安全边界）
+
+### 3A.1 原问题 1：区间累计净值变化绕过内部数据质量检查
+
+**现象**：`cumulative_change_between()` 只校验了区间两端 `acc_nav`、区间内是否含已登记事件、以及与断裂的关系，**没有检查区间内部的相邻观察记录**。
+
+**为什么能绕过**：旧实现拿到 `bydate[start]` 与 `bydate[end]` 后直接算比值，中间有多少条 `acc_nav=NULL`、有多少个 >15 天缺口、是否跨折算，全都不影响结果。于是会出现：
+
+- 首尾都有有效净值，但中间有 `acc_nav=NULL` → 仍返回一个"看起来正常"的变化率
+- 首尾都有有效净值，但中间隔了 58 天 → 仍返回 ok
+- 这正是「用端点有效性冒充整段可算」的典型缺陷
+
+**修复**：把区间内部所有相邻观察对**统一交给 `_classify_pair()`** 判定，与逐对序列使用同一套规则：
+
+```python
+idx = [i for i, r in enumerate(rows) if start <= r["nav_date"] <= end]
+for i in range(idx[0], idx[-1]):
+    o = _classify_pair(code, rows[i], rows[i + 1], events, breaks)
+    if not o.is_valid:
+        inner_block = o
+        break
+if inner_block is not None:
+    return RangeChange(..., inner_block.calculation_status,
+                       f"区间内部 {inner_block.previous_nav_date}~"
+                       f"{inner_block.current_nav_date} 阻断：{inner_block.exclusion_reason}",
+                       inner_block.data_quality_flags)
+```
+
+阻断时**保留具体状态与原因**（含出问题的那一对日期），不返回笼统错误。
+
+### 3A.2 原问题 2：历史断裂区间边界判断不完整
+
+**现象**：旧实现对断裂只覆盖两种情形：
+
+```python
+if pd >= a and cd <= b and pd < b:   # 完全在断裂内部
+if pd < b and cd > b:                # 只覆盖「跨终点」
+```
+
+**漏掉的**：起点在断裂**之前**、终点落在断裂**内部**（`pd < a` 且 `a < cd < b`）——这条既不在「完全内部」也不满足「`cd > b`」，于是被放行。区间计算里的 `start < b <= end` 同样漏这一情形。
+
+**修复**：抽出统一的交集判定函数，逐对与区间共用：
+
+```python
+def _overlaps_break(pd: str, cd: str, a: str, b: str) -> bool:
+    """观察区间 [pd, cd] 是否与历史断裂区间 [a, b] 发生交集。"""
+    return pd < b and cd > a
+```
+
+该式覆盖全部四象限：
+
+| 情形 | 判定 | 结果 |
+|---|---|---|
+| 起点在断裂前、终点在断裂内 | `pd < b` 且 `cd > a` | **阻断** |
+| 完全位于断裂内 | 同上 | **阻断** |
+| 起点在断裂内、终点在断裂后 | 同上 | **阻断** |
+| 恰为断裂两端那一对 (a, b) | 同上 | **阻断** |
+| 完全位于断裂之前（`cd <= a`） | `cd > a` 不成立 | 不阻断 |
+| 完全位于断裂之后（`pd >= b`） | `pd < b` 不成立 | 不阻断 |
+
+### 3A.3 修复后的统一判定顺序
+
+`cumulative_change_between()` 现按以下顺序短路：
+
+1. 代码存在性 / 净值类型（货币基金 `not_applicable`）
+2. 起止顺序合法
+3. 端点**精确命中**真实记录（否则 `endpoint_not_observed`）
+4. **整段与历史断裂相交**（`_overlaps_break`）
+5. **区间内逐对复用 `_classify_pair`**：断裂 / 确证折算 / 分红异常 / 超阈值间隔 / acc_nav 空 / acc_nav≤0
+6. 端点自身校验（单端点区间兜底）
+7. 全部通过 → 返回 `ok` 与 `cumulative_nav_change`
+
+第 4 步与第 5 步中的断裂判定使用**同一个** `_overlaps_break`，保证逐对与区间口径一致。
+
+### 3A.4 边界：未改动的部分
+
+- 未改字段名（仍为 `cumulative_nav_change_rate`），未新增字段
+- 未写 `fund_nav_daily.daily_return`（仍全空）
+- 未插值、未前向填充、未删原始记录
+- 货币基金仍走独立口径
+- 5 次确证折算清单未变，`050002 / 2007-05-11` 仍只属复合事件
 
 ## 4. 事件登记（硬编码清单，来自 3B-9.5 封板结论）
 
@@ -136,7 +221,7 @@ $$	ext{cumulative\_nav\_change\_rate} = \frac{acc\_{nav}_{current}}{acc\_{nav}_{
 - **不进入**累计净值变化率计算（`build_change_rate_series` 返回空列表，`cumulative_change_between` 返回 `not_applicable`）
 - 不与普通基金混算、不混排名
 
-## 8. 测试覆盖（33 项）
+## 8. 测试覆盖（45 项：3B-9.6 的 33 项 + 3B-9.6.1 的 12 项）
 
 | # | 测试点 | 类型 |
 |---|---|---|
@@ -162,6 +247,25 @@ $$	ext{cumulative\_nav\_change\_rate} = \frac{acc\_{nav}_{current}}{acc\_{nav}_{
 | N4 | 折算日前后不得被静默计算 | 负向 |
 | N5 | 货币基金不得产出变化率/波动 | 负向 |
 
+### 8.1 3B-9.6.1 新增的 12 项区间边界测试
+
+| # | 测试点 | 类型 |
+|---|---|---|
+| 17 | 区间两端正常、中间一条 `acc_nav=NULL` → 整段阻断 | 区间/内部质量 |
+| 18 | 区间两端正常、中间间隔 >15 天 → 整段阻断 | 区间/内部质量 |
+| 19 | 区间跨越确证折算（端点在事件之外）→ 整段阻断 | 区间/事件 |
+| 20 | 区间跨越分红异常观察点 → 整段阻断 | 区间/事件 |
+| 21 | 000037 断裂：起点之前 → 断裂内部结束 → 阻断 | 断裂四象限 |
+| 22 | 000037 断裂：完全位于断裂内部 → 阻断 | 断裂四象限 |
+| 23 | 000037 断裂：断裂内部开始 → 断裂终点之后结束 → 阻断 | 断裂四象限 |
+| 24 | 000037 断裂：完全位于断裂之后 → **正常计算** | 断裂四象限 |
+| 25 | 000037 断裂：完全位于断裂之前 → **不被误阻断** | 断裂四象限 |
+| 26 | 无任何阻断时正确算出 `cumulative_nav_change`（整段+子区间） | 正向 |
+| 27 | 逐对判定与区间判定使用**一致**的断裂规则 | 一致性 |
+| 28 | 端点未命中真实记录 → 拒绝，不向前后找值 | 端点严格性 |
+
+全部断言**实际返回的 `calculation_status`、原因文本与数值是否为空**，并检查 `data_quality_flags`，不检查函数存在性或仅字符串存在。
+
 测试全部断言**实际计算结果与阻断行为**，不检查函数存在性或字符串存在性（除 N3 名称护栏本身即校验名称常量）。
 
 ## 9. 数据库只读一致性
@@ -169,6 +273,8 @@ $$	ext{cumulative\_nav\_change\_rate} = \frac{acc\_{nav}_{current}}{acc\_{nav}_{
 - 实施前/后 SHA256：`e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`（一致）
 - 大小：401461248 字节（一致）
 - `PRAGMA integrity_check`：`ok`
+- `daily_return` 非空行数：**0**（修复后复核）
+- 新增表/字段：**无**
 - 连接方式：`file:...?mode=ro` + `PRAGMA temp_store=MEMORY`
 - 新增表/字段：**无**；`fund_nav_daily.daily_return` 仍为全空
 

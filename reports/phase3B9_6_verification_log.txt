@@ -1,65 +1,76 @@
-阶段3B-9.6 测试验证日志（描述性净值分析视图）
-生成时间: 2026-12-11T17:00:49
-基线 HEAD: 4d84c70b73c73d80af00c339a5c25e9b03349146
+阶段3B-9.6.1 修复验证日志（描述性净值分析区间安全边界）
+生成时间: 2026-12-11T17:29:38
+修复基线 HEAD: 679fd874e590d790354a2576447605e14e4a302a
 
-=== 一、专项测试（tests/test_3b9_6_nav_view.py）===
+=== 一、两个缺陷与修复 ===
+缺陷1：cumulative_change_between 只校验端点，未检查区间内部相邻观察记录。
+  为什么绕过：旧实现取 bydate[start]/bydate[end] 直接算比值，中间 acc_nav 空、
+  >15天缺口、跨折算/分红异常均不影响结果 → 端点有效即"看起来可算"。
+  修复：区间内全部相邻对统一复用 _classify_pair()，任一对不通过即整段阻断，
+  并保留 inner_block.calculation_status / exclusion_reason / data_quality_flags。
+
+缺陷2：历史断裂判定漏"起点在断裂之前、终点落在断裂内部"这一情形。
+  为什么绕过：旧判定仅有 "完全在内部(pd>=a and cd<=b)" 与 "跨越终点(cd>b)"，
+  pd<a 且 a<cd<b 两者都不满足 → 被放行；区间侧 start<b<=end 同样漏。
+  修复：抽出 _overlaps_break(pd,cd,a,b) = (pd < b and cd > a)，逐对与区间共用。
+
+=== 二、专项测试（tests/test_3b9_6_nav_view.py）===
 退出码: 0
-.................................                                        [100%]
-33 passed in 5.70s
+.............................................                            [100%]
+45 passed in 4.87s
 
-=== 二、全量回归测试 ===
-命令: python -m pytest -q（项目根目录）
-结果: 4542 passed, 1 warning，用时 1383.96s（23:03）
-说明: 含本阶段新增 33 项；无失败、无错误、无跳过。既存 4509 项全部通过，确认对既有研究引擎/API 零破坏。
-warning 内容: fastapi.testclient 的 StarletteDeprecationWarning（第三方库提示，与本阶段无关）
+=== 三、新增 12 项边界测试结果 ===
+17 区间中段 acc_nav=NULL       -> PASS (blocked_null_acc_nav, 值None, reason含2024-01-03)
+18 区间中段间隔>15天            -> PASS (blocked_gap_over_threshold, 值None)
+19 区间跨确证折算               -> PASS (blocked_confirmed_conversion, 值None)
+20 区间跨分红异常点             -> PASS (blocked_dividend_anomaly, 值None)
+21 000037 断前起->断内止        -> PASS (blocked_historical_break)
+22 000037 完全位于断裂内部      -> PASS (blocked_historical_break)
+23 000037 断内起->断后止        -> PASS (blocked_historical_break)
+24 000037 完全位于断裂之后      -> PASS (ok, 数值正确)
+25 000037 完全位于断裂之前      -> PASS (ok, 不被误阻断)
+26 无阻断区间正确算出数值       -> PASS (整段+子区间均验算)
+27 逐对与区间断裂规则一致       -> PASS
+28 端点未命中必须拒绝           -> PASS (endpoint_not_observed)
 
-=== 三、专项测试 33 项清单 ===
-正向 16 项：
-  01 正常相邻观察日计算            -> PASS
-  02 不同份额不能串联              -> PASS
-  03 acc_nav 为空时阻断            -> PASS
-  04 acc_nav 非正时阻断            -> PASS
-  05 折算日前后不能直接计算（参数化 5 例，真实库）  -> PASS×5
-  06 分红异常日期正确标记（参数化 9 例，真实库）    -> PASS×9
-  07 050002 复合事件单独标记       -> PASS
-  08 2498 天断裂正确识别           -> PASS
-  09 缺失日期不插值/端点拒绝       -> PASS
-  10 不跨越不可比较区间            -> PASS
-  11 货币基金不进入普通净值计算    -> PASS
-  12 daily_return 仍然为空         -> PASS
-  13 不写入正式数据库              -> PASS
-  14 不生成正式复权收益字段        -> PASS
-  15 描述性波动率和回撤口径正确    -> PASS
-  16 异常区间被排除后结果可追溯    -> PASS
-负向 5 项：
-  N1 acc_nav 全空不得输出假收益        -> PASS
-  N2 跨大缺口不得输出变化率            -> PASS
-  N3 名称护栏（禁用名不得成为字段名）  -> PASS
-  N4 折算日前后不得被静默计算          -> PASS
-  N5 货币基金不得产出变化率/波动       -> PASS
+=== 四、真实库补充验证 ===
+000037 2013-06-20~2020-04-22 -> blocked_historical_break（与断裂区间完全相交）
+000037 2020-04-22~2020-04-24 -> ok（断裂之后正常）
+161005 2026-11-17~2026-11-18 -> ok, cumulative_nav_change=-0.00151923
+000051 全区间 2009-07-10~2026-11-18 -> ok（该份额实测最大间隔仅11天、无阻断对，
+  故可算；这不是绕过检查，而是该序列本身无内部质量问题）
 
-=== 四、真实样本验证（正式库，非模拟数据）===
-161725 记录2794 观察对2793 有效2790 阻断3(全部确证折算) 段4 波动0.1925 回撤36.01%%
-161005 记录5124 观察对5123 有效5121 阻断2(分红异常)     段3 波动0.1185 回撤33.60%%
-050002 记录5644 观察对5643 有效5641 阻断2(缺口+复合事件) 段2 波动0.1082 回撤33.50%%
-000037 记录1601 观察对1600 有效1599 阻断1(2498天断裂)  段1 波动0.0088 回撤2.53%%
-000198 货币基金4919条，每万份收益均值0.6935，最新七日年化0.79%%，不进入净值口径
+=== 五、全量回归 ===
+命令: python -m pytest -q
+结果: 4554 passed, 1 warning，用时 1435.38s（23:55）
+对比修复前 4542 → 新增 12 项，0 失败 0 错误 0 跳过
+既存 4509 项 + 3B-9.6 原 33 项全部通过，确认零回归
+warning: fastapi.testclient 的 StarletteDeprecationWarning（第三方库提示，与本阶段无关）
 
-=== 五、数据库只读一致性 ===
+=== 六、数据库只读一致性（修复前后对照）===
 路径: D:/ymy/jj-agent/data/fund_agent.db
 连接: sqlite3.connect("file:...?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
 SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
 大小: 401461248 字节
 integrity_check: ok
-与阶段基线一致: 是（e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b / 401461248）
-新增表/字段: 无；fund_nav_daily.daily_return 仍全表为空
+daily_return 非空行数: 0
+与基线一致: 是（e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b / 401461248）
+新增表/字段: 无
 
-=== 六、交付文件 SHA256 ===
-app/fund/research/nav_view.py  416d9b53a167adcd4015024ff3a86b0f1780c367a6b288581ecaa18096db28bc  24707 bytes
-tests/test_3b9_6_nav_view.py  ca9f3495626b66b9e559cb54f67e8c1cac8f306337af740a2d3c6e2bbbe94184  14792 bytes
-reports/phase3B9_6_nav_view_report.md  8780ddd7dae2d302a2dda83ab8823a038544120a3f03ddcb0b5a07cc2a8a056e  10547 bytes
+=== 七、业务边界未改动确认 ===
+变化率字段名仍为 cumulative_nav_change_rate，未改名、未新增字段
+未写入 fund_nav_daily.daily_return（仍全空，见上）
+未插值/前向填充/删除原始净值
+货币基金仍独立口径（build_change_rate_series("000198") 返回空列表）
+5 次确证折算清单未变；050002/2007-05-11 仍只属复合事件
+未改既有研究引擎、API、回测与正式排名行为
 
-=== 七、三项业务门禁 ===
+=== 八、交付文件 SHA256 ===
+app/fund/research/nav_view.py  ca02309662fe4e5339d54527ac332e0be32c9d24c27f6116fbb24415da510e52  25820 bytes
+tests/test_3b9_6_nav_view.py  6d4b2b2e412c6b85deaf4bf767d2206f72183eac0c9aa8b8f29fb637fb2a5c76  22891 bytes
+reports/phase3B9_6_nav_view_report.md  edfd1ecfe9d5533db498d572debd1d4bcabf4d38743fa646c28d242bc437b1d7  16108 bytes
+
+=== 九、三项业务门禁 ===
 ready_for_backtest=False
 ready_for_formal_ranking=False
 benchmark_fully_reproducible=False

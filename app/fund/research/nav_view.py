@@ -240,6 +240,22 @@ def _break_ranges(code: str) -> list[tuple[str, str]]:
     return [(a, b) for c, a, b in HISTORICAL_BREAKS if c == code]
 
 
+def _overlaps_break(pd: str, cd: str, a: str, b: str) -> bool:
+    """观察区间 [pd, cd] 是否与历史断裂区间 [a, b] 发生交集。
+
+    采用半开语义：断裂起止当天都可能存在真实记录，因此仅当区间真正
+    深入断裂内部或跨越始末时才阻断。等价判定 `pd < b and cd > a`，可覆盖：
+
+    - 起点在断裂之前、终点落在断裂内部  -> 阻断
+    - 完全位于断裂内部                  -> 阻断
+    - 起点在断裂内部、终点在断裂之后    -> 阻断
+    - 恰为断裂两端那一对 (a, b)         -> 阻断
+    - 完全位于断裂之前（cd <= a）       -> 不阻断
+    - 完全位于断裂之后（pd >= b）       -> 不阻断
+    """
+    return pd < b and cd > a
+
+
 # ---------------------------------------------------------------- 数据读取
 def _load_rows(conn, code: str) -> tuple[int | None, str, list[dict], str]:
     row = conn.execute(
@@ -270,17 +286,12 @@ def _classify_pair(code: str, prev: dict, cur: dict,
     # 真实事件日期落在 (pd, cd] 区间内即视为跨事件
     crossed = [d for d in events if pd < d <= cd]
 
-    # 1) 断裂优先（最严重）
+    # 1) 断裂优先（最严重）——统一交集判定，逐对与区间计算共用同一规则
     for a, b in breaks:
-        if pd >= a and cd <= b and pd < b:
+        if _overlaps_break(pd, cd, a, b):
             return NavObservation(pd, cd, pa, ca, days, None,
                                   STATUS_BLOCKED_BREAK,
-                                  f"位于历史断裂区间 {a}~{b} 内，禁止跨接",
-                                  ("historical_break",))
-        if pd < b and cd > b:
-            return NavObservation(pd, cd, pa, ca, days, None,
-                                  STATUS_BLOCKED_BREAK,
-                                  f"跨越历史断裂终点 {b}，禁止跨接",
+                                  f"与历史断裂区间 {a}~{b} 相交，禁止跨接",
                                   ("historical_break",))
 
     # 2) 确证折算
@@ -369,25 +380,37 @@ def cumulative_change_between(db_path: Path | None = None, *,
     pa, ca = bydate[start]["acc_nav"], bydate[end]["acc_nav"]
     days = (_d(end) - _d(start)).days
 
+    # ---- 区间内部逐对复用 _classify_pair，任一对不通过即整段阻断 ----
+    # 这是本次修复的核心：端点都有效不代表区间可算，中间的空值/非正/缺口/
+    # 折算/分红异常/断裂同样必须阻断，且需保留具体状态与原因。
     events = _event_lookup(code)
     breaks = _break_ranges(code)
-    crossed = [d for d in events if start < d <= end]
+
+    # 1) 整段是否与历史断裂相交（与逐对判定共用同一函数）
     for a, b in breaks:
-        if start < b <= end or (start >= a and end <= b):
+        if _overlaps_break(start, end, a, b):
             return RangeChange(code, start, end, pa, ca, days, None,
                                STATUS_BLOCKED_BREAK,
-                               f"区间跨越历史断裂 {a}~{b}",
+                               f"区间 {start}~{end} 与历史断裂 {a}~{b} 相交",
                                ("historical_break",))
-    for d in crossed:
-        et = events[d][0]
-        if et == "confirmed_conversion":
-            return RangeChange(code, start, end, pa, ca, days, None,
-                               STATUS_BLOCKED_CONVERSION,
-                               f"区间跨越确证折算日 {d}", ("confirmed_conversion",))
-        if et in ("dividend_anomaly", "dividend_conversion_suspected"):
-            return RangeChange(code, start, end, pa, ca, days, None,
-                               STATUS_BLOCKED_DIVIDEND_ANOMALY,
-                               f"区间跨越分红相关异常点 {d}", (et,))
+
+    # 2) 区间内所有相邻观察对逐条判定
+    idx = [i for i, r in enumerate(rows) if start <= r["nav_date"] <= end]
+    inner_block: NavObservation | None = None
+    for i in range(idx[0], idx[-1]):
+        o = _classify_pair(code, rows[i], rows[i + 1], events, breaks)
+        if not o.is_valid:
+            inner_block = o
+            break
+    if inner_block is not None:
+        return RangeChange(code, start, end, pa, ca, days, None,
+                           inner_block.calculation_status,
+                           f"区间内部 {inner_block.previous_nav_date}~"
+                           f"{inner_block.current_nav_date} 阻断："
+                           f"{inner_block.exclusion_reason}",
+                           inner_block.data_quality_flags)
+
+    # 3) 端点自身校验（区间仅一个端点时也需覆盖）
     if pa is None or ca is None:
         return RangeChange(code, start, end, pa, ca, days, None,
                            STATUS_BLOCKED_NULL_ACC, "端点 acc_nav 为空",

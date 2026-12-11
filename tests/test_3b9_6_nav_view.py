@@ -328,3 +328,163 @@ def test_neg_05_money_never_in_net_value_path():
     risk = nv.descriptive_risk(db_path=PROD_DB, code="000198")
     assert risk.calculation_status == "insufficient_data"
     assert risk.annualized_volatility_estimate is None
+
+
+# ==================================================================
+# 阶段 3B-9.6.1 区间计算安全边界专项测试
+# ==================================================================
+def _mkdb_code(path: Path, code: str, rows, *, name="边界测试") -> Path:
+    """构造指定 code 的临时库（沿用 v0.2 的 3 列净值表结构）。"""
+    return _mkdb(path, rows, code=code, name=name)
+
+
+def test_17_range_blocks_on_inner_null_acc(tmp_path):
+    """区间两端正常，但中间一条 acc_nav=NULL -> 整段必须阻断。"""
+    rows = [_n("2024-01-02", 1.00),
+            {"d": "2024-01-03", "a": None, "u": 1.05},
+            _n("2024-01-04", 1.10)]
+    db = _mkdb(tmp_path / "r1.db", rows)
+    r = nv.cumulative_change_between(db_path=db, code="999999",
+                                     start="2024-01-02", end="2024-01-04")
+    assert r.calculation_status == nv.STATUS_BLOCKED_NULL_ACC
+    assert r.cumulative_nav_change is None
+    assert "2024-01-03" in r.reason
+    assert "null_acc_nav" in r.data_quality_flags
+
+
+def test_18_range_blocks_on_inner_gap(tmp_path):
+    """区间两端正常，但中间间隔 >15 天 -> 整段必须阻断。"""
+    rows = [_n("2024-01-02", 1.00),
+            _n("2024-01-03", 1.05),
+            _n("2024-03-01", 1.10)]      # 01-03 -> 03-01 间隔 58 天
+    db = _mkdb(tmp_path / "r2.db", rows)
+    r = nv.cumulative_change_between(db_path=db, code="999999",
+                                     start="2024-01-02", end="2024-03-01")
+    assert r.calculation_status == nv.STATUS_BLOCKED_GAP
+    assert r.cumulative_nav_change is None
+    assert "gap_over_threshold" in r.data_quality_flags
+
+
+def test_19_range_blocks_on_inner_conversion(tmp_path):
+    """区间跨越确证折算事件 -> 整段必须阻断（含端点都在事件之外的情形）。"""
+    # 161725 的 2017-09-26 为确证折算；构造前后端点在事件之外
+    db = _mkdb_code(tmp_path / "r3.db", "161725",
+                    [_n("2017-09-25", 1.50), _n("2017-09-26", 1.00),
+                     _n("2017-09-27", 1.01)])
+    r = nv.cumulative_change_between(db_path=db, code="161725",
+                                     start="2017-09-25", end="2017-09-27")
+    assert r.calculation_status == nv.STATUS_BLOCKED_CONVERSION
+    assert r.cumulative_nav_change is None
+    assert "confirmed_conversion" in r.data_quality_flags
+
+
+def test_20_range_blocks_on_inner_dividend_anomaly(tmp_path):
+    """区间跨越分红异常观察点 -> 整段必须阻断。"""
+    db = _mkdb_code(tmp_path / "r4.db", "161005",
+                    [_n("2007-01-04", 1.55), _n("2007-01-05", 1.03),
+                     _n("2007-01-08", 1.05)])
+    r = nv.cumulative_change_between(db_path=db, code="161005",
+                                     start="2007-01-04", end="2007-01-08")
+    assert r.calculation_status == nv.STATUS_BLOCKED_DIVIDEND_ANOMALY
+    assert r.cumulative_nav_change is None
+    assert "dividend_anomaly" in r.data_quality_flags
+
+
+def test_21_break_before_to_inside(tmp_path):
+    """000037：从断裂起点之前开始、在断裂区间内部结束 -> 必须阻断。"""
+    db = _mkdb_code(tmp_path / "r5.db", "000037",
+                    [_n("2013-01-04", 1.00), _n("2013-06-20", 1.01),
+                     _n("2015-01-05", 1.02)])
+    r = nv.cumulative_change_between(db_path=db, code="000037",
+                                     start="2013-01-04", end="2015-01-05")
+    assert r.calculation_status == nv.STATUS_BLOCKED_BREAK
+    assert r.cumulative_nav_change is None
+    assert "2013-06-20" in r.reason and "2020-04-22" in r.reason
+
+
+def test_22_break_entirely_inside(tmp_path):
+    """000037：区间完全位于历史断裂区间内部 -> 必须阻断。"""
+    db = _mkdb_code(tmp_path / "r6.db", "000037",
+                    [_n("2015-01-05", 1.00), _n("2017-06-01", 1.02),
+                     _n("2019-12-31", 1.05)])
+    r = nv.cumulative_change_between(db_path=db, code="000037",
+                                     start="2015-01-05", end="2019-12-31")
+    assert r.calculation_status == nv.STATUS_BLOCKED_BREAK
+    assert r.cumulative_nav_change is None
+
+
+def test_23_break_inside_to_after(tmp_path):
+    """000037：从断裂内部开始、在断裂终点之后结束 -> 必须阻断。"""
+    db = _mkdb_code(tmp_path / "r7.db", "000037",
+                    [_n("2019-12-31", 1.00), _n("2020-04-22", 1.01),
+                     _n("2021-01-04", 1.03)])
+    r = nv.cumulative_change_between(db_path=db, code="000037",
+                                     start="2019-12-31", end="2021-01-04")
+    assert r.calculation_status == nv.STATUS_BLOCKED_BREAK
+    assert r.cumulative_nav_change is None
+
+
+def test_24_break_after_range_allowed(tmp_path):
+    """000037：区间完全位于断裂之后 -> 应允许正常计算。"""
+    db = _mkdb_code(tmp_path / "r8.db", "000037",
+                    [_n("2020-04-22", 1.00), _n("2021-01-04", 1.05),
+                     _n("2021-01-05", 1.06), _n("2021-01-06", 1.10)])
+    r = nv.cumulative_change_between(db_path=db, code="000037",
+                                     start="2021-01-04", end="2021-01-06")
+    assert r.calculation_status == nv.STATUS_OK, r.reason
+    assert r.start_acc_nav == 1.05 and r.end_acc_nav == 1.10
+    assert abs(r.cumulative_nav_change - (1.10 / 1.05 - 1.0)) < 1e-12
+
+
+def test_25_break_before_range_allowed(tmp_path):
+    """000037：区间完全位于断裂之前 -> 不应被误阻断。"""
+    db = _mkdb_code(tmp_path / "r9.db", "000037",
+                    [_n("2013-01-04", 1.00), _n("2013-01-07", 1.05),
+                     _n("2013-01-08", 1.10)])
+    r = nv.cumulative_change_between(db_path=db, code="000037",
+                                     start="2013-01-04", end="2013-01-08")
+    assert r.calculation_status == nv.STATUS_OK, r.reason
+    assert abs(r.cumulative_nav_change - (1.10 / 1.00 - 1.0)) < 1e-12
+
+
+def test_26_clean_range_computes_value(tmp_path):
+    """区间无任何阻断问题时，必须正确算出 cumulative_nav_change。"""
+    rows = [_n("2024-01-02", 1.00), _n("2024-01-03", 1.02),
+            _n("2024-01-04", 1.05), _n("2024-01-05", 1.11)]
+    db = _mkdb(tmp_path / "r10.db", rows)
+    r = nv.cumulative_change_between(db_path=db, code="999999",
+                                     start="2024-01-02", end="2024-01-05")
+    assert r.calculation_status == nv.STATUS_OK
+    assert r.observation_days == 3
+    assert abs(r.cumulative_nav_change - 0.11) < 1e-12
+    # 中间子区间同样可算
+    r2 = nv.cumulative_change_between(db_path=db, code="999999",
+                                      start="2024-01-03", end="2024-01-04")
+    assert r2.calculation_status == nv.STATUS_OK
+    assert abs(r2.cumulative_nav_change - (1.05 / 1.02 - 1.0)) < 1e-12
+
+
+def test_27_break_rule_consistency_pair_vs_range(tmp_path):
+    """逐对判定与区间判定必须使用一致的断裂规则。"""
+    db = _mkdb_code(tmp_path / "r11.db", "000037",
+                    [_n("2013-01-04", 1.00), _n("2013-06-20", 1.01),
+                     _n("2015-01-05", 1.02)])
+    # 逐对：2013-06-20 -> 2015-01-05 落在断裂内部，必须阻断
+    pair = [o for o in nv.build_change_rate_series(db_path=db, code="000037")
+            if o.current_nav_date == "2015-01-05"]
+    assert pair and pair[0].calculation_status == nv.STATUS_BLOCKED_BREAK
+    # 区间：跨越同一断裂，必须阻断
+    rng = nv.cumulative_change_between(db_path=db, code="000037",
+                                       start="2013-01-04", end="2015-01-05")
+    assert rng.calculation_status == nv.STATUS_BLOCKED_BREAK
+
+
+def test_28_range_endpoint_must_hit_exactly(tmp_path):
+    """区间端点未命中真实记录时必须拒绝，不向前后找值。"""
+    rows = [_n("2024-01-02", 1.00), _n("2024-01-04", 1.05)]
+    db = _mkdb(tmp_path / "r12.db", rows)
+    r = nv.cumulative_change_between(db_path=db, code="999999",
+                                     start="2024-01-03", end="2024-01-04")
+    assert r.calculation_status == "endpoint_not_observed"
+    assert r.cumulative_nav_change is None
+    assert "2024-01-03" in r.reason
