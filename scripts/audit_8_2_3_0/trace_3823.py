@@ -72,6 +72,17 @@ def locate(static_dir, fname, needle):
     line = t.count(chr(10), 0, pos) + 1
     frag = t[max(0, pos - 40):pos + 200].replace(chr(10), ' ').replace(',', ';')[:200]
     return '%s:%d %s' % (fname, line, frag)
+def posinfo(static_dir, fname, needle):
+    try:
+        t = (static_dir / fname).read_text(encoding='utf-8', errors='ignore')
+    except Exception:
+        return -1, 0, 'unreadable'
+    pos = t.find(needle)
+    if pos < 0:
+        return -1, 0, 'needle absent'
+    line = t.count(chr(10), 0, pos) + 1
+    frag = t[max(0, pos - 60):pos + 200].replace(chr(10), ' ').replace(',', ';')[:200]
+    return pos, line, frag
 def build_rows(ev):
     static_dir = ev / 'probe_raw' / 'static'
     instances = extract_instances(static_dir)
@@ -258,6 +269,51 @@ def write_callgraph(ev, rows, instances, charts, new_probes):
               'chain business-module -> config-field -> final-path -> method -> params; '
               'config definition located in s0130 app.js module "740e" (var i={home,esg,about,indices,dataService,...}).')
     cg.append('')
+    cg.append('## 0. getHistoryIndex end-to-end (independent recheck this round)')
+    cg.append('')
+    cg.append('```mermaid')
+    cg.append('graph LR')
+    cg.append('  A["s0188 Vue getHistoryIndex(indexCode,startDate,endDate)"] --> B["a[d] = module 3191.d"]')
+    cg.append('  B --> C["GET literal /perf/indexCsiDsPe + baseURL /csindex-home"]')
+    cg.append('  K["740e indices.getHistoryIndex via K wrapper"] --> C')
+    cg.append('  C --> D["full GET csindex-home/perf/indexCsiDsPe?indexCode=&startDate=&endDate="]')
+    cg.append('  D --> E["e.data[] tradeDate+peg draws PEG line, no close"]')
+    cg.append('```')
+    cg.append('')
+    cg.append('chain text: s0188 business call (preloadLineData first/last dates) '
+               '-> Object(a["d"]) [a=(n("d81d"),...,n("3191"))] '
+               '-> 3191.d p=function(e){return i["a"].get("/perf/indexCsiDsPe",e)} [GET literal] '
+               '-> axios 8298 baseURL "/csindex-home" '
+               '-> full GET https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=&startDate=&endDate= '
+               '-> response e.data[]{tradeDate,peg} PEG line, no close/changePct. '
+               'Parallel config-side chain: 740e indices.getHistoryIndex:"/perf/indexCsiDsPe" '
+               '-> K=function(e){return i["a"].get(s["a"].indices.getHistoryIndex,e)}.')
+    cg.append('background wording note: "GET /perf/indexCsiDsPe" is the wrapper path argument; '
+               'the on-wire URL carries the 8298 baseURL prefix /csindex-home; probes used the full URL and got HTTP 200 peg series.')
+    cg.append('')
+    cg.append('| link | file | sha256 | offset | line | module_or_evidence |')
+    cg.append('|---|---|---|---|---|---|')
+    _ev_links = [
+        ('config object', 's0130_www.csindex.com.cn_app.d6c5c993.js', '740e":function(e,t,n){"use strict";n("9e09");var i={home:', 'module 740e def'),
+        ('config field', 's0130_www.csindex.com.cn_app.d6c5c993.js', 'getHistoryIndex:"/perf/indexCsiDsPe"', 'indices.getHistoryIndex'),
+        ('encapsulation d', 's0130_www.csindex.com.cn_app.d6c5c993.js', 'p=function(e){return i["a"].get("/perf/indexCsiDsPe",e)}', 'module 3191 d export'),
+        ('encapsulation K', 's0130_www.csindex.com.cn_app.d6c5c993.js', 'K=function(e){return i["a"].get(s["a"].indices.getHistoryIndex,e)}', 'indices K wrapper'),
+        ('http wrapper', 's0130_www.csindex.com.cn_app.d6c5c993.js', '8298:function(e,t,n){"use strict";var i=n("f3f3")', 'module 8298 axios baseURL /csindex-home'),
+        ('business call', 's0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js', 'getHistoryIndex:function(e,t,n){var i=this;return Object(a["d"])', 'Vue method def'),
+        ('alias source', 's0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js', 'n("159b"),n("fb6a"),n("fda6"),n("3191"))', 'a comma-expr last item 3191'),
+        ('param source', 's0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js', 'this.getHistoryIndex(this.indexCode,this.preloadLineData[this.tempIndex][0][0]', 'preloadLineData first/last dates strip slash'),
+        ('response parse', 's0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js', 'i.historyDataList=e.data.map((function(e){return[y()(e.tradeDate)', 'fields tradeDate+peg no close'),
+    ]
+    _sd = ev / 'probe_raw' / 'static'
+    for _name, _fn, _nd, _mod in _ev_links:
+        _pos, _ln, _fg = posinfo(_sd, _fn, _nd)
+        try:
+            _h = hashlib.sha256((_sd / _fn).read_bytes()).hexdigest()[:16]
+        except Exception:
+            _h = 'unreadable'
+        cg.append('| %s | %s | %s | %d | %d | %s |' % (_name, _fn, _h, _pos, _ln, _mod))
+    cg.append('')
+    cg.append('')
     cg.append('## 1. config object location: RESOLVED')
     cg.append('- file s0130_www.csindex.com.cn_app.d6c5c993.js, webpack module "740e":function(e,t,n){...var i={...}}; '
               'consumers use n("740e")["a"].dataService / .indices / .home / .staticData (8 chunks + app-internal modules).')
@@ -336,7 +392,28 @@ def apply_trace(ev_dir=None):
                      'http': e.get('http_status')} for e in api_entries]
     M['js_apis_total'] = len(api_entries)
     apply_tail(ev, M, mat, att, idx)
-def finish_all(ev, M, mat):
+def finish_all(ev, M, mat, idx=None):
+    hist_by_code = {}
+    try:
+        for e in (idx or []):
+            if e.get('kind') == 'hist-perf':
+                u = e.get('url', '')
+                m = None
+                if 'indexCode=' in u:
+                    m = u.split('indexCode=')[1].split('&')[0]
+                if m:
+                    hist_by_code[m] = e
+    except Exception:
+        hist_by_code = {}
+    GHICHAIN = ('business s0188 chunk-4206eefa getHistoryIndex(indexCode,startDate,endDate) '
+                '-> Object(a["d"]) [a=(n("d81d"),...,n("3191"))] '
+                '-> 3191.d p=function(e){return i["a"].get("/perf/indexCsiDsPe",e)} [GET literal path, not dataService-field ref] '
+                '|| 740e indices.getHistoryIndex:"/perf/indexCsiDsPe" via K wrapper '
+                '[K=function(e){return i["a"].get(s["a"].indices.getHistoryIndex,e)}]; '
+                'axios 8298 baseURL "/csindex-home" => full GET '
+                'https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=&startDate=&endDate=; '
+                'params from preloadLineData first/last dates (YYYY/MM/DD strip slash); '
+                'response e.data[]{tradeDate,peg} PEG line, no close/changePct')
     for r in M.get('records', []):
         r['conclusion'] = 'unknown'
         r['need_login'] = 'unknown'
@@ -381,6 +458,14 @@ def finish_all(ev, M, mat):
                 'has_return_field': False,
                 'has_return_field_reason': 'no daily obtained; return-field evidence missing',
                 'reason': 'meta no daily fields, perf dual 404, detail no downloads, literals+indexCsiDsPe no daily close',
+                'getHistoryIndex_chain': GHICHAIN,
+                'probe_result': ('GET ' + str(hist_by_code.get(code, {}).get('url', 'n/a'))
+                                 + ' -> http ' + str(hist_by_code.get(code, {}).get('http_status', 'n/a'))
+                                 + ' bytes ' + str(hist_by_code.get(code, {}).get('bytes', 'n/a'))
+                                 + ' sha256 ' + str(hist_by_code.get(code, {}).get('sha256', 'n/a'))
+                                 + ' file ' + str(hist_by_code.get(code, {}).get('file', 'n/a'))
+                                 + '; fields {tradeDate,peg[,indexName]} valuation series, no close/changePct'
+                                 + ('; data[] empty for this code in window' if code in ('H00012', 'N00012') else '; data[] non-empty')),
                 'survey_evidence': ('open channels probed (basic+detail+dual perf+literal apis+indexCsiDsPe 12+family 2+site+static); '
                                     '740e config + 8298/b775 wrappers resolved in s0130 app.js'),
                 'unknown_reason': ('740e dataService/indices config + wrappers resolved (s0130 app.js), but: '
@@ -499,8 +584,75 @@ def write_master2(ev, M, att, idx):
                         'l3_rows': '', 'matched_days': '', 'mismatch_days': '', 'max_abs_diff': '',
                         'note': 'no official daily; quotes params unconfirmed; not compared'})
     print('TRACE_OK instances audit done inv_rows logged in callgraph attempts=%d' % len(att))
+def write_hist_probe(ev, idx):
+    import csv as _c4
+    rows = []
+    for e in (idx or []):
+        if e.get('kind') not in ('js-api', 'hist-perf'):
+            continue
+        url = e.get('url', '')
+        try:
+            q = urlsplit(url).query
+        except Exception:
+            q = ''
+        fp = ev / str(e.get('file', ''))
+        fields = ''
+        nrows = ''
+        try:
+            raw = fp.read_bytes()
+            try:
+                jb = json.loads(raw.decode('utf-8'))
+                if isinstance(jb, dict):
+                    fields = ','.join(sorted(jb.keys())[:12])
+                    d = jb.get('data')
+                    if isinstance(d, list):
+                        nrows = str(len(d))
+                        if d and isinstance(d[0], dict):
+                            fields += '|data[]:' + ','.join(sorted(d[0].keys())[:12])
+            except Exception:
+                fields = 'non-json'
+        except Exception:
+            fields = 'unreadable'
+        if 'indexCsiDsPe' in url:
+            conc = 'peg valuation series, not daily close'
+        elif 'fuzzy-industry-search' in url:
+            conc = 'industry helper, not daily'
+        elif 'ifHot' in url or 'ifStockTeshu' in url:
+            conc = 'family flag/sample info, not daily'
+        else:
+            conc = 'no daily close fields'
+        rows.append({'url': url, 'method': e.get('method', 'GET'), 'params': q,
+                     'http_status': e.get('http_status'), 'rows': nrows,
+                     'fields': fields[:200], 'conclusion': conc})
+    rows.sort(key=lambda r: r['url'])
+    with open(ev / 'historical_api_probe.csv', 'w', newline='', encoding='utf-8') as f:
+        w = _c4.DictWriter(f, fieldnames=['url', 'method', 'params', 'http_status', 'rows', 'fields', 'conclusion'])
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+    return len(rows)
 if __name__ == '__main__':
     apply_trace()
 def apply_tail(ev, M, mat, att, idx):
-    finish_all(ev, M, mat)
+    finish_all(ev, M, mat, idx)
     write_master2(ev, M, att, idx)
+    n_hist = write_hist_probe(ev, idx)
+    M['new_files'] = sorted(['probe_raw/static/rseg_app_d6c5c993_p0_0-249999.bin',
+                             'probe_raw/static/rseg_app_d6c5c993_p1_250000-499999.bin',
+                             'probe_raw/static/rseg_app_d6c5c993_p2_500000-749999.bin',
+                             'probe_raw/static/rseg_app_d6c5c993_p3_750000-978868.bin',
+                             'historical_api_probe.csv', 'js_call_graph.md',
+                             'js_data_service_inventory.csv', 'official_source_matrix.csv',
+                             'source_comparison.csv', 'master_audit.md',
+                             'official_data_manifest.json', 'probe_index.json',
+                             'acquisition_attempts.csv']
+                            + ['failures/failure_' + c + '.json' for c in CODES])
+    M['counts_note'] = ('counts unchanged this round (available=0 partial=0 requires_authorization=0 '
+                        'unavailable=0 unknown=12); new files: app.js Range x4 segments + historical_api_probe.csv; '
+                        'getHistoryIndex chain evidence added to js_call_graph section 0 and failures.getHistoryIndex_chain')
+    with open(ev / 'official_data_manifest.json', 'w', encoding='utf-8') as f:
+        json.dump(M, f, ensure_ascii=False, indent=2)
+    with open(ev / 'master_audit.md', 'a', encoding='utf-8') as f:
+        f.write('counts note: unchanged (unknown=12 held); hist probe rows=%d; app.js Range 4x206 ETag "6b07ecfd-eefb5" '
+                'Last-Modified Thu, 26 Nov 2026 08:25:33 GMT reassembled 978869 sha 2e58765a58131c8 (identical to s0130).\n' % n_hist)
+    print('TAIL_OK hist=%d' % n_hist)

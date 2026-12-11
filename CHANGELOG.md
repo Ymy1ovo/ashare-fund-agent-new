@@ -18589,3 +18589,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 12指数结论由unavailable×12改为unknown×12（证据不足≠不存在；动态数据服务未全部查明）；need_login等字段unknown化并附理由；caliber引用官方全称原文。
 - 验证器新增C21–C25（配置字段覆盖、调用可追溯、历史调用探测记录、API来源登记、结论字段一致）；负向N17/N18/N19（删除调用映射、伪造历史证据、篡改临时副本SHA可检出）。
 - 内容25/25，负向22/22，恢复后基线通过；DB只读一致，三门禁false。
+
+## 2026-12-11 — 阶段3B-8.2.3.0三轮补强：app.js Range复核与getHistoryIndex调用链证据固化
+
+**只改 scripts/audit_8_2_3_0/ 与 reports/evidence/phase3B8_2_3_0/。不改 app/、tests/、data/、正式数据库与门禁；不改3B-8.2.0/3B-8.2.1/3B-8.2.2.x/3B6_2_3_1_0封板与原始文件。完成后未提交。**
+
+- 任务一（归档补全）：app.js用Range四段重新取得（0-249999/250000-499999/500000-749999/750000-978868，4个206，ETag "6b07ecfd-eefb5"、Last-Modified Thu, 26 Nov 2026 08:25:33 GMT），拼装978869字节、SHA256与归档s0130一致；单次整包GET偶发空包一次，已由Range拼装纠正并如实记录；分段日志记入probe_index（kind static-resource/js-config）与acquisition_attempts。
+- 任务二（调用链复核，与背景一致无差异）：s0188 Vue getHistoryIndex(indexCode,startDate,endDate)经Object(a["d"])调用（a为逗号表达式末项3191）→3191.d为GET字面量路径/perf/indexCsiDsPe（非dataService字段引用）→axios 8298 baseURL /csindex-home→完整GET /csindex-home/perf/indexCsiDsPe；配置侧740e indices.getHistoryIndex经K封装同义；参数取preloadLineData首末日期；响应e.data[]取peg与tradeDate绘PEG折线，不含收盘点位。证据定位写入js_call_graph第0节（Mermaid+逐环文件/SHA/偏移/模块ID）。
+- 任务三（定向探测）：H00300与H00012各一次GET /perf/indexCsiDsPe?startDate=20240101&endDate=20240110，均200；字段只有tradeDate/peg类（无close/changePct），H00012本窗口data[]为空；原始响应已归档并核验SHA。
+- 任务四（结论复核）：12指数unknown×12（未取得官方日度收盘数据，缺证据即unknown，不判unavailable）；失败文件追加getHistoryIndex_chain与逐码probe_result追踪证据。
+- 任务五（交付物）：新增historical_api_probe.csv；manifest新增new_files与counts_note；三处counts一致（unknown=12，未变化，原因见master counts note）。
+- 任务六（验证器）：C21–C25与N17/N18/N19保持；内容25/25、负向22/22、extra_n=0；全流程FINAL:PASS。
+- DB只读SHA一致，三门禁False；封板目录零改动。

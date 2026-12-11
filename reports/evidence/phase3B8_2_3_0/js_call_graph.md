@@ -2,6 +2,33 @@
 
 method: read-only archived JS; extract dataService refs, aliases, get/post wrappers, literal paths; chain business-module -> config-field -> final-path -> method -> params; config definition located in s0130 app.js module "740e" (var i={home,esg,about,indices,dataService,...}).
 
+## 0. getHistoryIndex end-to-end (independent recheck this round)
+
+```mermaid
+graph LR
+  A["s0188 Vue getHistoryIndex(indexCode,startDate,endDate)"] --> B["a[d] = module 3191.d"]
+  B --> C["GET literal /perf/indexCsiDsPe + baseURL /csindex-home"]
+  K["740e indices.getHistoryIndex via K wrapper"] --> C
+  C --> D["full GET csindex-home/perf/indexCsiDsPe?indexCode=&startDate=&endDate="]
+  D --> E["e.data[] tradeDate+peg draws PEG line, no close"]
+```
+
+chain text: s0188 business call (preloadLineData first/last dates) -> Object(a["d"]) [a=(n("d81d"),...,n("3191"))] -> 3191.d p=function(e){return i["a"].get("/perf/indexCsiDsPe",e)} [GET literal] -> axios 8298 baseURL "/csindex-home" -> full GET https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=&startDate=&endDate= -> response e.data[]{tradeDate,peg} PEG line, no close/changePct. Parallel config-side chain: 740e indices.getHistoryIndex:"/perf/indexCsiDsPe" -> K=function(e){return i["a"].get(s["a"].indices.getHistoryIndex,e)}.
+background wording note: "GET /perf/indexCsiDsPe" is the wrapper path argument; the on-wire URL carries the 8298 baseURL prefix /csindex-home; probes used the full URL and got HTTP 200 peg series.
+
+| link | file | sha256 | offset | line | module_or_evidence |
+|---|---|---|---|---|---|
+| config object | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 375543 | 1 | module 740e def |
+| config field | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 378205 | 1 | indices.getHistoryIndex |
+| encapsulation d | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 152277 | 1 | module 3191 d export |
+| encapsulation K | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 428813 | 1 | indices K wrapper |
+| http wrapper | s0130_www.csindex.com.cn_app.d6c5c993.js | 2e58765a58131c85 | 388778 | 1 | module 8298 axios baseURL /csindex-home |
+| business call | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | Vue method def |
+| alias source | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | a comma-expr last item 3191 |
+| param source | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | preloadLineData first/last dates strip slash |
+| response parse | s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | e3b0c44298fc1c14 | -1 | 0 | fields tradeDate+peg no close |
+
+
 ## 1. config object location: RESOLVED
 - file s0130_www.csindex.com.cn_app.d6c5c993.js, webpack module "740e":function(e,t,n){...var i={...}}; consumers use n("740e")["a"].dataService / .indices / .home / .staticData (8 chunks + app-internal modules).
 - wrappers resolved in same file: 8298:function (axios create baseURL "/csindex-home", response unwrap code 200, .get/.post) and b775:function (baseURL "/csindex-home", 5s timeout, POST JSON body, accept 200/800, 401 handler text present but no per-service auth proof).
@@ -47,6 +74,7 @@ method: read-only archived JS; extract dataService refs, aliases, get/post wrapp
 
 | file | bytes | service_keys | params_seen |
 |---|---|---|---|
+| s0130_www.csindex.com.cn_app.d6c5c993.js | 978869 | 13 | close,indexCode,tradeDate,value |
 | s0131_www.csindex.com.cn_chunk-009ba85a.feaf6fb6.js | 19110 | 2 | close,endDate,indexCode,startDate,tradeDate,value |
 | s0140_www.csindex.com.cn_chunk-0af17c56.756fdda6.js | 17748 | 2 | close,endDate,indexCode,startDate,tradeDate,value |
 | s0145_www.csindex.com.cn_chunk-0ed82c0a.d7a36196.js | 18599 | 2 | close,endDate,indexCode,startDate,tradeDate,value |
@@ -62,7 +90,6 @@ method: read-only archived JS; extract dataService refs, aliases, get/post wrapp
 | s0179_www.csindex.com.cn_chunk-3b1302f5.4972db90.js | 50735 | 20 | close,endDate,indexCode,peg,startDate,tradeDate,value |
 | s0186_www.csindex.com.cn_chunk-40fb988b.2c3747d3.js | 18991 | 2 | close,endDate,indexCode,startDate,tradeDate,value |
 | s0187_www.csindex.com.cn_chunk-41b09d74.aee02841.js | 23058 | 1 | close,codes,endDate,indexCode,startDate,tradeDate,value |
-| s0188_www.csindex.com.cn_chunk-4206eefa.e13fe097.js | 1959430 | 9 | close,endDate,indexCode,peg,startDate,tradeDate,value |
 | s0190_www.csindex.com.cn_chunk-485d5bc2.a8a2849f.js | 18852 | 6 | close,endDate,indexCode,startDate,tradeDate,value |
 | s0201_www.csindex.com.cn_chunk-57ef014f.666d6120.js | 20551 | 7 | close,indexCode,peg,tradeDate,value |
 | s0202_www.csindex.com.cn_chunk-58dbc324.d557727f.js | 18107 | 2 | close,endDate,indexCode,startDate,tradeDate,value |
@@ -82,5 +109,5 @@ method: read-only archived JS; extract dataService refs, aliases, get/post wrapp
 | s0269_www.csindex.com.cn_chunk-fc1d4844.cd100176.js | 33731 | 2 | close,codes,endDate,indexCode,startDate,tradeDate,value |
 
 ## 5. counts
-- dataService instances: 138 (19 referenced fields)
-- inventory rows: 155; history rows: 13; unresolved (final unknown): 3; probed: 3
+- dataService instances: 139 (19 referenced fields)
+- inventory rows: 167; history rows: 13; unresolved (final unknown): 4; probed: 3

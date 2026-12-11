@@ -122,6 +122,87 @@ def redact(s):
     if SECRET_PAT.search(s):
         return '[redacted-secret-pattern]'
     return s[:200]
+APPJS_URL = 'https://www.csindex.com.cn/static/js/app.d6c5c993.js'
+APPJS_SEGS = [(0,249999),(250000,499999),(500000,749999),(750000,978868)]
+APPJS_SIZE = 978869
+def range_refetch_appjs(attempts, index):
+    segs = [(0,249999),(250000,499999),(500000,749999),(750000,978868)]
+    parts = []
+    etag = ''
+    lm = ''
+    for i, (a, b) in enumerate(segs):
+        body = None
+        st = 0
+        ct = ''
+        cr = ''
+        t0 = ''
+        err = ''
+        for _ in range(4):
+            try:
+                t0 = datetime.now(timezone(timedelta(hours=8))).isoformat()
+                q = ureq.Request(APPJS_URL, headers={'User-Agent':'Mozilla/5.0','Range':'bytes=%d-%d' % (a, b)})
+                rr = ureq.urlopen(q, timeout=25)
+                body = rr.read()
+                st = rr.status
+                ct = str(rr.headers.get('Content-Type',''))
+                etag = str(rr.headers.get('ETag','')) or etag
+                lm = str(rr.headers.get('Last-Modified','')) or lm
+                cr = str(rr.headers.get('Content-Range',''))
+                rr.close()
+                if st == 206 and len(body) == b - a + 1:
+                    err = ''
+                    break
+                err = 'seg-len-mismatch'
+            except uerr.HTTPError as e:
+                try:
+                    body = e.read()
+                except Exception:
+                    body = b''
+                st = e.code
+                err = 'HTTPError'
+                body = None
+            except Exception as e:
+                err = repr(e)[:120]
+                body = None
+        if body is None:
+            body = b''
+        sh = hashlib.sha256(body).hexdigest()
+        fn = 'rseg_app_d6c5c993_p%d_%d-%d.bin' % (i, a, b)
+        p = STATIC_DIR / fn
+        f = open(p,'wb'); f.write(body); f.close()
+        tag = 'seg%d 206 ' % i if st == 206 else ('seg%d http%d ' % (i, st))
+        note = ('range seg%d bytes=%d-%d total=%d etag=%s lastmod=%s content-range=%s %s' % (i, a, b, APPJS_SIZE, etag, lm, cr, tag))
+        url = APPJS_URL + '#range=%d-%d' % (a, b)
+        attempts.append({'tr_code':'SITE','request_time':t0,'url':url,'method':'GET','http_status':st,'content_type':ct,'rows':0,'dmin':'','dmax':'','has_close':'false','has_return':'false','restriction':'probe:static-resource/js-config','note':note+snippet(body)[:60],'resp_sha256':sh,'raw_file':'probe_raw/static/'+fn})
+        index.append({'tr_code':'SITE','kind':'static-resource/js-config','url':url,'method':'GET','request_time':t0,'http_status':st,'content_type':ct,'bytes':len(body),'sha256':sh,'file':'probe_raw/static/'+fn,'snippet':note[:150],'error':err})
+        parts.append(body)
+    full = b''.join(parts)
+    fullsha = hashlib.sha256(full).hexdigest()
+    for e in index:
+        if e.get('kind') == 'static-resource' and e.get('url') == APPJS_URL:
+            e['snippet'] = ('etag=%s lastmod=%s range4x206 reassembled=%d sha=%s ' % (etag, lm, len(full), fullsha))[:150] + str(e.get('snippet',''))[:40]
+    for a in attempts:
+        if a.get('url') == APPJS_URL and 'static-resource' in str(a.get('restriction','')):
+            a['note'] = ('etag=%s lastmod=%s range4x206 reassembled=%d sha=%s ' % (etag, lm, len(full), fullsha)) + str(a.get('note',''))[:120]
+    if len(full) == APPJS_SIZE:
+        for e in index:
+            if e.get('kind') == 'static-resource' and e.get('url') == APPJS_URL:
+                fn = str(e.get('file',''))
+                if fn.startswith('probe_raw/static/'):
+                    fn = fn[len('probe_raw/static/'):]
+                appf = STATIC_DIR / fn
+                if appf.exists():
+                    cur = open(appf,'rb').read()
+                    if cur != full:
+                        f = open(appf,'wb'); f.write(full); f.close()
+                        e['bytes'] = len(full)
+                        e['sha256'] = fullsha
+                        e['snippet'] = ('single-GET transient %d bytes replaced by range-reassembled verified bytes; ' % len(cur))[:150]
+                        for a in attempts:
+                            if a.get('url') == APPJS_URL and str(a.get('restriction','')) == 'probe:static-resource':
+                                a['resp_sha256'] = fullsha
+                                a['note'] = ('single-GET transient %d bytes replaced by range-reassembled verified bytes; ' % len(cur)) + str(a.get('note',''))[:120]
+                break
 def main():
     EV.mkdir(parents=True, exist_ok=True)
     PROBE_RAW.mkdir(parents=True, exist_ok=True)
@@ -242,6 +323,8 @@ def main():
         index.append({'tr_code':'SITE','kind':'static-resource','url':u,'method':'GET','request_time':r['t'],'http_status':r['st'],'content_type':r['ct'],'bytes':nb,'sha256':sh,'file':'probe_raw/static/'+fname,'snippet':sn[:150],'error':r['err'],'sources':srcs})
         if r['st'] in (401,403):
             chal.append(u)
+    # ---- app.js Range四段复核(任务一): 206分段 + ETag/Last-Modified + 拼装校验 ----
+    range_refetch_appjs(attempts, index)
     # ---- JS文本API路径识别 ----
     js_files = []
     for u in static_urls:

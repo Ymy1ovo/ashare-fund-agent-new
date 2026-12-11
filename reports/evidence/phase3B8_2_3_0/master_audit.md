@@ -1,23 +1,23 @@
 # Phase3B8_2_3_0 12 candidates official daily feasibility audit (resolved-config tracing)
 
-input_head=4209834a4a17653359d40d9181d7f1af460cee95
+input_head=54b7f0d8e658208ab81e4495a8f22fe46995286c
 counts: available=0 partial=0 requires_authorization=0 unavailable=0 unknown=12; official_daily_obtained=0
 db_sha256=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b (read-only, no write)
-generated_at=2026-12-11T11:20:44.161308+08:00
+generated_at=2026-12-11T12:05:05.707955+08:00
 gates: ready_for_backtest=False ready_for_formal_ranking=False benchmark_fully_reproducible=False
-GET total=347 (basic12+perf24+detail12+site4+staticN+jsapi20; official domain only, sequential)
+GET total=390 (basic12+perf24+detail12+site4+staticN+jsapi59; official domain only, sequential)
 
 ## retrieval
 1) basic-info 12/12 GET 200 meta only, no daily close keys; files probe_raw/basic_*.json.
 2) perf dual guessed paths 24/24 404 (real quotes path is /csindex-home/perf/index-perf, found later via 740e); 404 recorded only.
 3) detail pages GET 12/12 200 JS shell, no daily; files probe_raw/detail_*.html.
 4) 16 HTML refs dedup, each GET to probe_raw/static; app.js recovered with content this round (740e/8298/b775 resolved).
-5) JS API discovery by regex + resolved config; source file:line fragment<=200 redacted; probed endpoints 20, manifest interfaces 17 (bare base + SPA shells excluded).
+5) JS API discovery by regex + resolved config; source file:line fragment<=200 redacted; probed endpoints 59, manifest interfaces 17 (bare base + SPA shells excluded).
 6) history probing (method+params confirmed only): indexCsiDsPe GET {indexCode,startDate,endDate} x12 codes; fuzzy-industry-search corrected-base bare GET x1; ifHot/ifStockTeshu family sample x2 (H00300). POST/blob/dynamic-params endpoints not probed; gated only recorded (401 text in b775 is generic handler).
 7) download links: detail 0, site 0; dataService/indexDetailExport are dynamic blob POST, not forced.
 8) service/product pages: no public daily entry; login/auth only recorded, none seen.
 9) no third-party labeled official; intro/formula != daily data.
-10) every request logged in acquisition_attempts.csv (347 rows) and probe_index.json.
+10) every request logged in acquisition_attempts.csv (390 rows) and probe_index.json.
 11) H00012 vs N00012 independent; 399997CNY02 vs H20539 independent, unmerged; price/TR/net/bond-net not mixed.
 12) dataService tracing: 8 chunks + app internals (%d instances, 19 fields) + s0147 h[K]/h[f]/h[p] + literals + indices history -> inventory CSV; chains -> call graph MD.
 
@@ -70,3 +70,4 @@ no official daily hence no day-by-day compare; source_comparison.csv 12x unknown
 
 ## seal
 three gates all False; DB read-only SHA above; sealed dirs untouched via git status; clean of credential words.
+counts note: unchanged (unknown=12 held); hist probe rows=59; app.js Range 4x206 ETag "6b07ecfd-eefb5" Last-Modified Thu, 26 Nov 2026 08:25:33 GMT reassembled 978869 sha 2e58765a58131c8 (identical to s0130).

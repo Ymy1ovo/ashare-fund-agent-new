@@ -1,0 +1,60 @@
+url,method,params,http_status,rows,fields,conclusion
+https://www.csindex.com.cn/api/mail/sendAttachments,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/csindex-home,GET,,404,,"error,message,path,status,timestamp",no daily close fields
+https://www.csindex.com.cn/csindex-home/indexInfo/fuzzy-industry-search,GET,,200,,"code,data,msg,success","industry helper, not daily"
+https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData,GET,,200,,"code,data,msg,success",no daily close fields
+https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new,GET,,200,,,no daily close fields
+https://www.csindex.com.cn/csindex-home/perf/ifHot?indexCode=H00300,GET,indexCode=H00300,200,,"code,data,msg,success","family flag/sample info, not daily"
+https://www.csindex.com.cn/csindex-home/perf/ifStockTeshu?indexCode=H00300,GET,indexCode=H00300,200,,"code,data,msg,success","family flag/sample info, not daily"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=399997CNY02&startDate=20240101&endDate=20240110,GET,indexCode=399997CNY02&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00012&startDate=20240101&endDate=20240110,GET,indexCode=H00012&startDate=20240101&endDate=20240110,200,0,"code,data,msg,success","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00016&startDate=20240101&endDate=20240110,GET,indexCode=H00016&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00300&startDate=20240101&endDate=20240110,GET,indexCode=H00300&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00905&startDate=20240101&endDate=20240110,GET,indexCode=H00905&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00906&startDate=20240101&endDate=20240110,GET,indexCode=H00906&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00922&startDate=20240101&endDate=20240110,GET,indexCode=H00922&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00942&startDate=20240101&endDate=20240110,GET,indexCode=H00942&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H20184&startDate=20240101&endDate=20240110,GET,indexCode=H20184&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H20539&startDate=20240101&endDate=20240110,GET,indexCode=H20539&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H20930&startDate=20240101&endDate=20240110,GET,indexCode=H20930&startDate=20240101&endDate=20240110,200,8,"code,data,msg,success|data[]:indexName,indexNameEn,peg,tradeDate","peg valuation series, not daily close"
+https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=N00012&startDate=20240101&endDate=20240110,GET,indexCode=N00012&startDate=20240101&endDate=20240110,200,0,"code,data,msg,success","peg valuation series, not daily close"
+https://www.csindex.com.cn/dataService/industryClassification,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/dataService/industryClassification?category=,GET,category=,200,,non-json,no daily close fields
+https://www.csindex.com.cn/exportExcel/downloadindex-perf,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/exportExcel/downloadindex-perf-teshu,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/exportExcel/industry-search-by-tree-excel/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/exportExcel/security-industry-search-excel/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/bond-top10/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/bond-ytm-dist/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/credit-level-dist-zhaixiang/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/credit-level-dist-zhuti/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/credit-level-dist/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/industry-weight-two-new-ifview/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/industry-weight-two-new/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/industry-weight/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/market-weight-add/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/market-weight/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/index/weight/top10new/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/indexInfo/fuzzy-industry-search,GET,,200,,non-json,"industry helper, not daily"
+https://www.csindex.com.cn/indexInfo/industry-search-by-tree,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/indexInfo/security-industry-search,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/bond-index-perf,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-bond-index-feature/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-derivative-index,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-esg-index-yield-item/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-guxi-index,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-index-yield-item-nianHua-teshu/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-index-yield-item-nianHua/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-index-yield-item-teshu/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/get-index-yield-item/,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/ifEsg,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/ifHot?indexCode=,GET,indexCode=,200,,non-json,"family flag/sample info, not daily"
+https://www.csindex.com.cn/perf/ifStock?indexCode=,GET,indexCode=,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/ifStockTeshu?indexCode=,GET,indexCode=,200,,non-json,"family flag/sample info, not daily"
+https://www.csindex.com.cn/perf/index-perf,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/index-perf-000010,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/index-perf-oneday,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/index-perf-tai,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/index-perf-teshu,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/index-perf-tradeDate,GET,,200,,non-json,no daily close fields
+https://www.csindex.com.cn/perf/indexCsiDsPe,GET,,200,,non-json,"peg valuation series, not daily close"
