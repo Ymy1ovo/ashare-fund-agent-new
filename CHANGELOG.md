@@ -18755,3 +18755,18 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 其余九项统计经只读查询复核未变：7 个货币份额（31,190 条）、63 个无净值份额全属 terminated、245,656 条净值、83 条 acc_nav 缺失、0 条披露日期、三项门禁 False。
 - 验证：十项统计 + 折算表结构 5 项 + 负向 4 项 + DB 2 项，**27/27 PASS**。负向覆盖"10→9""5→6""share 96 计入折算表""累计净值变化率伪装成正式复权收益"四类篡改，全部检出。
 - DB SHA `e2046938…`（401,461,248 字节）与基线一致；三门禁 false。
+
+## 2026-12-11 — 阶段3B-9.6：场外基金描述性净值分析视图建设
+
+**新增独立只读分析模块与专项测试。不改 fund_nav_daily、不写 daily_return、不建正式收益字段、不改既有研究引擎与 API、不动回测/排名/门禁。**
+
+- 新增 `app/fund/research/nav_view.py`：独立于 `indicators.py`（后者服务于指标评级），避免污染既有报告结构；复用 `data_access.get_connection` 与 `MAX_GAP_DAYS_FOR_RETURN`。
+- 收益口径硬约束：由 acc_nav 计算的变化率**只叫** `cumulative_nav_change_rate`（累计净值变化率），代码内 `FORBIDDEN_NAMES` 登记并测试守护 daily_return/total_return/adjusted_return/分红再投资收益/正式复权收益五个禁用名。
+- 6 级前置校验短路阻断：历史断裂 → 确证折算 → 分红异常 → 超阈值间隔(>15天) → acc_nav 空 → acc_nav≤0；全部通过才输出 ok 与变化率，每条保留 previous/current 日期与 acc_nav、observation_days、calculation_status、exclusion_reason、data_quality_flags。
+- 事件登记：5 次确证折算（161725×3/000030/000053，不补造比例）、10 条分红异常点、050002 2007-05-11 复合事件（`dividend_conversion_suspected`，不计入确证折算）、000037 2013-06-20~2020-04-22 的 2498 天断裂。
+- 缺失处理：83 条 acc_nav 缺失不补不插值不删；不为缺失日生成观察点；端点未命中返回 `endpoint_not_observed`。
+- 指标：累计净值变化率、区间变化、观察区数量、最大间隔、覆盖率（自然日口径，非交易日）、描述性波动率、描述性最大回撤（按连续段分别计算）。
+- 货币基金独立口径：`build_money_fund_view` 只用 per_10k_yield/seven_day_annual，不进入净值路径、不混排名。
+- 真实样本（正式库）：161725（2794条/阻断3=确证折算/波动0.1925/回撤36.01%）、161005（5124/阻断2=分红异常/0.1185/33.60%）、050002（5644/阻断2=缺口+复合事件/0.1082/33.50%）、000037（1601/阻断1=2498天断裂/0.0088/2.53%）、000198（货币4919条，每万份均值0.6935，最新七日年化0.79%）。
+- 测试：新增 33 项（16 正向 + 17 参数化实例 + 5 负向），全量回归 **4542 passed / 0 failed**（含新增，用时 23:03）。
+- DB SHA `e2046938…`（401,461,248 字节）未变，`PRAGMA integrity_check`=ok；三门禁 false。

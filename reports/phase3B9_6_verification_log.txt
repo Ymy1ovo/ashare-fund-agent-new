@@ -1,0 +1,65 @@
+阶段3B-9.6 测试验证日志（描述性净值分析视图）
+生成时间: 2026-12-11T17:00:49
+基线 HEAD: 4d84c70b73c73d80af00c339a5c25e9b03349146
+
+=== 一、专项测试（tests/test_3b9_6_nav_view.py）===
+退出码: 0
+.................................                                        [100%]
+33 passed in 5.70s
+
+=== 二、全量回归测试 ===
+命令: python -m pytest -q（项目根目录）
+结果: 4542 passed, 1 warning，用时 1383.96s（23:03）
+说明: 含本阶段新增 33 项；无失败、无错误、无跳过。既存 4509 项全部通过，确认对既有研究引擎/API 零破坏。
+warning 内容: fastapi.testclient 的 StarletteDeprecationWarning（第三方库提示，与本阶段无关）
+
+=== 三、专项测试 33 项清单 ===
+正向 16 项：
+  01 正常相邻观察日计算            -> PASS
+  02 不同份额不能串联              -> PASS
+  03 acc_nav 为空时阻断            -> PASS
+  04 acc_nav 非正时阻断            -> PASS
+  05 折算日前后不能直接计算（参数化 5 例，真实库）  -> PASS×5
+  06 分红异常日期正确标记（参数化 9 例，真实库）    -> PASS×9
+  07 050002 复合事件单独标记       -> PASS
+  08 2498 天断裂正确识别           -> PASS
+  09 缺失日期不插值/端点拒绝       -> PASS
+  10 不跨越不可比较区间            -> PASS
+  11 货币基金不进入普通净值计算    -> PASS
+  12 daily_return 仍然为空         -> PASS
+  13 不写入正式数据库              -> PASS
+  14 不生成正式复权收益字段        -> PASS
+  15 描述性波动率和回撤口径正确    -> PASS
+  16 异常区间被排除后结果可追溯    -> PASS
+负向 5 项：
+  N1 acc_nav 全空不得输出假收益        -> PASS
+  N2 跨大缺口不得输出变化率            -> PASS
+  N3 名称护栏（禁用名不得成为字段名）  -> PASS
+  N4 折算日前后不得被静默计算          -> PASS
+  N5 货币基金不得产出变化率/波动       -> PASS
+
+=== 四、真实样本验证（正式库，非模拟数据）===
+161725 记录2794 观察对2793 有效2790 阻断3(全部确证折算) 段4 波动0.1925 回撤36.01%%
+161005 记录5124 观察对5123 有效5121 阻断2(分红异常)     段3 波动0.1185 回撤33.60%%
+050002 记录5644 观察对5643 有效5641 阻断2(缺口+复合事件) 段2 波动0.1082 回撤33.50%%
+000037 记录1601 观察对1600 有效1599 阻断1(2498天断裂)  段1 波动0.0088 回撤2.53%%
+000198 货币基金4919条，每万份收益均值0.6935，最新七日年化0.79%%，不进入净值口径
+
+=== 五、数据库只读一致性 ===
+路径: D:/ymy/jj-agent/data/fund_agent.db
+连接: sqlite3.connect("file:...?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+大小: 401461248 字节
+integrity_check: ok
+与阶段基线一致: 是（e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b / 401461248）
+新增表/字段: 无；fund_nav_daily.daily_return 仍全表为空
+
+=== 六、交付文件 SHA256 ===
+app/fund/research/nav_view.py  416d9b53a167adcd4015024ff3a86b0f1780c367a6b288581ecaa18096db28bc  24707 bytes
+tests/test_3b9_6_nav_view.py  ca9f3495626b66b9e559cb54f67e8c1cac8f306337af740a2d3c6e2bbbe94184  14792 bytes
+reports/phase3B9_6_nav_view_report.md  8780ddd7dae2d302a2dda83ab8823a038544120a3f03ddcb0b5a07cc2a8a056e  10547 bytes
+
+=== 七、三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
