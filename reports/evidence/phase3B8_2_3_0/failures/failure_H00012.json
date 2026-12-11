@@ -1,0 +1,13 @@
+{
+  "tr_code": "H00012",
+  "conclusion": "official_data_unavailable",
+  "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00012",
+  "basic_http": 200,
+  "basic_content_type": "application/json;charset=UTF-8",
+  "basic_sha256": "7db12d476e572bf6e89219f31fe8b79d4aded423f1cbe4c7940f782fa74f769a",
+  "basic_bytes": 824,
+  "perf_http": 404,
+  "perf2_http": 404,
+  "has_daily_close": false,
+  "reason": "meta 200 no daily, perf 404, no bypass"
+}

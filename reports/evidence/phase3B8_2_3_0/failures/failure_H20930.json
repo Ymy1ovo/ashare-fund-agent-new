@@ -1,0 +1,13 @@
+{
+  "tr_code": "H20930",
+  "conclusion": "official_data_unavailable",
+  "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20930",
+  "basic_http": 200,
+  "basic_content_type": "application/json;charset=UTF-8",
+  "basic_sha256": "faffba0d41b7dbb450edd6f72137e63950a907136739b3e76c138744517a28a0",
+  "basic_bytes": 836,
+  "perf_http": 404,
+  "perf2_http": 404,
+  "has_daily_close": false,
+  "reason": "meta 200 no daily, perf 404, no bypass"
+}

@@ -1,0 +1,13 @@
+{
+  "tr_code": "H00906",
+  "conclusion": "official_data_unavailable",
+  "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00906",
+  "basic_http": 200,
+  "basic_content_type": "application/json;charset=UTF-8",
+  "basic_sha256": "9d61703e8d54941ef27c5805bece09c5665623462d69893d8d30a5038c834b3d",
+  "basic_bytes": 797,
+  "perf_http": 404,
+  "perf2_http": 404,
+  "has_daily_close": false,
+  "reason": "meta 200 no daily, perf 404, no bypass"
+}

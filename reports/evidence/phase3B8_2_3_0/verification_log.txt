@@ -1,0 +1,58 @@
+run_log_3823 start 2026-12-11T09:33:59.170976+08:00
+HEAD=058c4dce5469540ccf95722dee0c94f63b143b6e
+DB_SHA=e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+GIT_STATUS_BEGIN
+?? reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+?? reports/evidence/phase3B8_2_3_0/
+?? scripts/audit_8_2_3_0/
+GIT_STATUS_END
+GEN rc=0
+GEN_OK head=058c4dce5469540ccf95722dee0c94f63b143b6e codes=12 attempts=36
+
+VERIFY_CHECKS_ONLY rc=0
+CHECKS:
+C1 PASS 12 independent
+C10 PASS cross ok
+C11 PASS db ok
+C12 PASS gates false
+C13 PASS sealed clean
+C14 PASS no secret
+C2 PASS vocab ok
+C3 PASS counts match
+C4 PASS tier url ok
+C5 PASS probe ok
+C6 PASS unavail ok
+C7 PASS avail vacuous/ok
+C8 PASS caliber ok
+C9 PASS independent ok
+checks 14/14
+
+VERIFY_FULL rc=0
+CHECKS:
+C1 PASS 12 independent
+C10 PASS cross ok
+C11 PASS db ok
+C12 PASS gates false
+C13 PASS sealed clean
+C14 PASS no secret
+C2 PASS vocab ok
+C3 PASS counts match
+C4 PASS tier url ok
+C5 PASS probe ok
+C6 PASS unavail ok
+C7 PASS avail vacuous/ok
+C8 PASS caliber ok
+C9 PASS independent ok
+checks 14/14
+NEGATIVES:
+N1_forge_available PASS failed=['C10', 'C3', 'C7'] exp=['C10', 'C3', 'C7']
+N2_forge_url PASS failed=['C4'] exp=['C4']
+N3_forge_points PASS failed=['C3', 'C7'] exp=['C3', 'C7']
+N4_tier_drift PASS failed=['C4'] exp=['C4']
+N5_forge_auth PASS failed=['C10', 'C3', 'C7'] exp=['C10', 'C3', 'C7']
+N6_delete_candidate PASS failed=['C1', 'C10', 'C3', 'C4'] exp=['C1', 'C10', 'C3', 'C4']
+N7_merge_HN PASS failed=['C1', 'C10', 'C3', 'C4', 'C5', 'C6', 'C9'] exp=['C1', 'C10', 'C3', 'C4', 'C5', 'C6', 'C9']
+N8_tamper_gate PASS failed=['C12'] exp=['C12']
+negatives 8/8
+
+FINAL:PASS
