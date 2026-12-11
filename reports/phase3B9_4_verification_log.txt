@@ -1,61 +1,87 @@
-Phase3B9.4 验证日志
-生成时间: 2026-12-11T15:46:31
-验证脚本: D:/ymy/Temp/verify94.py
+Phase3B9.4.1 验证日志（覆盖矩阵与证据结论边界校准）
+生成时间: 2026-12-11T15:52:26
+基线 HEAD: ccb915efb614982c3660bcd8e24ff3a58b8de98c
+验证脚本: D:/ymy/Temp/verify941.py
 验证退出码: 0（0=全部通过）
 
 === 逐项结果 ===
-PASS 1a_holdings_rows_12 rows=12
-PASS 1b_report_says_12
-PASS 2_all_codes_in_master missing=[]
-PASS 3_scope_independent
-PASS 4_quarterly_is_top10
-PASS 4b_no_top10_as_full bad=0
-PASS 5_period_vs_pub_separate
-PASS 6_no_pit_without_disclosed bad=0
-PASS 6b_scale_disclosed_all_zero
-PASS 7_no_official_for_thirdparty bad=0
-PASS 7b_holdings_official_only_2
-PASS 8_no_current_backfill
-PASS 8b_snapshot_flagged
-PASS 9_unknown_preserved
-PASS 10a_675_consistent
-PASS 10b_9funds_consistent
-PASS 10c_matrix_total_675
-PASS 11_db_sha_unchanged e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
-PASS 11b_db_sha_in_report
-PASS 12_gate_ready_for_backtest
-PASS 12_gate_ready_for_formal_ranking
-PASS 12_gate_benchmark_fully_reproducible
-PASS 13_no_holdings_table
-PASS 14_aum_unit_mixed
-PASS 15_disclosed_all_null
-PASS 16_null_fundid_675
+PASS 1a_161005_span_both 2015-06-30；2015-12-31
+PASS 1b_161005_types_both 半年度报告(摘要)；第4季度报告
+PASS 1c_161005_disclosed_both 2015-08-27(半年报 送出日期)；2016-01-20(四季报 报告送出日期)
+PASS 1d_161005_issue_not_only_note 161005半年报为摘要版，仅含前十名股票；全部股票明细在其正文(未归档)。四季
+PASS 2a_001938_period 2025-12-31；2026-06-30
+PASS 2b_001938_disc 2026-03-31(年报 送出日期)；2026-08-29(中期报 送出日期)
+PASS 2c_161005_half_year_actual
+PASS 3a_no_percent_d_anywhere
+PASS 3b_no_todo_tbd
+PASS 3c_real_count_124 年报:全部股票明细124只(序号1-124连续)；中期报:全部股票明细118只
+PASS 4a_report_says_2funds_4reports
+PASS 4b_no_2reports_claim
+PASS 5a_4_reports_table
+PASS 5b_161005_halfyear_is_summary 半年报摘要:前十名股票(全部明细在未归档正文)；四季报:前十名股票
+PASS 6a_no_universal_claim
+PASS 6b_report_has_boundary
+PASS 6c_roadmap_no_absolute
+PASS 6d_report_no_absolute_bond
+PASS 7a_675_both
+PASS 7b_9funds
+PASS 7c_scale_total_675
+PASS 7d_holdings_12
+PASS 7e_2funds_official
+PASS 8a_db_sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+PASS 8b_db_sha_in_report
+PASS 9_gate_ready_for_backtest
+PASS 9_gate_ready_for_formal_ranking
+PASS 9_gate_benchmark_fully_reproducible
+PASS X1_no_holdings_table
+PASS X2_scale_disclosed_zero
+PASS X3_null_fundid_675
+PASS X4_unit_mixed
+PASS X5_8_snapshots
 
-checks 26/26
+checks 33/33
+
+=== 本轮报告内容核验记录（逐份 PDF 实测） ===
+161005_半年度报告(摘要)_2015  sha 9b076b276b55863294699ffd89e145ad7468f57f7407fe7d4da8d7ad59a04d38  666302 bytes
+  period_end=2015-06-30  publication=2015-08-27(送出日期)
+  §7.3 标题="前十名股票投资明细"；p22 注："欲了解所有股票明细应阅读半年度报告正文"
+  => 摘要版，仅前十名，全部明细未归档
+161005_第4季度报告_2015  sha 554598185abd0d7d41ea7437b7a2392cce9da8d57438cc376a7a9bf95bfc476d  267142 bytes
+  period_end=2015-12-31  publication=2016-01-20(报告送出日期)
+  §5.3 标题="前十名股票投资明细" => 仅前十名
+001938_年度报告_2025  sha 1400fb1052d737a2ad9245eaeed0be401ad15fcd29197d10f7b0c1f4e67a91f0  2107326 bytes
+  period_end=2025-12-31  publication=2026-03-31(送出日期)
+  §8.3 标题="所有股票投资明细"，序号 1-124 连续无缺 => 全部股票 124 只
+001938_中期报告_2026  sha ecb689d5a1860f37fa31fd944df7b52aeda66b0d7ec7d209796c57e8e53c6ccc  619159 bytes
+  period_end=2026-06-30  publication=2026-08-29(送出日期)
+  §7.3 标题="所有股票投资明细"，序号 1-118 连续 => 全部股票 118 只
+
+=== 统计口径（务必区分） ===
+有官方原件的基金数 = 2 只（161005、001938）
+已核验的官方报告文件数 = 4 份
+已核验的报告期数 = 4 个（2015-06-30 / 2015-12-31 / 2025-12-31 / 2026-06-30）
+持仓样本基金数 = 12 只（其中 10 只本轮未取得定期报告原件）
 
 === 数据库只读状态 ===
 路径: data/fund_agent.db
-连接方式: sqlite3.connect("file:data/fund_agent.db?mode=ro", uri=True)  —— 只读
+连接方式: sqlite3.connect("file:data/fund_agent.db?mode=ro", uri=True) —— 只读
 SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
 大小: 401461248 字节
 mtime: 2026-12-01T09:09:24
-审计前后 SHA 一致: 是（基线 e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b）
+审计前后一致: 是（基线 e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b）
 
 === 交付文件 SHA256 ===
-reports/phase3B9_4_holdings_scale_audit.md  d03c3afa40d7c98ed6fc4b63e2846e069c14933d12852f93e13dd6466d4bba9b  11329 bytes
-reports/phase3B9_4_holdings_coverage_matrix.csv  e80be0865b4c7642346de618cfe8d11009cfe6c828b754792fdeb38a87d1b88d  3112 bytes
+reports/phase3B9_4_holdings_scale_audit.md  2ea7774df6710fe4edb9338ed30e94c14b46a2dff079be9f0a7bb1715f122918  13311 bytes
+reports/phase3B9_4_holdings_coverage_matrix.csv  fe235c01d8ae140c143c06f35cff316bd66efaff0d5cfe5a197f0ecb2a680817  3667 bytes
 reports/phase3B9_4_scale_coverage_matrix.csv  b35460d23d2cc5af8d14393cd9e2b4fc1d605f1e731bc13356e0975438235aff  2733 bytes
-reports/phase3B9_4_evidence_roadmap.md  21b94256804212d6a687784adde0507537cc765a395346da447516638052b4b1  4206 bytes
+reports/phase3B9_4_evidence_roadmap.md  eb30cee71036e469d91943446fd6cba678f985aeb6cc54ee00a0af7379b5cdc4  4599 bytes
 
-=== 负向验证 ===
-本轮未构造负向注入测试（纯只读文档审计阶段，无生成器可供注入）。
-替代手段：验证脚本内对五类典型错误做断言式检查，实际结果见上方逐项：
-  4b_no_top10_as_full      — 前十大是否被误标为全部持仓
-  6_no_pit_without_disclosed — 缺披露日是否被标为时点可用
-  7_no_official_for_thirdparty — 第三方是否被标为官方原件
-  8_no_current_backfill    — 当前规模是否被回填历史
-  9_unknown_preserved      — unknown 是否被填 0
-以上五项的实际 PASS/FAIL 以上方"逐项结果"为准，本文件不做二次断言。
+=== 本轮修正的五类问题及验证项 ===
+1. 161005 半年报覆盖遗漏        -> 1a/1b/1c/1d/5b
+2. 001938 %d 占位符             -> 3a/3b/3c（实测 124 只，非猜测）
+3. 报告数与基金数口径            -> 4a/4b/7e
+4. 披露规则外推收紧              -> 6a/6b/6c/6d
+5. 统计一致性                    -> 7a/7b/7c/7d
 
 === 三项业务门禁 ===
 ready_for_backtest=False
