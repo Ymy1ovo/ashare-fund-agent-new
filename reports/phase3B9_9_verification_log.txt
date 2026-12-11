@@ -1,0 +1,39 @@
+Phase3B-9.9 验证日志（前瞻净值观察原型）
+生成时间: 2026-12-11（手动运行 + 专项测试复核）
+基线 HEAD: 5c548f443c9684e88add52694f6f37af1213cedc
+测试命令: PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests/test_3b9_9_forward_observation.py -q
+测试结果: 21 passed（15 正向 + 6 负向），0 failed
+
+=== 真实运行记录（2026-12-11T11:27:47~49Z，手动触发，非模拟）===
+050002 SUCCESS_WITH_NAV 5658 条 sha=9ccbe60384be... first_observed=2026-12-11T11:27:47+00:00
+000051 SUCCESS_WITH_NAV 4236 条 sha=64e2f0dc3ce8... first_observed=2026-12-11T11:27:47+00:00
+000001 SUCCESS_WITH_NAV 6063 条 sha=09699d86271c... first_observed=2026-12-11T11:27:48+00:00
+000005 SUCCESS_WITH_NAV 3353 条 sha=c1e0347a3822... first_observed=2026-12-11T11:27:49+00:00
+000198 SUCCESS_WITH_NAV 20 条 sha=b418ea29fd43... first_observed=2026-12-11T11:27:49+00:00
+复跑 000198：new_first=0, repeated=20，首次时间未改写；同秒重跑转幂等复用（字节一致才继续）
+证据：data/forward_observation/responses/2026-12-11/{5只}/（.bin 原始字节 + .meta.json），registry.json 19,330 键
+归档 SHA256 均经实际文件复核（sample_results.csv sha_verified 全 true）
+
+=== 专项 21 项（行为断言，非存在性检查）===
+01 首次成功创建 first_observed_at / 02 请求失败不产生 / 03 成功无净值不产生
+04 重复不改写首次时间 / 05 净值变化保留历史 / 06 SHA 与实际文件一致
+07 文件不被覆盖 / 08 同批部分成功部分失败 / 09 解析失败≠无净值
+10 第三方不伪装官方 / 11 UTC 可解析带时区 / 12 dry-run 不写文件
+13 正式库只读（mtime+size) / 14 无 DB 文件 / 15 命名护栏
+N1 批量中途异常保其他 / N2 非200判失败 / N3 覆盖拒绝 / N4 SHA不符拒绝
+N5 货币不进净值路径 / N6 请求无鉴权头
+
+=== 数据库只读一致性（运行前/后）===
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b（64 位，未变）
+大小: 401461248 字节（未变）；integrity_check: ok
+daily_return 非空: 0（未变）；acc 缺失(net_value): 83（未变）
+conftest 生产库守卫全程生效；未执行任何 INSERT/UPDATE/DELETE。
+
+=== 业务边界 ===
+官方签名渠道 BLOCKED 未碰；first_observed 未冒充 published_at；历史 UNKNOWN 未动
+未注册定时任务/后台服务；未改回测/排名/引擎/API。
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False

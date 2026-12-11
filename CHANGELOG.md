@@ -18840,3 +18840,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 明确三条禁止解读：不得将 18 天滞后解释成基金披露延迟；不得据此推断 2026-11-24 之后是否正常披露；不得将样本日期范围解释成官方公布时间范围。
 - 路线图同步：基线增加日期范围与新鲜度边界；另修复 P0-2 标题中一处外文乱入词。
 - 发布时间证据结论不变：1000 条全部 `NAV_DATE_ONLY`，0 条可信 `published_at`，0 条可信 `first_observed_at`。
+
+## 2026-12-11 — 阶段3B-9.9：场外基金前瞻净值观察原型（5只样本、手动触发、隔离存储）
+
+**新建只读手动原型。不写正式库、不建正式字段、不碰签名接口、不部署定时任务、不开门禁。**
+
+- 新增 `app/fund/forward_observation/`（sources/fetch/parse/store/runner，零 import 既有 ingest/引擎）与隔离证据目录 `data/forward_observation/`。
+- 数据源：5 只基金全部经公开无需鉴权的第三方只读接口验证（与 akshare 依赖消费的同一端点：pingzhongdata `{code}.js` + 货币 `f10/lsjz` 单页 20 条）；嘉实官方签名查询保持 `SOURCE_BLOCKED`（不逆向签名）；来源分级绝不混淆（第三方 L4，官方 L1-potential 未取值）。
+- 真实手动运行（2026-12-11）：5/5 `SUCCESS_WITH_NAV`（050002/5658、000051/4236、000001/6063、000005/3353、000198/20），原始字节 + meta 归档（SHA 对文件复核），`registry.json` 19,330 键，`first_observed_at_utc` 为本次运行时间；复跑 000198 证实 `new_first=0` 且首次时间未改写。
+- 规则：单基金单请求、无自动重试、失败隔离、dry-run 零写入、文件拒绝覆盖、SHA 不符拒绝落盘、first_observed 只增不改、历史 UNKNOWN 永久保持。
+- 测试：21 项全过（15 正向 + 6 负向，行为断言）。
+- DB SHA `e2046938…`（401,461,248 字节）、integrity_check=ok 均未变；三门禁 false。

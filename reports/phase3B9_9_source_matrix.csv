@@ -1,0 +1,6 @@
+﻿source_name,kind,url_pattern,auth,nav_types,evidence_level,status,note
+eastmoney_pingzhongdata,third_party,https://fund.eastmoney.com/pingzhongdata/{code}.js,无（公开GET）,net_value,L4_third_party_structured,可用（本轮5只中4只净值型经此验证）,与项目akshare依赖消费的同一公开端点；逐字复用其URL，不猜测
+eastmoney_money_lsjz,third_party,https://api.fund.eastmoney.com/f10/lsjz?fundCode={code}&pageIndex=1&pageSize=20,无（公开GET，标准UA+Referer）,money_yield,L4_third_party_structured,可用（000198经此验证，单请求取最新20条）,与akshare fund_money_fund_info_em同一端点；仅取第1页，不全量翻页
+harvest_official_fundnav,official,https://www.jsfund.cn/main/fund/{code}/fundNav.shtml + Thinkive funcNo=741012,需签名会话,net_value,L1_potential_unverified,BLOCKED（本原型不逆向签名）,通道存在已验证（3B-9.7.1/9.8）；逐日取值需合法会话，留待后续合规方案
+chinaamc_official,official,https://www.chinaamc.com/fund/{code}/index.shtml,页面公开；批量接口未验证,net_value,L1_potential_unverified,未接入（本轮未验证批量接口）,页内存历史净值tab但无发布时间字段（3B-9.8已验证）
+other_managers_official,official,各管理人官网净值查询页,未知,net_value,UNKNOWN,未验证,仅确认首页可达；不做肯定/否定断言
