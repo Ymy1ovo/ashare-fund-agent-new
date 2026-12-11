@@ -1,101 +1,31 @@
 {
   "tr_code": "H20539",
-  "conclusion": "official_data_unavailable",
-  "surveyed_paths": {
-    "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20539",
-    "perf_urls": [
-      "https://www.csindex.com.cn/csindex-home/indexInfo/index-perf/H20539?startDate=20240101&endDate=20240110",
-      "https://www.csindex.com.cn/csindex-home/index/perf/H20539?startDate=20240101&endDate=20240110"
-    ],
-    "detail_url": "https://www.csindex.com.cn/zh-CN/indices/index-detail/H20539",
-    "detail_links_found": [],
-    "site_pages": [
-      "https://www.csindex.com.cn/zh-CN",
-      "https://www.csindex.com.cn/zh-CN/indices",
-      "https://www.csindex.com.cn/zh-CN/service",
-      "https://www.csindex.com.cn/zh-CN/product"
-    ],
-    "site_links_found": [],
-    "static_refs_total": 275,
-    "static_refs_sample": [
-      "https://www.csindex.com.cn/favicon.ico",
-      "https://www.csindex.com.cn/static/css/app.0b301bd3.css",
-      "https://www.csindex.com.cn/static/css/chunk-009ba85a.bfd24283.css",
-      "https://www.csindex.com.cn/static/css/chunk-0109ce16.fd7cdcd3.css",
-      "https://www.csindex.com.cn/static/css/chunk-0203296e.643b7234.css",
-      "https://www.csindex.com.cn/static/css/chunk-046ac79d.6246e02c.css",
-      "https://www.csindex.com.cn/static/css/chunk-0548ac74.7c8f88f5.css",
-      "https://www.csindex.com.cn/static/css/chunk-062ca1c8.a637e7fa.css"
-    ],
-    "js_apis_found": [
-      {
-        "url": "https://www.csindex.com.cn/csindex-home",
-        "discovery_source": "s0194_www.csindex.com.cn_chunk-4fcf7355.676161ad.js:1 (window[\"webpackJsonp\"]=window[\"webpackJsonp\"]||[]).push([[\"chunk-4fcf7355\"],{1816:function(t,e,i){\"use strict\";i(\"d9fb\")},6093:function(t,e,i){\"use strict\";i(\"a630\"),i(\"3ca3\"),i(\"d81d\");e[\"a\"]={watch"
-      },
-      {
-        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData",
-        "discovery_source": "s0194_www.csindex.com.cn_chunk-4fcf7355.676161ad.js:1 (window[\"webpackJsonp\"]=window[\"webpackJsonp\"]||[]).push([[\"chunk-4fcf7355\"],{1816:function(t,e,i){\"use strict\";i(\"d9fb\")},6093:function(t,e,i){\"use strict\";i(\"a630\"),i(\"3ca3\"),i(\"d81d\");e[\"a\"]={watch"
-      },
-      {
-        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new",
-        "discovery_source": "s0217_www.csindex.com.cn_chunk-6af41558.b383b8cb.js:1 (window[\"webpackJsonp\"]=window[\"webpackJsonp\"]||[]).push([[\"chunk-6af41558\"],{\"01a6\":function(t,e,n){\"use strict\";n.r(e);var i=function(){var t=this,e=t.$createElement,n=t._self._c||e;return n(\"div\",{"
-      }
-    ],
-    "js_api_http": [
-      {
-        "url": "https://www.csindex.com.cn/csindex-home",
-        "http": 404
-      },
-      {
-        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData",
-        "http": 200
-      },
-      {
-        "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new",
-        "http": 200
-      }
-    ]
-  },
+  "conclusion": "unknown",
+  "surveyed_paths": "{\"basic_url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20539\", \"perf_urls\": [\"https://www.csindex.com.cn/csindex-home/indexInfo/index-perf/H20539?startDate=20240101&endDate=20240110\", \"https://www.csindex.com.cn/csindex-home/index/perf/H20539?startDate=20240101&endDate=20240110\"], \"detail_url\": \"https://www.csindex.com.cn/zh-CN/indices/index-detail/H20539\", \"detail_links_found\": [], \"site_pages\": [\"https://www.csindex.com.cn/zh-CN\", \"https://www.csindex.com.cn/zh-CN/indices\", \"https://www.csindex.com.cn/zh-CN/service\", \"https://www.csindex.com.cn/zh-CN/product\"], \"site_links_found\": [], \"static_refs_total\": 275, \"static_refs_sample\": [\"https://www.csindex.com.cn/favicon.ico\", \"https://www.csindex.com.cn/static/css/app.0b301bd3.css\", \"https://www.csindex.com.cn/static/css/chunk-009ba85a.bfd24283.css\", \"https://www.csindex.com.cn/static/css/chunk-0109ce16.fd7cdcd3.css\", \"https://www.csindex.com.cn/static/css/chunk-0203296e.643b7234.css\", \"https://www.csindex.com.cn/static/css/chunk-046ac79d.6246e02c.css\", \"https://www.csindex.com.cn/static/css/chunk-0548ac74.7c8f88f5.css\", \"https://www.csindex.com.cn/static/css/chunk-062ca1c8.a637e7fa.css\"], \"js_apis_found\": [{\"url\": \"https://www.csindex.com.cn/csindex-home\", \"discovery_source\": \"s0194_www.csindex.com.cn_chunk-4fcf7355.676161ad.js:1 (window[\\\"webpackJsonp\\\"]=window[\\\"webpackJsonp\\\"]||[]).push([[\\\"chunk-4fcf7355\\\"],{1816:function(t,e,i){\\\"use strict\\\";i(\\\"d9fb\\\")},6093:function(t,e,i){\\\"use strict\\\";i(\\\"a630\\\"),i(\\\"3ca3\\\"),i(\\\"d81d\\\");e[\\\"a\\\"]={watch\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData\", \"discovery_source\": \"s0194_www.csindex.com.cn_chunk-4fcf7355.676161ad.js:1 (window[\\\"webpackJsonp\\\"]=window[\\\"webpackJsonp\\\"]||[]).push([[\\\"chunk-4fcf7355\\\"],{1816:function(t,e,i){\\\"use strict\\\";i(\\\"d9fb\\\")},6093:function(t,e,i){\\\"use strict\\\";i(\\\"a630\\\"),i(\\\"3ca3\\\"),i(\\\"d81d\\\");e[\\\"a\\\"]={watch\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new\", \"discovery_source\": \"s0217_www.csindex.com.cn_chunk-6af41558.b383b8cb.js:1 (window[\\\"webpackJsonp\\\"]=window[\\\"webpackJsonp\\\"]||[]).push([[\\\"chunk-6af41558\\\"],{\\\"01a6\\\":function(t,e,n){\\\"use strict\\\";n.r(e);var i=function(){var t=this,e=t.$createElement,n=t._self._c||e;return n(\\\"div\\\",{\"}, {\"url\": \"https://www.csindex.com.cn/dataService/industryClassification?category=\", \"discovery_source\": \"s0216_www.csindex.com.cn_chunk-6a95b28d.d488a511.js:1 (window[\\\"webpackJsonp\\\"]=window[\\\"webpackJsonp\\\"]||[]).push([[\\\"chunk-6a95b28d\\\"],{\\\"01bc\\\":function(t,e){t.exports=\\\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAB0CAYAAABzNJfPAAAAAXNSR0IArs4c6QAAAERl\"}, {\"url\": \"https://www.csindex.com.cn/indexInfo/fuzzy-industry-search\", \"discovery_source\": \"s0184_www.csindex.com.cn_chunk-3ead80c8.a18d8b1b.js:1 (window[\\\"webpackJsonp\\\"]=window[\\\"webpackJsonp\\\"]||[]).push([[\\\"chunk-3ead80c8\\\"],{\\\"61cf\\\":function(t,e,n){t.exports=n.p+\\\"static/img/tech_doc_plate_img.9ca9664c.png\\\"},\\\"740e5\\\":function(t,e,n){t.exports=n.p+\\\"\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/fuzzy-industry-search\", \"discovery_source\": \"s0184_www.csindex.com.cn_chunk-3ead80c8.a18d8b1b.js:1 le;t)};S=function(t){return a[\\\"a\\\"].get(\\\"/indexInfo/fuzzy-industry-search\\\";t)};b=function(t){return i[\\\"a\\\"].post(r[\\\"a\\\"].dataService.sampleTable;t)};y=function(t){return a[\\\"a\\\"].get(r[\\\"a\\\"].dataService.sam\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/ifHot?indexCode=H00300\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/ifStockTeshu?indexCode=H00300\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=399997CNY02&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00012&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00016&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00300&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00905&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00906&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00922&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H00942&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H20184&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H20539&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=H20930&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}, {\"url\": \"https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=N00012&startDate=20240101&endDate=20240110\", \"discovery_source\": \"s0130_www.csindex.com.cn_app.d6c5c993.js:0 [needle absent]\"}], \"js_api_http\": [{\"url\": \"https://www.csindex.com.cn/csindex-home\", \"http\": 404}, {\"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/getsecurityIndustrySearchData\", \"http\": 200}, {\"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-sample-information-trade-date-new\", \"http\": 200}, {\"url\": \"https://www.csindex.com.cn/dataService/industryClassification?category=\", \"http\": 200}, {\"url\": \"https://www.csindex.com.cn/indexInfo/fuzzy-industry-search\", \"http\": 200}]}",
   "basic_url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H20539",
   "basic_http": 200,
-  "basic_content_type": "application/json;charset=UTF-8",
   "basic_sha256": "18907a63f4b6ab209e517727a19948b14649e1c378c309d77a1e214a6d985bb5",
   "basic_bytes": 810,
-  "basic_has_daily_field": false,
-  "basic_full_name_cn": "中证白酒全收益指数",
   "perf_http": 404,
   "perf2_http": 404,
-  "perf_sha256": [
-    "6146232db5f71234a80105c18d614e900d2feee65ea78712025fbf166b7c2ed2",
-    "7f3d15d4585587ddbe77c0bb841c90e5f48fdcb6040144d38231e6c12589e55f"
-  ],
-  "detail_http": 200,
-  "detail_sha256": "73bb0933738e7857fb8d547e08db0a443b36960c8de6d54504101c430830d741",
-  "detail_bytes": 19563,
-  "detail_is_js_shell": true,
-  "detail_data_keywords": [],
-  "detail_downloads": [],
-  "site_links_found": [],
-  "static_total": 275,
-  "js_api_total": 3,
-  "service_page_note": "见master检索路径; 站点级页面+JS追踪后仍无公开日度入口; 若遇登录/授权/付费墙只记录不绕过, 本轮未见gated",
-  "has_daily_close": false,
-  "has_daily_close_evidence": "元信息无日字段(keys=close,closePrice,dailyClose,tradingDay,navDate,has_day=False)+双perf 404/404无日收盘+详情页JS壳无下载入口(0)+JS接口3个无日收盘",
   "need_login": "unknown",
-  "need_login_evidence": "公开basic/detail/perf开放(200/404无401/403)不能外推到历史日度服务; JS追踪未发现可观测的日度数据服务(发现3个官方接口, 无可用日收盘)",
+  "need_login_evidence": "public basic/detail/perf open (200/404 no 401/403) does not transfer; history endpoints resolved but h-map path + named-endpoint params unconfirmed; no login/auth proof observed on probed history endpoint",
   "need_auth": "unknown",
-  "need_auth_reason": "公开页面未确认批量历史日数据授权要求, 未见数据服务页明示许可要求; 禁止无证据写false",
+  "need_auth_reason": "batch history auth unconfirmed; b775 401 text is generic handler, no per-service proof",
   "caliber_determinable": true,
   "caliber_source": "basic-info.indexFullNameCn=中证白酒全收益指数",
-  "caliber_note": "官方全称原文载明口径; 口径已知不等于历史行情可获取",
+  "caliber_note": "official full name states caliber; caliber known != history obtainable",
   "pubdate_determinable": "unknown",
-  "pubdate_note": "publishDate=2015-01-21是指数发布(设立)日期, 而非每日行情发布日期; 禁止用其证明日度可获取",
+  "pubdate_note": "publishDate is index launch date, not daily publish date",
   "revision_info": "unknown",
-  "revision_note": "无修订记录不等于未发生修订",
+  "revision_note": "no revision record != no revision",
+  "has_daily_close": false,
+  "has_daily_close_evidence": "元信息无日字段(keys=close,closePrice,dailyClose,tradingDay,navDate,has_day=False)+双perf 404/404无日收盘+详情页JS壳无下载入口(0)+JS接口5个无日收盘; literals+indexCsiDsPe show no daily close (peg/valuation or date strings)",
   "has_full_range": false,
-  "has_full_range_reason": "无可用日度故无全区间",
+  "has_full_range_reason": "no daily obtained; quotes-endpoint params unconfirmed, full-range evidence missing",
   "has_return_field": false,
-  "has_return_field_reason": "无可用日度故无收益字段",
-  "reason": "meta 200 no daily field, perf 404/404, detail JS shell no daily no download, static 275 js-api 3 no daily, site pages no public entry",
-  "unavailable_evidence": "公开渠道充分调查(basic+详情页+双perf+JS发现接口3+站点级页面4+静态资源275)后仍无可用日度且无gated服务迹象"
+  "has_return_field_reason": "no daily obtained; return-field evidence missing",
+  "reason": "meta no daily fields, perf dual 404, detail no downloads, literals+indexCsiDsPe no daily close",
+  "survey_evidence": "open channels probed (basic+detail+dual perf+literal apis+indexCsiDsPe 12+family 2+site+static); 740e config + 8298/b775 wrappers resolved in s0130 app.js",
+  "unknown_reason": "740e dataService/indices config + wrappers resolved (s0130 app.js), but: (1) detail history map h path unconfirmed (h def absent); (2) stockIndexQuotes-family params unconfirmed (opaque e); (3) export/download params dynamic unconfirmed; (4) no login/auth proof on probed history endpoint. lack of evidence != nonexistence; hence unknown."
 }

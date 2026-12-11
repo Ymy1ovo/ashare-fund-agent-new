@@ -1,13 +1,13 @@
 tr_code,compare_status,official_rows,l3_rows,matched_days,mismatch_days,max_abs_diff,note
-399997CNY02,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00012,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00016,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00300,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00905,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00906,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00922,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H00942,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H20184,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H20539,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-H20930,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
-N00012,unavailable,0,,,,,no official daily; not compared; price vs TR never mixed
+399997CNY02,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00012,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00016,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00300,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00905,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00906,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00922,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H00942,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H20184,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H20539,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+H20930,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared
+N00012,unknown,0,,,,,no official daily; quotes params unconfirmed; not compared

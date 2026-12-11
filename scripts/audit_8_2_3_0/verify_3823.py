@@ -2,6 +2,7 @@
 # verify_3823 checks C1-C20 + negatives N1-N16
 import csv, hashlib, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / 'reports' / 'evidence' / 'phase3B8_2_3_0'
 ALLOWED = ['official_daily_data_available','official_partial_data_available','official_data_requires_authorization','official_data_unavailable','unknown']
@@ -45,7 +46,7 @@ def get_surveyed(r):
         except Exception:
             return {}
     return s if isinstance(s, dict) else {}
-def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
+def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir, invp=None):
     res = {}
     try:
         M = load_json(manifest_p)
@@ -353,7 +354,7 @@ def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
             if r.get('conclusion')=='official_data_unavailable':
                 c19 = False; m19 = 'no failure '+str(code); break
             else:
-                continue
+                c19 = False; m19 = 'unknown no failure file '+str(code); break
         conc = r.get('conclusion')
         if conc=='official_data_unavailable':
             if '充分调查' not in str(F.get('unavailable_evidence',''))+str(F.get('reason','')):
@@ -378,6 +379,8 @@ def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
             if not str(F.get('has_daily_close_evidence','')):
                 c19 = False; m19 = 'no daily evidence '+str(code); break
         elif conc=='unknown':
+            if not ff.exists():
+                c19 = False; m19 = 'unknown no failure file '+str(code); break
             if not str(F.get('unknown_reason','')):
                 c19 = False; m19 = 'unknown no缺据说明(need unknown_reason) '+str(code); break
         elif conc=='official_data_requires_authorization':
@@ -401,21 +404,31 @@ def validate_paths(manifest_p, matrix_p, attempts_p, comp_p, master_p, ev_dir):
                 except Exception:
                     pass
     res['C20'] = (c20, m20)
+    try:
+        from checks_3823 import run_all as _run_new
+        _idx = load_json(ev_dir / 'probe_index.json')
+        _new = _run_new(M, mat, att, _idx, ev_dir, Path(invp) if invp else ev_dir / 'js_data_service_inventory.csv')
+        for _k, _v in _new.items():
+            res[_k] = _v
+    except Exception as e:
+        for _k in ('C21', 'C22', 'C23', 'C24', 'C25'):
+            res[_k] = (False, 'new-checks fail ' + repr(e)[:100])
     return res
-def run_one(mp, mxp, atp, cpp, msp, evd):
-    return validate_paths(mp, mxp, atp, cpp, msp, evd)
+def run_one(mp, mxp, atp, cpp, msp, evd, invp=None):
+    return validate_paths(mp, mxp, atp, cpp, msp, evd, invp)
 def judge(exp_ids, results):
     failed = set([k for k,v in results.items() if not v[0]])
     exp = set(exp_ids)
     return exp.issubset(failed) and len(failed - exp)==0, 'failed='+str(sorted(failed))+' exp='+str(sorted(exp))+' over='+str(sorted(failed-exp))
 def copy_base(tmp):
-    mp = tmp / 'manifest.json'; mxp = tmp / 'matrix.csv'; atp = tmp / 'attempts.csv'; cpp = tmp / 'comp.csv'; msp = tmp / 'master.md'
+    mp = tmp / 'manifest.json'; mxp = tmp / 'matrix.csv'; atp = tmp / 'attempts.csv'; cpp = tmp / 'comp.csv'; msp = tmp / 'master.md'; ivp = tmp / 'inventory.csv'
     shutil.copy(str(EV / 'official_data_manifest.json'), str(mp))
     shutil.copy(str(EV / 'official_source_matrix.csv'), str(mxp))
     shutil.copy(str(EV / 'acquisition_attempts.csv'), str(atp))
     shutil.copy(str(EV / 'source_comparison.csv'), str(cpp))
     shutil.copy(str(EV / 'master_audit.md'), str(msp))
-    return mp, mxp, atp, cpp, msp
+    shutil.copy(str(EV / 'js_data_service_inventory.csv'), str(ivp))
+    return mp, mxp, atp, cpp, msp, ivp
 def wcsv(p, rows):
     f = open(p,'w',newline='',encoding='utf-8')
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader()
@@ -431,17 +444,17 @@ def neg_tests():
     outs = []
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         M['records'][0]['conclusion'] = 'official_daily_data_available'
         M['records'][0]['has_daily_close'] = True
         wman(mp, M)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C3','C7','C10'], r)
+        ok, msg = judge(['C3','C7','C10','C20'], r)
         outs.append(('N1_forge_available', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         rows = load_csv(mxp)
         rows[3]['url'] = 'https://thirdparty.example.com/akshare/H00300'
         wcsv(mxp, rows)
@@ -450,7 +463,7 @@ def neg_tests():
         outs.append(('N2_forge_url', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         M['records'][5]['conclusion'] = 'official_daily_data_available'
         M['records'][5]['has_daily_close'] = True
@@ -464,11 +477,11 @@ def neg_tests():
                 x['has_return_field'] = 'True'
         wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok2, msg2 = judge(['C3','C7'], r)
+        ok2, msg2 = judge(['C3','C7','C20'], r)
         outs.append(('N3_forge_points', ok2 and base_ok(), msg2))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         rows = load_csv(mxp)
         rows[0]['source_tier'] = 'L3'
         wcsv(mxp, rows)
@@ -477,7 +490,7 @@ def neg_tests():
         outs.append(('N4_tier_drift', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         M['records'][1]['conclusion'] = 'official_data_requires_authorization'
         M['records'][1]['need_auth'] = False
@@ -489,22 +502,22 @@ def neg_tests():
                 x['need_auth'] = 'False'
         wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C3','C7'], r)
+        ok, msg = judge(['C3','C7','C20','C25'], r)
         outs.append(('N5_forge_auth', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         M['records'] = [x for x in M['records'] if x['tr_code']!='H00922']
         wman(mp, M)
         rows = [x for x in load_csv(mxp) if x['tr_code']!='H00922']
         wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C1','C3','C4','C9','C10','C15'], r)
+        ok, msg = judge(['C1','C3','C4','C9','C10','C15','C20'], r)
         outs.append(('N6_delete_candidate', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         nrec = None
         for x in M['records']:
@@ -516,11 +529,11 @@ def neg_tests():
         M['records'].append(merged)
         wman(mp, M)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C1','C3','C4','C5','C6','C8','C9','C10','C15','C19'], r)
+        ok, msg = judge(['C1','C3','C4','C5','C6','C8','C9','C10','C15','C19','C20','C25'], r)
         outs.append(('N7_merge_HN', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         M['protection']['gates']['ready_for_backtest'] = True
         wman(mp, M)
@@ -532,23 +545,18 @@ def neg_tests2():
     outs = []
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         for x in M['records']:
             if x['tr_code']=='H00012':
                 x['need_auth'] = True
         wman(mp, M)
-        rows = load_csv(mxp)
-        for x in rows:
-            if x['tr_code']=='H00012':
-                x['need_auth'] = 'True'
-        wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C7'], r)
+        ok, msg = judge(['C9','C10','C25'], r)
         outs.append(('N9_need_auth_true', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         for x in M['records']:
             if x['tr_code']=='H00300':
@@ -563,7 +571,7 @@ def neg_tests2():
         bak = fp.read_bytes()
         fp.unlink()
         r = run_one(EV/'official_data_manifest.json',EV/'official_source_matrix.csv',EV/'acquisition_attempts.csv',EV/'source_comparison.csv',EV/'master_audit.md',EV)
-        ok, msg = judge(['C6','C8','C19'], r)
+        ok, msg = judge(['C19','C25'], r)
         outs.append(('N11_del_failure', ok, msg))
     finally:
         if bak is not None:
@@ -571,44 +579,39 @@ def neg_tests2():
     outs.append(('N11_restore_baseline', base_ok(), 'baseline after restore'))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         for x in M['records']:
             if x['tr_code']=='H00922':
-                x['conclusion'] = 'unknown'
+                x['conclusion'] = 'official_data_unavailable'
         wman(mp, M)
-        rows = load_csv(mxp)
-        for x in rows:
-            if x['tr_code']=='H00922':
-                x['conclusion'] = 'unknown'
-        wcsv(mxp, rows)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C3','C19','C20'], r)
+        ok, msg = judge(['C3','C10','C19','C20','C25'], r)
         outs.append(('N12_unavail_unknown_nosync', ok and base_ok(), msg))
     return outs
 def neg_tests3():
     outs = []
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         for x in M['records']:
             if x['tr_code']=='H00012':
                 x['need_login'] = False
         wman(mp, M)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C9','C10','C19'], r)
+        ok, msg = judge(['C9','C10','C25'], r)
         outs.append(('N13_tamper_need_login', ok and base_ok(), msg))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         for x in M['records']:
             if x['tr_code']=='H00300':
                 x['caliber_determinable'] = False
         wman(mp, M)
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C10','C19'], r)
+        ok, msg = judge(['C10'], r)
         outs.append(('N14_tamper_caliber', ok and base_ok(), msg))
     # N15 delete a JS archive file (real file, restore after)
     try:
@@ -632,7 +635,7 @@ def neg_tests3():
         outs.append(('N15_del_js_archive', False, 'setup fail '+repr(e)[:120]))
     with tempfile.TemporaryDirectory(prefix='base_tmp') as td:
         tmp = Path(td)
-        mp, mxp, atp, cpp, msp = copy_base(tmp)
+        mp, mxp, atp, cpp, msp, ivp = copy_base(tmp)
         M = load_json(mp)
         # 先构造一条unknown(同步计数), 再把它改回unavailable但不同步证据/计数
         for x in M['records']:
@@ -653,7 +656,7 @@ def neg_tests3():
         wman(mp, M2)
         # matrix保持unknown, counts保持11/1 -> C3计数不一致 + C10漂移 + C19未知缺据
         r = run_one(mp, mxp, atp, cpp, msp, EV)
-        ok, msg = judge(['C3','C10','C20'], r)
+        ok, msg = judge(['C3','C10','C19','C20','C25'], r)
         outs.append(('N16_unknown_to_unavail_nosync', ok and base_ok(), msg))
     return outs
 def main():
@@ -672,6 +675,11 @@ def main():
     if mode=='checks-only':
         sys.exit(0 if okc==len(base) else 1)
     negs = neg_tests() + neg_tests2() + neg_tests3()
+    try:
+        from neg4_3823 import neg_tests4 as _neg4
+        negs = negs + _neg4()
+    except Exception as e:
+        negs = negs + [('N17_N19_setup', False, 'neg4 import fail ' + repr(e)[:100])]
     print('NEGATIVES:')
     okn = 0
     for name, ok, msg in negs:

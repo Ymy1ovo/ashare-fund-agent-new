@@ -29,8 +29,8 @@ LINK_RE = re.compile(r'(?:href|src)\s*=\s*["\']([^"\'#]+)["\']', re.I)
 SCRIPT_SRC_RE = re.compile(r'<script[^>]+src\s*=\s*["\']([^"\']+)["\']', re.I)
 LINK_HREF_RE = re.compile(r'<link[^>]+href\s*=\s*["\']([^"\']+)["\']', re.I)
 KW_RE = re.compile(r'data|service|product|download|xls|csv|zip', re.I)
-API_KW = ['csindex-home','ws-','/api/','download','xls','csv','zip','history','historyData','day','daily','kline','perf','index-perf','weight','constituent']
-API_URL_RE = re.compile(r'(?P<q>["\'])(?P<url>/(?:[A-Za-z0-9_\-./{}:?=&%]*?)(?:csindex-home|ws-|api/|download|xls|csv|zip|history|historyData|day|daily|kline|perf|index-perf|weight|constituent)(?:[A-Za-z0-9_\-./{}:?=&%]*?))(?P=q)')
+API_KW = ['csindex-home','ws-','/api/','download','xls','csv','zip','history','historyData','day','daily','kline','perf','index-perf','weight','constituent','industry']
+API_URL_RE = re.compile(r'(?P<q>["\'])(?P<url>/(?:[A-Za-z0-9_\-./{}:?=&%]*?)(?:csindex-home|ws-|api/|download|xls|csv|zip|history|historyData|day|daily|kline|perf|index-perf|weight|constituent|industry)(?:[A-Za-z0-9_\-./{}:?=&%]*?))(?P=q)')
 BARE_API_RE = re.compile(r'(?P<url>/(?:csindex-home|ws-[A-Za-z0-9_\-/.\?=&%]*|api/[A-Za-z0-9_\-/.\?=&%]*))')
 SECRET_PAT = re.compile(r'password|passwd|token|secret|\bkey\b|api_key|apikey', re.I)
 CALIBER_KW = ['全收益','净收益','全价','净价','价格','利息','再投资','收益']
@@ -466,6 +466,10 @@ def main():
     gk = RAW_OFFICIAL / '.gitkeep'
     if not gk.exists():
         f = open(gk,'w',encoding='utf-8'); f.write('empty: no official daily\n'); f.close()
+    import sys as _sg
+    _sg.path.insert(0, str(Path(__file__).resolve().parent))
+    from trace_3823 import apply_trace as _apply_trace
+    _apply_trace(EV)
     print('GEN_OK head=' + head + ' codes=12 attempts=' + str(len(attempts)) + ' site_links=' + str(len(site_links)) + ' static=' + str(len(static_urls)) + ' jsapi=' + str(len(api_urls)))
 if __name__ == '__main__':
     main()

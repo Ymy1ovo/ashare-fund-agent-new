@@ -18580,3 +18580,12 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 字段重估：判定规则统一12个（充分调查basic+详情页+双perf+JS发现接口+站点级页面后仍无日度且无gated迹象才unavailable，发现官方授权通道附URL才requires_authorization，关键缺失记unknown）；need_login全unknown（公开端点不能外推，历史服务未查明）；caliber全true但改引官方全称原文indexFullNameCn（净收益/净价/全收益/利息再投资各口径，禁只引indexType）；has_daily_close全false附逐项证据；pubdate/revision保持unknown；has_full_range/has_return_field无日度则false；H00012/N00012与399997CNY02/H20539独立记录结论。
 - 验证器：保留C1-C15并更新（C15覆盖静态+JS逐行有据，行数与manifest一致不硬编码），新增C16资源引用完整性、C17归档SHA交叉、C18接口必有discovery_source、C19状态字段证据一致、C20未知完整性；N1-N12保留更新预期，新增N13篡改need_login、N14篡改caliber、N15删JS归档、N16未知改未同步，全部真改临时副本判定并记预期/实际/退出码/越界0，恢复后基线通过。
 - 全流程FINAL:PASS（gen rc=0、checks-only rc=0、full rc=0；内容20/20；负向18/18含恢复确认；恢复后基线rc=0）；结论分布available=0/partial=0/requires_authorization=0/unavailable=12/unknown=0；实际GET总数330（分码48+站点4+静态275+JS接口3）；DB只读SHA一致，三门禁False；封板目录零改动。
+
+## 2026-12-11 — 阶段3B-8.2.3.3：JavaScript间接数据服务追踪与官方数据可获取状态最终复核
+
+**只改本阶段目录与脚本。不改 app/、tests/、data/、正式数据库与既有封板。**
+
+- 追踪已归档JS中的dataService配置定义、请求封装与业务调用链；建立167行调用清单与调用图；JS发现历史行情相关接口13个并逐个探测（估值序列、无收盘点位；4处无法解析记unknown）。
+- 12指数结论由unavailable×12改为unknown×12（证据不足≠不存在；动态数据服务未全部查明）；need_login等字段unknown化并附理由；caliber引用官方全称原文。
+- 验证器新增C21–C25（配置字段覆盖、调用可追溯、历史调用探测记录、API来源登记、结论字段一致）；负向N17/N18/N19（删除调用映射、伪造历史证据、篡改临时副本SHA可检出）。
+- 内容25/25，负向22/22，恢复后基线通过；DB只读一致，三门禁false。
