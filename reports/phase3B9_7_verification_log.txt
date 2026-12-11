@@ -1,102 +1,72 @@
-阶段3B-9.7 验证日志（83 条累计净值缺失专项溯源审计）
-生成时间: 2026-12-11T18:29:36
-基线 HEAD: 8e27b5878c06e78a6308bb4c2b6b6d9998e57540
-验证脚本: D:/ymy/Temp/verify97.py
+Phase3B9.7.1 验证日志（可补性分类修正 + 官方渠道调查）
+生成时间: 2026-12-11T18:56:09
+基线 HEAD: 3d154e7125b08769d8e6d669d1ce2e02aeea45f1
+验证脚本: /d/ymy/Temp/v971.py
 验证退出码: 0（0=全部通过）
 
-=== 逐项结果 ===
-PASS V1_acc_null_83 db=83
-PASS V1b_matrix_83 matrix=83
-PASS V2_single_share {119}
-PASS V2b_single_fund
-PASS V3_matrix_matches_db db=83 mx=83
-PASS V4_acc_column_empty
-PASS V4b_candidate_empty
-PASS V5_all_source_not_found
-PASS V5b_no_official
-PASS V6a_report_says_83
-PASS V6b_report_says_31273
-PASS V6c_report_money_31190
-PASS V6d_report_single_share
-PASS V6e_report_not_found_not_absent
-PASS V7a_no_substitute
-PASS V7b_no_ffill
-PASS V7c_no_interp
-PASS V7d_no_delete
-PASS V7e_no_inferred
-PASS V7f_no_daily_return_write
-PASS V7g_no_module_change
-PASS V8a_16_diffs
-PASS V8b_span_0123
-PASS V9_db_sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
-PASS V9b_db_size
-PASS V9c_integrity
-PASS V9d_daily_return_empty
-PASS V10_gate_ready_for_backtest
-PASS V10_gate_ready_for_formal_ranking
-PASS V10_gate_benchmark_fully_reproducible
-PASS V11_no_nav_view_change
+=== 本轮修正内容 ===
+1. 矩阵新增 8 列：local_source_search_status / official_source_search_status / official_source_checked / search_timestamp / search_scope / source_url / source_sha256 / evidence_level_src
+2. 全矩阵 fill_status：SOURCE_NOT_FOUND x83 -> UNKNOWN x83（未完成官方逐日检索，不得用 SOURCE_NOT_FOUND）
+3. 审计报告 §4.2：写入本轮官方渠道实际调查（官网可达、fundNav 页面、Thinkive funcNo=741012、未签名探测空结果、未逆向签名）
+4. 路线图 P1-1：写入已验证的官方通道细节与约束
 
-NEGATIVES:
-PASS N1_unit_as_acc_detected
-PASS N2_false_official_detected
-PASS N3_candidate_filled_detected
-PASS N4_not_absent_wording
+=== 官方渠道调查记录（只读）===
+- www.jsfund.cn：DNS 可解析，首页 HTTP 200
+- sitemap urls.txt（60712 条）：确认 /main/fund/{code}/fundNav.shtml 模式；000005 在列
+- 000005 fundNav 页：HTTP 200（约84KB），含 start_time/end_time 查询 UI
+- 数据链路：funddetail.js -> wsService.queryNetFundValueList -> funcNo=741012 -> POST /servlet/json（签名参数）
+- 未签名探测（funcNo=741012，fundcode 与 product_id 各试一次）：HTTP 200 但 results 为空
+- 未逆向签名，未抓取逐日数值；000005 无已归档官方原件（证据目录全文检索）
+
+=== 逐项结果 ===
+PART1-OK
+PASS V1_rows_83 rows=83
+PASS V1b_db_83
+PASS V2_new_cols
+PASS V3_fill_all_unknown
+PASS V4_no_sourcenotfound
+PASS V5_local_searched
+PASS V6_official_unchecked
+PASS V7_official_url
+PASS V8_no_candidate
+PASS V9_single_share
+PASS V10_acc_empty
+PASS V11_rep_unknown83
+PASS V12_rep_zero_snf
+PASS V13_rep_channel
+PASS V14_road_unknown
+PASS V15_road_channel
+PASS V16_db_sha
+PASS V17_db_size
+PASS V18_integrity
+PASS V19_daily_return
+PASS V20_gate_ready_for_backtest
+PASS V20_gate_ready_for_formal_ranking
+PASS V20_gate_benchmark_fully_reproducible
+PART2-OK
+PASS N1_snf_regression_detected
+PASS N2_false_checked_detected
+PASS N3_candidate_detected
+PASS N4_false_official_detected
 PASS N5_baseline_intact
 
-checks 36/36
+checks 28/28
 
-=== 审计结论摘要 ===
-缺失总数 83（net_value）；注意 acc_nav IS NULL 全量为 31273，其中 31190 条属货币基金
-涉及基金本体 1 只（fund_id=90 / 000005 嘉实增强信用债券）
-涉及份额 1 个（share_class_id=119 / 000005 / plain）
-日期区间 2016-12-02 ~ 2019-07-19；占该基金 3340 条的 2.49%
-年份分布: 2016=1, 2017=27, 2018=37, 2019=18
-星期分布: 周五 81、周三 1（2018-02-14）、周四 1（2019-04-04），后两者均为节前最后交易日
-来源: 全部 akshare.fund_open_fund_info_em；导入批次 2026-11-24T10:30:50
-
-=== 成因判定 ===
-已排除（有直接证据）：
-  整条记录丢失      -> unit_nav 全部有值，unit空+acc空=0
-  全库导入字段丢失  -> 同日全库 55 条 net_value 中仅 1 条 acc 空
-  特殊基金类型      -> 同业债券份额无此问题，该基金 3257 条正常
-  分红除息日        -> 83 个缺失日与 46 个 ex_date 零交集
-  折算事件          -> 该基金无折算记录
-证据支持未完全确认：SOURCE_FIELD_MISSING_SUSPECTED（字段级缺失）
-  证据：字段级(unit有/acc无)、时间窗集中、81/83 周五规律、同接口他份额正常、来源单一
-  未确认：无当时原始 HTTP 响应归档，无法区分"源站返回空"与"解析层丢弃"
-  证据等级：L4_third_party_structured
-
-=== 可补性 ===
+=== 分类统计（与 CSV 一致）===
 OFFICIAL_SOURCE_AVAILABLE = 0
 SECONDARY_SOURCE_ONLY    = 0
-SOURCE_NOT_FOUND         = 83（本地已检索，非"官方不存在"）
-UNKNOWN                  = 0
+SOURCE_NOT_FOUND         = 0
+UNKNOWN                  = 83（官方逐日检索未完成；本地已检索无果）
 
-=== 反推不可行性 ===
-段内有 acc 的 563 条记录中，acc-unit 差值 16 种，范围 0.164~0.287，跨度 0.123
-期间 46 次季度分红持续累加 → 不存在固定差值 → 禁止任何反推
-candidate_value 全部留空，未写入任何候选值
-
-=== 数据库只读一致性（审计前/后）===
-路径: D:/ymy/jj-agent/data/fund_agent.db
-连接: sqlite3.connect("file:...?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
+=== 数据库只读状态 ===
 SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b（未变）
 大小: 401461248 字节（未变）
-integrity_check: ok
-acc_nav 缺失(net_value): 83（未变）
-daily_return 非空: 0（未变）
-未执行任何 INSERT/UPDATE/DELETE
+acc_nav 缺失(net_value): 83（未变）；daily_return 非空: 0（未变）；integrity_check: ok
 
 === 交付文件 SHA256 ===
-reports/phase3B9_7_acc_nav_missing_audit.md  7930101f2ee21e6ce3b0379134fbaef9eaebdd80eb0ae6d05a930dda7d903777  10070 bytes
-reports/phase3B9_7_acc_nav_missing_matrix.csv  9fe5d56220000d12ebd98e4eb98ccd798a75956b22d8c69ca8a435abf5e911d6  26270 bytes
-reports/phase3B9_7_acc_nav_missing_roadmap.md  101b13b78dbc2b00e0b487f9d1d2eb958cd21c96eca8501cada8bf410caae8ef  4815 bytes
-
-=== 未解决问题 ===
-1. 无原始响应归档 → 成因只能推证不能确证（P0-1 待做）
-2. 83 条无官方原件 → 全部 SOURCE_NOT_FOUND
-3. 该份额 3B-9.6 序列在 2016-12~2019-07 有 83 个 blocked_null_acc_nav 断点
+reports/phase3B9_7_acc_nav_missing_audit.md  4d73ddbb7aa9e510f1e4a1c9bc87f760c60857a34f505493cf94f547181ebe43  12217 bytes
+reports/phase3B9_7_acc_nav_missing_matrix.csv  b4d6bf86ba488c99a3a6ff1418bcc4aa8633de26a84eff2d010ddb76895f0650  57632 bytes
+reports/phase3B9_7_acc_nav_missing_roadmap.md  9cfff8609789c6df50558449b3fdfa584e749e229953823e3d7cd42d290fe7af  5432 bytes
 
 === 三项业务门禁 ===
 ready_for_backtest=False

@@ -18795,3 +18795,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 交付：主报告（含 83 条完整清单说明）、83 行逐条矩阵 CSV、补证路线图、验证日志。
 - 验证：正向 31 项 + 负向 5 项，**36/36 PASS**。
 - DB SHA `e2046938…`（401,461,248 字节）、integrity_check=ok 均未变；三门禁 false。
+
+## 2026-12-11 — 阶段3B-9.7.1：83 条累计净值缺失可补性分类修正 + 官方渠道调查
+
+**只改 3B-9.7 文档与矩阵。不改数据库/业务代码/测试/门禁；未写入任何候选值、未逆向签名、未抓取逐日数值。**
+
+- 纠正上一轮分类错误：83 条未完成官方逐日检索 → `fill_status` 由 `SOURCE_NOT_FOUND` x83 改为 **`UNKNOWN` x83**；`SOURCE_NOT_FOUND` 计数归零（该值仅用于已明确检索且在记录范围内确实没有的情形）。
+- 矩阵新增 8 列：`local_source_search_status`（=SEARCHED_NOT_FOUND）/ `official_source_search_status`（=UNKNOWN）/ `official_source_checked`（=false）/ `search_timestamp` / `search_scope` / `source_url`（000005 fundNav 页）/ `source_sha256`（空）/ `evidence_level_src`。
+- 官方渠道只读调查（GET 探测）：官网可达；sitemap 确认 `/main/fund/{code}/fundNav.shtml` 模式且 000005 在列；000005 净值页 HTTP 200（含起止日期查询 UI）；数据链路为 Thinkive `wsService.queryNetFundValueList`（funcNo=741012）→ POST `/servlet/json`（签名参数）；未签名探测返回空 results；未逆向签名。000005 无已归档官方原件。
+- 明确边界：官方通道存在 ≠ 已完成逐日取值；同源重采不能冒充独立证据；后续转 OFFICIAL 需逐日查询 + 原始响应 + SHA256 + 累计净值字段核对。
+- 验证：正向 23 项 + 负向 5 项，**28/28 PASS**（负向覆盖 SNF 回退、虚假 checked、填候选值、伪造官方结论四类篡改）。
+- DB SHA `e2046938…`（401,461,248 字节）、integrity_check=ok 均未变；三门禁 false。
