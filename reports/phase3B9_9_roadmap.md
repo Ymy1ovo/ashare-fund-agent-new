@@ -6,6 +6,12 @@
 - 全部观察为第三方来源（L4）；官方签名渠道 BLOCKED；无任何 published_at
 - 正式库零触碰；三门禁 false；无定时任务
 
+## 3B-9.9.1 限定修复说明
+
+- 时区：pingzhong 时间戳一律按 Asia/Shanghai 取日期；已归档的 19,310 条 pingzhong 历史键日期比真实上海日期早一天（注册表不改写，报告 §7A.1 已量化影响范围，后续运行使用修复后解析器）
+- 基线分离：`observation_class` + `forward_observation_eligible` + 幂等迁移；当前前瞻统计 forward_keys=1（仅 000198 基线启动日当天值），严格晚于启动日的为 0
+- 历史 UNKNOWN 永久保持；`published_at` 仍无；`first_observed_at` 不替代官方发布时间
+
 ## P0：先补"能补的最便宜的一环"
 
 ### P0-1 官方查询入口清单（沿用 3B-9.8 P0-2）

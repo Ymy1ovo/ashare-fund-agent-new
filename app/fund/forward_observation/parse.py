@@ -1,16 +1,27 @@
-"""解析层（3B-9.9）。
+"""解析层（3B-9.9，3B-9.9.1 修订版）。
 
 - 只解析，不做任何推断、填充、修正。
 - 解析失败与"无净值"严格区分：前者 PARSE_FAILED，后者 SUCCESS_NO_NAV。
 - 返回数据不符合基本质量要求（日期非法、净值非正）→ DATA_INVALID。
+- 净值日期一律按 Asia/Shanghai（UTC+8，无夏令时）提取；禁止 UTC 取整、
+  禁止简单加一天、禁止静默修正非法日期。
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import re
 from dataclasses import dataclass, field
 
 from . import PARSER_VERSION
+
+try:  # 首选具名时区；缺 tzdata 时回退到等价固定偏移（中国无夏令时）
+    from zoneinfo import ZoneInfo
+    _SHANGHAI = ZoneInfo("Asia/Shanghai")
+except Exception:  # noqa: BLE001
+    _SHANGHAI = _dt.timezone(_dt.timedelta(hours=8), name="Asia/Shanghai")
+
+SHANGHAI_TZ_NAME = "Asia/Shanghai"
 
 
 @dataclass
@@ -33,7 +44,19 @@ _JS_VAR = re.compile(r"var\s+(Data_netWorthTrend|Data_ACWorthTrend)\s*=\s*(\[.*?
 
 
 def _valid_date(s: str) -> bool:
-    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", s or ""))
+    """严格日历日期校验：格式 + 真实存在（如 2026-02-30、2026-13-01 拒绝）。"""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s or ""):
+        return False
+    try:
+        _dt.date.fromisoformat(s)
+    except ValueError:
+        return False
+    return True
+
+
+def timestamp_ms_to_nav_date(ms: int | str) -> str:
+    """Eastmoney 毫秒时间戳 → 净值日期（Asia/Shanghai 转换，禁止 UTC 取整）。"""
+    return _dt.datetime.fromtimestamp(int(ms) / 1000, tz=_SHANGHAI).date().isoformat()
 
 
 def parse_pingzhong(body: bytes) -> ParseOutcome:
@@ -52,11 +75,10 @@ def parse_pingzhong(body: bytes) -> ParseOutcome:
         return ParseOutcome(status="PARSE_FAILED", detail=f"JSON failed: {e}")
     if not items:
         return ParseOutcome(status="SUCCESS_NO_NAV", detail="empty Data_netWorthTrend")
-    import datetime as _dt
     recs: list[ParsedNav] = []
     for it in items:
         try:
-            d = _dt.datetime.fromtimestamp(int(it["x"]) / 1000, tz=_dt.timezone.utc).date().isoformat()
+            d = timestamp_ms_to_nav_date(it["x"])
             v = float(it["y"])
         except Exception:  # noqa: BLE001
             return ParseOutcome(status="DATA_INVALID", detail=f"bad item: {it!r}"[:200])

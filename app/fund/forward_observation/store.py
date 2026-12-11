@@ -70,19 +70,69 @@ def save_registry(root: Path, reg: dict) -> None:
         json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+# 观察系统基线启动日：2026-12-11（首次手动运行日）。
+# nav_date >= 此日的记录才有资格进入前瞻统计；此前日期一律为历史基线，
+# 即使是基线日之后才首次发现，也不得伪装成前瞻新净值。
+BASELINE_START_DATE = "2026-12-11"
+
+CLASS_HISTORICAL_BASELINE = "HISTORICAL_BASELINE"
+CLASS_FORWARD = "FORWARD"
+
+
+def _classify(nav_date: str, baseline_start: str = BASELINE_START_DATE) -> tuple[str, bool]:
+    """返回 (observation_class, forward_observation_eligible)。"""
+    if nav_date >= baseline_start:
+        return CLASS_FORWARD, True
+    return CLASS_HISTORICAL_BASELINE, False
+
+
+def migrate_registry_to_classified(root: Path,
+                                   baseline_start: str = BASELINE_START_DATE,
+                                   migrated_at_utc: str | None = None) -> dict:
+    """将旧注册表迁移为带分类的新格式。幂等：已有 observation_class 的条目跳过。
+
+    对每条未分类记录：原 first_observed_at_utc 原样保留并复制为
+    baseline_first_seen_at_utc（历史审计信息），设置 observation_class、
+    forward_observation_eligible、baseline_imported_at_utc。
+    """
+    reg = load_registry(root)
+    obs = reg.setdefault("observations", {})
+    if migrated_at_utc is None:
+        migrated_at_utc = utcnow()
+    migrated = 0
+    skipped = 0
+    for key, e in obs.items():
+        if "observation_class" in e:
+            skipped += 1
+            continue
+        cls, eligible = _classify(e["nav_date"], baseline_start)
+        e["observation_class"] = cls
+        e["forward_observation_eligible"] = eligible
+        e["baseline_imported_at_utc"] = migrated_at_utc
+        if "first_observed_at_utc" in e:
+            e.setdefault("baseline_first_seen_at_utc", e["first_observed_at_utc"])
+        migrated += 1
+    save_registry(root, reg)
+    return {"migrated": migrated, "skipped": skipped, "total": len(obs)}
+
+
 def record_observations(root: Path, fund_code: str, nav_type: str,
                         source_name: str, evidence_level: str,
                         records: list, observed_at_utc: str,
-                        observation_id_: str) -> dict:
-    """登记一批净值观察。返回 {new_first: n, repeated: n}。
+                        observation_id_: str,
+                        baseline_start: str = BASELINE_START_DATE) -> dict:
+    """登记一批净值观察。返回 {new_first, repeated, new_forward, new_baseline}。
 
     同一 (fund, nav_date, nav_type) 首次出现才写入 first_observed_at_utc，
     后续重复只追加历史，不改写首次时间；净值变化保留逐次记录。
+    新键按 nav_date 与基线启动日划分 HISTORICAL_BASELINE / FORWARD。
     """
     reg = load_registry(root)
     obs = reg.setdefault("observations", {})
     new_first = 0
     repeated = 0
+    new_forward = 0
+    new_baseline = 0
     for r in records:
         key = f"{fund_code}|{r.nav_date}|{nav_type}"
         entry = obs.get(key)
@@ -95,6 +145,7 @@ def record_observations(root: Path, fund_code: str, nav_type: str,
             "evidence_level": evidence_level,
         }
         if entry is None:
+            cls, eligible = _classify(r.nav_date, baseline_start)
             obs[key] = {
                 "fund_code": fund_code,
                 "nav_date": r.nav_date,
@@ -102,11 +153,37 @@ def record_observations(root: Path, fund_code: str, nav_type: str,
                 "first_observed_at_utc": observed_at_utc,
                 "source_name": source_name,
                 "evidence_level": evidence_level,
+                "observation_class": cls,
+                "forward_observation_eligible": eligible,
                 "history": [hist_item],
             }
+            if cls == CLASS_FORWARD:
+                new_forward += 1
+            else:
+                obs[key]["baseline_imported_at_utc"] = observed_at_utc
+                obs[key]["baseline_first_seen_at_utc"] = observed_at_utc
+                new_baseline += 1
             new_first += 1
         else:
             entry["history"].append(hist_item)
             repeated += 1
     save_registry(root, reg)
-    return {"new_first": new_first, "repeated": repeated}
+    return {"new_first": new_first, "repeated": repeated,
+            "new_forward": new_forward, "new_baseline": new_baseline}
+
+
+def forward_stats(root: Path) -> dict:
+    """前瞻统计：只计 forward_observation_eligible=true 且有首次时间的键。"""
+    reg = load_registry(root)
+    obs = reg.get("observations", {})
+    fwd = [e for e in obs.values()
+           if e.get("forward_observation_eligible") and e.get("first_observed_at_utc")]
+    base = [e for e in obs.values() if e.get("observation_class") == CLASS_HISTORICAL_BASELINE]
+    return {
+        "total_keys": len(obs),
+        "historical_baseline_keys": len(base),
+        "forward_keys": len(fwd),
+        "forward_by_fund": sorted(set(e["fund_code"] for e in fwd)),
+        "forward_date_range": ([min(e["nav_date"] for e in fwd),
+                                max(e["nav_date"] for e in fwd)] if fwd else [None, None]),
+    }

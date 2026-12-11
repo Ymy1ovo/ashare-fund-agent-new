@@ -245,3 +245,171 @@ def test_neg_06_build_request_has_no_auth(tmp_path):
     url, headers = build_request("000001", "net_value")
     assert "?" not in url or "sign" not in url.lower()
     assert not any(k.lower() in ("cookie", "authorization", "token") for k in headers)
+
+
+# ==================================================================
+# 阶段 3B-9.9.1 日期时区与历史基线分类专项测试
+# ==================================================================
+def _mkobs(dates_vals, nav_type="net_value"):
+    from app.fund.forward_observation.parse import ParsedNav
+    return [ParsedNav(nav_date=d, nav_value=v, nav_type=nav_type) for d, v in dates_vals]
+
+
+def test_20_shanghai_midnight_boundary():
+    """时间戳 1008604800000（UTC 2001-12-17 16:00）必须解析为 2001-12-18。"""
+    from app.fund.forward_observation.parse import timestamp_ms_to_nav_date
+    assert timestamp_ms_to_nav_date(1008604800000) == "2001-12-18"
+    assert timestamp_ms_to_nav_date("1008604800000") == "2001-12-18"
+
+
+def test_21_shanghai_recent_date():
+    """时间戳 1794326400000 必须解析为 2026-11-11（中国日期优先）。"""
+    from app.fund.forward_observation.parse import timestamp_ms_to_nav_date
+    assert timestamp_ms_to_nav_date(1794326400000) == "2026-11-11"
+
+
+def test_22_utc_china_cross_day_keeps_china():
+    """UTC 日期与中国日期跨日时保留中国日期（非简单 +1 天）。"""
+    from app.fund.forward_observation.parse import parse_pingzhong
+    import json
+    # 2001-12-17 16:00:01 UTC == 2001-12-18 00:00:01 CST
+    body = b'var Data_netWorthTrend = [{"x":1008604801000,"y":1.0}];'
+    out = parse_pingzhong(body)
+    assert out.status == "SUCCESS_WITH_NAV"
+    assert out.records[0].nav_date == "2001-12-18"
+    # 反例：若按 UTC 取整会得到 2001-12-17 —— 显式断言不是它
+    assert out.records[0].nav_date != "2001-12-17"
+    # 同一 UTC 日内、非跨零点的时间戳不受影响
+    body2 = b'var Data_netWorthTrend = [{"x":1700000000000,"y":1.0}];'
+    out2 = parse_pingzhong(body2)
+    assert out2.records[0].nav_date == "2023-11-15"
+
+
+def test_23_valid_date_strings_pass():
+    from app.fund.forward_observation.parse import _valid_date
+    assert _valid_date("2026-01-15") is True
+    assert _valid_date("2026-12-31") is True
+    assert _valid_date("2024-02-29") is True  # 闰年
+
+
+def test_24_invalid_calendar_dates_rejected():
+    """2026-02-30、2026-13-01 必须判 DATA_INVALID，不得静默修正。"""
+    from app.fund.forward_observation.parse import parse_money_lsjz
+    bad1 = json.dumps({"Data": {"LSJZList": [{"FSRQ": "2026-02-30", "DWJZ": "1.0", "LJJZ": "2.0"}]}}).encode()
+    bad2 = json.dumps({"Data": {"LSJZList": [{"FSRQ": "2026-13-01", "DWJZ": "1.0", "LJJZ": "2.0"}]}}).encode()
+    assert parse_money_lsjz(bad1).status == "DATA_INVALID"
+    assert parse_money_lsjz(bad2).status == "DATA_INVALID"
+    # 原始响应字节不得被改写（解析器只读入、不写回）
+    assert b"2026-02-30" in bad1
+
+
+def test_25_migration_classifies_baseline(tmp_path):
+    """旧注册表迁移：历史日期 → HISTORICAL_BASELINE，保留首次时间。"""
+    from app.fund.forward_observation import store as S2
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    # 模拟 3B-9.9 旧格式：剥离分类字段
+    import json as _json
+    rp = tmp_path / "registry.json"
+    _reg = _json.loads(rp.read_text(encoding="utf-8"))
+    for _v in _reg["observations"].values():
+        for _k in ("observation_class", "forward_observation_eligible",
+                   "baseline_imported_at_utc", "baseline_first_seen_at_utc"):
+            _v.pop(_k, None)
+    rp.write_text(_json.dumps(_reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    reg_before = S2.load_registry(tmp_path)
+    firsts = {k: v["first_observed_at_utc"] for k, v in reg_before["observations"].items()}
+    assert all("observation_class" not in v for v in reg_before["observations"].values())
+    stat = S2.migrate_registry_to_classified(tmp_path, baseline_start="2026-12-11")
+    assert stat["migrated"] == len(firsts) and stat["skipped"] == 0
+    reg_after = S2.load_registry(tmp_path)
+    for k, v in reg_after["observations"].items():
+        assert v["observation_class"] == "HISTORICAL_BASELINE"
+        assert v["forward_observation_eligible"] is False
+        assert v["baseline_first_seen_at_utc"] == firsts[k]
+        assert v["first_observed_at_utc"] == firsts[k]
+        assert "baseline_imported_at_utc" in v
+
+
+def test_26_baseline_excluded_from_forward_stats(tmp_path):
+    """历史基线不进入前瞻统计。"""
+    from app.fund.forward_observation import store as S2
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    S2.migrate_registry_to_classified(tmp_path, baseline_start="2026-12-11")
+    st = S2.forward_stats(tmp_path)
+    assert st["historical_baseline_keys"] == 2
+    assert st["forward_keys"] == 0
+    assert st["forward_by_fund"] == []
+
+
+def test_27_new_date_enters_forward_stats(tmp_path):
+    """基线启动日及之后的日期进入前瞻统计。"""
+    from app.fund.forward_observation import store as S2
+    new_body = (b'var Data_netWorthTrend = [{"x":1762819200000,"y":1.5}];')  # 2026-11-11
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(new_body))
+    st = S2.forward_stats(tmp_path)
+    # 2026-11-11 < 2026-12-11 → 仍是基线
+    assert st["forward_keys"] == 0
+    # 用基线启动日之后的日期
+    from app.fund.forward_observation.parse import timestamp_ms_to_nav_date
+    import datetime
+    future_ms = int(datetime.datetime(2026, 12, 20, 0, 0,
+                      tzinfo=datetime.timezone.utc).timestamp() * 1000)
+    assert timestamp_ms_to_nav_date(future_ms) == "2026-12-20"
+    fb = ('var Data_netWorthTrend = [{"x":%d,"y":1.6}];' % future_ms).encode()
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(fb))
+    st2 = S2.forward_stats(tmp_path)
+    assert st2["forward_keys"] == 1
+    assert st2["forward_by_fund"] == ["999999"]
+
+
+def test_28_late_discovered_history_not_forward(tmp_path):
+    """基线启动日之后才发现的历史日期，仍不得计入前瞻统计。"""
+    from app.fund.forward_observation import store as S2
+    old_body = b'var Data_netWorthTrend = [{"x":1700000000000,"y":1.0}];'  # 2023-11-15
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(old_body))
+    st = S2.forward_stats(tmp_path)
+    assert st["forward_keys"] == 0
+    assert st["historical_baseline_keys"] == 1
+    reg = S2.load_registry(tmp_path)
+    e = next(iter(reg["observations"].values()))
+    assert e["observation_class"] == "HISTORICAL_BASELINE"
+    assert e["forward_observation_eligible"] is False
+
+
+def test_29_migration_idempotent(tmp_path):
+    """迁移重复执行幂等：第二次全跳过，内容不变。"""
+    from app.fund.forward_observation import store as S2
+    import hashlib
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    import json as _json2
+    _rp = tmp_path / "registry.json"
+    _rg = _json2.loads(_rp.read_text(encoding="utf-8"))
+    for _v in _rg["observations"].values():
+        for _k in ("observation_class", "forward_observation_eligible",
+                   "baseline_imported_at_utc", "baseline_first_seen_at_utc"):
+            _v.pop(_k, None)
+    _rp.write_text(_json2.dumps(_rg, ensure_ascii=False, indent=2), encoding="utf-8")
+    r1 = S2.migrate_registry_to_classified(tmp_path, baseline_start="2026-12-11")
+    snap = (tmp_path / "registry.json").read_bytes()
+    h1 = hashlib.sha256(snap).hexdigest()
+    r2 = S2.migrate_registry_to_classified(tmp_path, baseline_start="2026-12-11")
+    h2 = hashlib.sha256((tmp_path / "registry.json").read_bytes()).hexdigest()
+    assert r1["migrated"] == 2 and r2 == {"migrated": 0, "skipped": 2, "total": 2}
+    assert h1 == h2
+
+
+def test_30_forward_first_observed_not_overwritten(tmp_path):
+    """前瞻首次时间不被覆盖；原始响应 SHA 不变。"""
+    from app.fund.forward_observation import store as S2
+    import datetime
+    future_ms = int(datetime.datetime(2026, 12, 20, 0, 0,
+                      tzinfo=datetime.timezone.utc).timestamp() * 1000)
+    fb = ('var Data_netWorthTrend = [{"x":%d,"y":1.6}];' % future_ms).encode()
+    r1 = R.run_once(_fund(), tmp_path, transport=_fake_ok(fb))
+    sha1 = r1["response_sha256"]
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(fb))
+    reg = S2.load_registry(tmp_path)
+    e = next(iter(reg["observations"].values()))
+    assert len(e["history"]) == 2
+    assert e["first_observed_at_utc"] == e["history"][0]["observed_at_utc"]
+    assert sha1 == hashlib.sha256(fb).hexdigest()

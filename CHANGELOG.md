@@ -18851,3 +18851,28 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 规则：单基金单请求、无自动重试、失败隔离、dry-run 零写入、文件拒绝覆盖、SHA 不符拒绝落盘、first_observed 只增不改、历史 UNKNOWN 永久保持。
 - 测试：21 项全过（15 正向 + 6 负向，行为断言）。
 - DB SHA `e2046938…`（401,461,248 字节）、integrity_check=ok 均未变；三门禁 false。
+
+## 2026-12-11 — 阶段3B-9.9.1：时区偏移修复与历史基线前瞻分离（验收限定修复）
+
+**只修两处缺陷，不重构、不扩样本、不加自动任务、不碰签名接口。**
+
+- 时区修复（`parse.py`）：pingzhong 毫秒时间戳改按 `Asia/Shanghai` 取日期（`timestamp_ms_to_nav_date()`，zoneinfo 缺失时回退等价固定 UTC+8）；删除 UTC 取整；货币 `FSRQ` 字符串保持原语义；`_valid_date()` 升级为格式 + 真实日历双重校验（2026-02-30/2026-13-01 判 DATA_INVALID，不静默修正）。
+- 影响范围（已实测）：重解析 6 个归档原始响应逐条比对 —— 4 只 pingzhong 基金共 **19,310 条整体早一天**（东财时间戳均为北京时间零点即 UTC 前一日 16:00）；货币 20 条不受影响。已存注册表键**不改写、不重键、不删除**（证据优先），后续运行使用修复后解析器；报告 §7A.1 已完整记录。
+- 基线分离（`store.py`）：新增 `observation_class`（HISTORICAL_BASELINE/FORWARD）、`forward_observation_eligible`、`baseline_imported_at_utc`、`baseline_first_seen_at_utc`；`record_observations` 按 `nav_date >= 2026-12-11`（基线启动日）划分；`migrate_registry_to_classified()` 幂等迁移（真实注册表执行：migrated=19330, skipped=0；复跑 migrated=0, skipped=19330）。
+- 迁移结果：HISTORICAL_BASELINE=19,329（eligible=false），FORWARD=**1**（仅 `000198|2026-12-11|money_yield`，基线启动日当天值）；原 `first_observed_at_utc` 原样保留并复制；严格晚于启动日的新净值 **0 条**（如实记 0，不充数）。
+- 规则：基线启动日之后才发现的历史日期仍判基线、不计前瞻；`published_at` 仍无；`first_observed_at` 不替代官方发布时间；历史 UNKNOWN 永久保持。
+- 测试：专项 32 项全过（原 21 + 新增 11 日期/基线测试，断言具体日期值）；全量回归见验证日志。
+- DB SHA `e2046938…`（401,461,248 字节）、integrity_check=ok 均未变；三门禁 false。
+
+## 2026-12-11 — 阶段3B-9.9.1：时区偏移修复与历史基线前瞻分离（验收限定修复）
+
+**只修两处缺陷，不重构、不扩样本、不加自动任务、不碰签名接口。**
+
+- 时区修复（`parse.py`）：pingzhong 毫秒时间戳改按 `Asia/Shanghai` 取日期（`timestamp_ms_to_nav_date()`，zoneinfo 缺失时回退等价固定 UTC+8）；删除 UTC 取整；货币 `FSRQ` 字符串保持原语义；`_valid_date()` 升级为格式 + 真实日历双重校验（2026-02-30/2026-13-01 判 DATA_INVALID，不静默修正）。
+- 影响范围（已实测）：重解析 6 个归档原始响应逐条比对 —— 4 只 pingzhong 基金共 **19,310 条整体早一天**（东财时间戳均为北京时间零点即 UTC 前一日 16:00）；货币 20 条不受影响。已存注册表键**不改写、不重键、不删除**（证据优先），后续运行使用修复后解析器；报告 §7A.1 已完整记录。
+- 基线分离（`store.py`）：新增 `observation_class`（HISTORICAL_BASELINE/FORWARD）、`forward_observation_eligible`、`baseline_imported_at_utc`、`baseline_first_seen_at_utc`；`record_observations` 按 `nav_date >= 2026-12-11`（基线启动日）划分；`migrate_registry_to_classified()` 幂等迁移（真实注册表执行：migrated=19330, skipped=0；复跑 migrated=0, skipped=19330）。
+- 迁移结果：HISTORICAL_BASELINE=19,329（eligible=false），FORWARD=**1**（仅 `000198|2026-12-11|money_yield`，基线启动日当天值）；原 `first_observed_at_utc` 原样保留并复制；严格晚于启动日的新净值 **0 条**（如实记 0，不充数）。
+- 规则：基线启动日之后才发现的历史日期仍判基线、不计前瞻；`published_at` 仍无；`first_observed_at` 不替代官方发布时间；历史 UNKNOWN 永久保持。
+- 测试：专项 32 项全过（原 21 + 新增 11 日期/基线测试，断言具体日期值）；全量回归 **4584 passed / 2 failed**（失败均在 3B-6.x 的 `test_3b6_2_3_4_6_0_g004.py`，该文件孤立运行 69/69 通过且与本阶段模块零导入关联，与本轮改动无关；详见验证日志）。
+- 执行期间发现与本任务无关的工作区变更（3B-6.x 一报告一测试 + 两个 0 字节 tmp 文件，mtime 19:43/19:46），已恢复原状、不纳入本次提交，事件已记入验证日志；正式库 mtime/SHA 未受影响。
+- DB SHA `e2046938…`（401,461,248 字节）、integrity_check=ok 均未变；三门禁 false。
