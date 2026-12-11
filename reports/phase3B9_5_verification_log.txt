@@ -1,0 +1,79 @@
+Phase3B9.5 验证日志（历史净值数据质量与时点可用性审计）
+生成时间: 2026-12-11T16:05:06
+基线 HEAD: 5046bc79e568ac412eb87fc1aa535129dc9a0d69
+验证脚本: D:/ymy/Temp/verify95b.py
+验证退出码: 0（0=全部通过）
+
+=== 正向检查（V1-V11）===
+PASS V1_cov_rows_149 rows=149
+PASS V1b_shares_149
+PASS V2_with_nav_86 with=86
+PASS V2b_no_nav_63
+PASS V3_zero_nav_all_terminated
+PASS V4_no_nonpositive
+PASS V4b_no_dup
+PASS V4c_no_acc_lt_unit
+PASS V5_daily_return_all_null
+PASS V6_no_disclosure_col
+PASS V6b_point_in_time_all_unknown
+PASS V7_money_no_unitnav
+PASS V7b_netvalue_no_per10k
+PASS V8a_report_245656
+PASS V8b_report_86_149
+PASS V8c_report_63
+PASS V8d_anomaly_15
+PASS V8e_anomaly_624
+PASS V9_no_delete_claim
+PASS V9b_roadmap_no_delete
+PASS V10_db_sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+PASS V10b_db_size
+PASS V10c_sha_in_report
+PASS V11_gate_ready_for_backtest
+PASS V11_gate_ready_for_formal_ranking
+PASS V11_gate_benchmark_fully_reproducible
+
+NEGATIVES:
+PASS N1_fake_disclosure_claim_detected
+PASS N2_acc_as_adjusted_detected
+PASS N3_money_yield_confusion_detected
+PASS N4_descriptive_as_backtest_detected
+PASS N5_terminated_zero_nav_tamper_detected bad=1
+PASS N6_baseline_intact
+
+checks 32/32
+
+=== 负向测试说明（N1-N6）===
+N1 伪造"已有披露日期字段"的结论 -> 检测器可识别（锚点替换后原文消失）
+N2 把累计净值说成复权净值 -> 检测器可识别
+N3 把货币每万份收益当单位净值收益 -> 检测器可识别
+N4 把描述性资格等同回测资格 -> 检测器可识别
+N5 篡改 CSV 使 terminated 基金显示有净值 -> 检测器可识别 bad=1
+N6 基线未被篡改：terminated 基金净值记录数仍为 0
+（负向测试均在内存/临时副本上进行，未修改任何交付文件或数据库）
+
+=== 数据库只读状态 ===
+路径: D:/ymy/jj-agent/data/fund_agent.db
+连接方式: sqlite3.connect("file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro", uri=True) + PRAGMA temp_store=MEMORY
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+大小: 401461248 字节
+审计前后一致: 是（基线 e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b）
+
+=== 交付文件 SHA256 ===
+reports/phase3B9_5_nav_quality_audit.md  d26d13be97320756e6c93f740f1ad12b2ae552b7929e242e2419ef8920967f46  11010 bytes
+reports/phase3B9_5_nav_coverage_matrix.csv  335d0c3e04f394ed7012d6b6303977699aec0064128810b64ed4600d8a192f73  33666 bytes
+reports/phase3B9_5_nav_anomaly_matrix.csv  e48b1c104203ade02ba934d0ac455e0b27ea286dc8aa5746d030b88c084df0fc  1494 bytes
+reports/phase3B9_5_nav_evidence_roadmap.md  91d073b96d5b51d9571f2430c99708ecda3841028294451e89dadb9475e642aa  3602 bytes
+
+=== 未解决问题（须下轮处理）===
+1. 披露日期 0/245,656（表内无字段）→ 阻断一切时点研究
+2. 63 个 terminated 份额零净值（41 只基金）→ 幸存者偏差
+3. daily_return 全表空
+4. 6 次份额折算无场外拆分记录，折算比例 unknown
+5. acc_nav 缺 83 条
+6. 624 条 net_value 落非交易日（618 季末/552 周末）→ 性质待核
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
+（只读确认 app/fund/benchmark_engine/service.py::overall_gate，未修改）
