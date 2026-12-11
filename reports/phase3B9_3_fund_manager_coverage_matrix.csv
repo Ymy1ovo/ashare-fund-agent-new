@@ -1,4 +1,4 @@
-﻿fund_id,fund_code,fund_name,fund_type_l1,fund_type_l2,lifecycle_status,mgr_rows,dated_rows,distinct_mgr,date_integrity,official_evidence,ability,open_issue
+﻿fund_id,fund_code,fund_name,fund_type_l1,fund_type_l2,lifecycle_status,mgr_rows,dated_rows,distinct_name_text,date_integrity,official_evidence,ability,open_issue
 14,000051,华夏沪深300ETF联接,指数型-股票,,unknown,2,1,1,部分（起始1/结束0）,0（无官方原件）,PARTIAL,1条记录缺起始日；1条在任记录无离任日；官方原件0
 15,110020,易方达沪深300ETF联接,指数型-股票,,unknown,4,3,3,部分（起始3/结束1）,0（无官方原件）,PARTIAL,1条记录缺起始日；2条在任记录无离任日；官方原件0
 16,161725,招商中证白酒指数(LOF),指数型-股票,股票型-标准指数,unknown,3,2,2,部分（起始2/结束1）,0（无官方原件）,PARTIAL,1条记录缺起始日；1条在任记录无离任日；官方原件0

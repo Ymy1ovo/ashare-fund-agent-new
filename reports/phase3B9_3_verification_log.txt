@@ -1,30 +1,24 @@
-PASS V1_matrix_rows_eq_master rows=120 master=120
-PASS V2_mgr_flag_matches_db mismatch=0
-PASS V3_mgr_rows_sum_21 sum=21
-PASS V4_ability_sum_120 {'PARTIAL': 7, 'NONE': 2, 'NOT_APPLICABLE': 111}
-PASS V4_full_is_zero FULL=0
-PASS V4_partial_7 PARTIAL=7
-PASS V4_none_2 NONE=2
-PASS V4_na_111 NA=111
-PASS V5_report_has_ability_PARTIAL PARTIAL=7
-PASS V5_report_has_ability_NONE NONE=2
-PASS V5_report_has_ability_NOT_APPLICABLE NOT_APPLICABLE=111
-PASS V6_matrix_not_share_coded matrix=120 shares=149
-PASS V7_start_12
-PASS V7_end_4
-PASS V7_official_0
-PASS V7_am_13
-PASS V7_snap_8
-PASS V8_no_false_claim_官方原件_13
-PASS V8_no_false_claim_官方原件13
-PASS V8_no_false_claim_已取得管理人官网原件
-PASS V9_gate_ready_for_backtest_false
-PASS V9_gate_ready_for_formal_ranking_false
-PASS V9_gate_benchmark_fully_reproducible_false
-PASS V10_db_sha_unchanged e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
-PASS V10_db_sha_in_report
-PASS V10_roadmap_exists
-PASS V11_persons_17 n=17
-PASS V11_report_17
+PASS A1_matrix_is_120
+PASS A2_mgr_rows_21
+PASS A3_col_renamed
+PASS A4_no_false_person_claim
+PASS A5_text_count_documented
+PASS A6_raw18_documented
+PASS A7_no_person_id_disclosed
+PASS A8_split_limitation
+PASS B1_cross_fund_unknown
+PASS B2_only_proves_string
+PASS B3_cannot_prove_list
+PASS B4_no_zero_claim
+PASS B5_roadmap_fixed
+PASS C1_9of120
+PASS C2_official_0of21
+PASS C3_ability_7_2_111
+PASS C4_ability_counts {'PARTIAL': 7, 'NONE': 2, 'NOT_APPLICABLE': 111}
+PASS D_gate_ready_for_backtest
+PASS D_gate_ready_for_formal_ranking
+PASS D_gate_benchmark_fully_reproducible
+PASS E1_db_sha
+PASS E2_db_size
 
-checks 28/28
+checks 22/22
