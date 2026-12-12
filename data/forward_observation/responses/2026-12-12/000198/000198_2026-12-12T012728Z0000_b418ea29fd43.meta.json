@@ -1,0 +1,20 @@
+{
+  "observation_id": "000198_2026-12-12T012728Z0000_b418ea29fd43",
+  "fund_code": "000198",
+  "source_name": "eastmoney_money_lsjz",
+  "source_kind": "third_party",
+  "evidence_level": "L4_third_party_structured",
+  "request_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000198&pageIndex=1&pageSize=20&startDate=&endDate=&_=1797038848753",
+  "request_method": "GET",
+  "request_started_at_utc": "2026-12-12T01:27:28+00:00",
+  "request_finished_at_utc": "2026-12-12T01:27:28+00:00",
+  "request_status": "ok",
+  "http_status": 200,
+  "response_content_type": "application/json; charset=utf-8",
+  "response_sha256": "b418ea29fd43125962e4353ba2dd4bb7788dd84760f1fafe0dfd0c541b4cdb8c",
+  "prototype_version": "0.1.0-3B-9.9",
+  "parse_status": "SUCCESS_WITH_NAV",
+  "parse_detail": "20 money_yield points",
+  "evidence_schema_version": 1,
+  "archived_at_utc": "2026-12-12T01:27:28+00:00"
+}

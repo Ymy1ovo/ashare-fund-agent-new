@@ -1,0 +1,55 @@
+Phase3B-9.10 验证日志（前瞻观察实际运行验证）
+生成时间: 2026-12-12（验证脚本 /d/ymy/Temp/v911.py，退出码 0）
+基线 HEAD: 59a4f30a8d8529648fc3cff1217aa73613fa6185
+
+=== 逐项结果 ===
+PASS V1_sha
+PASS V2_size
+PASS V3_integrity
+PASS V4_dr0
+PASS V5_acc83
+PASS V6_total 23435
+PASS V7_fwd_zero 0
+PASS V8_maxnav
+PASS V9_new_interp 4105
+PASS V10_five_responses 5
+PASS V11_sha_match mismatch=0 files=5
+PASS V12_old_intact 6
+PASS V13_rep_run_date
+PASS V14_rep_fwd0
+PASS V15_csv5
+PASS V16_gate_ready_for_backtest
+PASS V16_gate_ready_for_formal_ranking
+PASS V16_gate_benchmark_fully_reproducible
+NEGATIVES:
+PASS N1_db_untouched
+PASS N2_no_pubtime
+PASS N3_no_rekey_loss
+PASS N4_no_future_nav
+
+checks 22/22
+
+=== 说明 ===
+- V6/V7: 运行后注册表 23435 键，全部历史基线，前瞻 0
+- V8/N4: 全库最大 nav_date 仍为 2026-12-11（2026-12-12 为周六，无交易）
+- V9: 4105 个新键全部带 asia_shanghai_calendar_day（新解析器）
+- V10/V11: 当日 5 个响应文件（050002/000051/000001/000005/000198 各一），SHA 逐字节复核 0 不匹配
+- V12: 昨日 6 个归档文件原样保留
+- V14: 报告如实记录累计前瞻 0
+- N2: 注册表无任何 published_at 字段
+- N3: 注册表只增不减（19330 -> 23435），无重键、无删除
+
+=== 数据库只读状态 ===
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b（64 位，未变）
+大小: 401461248 字节（未变）；integrity_check: ok
+acc_nav 缺失(net_value): 83（未变）；daily_return 非空: 0（未变）
+未执行任何 INSERT/UPDATE/DELETE；conftest 生产库守卫全程生效；正式库 mtime 未变。
+
+=== 业务边界 ===
+官方签名渠道仍 BLOCKED；first_observed 未冒充 published_at；历史 UNKNOWN 永久保持
+未注册定时任务/后台服务；未扩大到 50 只；未改回测/排名/引擎。
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
