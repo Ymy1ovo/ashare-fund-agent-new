@@ -9,7 +9,7 @@
 ## 3B-9.9.1 限定修复说明
 
 - 时区：pingzhong 时间戳一律按 Asia/Shanghai 取日期；已归档的 19,310 条 pingzhong 历史键日期比真实上海日期早一天（注册表不改写，报告 §7A.1 已量化影响范围，后续运行使用修复后解析器）
-- 基线分离：`observation_class` + `forward_observation_eligible` + 幂等迁移；当前前瞻统计 forward_keys=1（仅 000198 基线启动日当天值），严格晚于启动日的为 0
+- 基线分离：`observation_class` + `forward_observation_eligible` + 幂等迁移；基线启动日当天及之前一律历史基线（严格大于），当前前瞻统计 forward_keys=0；日期解释口径已全量标记（pingzhong 19,310 条 `utc_calendar_day`/parser 0.1.0，货币 20 条 `source_string_date`），新记录带当前解析器版本 0.2.0
 - 历史 UNKNOWN 永久保持；`published_at` 仍无；`first_observed_at` 不替代官方发布时间
 
 ## P0：先补"能补的最便宜的一环"

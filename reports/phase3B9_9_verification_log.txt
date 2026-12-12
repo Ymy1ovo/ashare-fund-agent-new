@@ -73,3 +73,26 @@ benchmark_fully_reproducible=False
 - 该文件与本阶段模块零导入关联（grep forward_observation/app.fund 无命中）；本阶段改动面仅 forward_observation/*、registry.json、3B-9.9 报告/测试、CHANGELOG
 - 结论：2 项失败与本轮改动无关（疑为全量排序依赖或预存问题）；本阶段专项 32/32 通过不受影响
 - 上述"异常事件记录"中被恢复的该文件修改，恰好弱化了这两项断言；已恢复为 HEAD 版本，不纳入本次提交
+
+=== 3B-9.9.2 验证（验证脚本 /d/ymy/Temp/v993.py，退出码 0）===
+PASS B1_total 19330
+PASS B2_zero_forward 0
+PASS B3_all_baseline 19330
+PASS B4_boundary_day
+PASS B5_first_kept
+PASS B6_pingzhong_marked utc_calendar_day=19310
+PASS B7_money_marked source_string_date=20
+PASS B8_parser_old all 0.1.0
+PASS B10_pkg_version 0.2.0
+PASS D1_sha / D2_size / D3_integrity / D4_dr0
+PASS G_ready_for_backtest / G_ready_for_formal_ranking / G_benchmark_fully_reproducible
+PASS R1_strict / R2_counts / R3_csv_sums
+NEGATIVES: N1_no_rekey / N2_no_overwrite_first / N3_forward_empty / N4_money_not_utc 全部 PASS
+checks 24/24
+
+=== 全量失败归因对照 ===
+- 基线 c3c32fe 孤立运行上述 2 测试：2 passed
+- 当前 WIP 孤立运行上述 2 测试：2 passed
+- 含 3B-9.9 专项的 41 项联合运行：41 passed
+- 全量套件（cf002b3 干净树）：4584 passed, 2 failed（同 2 项，顺序依赖型预存失败）
+- 结论：两边行为一致（孤立通过/全量序相关失败）；本轮改动与该测试模块零导入关联，非本轮回归；不修改、不弱化该测试

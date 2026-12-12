@@ -413,3 +413,141 @@ def test_30_forward_first_observed_not_overwritten(tmp_path):
     assert len(e["history"]) == 2
     assert e["first_observed_at_utc"] == e["history"][0]["observed_at_utc"]
     assert sha1 == hashlib.sha256(fb).hexdigest()
+
+
+# ==================================================================
+# 阶段 3B-9.9.2 基线启动日边界与日期解释口径专项测试
+# ==================================================================
+def test_31_baseline_day_is_not_forward(tmp_path):
+    """基线启动日当天（2026-12-11）的记录必须归入历史基线，不得进入前瞻统计。"""
+    from app.fund.forward_observation import store as S2
+    day_ms = 1796918400000  # 2026-12-11 00:00:00 +08:00 == 2026-12-10 16:00:00Z
+    from app.fund.forward_observation.parse import timestamp_ms_to_nav_date
+    assert timestamp_ms_to_nav_date(day_ms) == "2026-12-11"
+    body = ('var Data_netWorthTrend = [{"x":%d,"y":1.5}];' % day_ms).encode()
+    r = R.run_once(_fund(), tmp_path, transport=_fake_ok(body))
+    assert r["status"] == "SUCCESS_WITH_NAV"
+    reg = S2.load_registry(tmp_path)
+    assert len(reg["observations"]) == 1
+    e = next(iter(reg["observations"].values()))
+    assert e["nav_date"] == "2026-12-11"
+    assert e["observation_class"] == "HISTORICAL_BASELINE"
+    assert e["forward_observation_eligible"] is False
+    st = S2.forward_stats(tmp_path)
+    assert st["forward_keys"] == 0
+    assert st["historical_baseline_keys"] == 1
+
+
+def _strip_to_legacy_format(tmp_path):
+    """剥离新分类字段，模拟 3B-9.9.0 旧注册表（UTC 解析器、无解释口径）。"""
+    import json as _js
+    rp = tmp_path / "registry.json"
+    reg = _js.loads(rp.read_text(encoding="utf-8"))
+    for v in reg["observations"].values():
+        for k in ("observation_class", "forward_observation_eligible",
+                  "baseline_imported_at_utc", "baseline_first_seen_at_utc",
+                  "date_interpretation", "parser_version"):
+            v.pop(k, None)
+        for h in v.get("history", []):
+            h.pop("parser_version", None)
+    rp.write_text(_js.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def test_32_legacy_pingzhong_marked_utc_interpretation(tmp_path):
+    """旧 pingzhong 记录标记为 utc_calendar_day 旧口径，parser 0.1.0。"""
+    from app.fund.forward_observation import store as S2
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    _strip_to_legacy_format(tmp_path)
+    S2.stamp_legacy_interpretation(tmp_path)
+    reg = S2.load_registry(tmp_path)
+    for e in reg["observations"].values():
+        assert e["date_interpretation"] == "utc_calendar_day"
+        assert e["parser_version"] == "0.1.0"
+        for h in e["history"]:
+            assert h["parser_version"] == "0.1.0"
+
+
+def test_33_money_not_marked_utc_offset(tmp_path):
+    """货币基金 FSRQ 字符串记录标记为 source_string_date，不得误标 UTC 偏移。"""
+    from app.fund.forward_observation import store as S2
+    R.run_once(_fund("000198", "money_yield"), tmp_path, transport=_fake_ok(MONEY_BODY))
+    _strip_to_legacy_format(tmp_path)
+    S2.stamp_legacy_interpretation(tmp_path)
+    reg = S2.load_registry(tmp_path)
+    assert len(reg["observations"]) == 2
+    for e in reg["observations"].values():
+        assert e["date_interpretation"] == "source_string_date"
+        assert e["date_interpretation"] != "utc_calendar_day"
+        assert e["parser_version"] == "0.1.0"
+
+
+def test_34_new_records_use_current_parser_version(tmp_path):
+    """新记录使用当前解析器版本与 Asia/Shanghai 口径。"""
+    from app.fund.forward_observation import store as S2
+    from app.fund.forward_observation import PARSER_VERSION
+    assert PARSER_VERSION == "0.2.0"
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    reg = S2.load_registry(tmp_path)
+    for e in reg["observations"].values():
+        assert e["date_interpretation"] == "asia_shanghai_calendar_day"
+        assert e["parser_version"] == "0.2.0"
+        for h in e["history"]:
+            assert h["parser_version"] == "0.2.0"
+
+
+def test_35_repeat_keeps_first_and_version_history(tmp_path):
+    """重复观察不覆盖首次时间；各次历史保留各自解析器版本。"""
+    from app.fund.forward_observation import store as S2
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    first = S2.load_registry(tmp_path)
+    k = next(iter(first["observations"]))
+    t0 = first["observations"][k]["first_observed_at_utc"]
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    reg = S2.load_registry(tmp_path)
+    e = reg["observations"][k]
+    assert e["first_observed_at_utc"] == t0
+    assert len(e["history"]) == 2
+    assert all(h["parser_version"] == "0.2.0" for h in e["history"])
+
+
+def test_36_stamp_and_reclassify_idempotent(tmp_path):
+    """stamp 与 reclassify 重复执行幂等；reclassify 只降级不删除。"""
+    from app.fund.forward_observation import store as S2
+    import hashlib as _hl
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    _strip_to_legacy_format(tmp_path)
+    s1 = S2.stamp_legacy_interpretation(tmp_path)
+    assert s1["stamped"] == 2 and s1["skipped"] == 0
+    s2 = S2.stamp_legacy_interpretation(tmp_path)
+    assert s2 == {"stamped": 0, "skipped": 2, "total": 2}
+    h1 = _hl.sha256((tmp_path / "registry.json").read_bytes()).hexdigest()
+    r1 = S2.reclassify_baseline_boundary(tmp_path)
+    # PING_BODY 日期 2023 年 → 已是基线，无需纠正
+    assert r1["fixed"] == 0
+    h2 = _hl.sha256((tmp_path / "registry.json").read_bytes()).hexdigest()
+    assert h1 == h2
+
+
+def test_37_reclassify_fixes_boundary_day(tmp_path):
+    """基线启动日当天被误标 FORWARD 的记录可被纠正，且保留首次时间。"""
+    from app.fund.forward_observation import store as S2
+    import json as _js
+    day_ms = 1796918400000  # 2026-12-11 00:00:00 +08:00
+    body = ('var Data_netWorthTrend = [{"x":%d,"y":1.5}];' % day_ms).encode()
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(body))
+    # 人为模拟旧规则（>=）下的误标
+    rp = tmp_path / "registry.json"
+    reg = _js.loads(rp.read_text(encoding="utf-8"))
+    for e in reg["observations"].values():
+        e["observation_class"] = "FORWARD"
+        e["forward_observation_eligible"] = True
+    rp.write_text(_js.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    r = S2.reclassify_baseline_boundary(tmp_path, baseline_start="2026-12-11")
+    assert r == {"fixed": 1, "kept_forward": 0, "total": 1}
+    reg2 = S2.load_registry(tmp_path)
+    e = next(iter(reg2["observations"].values()))
+    assert e["observation_class"] == "HISTORICAL_BASELINE"
+    assert e["forward_observation_eligible"] is False
+    assert "first_observed_at_utc" in e and "baseline_first_seen_at_utc" in e
+    st = S2.forward_stats(tmp_path)
+    assert st["forward_keys"] == 0 and st["historical_baseline_keys"] == 1

@@ -6,5 +6,6 @@
 from __future__ import annotations
 
 PROTOTYPE_VERSION = "0.1.0-3B-9.9"
-PARSER_VERSION = "0.1.0"
+# 0.2.0：净值日期改按 Asia/Shanghai 取整（3B-9.9.1）；0.1.0 为 UTC 取整旧口径
+PARSER_VERSION = "0.2.0"
 EVIDENCE_SCHEMA_VERSION = 1

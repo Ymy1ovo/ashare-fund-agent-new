@@ -12,7 +12,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import EVIDENCE_SCHEMA_VERSION
+from . import EVIDENCE_SCHEMA_VERSION, PARSER_VERSION
 
 
 def utcnow() -> str:
@@ -71,19 +71,36 @@ def save_registry(root: Path, reg: dict) -> None:
 
 
 # 观察系统基线启动日：2026-12-11（首次手动运行日）。
-# nav_date >= 此日的记录才有资格进入前瞻统计；此前日期一律为历史基线，
+# 只有 nav_date 严格晚于此日的记录才有资格进入前瞻统计；
+# nav_date <= 基线启动日的记录一律为历史基线（含启动日当天取得的历史全量），
 # 即使是基线日之后才首次发现，也不得伪装成前瞻新净值。
 BASELINE_START_DATE = "2026-12-11"
 
 CLASS_HISTORICAL_BASELINE = "HISTORICAL_BASELINE"
 CLASS_FORWARD = "FORWARD"
 
+# 日期解释口径（3B-9.9.2）：新旧解析器产生的日期含义不同，必须显式区分，
+# 不得无差别混用。
+DATE_INTERP_UTC = "utc_calendar_day"            # 0.1.0 旧解析器：UTC 取整
+DATE_INTERP_SOURCE_STRING = "source_string_date"  # 货币 FSRQ 字符串：源站原样
+DATE_INTERP_SHANGHAI = "asia_shanghai_calendar_day"  # >=0.2.0：按北京时间取整
+
 
 def _classify(nav_date: str, baseline_start: str = BASELINE_START_DATE) -> tuple[str, bool]:
-    """返回 (observation_class, forward_observation_eligible)。"""
-    if nav_date >= baseline_start:
+    """返回 (observation_class, forward_observation_eligible)。
+
+    严格大于基线启动日才算 FORWARD；启动日当天及之前均为历史基线。
+    """
+    if nav_date > baseline_start:
         return CLASS_FORWARD, True
     return CLASS_HISTORICAL_BASELINE, False
+
+
+def _date_interpretation(nav_type: str) -> str:
+    """当前解析器版本下新记录的日期解释口径。"""
+    if nav_type == "money_yield":
+        return DATE_INTERP_SOURCE_STRING
+    return DATE_INTERP_SHANGHAI
 
 
 def migrate_registry_to_classified(root: Path,
@@ -116,6 +133,63 @@ def migrate_registry_to_classified(root: Path,
     return {"migrated": migrated, "skipped": skipped, "total": len(obs)}
 
 
+# 旧解析器版本号（3B-9.9 首轮运行，UTC 取整口径；代码与行为证据见 git 历史）。
+LEGACY_PARSER_VERSION = "0.1.0"
+
+
+def stamp_legacy_interpretation(root: Path) -> dict:
+    """给缺少日期解释标记的旧记录补标记。幂等，只填空缺字段。
+
+    - money_yield：source_string_date（FSRQ 字符串，UTC 偏移不适用）
+    - net_value：utc_calendar_day（旧解析器 UTC 取整口径）
+    不触碰 first_observed_at、净值数值、历史版本、SHA；只增标，不改值。
+    """
+    reg = load_registry(root)
+    obs = reg.get("observations", {})
+    stamped = 0
+    skipped = 0
+    for e in obs.values():
+        if "date_interpretation" in e:
+            skipped += 1
+            continue
+        if e.get("nav_type") == "money_yield":
+            e["date_interpretation"] = DATE_INTERP_SOURCE_STRING
+        else:
+            e["date_interpretation"] = DATE_INTERP_UTC
+        e.setdefault("parser_version", LEGACY_PARSER_VERSION)
+        for h in e.get("history", []):
+            h.setdefault("parser_version", LEGACY_PARSER_VERSION)
+        stamped += 1
+    save_registry(root, reg)
+    return {"stamped": stamped, "skipped": skipped, "total": len(obs)}
+
+
+def reclassify_baseline_boundary(root: Path,
+                                 baseline_start: str = BASELINE_START_DATE) -> dict:
+    """将基线启动日当天及之前却被标为 FORWARD 的记录纠正为历史基线。
+
+    只降级、不删除、不重键；first_observed_at 原样保留并确保
+    baseline_first_seen_at_utc 存在。幂等。
+    """
+    reg = load_registry(root)
+    obs = reg.get("observations", {})
+    fixed = 0
+    already = 0
+    for e in obs.values():
+        if e.get("observation_class") != CLASS_FORWARD:
+            continue
+        if e.get("nav_date", "") > baseline_start:
+            already += 1  # 真正晚于启动日：保持 FORWARD
+            continue
+        e["observation_class"] = CLASS_HISTORICAL_BASELINE
+        e["forward_observation_eligible"] = False
+        e.setdefault("baseline_imported_at_utc", e.get("first_observed_at_utc"))
+        e.setdefault("baseline_first_seen_at_utc", e.get("first_observed_at_utc"))
+        fixed += 1
+    save_registry(root, reg)
+    return {"fixed": fixed, "kept_forward": already, "total": len(obs)}
+
+
 def record_observations(root: Path, fund_code: str, nav_type: str,
                         source_name: str, evidence_level: str,
                         records: list, observed_at_utc: str,
@@ -143,6 +217,7 @@ def record_observations(root: Path, fund_code: str, nav_type: str,
             "observation_id": observation_id_,
             "source_name": source_name,
             "evidence_level": evidence_level,
+            "parser_version": PARSER_VERSION,
         }
         if entry is None:
             cls, eligible = _classify(r.nav_date, baseline_start)
@@ -155,6 +230,8 @@ def record_observations(root: Path, fund_code: str, nav_type: str,
                 "evidence_level": evidence_level,
                 "observation_class": cls,
                 "forward_observation_eligible": eligible,
+                "date_interpretation": _date_interpretation(nav_type),
+                "parser_version": PARSER_VERSION,
                 "history": [hist_item],
             }
             if cls == CLASS_FORWARD:

@@ -104,13 +104,15 @@
 - **货币基金**：`FSRQ` 字符串保持原始日期语义（未改动）；`_valid_date()` 升级为格式 + 真实日历双重校验，`2026-02-30`、`2026-13-01` 判 `DATA_INVALID`，不静默修正。
 - **影响范围（已实测）**：重解析 6 个归档原始响应并逐条比对 —— 4 只 pingzhong 基金共 **19,310 条全部早一天**（050002/5658、000051/4236、000001/6063、000005/3353，每条恰好 +1 天；东财时间戳均为北京时间零点即 UTC 前一日 16:00）；货币 20 条不受影响（字符串日期）。
 - **对已存注册表的影响**：19,330 条历史键的 `nav_date` 均来自旧解析器，其中 19,310 条 pingzhong 键的日期比真实上海日期早一天。**注册表不改写、不重键、不删记录**（原始证据 + 审计可追溯优先）；后续运行一律使用修复后解析器，新键日期正确。两代键并存时以 `observation_class` 与解析器版本区分，不得混算。
+- **日期解释口径标记（3B-9.9.2 新增）**：已对全部 19,330 条补标 `date_interpretation` + `parser_version`（`stamp_legacy_interpretation()`，幂等；不触碰 `first_observed_at_utc`、数值、历史版本、SHA）。其中 19,310 条 pingzhong 记录标 `utc_calendar_day` / parser `0.1.0`（旧 UTC 取整口径，有 3B-9.9.1 代码与本轮重解析比对为证）；20 条货币 `FSRQ` 字符串记录标 `source_string_date` / parser `0.1.0`（字符串日期，不受 UTC 偏移影响）。新记录一律带当前解析器版本（`0.2.0`）与 `asia_shanghai_calendar_day`（净值型）或 `source_string_date`（货币型），逐次观察历史同样携带版本号。
 
-### 7A.2 历史初始化基线与未来前瞻观察分离（已实现）
+### 7A.2 历史初始化基线与未来前瞻观察分离（已实现，3B-9.9.2 收紧为严格大于）
 
 - **问题**：首次手动运行把 5 只基金的完整历史序列（19,330 键）全部记为"首次观察"，会污染未来新增净值的前瞻统计。
-- **实现**：注册表条目新增 `observation_class`（`HISTORICAL_BASELINE` / `FORWARD`）、`forward_observation_eligible`、`baseline_imported_at_utc`、`baseline_first_seen_at_utc`；`record_observations` 按 `nav_date >= 2026-12-11`（基线启动日）划分；`migrate_registry_to_classified()` 迁移旧表（幂等，已在真实注册表执行：migrated=19330, skipped=0；复跑 migrated=0, skipped=19330）。
-- **迁移结果（真实注册表）**：`HISTORICAL_BASELINE` = 19,329（`forward_observation_eligible=false`），`FORWARD` = **1**（仅 `000198|2026-12-11|money_yield`，即基线启动日当天的余额宝收益）。原 `first_observed_at_utc` 原样保留，并复制为 `baseline_first_seen_at_utc`。
-- **前瞻统计口径**（`forward_stats()`）：只计 `forward_observation_eligible=true` 且有首次时间的键。当前：forward_keys=1（000198，2026-12-11）；**严格晚于基线启动日（>2026-12-11）新出现的净值：0 条** —— 如实记 0，不把历史记录充数。
+- **实现**：注册表条目新增 `observation_class`（`HISTORICAL_BASELINE` / `FORWARD`）、`forward_observation_eligible`、`baseline_imported_at_utc`、`baseline_first_seen_at_utc`；`record_observations` 按 `nav_date > 2026-12-11`（基线启动日，**严格大于**）划分；`migrate_registry_to_classified()` 迁移旧表（幂等）。
+- **3B-9.9.2 边界修正**：原 `>=` 规则把基线启动日当天（2026-12-11）的 1 条记录（`000198|2026-12-11|money_yield`）划入 FORWARD；现统一为**启动日当天及之前一律历史基线**，只有 `nav_date > 2026-12-11` 才允许进入前瞻。`reclassify_baseline_boundary()` 已在真实注册表执行纠正（fixed=1），`first_observed_at_utc` 原样保留。
+- **迁移结果（真实注册表，修正后）**：`HISTORICAL_BASELINE` = **19,330**（`forward_observation_eligible=false`），`FORWARD` = **0**。原 `first_observed_at_utc` 原样保留，并复制为 `baseline_first_seen_at_utc`。
+- **前瞻统计口径**（`forward_stats()`）：只计 `forward_observation_eligible=true` 且有首次时间的键。当前：forward_keys=0；**基线启动日之后新出现的净值：0 条** —— 如实记 0，不把历史记录充数。
 - **规则**：基线启动日之后才发现的历史日期（如重跑拉回 2026-11-20）仍判 `HISTORICAL_BASELINE`，不计入前瞻；`published_at` 仍然没有取得，`first_observed_at` 不能替代官方发布时间。
 
 ## 8. 数据库只读一致性（运行前/后）
