@@ -29,6 +29,9 @@ from app.fund.normalize import (
     base_fund_name, detect_share_class_type, is_money_fund,
     parse_cash_per_share, to_float, to_iso_date,
 )
+from app.fund.nav_quality import (
+    NavPayloadError, parse_nav_payload, validate_nav_date,
+)
 from app.fund.repo_base import now_iso
 from app.fund.repo_nav import NavRepository
 from app.fund.repo_quality import QualityRepository
@@ -258,74 +261,60 @@ class FundIngestor:
     # ------------------------------------------------------------ 净值
     def ingest_nav(self, code: str, sc_id: int, *,
                    is_money: bool, stats: IngestStats | None = None) -> dict:
-        """导入单只基金的净值。货币基金走独立分支，不伪装成单位净值。"""
+        """导入单只基金的净值。无效净值/日期拒绝写入并给出原因。"""
         stats = stats or IngestStats()
         ts = now_iso()
-
+        source = SOURCE_MONEY if is_money else SOURCE_NAV
+        kind = "money_yield" if is_money else "net_value"
         if is_money:
-            rows = self._fetch_money(code) or []
-            recs = []
-            for r in rows:
-                per10k = to_float(r.get("per_10k_yield"))
-                if per10k is None:
-                    continue
-                recs.append(NavRecord(
-                    nav_date=to_iso_date(r.get("nav_date")) or "",
-                    nav_kind="money_yield",
-                    per_10k_yield=per10k,
-                    seven_day_annual=to_float(r.get("seven_day_annual")),
-                    source=SOURCE_MONEY,
-                    ingested_at=ts,
-                ))
-            recs = [x for x in recs if x.nav_date]
-            res = self.nav.upsert_nav_batch(sc_id, recs)
+            raw = self._fetch_money(code) or []
+        else:
+            raw = {"unit": self._fetch_nav(code, "unit") or [],
+                   "acc": self._fetch_nav(code, "acc") or []}
+        try:
+            recs, rejects = parse_nav_payload(
+                raw, money=is_money, source=source, ingested_at=ts,
+                missing_primary_as_reject=False)
+        except NavPayloadError as exc:
+            out = {"kind": kind, "inserted": 0, "updated": 0, "unchanged": 0,
+                   "rejected": 0, "skipped": 0, "skipped_lower_source": 0,
+                   "reject_details": [{"stage": "parse", "reason": "parse_failed",
+                                       "detail": str(exc)}],
+                   "rows": 0, "parse_failed": True}
+            if not is_money:
+                out.update({"unit_only_dates": 0, "acc_only_dates": 0})
+            return out
+        if rejects:
+            out = {"kind": kind, "inserted": 0, "updated": 0, "unchanged": 0,
+                   "rejected": len(rejects), "skipped": len(rejects),
+                   "skipped_lower_source": 0,
+                   "reject_details": [
+                       {"stage": "parse", "reason": "quality_rejected",
+                        "detail": reason} for reason in rejects],
+                   "rows": 0}
+            if not is_money:
+                out.update({"unit_only_dates": 0, "acc_only_dates": 0})
+            return out
+
+        res = self.nav.upsert_nav_batch(sc_id, recs)
+        if is_money:
             stats.money_written += res["inserted"] + res["updated"]
             return {"kind": "money_yield", **res, "rows": len(recs)}
 
-        unit_rows = self._fetch_nav(code, "unit") or []
-        acc_rows = self._fetch_nav(code, "acc") or []
-
-        unit_map = {}
-        for r in unit_rows:
-            d = to_iso_date(r.get("nav_date"))
-            v = to_float(r.get("unit_nav"))
-            if d and v is not None:
-                unit_map[d] = v
-        acc_map = {}
-        for r in acc_rows:
-            d = to_iso_date(r.get("nav_date"))
-            v = to_float(r.get("acc_nav"))
-            if d and v is not None:
-                acc_map[d] = v
-
-        # 两个接口日期不一致：不丢弃，取并集并把缺口记进数据质量表
-        all_dates = sorted(set(unit_map) | set(acc_map))
-        recs = []
-        unit_only, acc_only = [], []
-        for d in all_dates:
-            u = unit_map.get(d)
-            a = acc_map.get(d)
-            if u is not None and a is None:
-                unit_only.append(d)
-            elif u is None and a is not None:
-                acc_only.append(d)
-            # unit_nav 必须非空才写入净净值行（DDL 约束）
-            if u is None:
-                continue
-            recs.append(NavRecord(
-                nav_date=d, nav_kind="net_value",
-                unit_nav=u, acc_nav=a,
-                source=SOURCE_NAV, ingested_at=ts,
-            ))
-
-        res = self.nav.upsert_nav_batch(sc_id, recs)
         stats.nav_written += res["inserted"] + res["updated"]
-
-        # 留痕：日期不匹配
+        unit_only = [r.nav_date for r in recs if r.acc_nav is None]
+        unit_dates = {r.nav_date for r in recs}
+        acc_dates = set()
+        for r in raw.get("acc") or []:
+            d, _ = validate_nav_date(r.get("nav_date"))
+            acc_raw = r.get("acc_nav")
+            if d and acc_raw is not None and str(acc_raw).strip() != "":
+                acc_dates.add(d)
+        acc_only = sorted(acc_dates - unit_dates)
         if unit_only or acc_only:
             detail = (f"单位净值独有 {len(unit_only)} 日，累计净值独有 {len(acc_only)} 日；"
                       f"示例 单位独有={unit_only[:3]} 累计独有={acc_only[:3]}")
-            cur = self.quality.record(DataQualityRecord(
+            self.quality.record(DataQualityRecord(
                 table_name="fund_nav_daily",
                 record_key=f"{code}:date_mismatch",
                 check_name="unit_acc_date_mismatch",
@@ -335,11 +324,8 @@ class FundIngestor:
                 checked_at=ts,
             ))
             stats.quality_written += 1
-
-        return {"kind": "net_value", **res,
-                "rows": len(recs),
-                "unit_only_dates": len(unit_only),
-                "acc_only_dates": len(acc_only)}
+        return {"kind": "net_value", **res, "rows": len(recs),
+                "unit_only_dates": len(unit_only), "acc_only_dates": len(acc_only)}
 
     # ------------------------------------------------------------ 分红
     def ingest_dividends(self, code: str, sc_id: int, *,

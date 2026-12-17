@@ -9,6 +9,7 @@ import sqlite3
 from pathlib import Path
 
 from app.fund.models import DividendRecord, NavRecord
+from app.fund.nav_quality import nav_record_problems
 from app.fund.repo_base import get_conn, source_confidence, use_conn
 
 
@@ -42,6 +43,23 @@ class NavRepository:
             return stats
         with use_conn(self.db_path, conn) as conn:
             for rec in records:
+                problems = nav_record_problems(rec)
+                if problems:
+                    fields = sorted({f for f, _ in problems})
+                    detail = "; ".join(f"{f}={r}" for f, r in problems)
+                    stats["rejected"] += 1
+                    stats["skipped"] += 1
+                    stats["reject_details"].append({
+                        "share_class_id": share_class_id,
+                        "nav_date": rec.nav_date,
+                        "nav_kind": rec.nav_kind,
+                        "reason": "invalid_nav_record",
+                        "fields": fields,
+                        "detail": detail,
+                        "existing_source": None,
+                        "incoming_source": str(rec.source),
+                    })
+                    continue
                 existing = conn.execute(
                     """SELECT source, unit_nav, acc_nav, per_10k_yield,
                               seven_day_annual, daily_return
@@ -49,6 +67,32 @@ class NavRepository:
                        WHERE share_class_id=? AND nav_date=? AND nav_kind=?""",
                     (share_class_id, rec.nav_date, rec.nav_kind)).fetchone()
                 if existing is None:
+                    if rec.nav_kind == "net_value" and rec.unit_nav is None:
+                        stats["rejected"] += 1
+                        stats["skipped"] += 1
+                        stats["reject_details"].append({
+                            "share_class_id": share_class_id,
+                            "nav_date": rec.nav_date,
+                            "nav_kind": rec.nav_kind,
+                            "reason": "missing_unit_nav",
+                            "fields": ["unit_nav"],
+                            "existing_source": None,
+                            "incoming_source": str(rec.source),
+                        })
+                        continue
+                    if rec.nav_kind == "money_yield" and rec.per_10k_yield is None:
+                        stats["rejected"] += 1
+                        stats["skipped"] += 1
+                        stats["reject_details"].append({
+                            "share_class_id": share_class_id,
+                            "nav_date": rec.nav_date,
+                            "nav_kind": rec.nav_kind,
+                            "reason": "missing_per_10k_yield",
+                            "fields": ["per_10k_yield"],
+                            "existing_source": None,
+                            "incoming_source": str(rec.source),
+                        })
+                        continue
                     conn.execute(
                         """INSERT INTO fund_nav_daily
                            (share_class_id, nav_date, nav_kind, unit_nav, acc_nav,

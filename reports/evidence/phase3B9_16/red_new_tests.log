@@ -1,0 +1,1865 @@
+.FF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFF.FFFFFFFFFFFFFFFFFFFFFF.FFFF [ 97%]
+F.                                                                       [100%]
+================================== FAILURES ===================================
+________________ test_to_float_rejects_nonfinite_values[inf0] _________________
+
+bad = inf
+
+    @pytest.mark.parametrize("bad", [
+        float("nan"), float("inf"), float("-inf"), "nan", "inf", "-inf",
+        "Infinity", "-Infinity"])
+    def test_to_float_rejects_nonfinite_values(bad):
+>       assert to_float(bad) is None
+E       assert inf is None
+E        +  where inf = to_float(inf)
+
+tests\test_3b9_16_data_quality.py:103: AssertionError
+________________ test_to_float_rejects_nonfinite_values[-inf0] ________________
+
+bad = -inf
+
+    @pytest.mark.parametrize("bad", [
+        float("nan"), float("inf"), float("-inf"), "nan", "inf", "-inf",
+        "Infinity", "-Infinity"])
+    def test_to_float_rejects_nonfinite_values(bad):
+>       assert to_float(bad) is None
+E       assert -inf is None
+E        +  where -inf = to_float(-inf)
+
+tests\test_3b9_16_data_quality.py:103: AssertionError
+________________ test_to_float_rejects_nonfinite_values[inf1] _________________
+
+bad = 'inf'
+
+    @pytest.mark.parametrize("bad", [
+        float("nan"), float("inf"), float("-inf"), "nan", "inf", "-inf",
+        "Infinity", "-Infinity"])
+    def test_to_float_rejects_nonfinite_values(bad):
+>       assert to_float(bad) is None
+E       AssertionError: assert inf is None
+E        +  where inf = to_float('inf')
+
+tests\test_3b9_16_data_quality.py:103: AssertionError
+________________ test_to_float_rejects_nonfinite_values[-inf1] ________________
+
+bad = '-inf'
+
+    @pytest.mark.parametrize("bad", [
+        float("nan"), float("inf"), float("-inf"), "nan", "inf", "-inf",
+        "Infinity", "-Infinity"])
+    def test_to_float_rejects_nonfinite_values(bad):
+>       assert to_float(bad) is None
+E       AssertionError: assert -inf is None
+E        +  where -inf = to_float('-inf')
+
+tests\test_3b9_16_data_quality.py:103: AssertionError
+______________ test_to_float_rejects_nonfinite_values[Infinity] _______________
+
+bad = 'Infinity'
+
+    @pytest.mark.parametrize("bad", [
+        float("nan"), float("inf"), float("-inf"), "nan", "inf", "-inf",
+        "Infinity", "-Infinity"])
+    def test_to_float_rejects_nonfinite_values(bad):
+>       assert to_float(bad) is None
+E       AssertionError: assert inf is None
+E        +  where inf = to_float('Infinity')
+
+tests\test_3b9_16_data_quality.py:103: AssertionError
+______________ test_to_float_rejects_nonfinite_values[-Infinity] ______________
+
+bad = '-Infinity'
+
+    @pytest.mark.parametrize("bad", [
+        float("nan"), float("inf"), float("-inf"), "nan", "inf", "-inf",
+        "Infinity", "-Infinity"])
+    def test_to_float_rejects_nonfinite_values(bad):
+>       assert to_float(bad) is None
+E       AssertionError: assert -inf is None
+E        +  where -inf = to_float('-Infinity')
+
+tests\test_3b9_16_data_quality.py:103: AssertionError
+______ test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-02-30] _______
+
+bad = '2024-02-30'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '2024-02-30' is None
+E        +  where '2024-02-30' = to_iso_date('2024-02-30')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+______ test_to_iso_date_rejects_invalid_calendar_or_garbage[2023-02-29] _______
+
+bad = '2023-02-29'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '2023-02-29' is None
+E        +  where '2023-02-29' = to_iso_date('2023-02-29')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+______ test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-13-01] _______
+
+bad = '2024-13-01'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '2024-13-01' is None
+E        +  where '2024-13-01' = to_iso_date('2024-13-01')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+______ test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-00-10] _______
+
+bad = '2024-00-10'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '2024-00-10' is None
+E        +  where '2024-00-10' = to_iso_date('2024-00-10')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+____ test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-04-29junk] _____
+
+bad = '2024-04-29junk'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '2024-04-29' is None
+E        +  where '2024-04-29' = to_iso_date('2024-04-29junk')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+______ test_to_iso_date_rejects_invalid_calendar_or_garbage[not-a-date] _______
+
+bad = 'not-a-date'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert 'not-a-date' is None
+E        +  where 'not-a-date' = to_iso_date('not-a-date')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+______ test_to_iso_date_rejects_invalid_calendar_or_garbage[2024/04/29] _______
+
+bad = '2024/04/29'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '2024/04/29' is None
+E        +  where '2024/04/29' = to_iso_date('2024/04/29')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+__________ test_to_iso_date_rejects_invalid_calendar_or_garbage[15] ___________
+
+bad = '15'
+
+    @pytest.mark.parametrize("bad", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-00-10",
+        "2024-04-29junk", "not-a-date", "2024/04/29", "15",
+    ])
+    def test_to_iso_date_rejects_invalid_calendar_or_garbage(bad):
+>       assert to_iso_date(bad) is None
+E       AssertionError: assert '15' is None
+E        +  where '15' = to_iso_date('15')
+
+tests\test_3b9_16_data_quality.py:114: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[nan0] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in0')
+bad_unit = nan
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[inf0] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in1')
+bad_unit = inf
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[-inf] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in2')
+bad_unit = -inf
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[0.0] _______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in3')
+bad_unit = 0.0
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[-0.5] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in4')
+bad_unit = -0.5
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[nan1] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in5')
+bad_unit = 'nan'
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_unit_nav_without_writes[inf1] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in6')
+bad_unit = 'inf'
+
+    @pytest.mark.parametrize("bad_unit", [
+        float("nan"), float("inf"), float("-inf"), 0.0, -0.5, "nan", "inf"])
+    def test_initial_import_rejects_invalid_unit_nav_without_writes(tmp_path, bad_unit):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": bad_unit},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:134: AssertionError
+______ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[0.0] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in7')
+bad_acc = 0.0
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_____ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[-1.0] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in8')
+bad_acc = -1.0
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_____ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[nan0] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in9')
+bad_acc = nan
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_____ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[inf0] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in10')
+bad_acc = inf
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_____ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[-inf] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in11')
+bad_acc = -inf
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_____ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[nan1] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in12')
+bad_acc = 'nan'
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_____ test_initial_import_rejects_invalid_acc_nav_and_marks_reason[inf1] ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_in13')
+bad_acc = 'inf'
+
+    @pytest.mark.parametrize("bad_acc", [
+        0.0, -1.0, float("nan"), float("inf"), float("-inf"), "nan", "inf"])
+    def test_initial_import_rejects_invalid_acc_nav_and_marks_reason(tmp_path, bad_acc):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": bad_acc},
+        ]
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:160: AssertionError
+_ test_initial_import_rejects_bad_future_and_unreasonable_dates[2024-02-30-\u65e5\u671f\u975e\u6cd5] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_ba0')
+bad_date = '2024-02-30', token = '日期非法'
+
+    @pytest.mark.parametrize("bad_date,token", [
+        ("2024-02-30", "日期非法"),
+        ("2023-02-29", "日期非法"),
+        ("2024-13-01", "日期非法"),
+        ("2024-01-02garbage", "日期非法"),
+        ("2099-01-01", "未来"),
+        ("1980-01-01", "过早"),
+    ])
+    def test_initial_import_rejects_bad_future_and_unreasonable_dates(tmp_path, bad_date, token):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": bad_date, "unit_nav": 1.0}]
+        acc = [{"nav_date": bad_date, "acc_nav": 1.2}]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:183: AssertionError
+_ test_initial_import_rejects_bad_future_and_unreasonable_dates[2023-02-29-\u65e5\u671f\u975e\u6cd5] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_ba1')
+bad_date = '2023-02-29', token = '日期非法'
+
+    @pytest.mark.parametrize("bad_date,token", [
+        ("2024-02-30", "日期非法"),
+        ("2023-02-29", "日期非法"),
+        ("2024-13-01", "日期非法"),
+        ("2024-01-02garbage", "日期非法"),
+        ("2099-01-01", "未来"),
+        ("1980-01-01", "过早"),
+    ])
+    def test_initial_import_rejects_bad_future_and_unreasonable_dates(tmp_path, bad_date, token):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": bad_date, "unit_nav": 1.0}]
+        acc = [{"nav_date": bad_date, "acc_nav": 1.2}]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:183: AssertionError
+_ test_initial_import_rejects_bad_future_and_unreasonable_dates[2024-13-01-\u65e5\u671f\u975e\u6cd5] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_ba2')
+bad_date = '2024-13-01', token = '日期非法'
+
+    @pytest.mark.parametrize("bad_date,token", [
+        ("2024-02-30", "日期非法"),
+        ("2023-02-29", "日期非法"),
+        ("2024-13-01", "日期非法"),
+        ("2024-01-02garbage", "日期非法"),
+        ("2099-01-01", "未来"),
+        ("1980-01-01", "过早"),
+    ])
+    def test_initial_import_rejects_bad_future_and_unreasonable_dates(tmp_path, bad_date, token):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": bad_date, "unit_nav": 1.0}]
+        acc = [{"nav_date": bad_date, "acc_nav": 1.2}]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:183: AssertionError
+_ test_initial_import_rejects_bad_future_and_unreasonable_dates[2024-01-02garbage-\u65e5\u671f\u975e\u6cd5] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_ba3')
+bad_date = '2024-01-02garbage', token = '日期非法'
+
+    @pytest.mark.parametrize("bad_date,token", [
+        ("2024-02-30", "日期非法"),
+        ("2023-02-29", "日期非法"),
+        ("2024-13-01", "日期非法"),
+        ("2024-01-02garbage", "日期非法"),
+        ("2099-01-01", "未来"),
+        ("1980-01-01", "过早"),
+    ])
+    def test_initial_import_rejects_bad_future_and_unreasonable_dates(tmp_path, bad_date, token):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": bad_date, "unit_nav": 1.0}]
+        acc = [{"nav_date": bad_date, "acc_nav": 1.2}]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:183: AssertionError
+_ test_initial_import_rejects_bad_future_and_unreasonable_dates[2099-01-01-\u672a\u6765] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_ba4')
+bad_date = '2099-01-01', token = '未来'
+
+    @pytest.mark.parametrize("bad_date,token", [
+        ("2024-02-30", "日期非法"),
+        ("2023-02-29", "日期非法"),
+        ("2024-13-01", "日期非法"),
+        ("2024-01-02garbage", "日期非法"),
+        ("2099-01-01", "未来"),
+        ("1980-01-01", "过早"),
+    ])
+    def test_initial_import_rejects_bad_future_and_unreasonable_dates(tmp_path, bad_date, token):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": bad_date, "unit_nav": 1.0}]
+        acc = [{"nav_date": bad_date, "acc_nav": 1.2}]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:183: AssertionError
+_ test_initial_import_rejects_bad_future_and_unreasonable_dates[1980-01-01-\u8fc7\u65e9] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_import_rejects_ba5')
+bad_date = '1980-01-01', token = '过早'
+
+    @pytest.mark.parametrize("bad_date,token", [
+        ("2024-02-30", "日期非法"),
+        ("2023-02-29", "日期非法"),
+        ("2024-13-01", "日期非法"),
+        ("2024-01-02garbage", "日期非法"),
+        ("2099-01-01", "未来"),
+        ("1980-01-01", "过早"),
+    ])
+    def test_initial_import_rejects_bad_future_and_unreasonable_dates(tmp_path, bad_date, token):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": bad_date, "unit_nav": 1.0}]
+        acc = [{"nav_date": bad_date, "acc_nav": 1.2}]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:183: AssertionError
+____ test_unit_and_acc_are_validated_separately_and_missing_acc_stays_null ____
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_unit_and_acc_are_validate0')
+
+    def test_unit_and_acc_are_validated_separately_and_missing_acc_stays_null(tmp_path):
+        db = _make_db(tmp_path)
+        unit = [{"nav_date": "2024-01-02", "unit_nav": 1.25}]
+        # 没有 acc 行：单位净值单独有效，acc_nav 必须保持 NULL，不能复制 unit_nav
+        r = _nav_initial(db, unit, []).ingest_one("099101")
+        assert r.status == ST_INGESTED, r.reason
+        row = _rows(db, "SELECT unit_nav, acc_nav FROM fund_nav_daily")[0]
+        assert row["unit_nav"] == 1.25 and row["acc_nav"] is None
+    
+        # acc 合法、unit 非正：不能因为 acc 正常就放行 unit；拒绝原因只指向 unit_nav
+        db2 = tmp_path / "unit_bad.db"
+        ensure_fund_schema(db2)
+        ensure_3b4_2_schema(db2)
+        ensure_3b4_4_schema(db2)
+        r2 = _nav_initial(
+            db2,
+            [{"nav_date": "2024-01-02", "unit_nav": -1.0}],
+            [{"nav_date": "2024-01-02", "acc_nav": 2.0}],
+        ).ingest_one("099101")
+>       assert r2.status == ST_REJECTED
+E       AssertionError: assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:228: AssertionError
+_ test_initial_and_refresh_consistently_reject_invalid_values[acc_nav--1.0-acc_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_and_refresh_consi0')
+bad_kind = 'acc_nav', bad_value = -1.0, token = 'acc_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("inf"), "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+    ])
+    def test_initial_and_refresh_consistently_reject_invalid_values(
+            tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        base_unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        base_acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        r0 = _nav_initial(db, base_unit, base_acc).ingest_one("099101")
+        assert r0.status == ST_INGESTED, r0.reason
+        before = db_fingerprint(db)["sha256"]
+    
+        new_unit = base_unit + [{"nav_date": "2024-01-04", "unit_nav": 1.2}]
+        new_acc = base_acc + [{"nav_date": "2024-01-04", "acc_nav": 1.4}]
+        target = new_unit if bad_kind == "unit_nav" else new_acc
+        target[-1][bad_kind] = bad_value
+        r = _nav_initial(db, new_unit, new_acc).ingest_one("099101")
+        assert r.status == ST_REJECTED, r.reason
+        assert r.refresh.get("rejected") == 1
+        assert any(token in str(x) for x in (r.refresh.get("reasons") or []))
+        assert _count(db, "fund_nav_daily") == 2
+        assert db_fingerprint(db)["sha256"] == before
+    
+        # 首次导入同样值 → 完全不写
+        db2 = tmp_path / "first.db"
+        ensure_fund_schema(db2)
+        ensure_3b4_2_schema(db2)
+        ensure_3b4_4_schema(db2)
+        unit_bad = [dict(x) for x in base_unit]
+        acc_bad = [dict(x) for x in base_acc]
+        (unit_bad if bad_kind == "unit_nav" else acc_bad)[0][bad_kind] = bad_value
+        r_first = _nav_initial(db2, unit_bad, acc_bad).ingest_one("099101")
+>       assert r_first.status == ST_REJECTED
+E       AssertionError: assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:275: AssertionError
+_ test_initial_and_refresh_consistently_reject_invalid_values[acc_nav-inf-acc_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_and_refresh_consi1')
+bad_kind = 'acc_nav', bad_value = inf, token = 'acc_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("inf"), "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+    ])
+    def test_initial_and_refresh_consistently_reject_invalid_values(
+            tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        base_unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        base_acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        r0 = _nav_initial(db, base_unit, base_acc).ingest_one("099101")
+        assert r0.status == ST_INGESTED, r0.reason
+        before = db_fingerprint(db)["sha256"]
+    
+        new_unit = base_unit + [{"nav_date": "2024-01-04", "unit_nav": 1.2}]
+        new_acc = base_acc + [{"nav_date": "2024-01-04", "acc_nav": 1.4}]
+        target = new_unit if bad_kind == "unit_nav" else new_acc
+        target[-1][bad_kind] = bad_value
+        r = _nav_initial(db, new_unit, new_acc).ingest_one("099101")
+        assert r.status == ST_REJECTED, r.reason
+        assert r.refresh.get("rejected") == 1
+        assert any(token in str(x) for x in (r.refresh.get("reasons") or []))
+        assert _count(db, "fund_nav_daily") == 2
+        assert db_fingerprint(db)["sha256"] == before
+    
+        # 首次导入同样值 → 完全不写
+        db2 = tmp_path / "first.db"
+        ensure_fund_schema(db2)
+        ensure_3b4_2_schema(db2)
+        ensure_3b4_4_schema(db2)
+        unit_bad = [dict(x) for x in base_unit]
+        acc_bad = [dict(x) for x in base_acc]
+        (unit_bad if bad_kind == "unit_nav" else acc_bad)[0][bad_kind] = bad_value
+        r_first = _nav_initial(db2, unit_bad, acc_bad).ingest_one("099101")
+>       assert r_first.status == ST_REJECTED
+E       AssertionError: assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:275: AssertionError
+_ test_initial_and_refresh_consistently_reject_invalid_values[acc_nav-nan-acc_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_and_refresh_consi2')
+bad_kind = 'acc_nav', bad_value = nan, token = 'acc_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("inf"), "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+    ])
+    def test_initial_and_refresh_consistently_reject_invalid_values(
+            tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        base_unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        base_acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        r0 = _nav_initial(db, base_unit, base_acc).ingest_one("099101")
+        assert r0.status == ST_INGESTED, r0.reason
+        before = db_fingerprint(db)["sha256"]
+    
+        new_unit = base_unit + [{"nav_date": "2024-01-04", "unit_nav": 1.2}]
+        new_acc = base_acc + [{"nav_date": "2024-01-04", "acc_nav": 1.4}]
+        target = new_unit if bad_kind == "unit_nav" else new_acc
+        target[-1][bad_kind] = bad_value
+        r = _nav_initial(db, new_unit, new_acc).ingest_one("099101")
+        assert r.status == ST_REJECTED, r.reason
+        assert r.refresh.get("rejected") == 1
+        assert any(token in str(x) for x in (r.refresh.get("reasons") or []))
+        assert _count(db, "fund_nav_daily") == 2
+        assert db_fingerprint(db)["sha256"] == before
+    
+        # 首次导入同样值 → 完全不写
+        db2 = tmp_path / "first.db"
+        ensure_fund_schema(db2)
+        ensure_3b4_2_schema(db2)
+        ensure_3b4_4_schema(db2)
+        unit_bad = [dict(x) for x in base_unit]
+        acc_bad = [dict(x) for x in base_acc]
+        (unit_bad if bad_kind == "unit_nav" else acc_bad)[0][bad_kind] = bad_value
+        r_first = _nav_initial(db2, unit_bad, acc_bad).ingest_one("099101")
+>       assert r_first.status == ST_REJECTED
+E       AssertionError: assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:275: AssertionError
+_ test_initial_and_refresh_consistently_reject_invalid_values[unit_nav-0.0-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_and_refresh_consi3')
+bad_kind = 'unit_nav', bad_value = 0.0, token = 'unit_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("inf"), "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+    ])
+    def test_initial_and_refresh_consistently_reject_invalid_values(
+            tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        base_unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        base_acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        r0 = _nav_initial(db, base_unit, base_acc).ingest_one("099101")
+        assert r0.status == ST_INGESTED, r0.reason
+        before = db_fingerprint(db)["sha256"]
+    
+        new_unit = base_unit + [{"nav_date": "2024-01-04", "unit_nav": 1.2}]
+        new_acc = base_acc + [{"nav_date": "2024-01-04", "acc_nav": 1.4}]
+        target = new_unit if bad_kind == "unit_nav" else new_acc
+        target[-1][bad_kind] = bad_value
+        r = _nav_initial(db, new_unit, new_acc).ingest_one("099101")
+        assert r.status == ST_REJECTED, r.reason
+        assert r.refresh.get("rejected") == 1
+        assert any(token in str(x) for x in (r.refresh.get("reasons") or []))
+        assert _count(db, "fund_nav_daily") == 2
+        assert db_fingerprint(db)["sha256"] == before
+    
+        # 首次导入同样值 → 完全不写
+        db2 = tmp_path / "first.db"
+        ensure_fund_schema(db2)
+        ensure_3b4_2_schema(db2)
+        ensure_3b4_4_schema(db2)
+        unit_bad = [dict(x) for x in base_unit]
+        acc_bad = [dict(x) for x in base_acc]
+        (unit_bad if bad_kind == "unit_nav" else acc_bad)[0][bad_kind] = bad_value
+        r_first = _nav_initial(db2, unit_bad, acc_bad).ingest_one("099101")
+>       assert r_first.status == ST_REJECTED
+E       AssertionError: assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:275: AssertionError
+______________ test_future_date_rejected_in_initial_and_refresh _______________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_future_date_rejected_in_i0')
+
+    def test_future_date_rejected_in_initial_and_refresh(tmp_path):
+        db = _make_db(tmp_path)
+        base_unit = [{"nav_date": "2024-01-02", "unit_nav": 1.0}]
+        base_acc = [{"nav_date": "2024-01-02", "acc_nav": 1.2}]
+        assert _nav_initial(db, base_unit, base_acc).ingest_one("099101").status == ST_INGESTED
+        before = db_fingerprint(db)["sha256"]
+        r = _nav_initial(
+            db,
+            base_unit + [{"nav_date": "2099-01-01", "unit_nav": 1.1}],
+            base_acc + [{"nav_date": "2099-01-01", "acc_nav": 1.3}],
+        ).ingest_one("099101")
+>       assert r.status == ST_REJECTED
+E       AssertionError: assert 'refreshed' == 'rejected'
+E         
+E         - rejected
+E         + refreshed
+
+tests\test_3b9_16_data_quality.py:291: AssertionError
+______ test_initial_duplicate_same_value_collapses_and_conflict_rejects _______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_duplicate_same_va0')
+
+    def test_initial_duplicate_same_value_collapses_and_conflict_rejects(tmp_path):
+        db = _make_db(tmp_path)
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+        ]
+        r = _nav_initial(db, unit, acc).ingest_one("099101")
+        assert r.status == ST_INGESTED, r.reason
+        assert _count(db, "fund_nav_daily") == 1
+    
+        db2 = tmp_path / "conflict.db"
+        ensure_fund_schema(db2)
+        ensure_3b4_2_schema(db2)
+        ensure_3b4_4_schema(db2)
+        unit2 = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-02", "unit_nav": 1.1},
+        ]
+        acc2 = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+        ]
+        r2 = _nav_initial(db2, unit2, acc2).ingest_one("099101")
+>       assert r2.status == ST_REJECTED, r2.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:324: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs0-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin0')
+kwargs = {'unit_nav': nan}, field = 'unit_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+>       st = nav.upsert_nav_batch(sid, [rec])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b9_16_data_quality.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <app.fund.repo_nav.NavRepository object at 0x00000132AF27C610>
+share_class_id = 1
+records = [NavRecord(nav_date='2024-01-02', nav_kind='net_value', unit_nav=nan, acc_nav=None, per_10k_yield=None, seven_day_annual=None, daily_return=None, nav_status='normal', source='test', ingested_at='2026-12-17T08:12:38+00:00')]
+conn = <sqlite3.Connection object at 0x00000132AF129990>
+
+    def upsert_nav_batch(self, share_class_id: int,
+                         records: list[NavRecord], *,
+                         conn: sqlite3.Connection | None = None) -> dict:
+        """批量写入净值，返回 inserted/updated/unchanged/rejected 统计。
+    
+        幂等键：(share_class_id, nav_date, nav_kind)。
+        历史值规则：
+          - 已存在非 NULL 字段永不覆盖（即使来源置信度更高）；
+          - 新非 NULL 值与旧值不同 → rejected（历史值冲突），不写该行；
+          - 同来源可用非 NULL 值只填补旧 NULL 字段 → updated；
+          - 跨来源禁止对既有行做任何字段修改（含补空）→ rejected；
+          - 没有需要填补的字段且无冲突 → unchanged。
+        """
+        stats = {"inserted": 0, "updated": 0, "unchanged": 0, "rejected": 0,
+                 "skipped": 0, "skipped_lower_source": 0,
+                 "reject_details": []}
+        if not records:
+            return stats
+        with use_conn(self.db_path, conn) as conn:
+            for rec in records:
+                existing = conn.execute(
+                    """SELECT source, unit_nav, acc_nav, per_10k_yield,
+                              seven_day_annual, daily_return
+                       FROM fund_nav_daily
+                       WHERE share_class_id=? AND nav_date=? AND nav_kind=?""",
+                    (share_class_id, rec.nav_date, rec.nav_kind)).fetchone()
+                if existing is None:
+>                   conn.execute(
+                        """INSERT INTO fund_nav_daily
+                           (share_class_id, nav_date, nav_kind, unit_nav, acc_nav,
+                            per_10k_yield, seven_day_annual, daily_return,
+                            nav_status, source, ingested_at)
+                           VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                        (share_class_id, rec.nav_date, rec.nav_kind, rec.unit_nav,
+                         rec.acc_nav, rec.per_10k_yield, rec.seven_day_annual,
+                         rec.daily_return, rec.nav_status, rec.source,
+                         rec.ingested_at))
+E                   sqlite3.IntegrityError: CHECK constraint failed: (nav_kind = 'net_value' AND unit_nav IS NOT NULL
+E                               AND per_10k_yield IS NULL AND seven_day_annual IS NULL)
+E                           OR
+E                           (nav_kind = 'money_yield' AND per_10k_yield IS NOT NULL
+E                               AND unit_nav IS NULL AND acc_nav IS NULL)
+
+app\fund\repo_nav.py:52: IntegrityError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs1-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin1')
+kwargs = {'unit_nav': inf}, field = 'unit_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs2-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin2')
+kwargs = {'unit_nav': -inf}, field = 'unit_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs3-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin3')
+kwargs = {'unit_nav': 0.0}, field = 'unit_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs4-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin4')
+kwargs = {'unit_nav': -0.25}, field = 'unit_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs5-acc_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin5')
+kwargs = {'unit_nav': 1.0, 'acc_nav': -0.1}, field = 'acc_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs6-acc_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin6')
+kwargs = {'unit_nav': 1.0, 'acc_nav': 0.0}, field = 'acc_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs7-acc_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin7')
+kwargs = {'unit_nav': 1.0, 'acc_nav': inf}, field = 'acc_nav'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs8-daily_return] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin8')
+kwargs = {'unit_nav': 1.0, 'daily_return': nan}, field = 'daily_return'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs9-daily_return] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin9')
+kwargs = {'unit_nav': 1.0, 'daily_return': inf}, field = 'daily_return'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+_ test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs10-daily_return] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_nonfin10')
+kwargs = {'unit_nav': 1.0, 'daily_return': -inf}, field = 'daily_return'
+
+    @pytest.mark.parametrize("kwargs,field", [
+        ({"unit_nav": float("nan")}, "unit_nav"),
+        ({"unit_nav": float("inf")}, "unit_nav"),
+        ({"unit_nav": float("-inf")}, "unit_nav"),
+        ({"unit_nav": 0.0}, "unit_nav"),
+        ({"unit_nav": -0.25}, "unit_nav"),
+        ({"unit_nav": 1.0, "acc_nav": -0.1}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": 0.0}, "acc_nav"),
+        ({"unit_nav": 1.0, "acc_nav": float("inf")}, "acc_nav"),
+        ({"unit_nav": 1.0, "daily_return": float("nan")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("inf")}, "daily_return"),
+        ({"unit_nav": 1.0, "daily_return": float("-inf")}, "daily_return"),
+    ])
+    def test_repository_rejects_nonfinite_nonpositive_nav_and_return(tmp_path, kwargs, field):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        rec = NavRecord(nav_date="2024-01-02", source="test", ingested_at=now_iso(),
+                        **kwargs)
+        st = nav.upsert_nav_batch(sid, [rec])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:375: AssertionError
+___________ test_repository_rejects_bad_dates_directly[2024-02-30] ____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_bad_da0')
+bad_date = '2024-02-30'
+
+    @pytest.mark.parametrize("bad_date", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-01-02xyz",
+        "2099-01-01", "1980-01-01",
+    ])
+    def test_repository_rejects_bad_dates_directly(tmp_path, bad_date):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        st = nav.upsert_nav_batch(sid, [NavRecord(
+            nav_date=bad_date, unit_nav=1.0, source="test", ingested_at=now_iso())])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:394: AssertionError
+___________ test_repository_rejects_bad_dates_directly[2023-02-29] ____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_bad_da1')
+bad_date = '2023-02-29'
+
+    @pytest.mark.parametrize("bad_date", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-01-02xyz",
+        "2099-01-01", "1980-01-01",
+    ])
+    def test_repository_rejects_bad_dates_directly(tmp_path, bad_date):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        st = nav.upsert_nav_batch(sid, [NavRecord(
+            nav_date=bad_date, unit_nav=1.0, source="test", ingested_at=now_iso())])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:394: AssertionError
+___________ test_repository_rejects_bad_dates_directly[2024-13-01] ____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_bad_da2')
+bad_date = '2024-13-01'
+
+    @pytest.mark.parametrize("bad_date", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-01-02xyz",
+        "2099-01-01", "1980-01-01",
+    ])
+    def test_repository_rejects_bad_dates_directly(tmp_path, bad_date):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        st = nav.upsert_nav_batch(sid, [NavRecord(
+            nav_date=bad_date, unit_nav=1.0, source="test", ingested_at=now_iso())])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:394: AssertionError
+__________ test_repository_rejects_bad_dates_directly[2024-01-02xyz] __________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_bad_da3')
+bad_date = '2024-01-02xyz'
+
+    @pytest.mark.parametrize("bad_date", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-01-02xyz",
+        "2099-01-01", "1980-01-01",
+    ])
+    def test_repository_rejects_bad_dates_directly(tmp_path, bad_date):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        st = nav.upsert_nav_batch(sid, [NavRecord(
+            nav_date=bad_date, unit_nav=1.0, source="test", ingested_at=now_iso())])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:394: AssertionError
+___________ test_repository_rejects_bad_dates_directly[2099-01-01] ____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_bad_da4')
+bad_date = '2099-01-01'
+
+    @pytest.mark.parametrize("bad_date", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-01-02xyz",
+        "2099-01-01", "1980-01-01",
+    ])
+    def test_repository_rejects_bad_dates_directly(tmp_path, bad_date):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        st = nav.upsert_nav_batch(sid, [NavRecord(
+            nav_date=bad_date, unit_nav=1.0, source="test", ingested_at=now_iso())])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:394: AssertionError
+___________ test_repository_rejects_bad_dates_directly[1980-01-01] ____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_repository_rejects_bad_da5')
+bad_date = '1980-01-01'
+
+    @pytest.mark.parametrize("bad_date", [
+        "2024-02-30", "2023-02-29", "2024-13-01", "2024-01-02xyz",
+        "2099-01-01", "1980-01-01",
+    ])
+    def test_repository_rejects_bad_dates_directly(tmp_path, bad_date):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db)
+        st = nav.upsert_nav_batch(sid, [NavRecord(
+            nav_date=bad_date, unit_nav=1.0, source="test", ingested_at=now_iso())])
+>       assert st["inserted"] == 0
+E       assert 1 == 0
+
+tests\test_3b9_16_data_quality.py:394: AssertionError
+_ test_initial_money_fund_rejects_nonfinite_yields[per_10k_yield-inf-per_10k_yield] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_money_fund_reject0')
+bad_kind = 'per_10k_yield', bad_value = inf, token = 'per_10k_yield'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("per_10k_yield", float("inf"), "per_10k_yield"),
+        ("per_10k_yield", float("nan"), "per_10k_yield"),
+        ("seven_day_annual", float("inf"), "seven_day_annual"),
+        ("seven_day_annual", float("-inf"), "seven_day_annual"),
+        ("seven_day_annual", float("nan"), "seven_day_annual"),
+    ])
+    def test_initial_money_fund_rejects_nonfinite_yields(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        rows = [
+            {"nav_date": "2024-01-02", "per_10k_yield": 0.7, "seven_day_annual": 2.5},
+            {"nav_date": "2024-01-03", "per_10k_yield": 0.8, "seven_day_annual": 2.6},
+        ]
+        rows[1][bad_kind] = bad_value
+        r = _money_initial(db, rows).ingest_one("099102")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:416: AssertionError
+_ test_initial_money_fund_rejects_nonfinite_yields[per_10k_yield-nan-per_10k_yield] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_money_fund_reject1')
+bad_kind = 'per_10k_yield', bad_value = nan, token = 'per_10k_yield'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("per_10k_yield", float("inf"), "per_10k_yield"),
+        ("per_10k_yield", float("nan"), "per_10k_yield"),
+        ("seven_day_annual", float("inf"), "seven_day_annual"),
+        ("seven_day_annual", float("-inf"), "seven_day_annual"),
+        ("seven_day_annual", float("nan"), "seven_day_annual"),
+    ])
+    def test_initial_money_fund_rejects_nonfinite_yields(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        rows = [
+            {"nav_date": "2024-01-02", "per_10k_yield": 0.7, "seven_day_annual": 2.5},
+            {"nav_date": "2024-01-03", "per_10k_yield": 0.8, "seven_day_annual": 2.6},
+        ]
+        rows[1][bad_kind] = bad_value
+        r = _money_initial(db, rows).ingest_one("099102")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:416: AssertionError
+_ test_initial_money_fund_rejects_nonfinite_yields[seven_day_annual-inf-seven_day_annual] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_money_fund_reject2')
+bad_kind = 'seven_day_annual', bad_value = inf, token = 'seven_day_annual'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("per_10k_yield", float("inf"), "per_10k_yield"),
+        ("per_10k_yield", float("nan"), "per_10k_yield"),
+        ("seven_day_annual", float("inf"), "seven_day_annual"),
+        ("seven_day_annual", float("-inf"), "seven_day_annual"),
+        ("seven_day_annual", float("nan"), "seven_day_annual"),
+    ])
+    def test_initial_money_fund_rejects_nonfinite_yields(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        rows = [
+            {"nav_date": "2024-01-02", "per_10k_yield": 0.7, "seven_day_annual": 2.5},
+            {"nav_date": "2024-01-03", "per_10k_yield": 0.8, "seven_day_annual": 2.6},
+        ]
+        rows[1][bad_kind] = bad_value
+        r = _money_initial(db, rows).ingest_one("099102")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:416: AssertionError
+_ test_initial_money_fund_rejects_nonfinite_yields[seven_day_annual--inf-seven_day_annual] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_money_fund_reject3')
+bad_kind = 'seven_day_annual', bad_value = -inf, token = 'seven_day_annual'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("per_10k_yield", float("inf"), "per_10k_yield"),
+        ("per_10k_yield", float("nan"), "per_10k_yield"),
+        ("seven_day_annual", float("inf"), "seven_day_annual"),
+        ("seven_day_annual", float("-inf"), "seven_day_annual"),
+        ("seven_day_annual", float("nan"), "seven_day_annual"),
+    ])
+    def test_initial_money_fund_rejects_nonfinite_yields(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        rows = [
+            {"nav_date": "2024-01-02", "per_10k_yield": 0.7, "seven_day_annual": 2.5},
+            {"nav_date": "2024-01-03", "per_10k_yield": 0.8, "seven_day_annual": 2.6},
+        ]
+        rows[1][bad_kind] = bad_value
+        r = _money_initial(db, rows).ingest_one("099102")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:416: AssertionError
+_ test_initial_money_fund_rejects_nonfinite_yields[seven_day_annual-nan-seven_day_annual] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_initial_money_fund_reject4')
+bad_kind = 'seven_day_annual', bad_value = nan, token = 'seven_day_annual'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("per_10k_yield", float("inf"), "per_10k_yield"),
+        ("per_10k_yield", float("nan"), "per_10k_yield"),
+        ("seven_day_annual", float("inf"), "seven_day_annual"),
+        ("seven_day_annual", float("-inf"), "seven_day_annual"),
+        ("seven_day_annual", float("nan"), "seven_day_annual"),
+    ])
+    def test_initial_money_fund_rejects_nonfinite_yields(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        rows = [
+            {"nav_date": "2024-01-02", "per_10k_yield": 0.7, "seven_day_annual": 2.5},
+            {"nav_date": "2024-01-03", "per_10k_yield": 0.8, "seven_day_annual": 2.6},
+        ]
+        rows[1][bad_kind] = bad_value
+        r = _money_initial(db, rows).ingest_one("099102")
+>       assert r.status == ST_REJECTED, r.reason
+E       AssertionError: 接入成功
+E       assert 'ingested' == 'rejected'
+E         
+E         - rejected
+E         + ingested
+
+tests\test_3b9_16_data_quality.py:416: AssertionError
+_ test_fund_ingestor_ingest_nav_rejects_invalid_values[unit_nav-inf-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_fund_ingestor_ingest_nav_0')
+bad_kind = 'unit_nav', bad_value = inf, token = 'unit_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("unit_nav", float("inf"), "unit_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+    ])
+    def test_fund_ingestor_ingest_nav_rejects_invalid_values(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db, "099301")
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        (unit if bad_kind == "unit_nav" else acc)[1][bad_kind] = bad_value
+        ing = FundIngestor(
+            db,
+            fetch_nav=lambda code, kind: unit if kind == "unit" else acc,
+            fetch_money=lambda code: [],
+        )
+        stats = IngestStats()
+        res = ing.ingest_nav("099301", sid, is_money=False, stats=stats)
+>       assert res["inserted"] == 0, res
+E       AssertionError: {'kind': 'net_value', 'inserted': 2, 'updated': 0, 'unchanged': 0, ...}
+E       assert 2 == 0
+
+tests\test_3b9_16_data_quality.py:460: AssertionError
+_ test_fund_ingestor_ingest_nav_rejects_invalid_values[unit_nav-0.0-unit_nav] _
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_fund_ingestor_ingest_nav_1')
+bad_kind = 'unit_nav', bad_value = 0.0, token = 'unit_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("unit_nav", float("inf"), "unit_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+    ])
+    def test_fund_ingestor_ingest_nav_rejects_invalid_values(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db, "099301")
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        (unit if bad_kind == "unit_nav" else acc)[1][bad_kind] = bad_value
+        ing = FundIngestor(
+            db,
+            fetch_nav=lambda code, kind: unit if kind == "unit" else acc,
+            fetch_money=lambda code: [],
+        )
+        stats = IngestStats()
+        res = ing.ingest_nav("099301", sid, is_money=False, stats=stats)
+>       assert res["inserted"] == 0, res
+E       AssertionError: {'kind': 'net_value', 'inserted': 2, 'updated': 0, 'unchanged': 0, ...}
+E       assert 2 == 0
+
+tests\test_3b9_16_data_quality.py:460: AssertionError
+_ test_fund_ingestor_ingest_nav_rejects_invalid_values[acc_nav--1.0-acc_nav] __
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_fund_ingestor_ingest_nav_2')
+bad_kind = 'acc_nav', bad_value = -1.0, token = 'acc_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("unit_nav", float("inf"), "unit_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+    ])
+    def test_fund_ingestor_ingest_nav_rejects_invalid_values(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db, "099301")
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        (unit if bad_kind == "unit_nav" else acc)[1][bad_kind] = bad_value
+        ing = FundIngestor(
+            db,
+            fetch_nav=lambda code, kind: unit if kind == "unit" else acc,
+            fetch_money=lambda code: [],
+        )
+        stats = IngestStats()
+        res = ing.ingest_nav("099301", sid, is_money=False, stats=stats)
+>       assert res["inserted"] == 0, res
+E       AssertionError: {'kind': 'net_value', 'inserted': 2, 'updated': 0, 'unchanged': 0, ...}
+E       assert 2 == 0
+
+tests\test_3b9_16_data_quality.py:460: AssertionError
+__ test_fund_ingestor_ingest_nav_rejects_invalid_values[acc_nav-nan-acc_nav] __
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_fund_ingestor_ingest_nav_3')
+bad_kind = 'acc_nav', bad_value = nan, token = 'acc_nav'
+
+    @pytest.mark.parametrize("bad_kind,bad_value,token", [
+        ("unit_nav", float("inf"), "unit_nav"),
+        ("unit_nav", 0.0, "unit_nav"),
+        ("acc_nav", -1.0, "acc_nav"),
+        ("acc_nav", float("nan"), "acc_nav"),
+    ])
+    def test_fund_ingestor_ingest_nav_rejects_invalid_values(tmp_path, bad_kind, bad_value, token):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db, "099301")
+        unit = [
+            {"nav_date": "2024-01-02", "unit_nav": 1.0},
+            {"nav_date": "2024-01-03", "unit_nav": 1.1},
+        ]
+        acc = [
+            {"nav_date": "2024-01-02", "acc_nav": 1.2},
+            {"nav_date": "2024-01-03", "acc_nav": 1.3},
+        ]
+        (unit if bad_kind == "unit_nav" else acc)[1][bad_kind] = bad_value
+        ing = FundIngestor(
+            db,
+            fetch_nav=lambda code, kind: unit if kind == "unit" else acc,
+            fetch_money=lambda code: [],
+        )
+        stats = IngestStats()
+        res = ing.ingest_nav("099301", sid, is_money=False, stats=stats)
+>       assert res["inserted"] == 0, res
+E       AssertionError: {'kind': 'net_value', 'inserted': 2, 'updated': 0, 'unchanged': 0, ...}
+E       assert 2 == 0
+
+tests\test_3b9_16_data_quality.py:460: AssertionError
+______________ test_fund_ingestor_ingest_nav_rejects_future_date ______________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-898/test_fund_ingestor_ingest_nav_4')
+
+    def test_fund_ingestor_ingest_nav_rejects_future_date(tmp_path):
+        db = _make_db(tmp_path)
+        _, nav, sid = _repo_with_share(db, "099301")
+        unit = [{"nav_date": "2099-01-01", "unit_nav": 1.0}]
+        acc = [{"nav_date": "2099-01-01", "acc_nav": 1.2}]
+        ing = FundIngestor(
+            db,
+            fetch_nav=lambda code, kind: unit if kind == "unit" else acc,
+            fetch_money=lambda code: [],
+        )
+        res = ing.ingest_nav("099301", sid, is_money=False, stats=IngestStats())
+>       assert res["inserted"] == 0 and res["rejected"] == 1
+E       assert (1 == 0)
+
+tests\test_3b9_16_data_quality.py:478: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_16_data_quality.py::test_to_float_rejects_nonfinite_values[inf0]
+FAILED tests/test_3b9_16_data_quality.py::test_to_float_rejects_nonfinite_values[-inf0]
+FAILED tests/test_3b9_16_data_quality.py::test_to_float_rejects_nonfinite_values[inf1]
+FAILED tests/test_3b9_16_data_quality.py::test_to_float_rejects_nonfinite_values[-inf1]
+FAILED tests/test_3b9_16_data_quality.py::test_to_float_rejects_nonfinite_values[Infinity]
+FAILED tests/test_3b9_16_data_quality.py::test_to_float_rejects_nonfinite_values[-Infinity]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-02-30]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[2023-02-29]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-13-01]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-00-10]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[2024-04-29junk]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[not-a-date]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[2024/04/29]
+FAILED tests/test_3b9_16_data_quality.py::test_to_iso_date_rejects_invalid_calendar_or_garbage[15]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[nan0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[inf0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[-inf]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[0.0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[-0.5]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[nan1]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_unit_nav_without_writes[inf1]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[0.0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[-1.0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[nan0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[inf0]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[-inf]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[nan1]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_invalid_acc_nav_and_marks_reason[inf1]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_bad_future_and_unreasonable_dates[2024-02-30-\u65e5\u671f\u975e\u6cd5]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_bad_future_and_unreasonable_dates[2023-02-29-\u65e5\u671f\u975e\u6cd5]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_bad_future_and_unreasonable_dates[2024-13-01-\u65e5\u671f\u975e\u6cd5]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_bad_future_and_unreasonable_dates[2024-01-02garbage-\u65e5\u671f\u975e\u6cd5]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_bad_future_and_unreasonable_dates[2099-01-01-\u672a\u6765]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_import_rejects_bad_future_and_unreasonable_dates[1980-01-01-\u8fc7\u65e9]
+FAILED tests/test_3b9_16_data_quality.py::test_unit_and_acc_are_validated_separately_and_missing_acc_stays_null
+FAILED tests/test_3b9_16_data_quality.py::test_initial_and_refresh_consistently_reject_invalid_values[acc_nav--1.0-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_and_refresh_consistently_reject_invalid_values[acc_nav-inf-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_and_refresh_consistently_reject_invalid_values[acc_nav-nan-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_and_refresh_consistently_reject_invalid_values[unit_nav-0.0-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_future_date_rejected_in_initial_and_refresh
+FAILED tests/test_3b9_16_data_quality.py::test_initial_duplicate_same_value_collapses_and_conflict_rejects
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs0-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs1-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs2-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs3-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs4-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs5-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs6-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs7-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs8-daily_return]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs9-daily_return]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_nonfinite_nonpositive_nav_and_return[kwargs10-daily_return]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_bad_dates_directly[2024-02-30]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_bad_dates_directly[2023-02-29]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_bad_dates_directly[2024-13-01]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_bad_dates_directly[2024-01-02xyz]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_bad_dates_directly[2099-01-01]
+FAILED tests/test_3b9_16_data_quality.py::test_repository_rejects_bad_dates_directly[1980-01-01]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_money_fund_rejects_nonfinite_yields[per_10k_yield-inf-per_10k_yield]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_money_fund_rejects_nonfinite_yields[per_10k_yield-nan-per_10k_yield]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_money_fund_rejects_nonfinite_yields[seven_day_annual-inf-seven_day_annual]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_money_fund_rejects_nonfinite_yields[seven_day_annual--inf-seven_day_annual]
+FAILED tests/test_3b9_16_data_quality.py::test_initial_money_fund_rejects_nonfinite_yields[seven_day_annual-nan-seven_day_annual]
+FAILED tests/test_3b9_16_data_quality.py::test_fund_ingestor_ingest_nav_rejects_invalid_values[unit_nav-inf-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_fund_ingestor_ingest_nav_rejects_invalid_values[unit_nav-0.0-unit_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_fund_ingestor_ingest_nav_rejects_invalid_values[acc_nav--1.0-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_fund_ingestor_ingest_nav_rejects_invalid_values[acc_nav-nan-acc_nav]
+FAILED tests/test_3b9_16_data_quality.py::test_fund_ingestor_ingest_nav_rejects_future_date
+68 failed, 6 passed in 52.72s

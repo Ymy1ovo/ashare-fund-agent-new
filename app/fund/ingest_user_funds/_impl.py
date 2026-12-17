@@ -32,8 +32,9 @@ from app.fund.models import (
 )
 from app.fund.normalize import (
     base_fund_name, detect_share_class_type, is_money_fund,
-    parse_cash_per_share, to_float, to_iso_date,
+    parse_cash_per_share, to_iso_date,
 )
+from app.fund.nav_quality import NavPayloadError, parse_nav_payload
 from app.fund.repo_base import now_iso
 from app.fund.repo_nav import NavRepository
 from app.fund.repo_quality import QualityRepository
@@ -357,102 +358,12 @@ def _refresh_from_stats(stats: dict, *, forced_outcome: str | None = None,
 def _parse_refresh_records(nav_rows, *, money: bool, source: str,
                            ingested_at: str) -> tuple[list[NavRecord], list[str]]:
     """解析刷新响应。结构错误抛 _RefreshParseError；质量问题进 rejects。"""
-    rejects: list[str] = []
-    if money:
-        if not isinstance(nav_rows, (list, tuple)):
-            raise _RefreshParseError("货币基金响应不是记录列表")
-        money_map: dict[str, tuple[float, float | None]] = {}
-        for i, r in enumerate(nav_rows):
-            if not isinstance(r, Mapping):
-                raise _RefreshParseError(f"第 {i} 行不是对象")
-            if "nav_date" not in r:
-                raise _RefreshParseError(f"第 {i} 行缺少 nav_date")
-            d = to_iso_date(r.get("nav_date"))
-            if not d:
-                rejects.append(f"第 {i} 行日期非法: {r.get('nav_date')!r}")
-                continue
-            raw_p = r.get("per_10k_yield")
-            p = to_float(raw_p)
-            if p is None or not math.isfinite(p):
-                rejects.append(f"{d}: per_10k_yield 缺失或非有限数值({raw_p!r})")
-                continue
-            raw_s = r.get("seven_day_annual")
-            if raw_s is None:
-                seven = None
-            else:
-                seven = to_float(raw_s)
-                if seven is None or not math.isfinite(seven):
-                    rejects.append(f"{d}: seven_day_annual 非有限数值({raw_s!r})")
-                    continue
-            value = (p, seven)
-            if d in money_map and money_map[d] != value:
-                rejects.append(f"{d}: 同日重复且值冲突")
-                continue
-            money_map[d] = value
-        recs = [
-            NavRecord(nav_date=d, nav_kind="money_yield",
-                      per_10k_yield=money_map[d][0],
-                      seven_day_annual=money_map[d][1],
-                      source=source, ingested_at=ingested_at)
-            for d in sorted(money_map)
-        ]
-        return recs, rejects
-
-    if not isinstance(nav_rows, Mapping):
-        raise _RefreshParseError("净值响应结构不是映射")
-    unit_rows = nav_rows.get("unit") or []
-    acc_rows = nav_rows.get("acc") or []
-    if not isinstance(unit_rows, (list, tuple)) or not isinstance(acc_rows, (list, tuple)):
-        raise _RefreshParseError("单位净值/累计净值响应不是记录列表")
-
-    unit_map: dict[str, float] = {}
-    for i, r in enumerate(unit_rows):
-        if not isinstance(r, Mapping):
-            raise _RefreshParseError(f"单位净值第 {i} 行不是对象")
-        if "nav_date" not in r:
-            raise _RefreshParseError(f"单位净值第 {i} 行缺少 nav_date")
-        d = to_iso_date(r.get("nav_date"))
-        if not d:
-            rejects.append(f"单位净值第 {i} 行日期非法: {r.get('nav_date')!r}")
-            continue
-        raw = r.get("unit_nav")
-        v = to_float(raw)
-        if v is None or not math.isfinite(v) or v <= 0:
-            rejects.append(f"{d}: unit_nav 缺失或非有限正数({raw!r})")
-            continue
-        if d in unit_map and unit_map[d] != v:
-            rejects.append(f"{d}: unit_nav 同日重复且值冲突")
-            continue
-        unit_map[d] = v
-
-    acc_map: dict[str, float] = {}
-    for i, r in enumerate(acc_rows):
-        if not isinstance(r, Mapping):
-            raise _RefreshParseError(f"累计净值第 {i} 行不是对象")
-        if "nav_date" not in r:
-            raise _RefreshParseError(f"累计净值第 {i} 行缺少 nav_date")
-        d = to_iso_date(r.get("nav_date"))
-        if not d:
-            rejects.append(f"累计净值第 {i} 行日期非法: {r.get('nav_date')!r}")
-            continue
-        raw = r.get("acc_nav")
-        if raw is None:
-            continue
-        v = to_float(raw)
-        if v is None or not math.isfinite(v) or v <= 0:
-            rejects.append(f"{d}: acc_nav 非有限正数({raw!r})")
-            continue
-        if d in acc_map and acc_map[d] != v:
-            rejects.append(f"{d}: acc_nav 同日重复且值冲突")
-            continue
-        acc_map[d] = v
-    recs = [
-        NavRecord(nav_date=d, nav_kind="net_value",
-                  unit_nav=unit_map[d], acc_nav=acc_map.get(d),
-                  source=source, ingested_at=ingested_at)
-        for d in sorted(unit_map)
-    ]
-    return recs, rejects
+    try:
+        return parse_nav_payload(
+            nav_rows, money=money, source=source, ingested_at=ingested_at,
+            missing_primary_as_reject=True)
+    except NavPayloadError as exc:
+        raise _RefreshParseError(str(exc)) from exc
 
 
 # ---------------------------------------------------------------- 质量审计
@@ -715,9 +626,37 @@ class UserFundIngestor:
             res.fingerprint_after = db_fingerprint(self.db_path)
             return res
 
+        ts = now_iso()
+        nav_source = SOURCE_MONEY if money else SOURCE_NAV
+        try:
+            recs, parse_rejects = parse_nav_payload(
+                nav_rows, money=money, source=nav_source,
+                ingested_at=ts, missing_primary_as_reject=False)
+        except NavPayloadError as exc:
+            res.status = ST_FAILED
+            res.reason = f"首次导入解析失败（未写入）：{exc}"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            return res
+        if parse_rejects:
+            res.status = ST_REJECTED
+            res.reason = ("首次导入质量拒绝（未写入）："
+                          + "；".join(parse_rejects[:3]))
+            res.refresh = _refresh_payload(
+                "rejected", rejected=len(parse_rejects), reasons=parse_rejects)
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            return res
+        if not recs:
+            res.status = ST_FAILED
+            res.reason = "首次导入失败：响应中没有可写入的有效净值记录；未写入"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            return res
+
         # ---- 写入阶段：先开启真实事务，所有写入共用同一 conn ----
         # 任一环节异常 → 整体 ROLLBACK，不留新建本体/份额/净值/分红/质量记录。
-        ts = now_iso()
         self._tx = self._open_tx()
         conn = self._tx
         res.sources.append(SOURCE_BASIC)
@@ -747,42 +686,10 @@ class UserFundIngestor:
             res.warnings.append(entity_reason +
                                 "（A/C/E 同一组合，表现不重复计数）")
 
-            written = 0
-            if money:
-                recs = []
-                for r in nav_rows:
-                    p10 = to_float(r.get("per_10k_yield"))
-                    d = to_iso_date(r.get("nav_date"))
-                    if p10 is None or not d:
-                        continue
-                    recs.append(NavRecord(
-                        nav_date=d, nav_kind="money_yield", per_10k_yield=p10,
-                        seven_day_annual=to_float(r.get("seven_day_annual")),
-                        source=SOURCE_MONEY, ingested_at=ts))
-                st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
-                written = st_nav["inserted"] + st_nav["updated"]
-                res.nav_kind = "money_yield"
-                res.refresh = _refresh_from_stats(st_nav)
-            else:
-                unit_map, acc_map = {}, {}
-                for r in nav_rows.get("unit") or []:
-                    d = to_iso_date(r.get("nav_date"))
-                    v = to_float(r.get("unit_nav"))
-                    if d and v is not None:
-                        unit_map[d] = v
-                for r in nav_rows.get("acc") or []:
-                    d = to_iso_date(r.get("nav_date"))
-                    v = to_float(r.get("acc_nav"))
-                    if d and v is not None:
-                        acc_map[d] = v
-                recs = [NavRecord(nav_date=d, nav_kind="net_value",
-                                  unit_nav=unit_map[d], acc_nav=acc_map.get(d),
-                                  source=SOURCE_NAV, ingested_at=ts)
-                        for d in sorted(unit_map)]
-                st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
-                written = st_nav["inserted"] + st_nav["updated"]
-                res.nav_kind = "net_value"
-                res.refresh = _refresh_from_stats(st_nav)
+            st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
+            written = st_nav["inserted"] + st_nav["updated"]
+            res.nav_kind = "money_yield" if money else "net_value"
+            res.refresh = _refresh_from_stats(st_nav)
 
             res.nav_rows_written = written
             res.quality = audit_new_nav(self.db_path, sc_id,
@@ -840,48 +747,11 @@ class UserFundIngestor:
 
         # 净值
         written = 0
-        if money:
-            recs = []
-            for r in nav_rows:
-                p10 = to_float(r.get("per_10k_yield"))
-                if p10 is None:
-                    continue  # 空值不填 0
-                d = to_iso_date(r.get("nav_date"))
-                if not d:
-                    continue
-                recs.append(NavRecord(
-                    nav_date=d, nav_kind="money_yield",
-                    per_10k_yield=p10,
-                    seven_day_annual=to_float(r.get("seven_day_annual")),
-                    source=SOURCE_MONEY, ingested_at=ts))
-            st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
-            written = st_nav["inserted"] + st_nav["updated"]
-            res.nav_kind = "money_yield"
-            res.refresh = _refresh_from_stats(st_nav)
-            res.sources.append(SOURCE_MONEY)
-        else:
-            unit_map, acc_map = {}, {}
-            for r in nav_rows.get("unit") or []:
-                d = to_iso_date(r.get("nav_date"))
-                v = to_float(r.get("unit_nav"))
-                if d and v is not None:
-                    unit_map[d] = v
-            for r in nav_rows.get("acc") or []:
-                d = to_iso_date(r.get("nav_date"))
-                v = to_float(r.get("acc_nav"))
-                if d and v is not None:
-                    acc_map[d] = v
-            recs = []
-            for d in sorted(unit_map):
-                recs.append(NavRecord(
-                    nav_date=d, nav_kind="net_value",
-                    unit_nav=unit_map[d], acc_nav=acc_map.get(d),
-                    source=SOURCE_NAV, ingested_at=ts))
-            st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
-            written = st_nav["inserted"] + st_nav["updated"]
-            res.nav_kind = "net_value"
-            res.refresh = _refresh_from_stats(st_nav)
-            res.sources.append(SOURCE_NAV)
+        st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
+        written = st_nav["inserted"] + st_nav["updated"]
+        res.nav_kind = "money_yield" if money else "net_value"
+        res.refresh = _refresh_from_stats(st_nav)
+        res.sources.append(nav_source)
 
         res.nav_rows_written = written
 

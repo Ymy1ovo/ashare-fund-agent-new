@@ -18988,3 +18988,18 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 正式库只读检查（未迁移）：`report_date NOT NULL`、683 行、NULL 0 行、旧唯一索引不含 `COALESCE(report_date…)`；`--check needs_migration=true`、`--dry-run changed=false`、`--verify verified=false`（exit 1）；正式库 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`；只读检查与全量测试前后指纹完全一致；前瞻 registry SHA 与 52 文件集合哈希不变；三门禁 false。
 - 测试：RED `ImportError: MigrationRequiredError`（1 error）；专项 `12 passed in 15.40s`；相关历史 `301 passed in 213.08s`；完整 pytest 无排除项 **`4634 passed, 1 warning in 1684.14s (0:28:04)`**，0 failed、0 skipped、exit 0。
 - 交付：`reports/phase3B9_15_migration_readiness.md`、`reports/evidence/phase3B9_15/`。**正式库迁移仍待人工验收与授权；本轮未执行 `--apply`。**
+
+## 2026-12-17 — 阶段3B-9.16 首批：首次/增量净值导入数据质量治理
+
+**只修数据质量；未改正式库历史记录、未执行迁移、未改前瞻 registry/原始响应、调度任务、样本数量和门禁。**
+
+- 修复 `normalize.to_float`：`math.isnan` → `math.isfinite`，NaN/±Infinity 一律返回 None。
+- 修复 `normalize.to_iso_date`：去掉 `s[:10]` 兜底；`fromisoformat` 失败返回 None，严格日历校验；新增 `MIN_NAV_DATE=2001-01-01`。
+- 新增 `app/fund/nav_quality.py`：共享 `validate_nav_date`（严格日历+不得未来+不得早于 2001-01-01）、`parse_nav_payload`（首次/增量/旧入口统一解析）、`nav_record_problems`（仓储字段校验）。
+- `app/fund/repo_nav.py`：`upsert_nav_batch` 写入前校验每条 `NavRecord`（unit/acc 分别有限正数、NaN/±Inf 拒、daily_return 有限且允许负值、nav_date 严格、字段错位拒），非法记录计入 `rejected`/`skipped` 并写 `reject_details`；新建行缺失主值拒绝，既有行全 NULL no-op 兼容保留。
+- `app/fund/ingest_user_funds/_impl.py`：首次导入在开事务/建 master/share 之前先用同一解析器校验；有质量拒绝 → `ST_REJECTED` 整批不写，无有效记录 → `ST_FAILED`；删除两处重复解析分支；刷新解析委托共享校验（缺失主值仍按既有刷新语义 rejected）。
+- `app/fund/ingest.py`：`FundIngestor.ingest_nav` 改用共享解析器；非法数据不写库并返回 `rejected`/`reject_details`；日期不一致留痕基于有效记录计算。
+- 规则：unit_nav 必填有限正数；acc_nav 独立校验（缺失 NULL，存在须有限正数，异常拒绝并给出 acc_nav 原因）；per_10k_yield 必填有限、seven_day_annual 可 NULL 否则有限；daily_return 有限、负收益/0 正常保留；非法/未来/过早日期拒绝；同日同值重复折叠幂等、异值冲突拒绝；无 0 填充；质量有效不等于 PIT。
+- 新增 `tests/test_3b9_16_data_quality.py` 74 项（全 tmp_path 临时库/假抓取器）。RED：`68 failed, 6 passed in 52.72s`，exit 1；专项：`74 passed in 51.66s`；相关历史 1：`390 passed in 404.52s`；相关历史 2：`602 passed in 239.95s`；完整 pytest 无排除项 **`4708 passed, 1 warning in 1576.93s (0:26:16)`**，0 failed、0 skipped、exit 0。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656 行、daily_return 非空 0、acc_nav 缺失 83；前瞻 registry SHA 与 52 文件集合哈希不变；三门禁 false。
+- 交付：`reports/phase3B9_16_data_quality.md`、`reports/evidence/phase3B9_16/`。

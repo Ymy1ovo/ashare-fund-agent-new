@@ -1,0 +1,24 @@
+{
+  "db": {
+    "sha256": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+    "size": 401461248,
+    "mtime_ns": 1796087364436571000,
+    "integrity_check": "ok",
+    "daily_return_nonnull": 0,
+    "acc_nav_missing": 83,
+    "fund_nav_rows": 245656,
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_aum_history": 683,
+    "fund_aum_report_date_null": 0,
+    "fund_nav_ingested_at_sample": [
+      "2026-11-19T13:41:30",
+      "2026-11-19T13:41:30"
+    ]
+  },
+  "forward": {
+    "registry_sha256": "9fa0098eca79d0da55b08c3e73f1f9654e5ee16c84362f616c0d4e483da966b1",
+    "response_files": 52,
+    "response_set_sha256": "c691ba7415b2288ebca48da3abd187a30ee62c9cb92b0c321f9be875c43c111a"
+  }
+}

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime, timedelta, timezone
+import math
 
 try:  # 首选具名时区；缺 tzdata 时回退到等价固定偏移（中国无夏令时）
     from zoneinfo import ZoneInfo
@@ -19,6 +20,9 @@ _SHARE_SUFFIX = re.compile(r"[（(]?([A-Z])[）)]?$")
 # 接口返回的「每10份派现金0.2100元」；必须精确锚定「派现金」后的数字，
 # 否则会把「每10份」的 10 当成金额（差 10 倍）。
 _PER_10 = re.compile(r"派现金\s*([0-9]+(?:\.[0-9]+)?)")
+
+# A 股场外基金最早一批产品成立于 2001 年；早于此的净值日期视为明显不合理。
+MIN_NAV_DATE = date(2001, 1, 1)
 
 
 def parse_cash_per_share(text) -> float | None:
@@ -73,9 +77,8 @@ def to_float(value) -> float | None:
     if value is None:
         return None
     try:
-        import math
         f = float(value)
-        if math.isnan(f):
+        if not math.isfinite(f):
             return None
         return f
     except (TypeError, ValueError):
@@ -110,9 +113,7 @@ def to_iso_date(value) -> str | None:
     try:
         dt = datetime.fromisoformat(s)
     except ValueError:
-        dt = None
-    if dt is not None:
-        if dt.tzinfo is not None:
-            return dt.astimezone(SHANGHAI_TZ).date().isoformat()
-        return dt.date().isoformat()
-    return s[:10]
+        return None  # 非法日期/垃圾后缀不得靠截取前 10 位蒙混过关
+    if dt.tzinfo is not None:
+        return dt.astimezone(SHANGHAI_TZ).date().isoformat()
+    return dt.date().isoformat()
