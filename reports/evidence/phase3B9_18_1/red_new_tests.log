@@ -1,0 +1,166 @@
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+____________ test_nav_cannot_verify_gets_no_continuity_full_score _____________
+
+    def test_nav_cannot_verify_gets_no_continuity_full_score():
+        rec = _record()
+        rec["quality"].update({
+            "continuity_verification": "cannot_verify",
+            "gap_count_over_threshold": 0,
+        })
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+        basis = qd["basis"]
+        assert basis["continuity_verification"] == "cannot_verify"
+>       assert basis["continuity_status"] == "unverified"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'continuity_status'
+
+tests\test_3b9_18_1_quality_continuity.py:47: KeyError
+_____________ test_nav_unknown_continuity_status_is_not_verified ______________
+
+    def test_nav_unknown_continuity_status_is_not_verified():
+        rec = _record()
+        rec["quality"].update({
+            "continuity_verification": "unknown",
+            "gap_count_over_threshold": 0,
+        })
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+>       assert qd["basis"]["continuity_status"] == "unverified"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'continuity_status'
+
+tests\test_3b9_18_1_quality_continuity.py:85: KeyError
+___________ test_money_cannot_verify_gets_no_continuity_full_score ____________
+
+    def test_money_cannot_verify_gets_no_continuity_full_score():
+        rec = _money_record()
+        rec["quality"].update({
+            "continuity_verification": "cannot_verify",
+            "gap_count_over_threshold": 0,
+        })
+        r = SC.score_fund(rec)
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+        basis = qd["basis"]
+>       assert basis["continuity_status"] == "unverified"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'continuity_status'
+
+tests\test_3b9_18_1_quality_continuity.py:102: KeyError
+_______ test_missing_gap_count_does_not_default_to_verified_continuity ________
+
+    def test_missing_gap_count_does_not_default_to_verified_continuity():
+        # 即使验证状态写了 verified，缺少 gap_count 也不能默认无缺口。
+        rec = _record()
+        rec["quality"]["continuity_verification"] = "verified"
+        rec["quality"].pop("gap_count_over_threshold", None)
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+>       assert qd["basis"]["continuity_status"] == "verification_data_missing"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'continuity_status'
+
+tests\test_3b9_18_1_quality_continuity.py:123: KeyError
+____________ test_verified_no_gap_allows_full_continuity_component ____________
+
+    def test_verified_no_gap_allows_full_continuity_component():
+        rec = _record()
+        rec["quality"].update({
+            "continuity_verification": "verified",
+            "gap_count_over_threshold": 0,
+        })
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+>       assert qd["basis"]["continuity_status"] == "verified_no_gap"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'continuity_status'
+
+tests\test_3b9_18_1_quality_continuity.py:159: KeyError
+_____________ test_verified_with_gap_reduces_continuity_component _____________
+
+    def test_verified_with_gap_reduces_continuity_component():
+        no_gap = _record()
+        no_gap["quality"].update({
+            "continuity_verification": "verified",
+            "gap_count_over_threshold": 0,
+        })
+        one_gap = copy.deepcopy(no_gap)
+        one_gap["quality"]["gap_count_over_threshold"] = 1
+        three_gap = copy.deepcopy(no_gap)
+        three_gap["quality"]["gap_count_over_threshold"] = 3
+        r0 = SC.score_fund(no_gap, peer_context=_peer_context())
+        r1 = SC.score_fund(one_gap, peer_context=_peer_context())
+        r3 = SC.score_fund(three_gap, peer_context=_peer_context())
+        q0 = r0["dimension_scores"]["data_quality_verifiability"]
+        q1 = r1["dimension_scores"]["data_quality_verifiability"]
+        q3 = r3["dimension_scores"]["data_quality_verifiability"]
+>       assert q1["basis"]["continuity_status"] == "verified_with_gap"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'continuity_status'
+
+tests\test_3b9_18_1_quality_continuity.py:197: KeyError
+__________ test_partial_quality_coverage_can_force_insufficient_data __________
+
+    def test_partial_quality_coverage_can_force_insufficient_data():
+        rec = _record()
+        rec["quality"].update({
+            "continuity_verification": "cannot_verify",
+            "gap_count_over_threshold": 0,
+        })
+        rec["indicators"]["risk"]["max_drawdown"].update({
+            "degraded": True, "complete_interval": False,
+            "invalid_value_count": 2,
+        })
+        # peer_context=None 同类维度不可用；核心收益可用但覆盖率不足 60%。
+        r = SC.score_fund(rec, peer_context=None)
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+>       assert qd["status"] == "partial"
+E       AssertionError: assert 'ok' == 'partial'
+E         
+E         - partial
+E         + ok
+
+tests\test_3b9_18_1_quality_continuity.py:222: AssertionError
+_________ test_partial_scoring_remains_traceable_and_not_renormalized _________
+
+    def test_partial_scoring_remains_traceable_and_not_renormalized():
+        rec = _record()
+        rec["quality"].update({
+            "continuity_verification": "cannot_verify",
+            "gap_count_over_threshold": 0,
+        })
+        ctx = _peer_context()
+        frozen_rec = copy.deepcopy(rec)
+        frozen_ctx = copy.deepcopy(ctx)
+        r = SC.score_fund(rec, peer_context=ctx)
+        assert rec == frozen_rec and ctx == frozen_ctx
+        for dim in r["dimension_scores"].values():
+            if dim["status"] in ("ok", "partial"):
+                assert dim["score"] is not None
+                assert 0 <= dim["score"] <= dim["max_score"] + 1e-9
+                assert dim["max_score"] <= dim["weight"] + 1e-9
+            else:
+                assert dim["score"] is None
+        assert r["score"] == pytest.approx(_available_sum(r))
+        assert r["max_available_score"] == pytest.approx(sum(
+            d["max_score"] for d in r["dimension_scores"].values()
+            if d["status"] in ("ok", "partial")
+        ))
+        assert r["score_is_normalized"] is False
+        qd = r["dimension_scores"]["data_quality_verifiability"]
+>       assert qd["basis"]["excluded_components"] == ["continuity"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'excluded_components'
+
+tests\test_3b9_18_1_quality_continuity.py:261: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_nav_cannot_verify_gets_no_continuity_full_score
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_nav_unknown_continuity_status_is_not_verified
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_money_cannot_verify_gets_no_continuity_full_score
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_missing_gap_count_does_not_default_to_verified_continuity
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_verified_no_gap_allows_full_continuity_component
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_verified_with_gap_reduces_continuity_component
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_partial_quality_coverage_can_force_insufficient_data
+FAILED tests/test_3b9_18_1_quality_continuity.py::test_partial_scoring_remains_traceable_and_not_renormalized
+8 failed in 15.09s

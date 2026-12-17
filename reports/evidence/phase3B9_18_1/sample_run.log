@@ -1,0 +1,92 @@
+elapsed 145.22
+universe {"share_count": 86, "fund_count": 79, "by_product_class": {"active_equity": 15, "bond_mixed": 2, "bond_pure": 14, "etf_linked": 23, "money_market": 7, "ordinary_index": 16, "lof": 9}, "terminated_included": false, "onshore_etf_included": false}
+screening new {"total": 79, "pass": 17, "fail": 59, "insufficient_data": 3}
+screening old {"total": 79, "pass": 17, "fail": 59, "insufficient_data": 3}
+scoring new {"total": 79, "scored": 0, "provisional": 69, "insufficient_data": 10}
+scoring old {"total": 79, "scored": 17, "provisional": 55, "insufficient_data": 7}
+by_type new {"债券型基金": {"insufficient_data": 2, "provisional": 15, "scored": 0, "total": 17}, "指数型基金": {"insufficient_data": 7, "provisional": 31, "scored": 0, "total": 38}, "混合型基金": {"insufficient_data": 1, "provisional": 14, "scored": 0, "total": 15}, "股票型基金": {"insufficient_data": 0, "provisional": 2, "scored": 0, "total": 2}, "货币基金": {"insufficient_data": 0, "provisional": 7, "scored": 0, "total": 7}}
+by_type old {"债券型基金": {"insufficient_data": 1, "provisional": 16, "scored": 0, "total": 17}, "指数型基金": {"insufficient_data": 6, "provisional": 22, "scored": 10, "total": 38}, "混合型基金": {"insufficient_data": 0, "provisional": 15, "scored": 0, "total": 15}, "股票型基金": {"insufficient_data": 0, "provisional": 2, "scored": 0, "total": 2}, "货币基金": {"insufficient_data": 0, "provisional": 0, "scored": 7, "total": 7}}
+unavail new {'risk_control': 5, 'peer_relative': 62, 'return': 7, 'stability': 1}
+unavail old {'risk_control': 5, 'peer_relative': 62, 'return': 7, 'stability': 1}
+partial new {'partial': 79}
+transitions old->new {('provisional', 'insufficient_data'): 3, ('provisional', 'provisional'): 52, ('insufficient_data', 'insufficient_data'): 7, ('scored', 'provisional'): 17}
+score delta min/max/sample -10.5 -4.5 [('000001', 25.205, None), -4.5, -4.5, -4.5, -10.5]
+000001 | 华夏成长混合 | 混合型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+000003 | 中海可转换债券 | 债券型基金 | provisional | 24.8065 | 80.5 | 0.805 | partialQ | partial
+000005 | 嘉实增强信用债券 | 债券型基金 | insufficient_data | None | 10.5 | 0.105 | partialQ | partial
+000006 | 西部利得量化成长混合 | 混合型基金 | provisional | 27.8235 | 80.5 | 0.805 | partialQ | partial
+000008 | 嘉实中证500ETF联接 | 指数型基金 | provisional | 25.284 | 80.5 | 0.805 | partialQ | partial
+000009 | 易方达天天理财货币 | 货币基金 | provisional | 39.5525 | 89.5 | 0.895 | partialQ | partial
+000011 | 华夏大盘精选混合 | 混合型基金 | provisional | 30.3919 | 80.5 | 0.805 | partialQ | partial
+000014 | 华夏聚利债券 | 债券型基金 | provisional | 36.6549 | 80.5 | 0.805 | partialQ | partial
+000015 | 华夏纯债债券 | 债券型基金 | provisional | 45.1402 | 80.5 | 0.805 | partialQ | partial
+000017 | 财通可持续混合 | 混合型基金 | provisional | 38.317 | 80.5 | 0.805 | partialQ | partial
+000020 | 景顺长城品质投资 | 混合型基金 | provisional | 37.1477 | 80.5 | 0.805 | partialQ | partial
+000021 | 华夏优势增长混合 | 混合型基金 | provisional | 23.9365 | 80.5 | 0.805 | partialQ | partial
+000024 | 大摩双利增强债券 | 债券型基金 | provisional | 39.5619 | 80.5 | 0.805 | partialQ | partial
+000028 | 华富安鑫债券 | 债券型基金 | provisional | 27.5137 | 80.5 | 0.805 | partialQ | partial
+000029 | 富国宏观策略灵活配置混合 | 混合型基金 | provisional | 22.278 | 80.5 | 0.805 | partialQ | partial
+000030 | 长城核心优选混合 | 混合型基金 | provisional | 24.9331 | 80.5 | 0.805 | partialQ | partial
+000032 | 易方达信用债 | 债券型基金 | provisional | 42.9855 | 80.5 | 0.805 | partialQ | partial
+000037 | 广发景宁纯债 | 债券型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+000045 | 工银产业债券 | 债券型基金 | provisional | 34.0719 | 80.5 | 0.805 | partialQ | partial
+000047 | 华夏双债债券 | 债券型基金 | provisional | 45.2605 | 80.5 | 0.805 | partialQ | partial
+000051 | 华夏沪深300ETF联接 | 指数型基金 | provisional | 34.3434 | 95.5 | 0.955 | partialQ | partial
+000053 | 鹏华永诚一年定开债券 | 债券型基金 | provisional | 34.8817 | 80.5 | 0.805 | partialQ | partial
+000054 | 鹏华双债增利债券 | 债券型基金 | provisional | 42.8124 | 80.5 | 0.805 | partialQ | partial
+000067 | 民生加银可转债 | 债券型基金 | provisional | 20.2253 | 80.5 | 0.805 | partialQ | partial
+000107 | 富国稳健增强债券 | 债券型基金 | provisional | 36.758 | 80.5 | 0.805 | partialQ | partial
+000176 | 嘉实沪深300指数研究增强 | 指数型基金 | provisional | 27.1682 | 80.5 | 0.805 | partialQ | partial
+000198 | 天弘余额宝货币 | 货币基金 | provisional | 38.5231 | 89.5 | 0.895 | partialQ | partial
+000203 | 国富日日收益货币 | 货币基金 | provisional | 38.4822 | 89.5 | 0.895 | partialQ | partial
+000210 | 光大现金宝货币 | 货币基金 | provisional | 38.315 | 89.5 | 0.895 | partialQ | partial
+000300 | 德邦德利货币 | 货币基金 | provisional | 41.0432 | 89.5 | 0.895 | partialQ | partial
+000311 | 景顺长城沪深300指数增强 | 指数型基金 | provisional | 27.8453 | 80.5 | 0.805 | partialQ | partial
+000312 | 华安沪深300增强 | 指数型基金 | provisional | 27.8756 | 80.5 | 0.805 | partialQ | partial
+000324 | 华润元大现金收益货币 | 货币基金 | provisional | 34.9192 | 89.5 | 0.895 | partialQ | partial
+000478 | 建信中证500指数增强 | 指数型基金 | provisional | 33.0911 | 95.5 | 0.955 | partialQ | partial
+000509 | 广发钱袋子货币 | 货币基金 | provisional | 39.4263 | 89.5 | 0.895 | partialQ | partial
+000613 | 国寿安保沪深300ETF联接 | 指数型基金 | provisional | 28.2716 | 95.5 | 0.955 | partialQ | partial
+000673 | 融通四季添利债(LOF) | 债券型基金 | provisional | 39.4202 | 80.5 | 0.805 | partialQ | partial
+000961 | 天弘沪深300ETF联接 | 指数型基金 | provisional | 38.6932 | 95.5 | 0.955 | partialQ | partial
+000962 | 天弘中证500指数 | 指数型基金 | provisional | 24.5795 | 95.5 | 0.955 | partialQ | partial
+001050 | 汇添富中证500指数增强 | 指数型基金 | provisional | 40.8308 | 95.5 | 0.955 | partialQ | partial
+001051 | 华夏上证50ETF联接 | 指数型基金 | provisional | 28.105 | 80.5 | 0.805 | partialQ | partial
+001052 | 华夏中证500ETF联接 | 指数型基金 | provisional | 23.927 | 80.5 | 0.805 | partialQ | partial
+001214 | 华泰柏瑞中证500ETF联接 | 指数型基金 | provisional | 26.4364 | 80.5 | 0.805 | partialQ | partial
+001237 | 博时上证50ETF联接 | 指数型基金 | provisional | 29.5003 | 80.5 | 0.805 | partialQ | partial
+001351 | 诺安中证500增强 | 指数型基金 | provisional | 28.1245 | 95.5 | 0.955 | partialQ | partial
+001548 | 天弘上证50ETF联接 | 指数型基金 | provisional | 29.6902 | 80.5 | 0.805 | partialQ | partial
+001556 | 天弘中证500指数增强 | 指数型基金 | provisional | 38.4576 | 95.5 | 0.955 | partialQ | partial
+001592 | 天弘创业板ETF联接 | 指数型基金 | provisional | 22.9463 | 80.5 | 0.805 | partialQ | partial
+001879 | 长城创业板指数增强 | 指数型基金 | provisional | 22.9395 | 80.5 | 0.805 | partialQ | partial
+001883 | 中欧新动力混合 | 混合型基金 | provisional | 23.5349 | 80.5 | 0.805 | partialQ | partial
+001886 | 中欧成长 | 混合型基金 | provisional | 34.883 | 80.5 | 0.805 | partialQ | partial
+001888 | 中欧盛世成长 | 混合型基金 | provisional | 22.3517 | 80.5 | 0.805 | partialQ | partial
+001889 | 中欧增强回报债券 | 债券型基金 | provisional | 40.2498 | 80.5 | 0.805 | partialQ | partial
+001938 | 中欧时代先锋 | 股票型基金 | provisional | 32.2539 | 80.5 | 0.805 | partialQ | partial
+002592 | 中欧纯债 | 债券型基金 | provisional | 45.673 | 80.5 | 0.805 | partialQ | partial
+002656 | 南方创业板ETF联接 | 指数型基金 | provisional | 24.2458 | 80.5 | 0.805 | partialQ | partial
+002987 | 广发沪深300ETF联接 | 指数型基金 | provisional | 31.851 | 95.5 | 0.955 | partialQ | partial
+003765 | 广发创业板ETF联接 | 指数型基金 | provisional | 23.8525 | 80.5 | 0.805 | partialQ | partial
+004746 | 易方达50指数 | 指数型基金 | provisional | 28.0879 | 80.5 | 0.805 | partialQ | partial
+005880 | 建信上证50ETF发起联接 | 指数型基金 | provisional | 29.436 | 80.5 | 0.805 | partialQ | partial
+007300 | 国联安中证半导体ETF联接 | 指数型基金 | provisional | 34.213 | 80.5 | 0.805 | partialQ | partial
+011608 | 易方达上证科创50ETF联接 | 指数型基金 | provisional | 24.779 | 80.5 | 0.805 | partialQ | partial
+011610 | 华泰柏瑞科创板50ETF联接 | 指数型基金 | provisional | 24.9743 | 80.5 | 0.805 | partialQ | partial
+011612 | 华夏科创50ETF联接 | 指数型基金 | provisional | 24.8583 | 80.5 | 0.805 | partialQ | partial
+012344 | 嘉实领先优势混合 | 混合型基金 | provisional | 19.692 | 80.5 | 0.805 | partialQ | partial
+012346 | 易方达港股通成长混合 | 混合型基金 | provisional | 19.178 | 80.5 | 0.805 | partialQ | partial
+013810 | 广发科创50ETF发起式联接 | 指数型基金 | provisional | 24.1862 | 80.5 | 0.805 | partialQ | partial
+019510 | 华宝中证A500ETF联接 | 指数型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+020073 | 财通中证A500指数 | 指数型基金 | insufficient_data | None | 30.5 | 0.305 | partialQ | partial
+022421 | 大成中证A500指数发起式 | 指数型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+022424 | 广发中证A500ETF联接 | 指数型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+022426 | 泰康中证A500ETF联接 | 指数型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+022432 | 中欧中证A500指数发起 | 指数型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+050002 | 博时裕富沪深300指数 | 指数型基金 | insufficient_data | None | 55.5 | 0.555 | partialQ | partial
+110020 | 易方达沪深300ETF联接 | 指数型基金 | provisional | 42.0983 | 95.5 | 0.955 | partialQ | partial
+110022 | 易方达消费行业股票 | 股票型基金 | provisional | 24.7003 | 80.5 | 0.805 | partialQ | partial
+161005 | 富国天惠成长混合(LOF) | 混合型基金 | provisional | 24.8961 | 80.5 | 0.805 | partialQ | partial
+161725 | 招商中证白酒指数(LOF) | 指数型基金 | provisional | 25.0261 | 80.5 | 0.805 | partialQ | partial
+519066 | 汇添富蓝筹稳健混合 | 混合型基金 | provisional | 22.9633 | 80.5 | 0.805 | partialQ | partial

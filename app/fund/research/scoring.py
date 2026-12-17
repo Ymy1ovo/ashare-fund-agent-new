@@ -170,17 +170,106 @@ def _unavailable(key: str, weight: float, reason: str, basis: dict) -> dict:
         "key": key, "label": DIMENSION_LABELS.get(key, key),
         "weight": weight, "max_score": weight,
         "status": "unavailable", "available": False,
+        "partial": False,
         "score": None, "reason": reason, "basis": b,
     }
 
 
-def _ok_dim(key: str, weight: float, score: float, basis: dict) -> dict:
+def _ok_dim(key: str, weight: float, score: float, basis: dict, *,
+            max_score: float | None = None, status: str = "ok") -> dict:
+    effective_max = weight if max_score is None else max_score
     return {
         "key": key, "label": DIMENSION_LABELS.get(key, key),
-        "weight": weight, "max_score": weight,
-        "status": "ok", "available": True,
+        "weight": weight, "max_score": effective_max,
+        "status": status, "available": True,
+        "partial": status == "partial",
         "score": round(score, 4), "reason": None, "basis": basis,
     }
+
+
+_VERIFIED_CONTINUITY_VALUES = {
+    "verified", "continuity_verified", "verified_continuity", "verify",
+}
+
+
+def _continuity_assessment(q: dict) -> dict:
+    """区分已验证、未验证与验证证据缺失；未知状态一律不按已验证处理。"""
+    raw_status = q.get("continuity_verification") if isinstance(q, dict) else None
+    gap_raw = q.get("gap_count_over_threshold") if isinstance(q, dict) else None
+    gap_count = None
+    if isinstance(gap_raw, bool):
+        gap_count = None
+    elif isinstance(gap_raw, int) and gap_raw >= 0:
+        gap_count = gap_raw
+    elif (isinstance(gap_raw, float) and math.isfinite(gap_raw)
+          and gap_raw.is_integer() and gap_raw >= 0):
+        gap_count = int(gap_raw)
+    verified = raw_status is True or (
+        isinstance(raw_status, str)
+        and raw_status.strip().lower() in _VERIFIED_CONTINUITY_VALUES
+    )
+    missing_status = raw_status is None or (
+        isinstance(raw_status, str) and not raw_status.strip()
+    )
+    if verified:
+        if gap_count is None:
+            return {
+                "status": "verification_data_missing",
+                "raw_status": raw_status,
+                "gap_count": None,
+                "component": None,
+                "included": False,
+                "reason": "连续性验证状态已声明已验证，但缺少 gap_count_over_threshold 证据",
+            }
+        if gap_count == 0:
+            return {
+                "status": "verified_no_gap",
+                "raw_status": raw_status,
+                "gap_count": 0,
+                "component": 1.0,
+                "included": True,
+                "reason": "连续性已验证且无超阈值缺口",
+            }
+        return {
+            "status": "verified_with_gap",
+            "raw_status": raw_status,
+            "gap_count": gap_count,
+            "component": _clip(1.0 - gap_count / 3.0),
+            "included": True,
+            "reason": f"连续性已验证但存在 {gap_count} 个超阈值缺口，连续性子项按缺口下降",
+        }
+    if missing_status:
+        return {
+            "status": "verification_data_missing",
+            "raw_status": raw_status,
+            "gap_count": gap_count,
+            "component": None,
+            "included": False,
+            "reason": "缺少 continuity_verification 验证状态，不能视为已验证",
+        }
+    return {
+        "status": "unverified",
+        "raw_status": raw_status,
+        "gap_count": gap_count,
+        "component": None,
+        "included": False,
+        "reason": (
+            f"连续性状态为 {raw_status!r}，尚未验证；"
+            "即使 gap_count_over_threshold=0 也不得按已验证满分计分"
+        ),
+    }
+
+
+def _quality_partial_score(weight: float, integrity: float, span_score: float,
+                           q: dict) -> tuple[float, float, str, dict]:
+    """计算质量分；连续性未验证/证据缺失时排除连续性子项并下调可得最高分。"""
+    cont = _continuity_assessment(q)
+    if cont["component"] is None:
+        score = weight * (0.4 * integrity + 0.3 * span_score)
+        return score, round(weight * 0.7, 4), "partial", cont
+    score = weight * (
+        0.4 * integrity + 0.3 * span_score + 0.3 * cont["component"])
+    return score, weight, "ok", cont
 
 
 def _q(record: dict) -> dict:
@@ -446,10 +535,12 @@ def _dim_nav_quality(record: dict, weight: float) -> dict:
     dmin, dmax = q.get("date_min"), q.get("date_max")
     basis = {
         "rows": rows, "date_min": dmin, "date_max": dmax,
-        "source_paths": ["quality.rows", "quality.date_min", "quality.date_max"],
+        "source_paths": ["quality.rows", "quality.date_min", "quality.date_max",
+                         "quality.continuity_verification",
+                         "quality.gap_count_over_threshold"],
         "note": "质量分只衡量已知字段完整性/历史跨度/缺口；连续性 cannot_verify，"
                 "不是 PIT 验证或正式投资研究资格",
-        "continuity_verification": q.get("continuity_verification", "cannot_verify"),
+        "continuity_verification": q.get("continuity_verification"),
         "pit_verified": False,
         "formal_research_qualified": False,
     }
@@ -470,27 +561,38 @@ def _dim_nav_quality(record: dict, weight: float) -> dict:
     total_issues = sum(issues.values())
     integrity = _clip(1.0 - total_issues / max(2 * rows, 1))
     span_score = _clip(span_days / 1095.0)
-    gap_count = int(q.get("gap_count_over_threshold") or 0)
-    continuity = 1.0 if gap_count == 0 else _clip(1.0 - gap_count / 3.0)
-    score = weight * (0.4 * integrity + 0.3 * span_score + 0.3 * continuity)
+    score, effective_max, dim_status, cont = _quality_partial_score(
+        weight, integrity, span_score, q)
     basis.update({
         "span_days": span_days,
         "issue_counts": issues,
         "total_issues": total_issues,
-        "gap_count_over_threshold": gap_count,
+        "gap_count_over_threshold": cont["gap_count"],
         "max_gap_days": q.get("max_gap_days"),
         "duplicate_dates": q.get("duplicate_dates"),
+        "continuity_status": cont["status"],
+        "continuity_component_included": cont["included"],
+        "continuity_reason": cont["reason"],
+        "excluded_components": [] if cont["included"] else ["continuity"],
+        "partial": dim_status == "partial",
+        "effective_max_score": effective_max,
         "components": {
             "integrity": round(integrity, 6),
             "history_span": round(span_score, 6),
-            "continuity": round(continuity, 6),
+            "continuity": (None if cont["component"] is None
+                           else round(cont["component"], 6)),
         },
         "formula": (
-            "15 × [0.4×integrity + 0.3×clip(span_days/1095) + "
-            "0.3×continuity]；integrity=clip(1−issue_count/(2×rows))；"
-            "gap_count=0 时 continuity=1，否则 clip(1−gap_count/3)"),
+            f"{weight:g} × [0.4×integrity + 0.3×clip(span_days/1095)"
+            + (" + 0.3×continuity]；连续性仅在 verified 时计分："
+               "无缺口=1，已验证有缺口=clip(1−gap_count/3)"
+               if cont["included"] else
+               "]；连续性未验证/证据缺失不计分，"
+               f"实际可得最高 {effective_max:g} 分，未重新归一化")
+            + "；integrity=clip(1−issue_count/(2×rows))"),
     })
-    return _ok_dim("data_quality_verifiability", weight, score, basis)
+    return _ok_dim("data_quality_verifiability", weight, score, basis,
+                   max_score=effective_max, status=dim_status)
 
 
 def _dim_money_yield(stats: dict, weight: float) -> dict:
@@ -558,10 +660,11 @@ def _dim_money_quality(record: dict, weight: float) -> dict:
         "rows": rows, "date_min": dmin, "date_max": dmax,
         "source_paths": ["quality.rows", "quality.date_min", "quality.date_max",
                          "quality.null_per_10k", "quality.null_seven_day",
+                         "quality.continuity_verification",
                          "quality.gap_count_over_threshold"],
         "note": "货币基金数据质量分；只衡量万份收益/7日年化记录完整性，"
                 "不是 PIT 验证或正式投资研究资格",
-        "continuity_verification": q.get("continuity_verification", "cannot_verify"),
+        "continuity_verification": q.get("continuity_verification"),
         "pit_verified": False,
         "formal_research_qualified": False,
     }
@@ -577,25 +680,36 @@ def _dim_money_quality(record: dict, weight: float) -> dict:
     nulls = int(q.get("null_per_10k") or 0) + int(q.get("null_seven_day") or 0)
     integrity = _clip(1.0 - nulls / max(2 * rows, 1))
     span_score = _clip(span_days / 1095.0)
-    gap_count = int(q.get("gap_count_over_threshold") or 0)
-    continuity = 1.0 if gap_count == 0 else _clip(1.0 - gap_count / 3.0)
-    score = weight * (0.4 * integrity + 0.3 * span_score + 0.3 * continuity)
+    score, effective_max, dim_status, cont = _quality_partial_score(
+        weight, integrity, span_score, q)
     basis.update({
         "span_days": span_days, "null_per_10k": q.get("null_per_10k"),
         "null_seven_day": q.get("null_seven_day"),
-        "gap_count_over_threshold": gap_count,
+        "gap_count_over_threshold": cont["gap_count"],
         "max_gap_days": q.get("max_gap_days"),
+        "continuity_status": cont["status"],
+        "continuity_component_included": cont["included"],
+        "continuity_reason": cont["reason"],
+        "excluded_components": [] if cont["included"] else ["continuity"],
+        "partial": dim_status == "partial",
+        "effective_max_score": effective_max,
         "components": {
             "integrity": round(integrity, 6),
             "history_span": round(span_score, 6),
-            "continuity": round(continuity, 6),
+            "continuity": (None if cont["component"] is None
+                           else round(cont["component"], 6)),
         },
         "formula": (
-            "35 × [0.4×integrity + 0.3×clip(span_days/1095) + "
-            "0.3×continuity]；integrity=clip(1−(null_per_10k+null_seven_day)/(2×rows))；"
-            "gap_count=0 时 continuity=1，否则 clip(1−gap_count/3)"),
+            f"{weight:g} × [0.4×integrity + 0.3×clip(span_days/1095)"
+            + (" + 0.3×continuity]；连续性仅在 verified 时计分："
+               "无缺口=1，已验证有缺口=clip(1−gap_count/3)"
+               if cont["included"] else
+               "]；连续性未验证/证据缺失不计分，"
+               f"实际可得最高 {effective_max:g} 分，未重新归一化")
+            + "；integrity=clip(1−(null_per_10k+null_seven_day)/(2×rows))"),
     })
-    return _ok_dim("data_quality_verifiability", weight, score, basis)
+    return _ok_dim("data_quality_verifiability", weight, score, basis,
+                   max_score=effective_max, status=dim_status)
 
 
 def _benchmark_available(record: dict) -> bool:
@@ -726,14 +840,18 @@ def _base_result(record: dict, type_group: str, *, profile: str) -> dict:
 def _finalize(base: dict, dims: dict, weights: dict, *,
               core_key: str, money: bool = False) -> dict:
     total = float(sum(weights.values()))
-    unavailable = [k for k in weights if dims.get(k, {}).get("status") != "ok"]
+    unavailable = [k for k in weights
+                   if dims.get(k, {}).get("status") == "unavailable"]
     unavailable_reasons = {
         k: dims[k].get("reason") for k in unavailable}
-    available_dims = [d for d in dims.values() if d.get("status") == "ok"]
-    max_available = round(sum(d["weight"] for d in available_dims), 4)
+    partial_dims = [d for d in dims.values() if d.get("status") == "partial"]
+    available_dims = [d for d in dims.values()
+                      if d.get("status") in ("ok", "partial")]
+    max_available = round(sum(
+        d.get("max_score", d["weight"]) for d in available_dims), 4)
     coverage = round(max_available / total, 6) if total else 0.0
-    core_ok = dims.get(core_key, {}).get("status") == "ok"
-    all_ok = not unavailable
+    core_ok = dims.get(core_key, {}).get("status") in ("ok", "partial")
+    all_ok = not unavailable and not partial_dims
     if all_ok:
         status = "scored"
         score = round(sum(d["score"] for d in available_dims), 4)
@@ -746,6 +864,14 @@ def _finalize(base: dict, dims: dict, weights: dict, *,
     limitations = []
     for k in unavailable:
         limitations.append(f"{k} 不可用：{unavailable_reasons[k]}")
+    for d in partial_dims:
+        basis = d.get("basis") or {}
+        reason = basis.get("continuity_reason") or "该维度仅部分可计分"
+        limitations.append(
+            f"{d['key']} 部分计分：{reason}；"
+            f"实际可得最高 {d.get('max_score', d['weight'])} 分，"
+            f"完整权重 {d['weight']} 分中未验证部分未计入 max_available_score，"
+            "未重新归一化")
     if money:
         limitations.extend([
             "货币基金独立评分：不使用 unit_nav/acc_nav，不与净值型基金比较收益、回撤或波动率",
@@ -756,20 +882,35 @@ def _finalize(base: dict, dims: dict, weights: dict, *,
             "收益口径为 acc_nav_cumulative_proxy（非官方复权总回报）；分红记录不完整，未用分红修复历史收益",
             "规模为平台观测日期数据（C 级，非 PIT）；支付宝可购买状态 unknown",
         ])
+    _qbasis = (dims.get("data_quality_verifiability") or {}).get("basis") or {}
+    _cont_status = _qbasis.get("continuity_status")
+    if _cont_status == "unverified":
+        limitations.append(
+            "连续性尚未验证：连续性子项不计分，数据质量维度按部分计分")
+    elif _cont_status == "verification_data_missing":
+        limitations.append(
+            "连续性验证数据缺失：连续性子项不计分，数据质量维度按部分计分")
+    elif _cont_status == "verified_with_gap":
+        limitations.append(
+            "连续性已验证但存在超阈值缺口：连续性子项已按缺口下降计分")
+    elif _cont_status == "verified_no_gap":
+        limitations.append(
+            "连续性已验证且无超阈值缺口；PIT/历史时点可得性仍未验证")
     limitations.extend([
-        "PIT/历史时点可得性未验证；连续性 cannot_verify；本评分不是正式投资研究资格",
+        "PIT/历史时点可得性未验证；本评分不是正式投资研究资格",
         "历史描述性研究评分不代表未来表现，不是排名、Alpha、买入/卖出指令或资金分配",
     ])
     if not base["benchmark_data_available"]:
         limitations.append(
             "基准数据不可用/受阻：未计算基准超额收益，同类相对表现不替代基准超额收益")
-    if unavailable:
+    if unavailable or partial_dims:
         limitations.append(
             "未对可用维度重新归一化为100分；score 仅为当前可用维度原始得分之和")
     base.update({
         "weights": dict(weights),
         "dimension_count": len(weights),
         "available_dimension_count": len(available_dims),
+        "partial_dimension_count": len(partial_dims),
         "dimension_scores": dims,
         "unavailable_dimensions": unavailable,
         "unavailable_reasons": unavailable_reasons,
@@ -791,16 +932,20 @@ def _finalize(base: dict, dims: dict, weights: dict, *,
 def _explain(base: dict, dims: dict, status: str) -> tuple[list[str], list[str]]:
     strengths, risks = [], []
     for key, d in dims.items():
-        if d["status"] != "ok" or d["weight"] <= 0:
+        if d["status"] not in ("ok", "partial") or d["weight"] <= 0:
             continue
-        ratio = (d["score"] or 0.0) / d["weight"]
+        denom = d.get("max_score") or d["weight"]
+        ratio = (d["score"] or 0.0) / denom if denom else 0.0
         if ratio >= 0.70:
             label = {
                 "return": "中长期收益维度处于本类型绝对量表较高区间（历史描述，不预测未来）",
                 "risk_control": "最大回撤/年化波动率处于本类型绝对量表较稳健区间",
                 "stability": "90日滚动正收益比例较高（有效窗口≥5）",
                 "peer_relative": "同组共同区间相对表现位于较高分位（仅描述，不是Alpha）",
-                "data_quality_verifiability": "净值完整性/历史跨度/连续性数据质量较高",
+                "data_quality_verifiability": (
+                    "已知完整性/历史跨度子项得分较高（连续性未验证，未按满分计）"
+                    if d["status"] == "partial" else
+                    "净值完整性/历史跨度/连续性数据质量较高"),
                 "yield_performance": "近1年/近3年万份收益累计在货币基金绝对量表较高（金额近似口径）",
                 "yield_stability": "7日年化区间较集中",
             }.get(key)

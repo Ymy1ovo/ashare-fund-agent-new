@@ -19036,3 +19036,16 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 正式样本（正式库临时副本只读运行，约112s）：默认场外研究池 **86 份额/79 只基金**（股票型2、混合型15、债券型17、指数型38、货币7）；示例筛选配置 pass=17、fail=59、insufficient_data=3；评分 scored=17、provisional=55、insufficient_data=7；`peer_relative` 不可用62次、`return` 7次、`risk_control` 5次、`stability` 1次；货币7只全部独立 scored。典型：110020 scored 46.5983/100（分数完整但示例筛选因回撤阈值 fail）；000015 provisional 49.6402/85（成员 acc 资格失败致同类不可用）；000005 insufficient_data score=None/max15（acc 代理受限）；000001 provisional 25.205/60（回撤 degraded/分段 + 同类组3只）；000300 货币 scored 51.5432/100（独立口径）。完整明细见 `reports/evidence/phase3B9_18/sample_scoring_results.json`。
 - 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA与52文件集合哈希不变；三门禁 false。
 - 交付：`reports/phase3B9_18_fund_screening_scoring.md`、`reports/evidence/phase3B9_18/`。
+
+## 2026-12-17 — 阶段3B-9.18.1 数据质量评分连续性验证边界修正
+
+**只修正评分的数据质量连续性边界；不修改收益、风险、同类比较计算逻辑，不修改正式库/历史净值/前瞻 registry 与52个响应归档/样本数量/门禁/DSH 23:00定时任务。**
+
+- `app/fund/research/scoring.py`：新增 `_continuity_assessment()` 与 `_quality_partial_score()`，`_dim_nav_quality()`/`_dim_money_quality()` 改用四类状态：`verified_no_gap`（连续性=1.0）、`verified_with_gap`（连续性=`clip(1-gap_count/3)`，gap=1→0.6667、gap=3→0）、`unverified`（`cannot_verify`/unknown 等，子项不计分）、`verification_data_missing`（状态缺失或 verified 但缺 gap_count）。gap=0 不再无条件满分。
+- 保守部分计分：未验证/证据缺失时排除连续性子项（`components.continuity=None`，不是0），数据质量维度 status=`partial`，有效最高分下调为权重70%（净值型10.5/15、货币型24.5/35）；已验证维度仍 ok 并计完整权重。
+- `_finalize()` 支持 partial：`max_available_score` 按各维度有效 `max_score` 汇总（不再把完整15/35计入未验证情形），`coverage_ratio`/`scoring_status`/`partial_dimension_count`/`limitations` 同步更新；存在 partial 时不能 scored；partial 不列入 `unavailable_dimensions`；不重新归一化，`score_is_normalized=False`。`_explain()` 不再把 partial 质量分表述为连续性满分。
+- 新增 `tests/test_3b9_18_1_quality_continuity.py` 8 项（经实际 `score_fund` 验证：净值 cannot_verify/unknown、货币 cannot_verify、gap 缺失/状态缺失、verified 无缺口满分、verified 有缺口下降、partial 使覆盖率<60%→insufficient_data、追溯与不归一化）；更新 3B-9.18 既有6个测试的旧满分期望为 partial 口径，未降断言。
+- 样本变化（正式库临时副本复算，79只/86份额）：筛选示例不变 pass=17/fail=59/insufficient=3；评分 scored 17→0、provisional 55→69、insufficient_data 7→10。17只 scored→provisional（10指数型 max100→95.5、7货币 max100→89.5）；3只 provisional→insufficient（000001/000037/050002，旧覆盖率60%→55.5%、score→None，属可用性收紧非表现变差）；79只质量维度全部 partial；两版都有分者净值型-4.5分、货币型-10.5分。例：110020 46.5983→42.0983、000015 49.6402→45.1402、000300 51.5432→41.0432。
+- 测试：RED `8 failed in 15.09s`；新增专项 `8 passed in 10.79s`；联合专项 `23 passed in 18.96s`；完整 pytest 无 `--deselect`/`-k` **`4753 passed, 1 warning in 2043.84s (0:34:03)`**，failed=0、skipped=0、deselected=0，exit 0。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA与52文件集合哈希不变；三门禁 false。
+- 交付：`reports/phase3B9_18_1_quality_continuity_fix.md`、`reports/evidence/phase3B9_18_1/`。

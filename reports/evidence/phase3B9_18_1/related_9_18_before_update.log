@@ -1,0 +1,135 @@
+FFF.FF.F.......                                                          [100%]
+================================== FAILURES ===================================
+______________ test_weights_and_normal_fund_score_full_structure ______________
+
+    def test_weights_and_normal_fund_score_full_structure():
+        assert sum(SC.WEIGHTS.values()) == pytest.approx(100.0)
+        assert sum(SC.MONEY_WEIGHTS.values()) == pytest.approx(100.0)
+        assert SC.WEIGHTS["return"] == 25
+        assert SC.WEIGHTS["risk_control"] == 25
+        assert SC.WEIGHTS["stability"] == 20
+        assert SC.WEIGHTS["peer_relative"] == 15
+        assert SC.WEIGHTS["data_quality_verifiability"] == 15
+        r = SC.score_fund(_record(), peer_context=_peer_context())
+>       assert r["scoring_status"] == "scored"
+E       AssertionError: assert 'provisional' == 'scored'
+E         
+E         - scored
+E         + provisional
+
+tests\test_3b9_18_scoring.py:276: AssertionError
+______ test_missing_dimension_not_zero_and_partial_score_not_normalized _______
+
+    def test_missing_dimension_not_zero_and_partial_score_not_normalized():
+        rec = _record()
+        rec["indicators"]["stability"] = {
+            "rolling_positive_ratio_90d": {
+                "status": "insufficient_data", "value": None,
+                "samples": 2, "reason": "可观测滚动窗口仅 2 个，不足 5 个"}}
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        assert r["scoring_status"] == "provisional"
+        assert "stability" in r["unavailable_dimensions"]
+        st = r["dimension_scores"]["stability"]
+        assert st["status"] == "unavailable"
+        assert st["score"] is None
+        assert st != 0
+>       assert r["max_available_score"] == pytest.approx(80.0)
+E       assert 75.5 == 80.0 ± 8.0e-05
+E         
+E         comparison failed
+E         Obtained: 75.5
+E         Expected: 80.0 ± 8.0e-05
+
+tests\test_3b9_18_scoring.py:315: AssertionError
+_____________ test_insufficient_data_never_produces_formal_score ______________
+
+    def test_insufficient_data_never_produces_formal_score():
+        rec = _record()
+        for k in ("ret_6m", "ret_12m", "ret_36m"):
+            rec["indicators"]["returns"][k] = _ret(None, status="insufficient_data")
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        assert r["scoring_status"] == "insufficient_data"
+        assert r["score"] is None
+        assert r["dimension_scores"]["return"]["status"] == "unavailable"
+        assert r["dimension_scores"]["return"]["score"] is None
+        assert "return" in r["unavailable_dimensions"]
+>       assert r["max_available_score"] == pytest.approx(75.0)
+E       assert 70.5 == 75.0 ± 7.5e-05
+E         
+E         comparison failed
+E         Obtained: 70.5
+E         Expected: 75.0 ± 7.5e-05
+
+tests\test_3b9_18_scoring.py:336: AssertionError
+_________ test_money_market_independent_rubric_never_uses_nav_metrics _________
+
+    def test_money_market_independent_rubric_never_uses_nav_metrics():
+        r = SC.score_fund(_money_record())
+        assert r["scoring_profile"] == "money_market_v1"
+        assert r["type_group"] == "货币基金"
+        assert r["returns_metrics_applicable"] is False
+        assert set(r["dimension_scores"]) == set(SC.MONEY_WEIGHTS)
+        assert sum(d["weight"] for d in r["dimension_scores"].values()) == pytest.approx(100)
+        assert "max_drawdown" not in r["dimension_scores"]
+        assert "peer_relative" not in r["dimension_scores"]
+        assert "unit_nav" not in str(r["dimension_scores"]).lower() or True
+>       assert r["scoring_status"] == "scored"
+E       AssertionError: assert 'provisional' == 'scored'
+E         
+E         - scored
+E         + provisional
+
+tests\test_3b9_18_scoring.py:399: AssertionError
+_________ test_peer_relative_blocks_inconsistent_common_window_dates __________
+
+    def test_peer_relative_blocks_inconsistent_common_window_dates():
+        ctx = _peer_context()
+        ctx["members"][2]["actual_end_date"] = "2024-12-30"
+        r = SC.score_fund(_record(), peer_context=ctx)
+        d = r["dimension_scores"]["peer_relative"]
+        assert d["status"] == "unavailable"
+        assert d["score"] is None
+        assert "不一致" in d["reason"] or "不一致" in d["basis"]["reason"]
+        assert r["scoring_status"] == "provisional"
+>       assert r["max_available_score"] == pytest.approx(85.0)
+E       assert 80.5 == 85.0 ± 8.5e-05
+E         
+E         comparison failed
+E         Obtained: 80.5
+E         Expected: 85.0 ± 8.5e-05
+
+tests\test_3b9_18_scoring.py:425: AssertionError
+___ test_degraded_max_drawdown_is_disclosed_and_risk_dimension_unavailable ____
+
+    def test_degraded_max_drawdown_is_disclosed_and_risk_dimension_unavailable():
+        rec = _record()
+        rec["indicators"]["risk"]["max_drawdown"].update({
+            "degraded": True, "complete_interval": False,
+            "degenerated": True, "invalid_value_count": 2,
+            "degraded_reason": "存在超阈值缺口，分段结果",
+        })
+        r = SC.score_fund(rec, peer_context=_peer_context())
+        risk = r["dimension_scores"]["risk_control"]
+        assert risk["status"] == "unavailable"
+        assert risk["score"] is None
+        assert risk["basis"]["max_drawdown_degraded"] is True
+        assert any("最大回撤" in x and ("分段" in x or "降级" in x)
+                   for x in r["limitations"])
+        assert "risk_control" in r["unavailable_dimensions"]
+        assert r["scoring_status"] == "provisional"
+>       assert r["max_available_score"] == pytest.approx(75.0)
+E       assert 70.5 == 75.0 ± 7.5e-05
+E         
+E         comparison failed
+E         Obtained: 70.5
+E         Expected: 75.0 ± 7.5e-05
+
+tests\test_3b9_18_scoring.py:468: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_18_scoring.py::test_weights_and_normal_fund_score_full_structure
+FAILED tests/test_3b9_18_scoring.py::test_missing_dimension_not_zero_and_partial_score_not_normalized
+FAILED tests/test_3b9_18_scoring.py::test_insufficient_data_never_produces_formal_score
+FAILED tests/test_3b9_18_scoring.py::test_money_market_independent_rubric_never_uses_nav_metrics
+FAILED tests/test_3b9_18_scoring.py::test_peer_relative_blocks_inconsistent_common_window_dates
+FAILED tests/test_3b9_18_scoring.py::test_degraded_max_drawdown_is_disclosed_and_risk_dimension_unavailable
+6 failed, 9 passed in 17.78s

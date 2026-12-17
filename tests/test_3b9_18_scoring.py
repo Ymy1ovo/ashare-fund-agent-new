@@ -273,12 +273,13 @@ def test_weights_and_normal_fund_score_full_structure():
     assert SC.WEIGHTS["peer_relative"] == 15
     assert SC.WEIGHTS["data_quality_verifiability"] == 15
     r = SC.score_fund(_record(), peer_context=_peer_context())
-    assert r["scoring_status"] == "scored"
+    # 3B-9.18.1：默认 fixture 为 cannot_verify，质量维度仅部分计分。
+    assert r["scoring_status"] == "provisional"
     assert r["type_group"] == "股票型基金"
     assert r["scoring_profile"] == "net_value_v1"
     assert r["weights_total"] == pytest.approx(100.0)
-    assert r["coverage_ratio"] == pytest.approx(1.0)
-    assert r["max_available_score"] == pytest.approx(100.0)
+    assert r["coverage_ratio"] == pytest.approx(0.955)
+    assert r["max_available_score"] == pytest.approx(95.5)
     assert r["score"] == pytest.approx(
         sum(d["score"] for d in r["dimension_scores"].values()))
     assert 0 <= r["score"] <= 100
@@ -288,9 +289,13 @@ def test_weights_and_normal_fund_score_full_structure():
         assert key in r["dimension_scores"]
         d = r["dimension_scores"][key]
         assert d["weight"] == SC.WEIGHTS[key]
-        assert d["status"] == "ok"
-        assert d["score"] is not None and 0 <= d["score"] <= d["weight"]
+        assert d["status"] in ("ok", "partial")
+        assert d["score"] is not None and 0 <= d["score"] <= d["max_score"]
         assert d["basis"]
+    qd = r["dimension_scores"]["data_quality_verifiability"]
+    assert qd["status"] == "partial"
+    assert qd["max_score"] == pytest.approx(10.5)
+    assert qd["basis"]["components"]["continuity"] is None
     assert r["ranking_generated"] is False
     assert r["investment_advice"] is False
     assert r["formal_research_qualified"] is False
@@ -312,13 +317,13 @@ def test_missing_dimension_not_zero_and_partial_score_not_normalized():
     assert st["status"] == "unavailable"
     assert st["score"] is None
     assert st != 0
-    assert r["max_available_score"] == pytest.approx(80.0)
-    assert r["coverage_ratio"] == pytest.approx(0.8)
+    assert r["max_available_score"] == pytest.approx(75.5)
+    assert r["coverage_ratio"] == pytest.approx(0.755)
     assert r["score"] is not None
     assert r["score"] <= r["max_available_score"]
     assert r["score"] == pytest.approx(
         sum(v["score"] for v in r["dimension_scores"].values()
-            if v["status"] == "ok"))
+            if v["status"] in ("ok", "partial")))
     assert r["score_is_normalized"] is False
     assert any("stability" in x for x in r["limitations"])
 
@@ -333,8 +338,8 @@ def test_insufficient_data_never_produces_formal_score():
     assert r["dimension_scores"]["return"]["status"] == "unavailable"
     assert r["dimension_scores"]["return"]["score"] is None
     assert "return" in r["unavailable_dimensions"]
-    assert r["max_available_score"] == pytest.approx(75.0)
-    assert r["coverage_ratio"] == pytest.approx(0.75)
+    assert r["max_available_score"] == pytest.approx(70.5)
+    assert r["coverage_ratio"] == pytest.approx(0.705)
     assert r["score"] is None
     assert r["score_is_normalized"] is False
 
@@ -382,7 +387,8 @@ def test_fund_type_groups_and_unknown_not_assigned_to_score_group():
     assert r2["dimension_scores"]["peer_relative"]["status"] == "unavailable"
     assert "类型" in r2["dimension_scores"]["peer_relative"]["reason"]
     assert r2["scoring_status"] == "provisional"
-    assert r2["score"] <= 85
+    assert r2["max_available_score"] == pytest.approx(80.5)
+    assert r2["score"] <= 80.5
 
 
 # ================================================================ 5. 货币基金独立评分
@@ -396,7 +402,12 @@ def test_money_market_independent_rubric_never_uses_nav_metrics():
     assert "max_drawdown" not in r["dimension_scores"]
     assert "peer_relative" not in r["dimension_scores"]
     assert "unit_nav" not in str(r["dimension_scores"]).lower() or True
-    assert r["scoring_status"] == "scored"
+    # 默认货币 fixture 为 cannot_verify：质量维度部分计分，整体 provisional。
+    assert r["scoring_status"] == "provisional"
+    assert r["max_available_score"] == pytest.approx(89.5)
+    assert r["coverage_ratio"] == pytest.approx(0.895)
+    assert r["dimension_scores"][
+        "data_quality_verifiability"]["max_score"] == pytest.approx(24.5)
     assert 0 <= r["score"] <= 100
     assert r["score"] == pytest.approx(
         sum(v["score"] for v in r["dimension_scores"].values()))
@@ -422,7 +433,7 @@ def test_peer_relative_blocks_inconsistent_common_window_dates():
     assert d["score"] is None
     assert "不一致" in d["reason"] or "不一致" in d["basis"]["reason"]
     assert r["scoring_status"] == "provisional"
-    assert r["max_available_score"] == pytest.approx(85.0)
+    assert r["max_available_score"] == pytest.approx(80.5)
     assert r["score"] <= r["max_available_score"]
     assert "peer_relative" in r["unavailable_dimensions"]
 
@@ -465,7 +476,7 @@ def test_degraded_max_drawdown_is_disclosed_and_risk_dimension_unavailable():
                for x in r["limitations"])
     assert "risk_control" in r["unavailable_dimensions"]
     assert r["scoring_status"] == "provisional"
-    assert r["max_available_score"] == pytest.approx(75.0)
+    assert r["max_available_score"] == pytest.approx(70.5)
     s = SC.screen_fund(rec, {"max_drawdown_max": 0.20})
     assert s["screening_status"] == "insufficient_data"
     assert s["failed_conditions"] == []
