@@ -19,6 +19,7 @@ import json
 import math
 import sqlite3
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -53,6 +54,8 @@ EVIDENCE_PLATFORM = "platform_observation"
 # 接入状态
 ST_INGESTED = "ingested"
 ST_ALREADY_PRESENT = "already_present"
+ST_REFRESHED = "refreshed"
+ST_REJECTED = "rejected"
 ST_NOT_FOUND = "not_found"
 ST_INVALID_CODE = "invalid_code"
 ST_EXCLUDED = "excluded_product"
@@ -267,6 +270,7 @@ class IngestResult:
     sources: list[str] = field(default_factory=list)
     evidence_levels: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    refresh: dict = field(default_factory=dict)
 
     def as_dict(self) -> dict:
         return {
@@ -286,7 +290,169 @@ class IngestResult:
             "sources": sorted(set(self.sources)),
             "evidence_levels": sorted(set(self.evidence_levels)),
             "warnings": self.warnings,
+            "refresh": self.refresh,
         }
+
+
+class _RefreshParseError(ValueError):
+    """刷新响应结构不可解析（区别于已解析但质量不合格的 rejected）。"""
+
+
+def _refresh_payload(outcome: str, *, inserted: int = 0, unchanged: int = 0,
+                     updated: int = 0, rejected: int = 0, failed: int = 0,
+                     reasons: list[str] | None = None) -> dict:
+    return {
+        "outcome": outcome,
+        "inserted": int(inserted),
+        "unchanged": int(unchanged),
+        "updated": int(updated),
+        "rejected": int(rejected),
+        "failed": int(failed),
+        "reasons": [str(x) for x in (reasons or [])][:20],
+    }
+
+
+def _refresh_reasons(stats: dict) -> list[str]:
+    reasons = []
+    for item in stats.get("reject_details") or []:
+        if isinstance(item, Mapping):
+            fields = ",".join(str(x) for x in item.get("fields") or [])
+            reasons.append(
+                f"{item.get('nav_date')}:{item.get('reason')}({fields})"
+                f"[{item.get('existing_source')}->{item.get('incoming_source')}]"
+            )
+        else:
+            reasons.append(str(item))
+    return reasons
+
+
+def _refresh_from_stats(stats: dict, *, forced_outcome: str | None = None,
+                        zero_written: bool = False) -> dict:
+    inserted = int(stats.get("inserted", 0) or 0)
+    unchanged = int(stats.get("unchanged", 0) or 0)
+    updated = int(stats.get("updated", 0) or 0)
+    rejected = int(stats.get("rejected", 0) or 0)
+    failed = int(stats.get("failed", 0) or 0)
+    if forced_outcome:
+        outcome = forced_outcome
+    elif failed > 0:
+        outcome = "failed"
+    elif rejected > 0:
+        outcome = "rejected"
+    elif inserted > 0:
+        outcome = "inserted"
+    elif updated > 0:
+        outcome = "updated"
+    else:
+        outcome = "unchanged"
+    if zero_written:
+        inserted = 0
+        updated = 0
+    return _refresh_payload(
+        outcome, inserted=inserted, unchanged=unchanged, updated=updated,
+        rejected=rejected, failed=failed, reasons=_refresh_reasons(stats),
+    )
+
+
+def _parse_refresh_records(nav_rows, *, money: bool, source: str,
+                           ingested_at: str) -> tuple[list[NavRecord], list[str]]:
+    """解析刷新响应。结构错误抛 _RefreshParseError；质量问题进 rejects。"""
+    rejects: list[str] = []
+    if money:
+        if not isinstance(nav_rows, (list, tuple)):
+            raise _RefreshParseError("货币基金响应不是记录列表")
+        money_map: dict[str, tuple[float, float | None]] = {}
+        for i, r in enumerate(nav_rows):
+            if not isinstance(r, Mapping):
+                raise _RefreshParseError(f"第 {i} 行不是对象")
+            if "nav_date" not in r:
+                raise _RefreshParseError(f"第 {i} 行缺少 nav_date")
+            d = to_iso_date(r.get("nav_date"))
+            if not d:
+                rejects.append(f"第 {i} 行日期非法: {r.get('nav_date')!r}")
+                continue
+            raw_p = r.get("per_10k_yield")
+            p = to_float(raw_p)
+            if p is None or not math.isfinite(p):
+                rejects.append(f"{d}: per_10k_yield 缺失或非有限数值({raw_p!r})")
+                continue
+            raw_s = r.get("seven_day_annual")
+            if raw_s is None:
+                seven = None
+            else:
+                seven = to_float(raw_s)
+                if seven is None or not math.isfinite(seven):
+                    rejects.append(f"{d}: seven_day_annual 非有限数值({raw_s!r})")
+                    continue
+            value = (p, seven)
+            if d in money_map and money_map[d] != value:
+                rejects.append(f"{d}: 同日重复且值冲突")
+                continue
+            money_map[d] = value
+        recs = [
+            NavRecord(nav_date=d, nav_kind="money_yield",
+                      per_10k_yield=money_map[d][0],
+                      seven_day_annual=money_map[d][1],
+                      source=source, ingested_at=ingested_at)
+            for d in sorted(money_map)
+        ]
+        return recs, rejects
+
+    if not isinstance(nav_rows, Mapping):
+        raise _RefreshParseError("净值响应结构不是映射")
+    unit_rows = nav_rows.get("unit") or []
+    acc_rows = nav_rows.get("acc") or []
+    if not isinstance(unit_rows, (list, tuple)) or not isinstance(acc_rows, (list, tuple)):
+        raise _RefreshParseError("单位净值/累计净值响应不是记录列表")
+
+    unit_map: dict[str, float] = {}
+    for i, r in enumerate(unit_rows):
+        if not isinstance(r, Mapping):
+            raise _RefreshParseError(f"单位净值第 {i} 行不是对象")
+        if "nav_date" not in r:
+            raise _RefreshParseError(f"单位净值第 {i} 行缺少 nav_date")
+        d = to_iso_date(r.get("nav_date"))
+        if not d:
+            rejects.append(f"单位净值第 {i} 行日期非法: {r.get('nav_date')!r}")
+            continue
+        raw = r.get("unit_nav")
+        v = to_float(raw)
+        if v is None or not math.isfinite(v) or v <= 0:
+            rejects.append(f"{d}: unit_nav 缺失或非有限正数({raw!r})")
+            continue
+        if d in unit_map and unit_map[d] != v:
+            rejects.append(f"{d}: unit_nav 同日重复且值冲突")
+            continue
+        unit_map[d] = v
+
+    acc_map: dict[str, float] = {}
+    for i, r in enumerate(acc_rows):
+        if not isinstance(r, Mapping):
+            raise _RefreshParseError(f"累计净值第 {i} 行不是对象")
+        if "nav_date" not in r:
+            raise _RefreshParseError(f"累计净值第 {i} 行缺少 nav_date")
+        d = to_iso_date(r.get("nav_date"))
+        if not d:
+            rejects.append(f"累计净值第 {i} 行日期非法: {r.get('nav_date')!r}")
+            continue
+        raw = r.get("acc_nav")
+        if raw is None:
+            continue
+        v = to_float(raw)
+        if v is None or not math.isfinite(v) or v <= 0:
+            rejects.append(f"{d}: acc_nav 非有限正数({raw!r})")
+            continue
+        if d in acc_map and acc_map[d] != v:
+            rejects.append(f"{d}: acc_nav 同日重复且值冲突")
+            continue
+        acc_map[d] = v
+    recs = [
+        NavRecord(nav_date=d, nav_kind="net_value",
+                  unit_nav=unit_map[d], acc_nav=acc_map.get(d),
+                  source=source, ingested_at=ingested_at)
+        for d in sorted(unit_map)
+    ]
+    return recs, rejects
 
 
 # ---------------------------------------------------------------- 质量审计
@@ -452,6 +618,8 @@ class UserFundIngestor:
             res = IngestResult(code=str(code or "").strip(), status=ST_FAILED)
             res.reason = (f"写入失败，事务已回滚，未留下半成品："
                           f"{type(exc).__name__}: {exc}")
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
             try:
                 res.fingerprint_after = db_fingerprint(self.db_path)
             except Exception:
@@ -474,26 +642,11 @@ class UserFundIngestor:
 
         res.fingerprint_before = db_fingerprint(self.db_path)
 
-        # 已存在则直接返回（幂等）
+        # 已存在基金：进入增量刷新（保留原 fund_id / 份额 / 分类）。
         existing = self._existing_fund(code)
         if existing is not None:
-            res.status = ST_ALREADY_PRESENT
-            res.reason = "该代码已在库中，未重复写入（幂等）"
-            res.fund_id = existing["fund_id"]
-            res.share_ids = existing["share_ids"]
-            res.share_codes = existing["share_codes"]
-            res.product_class = existing["product_class"]
-            res.fingerprint_after = db_fingerprint(self.db_path)
-            res.quality = (audit_new_nav(self.db_path, existing["share_ids"][0])
-                           if existing["share_ids"] else {})
-            res.nav_rows_total = res.quality.get("rows", 0)
-            res.nav_kind = (res.quality.get("nav_kind")
-                            or ("money_yield"
-                                if existing["product_class"] == "money_market"
-                                else "net_value"))
-            res.date_min = res.quality.get("date_min")
-            res.date_max = res.quality.get("date_max")
-            return res
+            return self._refresh_existing(
+                code, existing, res, allow_update=allow_update)
 
         # 外部取数（失败不留半成品：先全部取到内存，再一次性写）
         try:
@@ -502,6 +655,8 @@ class UserFundIngestor:
             res.status = (ST_TIMEOUT if "timeout" in type(exc).__name__.lower()
                           else ST_FAILED)
             res.reason = f"基本信息获取失败：{type(exc).__name__}: {exc}"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
             res.fingerprint_after = db_fingerprint(self.db_path)
             return res
 
@@ -544,6 +699,8 @@ class UserFundIngestor:
             res.status = (ST_TIMEOUT if "timeout" in type(exc).__name__.lower()
                           else ST_FAILED)
             res.reason = f"净值获取失败：{type(exc).__name__}: {exc}"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
             res.fingerprint_after = db_fingerprint(self.db_path)
             return res
 
@@ -553,6 +710,8 @@ class UserFundIngestor:
         if not has_nav:
             res.status = ST_FAILED
             res.reason = "接口未返回任何净值/货币收益记录；不写入半成品"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
             res.fingerprint_after = db_fingerprint(self.db_path)
             return res
 
@@ -603,6 +762,7 @@ class UserFundIngestor:
                 st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
                 written = st_nav["inserted"] + st_nav["updated"]
                 res.nav_kind = "money_yield"
+                res.refresh = _refresh_from_stats(st_nav)
             else:
                 unit_map, acc_map = {}, {}
                 for r in nav_rows.get("unit") or []:
@@ -622,6 +782,7 @@ class UserFundIngestor:
                 st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
                 written = st_nav["inserted"] + st_nav["updated"]
                 res.nav_kind = "net_value"
+                res.refresh = _refresh_from_stats(st_nav)
 
             res.nav_rows_written = written
             res.quality = audit_new_nav(self.db_path, sc_id,
@@ -696,6 +857,7 @@ class UserFundIngestor:
             st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
             written = st_nav["inserted"] + st_nav["updated"]
             res.nav_kind = "money_yield"
+            res.refresh = _refresh_from_stats(st_nav)
             res.sources.append(SOURCE_MONEY)
         else:
             unit_map, acc_map = {}, {}
@@ -718,6 +880,7 @@ class UserFundIngestor:
             st_nav = self.nav.upsert_nav_batch(sc_id, recs, conn=conn)
             written = st_nav["inserted"] + st_nav["updated"]
             res.nav_kind = "net_value"
+            res.refresh = _refresh_from_stats(st_nav)
             res.sources.append(SOURCE_NAV)
 
         res.nav_rows_written = written
@@ -770,6 +933,155 @@ class UserFundIngestor:
         res.fingerprint_after = db_fingerprint(self.db_path)
         res.status = ST_INGESTED
         res.reason = "接入成功"
+        return res
+
+    def _fill_existing_audit(self, res: IngestResult, share_id: int) -> None:
+        res.quality = audit_new_nav(self.db_path, share_id, nav_kind=res.nav_kind)
+        res.nav_rows_total = res.quality.get("rows", 0)
+        res.date_min = res.quality.get("date_min")
+        res.date_max = res.quality.get("date_max")
+
+    def _refresh_existing(self, code: str, existing: dict, res: IngestResult,
+                          *, allow_update: bool) -> IngestResult:
+        """对已存在基金做单份额增量刷新（只写 fund_nav_daily，不改历史有效值）。"""
+        pairs = list(zip(existing["share_ids"], existing["share_codes"]))
+        share_id = next((int(sid) for sid, sc in pairs if sc == code), None)
+        res.fund_id = int(existing["fund_id"])
+        res.share_ids = list(existing["share_ids"])
+        res.share_codes = list(existing["share_codes"])
+        res.product_class = existing["product_class"]
+        money = res.product_class == "money_market"
+        res.nav_kind = "money_yield" if money else "net_value"
+        if share_id is None:
+            res.status = ST_FAILED
+            res.reason = f"库内基金本体存在但未找到份额代码 {code}，拒绝刷新"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            return res
+        if not allow_update:
+            res.status = ST_ALREADY_PRESENT
+            res.reason = "allow_update=False：跳过已存在基金刷新（未取数、未写入）"
+            res.refresh = _refresh_payload("unchanged")
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            self._fill_existing_audit(res, share_id)
+            return res
+
+        source = SOURCE_MONEY if money else SOURCE_NAV
+        try:
+            if money:
+                nav_rows = self._money(code) or []
+            else:
+                unit_rows = self._nav(code, "unit") or []
+                acc_rows = self._nav(code, "acc") or []
+                nav_rows = {"unit": unit_rows, "acc": acc_rows}
+        except Exception as exc:
+            res.status = ST_FAILED
+            res.reason = f"刷新净值请求失败（未写入）：{type(exc).__name__}: {exc}"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            self._fill_existing_audit(res, share_id)
+            return res
+
+        if money:
+            has_raw = bool(nav_rows)
+        else:
+            has_raw = bool(nav_rows.get("unit") or nav_rows.get("acc"))
+        if not has_raw:
+            res.status = ST_FAILED
+            res.reason = "刷新失败：接口未返回任何净值/货币收益记录；未写入"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            self._fill_existing_audit(res, share_id)
+            return res
+
+        ts = now_iso()
+        try:
+            recs, rejects = _parse_refresh_records(
+                nav_rows, money=money, source=source, ingested_at=ts)
+        except _RefreshParseError as exc:
+            res.status = ST_FAILED
+            res.reason = f"刷新解析失败（未写入）：{exc}"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            self._fill_existing_audit(res, share_id)
+            return res
+
+        if rejects:
+            res.status = ST_REJECTED
+            res.reason = ("刷新质量拒绝（未写入，历史值保留）："
+                          + "；".join(rejects[:3]))
+            res.refresh = _refresh_payload(
+                "rejected", rejected=len(rejects), reasons=rejects)
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            self._fill_existing_audit(res, share_id)
+            return res
+        if not recs:
+            res.status = ST_FAILED
+            res.reason = "刷新失败：响应中没有可写入的有效净值记录；未写入"
+            res.refresh = _refresh_payload(
+                "failed", failed=1, reasons=[res.reason])
+            res.fingerprint_after = db_fingerprint(self.db_path)
+            self._fill_existing_audit(res, share_id)
+            return res
+
+        res.sources.append(source)
+        res.evidence_levels.append(EVIDENCE_THIRD_PARTY)
+        self._tx = self._open_tx()
+        conn = self._tx
+        try:
+            st_nav = self.nav.upsert_nav_batch(share_id, recs, conn=conn)
+            if int(st_nav.get("rejected", 0) or 0) > 0:
+                self._rollback_tx()
+                res.status = ST_REJECTED
+                res.refresh = _refresh_from_stats(
+                    st_nav, forced_outcome="rejected", zero_written=True)
+                res.reason = ("刷新质量拒绝（历史值/来源冲突，事务已回滚，历史值保留）："
+                              + "；".join(res.refresh["reasons"][:3]))
+                res.nav_rows_written = 0
+                res.fingerprint_after = db_fingerprint(self.db_path)
+                self._fill_existing_audit(res, share_id)
+                return res
+            res.quality = audit_new_nav(
+                self.db_path, share_id, nav_kind=res.nav_kind, conn=conn)
+            res.nav_rows_total = res.quality.get("rows", 0)
+            res.date_min = res.quality.get("date_min")
+            res.date_max = res.quality.get("date_max")
+            self._commit_tx()
+        except Exception as exc:
+            self._rollback_tx()
+            res.status = ST_FAILED
+            res.reason = ("刷新写入失败，事务已回滚，未留下半成品："
+                          f"{type(exc).__name__}: {exc}")
+            res.nav_rows_written = 0
+            res.refresh = _refresh_payload(
+                "failed", failed=max(1, len(recs)), reasons=[res.reason])
+            try:
+                res.fingerprint_after = db_fingerprint(self.db_path)
+            except Exception:
+                pass
+            try:
+                self._fill_existing_audit(res, share_id)
+            except Exception:
+                pass
+            return res
+
+        res.refresh = _refresh_from_stats(st_nav)
+        res.nav_rows_written = (int(st_nav.get("inserted", 0))
+                                + int(st_nav.get("updated", 0)))
+        res.fingerprint_after = db_fingerprint(self.db_path)
+        if res.nav_rows_written > 0:
+            res.status = ST_REFRESHED
+            res.reason = (
+                f"增量刷新完成：inserted={res.refresh['inserted']}, "
+                f"updated={res.refresh['updated']}, "
+                f"unchanged={res.refresh['unchanged']}")
+        else:
+            res.status = ST_ALREADY_PRESENT
+            res.reason = "刷新完成：已有净值数据未变化（幂等）"
         return res
 
     def _find_same_entity(self, base_name: str,

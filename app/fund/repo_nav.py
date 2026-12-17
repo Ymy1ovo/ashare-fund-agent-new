@@ -1,7 +1,7 @@
 """净值与分红仓储。
 
 单位净值与累计净值分列存储，货币基金走 nav_kind='money_yield' 分支。
-批量写入全部幂等；已存在记录按 (source) 置信度决定是否覆盖。
+批量写入全部幂等；净值历史采用保守的不可改写规则（见 upsert_nav_batch）。
 """
 from __future__ import annotations
 
@@ -9,7 +9,12 @@ import sqlite3
 from pathlib import Path
 
 from app.fund.models import DividendRecord, NavRecord
-from app.fund.repo_base import get_conn, use_conn, should_overwrite
+from app.fund.repo_base import get_conn, source_confidence, use_conn
+
+
+_NAV_VALUE_FIELDS = (
+    "unit_nav", "acc_nav", "per_10k_yield", "seven_day_annual", "daily_return",
+)
 
 
 class NavRepository:
@@ -20,22 +25,27 @@ class NavRepository:
     def upsert_nav_batch(self, share_class_id: int,
                          records: list[NavRecord], *,
                          conn: sqlite3.Connection | None = None) -> dict:
-        """批量写入净值，返回统计。
+        """批量写入净值，返回 inserted/updated/unchanged/rejected 统计。
 
         幂等键：(share_class_id, nav_date, nav_kind)。
-        冲突规则：
-          - 同来源 → 更新（同一数据源的新鲜抓取）；
-          - 新来源置信度更高 → 覆盖；
-          - 新来源置信度更低 → 跳过并计数 skipped_lower_source。
+        历史值规则：
+          - 已存在非 NULL 字段永不覆盖（即使来源置信度更高）；
+          - 新非 NULL 值与旧值不同 → rejected（历史值冲突），不写该行；
+          - 同来源可用非 NULL 值只填补旧 NULL 字段 → updated；
+          - 跨来源禁止对既有行做任何字段修改（含补空）→ rejected；
+          - 没有需要填补的字段且无冲突 → unchanged。
         """
-        stats = {"inserted": 0, "updated": 0, "skipped": 0,
-                 "skipped_lower_source": 0}
+        stats = {"inserted": 0, "updated": 0, "unchanged": 0, "rejected": 0,
+                 "skipped": 0, "skipped_lower_source": 0,
+                 "reject_details": []}
         if not records:
             return stats
         with use_conn(self.db_path, conn) as conn:
             for rec in records:
                 existing = conn.execute(
-                    """SELECT source FROM fund_nav_daily
+                    """SELECT source, unit_nav, acc_nav, per_10k_yield,
+                              seven_day_annual, daily_return
+                       FROM fund_nav_daily
                        WHERE share_class_id=? AND nav_date=? AND nav_kind=?""",
                     (share_class_id, rec.nav_date, rec.nav_kind)).fetchone()
                 if existing is None:
@@ -50,21 +60,63 @@ class NavRepository:
                          rec.daily_return, rec.nav_status, rec.source,
                          rec.ingested_at))
                     stats["inserted"] += 1
-                elif should_overwrite(str(existing["source"]), rec.source):
-                    conn.execute(
-                        """UPDATE fund_nav_daily SET
-                             unit_nav=?, acc_nav=?, per_10k_yield=?,
-                             seven_day_annual=?, daily_return=?, nav_status=?,
-                             source=?, ingested_at=?
-                           WHERE share_class_id=? AND nav_date=? AND nav_kind=?""",
-                        (rec.unit_nav, rec.acc_nav, rec.per_10k_yield,
-                         rec.seven_day_annual, rec.daily_return, rec.nav_status,
-                         rec.source, rec.ingested_at,
-                         share_class_id, rec.nav_date, rec.nav_kind))
-                    stats["updated"] += 1
                 else:
-                    stats["skipped"] += 1
-                    stats["skipped_lower_source"] += 1
+                    existing_source = str(existing["source"])
+                    incoming_source = str(rec.source)
+                    conflict_fields = []
+                    fills: dict[str, object] = {}
+                    for field in _NAV_VALUE_FIELDS:
+                        old = existing[field]
+                        new = getattr(rec, field)
+                        if new is None:
+                            continue
+                        if old is None:
+                            fills[field] = new
+                        elif old != new:
+                            conflict_fields.append(field)
+                    if conflict_fields:
+                        stats["rejected"] += 1
+                        stats["skipped"] += 1
+                        stats["reject_details"].append({
+                            "share_class_id": share_class_id,
+                            "nav_date": rec.nav_date,
+                            "nav_kind": rec.nav_kind,
+                            "reason": "historical_value_conflict",
+                            "fields": conflict_fields,
+                            "existing_source": existing_source,
+                            "incoming_source": incoming_source,
+                        })
+                        continue
+                    if fills:
+                        if existing_source != incoming_source:
+                            stats["rejected"] += 1
+                            stats["skipped"] += 1
+                            if source_confidence(incoming_source) < source_confidence(existing_source):
+                                stats["skipped_lower_source"] += 1
+                            stats["reject_details"].append({
+                                "share_class_id": share_class_id,
+                                "nav_date": rec.nav_date,
+                                "nav_kind": rec.nav_kind,
+                                "reason": "cross_source_fill_forbidden",
+                                "fields": sorted(fills),
+                                "existing_source": existing_source,
+                                "incoming_source": incoming_source,
+                            })
+                            continue
+                        fields = sorted(fills)
+                        assignments = ", ".join(f"{field}=?" for field in fields)
+                        conn.execute(
+                            f"""UPDATE fund_nav_daily SET
+                                  {assignments}, ingested_at=?
+                                WHERE share_class_id=? AND nav_date=? AND nav_kind=?""",
+                            [fills[field] for field in fields] + [
+                                rec.ingested_at, share_class_id,
+                                rec.nav_date, rec.nav_kind,
+                            ],
+                        )
+                        stats["updated"] += 1
+                    else:
+                        stats["unchanged"] += 1
         return stats
 
     def list_nav(self, share_class_id: int, *, start: str | None = None,

@@ -18947,3 +18947,17 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 正式库：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、`integrity_check=ok`、`daily_return` 非空 0、`acc_nav` 缺失 83；前后完全相同。前瞻 registry 的 git 对象哈希与 HEAD 相同（未修改）；三门禁保持 false。
 - 外网检查：AST 扫描测试中活跃外网 API 调用 0 处；所有显式正式库 `sqlite3.connect` 均为只读或受强制只读守卫覆盖；完整运行使用外网阻断守卫且零外网尝试。
 - 交付：`reports/phase3B9_12_0A_test_isolation.md`、`reports/evidence/phase3B9_12_0A/` 各轮日志与指纹。
+
+## 2026-12-17 — 阶段3B-9.13 第一批0B-1：场外基金净值增量刷新与历史值保护
+
+**只改场外基金净值写入路径与测试；未改正式库、前瞻资产、调度任务、样本、门禁、迁移。**
+
+- `ingest_user_funds/_impl.py`：已存在基金不再直接 `already_present`，进入 `_refresh_existing` 单份额增量刷新（`allow_update=False` 时仍跳过）；只写 `fund_nav_daily`，保留原 `fund_id`/份额/分类；请求失败、解析失败、质量拒绝、写入失败分别返回 `failed`/`rejected` 且不写入；单基金 `BEGIN IMMEDIATE` 事务，冲突/异常整批回滚。
+- `repo_nav.py::upsert_nav_batch`：历史值不可改写——新值 NULL 忽略；已有非 NULL 且新值不同 → `rejected`；旧 NULL 仅同来源可补空 → `updated`；跨来源禁止改写既有行（含补空）；无差异 → `unchanged` 不执行 UPDATE；新增 `unchanged/rejected/reject_details` 返回键。
+- 新增 `IngestResult.refresh`（outcome/inserted/unchanged/updated/rejected/failed/reasons）；新增导出状态 `ST_REFRESHED`、`ST_REJECTED`。
+- 新增 `tests/test_3b9_13_incremental_refresh.py` 13 项（全部临时库）：首次导入、增量新日期、重复幂等、acc/unit NULL 保护、同源补空、跨来源冲突、混合计数、冲突整批回滚、非正/inf 拒绝、请求/解析/数据库失败区分与回滚、货币基金增量与 NULL 保护。
+- `tests/test_fund_data_layer.py::test_nav_repeat_write_is_idempotent`：重复写入相同数据由 `updated==1` 改为 `updated==0, unchanged==1`（行数断言不变）。
+- 测试：RED `ImportError ST_REJECTED`（1 error）；新增 `13 passed in 21.08s`；核心相关历史 `147 passed in 210.90s`；扩展相关历史 `465 passed in 108.33s`；完整 pytest 无排除项 **`4609 passed, 1 warning in 1531.94s (0:25:31)`**，0 failed、0 skipped、exit 0。
+- 正式库 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、daily_return 非空 0、acc_nav 缺失 83、245,656 行——前后一致；前瞻 registry SHA `9fa0098e…` 与 52 个响应文件集合哈希不变；三门禁保持 false。
+- 未新增 schema/迁移；若未来需要接受历史修订并保留旧值/原因，需另立 schema 批次；时间语义问题留待 0B-2。
+- 交付：`reports/phase3B9_13_0B1_incremental_refresh.md`、`reports/evidence/phase3B9_13_0B1/`。

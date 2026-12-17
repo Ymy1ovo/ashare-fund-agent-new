@@ -227,7 +227,8 @@ def test_nav_repeat_write_is_idempotent(fund_db):
                     ingested_at="2026-11-19T10:00:00")
     nav.upsert_nav_batch(sc, [rec])
     res = nav.upsert_nav_batch(sc, [rec])
-    assert res["updated"] == 1
+    assert res["updated"] == 0
+    assert res["unchanged"] == 1
     assert nav.count_nav("net_value") == 1
 
 
