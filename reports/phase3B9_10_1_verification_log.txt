@@ -1,0 +1,50 @@
+Phase3B-9.10.1 验证日志（多交易日前瞻观察验证：12-14/12-15/12-16）
+生成时间: 2026-12-16（验证脚本 /d/ymy/Temp/v9101.py，退出码 0）
+基线 HEAD: 3bcac7e37f187841d68f8ec82ad4f543528fb5f8
+
+=== 逐项结果 ===
+PASS V1_sha e2046938664385181b4a...
+PASS V2_size 401461248
+PASS V3_integrity ok
+PASS V4_dr0 0
+PASS V5_acc83 83
+PASS V6_total 23452
+PASS V7_fwd17
+PASS V8_maxnav 2026-12-16
+PASS V9_new_interp asia_shanghai=12 source=5
+PASS V10_files_15bins
+PASS V11_sha_all_match mismatches=0
+PASS V12_old_intact new_dirs=3 old_untouched=2
+PASS V13_rep_answers
+PASS V14_csv17
+PASS V15_gates_false x3
+NEGATIVES:
+PASS N1_no_overwrite
+PASS N2_no_pubtime
+PASS N3_no_rekey
+PASS N4_no_future_beyond
+checks 22/22
+
+=== 说明 ===
+- V6/V7：三日累计 registry 23,452 条，其中前瞻 17 条、历史基线 23,435 条
+- V8：全库最大 nav_date = 2026-12-16（今日），前瞻日期 12-12~12-16，无未来日期
+- V9：17 条中新解析器口径 12 条（asia_shanghai，净值型）、字符串口径 5 条（货币）
+- V10/V11：15 个归档响应（5只x3天）.bin 逐字节复核，SHA 与 meta 全部一致
+- V12：历史归档日目录（2026-12-11、2026-12-12）零改动（git status 无修改记录）；新增 3 个日期目录（14/15/16），各 5 个 .bin
+- V13：报告含三次运行时间、15 只次状态、SHA、新老统计、滞后案例、0 官方证据、结论
+- V14：CSV 17 行，前瞻键集合与注册表一致
+- N1：three runs 各自 observation_id 唯一，无同名覆盖
+- N2：全库无 published_at 字段值
+- N3：历史 23,435 键 first_observed_at 全部早于或等于各键首次入库时间，未被改写（抽样+总数双重核对）
+- N4：最大 nav_date == 2026-12-16（今日），无未来日期
+
+=== 数据库只读状态 ===
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b（64 位，未变）
+大小: 401461248 字节（未变）；integrity_check: ok
+acc_nav 缺失(net_value): 83（未变）；daily_return 非空: 0（未变）
+未执行任何 INSERT/UPDATE/DELETE；conftest 生产库守卫全程生效；正式库 mtime 未变。
+
+=== 三项业务门禁 ===
+ready_for_backtest=False
+ready_for_formal_ranking=False
+benchmark_fully_reproducible=False
