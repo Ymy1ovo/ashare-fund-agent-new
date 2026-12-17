@@ -13,6 +13,7 @@ from app.fund.models import (
     LifecycleEventRecord, ManagerRecord,
 )
 from app.fund.repo_base import get_conn, now_iso, should_overwrite, use_conn
+from app.fund.migration_3b9_14 import MigrationRequiredError
 
 
 class FundRepository:
@@ -225,6 +226,14 @@ class FundRepository:
                 share_class_id: int | None = None) -> int:
         report_date = rec.report_date or None
         with get_conn(self.db_path) as conn:
+            if report_date is None:
+                info = {r[1]: r for r in conn.execute("PRAGMA table_info(fund_aum_history)")}
+                if info and int(info["report_date"][3]) == 1:
+                    raise MigrationRequiredError(
+                        "fund_aum_history.report_date 仍为 NOT NULL，无法写入未知报告期(NULL)。"
+                        "请先运行 `python -m app.fund.migration_cli --check --db <数据库路径>` 检查，"
+                        "备份后使用 `--apply` 迁移；本写入路径不会自动迁移。"
+                    )
             row = conn.execute(
                 """SELECT aum_id FROM fund_aum_history
                    WHERE COALESCE(fund_id,-1)=COALESCE(?,-1)

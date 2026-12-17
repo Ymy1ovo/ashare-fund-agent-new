@@ -1,0 +1,23 @@
+{
+  "action": "verify",
+  "db": "data\\fund_agent.db",
+  "verified": false,
+  "checks": {
+    "table_exists": true,
+    "report_date_nullable": false,
+    "unique_index_ok": false,
+    "report_index_ok": true,
+    "evidence_index_ok": true,
+    "needs_migration_false": false,
+    "integrity_check": "ok"
+  },
+  "needs_migration": true,
+  "rows": 683,
+  "fingerprint": {
+    "exists": true,
+    "sha256": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+    "size": 401461248,
+    "mtime_ns": 1796087364436571000,
+    "integrity_check": "ok"
+  }
+}

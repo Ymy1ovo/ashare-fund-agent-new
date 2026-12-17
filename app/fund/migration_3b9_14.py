@@ -19,6 +19,11 @@ from app.database.db import get_connection
 TABLE = "fund_aum_history"
 _OLD_SUFFIX = "__0b2_old"
 
+
+class MigrationRequiredError(RuntimeError):
+    """旧库 schema 尚不支持未知报告期（NULL），需人工执行迁移 CLI。"""
+
+
 _EXTRA_COLUMNS = (
     ("announcement_id", "TEXT"),
     ("announcement_url", "TEXT"),
@@ -76,10 +81,67 @@ def _index_sql(conn: sqlite3.Connection) -> dict[str, str]:
     }
 
 
+def inspect_aum_report_date(conn: sqlite3.Connection) -> dict:
+    """只读检查 fund_aum_history 的时间语义迁移状态（不写任何数据）。"""
+    info = _table_info(conn)
+    if not info:
+        return {
+            "table": TABLE, "table_exists": False, "needs_migration": False,
+            "report_date_notnull": None, "rows": 0, "null_report_dates": 0,
+            "columns": [], "indexes": {},
+            "reasons": ["table_missing"], "unknown_columns": [],
+        }
+    indexes = _index_sql(conn)
+    reasons: list[str] = []
+    report_date_notnull = None
+    if "report_date" not in info:
+        reasons.append("report_date_column_missing")
+    else:
+        report_date_notnull = bool(int(info["report_date"][3]))
+        if report_date_notnull:
+            reasons.append("report_date_notnull")
+    if "COALESCE(report_date" not in indexes.get("uq_fund_aum_natural", ""):
+        reasons.append("unique_index_missing_coalesce_report_date")
+    if "idx_fund_aum_report" not in indexes:
+        reasons.append("missing_idx_fund_aum_report")
+    if "idx_fund_aum_evidence" not in indexes:
+        reasons.append("missing_idx_fund_aum_evidence")
+    unknown_columns = [c for c in info if c not in _COLUMNS]
+    if unknown_columns:
+        reasons.append("unknown_columns:" + ",".join(unknown_columns))
+    rows = int(conn.execute(f"SELECT COUNT(*) FROM {TABLE}").fetchone()[0])
+    nulls = (
+        int(conn.execute(f"SELECT COUNT(*) FROM {TABLE} WHERE report_date IS NULL").fetchone()[0])
+        if "report_date" in info else 0
+    )
+    return {
+        "table": TABLE,
+        "table_exists": True,
+        "needs_migration": bool(reasons),
+        "report_date_notnull": report_date_notnull,
+        "rows": rows,
+        "null_report_dates": nulls,
+        "columns": list(info.keys()),
+        "indexes": indexes,
+        "reasons": reasons,
+        "unknown_columns": unknown_columns,
+    }
+
+
 def _migrate(conn: sqlite3.Connection) -> dict:
     info = _table_info(conn)
     if not info:
         return {"table": TABLE, "changed": False, "exists": False, "rows": 0}
+    if "report_date" not in info:
+        raise MigrationRequiredError(
+            "fund_aum_history 缺少 report_date 列，拒绝自动重建；请先执行基础 schema 迁移"
+        )
+    unknown_columns = [c for c in info if c not in _COLUMNS]
+    if unknown_columns:
+        raise MigrationRequiredError(
+            "fund_aum_history 存在迁移白名单之外的列，拒绝自动重建："
+            + ", ".join(unknown_columns)
+        )
     if not conn.in_transaction:
         conn.execute("BEGIN IMMEDIATE")
     for name, sqltype in _EXTRA_COLUMNS:

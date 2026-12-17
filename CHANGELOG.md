@@ -18975,3 +18975,16 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 测试：RED `ImportError parse_timestamp_utc`（1 error）；专项 `13 passed in 34.91s`；相关历史 `664 passed in 376.40s`；tr_layer 相关 `64 passed in 105.96s`；完整 pytest 无排除项 **`4622 passed, 1 warning in 1575.26s (0:26:15)`**，0 failed、0 skipped、exit 0。
 - 正式库 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、daily_return 非空 0、acc_nav 缺失 83——前后一致；前瞻 registry SHA `9fa0098e…` 与 52 个响应文件集合哈希不变；三门禁保持 false。
 - 交付：`reports/phase3B9_14_0B2_temporal_semantics.md`、`reports/evidence/phase3B9_14_0B2/`。
+
+## 2026-12-17 — 阶段3B-9.15 第一批0B-2.1：P0数据库升级安全准备（显式迁移 CLI）
+
+**只准备迁移工具，未对正式库执行迁移；未改 fund_nav_daily / daily_return / 前瞻资产 / 调度任务 / 样本 / 门禁。**
+
+- 迁移调用链审计：发现 `ensure_3b4_4_schema` 末尾自动调用 `ensure_aum_report_date_nullable`（隐式迁移风险），本轮移除；`ensure_3b4_4_schema` 只补列/索引，不再改变 `report_date` 可空性；基础 `ensure_fund_schema`、`init_db`、`main.py` lifespan 均不迁移 AUM 时间语义。
+- 新增 `app/fund/migration_cli.py`：`--check`（只读检查）、`--dry-run`（只读计划，不改字节）、`--apply`（先备份→单事务重建→验证→失败自动回滚并恢复备份）、`--verify`（只读验证 schema/行数/索引/integrity）、`--restore BACKUP_DB`（显式恢复）、`--help`；默认无动作只打印帮助，不迁移；只读动作以 SQLite URI `mode=ro` 打开；输出 JSON 含前后 SHA256/大小/mtime_ns、备份路径、迁移结果。
+- `app/fund/migration_3b9_14.py`：新增 `MigrationRequiredError`、`inspect_aum_report_date()`（只读 schema 检查）；`_migrate` 对缺 `report_date` 或白名单外未知列拒绝自动重建。
+- `app/fund/repository.py::add_aum`：旧 schema（`report_date NOT NULL`）写入 NULL 前抛 `MigrationRequiredError`，消息提示 `migration_cli --check/--apply`；不写库、不自动迁移；旧库写明确报告期仍可用。
+- 新增 `tests/test_3b9_15_migration_cli.py` 12 项（全部 tmp_path 临时库）：旧库 `--check` 发现待迁移、`--dry-run` 字节不变、默认/help 不迁移、`--apply` 成功（备份+结构+索引+行/aum_id 保留）、迁移后可写 NULL 且未知报告期幂等、重复 apply no-op、备份可恢复旧状态、迁移失败回滚并恢复备份、新库无需迁移、`ensure_3b4_4_schema` 不再隐式迁移、旧库 NULL 抛明确错误、缺表拒绝迁移。
+- 正式库只读检查（未迁移）：`report_date NOT NULL`、683 行、NULL 0 行、旧唯一索引不含 `COALESCE(report_date…)`；`--check needs_migration=true`、`--dry-run changed=false`、`--verify verified=false`（exit 1）；正式库 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`；只读检查与全量测试前后指纹完全一致；前瞻 registry SHA 与 52 文件集合哈希不变；三门禁 false。
+- 测试：RED `ImportError: MigrationRequiredError`（1 error）；专项 `12 passed in 15.40s`；相关历史 `301 passed in 213.08s`；完整 pytest 无排除项 **`4634 passed, 1 warning in 1684.14s (0:28:04)`**，0 failed、0 skipped、exit 0。
+- 交付：`reports/phase3B9_15_migration_readiness.md`、`reports/evidence/phase3B9_15/`。**正式库迁移仍待人工验收与授权；本轮未执行 `--apply`。**

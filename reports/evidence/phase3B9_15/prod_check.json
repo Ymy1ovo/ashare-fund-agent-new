@@ -1,0 +1,43 @@
+{
+  "action": "check",
+  "db": "data\\fund_agent.db",
+  "table": "fund_aum_history",
+  "table_exists": true,
+  "needs_migration": true,
+  "report_date_notnull": true,
+  "rows": 683,
+  "null_report_dates": 0,
+  "columns": [
+    "aum_id",
+    "fund_id",
+    "share_class_id",
+    "report_date",
+    "aum_total",
+    "shares_total",
+    "aum_unit",
+    "source",
+    "ingested_at",
+    "announcement_id",
+    "announcement_url",
+    "evidence_level",
+    "disclosed_at",
+    "detail"
+  ],
+  "indexes": {
+    "idx_fund_aum_report": "CREATE INDEX idx_fund_aum_report ON fund_aum_history(report_date)",
+    "uq_fund_aum_natural": "CREATE UNIQUE INDEX uq_fund_aum_natural\n    ON fund_aum_history(\n        COALESCE(fund_id, -1), COALESCE(share_class_id, -1), report_date, source)",
+    "idx_fund_aum_evidence": "CREATE INDEX idx_fund_aum_evidence ON fund_aum_history(evidence_level)"
+  },
+  "reasons": [
+    "report_date_notnull",
+    "unique_index_missing_coalesce_report_date"
+  ],
+  "unknown_columns": [],
+  "fingerprint": {
+    "exists": true,
+    "sha256": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+    "size": 401461248,
+    "mtime_ns": 1796087364436571000,
+    "integrity_check": "ok"
+  }
+}

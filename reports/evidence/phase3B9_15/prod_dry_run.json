@@ -1,0 +1,58 @@
+{
+  "action": "dry_run",
+  "db": "data\\fund_agent.db",
+  "changed": false,
+  "needs_migration": true,
+  "before": {
+    "exists": true,
+    "sha256": "e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b",
+    "size": 401461248,
+    "mtime_ns": 1796087364436571000,
+    "integrity_check": "ok"
+  },
+  "plan": [
+    "ALTER TABLE fund_aum_history RENAME TO fund_aum_history__0b2_old",
+    "DROP INDEX IF EXISTS uq_fund_aum_natural / idx_fund_aum_report / idx_fund_aum_evidence",
+    "CREATE TABLE fund_aum_history (... report_date TEXT  -- nullable; 其余列与约束不变 ...)",
+    "INSERT INTO fund_aum_history (全部列) SELECT 全部列 FROM fund_aum_history__0b2_old ORDER BY aum_id",
+    "DROP TABLE fund_aum_history__0b2_old",
+    "CREATE INDEX idx_fund_aum_report ON fund_aum_history(report_date)",
+    "CREATE UNIQUE INDEX uq_fund_aum_natural ON fund_aum_history(COALESCE(fund_id, -1), COALESCE(share_class_id, -1), COALESCE(report_date, '__UNKNOWN__'), source)",
+    "CREATE INDEX idx_fund_aum_evidence ON fund_aum_history(evidence_level)"
+  ],
+  "note": "将执行以下迁移步骤（仅展示，未写入任何字节）",
+  "status": {
+    "table": "fund_aum_history",
+    "table_exists": true,
+    "needs_migration": true,
+    "report_date_notnull": true,
+    "rows": 683,
+    "null_report_dates": 0,
+    "columns": [
+      "aum_id",
+      "fund_id",
+      "share_class_id",
+      "report_date",
+      "aum_total",
+      "shares_total",
+      "aum_unit",
+      "source",
+      "ingested_at",
+      "announcement_id",
+      "announcement_url",
+      "evidence_level",
+      "disclosed_at",
+      "detail"
+    ],
+    "indexes": {
+      "idx_fund_aum_report": "CREATE INDEX idx_fund_aum_report ON fund_aum_history(report_date)",
+      "uq_fund_aum_natural": "CREATE UNIQUE INDEX uq_fund_aum_natural\n    ON fund_aum_history(\n        COALESCE(fund_id, -1), COALESCE(share_class_id, -1), report_date, source)",
+      "idx_fund_aum_evidence": "CREATE INDEX idx_fund_aum_evidence ON fund_aum_history(evidence_level)"
+    },
+    "reasons": [
+      "report_date_notnull",
+      "unique_index_missing_coalesce_report_date"
+    ],
+    "unknown_columns": []
+  }
+}

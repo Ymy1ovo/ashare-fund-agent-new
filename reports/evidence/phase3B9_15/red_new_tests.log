@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_3b9_15_migration_cli.py _____________
+ImportError while importing test module 'D:\ymy\jj-agent\tests\test_3b9_15_migration_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+D:\software\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_3b9_15_migration_cli.py:22: in <module>
+    from app.fund.migration_3b9_14 import (  # noqa: E402
+E   ImportError: cannot import name 'MigrationRequiredError' from 'app.fund.migration_3b9_14' (D:\ymy\jj-agent\app\fund\migration_3b9_14.py)
+=========================== short test summary info ===========================
+ERROR tests/test_3b9_15_migration_cli.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.34s
