@@ -18932,3 +18932,18 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 数据库：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、`integrity_check=ok`、`daily_return` 非空 0、`acc_nav` 缺失 83；45 个前后共同字段 0 变化；mtime 未变；三门禁全 false。
 - 前瞻只读复核：注册表 23,452 键（历史基线 23,435、前瞻 17）；26 个归档 bin 与 meta SHA 26/26 一致；`published_at` 0；未采集、未修改样本/任务/归档。
 - 交付：`reports/phase3B9_11_system_audit.md`、`reports/phase3B9_11_gap_analysis.md`、`reports/phase3B9_11_development_roadmap.md`、`reports/evidence/phase3B9_11/` 证据日志。
+
+## 2026-12-17 — 阶段3B-9.12 第一批0A：测试与数据安全护栏
+
+**只改测试、测试 fixture/配置、证据与文档；不改业务代码、正式数据库、前瞻注册表/归档、调度任务、基金样本或业务门禁。**
+
+- `test_transaction_rollback_on_wrong_scope`：不再以可写连接打开 `data/fund_agent.db`；改用 `temp_db_copy`（只读源 + SQLite backup 到临时副本）。在副本上真实修改两条匹配记录后触发 `rowcount 2 != 1` 异常，断言回滚恢复原值/行数。
+- `test_szse_month_vs_day_cross_check`：删除真实 `urlopen` 与 skip 兜底；改用离线 fixture `tests/fixtures/szse_day_2018-06-18.json` 与月度原始归档交叉验证非交易日一致性。
+- `tests/conftest.py`：正式库守卫升级为 SHA256 + size + mtime_ns + integrity_check；测试进程内所有正式库 `sqlite3.connect`（含无参 `get_connection`、日历连接、内部默认路径）强制以 `mode=ro` + `PRAGMA query_only=ON` 打开；新增 `temp_db_copy` 与 `readonly_production_connection`；新增进程内外网阻断守卫（非 loopback DNS/连接抛错并记录，收尾断言无尝试）。
+- `test_sharpe_never_zero_filled`：移除 `报告 and 字面量字典` 空断言；从真实 `build_practical_report("022010", db)` 读取实际 Sharpe，断言不可用/非 ok/值为 None 并传入 `grade_sharpe` 验证 LEVEL_D、限制文案含“不把 0 冒充”，同时断言报告集成评级。
+- 首次完整运行发现 14 个历史只读断言调用无参 `get_index_connection()`，实际在正式库执行 `BEGIN IMMEDIATE`；只读守卫将其拦截为 `attempt to write a readonly database`（正式库未变）。已将 3 个测试文件的 14 处改为 `readonly_production_connection()`，断言本身未改。
+- 新增 `tests/test_test_isolation_guards.py` 3 项：同大小同 mtime 的内容变化被 SHA 捕获；测试进程正式库连接 `query_only=1`；`temp_db_copy` 可写且正式库指纹不变。
+- 测试结果：RED `1 error in 2.19s` + `1 failed, 1 passed, 1 error in 4.30s`；目标 `6 passed in 29.18s`；相关历史 `946 passed in 416.37s`；首次完整 `14 failed, 4582 passed, 1 warning in 1341.47s`（发现并修复 14 写事务问题）；三文件 `78 passed in 29.57s`；最终完整无排除项 **`4596 passed, 1 warning in 1249.67s (0:20:49)`，0 failed、0 skipped、exit 0**。
+- 正式库：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、`integrity_check=ok`、`daily_return` 非空 0、`acc_nav` 缺失 83；前后完全相同。前瞻 registry 的 git 对象哈希与 HEAD 相同（未修改）；三门禁保持 false。
+- 外网检查：AST 扫描测试中活跃外网 API 调用 0 处；所有显式正式库 `sqlite3.connect` 均为只读或受强制只读守卫覆盖；完整运行使用外网阻断守卫且零外网尝试。
+- 交付：`reports/phase3B9_12_0A_test_isolation.md`、`reports/evidence/phase3B9_12_0A/` 各轮日志与指纹。

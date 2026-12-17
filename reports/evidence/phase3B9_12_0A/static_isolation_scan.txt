@@ -1,0 +1,27 @@
+=== active network API calls in tests (excluding conftest guards) ===
+count=0
+=== direct sqlite3.connect calls mentioning production paths ===
+count=21; all_readonly_or_guarded=True
+tests\test_3b6_2_3_1_3_admission.py:361: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_0_1_traceability.py:284: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_0_1_traceability.py:303: readonly_or_guarded=True :: sqlite3.connect(             'file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',             uri=True)
+tests\test_3b6_2_3_2_0_evidence.py:234: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_0_evidence.py:253: readonly_or_guarded=True :: sqlite3.connect(             'file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',             uri=True)
+tests\test_3b6_2_3_2_1_1_calendar_fix.py:247: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_1_calendar_fix.py:267: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_1_calendar_fix.py:285: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_1_1_evidence_basis.py:356: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_1_1_evidence_basis.py:373: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_1_sse_crossyear.py:291: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_1_sse_crossyear.py:308: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_calendar_full.py:217: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_calendar_full.py:277: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_2_calendar_full.py:294: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_calendar.py:307: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_calendar.py:321: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_calendar.py:337: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b6_2_3_2_1_calendar.py:356: readonly_or_guarded=True :: sqlite3.connect('file:D:/ymy/jj-agent/data/fund_agent.db?mode=ro',                         uri=True)
+tests\test_3b9_6_nav_view.py:221: readonly_or_guarded=True :: sqlite3.connect(f"file:{PROD_DB}?mode=ro", uri=True)
+tests\test_test_isolation_guards.py:42: readonly_or_guarded=True :: sqlite3.connect(PRODUCTION_DB_PATH)
+=== remaining no-argument get_index_connection() calls (writable BEGIN IMMEDIATE helper) ===
+count=0

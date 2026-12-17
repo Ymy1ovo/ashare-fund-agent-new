@@ -203,21 +203,36 @@ def test_suspect_count_is_11(conn):
 
 
 # ============================================================ 事务与完整性
-def test_transaction_rollback_on_wrong_scope():
-    """7. 影响行数不为 1 时必须回滚。"""
-    conn = sqlite3.connect(ROOT / "data" / "fund_agent.db")
+def test_transaction_rollback_on_wrong_scope(temp_db_copy):
+    """7. 影响行数不为 1 时必须回滚（仅在独立临时副本上验证）。"""
+    assert Path(temp_db_copy).resolve() != (ROOT / "data" / "fund_agent.db").resolve()
+    conn = sqlite3.connect(temp_db_copy)
     try:
         before = conn.execute(
+            "select trade_date, quality_status, quality_note from index_daily "
+            "where index_code='H30184' "
+            "and trade_date in ('2004-01-01', '2013-06-28') "
+            "order by trade_date").fetchall()
+        assert len(before) == 2
+        before_count = conn.execute(
             "select count(*) from index_daily").fetchone()[0]
-        with pytest.raises(RuntimeError):
+        with pytest.raises(RuntimeError, match="影响行数 2 != 1"):
             with conn:
+                # 故意让 WRONG scope 命中两行并真实修改，再触发“必须恰好一行”保护。
                 cur = conn.execute(
-                    "update index_daily set quality_status='suspect' "
-                    "where index_code='H30184' and trade_date='NOT_EXIST'")
+                    "update index_daily "
+                    "set quality_status='rejected', quality_note='__wrong_scope__' "
+                    "where index_code='H30184' "
+                    "and trade_date in ('2004-01-01', '2013-06-28')")
                 if cur.rowcount != 1:
                     raise RuntimeError(f"影响行数 {cur.rowcount} != 1")
         assert conn.execute(
-            "select count(*) from index_daily").fetchone()[0] == before
+            "select trade_date, quality_status, quality_note from index_daily "
+            "where index_code='H30184' "
+            "and trade_date in ('2004-01-01', '2013-06-28') "
+            "order by trade_date").fetchall() == before
+        assert conn.execute(
+            "select count(*) from index_daily").fetchone()[0] == before_count
     finally:
         conn.close()
 

@@ -1,0 +1,51 @@
+EF.                                                                      [100%]
+=================================== ERRORS ====================================
+_________ ERROR at setup of test_transaction_rollback_on_wrong_scope __________
+file D:\ymy\jj-agent\tests\test_3b6_2_3_0_3_h30184_repair.py, line 206
+  def test_transaction_rollback_on_wrong_scope(temp_db_copy):
+E       fixture 'temp_db_copy' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, conn, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, official, production_db_guard, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, temp_db, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+D:\ymy\jj-agent\tests\test_3b6_2_3_0_3_h30184_repair.py:206
+================================== FAILURES ===================================
+_____________________ test_szse_month_vs_day_cross_check ______________________
+
+    def test_szse_month_vs_day_cross_check():
+        """10. 月接口与单日接口用离线 fixture 交叉验证，不访问真实网络。"""
+        f = MONTHLY / "2018-06.json"
+        doc = json.loads(f.read_bytes().decode("utf-8"))
+        rows = {r["jyrq"]: r["jybz"] for r in doc["data"]}
+        # 2018-06-18 月接口返回 0
+        assert rows["2018-06-18"] == "0"
+        # 单日接口的离线固化响应也返回空 data（非交易日）
+>       d = json.loads(DAY_FIXTURE.read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b6_2_3_2_1_1_calendar_fix.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/ymy/jj-agent/tests/fixtures/szse_day_2018-06-18.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ymy\\jj-agent\\tests\\fixtures\\szse_day_2018-06-18.json'
+
+D:\software\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_szse_month_vs_day_cross_check
+ERROR tests/test_3b6_2_3_0_3_h30184_repair.py::test_transaction_rollback_on_wrong_scope
+1 failed, 1 passed, 1 error in 4.30s

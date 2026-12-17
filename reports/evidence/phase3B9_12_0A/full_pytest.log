@@ -1,0 +1,650 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........FFFF...................FFFFF...........................FFFFF.... [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+............................................................             [100%]
+================================== FAILURES ===================================
+____________________ test_K_production_all_indices_unknown ____________________
+
+    def test_K_production_all_indices_unknown():
+        """E 类：正式库 10 个指数仍全部 unknown。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_1_raw_quality_and_basis.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+_______________ test_L_production_composites_none_reproducible ________________
+
+    def test_L_production_composites_none_reproducible():
+        """E 类：正式库 15 条复合基准仍全部不可复现。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_1_raw_quality_and_basis.py:373: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+___________________ test_M_production_index_rows_unchanged ____________________
+
+    def test_M_production_index_rows_unchanged():
+        """正式库指数行数保持 50,603。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_1_raw_quality_and_basis.py:385: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+________________ test_N_production_basis_not_touched_by_tests _________________
+
+    def test_N_production_basis_not_touched_by_tests():
+        """跑完本轮测试后，正式库口径仍全 unknown（未被测试改写）。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_1_raw_quality_and_basis.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+_______________ test_G_production_composites_none_reproducible ________________
+
+    def test_G_production_composites_none_reproducible():
+        """G. 正式库 15 条复合基准仍全部不可复现。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_2_effective_observations.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+____________________ test_H_production_indices_all_unknown ____________________
+
+    def test_H_production_indices_all_unknown():
+        """H. 10 个指数收益口径仍全部 unknown。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_2_effective_observations.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+___________________ test_H2_production_index_rows_unchanged ___________________
+
+    def test_H2_production_index_rows_unchanged():
+        """H. 50,603 条指数行情不变。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_2_effective_observations.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+_____________ test_H3_production_all_indices_assessed_unavailable _____________
+
+    def test_H3_production_all_indices_assessed_unavailable():
+        """正式库 10 个指数按新规则重新判定，全部不可用。
+    
+        注意：正式库复合基准组件里存的 ``data_available=1`` 是
+        3B-6.0.2 建表时按旧逻辑写入的**历史遗留值**，
+        本轮禁止写正式库，故不修改存量字段。
+        真正的权威判定是 ``evaluate_composite()`` 每次重新计算，
+        以及本函数调用的 ``assess_index_component()``。
+        """
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_2_effective_observations.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+_________________ test_H4_stale_component_flag_does_not_leak __________________
+
+    def test_H4_stale_component_flag_does_not_leak():
+        """存量组件标记可能过期，但复合基准层面仍全部不可复现。
+    
+        这条测试明确承认「存量字段未刷新」这一事实，
+        同时证明它不会让任何复合基准变成可复现。
+        """
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_2_effective_observations.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+______________________ test_production_no_infinite_close ______________________
+
+    def test_production_no_infinite_close():
+        """正式库 valid 序列没有 inf/-inf/NaN/非正收盘。
+    
+        历史背景：本测试最初（3B-6.0.2.3）发现 ``H30184`` / ``2013-06-28``
+        存在 ``close=0.0`` 且标记 ``valid`` 的记录，当时任务禁止修改行情，
+        故如实记录为「已知遗留 1 条」。
+    
+        **3B-6.2.3.0.3 已按官方证据复核并标记为 ``suspect``**
+        （官方接口对该日返回 close=0.0，无法确认真实点位），
+        因此 ``valid`` 序列中现已无任何非正收盘。
+        """
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_3_finite_positive_close.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+__________________ test_production_zero_close_never_counted ___________________
+
+    def test_production_zero_close_never_counted():
+        """那条 0.0 从未被计入有效观测（修复前后都不计）。"""
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_3_finite_positive_close.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+____________________ test_production_index_rows_unchanged _____________________
+
+    def test_production_index_rows_unchanged():
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_3_finite_positive_close.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+_____________________ test_production_indices_all_unknown _____________________
+
+    def test_production_indices_all_unknown():
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_3_finite_positive_close.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+________________ test_production_composites_none_reproducible _________________
+
+    def test_production_composites_none_reproducible():
+>       with get_index_connection() as c:
+
+tests\test_3b6_0_2_3_finite_positive_close.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\software\Python311\Lib\contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db_path = None
+
+    @contextmanager
+    def get_index_connection(db_path: Path | None = None):
+        """指数数据层专用连接：**显式启用外键**后再进入事务。
+    
+        沿用 3B-5.3.2 的既有做法——只改本连接的 PRAGMA，
+        不影响项目全局 ``get_connection`` 的行为（全局仍保持 SQLite 默认关闭）。
+        外键必须在 BEGIN 之前开启，事务内设置 PRAGMA 无效。
+        """
+        path = Path(db_path or settings.database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA foreign_keys = ON")
+        enabled = int(conn.execute("PRAGMA foreign_keys").fetchone()[0])
+        if enabled != 1:
+            conn.close()
+            raise RuntimeError("无法启用 SQLite 外键约束，拒绝在无保护状态下写入指数层")
+        try:
+>           conn.execute("BEGIN IMMEDIATE")
+E           sqlite3.OperationalError: attempt to write a readonly database
+
+app\fund\index_layer.py:111: OperationalError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_3b6_0_2_1_raw_quality_and_basis.py::test_K_production_all_indices_unknown
+FAILED tests/test_3b6_0_2_1_raw_quality_and_basis.py::test_L_production_composites_none_reproducible
+FAILED tests/test_3b6_0_2_1_raw_quality_and_basis.py::test_M_production_index_rows_unchanged
+FAILED tests/test_3b6_0_2_1_raw_quality_and_basis.py::test_N_production_basis_not_touched_by_tests
+FAILED tests/test_3b6_0_2_2_effective_observations.py::test_G_production_composites_none_reproducible
+FAILED tests/test_3b6_0_2_2_effective_observations.py::test_H_production_indices_all_unknown
+FAILED tests/test_3b6_0_2_2_effective_observations.py::test_H2_production_index_rows_unchanged
+FAILED tests/test_3b6_0_2_2_effective_observations.py::test_H3_production_all_indices_assessed_unavailable
+FAILED tests/test_3b6_0_2_2_effective_observations.py::test_H4_stale_component_flag_does_not_leak
+FAILED tests/test_3b6_0_2_3_finite_positive_close.py::test_production_no_infinite_close
+FAILED tests/test_3b6_0_2_3_finite_positive_close.py::test_production_zero_close_never_counted
+FAILED tests/test_3b6_0_2_3_finite_positive_close.py::test_production_index_rows_unchanged
+FAILED tests/test_3b6_0_2_3_finite_positive_close.py::test_production_indices_all_unknown
+FAILED tests/test_3b6_0_2_3_finite_positive_close.py::test_production_composites_none_reproducible
+14 failed, 4582 passed, 1 warning in 1341.47s (0:22:21)

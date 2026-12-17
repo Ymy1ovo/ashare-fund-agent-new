@@ -31,6 +31,7 @@ from app.fund.index_layer import (  # noqa: E402
     RETURN_BASIS_TOTAL, RETURN_BASIS_UNKNOWN, get_index_connection,
     init_index_layer, upsert_index_master,
 )
+from tests.conftest import readonly_production_connection  # noqa: E402
 
 
 @pytest.fixture()
@@ -309,7 +310,7 @@ def test_production_no_infinite_close():
     （官方接口对该日返回 close=0.0，无法确认真实点位），
     因此 ``valid`` 序列中现已无任何非正收盘。
     """
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         rows = c.execute(
             "SELECT index_code, trade_date, close FROM index_daily "
             "WHERE quality_status='valid'").fetchall()
@@ -336,7 +337,7 @@ def test_production_no_infinite_close():
 
 def test_production_zero_close_never_counted():
     """那条 0.0 从未被计入有效观测（修复前后都不计）。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         total = c.execute(
             "SELECT COUNT(*) FROM index_daily "
             "WHERE index_code='H30184' AND quality_status='valid'"
@@ -349,12 +350,12 @@ def test_production_zero_close_never_counted():
 
 
 def test_production_index_rows_unchanged():
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         assert c.execute("SELECT COUNT(*) FROM index_daily").fetchone()[0] == 50603
 
 
 def test_production_indices_all_unknown():
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         rows = c.execute(
             "SELECT return_basis, COUNT(*) FROM index_master "
             "GROUP BY return_basis").fetchall()
@@ -362,7 +363,7 @@ def test_production_indices_all_unknown():
 
 
 def test_production_composites_none_reproducible():
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         assert c.execute(
             "SELECT COUNT(*) FROM benchmark_composite").fetchone()[0] == 15
         assert c.execute(

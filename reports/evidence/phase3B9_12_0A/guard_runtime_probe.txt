@@ -1,0 +1,2 @@
+NETWORK_GUARD=BLOCKED 默认测试禁止真实外网连接：('example.com', 443)
+PROD_QUERY_ONLY 1

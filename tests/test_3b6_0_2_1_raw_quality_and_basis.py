@@ -31,6 +31,7 @@ from app.fund.index_layer import (  # noqa: E402
     get_index_master, init_index_layer, latest_quality_check,
     upsert_index_master,
 )
+from tests.conftest import readonly_production_connection  # noqa: E402
 
 
 # ---------------------------------------------------------------- 夹具
@@ -357,7 +358,7 @@ def test_J_fake_series_is_not_total_return(conn):
 # ================================================================
 def test_K_production_all_indices_unknown():
     """E 类：正式库 10 个指数仍全部 unknown。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         rows = c.execute(
             "SELECT return_basis, COUNT(*) FROM index_master "
             "GROUP BY return_basis").fetchall()
@@ -370,7 +371,7 @@ def test_K_production_all_indices_unknown():
 
 def test_L_production_composites_none_reproducible():
     """E 类：正式库 15 条复合基准仍全部不可复现。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         total = c.execute(
             "SELECT COUNT(*) FROM benchmark_composite").fetchone()[0]
         repro = c.execute(
@@ -382,14 +383,14 @@ def test_L_production_composites_none_reproducible():
 
 def test_M_production_index_rows_unchanged():
     """正式库指数行数保持 50,603。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         n = c.execute("SELECT COUNT(*) FROM index_daily").fetchone()[0]
     assert n == 50603
 
 
 def test_N_production_basis_not_touched_by_tests():
     """跑完本轮测试后，正式库口径仍全 unknown（未被测试改写）。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         basis = {r[0] for r in c.execute(
             "SELECT DISTINCT return_basis FROM index_master")}
     assert basis == {"unknown"}

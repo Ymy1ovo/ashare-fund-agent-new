@@ -232,12 +232,19 @@ def test_sharpe_rejected_without_riskfree():
 def test_sharpe_never_zero_filled(tmp_path):
     db = _make_db(tmp_path)
     _ingest(db, "022010", "测试Sharpe基金")
-    grades = build_indicator_grades(
-        build_practical_report("022010", db) and
-        {"quality": {"rows": 800}, "indicators": {"risk_adjusted": {
-            "sharpe": {"status": "not_available", "value": None}},
-            "not_computed": {}}})
-    assert grades["indicators"]["sharpe"]["value"] is None
+    report = build_practical_report("022010", db)
+    assert report["status"] == "found"
+    actual_sharpe = report["7_return_risk"]["risk_adjusted"]["sharpe"]
+    assert actual_sharpe["status"] in {"not_available", "insufficient_data"}
+    assert actual_sharpe["value"] is None
+    graded = grade_sharpe(actual_sharpe)
+    assert graded["quality_level"] == LEVEL_D
+    assert graded["status"] != "ok"
+    assert graded["value"] is None
+    assert "0" in graded["limitation"] and "冒充" in graded["limitation"]
+    integrated = report["5_indicator_grades"]["indicators"]["sharpe"]
+    assert integrated["quality_level"] == LEVEL_D
+    assert integrated["value"] is None
 
 
 # ================================================================ 6. 超额收益

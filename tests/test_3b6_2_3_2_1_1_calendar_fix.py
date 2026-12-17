@@ -19,6 +19,7 @@ REPORTS = ROOT / "reports"
 EVID = REPORTS / "evidence" / "phase3B6_2_3_2_1_1"
 AUDIT = REPORTS / "phase3B6_2_3_2_1_1_audit.json"
 MONTHLY = EVID / "szse_monthly"
+DAY_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "szse_day_2018-06-18.json"
 
 TASK_BASELINE = "c728576f5e524c80682cf9cfb8013afa8e7962fa"
 
@@ -210,28 +211,23 @@ def test_szse_raw_sha_verified():
 
 
 def test_szse_month_vs_day_cross_check():
-    """10. 月接口与单日接口交叉验证。"""
+    """10. 月接口与单日接口用离线 fixture 交叉验证，不访问真实网络。"""
     f = MONTHLY / "2018-06.json"
     doc = json.loads(f.read_bytes().decode("utf-8"))
     rows = {r["jyrq"]: r["jybz"] for r in doc["data"]}
     # 2018-06-18 月接口返回 0
     assert rows["2018-06-18"] == "0"
-    # 单日接口也返回空 data（非交易日）
-    import urllib.request
-    UA = "Mozilla/5.0 Chrome/120.0"
-    req = urllib.request.Request(
-        "https://www.szse.cn/api/report/exchange/onepersistenthour/"
-        "findDay?day=2018-06-18",
-        headers={"User-Agent": UA,
-                 "Referer": "https://www.szse.cn/aboutus/calendar/"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            d = json.loads(r.read().decode("utf-8"))
-        # 两个接口都不认为该日是交易日
-        assert d.get("code") == 0
-        assert not (d.get("data") or {})
-    except Exception:
-        pytest.skip("网络不可用，跳过单日接口交叉验证")
+    # 单日接口的离线固化响应也返回空 data（非交易日）
+    d = json.loads(DAY_FIXTURE.read_text(encoding="utf-8"))
+    assert d["_meta"]["day"] == "2018-06-18"
+    assert d["code"] == 0
+    assert not (d.get("data") or {})
+    # 月接口与单日接口对“是否交易日”的判断必须一致（均为非交易日）
+    month_is_open = rows["2018-06-18"] == "1"
+    day_is_open = bool(d.get("data"))
+    assert month_is_open is False
+    assert day_is_open is False
+    assert month_is_open == day_is_open
 
 
 # ============================================================ 11. 2018-06-18

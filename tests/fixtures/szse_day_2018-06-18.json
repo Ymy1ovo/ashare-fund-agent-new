@@ -1,0 +1,9 @@
+{
+  "_meta": {
+    "day": "2018-06-18",
+    "purpose": "离线固化深交所单日接口非交易日的响应摘要；原测试曾直接访问 findDay 接口并断言 code==0 且 data 为空，现改为本地 fixture 交叉验证",
+    "source_url": "https://www.szse.cn/api/report/exchange/onepersistenthour/findDay?day=2018-06-18"
+  },
+  "code": 0,
+  "data": {}
+}

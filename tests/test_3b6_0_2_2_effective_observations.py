@@ -31,6 +31,7 @@ from app.fund.index_layer import (  # noqa: E402
     RETURN_BASIS_UNKNOWN, get_index_connection, init_index_layer,
     upsert_index_master,
 )
+from tests.conftest import readonly_production_connection  # noqa: E402
 
 
 @pytest.fixture()
@@ -328,7 +329,7 @@ def test_weight_rule_unchanged(conn):
 # ================================================================ G/H 正式库
 def test_G_production_composites_none_reproducible():
     """G. 正式库 15 条复合基准仍全部不可复现。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         total = c.execute(
             "SELECT COUNT(*) FROM benchmark_composite").fetchone()[0]
         repro = c.execute(
@@ -344,7 +345,7 @@ def test_G_production_composites_none_reproducible():
 
 def test_H_production_indices_all_unknown():
     """H. 10 个指数收益口径仍全部 unknown。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         rows = c.execute(
             "SELECT return_basis, COUNT(*) FROM index_master "
             "GROUP BY return_basis").fetchall()
@@ -354,7 +355,7 @@ def test_H_production_indices_all_unknown():
 
 def test_H2_production_index_rows_unchanged():
     """H. 50,603 条指数行情不变。"""
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         assert c.execute("SELECT COUNT(*) FROM index_daily").fetchone()[0] == 50603
 
 
@@ -367,7 +368,7 @@ def test_H3_production_all_indices_assessed_unavailable():
     真正的权威判定是 ``evaluate_composite()`` 每次重新计算，
     以及本函数调用的 ``assess_index_component()``。
     """
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         codes = [r[0] for r in c.execute(
             "SELECT index_code FROM index_master ORDER BY index_code")]
         assert len(codes) == 10
@@ -385,7 +386,7 @@ def test_H4_stale_component_flag_does_not_leak():
     这条测试明确承认「存量字段未刷新」这一事实，
     同时证明它不会让任何复合基准变成可复现。
     """
-    with get_index_connection() as c:
+    with readonly_production_connection() as c:
         repro = c.execute(
             "SELECT COUNT(*) FROM benchmark_composite "
             "WHERE is_reproducible=1").fetchone()[0]
