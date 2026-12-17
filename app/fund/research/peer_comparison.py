@@ -14,11 +14,13 @@
 """
 from __future__ import annotations
 
+import math
 from datetime import date, timedelta
 
 from app.fund.research.data_access import (
     MAX_GAP_DAYS_FOR_RETURN, NavSeries, load_nav_series,
 )
+from app.fund.return_contract import make_return_result
 from app.fund.research.quality import LEVEL_A, LEVEL_B, LEVEL_C, LEVEL_D
 
 # ---------------------------------------------------------------- 状态常量
@@ -85,35 +87,135 @@ def value_on(series: NavSeries, target_iso: str,
 
 
 def has_gap_between(series: NavSeries, start_iso: str, end_iso: str) -> bool:
-    """区间内是否有超阈值缺口（跨越即不可算）。"""
-    for g in series.quality.gaps:
-        if g["to"] < start_iso or g["from"] > end_iso:
-            continue
-        return True
-    return False
+    """区间内部是否有超阈值缺口（端点相接不算跨越，半开区间）。"""
+    return any(g["from"] < end_iso and g["to"] > start_iso
+               for g in series.quality.gaps)
 
 
 # ---------------------------------------------------------------- 区间收益
+def _valid_positive(value) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(float(value)) and float(value) > 0
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
+def _align_target(series: NavSeries, target: date, field_name: str):
+    """目标日之前最近真实有效净值；超阈值缺口/过远/无效值返回原因。"""
+    prior = [p for p in series.points if p.d <= target]
+    if not prior:
+        return None, {"code": "no_prior",
+                      "reason": f"目标日 {target.isoformat()} 之前无真实净值记录"}
+    p = prior[-1]
+    if p.d == target:
+        if not _valid_positive(getattr(p, field_name)):
+            return p, {"code": "invalid_endpoint",
+                       "reason": f"目标日 {target.isoformat()} 的 {field_name} 缺失或非有限正数"}
+        return p, None
+    later = [q for q in series.points if q.d > target]
+    if later:
+        nxt = later[0]
+        gap = (nxt.d - p.d).days
+        if gap > MAX_GAP_DAYS_FOR_RETURN:
+            return p, {"code": "inside_gap",
+                       "reason": (f"目标日 {target.isoformat()} 位于 {p.nav_date}~{nxt.nav_date} "
+                                  f"的超阈值缺口内（{gap} 天 > {MAX_GAP_DAYS_FOR_RETURN} 天）"),
+                       "gap_days": gap,
+                       "gap": {"from": p.nav_date, "to": nxt.nav_date, "days": gap}}
+    else:
+        delta = (target - p.d).days
+        if delta > MAX_GAP_DAYS_FOR_RETURN:
+            return p, {"code": "stale",
+                       "reason": (f"目标日 {target.isoformat()} 距最近真实净值日 {p.nav_date} "
+                                  f"已 {delta} 天（> {MAX_GAP_DAYS_FOR_RETURN} 天），"
+                                  "无法确认为非交易日，数据不足")}
+    if not _valid_positive(getattr(p, field_name)):
+        return p, {"code": "invalid_endpoint",
+                   "reason": (f"目标日 {target.isoformat()} 之前最近净值日 {p.nav_date} "
+                              f"的 {field_name} 缺失或非有限正数")}
+    return p, None
+
+
 def window_return(series: NavSeries, start_iso: str, end_iso: str,
                   *, field_name: str = "acc_nav") -> dict:
-    """区间累计收益。缺口跨越、端点缺失一律 insufficient_data。"""
-    if has_gap_between(series, start_iso, end_iso):
-        gaps = [g for g in series.quality.gaps
-                if not (g["to"] < start_iso or g["from"] > end_iso)]
-        return {"value": None, "status": "insufficient_data",
-                "reason": f"区间内存在 {len(gaps)} 处超阈值缺口，不跨越计算",
-                "start_date": start_iso, "end_date": end_iso,
-                "gap_count": len(gaps)}
-    v0 = value_on(series, start_iso, field_name=field_name)
-    v1 = value_on(series, end_iso, field_name=field_name)
-    if v0 is None or v1 is None:
-        return {"value": None, "status": "insufficient_data",
-                "reason": ("起点净值缺失" if v0 is None else "终点净值缺失"),
-                "start_date": start_iso, "end_date": end_iso}
-    days = (date.fromisoformat(end_iso) - date.fromisoformat(start_iso)).days
-    return {"value": round(v1 / v0 - 1, 8), "status": "ok", "reason": None,
-            "start_date": start_iso, "end_date": end_iso,
-            "span_days": days, "field": field_name}
+    """区间累计收益：目标日遇非交易日取之前最近真实有效净值，并记录实际日期。"""
+    method = "aligned_target_nearest_prior_valid_nav"
+    try:
+        start_target = date.fromisoformat(start_iso)
+        end_target = date.fromisoformat(end_iso)
+    except ValueError:
+        return make_return_result(
+            status="insufficient_data", reason="区间日期格式非法",
+            requested_start_date=start_iso, requested_end_date=end_iso,
+            calculation_method=method, field=field_name)
+    if start_target > end_target:
+        return make_return_result(
+            status="insufficient_data", reason="起始日晚于结束日",
+            requested_start_date=start_iso, requested_end_date=end_iso,
+            calculation_method=method, field=field_name)
+
+    start_p, start_err = _align_target(series, start_target, field_name)
+    end_p, end_err = _align_target(series, end_target, field_name)
+    base = dict(requested_start_date=start_iso, requested_end_date=end_iso,
+                calculation_method=method, field=field_name)
+    if start_err is not None:
+        return make_return_result(
+            status="insufficient_data",
+            reason=f"起点不可用：{start_err['reason']}",
+            actual_end_date=end_p.nav_date if end_p else None,
+            missing_days=int(start_err.get("gap_days") or 0), **base)
+    if end_err is not None:
+        return make_return_result(
+            status="insufficient_data",
+            reason=f"终点不可用：{end_err['reason']}",
+            actual_start_date=start_p.nav_date,
+            missing_days=int(end_err.get("gap_days") or 0), **base)
+    actual_start, actual_end = start_p.nav_date, end_p.nav_date
+    if actual_start >= actual_end:
+        return make_return_result(
+            status="insufficient_data", reason="区间有效净值样本不足 2 个",
+            actual_start_date=actual_start, actual_end_date=actual_end,
+            sample_count=1, **base)
+
+    pts = [p for p in series.points
+           if actual_start <= p.nav_date <= actual_end]
+    valid_count = sum(1 for p in pts if _valid_positive(getattr(p, field_name)))
+    invalid_count = len(pts) - valid_count
+    gaps = [g for g in series.quality.gaps
+            if g["from"] < actual_end and g["to"] > actual_start]
+    missing_days = sum(int(g.get("days") or 0) for g in gaps)
+    out_base = dict(actual_start_date=actual_start, actual_end_date=actual_end,
+                    sample_count=valid_count, missing_days=missing_days, **base)
+    if series.quality.duplicate_value_conflicts:
+        return make_return_result(
+            status="insufficient_data",
+            reason=(f"净值序列存在 {series.quality.duplicate_value_conflicts} 个"
+                    "同日冲突重复记录，不采用第一条蒙混"), **out_base)
+    if gaps:
+        return make_return_result(
+            status="insufficient_data",
+            reason=f"区间内存在 {len(gaps)} 处超阈值缺口，不跨越计算",
+            gap_count=len(gaps), gaps=gaps[:3], **out_base)
+    if invalid_count:
+        return make_return_result(
+            status="insufficient_data",
+            reason=(f"区间内有 {invalid_count} 条 {field_name} 缺失或为非有限/非正数值，"
+                    "不忽略缺失后假装区间完整"),
+            invalid_value_count=invalid_count, **out_base)
+
+    v0 = float(getattr(start_p, field_name))
+    v1 = float(getattr(end_p, field_name))
+    ret = v1 / v0 - 1.0
+    span_days = (date.fromisoformat(actual_end) - date.fromisoformat(actual_start)).days
+    ann = None
+    if span_days >= 365:
+        ann = annualized_from_return(ret, span_days).get("value")
+    return make_return_result(
+        status="ok", return_value=round(ret, 8), annualized_return=ann,
+        span_days=span_days, start_value=v0, end_value=v1,
+        gaps=[], invalid_value_count=0, **out_base)
 
 
 def annualized_from_return(total_return: float | None, days: int) -> dict:
@@ -141,29 +243,58 @@ def rolling_windows(series: NavSeries, *, window_days: int,
                     step_days: int = 30) -> dict:
     """滚动窗口收益序列。
 
-    每 ``step_days`` 自然日起一个窗口，端点必须精确命中，缺口跨越跳过。
+    按 step_days 自然日起一个目标窗口；起点/终点若遇周末或节假日，
+    取目标日之前最近真实有效净值，并记录 requested/actual 日期。
+    跨越超阈值缺口或区间内含缺失/异常值的窗口跳过并计数。
     """
     pts = [(p.d, getattr(p, field_name)) for p in series.points]
-    pts = [(d, v) for d, v in pts if v is not None and v > 0]
+    pts = [(d, v) for d, v in pts if _valid_positive(v)]
     if len(pts) < 2:
         return {"status": "insufficient_data", "reason": "有效净值不足 2 条",
                 "windows": [], "valid_count": 0, "skipped_count": 0}
-
+    invalid_dates = {p.nav_date for p in series.points
+                     if not _valid_positive(getattr(p, field_name))}
     index = {d: v for d, v in pts}
     first, last = pts[0][0], pts[-1][0]
     results = []
     skipped = 0
+    skipped_align = 0
+    skipped_gap = 0
+    skipped_invalid = 0
     cur = first
     while cur + timedelta(days=window_days) <= last:
-        end = cur + timedelta(days=window_days)
-        if end not in index or cur not in index:
+        end_target = cur + timedelta(days=window_days)
+        start_p, start_err = _align_target(series, cur, field_name)
+        end_p, end_err = _align_target(series, end_target, field_name)
+        if (start_err is not None or end_err is not None or start_p is None
+                or end_p is None or start_p.d >= end_p.d):
             skipped += 1
-        elif has_gap_between(series, cur.isoformat(), end.isoformat()):
-            skipped += 1
+            skipped_align += 1
         else:
-            results.append({
-                "start_date": cur.isoformat(), "end_date": end.isoformat(),
-                "return": round(index[end] / index[cur] - 1, 8)})
+            s_iso, e_iso = start_p.nav_date, end_p.nav_date
+            if has_gap_between(series, s_iso, e_iso):
+                skipped += 1
+                skipped_gap += 1
+            elif any(s_iso <= nd <= e_iso for nd in invalid_dates):
+                skipped += 1
+                skipped_invalid += 1
+            else:
+                valid_count = sum(
+                    1 for p in series.points
+                    if s_iso <= p.nav_date <= e_iso
+                    and _valid_positive(getattr(p, field_name)))
+                ret = index[end_p.d] / index[start_p.d] - 1.0
+                results.append({
+                    "start_date": s_iso, "end_date": e_iso,
+                    "requested_start_date": cur.isoformat(),
+                    "requested_end_date": end_target.isoformat(),
+                    "actual_start_date": s_iso, "actual_end_date": e_iso,
+                    "sample_count": valid_count, "missing_days": 0,
+                    "return": round(ret, 8), "return_value": round(ret, 8),
+                    "value": round(ret, 8),
+                    "calculation_method": "aligned_target_nearest_prior_valid_nav",
+                    "field": field_name,
+                })
         cur += timedelta(days=step_days)
 
     if len(results) < MIN_ROLLING_WINDOWS:
@@ -172,7 +303,8 @@ def rolling_windows(series: NavSeries, *, window_days: int,
                            f"不足 {MIN_ROLLING_WINDOWS} 个"
                            f"（跳过 {skipped} 个）"),
                 "windows": results, "valid_count": len(results),
-                "skipped_count": skipped}
+                "skipped_count": skipped, "skipped_align": skipped_align,
+                "skipped_gap": skipped_gap, "skipped_invalid": skipped_invalid}
 
     rets = sorted(r["return"] for r in results)
     n = len(rets)
@@ -182,6 +314,8 @@ def rolling_windows(series: NavSeries, *, window_days: int,
         "status": "ok", "reason": None,
         "window_days": window_days, "step_days": step_days,
         "windows": results, "valid_count": n, "skipped_count": skipped,
+        "skipped_align": skipped_align, "skipped_gap": skipped_gap,
+        "skipped_invalid": skipped_invalid,
         "positive_ratio": round(positive / n, 6),
         "median_return": round(median, 8),
         "min_return": round(rets[0], 8),

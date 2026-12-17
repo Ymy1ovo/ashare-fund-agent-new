@@ -93,20 +93,31 @@ def test_return_uses_exact_endpoint():
     assert ind["returns"]["ret_1m"]["start_date"] is not None
 
 
-def test_window_missing_endpoint_returns_insufficient():
-    """起点不存在时必须 insufficient_data，不能找近似值。"""
+def test_window_missing_endpoint_uses_nearest_prior_valid_nav():
+    """目标起点缺失时取之前最近真实有效净值，并记录实际采用日期。"""
     d0 = date.fromisoformat("2020-01-01")
     rows = []
     for i in range(0, 60):
-        if i == 29:      # 正好挖掉 30 天前那个点（last 是第 59 天）
+        if i == 28:      # 挖掉 1 个月目标 2020-01-29（last=2020-02-29）
             continue
         d = d0 + timedelta(days=i)
         rows.append((d.isoformat(), 1.0 + i * 0.001, 1.0 + i * 0.001))
     s = make_series(rows)
     ind = compute_nav_indicators(s, field_name="acc_nav")
     r = ind["returns"]["ret_1m"]
-    assert r["status"] == "insufficient_data"
-    assert "不向前后找替代值" in r["reason"]
+    assert r["status"] == "ok", r
+    assert r["requested_start_date"] == (d0 + timedelta(days=28)).isoformat()
+    assert r["actual_start_date"] == (d0 + timedelta(days=27)).isoformat()
+    assert r["start_date"] == (d0 + timedelta(days=27)).isoformat()
+    assert r["actual_end_date"] == (d0 + timedelta(days=59)).isoformat()
+    assert r["return_value"] == pytest.approx(
+        round((1.0 + 59 * 0.001) / (1.0 + 27 * 0.001) - 1, 6))
+    # 真的没有可用起点时仍必须 insufficient_data（不是所有缺失都被容忍）
+    short = make_series(rows[:20])
+    r2 = compute_nav_indicators(short, field_name="acc_nav")["returns"]["ret_1m"]
+    assert r2["status"] == "insufficient_data"
+    assert r2["return_value"] is None
+    assert "起点" in (r2["reason"] or "")
 
 
 # ================================================================ 2. 单位净值 vs 累计净值

@@ -7,17 +7,16 @@
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
 from app.database.db import get_connection
+from app.fund.return_contract import MAX_GAP_DAYS_FOR_RETURN
 from app.fund.research.classification import (
     classify_fund, index_scope, is_offmarket_pool, peer_group_key,
 )
-
-# 连续缺口阈值（自然日）：超过即标记断档，收益计算不得跨越
-MAX_GAP_DAYS_FOR_RETURN = 15
 
 
 @dataclass
@@ -44,6 +43,10 @@ class QualityReport:
     null_unit: int = 0
     null_acc: int = 0
     nonpositive_unit: int = 0
+    nonpositive_acc: int = 0
+    nonfinite_unit: int = 0
+    nonfinite_acc: int = 0
+    duplicate_value_conflicts: int = 0
     max_gap_days: int = 0
     max_gap_at: tuple[str, str] | None = None
     gap_count_over_threshold: int = 0
@@ -66,6 +69,10 @@ class QualityReport:
             "null_unit": self.null_unit,
             "null_acc": self.null_acc,
             "nonpositive_unit": self.nonpositive_unit,
+            "nonpositive_acc": self.nonpositive_acc,
+            "nonfinite_unit": self.nonfinite_unit,
+            "nonfinite_acc": self.nonfinite_acc,
+            "duplicate_value_conflicts": self.duplicate_value_conflicts,
             "max_gap_days": self.max_gap_days,
             "max_gap_at": list(self.max_gap_at) if self.max_gap_at else None,
             "gap_count_over_threshold": self.gap_count_over_threshold,
@@ -143,14 +150,24 @@ def audit_nav_series(code: str, share_class_id: int, fund_id: int,
             q.null_unit += 1
         if acc is None:
             q.null_acc += 1
-        if unit is not None and unit <= 0:
+        if unit is not None and not math.isfinite(unit):
+            q.nonfinite_unit += 1
+        if acc is not None and not math.isfinite(acc):
+            q.nonfinite_acc += 1
+        if unit is not None and math.isfinite(unit) and unit <= 0:
             q.nonpositive_unit += 1
+        if acc is not None and math.isfinite(acc) and acc <= 0:
+            q.nonpositive_acc += 1
         points.append(NavPoint(nav_date=r["nav_date"], unit_nav=unit, acc_nav=acc))
 
     # 去重后排序（保留首条，标注 dup）
     uniq: dict[str, NavPoint] = {}
+    values_by_date: dict[str, set] = {}
     for p in points:
         uniq.setdefault(p.nav_date, p)
+        values_by_date.setdefault(p.nav_date, set()).add((p.unit_nav, p.acc_nav))
+    q.duplicate_value_conflicts = sum(
+        1 for vals in values_by_date.values() if len(vals) > 1)
     points = sorted(uniq.values(), key=lambda p: p.nav_date)
 
     q.date_min = points[0].nav_date
@@ -175,10 +192,12 @@ def audit_nav_series(code: str, share_class_id: int, fund_id: int,
                    and abs(p.acc_nav - p.unit_nav) < 1e-9)
         q.acc_equals_unit_ratio = round(same / len(points), 4)
         q.has_dividend_effect = q.acc_equals_unit_ratio < 0.999
-        # 累计净值在这批数据里确实体现了分红（非全等），可作总回报代理，
-        # 但连续性仍是 cannot_verify，因此只标「代理可用」不标「已验证」。
+        # 累计净值只在完整、有限正数且无冲突重复时才能作为描述性收益代理；
+        # 它不是官方复权总回报，连续性仍是 cannot_verify，不标「已验证」。
         q.acc_usable_as_total_return = (
-            q.null_acc == 0 and q.has_dividend_effect)
+            q.rows > 0 and q.null_acc == 0 and q.nonpositive_acc == 0
+            and q.nonfinite_acc == 0 and q.duplicate_dates == 0
+            and q.duplicate_value_conflicts == 0)
 
     if q.duplicate_dates:
         q.quality_flags.append("duplicate_dates")
@@ -190,6 +209,14 @@ def audit_nav_series(code: str, share_class_id: int, fund_id: int,
         q.quality_flags.append("null_acc_nav")
     if q.nonpositive_unit:
         q.quality_flags.append("nonpositive_unit_nav")
+    if q.nonpositive_acc:
+        q.quality_flags.append("nonpositive_acc_nav")
+    if q.nonfinite_unit:
+        q.quality_flags.append("nonfinite_unit_nav")
+    if q.nonfinite_acc:
+        q.quality_flags.append("nonfinite_acc_nav")
+    if q.duplicate_value_conflicts:
+        q.quality_flags.append("duplicate_value_conflicts")
     if q.gap_count_over_threshold:
         q.quality_flags.append("gaps_over_threshold")
 

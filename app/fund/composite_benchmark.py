@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import math
 import sqlite3
-from datetime import datetime
+from datetime import date, datetime
 
 from app.fund.index_returns import (
     TOTAL_RETURN_BASES, assert_basis_usable_for_total_return,
 )
+from app.fund.return_contract import MAX_GAP_DAYS_FOR_RETURN
 
 COMPONENT_INDEX = "index"
 COMPONENT_BOND = "bond_index"
@@ -89,7 +90,9 @@ def assess_index_component(conn: sqlite3.Connection,
     返回 ``{available, reason, return_basis, valid_rows, total_rows}``。
     """
     out = {"available": 0, "reason": None, "return_basis": None,
-           "valid_rows": 0, "total_rows": 0}
+           "valid_rows": 0, "total_rows": 0, "date_min": None,
+           "date_max": None, "max_gap_days": 0,
+           "gap_count_over_threshold": 0}
     if not index_code:
         out["reason"] = "该指数尚未映射到可接入的指数代码（本阶段未接入）"
         return out
@@ -131,6 +134,30 @@ def assess_index_component(conn: sqlite3.Connection,
     if basis not in TOTAL_RETURN_BASES:
         out["reason"] = f"未识别的收益口径: {basis}"
         return out
+
+    # 有效行情日期跨度与异常缺口：有超阈值缺口的序列不能当作连续基准收益。
+    rows = conn.execute(
+        "SELECT trade_date, close FROM index_daily "
+        "WHERE index_code=? AND quality_status='valid' ORDER BY trade_date",
+        (index_code,)).fetchall()
+    valid_dates = [r[0] for r in rows if _is_usable_close(r[1])]
+    if valid_dates:
+        out["date_min"], out["date_max"] = valid_dates[0], valid_dates[-1]
+        gaps = []
+        max_gap = 0
+        for a, b in zip(valid_dates, valid_dates[1:]):
+            gap = (date.fromisoformat(b) - date.fromisoformat(a)).days
+            max_gap = max(max_gap, gap)
+            if gap > MAX_GAP_DAYS_FOR_RETURN:
+                gaps.append({"from": a, "to": b, "days": gap})
+        out["max_gap_days"] = max_gap
+        out["gap_count_over_threshold"] = len(gaps)
+        if gaps:
+            out["reason"] = (
+                f"有效行情存在 {len(gaps)} 处超过 {MAX_GAP_DAYS_FOR_RETURN} 天的缺口"
+                f"（最大 {max_gap} 天）；不允许跨越长缺口直接累计基准收益"
+            )
+            return out
 
     out["available"] = 1
     return out

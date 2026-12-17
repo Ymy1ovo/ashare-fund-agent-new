@@ -19003,3 +19003,20 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_16_data_quality.py` 74 项（全 tmp_path 临时库/假抓取器）。RED：`68 failed, 6 passed in 52.72s`，exit 1；专项：`74 passed in 51.66s`；相关历史 1：`390 passed in 404.52s`；相关历史 2：`602 passed in 239.95s`；完整 pytest 无排除项 **`4708 passed, 1 warning in 1576.93s (0:26:16)`**，0 failed、0 skipped、exit 0。
 - 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656 行、daily_return 非空 0、acc_nav 缺失 83；前瞻 registry SHA 与 52 文件集合哈希不变；三门禁 false。
 - 交付：`reports/phase3B9_16_data_quality.md`、`reports/evidence/phase3B9_16/`。
+
+## 2026-12-17 — 阶段3B-9.17 基金收益计算可靠性治理
+
+**只修收益计算可靠性；未修改正式库历史记录、未执行迁移、未改前瞻 registry/原始响应、调度任务、样本数量或门禁；未开发评分/信号/资金分配。**
+
+- 新增 `app/fund/return_contract.py`：统一结果契约字段（`status`/`return_value`/`annualized_return`/`start_date`/`end_date`/`actual_start_date`/`actual_end_date`/`sample_count`/`missing_days`/`calculation_method`/`reason`，兼容旧 `value`）、`subtract_months()` 日历月回退、统一 `MAX_GAP_DAYS_FOR_RETURN=15`。
+- `research/indicators.py`：WINDOWS 改为日历月 1/3/6/12/36；起点取目标日之前最近真实有效净值（周末/节假日不再错杀）；实际区间内部缺失/非有限/非正/冲突重复阻断；回撤将异常值计入 `degraded`/`invalid_value_count`；`_daily_returns` 两端均要求有限正数；`_rolling_stability` 对齐最近有效点；年化窗口返回 `annualized_return`（≥365 天）否则 None；新增 `return_basis`/`is_official_total_return`/`acc_usable_as_total_return`/`return_proxy_status` 等标签。
+- `research/data_access.py`：新增 `nonpositive_acc`/`nonfinite_unit`/`nonfinite_acc`/`duplicate_value_conflicts` 及 flags；`acc_usable_as_total_return` 改为完整、无缺失、无冲突重复、有限正数 acc 即可用（不再要求 acc != unit）；complete/dedup 兼容保留。
+- `research/peer_comparison.py`：`window_return`/`rolling_windows` 目标起止日对齐最近真实有效净值并记录 requested/actual 日期；内部缺口/缺失/异常/冲突重复阻断；`has_gap_between` 半开区间修正；保留 `annualized_from_return` 旧接口。
+- `benchmark_engine/engine.py`：`_component_daily_return` 禁止相邻有效点 gap>15 天；`compute_range` 新增区间汇总（以首日真实收盘为基期、仅复利首日后每日权重收益；任一后续交易日不可算/日历缺失则 `return_value=None`，不跨缺口累计），记录 requested/actual/sample/missing/method/reason；多版本缺绑定分支补统一不可算字段。
+- `composite_benchmark.py`：`assess_index_component` 检查有效行情日期范围/最大间隔/超阈值缺口计数，有 gap>15 天 → `available=0` 并给原因；`evaluate_composite` 因而将含缺口组件判不可复现。
+- `research/tr_history_quality.py`：`compute_cumulative`/`compute_annualized` 检测收益记录首尾相接；跨阻断缺口/不连续返回 `[]`/None，不连乘/不按剩余条数年化。
+- `research/engine.py`/`practical_report.py`：质量摘要补非正/非有限/冲突重复字段，准入降级纳入这些异常；报告主要收益口径改为“累计净值收益代理（非官方复权总回报）”。
+- 新增 `tests/test_3b9_17_return_reliability.py` 22 项；更新 `tests/test_3b5_1_fund_research.py` 一项与新规则冲突的旧断言（最近有效净值并记录 requested/actual 日期，真无可用起点仍 insufficient）。真实样本只读核验 11/11 `ret_36m` 恢复 ok（实际起点均 2023-11-17、终点 2026-11-18）。
+- 测试：RED `21 failed in 16.10s`；专项 `22 passed in 14.32s`；专项+受影响历史联合 `793 passed in 274.23s`；完整 pytest 无排除项 **`4730 passed, 1 warning in 1315.52s (0:21:55)`**，0 failed、0 skipped、exit 0。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656 行、daily_return 非空 0、acc_nav 缺失 83；前瞻 registry SHA 与 52 文件集合哈希不变；三门禁 false。
+- 交付：`reports/phase3B9_17_return_reliability.md`、`reports/evidence/phase3B9_17/`。

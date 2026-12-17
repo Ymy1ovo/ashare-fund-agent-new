@@ -824,8 +824,31 @@ def _count_reasons(blocked):
     return out
 
 
+def _returns_are_continuous(returns) -> bool:
+    """日收益记录是否首尾相接且每条有限、ret > -1。"""
+    previous = None
+    for r in returns:
+        if not isinstance(r, dict):
+            return False
+        ret = r.get("ret")
+        if (isinstance(ret, bool) or not isinstance(ret, (int, float))
+                or not math.isfinite(float(ret)) or float(ret) <= -1):
+            return False
+        if previous is not None and "prev_date" in r:
+            if previous.get("date") != r.get("prev_date"):
+                return False
+        previous = r
+    return True
+
+
 def compute_cumulative(returns):
-    """由日收益率累乘得到累计收益率（**不得**与单日收益率混用）。"""
+    """由连续日收益率累乘得到累计收益率（**不得**与单日收益率混用）。
+
+    任一有效收益链接断开（中间有缺口/缺失/占位等原因被阻断）时
+    整体不可算，返回 []；绝不把分段收益连乘成区间累计。
+    """
+    if not _returns_are_continuous(returns):
+        return []
     cum = 1.0
     out = []
     for r in returns:
@@ -835,8 +858,10 @@ def compute_cumulative(returns):
 
 
 def compute_annualized(returns, days_per_year=252):
-    """年化收益率。样本不足或存在非正累计值时返回 None，不强行计算。"""
+    """年化收益率。样本不足/跨阻断缺口/非正累计值时返回 None。"""
     if not returns:
+        return None
+    if not _returns_are_continuous(returns):
         return None
     cum = 1.0
     for r in returns:

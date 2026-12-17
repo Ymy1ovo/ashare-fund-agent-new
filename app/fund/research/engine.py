@@ -27,7 +27,12 @@ def admission_levels(quality: dict | None, indicators: dict | None,
         levels["acc_nav"] = "not_applicable"
     else:
         q = quality or {}
-        nulls = q.get("null_unit", 0) + q.get("null_acc", 0)
+        nulls = (q.get("null_unit", 0) + q.get("null_acc", 0)
+                 + q.get("nonpositive_unit", 0)
+                 + q.get("nonpositive_acc", 0)
+                 + q.get("nonfinite_unit", 0)
+                 + q.get("nonfinite_acc", 0)
+                 + q.get("duplicate_value_conflicts", 0))
         dup = q.get("duplicate_dates", 0)
         levels["unit_nav"] = ("B" if nulls or dup else "A") if q.get("rows") else "D"
         levels["acc_nav"] = ("B" if nulls or dup else "A") if q.get("rows") else "D"
@@ -56,6 +61,10 @@ def _series_summary(series) -> dict:
         "null_unit_nav": q.null_unit,
         "null_acc_nav": q.null_acc,
         "nonpositive_unit_nav": q.nonpositive_unit,
+        "nonpositive_acc_nav": q.nonpositive_acc,
+        "nonfinite_unit_nav": q.nonfinite_unit,
+        "nonfinite_acc_nav": q.nonfinite_acc,
+        "duplicate_value_conflicts": q.duplicate_value_conflicts,
         "max_gap_days": q.max_gap_days,
         "max_gap_at": list(q.max_gap_at) if q.max_gap_at else None,
         "gap_count_over_threshold": q.gap_count_over_threshold,

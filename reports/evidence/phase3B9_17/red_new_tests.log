@@ -1,0 +1,369 @@
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+================================== FAILURES ===================================
+_______ test_normal_window_return_uses_real_dates_and_unified_structure _______
+
+    def test_normal_window_return_uses_real_dates_and_unified_structure():
+        rows = _daily("2023-06-01", "2024-06-30")
+        s = _series(rows)
+        ind = compute_nav_indicators(s, field_name="acc_nav")
+        r = ind["returns"]["ret_1m"]
+        assert r["status"] == "ok", r
+>       assert r["value"] == r["return_value"]
+                             ^^^^^^^^^^^^^^^^^
+E       KeyError: 'return_value'
+
+tests\test_3b9_17_return_reliability.py:93: KeyError
+___ test_calendar_month_windows_with_weekend_targets_use_nearest_prior_nav ____
+
+    def test_calendar_month_windows_with_weekend_targets_use_nearest_prior_nav():
+        rows = _weekdays("2020-12-01", "2024-04-30")
+        s = _series(rows)
+        values = {d: a for d, _, a in rows}
+        ind = compute_nav_indicators(s, field_name="acc_nav")
+        end = date(2024, 4, 30)
+        dates = [date.fromisoformat(d) for d, _, _ in rows]
+        for key, months in (("ret_1m", 1), ("ret_3m", 3), ("ret_6m", 6),
+                            ("ret_12m", 12), ("ret_36m", 36)):
+            r = ind["returns"][key]
+            target = _subtract_months(end, months)
+            actual = max(d for d in dates if d <= target)
+>           assert r["status"] == "ok", (key, r)
+E           AssertionError: ('ret_1m', {'value': None, 'status': 'insufficient_data', 'reason': '窗口起点 2024-03-31 无可用 acc_nav（不向前后找替代值）', 'label': '近 1 月'})
+E           assert 'insufficient_data' == 'ok'
+E             
+E             - ok
+E             + insufficient_data
+
+tests\test_3b9_17_return_reliability.py:120: AssertionError
+_______ test_holiday_target_uses_previous_valid_nav_not_exact_endpoint ________
+
+    def test_holiday_target_uses_previous_valid_nav_not_exact_endpoint():
+        holidays = {f"2024-02-{d:02d}" for d in range(9, 17)}  # 春节休市区间
+        rows = _weekdays("2023-11-01", "2024-03-15", skip=holidays)
+        s = _series(rows)
+        r = compute_nav_indicators(s, field_name="acc_nav")["returns"]["ret_1m"]
+>       assert r["status"] == "ok", r
+E       AssertionError: {'value': None, 'status': 'insufficient_data', 'reason': '窗口起点 2024-02-14 无可用 acc_nav（不向前后找替代值）', 'label': '近 1 月'}
+E       assert 'insufficient_data' == 'ok'
+E         
+E         - ok
+E         + insufficient_data
+
+tests\test_3b9_17_return_reliability.py:144: AssertionError
+___________ test_gap_inside_window_blocks_and_reports_missing_days ____________
+
+    def test_gap_inside_window_blocks_and_reports_missing_days():
+        remove = {f"2024-05-{d:02d}" for d in range(10, 30)}
+        rows = [x for x in _daily("2024-01-01", "2024-06-05")
+                if x[0] not in remove]
+        s = _series(rows)
+        r = compute_nav_indicators(s, field_name="acc_nav")["returns"]["ret_1m"]
+        assert r["status"] == "insufficient_data"
+>       assert r["return_value"] is None
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'return_value'
+
+tests\test_3b9_17_return_reliability.py:161: KeyError
+______________ test_interior_missing_value_blocks_window_return _______________
+
+    def test_interior_missing_value_blocks_window_return():
+        rows = _daily("2024-01-01", "2024-03-31")
+        rows[70] = (rows[70][0], rows[70][1], None)  # 2024-03-11，位于 1m 窗口内
+        s = _series(rows)
+        ind = compute_nav_indicators(s, field_name="acc_nav")
+        r = ind["returns"]["ret_1m"]
+>       assert r["status"] == "insufficient_data"
+E       AssertionError: assert 'ok' == 'insufficient_data'
+E         
+E         - insufficient_data
+E         + ok
+
+tests\test_3b9_17_return_reliability.py:174: AssertionError
+_ test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[0.0] _
+
+bad = 0.0
+
+    @pytest.mark.parametrize("bad", [0.0, -1.0, float("inf"), float("nan")])
+    def test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown(bad):
+        rows = _daily("2024-01-01", "2024-06-30")
+        rows[70] = (rows[70][0], rows[70][1], bad)  # 2024-03-11，区间内
+        s = _series(rows)
+>       assert s.quality.acc_usable_as_total_return is False
+E       AssertionError: assert True is False
+E        +  where True = QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]).acc_usable_as_total_return
+E        +    where QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]) = NavSeries(code='T00017', share_class_id=1, fund_id=1, share_class_name='T00017', nav_kind='net_value', points=[NavPoin... has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[])).quality
+
+tests\test_3b9_17_return_reliability.py:186: AssertionError
+_ test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[-1.0] _
+
+bad = -1.0
+
+    @pytest.mark.parametrize("bad", [0.0, -1.0, float("inf"), float("nan")])
+    def test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown(bad):
+        rows = _daily("2024-01-01", "2024-06-30")
+        rows[70] = (rows[70][0], rows[70][1], bad)  # 2024-03-11，区间内
+        s = _series(rows)
+>       assert s.quality.acc_usable_as_total_return is False
+E       AssertionError: assert True is False
+E        +  where True = QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]).acc_usable_as_total_return
+E        +    where QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]) = NavSeries(code='T00017', share_class_id=1, fund_id=1, share_class_name='T00017', nav_kind='net_value', points=[NavPoin... has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[])).quality
+
+tests\test_3b9_17_return_reliability.py:186: AssertionError
+_ test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[inf] _
+
+bad = inf
+
+    @pytest.mark.parametrize("bad", [0.0, -1.0, float("inf"), float("nan")])
+    def test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown(bad):
+        rows = _daily("2024-01-01", "2024-06-30")
+        rows[70] = (rows[70][0], rows[70][1], bad)  # 2024-03-11，区间内
+        s = _series(rows)
+>       assert s.quality.acc_usable_as_total_return is False
+E       AssertionError: assert True is False
+E        +  where True = QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]).acc_usable_as_total_return
+E        +    where QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]) = NavSeries(code='T00017', share_class_id=1, fund_id=1, share_class_name='T00017', nav_kind='net_value', points=[NavPoin... has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[])).quality
+
+tests\test_3b9_17_return_reliability.py:186: AssertionError
+_ test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[nan] _
+
+bad = nan
+
+    @pytest.mark.parametrize("bad", [0.0, -1.0, float("inf"), float("nan")])
+    def test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown(bad):
+        rows = _daily("2024-01-01", "2024-06-30")
+        rows[70] = (rows[70][0], rows[70][1], bad)  # 2024-03-11，区间内
+        s = _series(rows)
+>       assert s.quality.acc_usable_as_total_return is False
+E       AssertionError: assert True is False
+E        +  where True = QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]).acc_usable_as_total_return
+E        +    where QualityReport(code='T00017', nav_kind='net_value', rows=182, date_min='2024-01-01', date_max='2024-06-30', duplicate_d..., has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[]) = NavSeries(code='T00017', share_class_id=1, fund_id=1, share_class_name='T00017', nav_kind='net_value', points=[NavPoin... has_dividend_effect=True, acc_usable_as_total_return=True, continuity_verification='cannot_verify', quality_flags=[])).quality
+
+tests\test_3b9_17_return_reliability.py:186: AssertionError
+___________ test_acc_nav_proxy_rules_labels_and_unit_nav_separation ___________
+
+    def test_acc_nav_proxy_rules_labels_and_unit_nav_separation():
+        rows = _daily("2023-01-01", "2024-06-30", acc_offset=0.05)
+        s = _series(rows)
+        assert s.quality.has_dividend_effect is True
+        assert s.quality.acc_usable_as_total_return is True
+        ind = compute_nav_indicators(s, field_name="acc_nav")
+>       assert ind["is_official_total_return"] is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'is_official_total_return'
+
+tests\test_3b9_17_return_reliability.py:208: KeyError
+_____ test_incomplete_or_conflicting_acc_series_restricts_all_acc_returns _____
+
+    def test_incomplete_or_conflicting_acc_series_restricts_all_acc_returns():
+        rows = _daily("2023-01-01", "2024-06-30", acc_offset=0.05)
+        # 在一月窗口之外制造一个 acc_nav 缺失：全局代理资格不成立，任何窗口都不得冒充可用
+        rows[0] = (rows[0][0], rows[0][1], None)
+        s = _series(rows)
+        assert s.quality.acc_usable_as_total_return is False
+        ind = compute_nav_indicators(s, field_name="acc_nav")
+        for key in ("ret_1m", "ret_3m", "ret_6m", "ret_12m", "ret_36m",
+                    "ret_since_inception"):
+            r = ind["returns"][key]
+>           assert r["status"] != "ok", (key, r)
+E           AssertionError: ('ret_1m', {'value': 0.019157, 'status': 'ok', 'reason': None, 'value_pct': 1.915709, ...})
+E           assert 'ok' != 'ok'
+
+tests\test_3b9_17_return_reliability.py:241: AssertionError
+_______________ test_annualized_boundary_and_unified_structure ________________
+
+    def test_annualized_boundary_and_unified_structure():
+        rows = _daily("2023-01-01", "2024-01-01", base=1.0, step=0.0005)
+        s = _series(rows)
+        a = compute_nav_indicators(s, field_name="acc_nav")["annualized_return"]
+        assert a["status"] == "ok", a
+        assert a["span_days"] == 365
+>       assert a["actual_start_date"] == "2023-01-01"
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'actual_start_date'
+
+tests\test_3b9_17_return_reliability.py:265: KeyError
+______ test_peer_window_aligns_weekend_targets_and_records_actual_dates _______
+
+    def test_peer_window_aligns_weekend_targets_and_records_actual_dates():
+        rows = _weekdays("2023-12-01", "2024-05-31")
+        s = _series(rows)
+        values = {d: a for d, _, a in rows}
+        # 起点周六，终点周日
+        r = window_return(s, "2024-03-30", "2024-04-28")
+>       assert r["status"] == "ok", r
+E       AssertionError: {'value': None, 'status': 'insufficient_data', 'reason': '起点净值缺失', 'start_date': '2024-03-30', ...}
+E       assert 'insufficient_data' == 'ok'
+E         
+E         - ok
+E         + insufficient_data
+
+tests\test_3b9_17_return_reliability.py:293: AssertionError
+______________ test_peer_window_interior_null_or_gap_is_blocked _______________
+
+    def test_peer_window_interior_null_or_gap_is_blocked():
+        rows = _daily("2024-01-01", "2024-06-30")
+        rows[100] = (rows[100][0], rows[100][1], None)  # 2024-04-10 inside window
+        s = _series(rows)
+        r = window_return(s, "2024-02-01", "2024-06-15")
+>       assert r["status"] == "insufficient_data"
+E       AssertionError: assert 'ok' == 'insufficient_data'
+E         
+E         - insufficient_data
+E         + ok
+
+tests\test_3b9_17_return_reliability.py:319: AssertionError
+______________ test_peer_rolling_windows_align_weekend_end_dates ______________
+
+    def test_peer_rolling_windows_align_weekend_end_dates():
+        rows = _weekdays("2024-01-01", "2024-07-31")
+        s = _series(rows)
+        r = rolling_windows(s, window_days=30, step_days=1)
+        assert r["status"] == "ok", r
+        assert r["valid_count"] >= 5
+>       shifted = [w for w in r["windows"]
+                   if w["requested_end_date"] != w["actual_end_date"]]
+
+tests\test_3b9_17_return_reliability.py:340: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_iterator object at 0x000002398ADBA350>
+
+    shifted = [w for w in r["windows"]
+>              if w["requested_end_date"] != w["actual_end_date"]]
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'requested_end_date'
+
+tests\test_3b9_17_return_reliability.py:341: KeyError
+_____ test_share_classes_returns_are_isolated_and_history_rows_unchanged ______
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-904/test_share_classes_returns_are0')
+
+    def test_share_classes_returns_are_isolated_and_history_rows_unchanged(tmp_path):
+        db, before = _temp_fund_db_with_two_shares(tmp_path)
+        a = load_nav_series(db, code="099A01")
+        c = load_nav_series(db, code="099C01")
+        assert a is not None and c is not None
+        assert a.share_class_id == 1 and c.share_class_id == 2
+        ra = compute_nav_indicators(a, field_name="acc_nav")["returns"]["ret_1m"]
+        rc = compute_nav_indicators(c, field_name="acc_nav")["returns"]["ret_1m"]
+        assert ra["status"] == "ok" and rc["status"] == "ok"
+>       assert ra["actual_end_date"] == rc["actual_end_date"] == "2024-04-30"
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'actual_end_date'
+
+tests\test_3b9_17_return_reliability.py:395: KeyError
+_____________ test_benchmark_daily_return_blocked_across_long_gap _____________
+
+    def test_benchmark_daily_return_blocked_across_long_gap():
+        comp = _stock({"2026-01-01": 100.0, "2026-01-20": 110.0})
+        assert _valid_evidence(comp)
+        r = compute_daily_benchmark(trade_date="2026-01-20", versions=[_version()],
+                                    components=[comp], as_of="2026-01-20")
+>       assert r.status in (STATUS_BLOCKED, "partial")
+E       AssertionError: assert 'computable' in ('blocked', 'partial')
+E        +  where 'computable' = DailyBenchmarkResult(trade_date='2026-01-20', status='computable', benchmark_daily_return=0.10000000000000009, version...': 1, 'missing_count': 0}, component_returns={'s1': 0.10000000000000009}, weight_total=1.0, lookback_date='2026-01-01').status
+
+tests\test_3b9_17_return_reliability.py:438: AssertionError
+______ test_benchmark_range_summary_blocks_gap_and_calendar_missing_day _______
+
+    def test_benchmark_range_summary_blocks_gap_and_calendar_missing_day():
+        gap_points = {"2026-01-01": 100.0, "2026-01-02": 110.0,
+                      "2026-02-20": 121.0}
+        out = compute_range(
+            start_date="2026-01-01", end_date="2026-02-20",
+            versions=[_version()], components=[_stock(gap_points)],
+            as_of="2026-02-20",
+            calendar=["2026-01-01", "2026-01-02", "2026-02-20"])
+        assert out.get("return_value") is None
+        assert out.get("status") != "ok"
+>       assert out.get("missing_days", 0) >= 1
+E       AssertionError: assert 0 >= 1
+E        +  where 0 = <built-in method get of dict object at 0x000002398AE01E80>('missing_days', 0)
+E        +    where <built-in method get of dict object at 0x000002398AE01E80> = {'start_date': '2026-01-01', 'end_date': '2026-02-20', 'day_count': 3, 'status_counts': {'blocked': 1, 'computable': 2}, ...}.get
+
+tests\test_3b9_17_return_reliability.py:455: AssertionError
+___ test_benchmark_range_compounds_only_days_after_start_and_reports_dates ____
+
+    def test_benchmark_range_compounds_only_days_after_start_and_reports_dates():
+        points = {"2026-01-01": 100.0, "2026-01-02": 110.0, "2026-01-05": 121.0}
+        out = compute_range(
+            start_date="2026-01-01", end_date="2026-01-05",
+            versions=[_version()], components=[_stock(points)],
+            as_of="2026-01-05",
+            calendar=["2026-01-01", "2026-01-02", "2026-01-05"])
+>       assert out.get("status") == "ok", out
+E       AssertionError: {'start_date': '2026-01-01', 'end_date': '2026-01-05', 'day_count': 3, 'status_counts': {'blocked': 1, 'computable': 2}, ...}
+E       assert None == 'ok'
+E        +  where None = <built-in method get of dict object at 0x000002398ABAEF80>('status')
+E        +    where <built-in method get of dict object at 0x000002398ABAEF80> = {'start_date': '2026-01-01', 'end_date': '2026-01-05', 'day_count': 3, 'status_counts': {'blocked': 1, 'computable': 2}, ...}.get
+
+tests\test_3b9_17_return_reliability.py:478: AssertionError
+______________ test_composite_component_long_gap_is_unavailable _______________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-904/test_composite_component_long_0')
+
+    def test_composite_component_long_gap_is_unavailable(tmp_path):
+>       conn = _index_db(tmp_path)
+               ^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b9_17_return_reliability.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_3b9_17_return_reliability.py:493: in _index_db
+    init_index_layer(conn)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = <contextlib._GeneratorContextManager object at 0x000002398AD55610>
+
+    def init_index_layer(conn: sqlite3.Connection) -> None:
+        """建表（幂等）。只新增独立表，不改任何既有表。"""
+>       conn.executescript(MIGRATION_FILE.read_text(encoding="utf-8"))
+        ^^^^^^^^^^^^^^^^^^
+E       AttributeError: '_GeneratorContextManager' object has no attribute 'executescript'
+
+app\fund\index_layer.py:128: AttributeError
+__________________ test_composite_with_gap_not_reproducible ___________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-904/test_composite_with_gap_not_re0')
+
+    def test_composite_with_gap_not_reproducible(tmp_path):
+>       conn = _index_db(tmp_path)
+               ^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b9_17_return_reliability.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_3b9_17_return_reliability.py:493: in _index_db
+    init_index_layer(conn)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = <contextlib._GeneratorContextManager object at 0x000002398B1BF190>
+
+    def init_index_layer(conn: sqlite3.Connection) -> None:
+        """建表（幂等）。只新增独立表，不改任何既有表。"""
+>       conn.executescript(MIGRATION_FILE.read_text(encoding="utf-8"))
+        ^^^^^^^^^^^^^^^^^^
+E       AttributeError: '_GeneratorContextManager' object has no attribute 'executescript'
+
+app\fund\index_layer.py:128: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_17_return_reliability.py::test_normal_window_return_uses_real_dates_and_unified_structure
+FAILED tests/test_3b9_17_return_reliability.py::test_calendar_month_windows_with_weekend_targets_use_nearest_prior_nav
+FAILED tests/test_3b9_17_return_reliability.py::test_holiday_target_uses_previous_valid_nav_not_exact_endpoint
+FAILED tests/test_3b9_17_return_reliability.py::test_gap_inside_window_blocks_and_reports_missing_days
+FAILED tests/test_3b9_17_return_reliability.py::test_interior_missing_value_blocks_window_return
+FAILED tests/test_3b9_17_return_reliability.py::test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[0.0]
+FAILED tests/test_3b9_17_return_reliability.py::test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[-1.0]
+FAILED tests/test_3b9_17_return_reliability.py::test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[inf]
+FAILED tests/test_3b9_17_return_reliability.py::test_nonpositive_or_nonfinite_acc_blocks_returns_and_degrades_drawdown[nan]
+FAILED tests/test_3b9_17_return_reliability.py::test_acc_nav_proxy_rules_labels_and_unit_nav_separation
+FAILED tests/test_3b9_17_return_reliability.py::test_incomplete_or_conflicting_acc_series_restricts_all_acc_returns
+FAILED tests/test_3b9_17_return_reliability.py::test_annualized_boundary_and_unified_structure
+FAILED tests/test_3b9_17_return_reliability.py::test_peer_window_aligns_weekend_targets_and_records_actual_dates
+FAILED tests/test_3b9_17_return_reliability.py::test_peer_window_interior_null_or_gap_is_blocked
+FAILED tests/test_3b9_17_return_reliability.py::test_peer_rolling_windows_align_weekend_end_dates
+FAILED tests/test_3b9_17_return_reliability.py::test_share_classes_returns_are_isolated_and_history_rows_unchanged
+FAILED tests/test_3b9_17_return_reliability.py::test_benchmark_daily_return_blocked_across_long_gap
+FAILED tests/test_3b9_17_return_reliability.py::test_benchmark_range_summary_blocks_gap_and_calendar_missing_day
+FAILED tests/test_3b9_17_return_reliability.py::test_benchmark_range_compounds_only_days_after_start_and_reports_dates
+FAILED tests/test_3b9_17_return_reliability.py::test_composite_component_long_gap_is_unavailable
+FAILED tests/test_3b9_17_return_reliability.py::test_composite_with_gap_not_reproducible
+21 failed in 16.10s

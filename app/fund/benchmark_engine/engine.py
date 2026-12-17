@@ -15,10 +15,11 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
-from datetime import date
+from dataclasses import dataclass, field, replace
+from datetime import date, timedelta
 from typing import Sequence
 
+from app.fund.return_contract import MAX_GAP_DAYS_FOR_RETURN
 from app.fund.benchmark_engine.basis import (
     BASIS_CASH_RATE, BASIS_UNKNOWN, COMPONENT_BOND_INDEX, COMPONENT_CASH,
     COMPONENT_FIXED, COMPONENT_STOCK_INDEX, BasisAssessment,
@@ -173,6 +174,14 @@ def _component_daily_return(cs: ComponentSeries, day: str,
     if not _finite_positive(prev):
         result.missing_components.append(
             "%s 前一有效点 %s 不可用" % (cs.component_id, prev_day))
+        return None
+    gap_days = (date.fromisoformat(day) - date.fromisoformat(prev_day)).days
+    if gap_days > MAX_GAP_DAYS_FOR_RETURN:
+        result.missing_components.append(
+            "%s 在 %s 与前一有效点 %s 间隔 %d 天 > %d 天缺口，"
+            "不跨缺口计算单日收益"
+            % (cs.component_id, day, prev_day, gap_days,
+               MAX_GAP_DAYS_FOR_RETURN))
         return None
 
     result.lookback_date = prev_day
@@ -422,6 +431,113 @@ def compute_daily_benchmark(*, trade_date: str,
     return res
 
 
+def _benchmark_range_summary(*, start_date: str, end_date: str,
+                             versions: Sequence[BenchmarkVersion],
+                             components: Sequence[ComponentSeries],
+                             as_of: str | None, components_by_version: dict | None,
+                             results: list[dict]) -> dict:
+    """从逐日基准结果汇总区间收益；任何一天不可算则区间不可算。
+
+    区间收益使用区间首日的真实收盘点位作为基期，仅复利**首日之后**的
+    每日权重收益；首日的单日收益是相对其前一交易日，不属于区间收益。
+    """
+    method = "daily_compounded_weighted_component_returns"
+
+    def fail(reason: str, *, missing_days: int = 0, sample_count: int = 0,
+             actual_start: str | None = None, actual_end: str | None = None) -> dict:
+        return {
+            "status": "insufficient_data", "reason": reason,
+            "return_value": None, "annualized_return": None, "value": None,
+            "start_date": actual_start, "end_date": actual_end,
+            "actual_start_date": actual_start, "actual_end_date": actual_end,
+            "requested_start_date": start_date, "requested_end_date": end_date,
+            "sample_count": sample_count, "missing_days": missing_days,
+            "calculation_method": method,
+        }
+
+    if not results:
+        return fail("区间无可用基准交易日/结果")
+    if results[0]["trade_date"] != start_date or results[-1]["trade_date"] != end_date:
+        return fail("区间起止日期不在基准可用结果中；不跳过、不外推")
+    sel = select_version_for_date(versions, start_date)
+    if sel["status"] != "selected":
+        return fail("基准起始日无确定版本：" + str(sel.get("reason")))
+    version_id = sel["version"].version_id
+    if components_by_version:
+        comps = components_by_version.get(version_id)
+        if not comps:
+            return fail("基准起始版本没有绑定成分数据")
+    else:
+        comps = list(components)
+
+    # 验证起始日版本/权重/口径/证据均可计算：用等价的“前一日同收盘”探测，
+    # 该点只用于探测，不进入任何输出收益。
+    probe_comps = []
+    prev_day = (date.fromisoformat(start_date) - timedelta(days=1)).isoformat()
+    for cs in comps:
+        if cs.component_kind in (COMPONENT_STOCK_INDEX, COMPONENT_BOND_INDEX):
+            v = (cs.points or {}).get(start_date)
+            if not _finite_positive(v):
+                return fail(f"基准起始日 {start_date} 成分 {cs.component_id} 无有效点位")
+            probe_points = dict(cs.points)
+            probe_points[prev_day] = v
+            probe_comps.append(replace(cs, points=probe_points))
+        else:
+            probe_comps.append(cs)
+    probe = compute_daily_benchmark(
+        trade_date=start_date, versions=versions, components=probe_comps,
+        as_of=as_of)
+    if probe.status != STATUS_COMPUTABLE:
+        probes = (list(probe.blocked_reasons) + list(probe.missing_components)
+                  or [probe.status])
+        return fail("基准起始日不可计算（版本/权重/口径/证据未通过）："
+                    + "；".join(str(x) for x in probes[:3]))
+
+    later = results[1:]
+    if not later:
+        return fail("区间仅一个日期，无有效收益期",
+                    actual_start=start_date, actual_end=start_date)
+    missing = []
+    valid_returns = []
+    for row in later:
+        if (row.get("status") != STATUS_COMPUTABLE
+                or row.get("benchmark_daily_return") is None):
+            missing.append({
+                "trade_date": row["trade_date"], "status": row.get("status"),
+                "reasons": (list(row.get("blocked_reasons") or [])
+                            + list(row.get("missing_components") or [])),
+            })
+        else:
+            valid_returns.append(float(row["benchmark_daily_return"]))
+    if missing:
+        return fail(
+            f"区间内有 {len(missing)} 个交易日基准收益不可计算"
+            "（缺口/缺失/状态不全），不跨越缺口累计基准收益",
+            missing_days=len(missing), sample_count=len(valid_returns),
+            actual_start=start_date)
+    product = 1.0
+    for r in valid_returns:
+        product *= (1.0 + r)
+        if not math.isfinite(product) or product <= 0:
+            return fail("累计基准收益得到非有限/非正值", missing_days=0,
+                        sample_count=len(valid_returns), actual_start=start_date)
+    span_days = (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days
+    ann = None
+    if span_days >= 365 and product > 0:
+        ann = round(product ** (365.25 / span_days) - 1.0, 8)
+    total = round(product - 1.0, 8)
+    return {
+        "status": "ok", "reason": None, "return_value": total,
+        "annualized_return": ann, "value": total,
+        "start_date": start_date, "end_date": end_date,
+        "actual_start_date": start_date, "actual_end_date": end_date,
+        "requested_start_date": start_date, "requested_end_date": end_date,
+        "sample_count": len(valid_returns), "missing_days": 0,
+        "calculation_method": method,
+        "annualization_status": "ok" if ann is not None else "insufficient_data",
+    }
+
+
 def compute_range(*, start_date: str, end_date: str,
                   versions: Sequence[BenchmarkVersion],
                   components: Sequence[ComponentSeries],
@@ -449,6 +565,9 @@ def compute_range(*, start_date: str, end_date: str,
     # 多版本区间**禁止**使用全局成分：否则同一份成分会在版本间复用，
     # 等于把新版权重套到旧版日期上。这里直接整段阻断。
     if len(versions) > 1 and not by_ver:
+        reason = (
+            "区间内有 %d 个基准版本，必须提供 components_by_version；"
+            "禁止用同一份全局成分跨版本复用" % len(versions))
         return {
             "start_date": start_date,
             "end_date": end_date,
@@ -456,9 +575,19 @@ def compute_range(*, start_date: str, end_date: str,
             "status_counts": {},
             "version_usage": {},
             "component_binding": "global_forbidden",
-            "blocked_reason": (
-                "区间内有 %d 个基准版本，必须提供 components_by_version；"
-                "禁止用同一份全局成分跨版本复用" % len(versions)),
+            "blocked_reason": reason,
+            "status": "insufficient_data",
+            "reason": reason,
+            "return_value": None,
+            "annualized_return": None,
+            "value": None,
+            "actual_start_date": None,
+            "actual_end_date": None,
+            "requested_start_date": start_date,
+            "requested_end_date": end_date,
+            "sample_count": 0,
+            "missing_days": 0,
+            "calculation_method": "daily_compounded_weighted_component_returns",
             "results": [],
         }
 
@@ -541,6 +670,10 @@ def compute_range(*, start_date: str, end_date: str,
         if v:
             ver_used[v] = ver_used.get(v, 0) + 1
 
+    summary = _benchmark_range_summary(
+        start_date=start_date, end_date=end_date, versions=versions,
+        components=components, as_of=as_of,
+        components_by_version=by_ver or None, results=results)
     return {
         "start_date": start_date,
         "end_date": end_date,
@@ -549,4 +682,5 @@ def compute_range(*, start_date: str, end_date: str,
         "version_usage": ver_used,
         "component_binding": ("per_version" if by_ver else "global"),
         "results": results,
+        **summary,
     }

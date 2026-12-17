@@ -446,7 +446,8 @@ def report_to_markdown(doc: dict) -> str:
     L.append(f"- 来源：{d.get('source')}")
     L.append(f"- 覆盖：{d.get('date_min')} ~ {d.get('date_max')}（{d.get('rows')} 条）")
     L.append(f"- 净值类型：`{d.get('nav_kind')}`")
-    L.append(f"- 主要收益口径：**`{d.get('return_field')}`**（累计净值）")
+    L.append(f"- 主要收益口径：**`{d.get('return_field')}`**"
+             "（累计净值收益代理，非官方复权总回报；仅描述性使用）")
     L.append(f"- `unit_nav` 位置：{d['unit_nav_reference'].get('note')}")
     L.append("")
 
