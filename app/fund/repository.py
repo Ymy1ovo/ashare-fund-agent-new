@@ -223,13 +223,14 @@ class FundRepository:
     # ------------------------------------------------------------ aum
     def add_aum(self, rec: AumRecord, *, fund_id: int | None = None,
                 share_class_id: int | None = None) -> int:
+        report_date = rec.report_date or None
         with get_conn(self.db_path) as conn:
             row = conn.execute(
                 """SELECT aum_id FROM fund_aum_history
                    WHERE COALESCE(fund_id,-1)=COALESCE(?,-1)
                      AND COALESCE(share_class_id,-1)=COALESCE(?,-1)
-                     AND report_date=? AND source=?""",
-                (fund_id, share_class_id, rec.report_date, rec.source)).fetchone()
+                     AND report_date IS ? AND source=?""",
+                (fund_id, share_class_id, report_date, rec.source)).fetchone()
             if row:
                 return int(row["aum_id"])
             cur = conn.execute(
@@ -237,13 +238,25 @@ class FundRepository:
                    (fund_id, share_class_id, report_date, aum_total, shares_total,
                     aum_unit, source, ingested_at)
                    VALUES (?,?,?,?,?,?,?,?)""",
-                (fund_id, share_class_id, rec.report_date, rec.aum_total,
+                (fund_id, share_class_id, report_date, rec.aum_total,
                  rec.shares_total, rec.aum_unit, rec.source, rec.ingested_at))
             return int(cur.lastrowid)
 
     def list_aum(self, fund_id: int) -> list[dict]:
+        """按报告期升序返回；report_date IS NULL（未知报告期）排在最后，不当作已知日期。"""
         with get_conn(self.db_path) as conn:
             rows = conn.execute(
-                "SELECT * FROM fund_aum_history WHERE fund_id=? ORDER BY report_date",
+                "SELECT * FROM fund_aum_history WHERE fund_id=? "
+                "ORDER BY report_date IS NULL, report_date, aum_id",
                 (fund_id,)).fetchall()
             return [dict(r) for r in rows]
+
+    def latest_aum(self, fund_id: int) -> dict | None:
+        """最新一条**报告期已知**的规模记录；仅有未知报告期记录时返回 None。"""
+        with get_conn(self.db_path) as conn:
+            row = conn.execute(
+                "SELECT * FROM fund_aum_history "
+                "WHERE fund_id=? AND report_date IS NOT NULL "
+                "ORDER BY report_date DESC, aum_id DESC LIMIT 1",
+                (fund_id,)).fetchone()
+            return dict(row) if row else None

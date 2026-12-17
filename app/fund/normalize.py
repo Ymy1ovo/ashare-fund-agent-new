@@ -5,6 +5,13 @@
 from __future__ import annotations
 
 import re
+from datetime import date, datetime, timedelta, timezone
+
+try:  # 首选具名时区；缺 tzdata 时回退到等价固定偏移（中国无夏令时）
+    from zoneinfo import ZoneInfo
+    SHANGHAI_TZ = ZoneInfo("Asia/Shanghai")
+except Exception:  # noqa: BLE001
+    SHANGHAI_TZ = timezone(timedelta(hours=8), name="Asia/Shanghai")
 
 # 份额类别识别：名称末尾或括号内的 A/C/E/I/R/D 等
 _SHARE_SUFFIX = re.compile(r"[（(]?([A-Z])[）)]?$")
@@ -80,6 +87,8 @@ def to_iso_date(value) -> str | None:
 
     pandas 的 NaT 也是 datetime 子类，但它的 strftime 会直接抛错，
     所以必须先判 pd.isna，再走 strftime。
+    带时区的 datetime/ISO 字符串先换算到 Asia/Shanghai 再取日期；
+    naive 值与纯日期字符串不猜时区，保持原日期。
     """
     if value is None:
         return None
@@ -89,12 +98,21 @@ def to_iso_date(value) -> str | None:
             return None
     except (TypeError, ValueError):
         pass
-    if hasattr(value, "strftime"):
-        try:
-            return value.strftime("%Y-%m-%d")
-        except (ValueError, AttributeError):
-            return None
+    if isinstance(value, datetime):
+        if value.tzinfo is not None:
+            return value.astimezone(SHANGHAI_TZ).date().isoformat()
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
     s = str(value).strip()
     if not s or s.lower() in ("nat", "none", "nan", "--"):
         return None
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        dt = None
+    if dt is not None:
+        if dt.tzinfo is not None:
+            return dt.astimezone(SHANGHAI_TZ).date().isoformat()
+        return dt.date().isoformat()
     return s[:10]

@@ -146,7 +146,7 @@ class DataQualityRecord:
 
 @dataclass
 class AumRecord:
-    report_date: str
+    report_date: str | None
     source: str
     ingested_at: str
     aum_total: float | None = None

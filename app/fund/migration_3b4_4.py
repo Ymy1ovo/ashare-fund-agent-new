@@ -83,6 +83,8 @@ def ensure_3b4_4_schema(db_path: str | Path | None = None) -> dict[str, list[str
             added[table] = new_here
         for sql in INDEXES:
             conn.execute(sql)
+        from app.fund.migration_3b9_14 import ensure_aum_report_date_nullable
+        ensure_aum_report_date_nullable(conn)
     return added
 
 

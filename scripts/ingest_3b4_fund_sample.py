@@ -85,8 +85,6 @@ def main() -> dict:
     print("拉取申购状态表...", flush=True)
     purchase_map, _ = _retry(lambda: ing._fetch_purchase())
     purchase_map = purchase_map or {}
-    today = time.strftime("%Y-%m-%d")
-
     for cat, codes in GROUPS:
         print(f"  组 {cat} {codes}...", flush=True)
         members, basics = [], {}
@@ -145,7 +143,7 @@ def main() -> dict:
                                    stats=stats)
                 ing.ingest_aum(code, fund_id,
                                aum_total=parse_scale(basic.get("scale")),
-                               report_date=today, stats=stats)
+                               report_date=None, stats=stats)
 
             detail.append(item)
             time.sleep(0.2)

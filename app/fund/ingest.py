@@ -458,8 +458,10 @@ class FundIngestor:
         if aum_total is None:
             return 0
         ts = now_iso()
+        # 报告期缺失/空字符串 → NULL（未知），绝不用抓取当天顶替。
+        report_date = (str(report_date).strip() or None) if report_date is not None else None
         self.funds.add_aum(
-            AumRecord(report_date=report_date or ts[:10], source=SOURCE_BASIC_XQ,
+            AumRecord(report_date=report_date, source=SOURCE_BASIC_XQ,
                       ingested_at=ts, aum_total=aum_total, aum_unit="CNY"),
             fund_id=fund_id)
         stats.aum_written += 1

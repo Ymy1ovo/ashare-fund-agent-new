@@ -146,7 +146,8 @@ CREATE TABLE IF NOT EXISTS fund_aum_history (
     fund_id INTEGER REFERENCES fund_master(fund_id) ON DELETE CASCADE,
     share_class_id INTEGER
         REFERENCES fund_share_classes(share_class_id) ON DELETE CASCADE,
-    report_date TEXT NOT NULL,
+    -- 报告期未知时为 NULL（不得用抓取当天顶替）
+    report_date TEXT,
     aum_total REAL,
     shares_total REAL,
     aum_unit TEXT,
@@ -158,7 +159,8 @@ CREATE TABLE IF NOT EXISTS fund_aum_history (
 CREATE INDEX IF NOT EXISTS idx_fund_aum_report ON fund_aum_history(report_date);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_fund_aum_natural
     ON fund_aum_history(
-        COALESCE(fund_id, -1), COALESCE(share_class_id, -1), report_date, source);
+        COALESCE(fund_id, -1), COALESCE(share_class_id, -1),
+        COALESCE(report_date, '__UNKNOWN__'), source);
 
 -- ---------------------------------------------------------------- 7. 费率规则
 -- 赎回费阶梯必须存 holding_days 区间；费率未知时 rate 允许 NULL。

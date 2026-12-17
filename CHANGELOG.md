@@ -18961,3 +18961,17 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 正式库 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、daily_return 非空 0、acc_nav 缺失 83、245,656 行——前后一致；前瞻 registry SHA `9fa0098e…` 与 52 个响应文件集合哈希不变；三门禁保持 false。
 - 未新增 schema/迁移；若未来需要接受历史修订并保留旧值/原因，需另立 schema 批次；时间语义问题留待 0B-2。
 - 交付：`reports/phase3B9_13_0B1_incremental_refresh.md`、`reports/evidence/phase3B9_13_0B1/`。
+
+## 2026-12-17 — 阶段3B-9.14 第一批0B-2：时间语义与数据日期可靠性
+
+**只修基金数据层时间语义；未对正式库执行迁移、未改写历史时间、未改前瞻资产/调度任务/门禁。**
+
+- `repo_base.now_iso()` 改为 UTC-aware ISO 8601（`+00:00`）；新增 `parse_timestamp_utc()` / `timestamp_sort_key()` 兼容历史 naive（仅比较时按 Asia/Shanghai 解释，不认定为 UTC、不改写原值）与新 UTC-aware；`ingest.py`、`ingest_3b4_2.py`、`ingest_user_funds`、`tr_layer.now_iso()` 同步获得 UTC 时间。
+- `normalize.to_iso_date()`：aware datetime/Timestamp/ISO 字符串先换算 Asia/Shanghai 再取日期（`2026-11-11T16:00:00Z` → `2026-11-12`）；naive/纯日期保持原日期。
+- AUM：`ingest.py::ingest_aum` 去掉 `report_date or ts[:10]` 兜底；`scripts/ingest_3b4_fund_sample.py` 不再传 `today`；`ingest_3b4_4.ingest_aum` 缺失日期写 NULL、`report_date IS ?` 幂等、detail 增 `report_date_status`，三处硬编码 `2026-11-20T13:45:00` 改 `now_iso()`；`AumRecord.report_date` 允许 None。
+- `repository.add_aum` 支持 NULL 报告期幂等；`list_aum` 未知排最后；新增 `latest_aum()` 只取已知报告期最大日期，仅有未知时返回 None。
+- 新增幂等迁移 `app/fund/migration_3b9_14.py::ensure_aum_report_date_nullable`（显式事务重建表使 `report_date` 可空、唯一索引 `COALESCE(report_date,'__UNKNOWN__')`、保留全部列/行；`ensure_3b4_4_schema` 末尾调用）；`migrations/phase3b4_fund_data_layer.sql` 新建库直接可空。**正式库未执行迁移。**
+- 新增 `tests/test_3b9_14_temporal_semantics.py` 13 项（全部临时库）：UTC 新写入、UTC 转换、上海净值日期不偏移、历史 naive 兼容、混合格式排序、AUM NULL 不兜底当天、明确报告期保留、未知不当最新、first_observed_at 不被覆盖、published_at 保持 NULL、迁移幂等/保留数据/失败回滚/新库 no-op、3b4_4 AUM UTC。
+- 测试：RED `ImportError parse_timestamp_utc`（1 error）；专项 `13 passed in 34.91s`；相关历史 `664 passed in 376.40s`；tr_layer 相关 `64 passed in 105.96s`；完整 pytest 无排除项 **`4622 passed, 1 warning in 1575.26s (0:26:15)`**，0 failed、0 skipped、exit 0。
+- 正式库 SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、daily_return 非空 0、acc_nav 缺失 83——前后一致；前瞻 registry SHA `9fa0098e…` 与 52 个响应文件集合哈希不变；三门禁保持 false。
+- 交付：`reports/phase3B9_14_0B2_temporal_semantics.md`、`reports/evidence/phase3B9_14_0B2/`。

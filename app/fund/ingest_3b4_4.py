@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.database.db import get_connection
+from app.fund.repo_base import now_iso
 
 EVIDENCE_DIR = (Path(__file__).resolve().parents[2]
                 / "reports" / "evidence" / "phase3b4_4")
@@ -148,7 +149,7 @@ def ingest_fee_effective(db_path=None) -> dict:
 
     stat = IngestStat()
     stat.planned = sum(len(v) for v in FEE_EFFECTIVE.values())
-    now = "2026-11-20T13:45:00"
+    now = now_iso()
 
     with get_connection(db_path) as conn:
         for code, by_type in FEE_EFFECTIVE.items():
@@ -249,7 +250,7 @@ MANAGER_RECORDS = [
 def ingest_manager(db_path=None) -> dict:
     stat = IngestStat()
     stat.planned = len(MANAGER_RECORDS)
-    now = "2026-11-20T13:45:00"
+    now = now_iso()
 
     with get_connection(db_path) as conn:
         for (code, name, start, end, change, ann_id, ann_date, quote) in MANAGER_RECORDS:
@@ -308,7 +309,7 @@ def ingest_aum(db_path=None) -> dict:
     data = load_aum_json()
     stat = IngestStat()
     stat.planned = sum(len(v) for v in data.values())
-    now = "2026-11-20T13:45:00"
+    now = now_iso()
 
     with get_connection(db_path) as conn:
         for code, periods in data.items():
@@ -321,7 +322,7 @@ def ingest_aum(db_path=None) -> dict:
                 continue
             sid = int(row["share_class_id"])
             for p in periods:
-                report_date = p["report_date"]
+                report_date = p.get("report_date") or None
                 aum = p.get("aum")
                 shares = p.get("shares")
                 if aum is None:
@@ -331,13 +332,14 @@ def ingest_aum(db_path=None) -> dict:
                     continue
                 exist = conn.execute(
                     """SELECT aum_id FROM fund_aum_history
-                       WHERE share_class_id=? AND report_date=? AND source=?""",
+                       WHERE share_class_id=? AND report_date IS ? AND source=?""",
                     (sid, report_date, SOURCE_DISCLOSURE)).fetchone()
                 if exist:
                     stat.skipped_existing += 1
                     continue
                 detail = json.dumps({
                     "date_semantics": DATE_SEMANTICS,
+                    "report_date_status": "known" if report_date else "unknown",
                     "period_end_verified": False,
                     "publication_date_verified": False,
                     "point_in_time_usable": False,

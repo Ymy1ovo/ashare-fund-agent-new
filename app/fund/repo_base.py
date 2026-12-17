@@ -3,14 +3,44 @@ from __future__ import annotations
 
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from app.database.db import get_connection
 
+try:  # 首选具名时区；缺 tzdata 时回退到等价固定偏移（中国无夏令时）
+    from zoneinfo import ZoneInfo
+    SHANGHAI_TZ = ZoneInfo("Asia/Shanghai")
+except Exception:  # noqa: BLE001
+    SHANGHAI_TZ = timezone(timedelta(hours=8), name="Asia/Shanghai")
+
 
 def now_iso() -> str:
-    return datetime.now().isoformat(timespec="seconds")
+    """新写入时间统一为带明确 UTC 时区的 ISO 8601（不再产生本地 naive 时间）。"""
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def parse_timestamp_utc(value: str) -> datetime:
+    """兼容解析历史 naive 时间与新 UTC-aware 时间，返回 aware UTC datetime。
+
+    历史 naive 值由旧代码 ``datetime.now()`` 在本机（Asia/Shanghai）生成；
+    这里仅在读取/排序/比较时附加上海时区解释，不把 naive 认定为 UTC，
+    也不改写库中已存的原字符串。
+    """
+    if value is None:
+        raise ValueError("timestamp 为空")
+    text = str(value).strip()
+    if not text:
+        raise ValueError("timestamp 为空")
+    dt = datetime.fromisoformat(text)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=SHANGHAI_TZ)
+    return dt.astimezone(timezone.utc)
+
+
+def timestamp_sort_key(value: str) -> datetime:
+    """混合格式时间排序键（历史 naive 与新 UTC-aware 可直接比较）。"""
+    return parse_timestamp_utc(value)
 
 
 def get_conn(db_path: Path | None = None):

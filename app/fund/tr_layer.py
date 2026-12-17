@@ -55,7 +55,9 @@ CONTINUITY_STATES = (
 
 
 def now_iso() -> str:
-    return datetime.now().isoformat(timespec="seconds")
+    """tr_* 表的 ingested_at/created_at 等统一使用带时区的 UTC 时间。"""
+    from app.fund.repo_base import now_iso as _utc_now_iso
+    return _utc_now_iso()
 
 
 def get_tr_connection(db_path: Path | None = None):
