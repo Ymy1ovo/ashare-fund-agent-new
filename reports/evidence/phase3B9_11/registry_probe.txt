@@ -1,0 +1,12 @@
+total 23452
+classes {'HISTORICAL_BASELINE': 23435, 'FORWARD': 17}
+forward_by_fund {'050002': 3, '000001': 3, '000005': 3, '000198': 5, '000051': 3}
+forward_dates {'2026-12-12': 1, '2026-12-13': 1, '2026-12-14': 5, '2026-12-15': 5, '2026-12-16': 5}
+published_at_nonnull 0
+max_nav_date 2026-12-16
+field_keys_forward ['date_interpretation', 'evidence_level', 'first_observed_at_utc', 'forward_observation_eligible', 'fund_code', 'history', 'nav_date', 'nav_type', 'observation_class', 'parser_version', 'source_name']
+bin_files 26 by_day {'2026-12-11': 6, '2026-12-12': 5, '2026-12-14': 5, '2026-12-15': 5, '2026-12-16': 5}
+meta_sha_fields {'response_sha256': 26}
+bin_sha_mismatch 0
+sample_meta_keys ['archived_at_utc', 'evidence_level', 'evidence_schema_version', 'fund_code', 'http_status', 'observation_id', 'parse_detail', 'parse_status', 'prototype_version', 'request_finished_at_utc', 'request_method', 'request_started_at_utc', 'request_status', 'request_url', 'response_content_type', 'response_sha256', 'source_kind', 'source_name']
+sample_1216_meta {"observation_id": "000001_2026-12-16T150122Z0000_65e9da6a8e34", "fund_code": "000001", "source_name": "eastmoney_pingzhongdata", "source_kind": "third_party", "evidence_level": "L4_third_party_structured", "request_url": "https://fund.eastmoney.com/pingzhongdata/000001.js", "request_method": "GET", "request_started_at_utc": "2026-12-16T15:01:22+00:00", "request_finished_at_utc": "2026-12-16T15:01:22+00:00", "request_status": "ok", "http_status": 200, "response_content_type": "application/javascript", "response_sha256": "65e9da6a8e346541be430a2148eda4eb30209250ff558c0d77da5fa080781e11", "prototype_version": "0.1.0-3B-9.9", "parse_status": "SUCCESS_WITH_NAV", "parse_detail": "6067 net_value points", "evidence_schema_version": 1, "archived_at_utc": "2026-12-16T15:01:22+00:00"}

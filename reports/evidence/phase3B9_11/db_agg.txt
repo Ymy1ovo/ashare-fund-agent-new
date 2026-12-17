@@ -1,0 +1,17 @@
+backtest_by_scope Counter({('ma_trend', None, None, 'validation_internal'): 466, ('buy_and_hold', None, None, 'validation_internal'): 27, ('ma_trend', 'legacy_corporate_action_accounting', 'ca-evidence-v1', 'standalone'): 8, ('buy_and_hold', 'legacy_corporate_action_accounting', 'ca-evidence-v1', 'standalone'): 3, ('buy_and_hold', 'ca-v2-receivable', '9142ce65f4ade9203f45f6d71968f6ed8b6c0521cf00d6905be753db65853d98', 'standalone'): 2, ('buy_and_hold', 'ca-v2-receivable', 'unknown', 'standalone'): 1})
+ma_trend_total 474 without_ma_window_in_config 474 with_ma_window 0
+last_summary_keys ['accounting_basis', 'cost_semantics', 'formal_valuation', 'notes']
+last_summary_accounting_basis "formal_receivable"
+last_summary_reconciliation null
+last_summary_formal_valuation true
+last_summary_reconciliation_ok null
+validation_by_status [('ma_trend', None, None, None, 'failed', 1), ('ma_trend', None, None, '有条件通过', 'failed', 1), ('ma_trend', 'ca-v2-receivable', None, '不通过', 'success', 3), ('ma_trend', 'ca-v2-receivable', None, '有条件通过', 'success', 18), ('ma_trend', 'ca-v2-receivable', 'current_corporate_action_accounting', '有条件通过', 'success', 2), ('ma_trend', 'legacy_corporate_action_accounting', 'legacy_corporate_action_accounting', None, 'failed', 2), ('ma_trend', 'legacy_corporate_action_accounting', 'legacy_corporate_action_accounting', '不通过', 'success', 33), ('ma_trend', 'legacy_corporate_action_accounting', 'legacy_corporate_action_accounting', '有条件通过', 'success', 4)]
+fund_manager (21, 9)
+fund_aum (683, 8, '2005-12-31', '2026-11-19')
+fee_rules [('custody', 12), ('management', 12), ('purchase', 20), ('redemption', 34), ('sales_service', 12)]
+fund_types [(None, 41), ('债券型-可转债', 2), ('债券型-普通债券', 10), ('债券型-长债', 1), ('债券型-长期纯债', 4), ('指数型-股票', 5), ('混合型-偏股', 12), ('混合型-宏观策略', 1), ('混合型-灵活配置', 2), ('股票型', 1), ('股票型-增强指数', 8), ('股票型-普通', 1), ('股票型-标准指数', 25), ('货币型', 6), ('货币型-普通货币', 1)]
+index_basis [('unknown', 10)]
+composite [(0, 0, 15)]
+daily_return_nonnull 0
+acc_nav_by_kind [('money_yield', 31190, 31190), ('net_value', 214466, 83)]
+date_range_nav ('2001-12-18', '2026-11-23')

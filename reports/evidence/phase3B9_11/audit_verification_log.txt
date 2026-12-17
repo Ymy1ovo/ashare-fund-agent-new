@@ -1,0 +1,106 @@
+阶段 3B-9.11 系统端到端能力审计——只读验证日志
+审计日期: 2026-12-17 (Asia/Shanghai)
+基线 HEAD: 65bd1d5fd8d9963b6d80aa42bbdda82fa5d60817
+执行环境: Windows; D:\ymy\jj-agent; Python 3.11.2 (.venv/Scripts/python.exe)
+
+=== 1. 只读数据库指纹（审计前） ===
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+size: 401461248 bytes
+mtime_ns: 1796087364436571000
+integrity_check: ok
+foreign_key_check violations: 0
+journal_mode: delete
+fund_nav_daily rows: 245656 (net_value 214466, money_yield 31190)
+fund_nav_daily.daily_return nonnull: 0
+fund_nav_daily acc_nav missing (net_value): 83
+fund_nav_daily unit_nav missing: 0
+fund_nav_daily nav_date range: 2001-12-18 .. 2026-11-23
+duplicate PK (share_class_id,nav_date,nav_kind): 0
+fund_master: 120; fund_share_classes: 149; distinct share classes with NAV: 86
+fund_data_quality: 34 (ok 5, missing 26, warning 3)
+fund_manager_history: 21 rows / 9 funds
+fund_aum_history: 683 rows / 8 funds
+fund_fee_rules: 90 (custody 12, management 12, purchase 20, redemption 34, sales_service 12)
+index_master: 10; return_basis unknown: 10
+index_daily: 50603; quality_status != valid: 11
+index_publication_calendar: 0
+benchmark_composite: 15; is_complete=0 & is_reproducible=0: 15
+backtest_runs: 507; backtest_trades: 26100
+  by scope: validation_internal 493 (ma_trend 466, buy_and_hold 27)
+             standalone 14 (ma_trend 8, buy_and_hold 6)
+  ma_trend total 474; config_json missing strategy_params.ma_window 474; with window 0
+  last stored summary: formal_valuation=true, accounting_basis=formal_receivable, no reconciliation key
+validation_runs: 64 (success 60, failed 4)
+etf_indicator_daily: 350292 rows; 3 calculation versions x 116764
+table count: 55
+
+=== 2. 只读前瞻观察证据 ===
+registry.json total keys: 23452
+observation_class: HISTORICAL_BASELINE 23435, FORWARD 17
+forward_by_fund: 050002:3, 000051:3, 000001:3, 000005:3, 000198:5
+forward_dates: 2026-12-12:1, 2026-12-13:1, 2026-12-14:5, 2026-12-15:5, 2026-12-16:5
+max nav_date: 2026-12-16
+published_at nonnull: 0 (field absent from forward keys)
+archived .bin files: 26
+by day: 2026-12-11:6, 2026-12-12:5, 2026-12-14:5, 2026-12-15:5, 2026-12-16:5
+response_sha256 meta fields: 26; sha256 mismatches vs actual bytes: 0
+source_kind in meta: third_party (L4_third_party_structured)
+
+=== 3. 业务门禁（只读源码复核） ===
+app/fund/benchmark_engine/service.py:157-164
+ready_for_backtest = False
+ready_for_formal_ranking = False
+benchmark_fully_reproducible = False
+app/fund/benchmark_engine/integration.py:61-66: same values
+Production app code references to overall_gate/gate_state: 0 (only tests/scripts)
+
+=== 4. 测试执行（真实退出码与输出摘要） ===
+Command A:
+  .venv/Scripts/python.exe -m pytest tests/test_3b9_9_forward_observation.py -q -p no:cacheprovider
+  Result: 39 passed in 2.39s; exit 0
+Command B:
+  .venv/Scripts/python.exe -m pytest "tests/test_3b6_2_3_4_6_0_g004.py::test_15_search_log_attempts_traceable" "tests/test_3b6_2_3_4_6_0_g004.py::test_15c_count_semantics_consistent" -q -p no:cacheprovider
+  Result: 2 passed in 1.23s; exit 0
+Command C (safe full suite; two non-isolated tests deselected):
+  .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider
+    --deselect tests/test_3b6_2_3_0_3_h30184_repair.py::test_transaction_rollback_on_wrong_scope
+    --deselect tests/test_3b6_2_3_2_1_1_calendar_fix.py::test_szse_month_vs_day_cross_check
+  Result: 4591 passed, 2 deselected, 1 warning in 1344.81s (0:22:24); exit 0
+  Warning: fastapi testclient StarletteDeprecationWarning (httpx/testclient); not a product failure.
+
+Not executed (reasons):
+- test_transaction_rollback_on_wrong_scope: opens data/fund_agent.db via writable sqlite3.connect and executes UPDATE ... WHERE trade_date='NOT_EXIST' inside rollback transaction. Not isolated; not executed per audit boundary.
+- test_szse_month_vs_day_cross_check: real urllib.request.urlopen to szse.cn; default audit is offline; not executed.
+
+History note:
+- Prior phases reported full suite 4584 passed / 2 failed on the above two named tests under different conditions.
+- This round: both passed isolated; both passed inside the safe full suite (0 failed). The earlier 2 failures did not reproduce; root cause not established; no tests were modified/skipped/weakened to achieve this result.
+
+=== 5. 审计后数据库复核 ===
+SHA256: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b
+size: 401461248 bytes; mtime_ns: 1796087364436571000
+integrity_check: ok; foreign_key violations: 0
+daily_return nonnull: 0; acc_nav missing: 83; fund_data_quality non_ok: 29
+common fields compared before vs after: 45; changed: 0
+=> No business database change detected.
+
+=== 6. 工作区与调度配置 ===
+Baseline git status: only pre-existing untracked reports/evidence/phase3B6_2_3_4_6_0/logs/_raw/
+After tests: tracked files unchanged; new audit evidence directory reports/evidence/phase3B9_11/ only.
+DSH schedule_list (read-only):
+- 1 active recurring weekday 23:00 prompt task (Asia/Shanghai) targeting a DSH session
+- 3 historical one-shot prompt tasks ended
+- No schedule modified, triggered, or created by this audit.
+
+=== 7. 审计结果计数（来自主报告状态表解析） ===
+total audit units: 65
+DONE 2; PARTIAL 50; UNVERIFIED 2; MISSING 9; BLOCKED 2
+by layer:
+  A: PARTIAL 8
+  B: PARTIAL 8
+  C: PARTIAL 7; MISSING 2
+  D: PARTIAL 8; DONE 1; UNVERIFIED 1
+  E: MISSING 5; PARTIAL 3; DONE 1
+  F: MISSING 2; PARTIAL 7
+  G: PARTIAL 9; UNVERIFIED 1
+  X: BLOCKED 2

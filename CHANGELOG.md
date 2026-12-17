@@ -18920,3 +18920,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 统一口径：原有 23,435 条历史基线记录全部保留，未删除、未重键；`first_observed_at_utc`、净值字段、分类字段及 `history` 以外其他字段均未改变。19,331 条原有记录追加了重复观察 `history`，属于正常观察历史追加行为。
 - 明确边界：`registry.json` 不是完全字节不变；`history` 数组允许追加；不允许覆盖原首次观察时间；不允许修改历史净值和分类字段。
 - 涉及文件：`phase3B9_10_1_forward_multi_day_audit.md`、`phase3B9_10_1_verification_log.txt`、`phase3B9_10_1_roadmap.md`、`CHANGELOG.md`。未重新采集；registry、26 个归档响应、正式数据库、业务与测试代码均未改动；三门禁保持 false。
+
+## 2026-12-17 — 阶段3B-9.11：系统端到端能力盘点与第一轮全面审计
+
+**只读审计；仅新增审计报告与证据日志、更新 CHANGELOG。未改 `app/`、`tests/`、前瞻注册表或响应文件、正式数据库与三项门禁。**
+
+- 审计基线 `65bd1d5fd8d9963b6d80aa42bbdda82fa5d60817`；65 个审计项：DONE 2、PARTIAL 50、UNVERIFIED 2、MISSING 9、BLOCKED 2。
+- 核心判断：系统目前是 ETF 量化原型 + 场外基金研究/前瞻观察原型的集合，尚未形成可辅助真实资金投资的场外基金决策闭环；建议进入受控 P0 修复阶段，不开启任何业务门禁、不宣称真实可交易回测。
+- 主要证据：回测/验证仅场内 ETF；`published_at` 0、历史基线 23,435 条无 PIT、`daily_return` 非空 0；真实样本 11/11 净值型 `ret_36m` 因自然日周年非交易日不可算；实用研报选错代表份额、丢基准且 Markdown 漏年化/风险字段；基准跨缺口当单日、TR 跨缺口累计；474/474 条历史 `ma_trend` 配置缺 `ma_window`；测试存在直写正式库与真实联网用例。
+- 测试：3B-9.9 专项 39 passed；此前两项历史失败孤立 2 passed；排除 2 个非隔离用例后的全量 **4591 passed, 2 deselected, 1 warning in 1344.81s**；本轮全量未复现历史 2 failed，未修改测试迎合结果。
+- 数据库：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、`integrity_check=ok`、`daily_return` 非空 0、`acc_nav` 缺失 83；45 个前后共同字段 0 变化；mtime 未变；三门禁全 false。
+- 前瞻只读复核：注册表 23,452 键（历史基线 23,435、前瞻 17）；26 个归档 bin 与 meta SHA 26/26 一致；`published_at` 0；未采集、未修改样本/任务/归档。
+- 交付：`reports/phase3B9_11_system_audit.md`、`reports/phase3B9_11_gap_analysis.md`、`reports/phase3B9_11_development_roadmap.md`、`reports/evidence/phase3B9_11/` 证据日志。
