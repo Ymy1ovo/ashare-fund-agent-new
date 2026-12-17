@@ -1,0 +1,84 @@
+elapsed 112.12
+universe {"share_count": 86, "fund_count": 79, "by_product_class": {"active_equity": 15, "bond_mixed": 2, "bond_pure": 14, "etf_linked": 23, "money_market": 7, "ordinary_index": 16, "lof": 9}, "terminated_included": false, "onshore_etf_included": false}
+screening {"total": 79, "pass": 17, "fail": 59, "insufficient_data": 3}
+scoring {"total": 79, "scored": 17, "provisional": 55, "insufficient_data": 7}
+by_type {"混合型基金": {"total": 15, "scored": 0, "provisional": 15, "insufficient_data": 0}, "债券型基金": {"total": 17, "scored": 0, "provisional": 16, "insufficient_data": 1}, "指数型基金": {"total": 38, "scored": 10, "provisional": 22, "insufficient_data": 6}, "货币基金": {"total": 7, "scored": 7, "provisional": 0, "insufficient_data": 0}, "股票型基金": {"total": 2, "scored": 0, "provisional": 2, "insufficient_data": 0}}
+000001 | 华夏成长混合 | 混合型基金 | provisional | 25.205 | 60 | 0.6 | unavail | risk_control,peer_relative
+000003 | 中海可转换债券 | 债券型基金 | provisional | 29.3065 | 85 | 0.85 | unavail | peer_relative
+000005 | 嘉实增强信用债券 | 债券型基金 | insufficient_data | None | 15 | 0.15 | unavail | return,risk_control,stability,peer_relative
+000006 | 西部利得量化成长混合 | 混合型基金 | provisional | 32.3235 | 85 | 0.85 | unavail | peer_relative
+000008 | 嘉实中证500ETF联接 | 指数型基金 | provisional | 29.784 | 85 | 0.85 | unavail | peer_relative
+000009 | 易方达天天理财货币 | 货币基金 | scored | 50.0525 | 100 | 1.0 | unavail | 
+000011 | 华夏大盘精选混合 | 混合型基金 | provisional | 34.8919 | 85 | 0.85 | unavail | peer_relative
+000014 | 华夏聚利债券 | 债券型基金 | provisional | 41.1549 | 85 | 0.85 | unavail | peer_relative
+000015 | 华夏纯债债券 | 债券型基金 | provisional | 49.6402 | 85 | 0.85 | unavail | peer_relative
+000017 | 财通可持续混合 | 混合型基金 | provisional | 42.817 | 85 | 0.85 | unavail | peer_relative
+000020 | 景顺长城品质投资 | 混合型基金 | provisional | 41.6477 | 85 | 0.85 | unavail | peer_relative
+000021 | 华夏优势增长混合 | 混合型基金 | provisional | 28.4365 | 85 | 0.85 | unavail | peer_relative
+000024 | 大摩双利增强债券 | 债券型基金 | provisional | 44.0619 | 85 | 0.85 | unavail | peer_relative
+000028 | 华富安鑫债券 | 债券型基金 | provisional | 32.0137 | 85 | 0.85 | unavail | peer_relative
+000029 | 富国宏观策略灵活配置混合 | 混合型基金 | provisional | 26.778 | 85 | 0.85 | unavail | peer_relative
+000030 | 长城核心优选混合 | 混合型基金 | provisional | 29.4331 | 85 | 0.85 | unavail | peer_relative
+000032 | 易方达信用债 | 债券型基金 | provisional | 47.4855 | 85 | 0.85 | unavail | peer_relative
+000037 | 广发景宁纯债 | 债券型基金 | provisional | 39.2736 | 60 | 0.6 | unavail | risk_control,peer_relative
+000045 | 工银产业债券 | 债券型基金 | provisional | 38.5719 | 85 | 0.85 | unavail | peer_relative
+000047 | 华夏双债债券 | 债券型基金 | provisional | 49.7605 | 85 | 0.85 | unavail | peer_relative
+000051 | 华夏沪深300ETF联接 | 指数型基金 | scored | 38.8434 | 100 | 1.0 | unavail | 
+000053 | 鹏华永诚一年定开债券 | 债券型基金 | provisional | 39.3817 | 85 | 0.85 | unavail | peer_relative
+000054 | 鹏华双债增利债券 | 债券型基金 | provisional | 47.3124 | 85 | 0.85 | unavail | peer_relative
+000067 | 民生加银可转债 | 债券型基金 | provisional | 24.7253 | 85 | 0.85 | unavail | peer_relative
+000107 | 富国稳健增强债券 | 债券型基金 | provisional | 41.258 | 85 | 0.85 | unavail | peer_relative
+000176 | 嘉实沪深300指数研究增强 | 指数型基金 | provisional | 31.6682 | 85 | 0.85 | unavail | peer_relative
+000198 | 天弘余额宝货币 | 货币基金 | scored | 49.0231 | 100 | 1.0 | unavail | 
+000203 | 国富日日收益货币 | 货币基金 | scored | 48.9822 | 100 | 1.0 | unavail | 
+000210 | 光大现金宝货币 | 货币基金 | scored | 48.815 | 100 | 1.0 | unavail | 
+000300 | 德邦德利货币 | 货币基金 | scored | 51.5432 | 100 | 1.0 | unavail | 
+000311 | 景顺长城沪深300指数增强 | 指数型基金 | provisional | 32.3453 | 85 | 0.85 | unavail | peer_relative
+000312 | 华安沪深300增强 | 指数型基金 | provisional | 32.3756 | 85 | 0.85 | unavail | peer_relative
+000324 | 华润元大现金收益货币 | 货币基金 | scored | 45.4192 | 100 | 1.0 | unavail | 
+000478 | 建信中证500指数增强 | 指数型基金 | scored | 37.5911 | 100 | 1.0 | unavail | 
+000509 | 广发钱袋子货币 | 货币基金 | scored | 49.9263 | 100 | 1.0 | unavail | 
+000613 | 国寿安保沪深300ETF联接 | 指数型基金 | scored | 32.7716 | 100 | 1.0 | unavail | 
+000673 | 融通四季添利债(LOF) | 债券型基金 | provisional | 43.9202 | 85 | 0.85 | unavail | peer_relative
+000961 | 天弘沪深300ETF联接 | 指数型基金 | scored | 43.1932 | 100 | 1.0 | unavail | 
+000962 | 天弘中证500指数 | 指数型基金 | scored | 29.0795 | 100 | 1.0 | unavail | 
+001050 | 汇添富中证500指数增强 | 指数型基金 | scored | 45.3308 | 100 | 1.0 | unavail | 
+001051 | 华夏上证50ETF联接 | 指数型基金 | provisional | 32.605 | 85 | 0.85 | unavail | peer_relative
+001052 | 华夏中证500ETF联接 | 指数型基金 | provisional | 28.427 | 85 | 0.85 | unavail | peer_relative
+001214 | 华泰柏瑞中证500ETF联接 | 指数型基金 | provisional | 30.9364 | 85 | 0.85 | unavail | peer_relative
+001237 | 博时上证50ETF联接 | 指数型基金 | provisional | 34.0003 | 85 | 0.85 | unavail | peer_relative
+001351 | 诺安中证500增强 | 指数型基金 | scored | 32.6245 | 100 | 1.0 | unavail | 
+001548 | 天弘上证50ETF联接 | 指数型基金 | provisional | 34.1902 | 85 | 0.85 | unavail | peer_relative
+001556 | 天弘中证500指数增强 | 指数型基金 | scored | 42.9576 | 100 | 1.0 | unavail | 
+001592 | 天弘创业板ETF联接 | 指数型基金 | provisional | 27.4463 | 85 | 0.85 | unavail | peer_relative
+001879 | 长城创业板指数增强 | 指数型基金 | provisional | 27.4395 | 85 | 0.85 | unavail | peer_relative
+001883 | 中欧新动力混合 | 混合型基金 | provisional | 28.0349 | 85 | 0.85 | unavail | peer_relative
+001886 | 中欧成长 | 混合型基金 | provisional | 39.383 | 85 | 0.85 | unavail | peer_relative
+001888 | 中欧盛世成长 | 混合型基金 | provisional | 26.8517 | 85 | 0.85 | unavail | peer_relative
+001889 | 中欧增强回报债券 | 债券型基金 | provisional | 44.7498 | 85 | 0.85 | unavail | peer_relative
+001938 | 中欧时代先锋 | 股票型基金 | provisional | 36.7539 | 85 | 0.85 | unavail | peer_relative
+002592 | 中欧纯债 | 债券型基金 | provisional | 50.173 | 85 | 0.85 | unavail | peer_relative
+002656 | 南方创业板ETF联接 | 指数型基金 | provisional | 28.7458 | 85 | 0.85 | unavail | peer_relative
+002987 | 广发沪深300ETF联接 | 指数型基金 | scored | 36.351 | 100 | 1.0 | unavail | 
+003765 | 广发创业板ETF联接 | 指数型基金 | provisional | 28.3525 | 85 | 0.85 | unavail | peer_relative
+004746 | 易方达50指数 | 指数型基金 | provisional | 32.5879 | 85 | 0.85 | unavail | peer_relative
+005880 | 建信上证50ETF发起联接 | 指数型基金 | provisional | 33.936 | 85 | 0.85 | unavail | peer_relative
+007300 | 国联安中证半导体ETF联接 | 指数型基金 | provisional | 38.713 | 85 | 0.85 | unavail | peer_relative
+011608 | 易方达上证科创50ETF联接 | 指数型基金 | provisional | 29.279 | 85 | 0.85 | unavail | peer_relative
+011610 | 华泰柏瑞科创板50ETF联接 | 指数型基金 | provisional | 29.4743 | 85 | 0.85 | unavail | peer_relative
+011612 | 华夏科创50ETF联接 | 指数型基金 | provisional | 29.3583 | 85 | 0.85 | unavail | peer_relative
+012344 | 嘉实领先优势混合 | 混合型基金 | provisional | 24.192 | 85 | 0.85 | unavail | peer_relative
+012346 | 易方达港股通成长混合 | 混合型基金 | provisional | 23.678 | 85 | 0.85 | unavail | peer_relative
+013810 | 广发科创50ETF发起式联接 | 指数型基金 | provisional | 28.6862 | 85 | 0.85 | unavail | peer_relative
+019510 | 华宝中证A500ETF联接 | 指数型基金 | insufficient_data | None | 60 | 0.6 | unavail | return,peer_relative
+020073 | 财通中证A500指数 | 指数型基金 | insufficient_data | None | 35 | 0.35 | unavail | return,risk_control,peer_relative
+022421 | 大成中证A500指数发起式 | 指数型基金 | insufficient_data | None | 60 | 0.6 | unavail | return,peer_relative
+022424 | 广发中证A500ETF联接 | 指数型基金 | insufficient_data | None | 60 | 0.6 | unavail | return,peer_relative
+022426 | 泰康中证A500ETF联接 | 指数型基金 | insufficient_data | None | 60 | 0.6 | unavail | return,peer_relative
+022432 | 中欧中证A500指数发起 | 指数型基金 | insufficient_data | None | 60 | 0.6 | unavail | return,peer_relative
+050002 | 博时裕富沪深300指数 | 指数型基金 | provisional | 25.5035 | 60 | 0.6 | unavail | risk_control,peer_relative
+110020 | 易方达沪深300ETF联接 | 指数型基金 | scored | 46.5983 | 100 | 1.0 | unavail | 
+110022 | 易方达消费行业股票 | 股票型基金 | provisional | 29.2003 | 85 | 0.85 | unavail | peer_relative
+161005 | 富国天惠成长混合(LOF) | 混合型基金 | provisional | 29.3961 | 85 | 0.85 | unavail | peer_relative
+161725 | 招商中证白酒指数(LOF) | 指数型基金 | provisional | 29.5261 | 85 | 0.85 | unavail | peer_relative
+519066 | 汇添富蓝筹稳健混合 | 混合型基金 | provisional | 27.4633 | 85 | 0.85 | unavail | peer_relative

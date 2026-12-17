@@ -19020,3 +19020,19 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 测试：RED `21 failed in 16.10s`；专项 `22 passed in 14.32s`；专项+受影响历史联合 `793 passed in 274.23s`；完整 pytest 无排除项 **`4730 passed, 1 warning in 1315.52s (0:21:55)`**，0 failed、0 skipped、exit 0。
 - 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248 字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656 行、daily_return 非空 0、acc_nav 缺失 83；前瞻 registry SHA 与 52 文件集合哈希不变；三门禁 false。
 - 交付：`reports/phase3B9_17_return_reliability.md`、`reports/evidence/phase3B9_17/`。
+
+## 2026-12-17 — 阶段3B-9.18 场外基金筛选与可解释评分体系（第一版）
+
+**只建立研究评分/可配置筛选；不生成买卖指令、不连接支付宝、不执行交易、不开发资金分配，不开放任何正式门禁；不修改正式库、历史净值、前瞻 registry/原始响应、DSH 23:00 定时任务或样本数量。**
+
+- 新增 `app/fund/research/scoring.py`：复用既有 `analyze_universe`/收益/风险/同类/基准输出，新增可配置筛选与可解释评分；不重复实现/修改既有收益和风险指标。
+- 净值型评分（总权重 100）：中长期收益 25（6/12/36 月，分类型绝对量表；任一核心窗口缺失→维度不可用）、风险控制 25（最大回撤+年化波动率；回撤 degraded/分段→风险维度不可用并披露，不当作完整最大回撤）、稳定性 20（90日滚动正收益比例，有效窗口≥5才可用）、同类相对 15（同 `peer_key`/同类型/成员≥5/可验证/共同区间收益+实际起止日期完全一致；同类分位不是 Alpha）、数据质量与可验证性 15（完整性/历史跨度/缺口；PIT/连续性未验证始终披露，`formal_research_qualified=False`）。
+- 数据可用性机制：`score` 原始加权分、`max_available_score` 可用权重合计、`coverage_ratio`、`scoring_status`、`unavailable_dimensions`、`limitations`、`dimension_scores`（维度不可用 score=None 不赋 0）；不把可用维度归一化为 100。全部维度可用→`scored`；核心收益可用且覆盖≥60%但缺维度→`provisional`（部分原始分）；核心收益缺失或覆盖<60%→`insufficient_data`（score=None）。`ranking_generated=False`、`investment_advice=False`、`is_forecast=False`。
+- 类型隔离：股票型/混合型/债券型/指数型/QDII/货币基金/其他无法明确分类；无法确认类型→`unclassified`、`insufficient_data`，不自动归组/评分；筛选按 type/product/investment_subtype 过滤，未知→`insufficient_data`。货币基金独立 3 维度（收益表现 40 / 收益稳定性 25 / 数据质量 35），使用每万份收益累计近似折算与7日年化区间，不用/不比净值型收益、回撤、波动率，不参与净值型同类相对。
+- 筛选：`screen_fund`/`screen_funds` 支持类型、子类型、成立/历史长度/净值行数、质量、1/3/6/12/36 月收益、成立以来年化、最大回撤、波动率、稳定性、同类/基准可用性、规模/可信度/PIT、申赎状态/支付宝已知性；逐条件 actual/expected/source/reason；总体区分 `pass`/`fail`/`insufficient_data`，任一 fail→fail，否则任一 insufficient→insufficient，否则 pass；缺失不误判表现差。
+- 只读数据接口：`load_aum_info`（优先份额级最新、亿元归一化、evidence/C级平台观测日期、detail PIT 标志）、`load_subscription_info`（最新快照、支付宝 unknown 保持 unknown）、`build_scoring_records`、`build_peer_contexts`、`run_screening_and_scoring`；CLI `python -m app.fund.research.scoring --db ... --screen-config ... --out ...`。
+- 新增 `tests/test_3b9_18_scoring.py` 15 项专项：正常评分/权重、缺失不计0/partial不归一化、insufficient 无正式分、类型隔离/未知不可评、货币独立 rubric、同类实际区间不一致阻断、基准不伪造超额/Alpha、回撤降级披露、质量不合格限制、可重复/可追溯、筛选三态/阈值/同类/基准、规模可信度/申赎 unknown、临时库只读与历史不变、端到端样本计数不变。
+- 测试：RED collection `ImportError` 1 error exit 2（1.44s）；专项 **15 passed in 15.78s**；完整 pytest 无排除项 **`4745 passed, 1 warning in 1548.20s (0:25:48)`**，0 failed、0 skipped、exit 0；唯一 warning 为既有 StarletteDeprecationWarning。
+- 正式样本（正式库临时副本只读运行，约112s）：默认场外研究池 **86 份额/79 只基金**（股票型2、混合型15、债券型17、指数型38、货币7）；示例筛选配置 pass=17、fail=59、insufficient_data=3；评分 scored=17、provisional=55、insufficient_data=7；`peer_relative` 不可用62次、`return` 7次、`risk_control` 5次、`stability` 1次；货币7只全部独立 scored。典型：110020 scored 46.5983/100（分数完整但示例筛选因回撤阈值 fail）；000015 provisional 49.6402/85（成员 acc 资格失败致同类不可用）；000005 insufficient_data score=None/max15（acc 代理受限）；000001 provisional 25.205/60（回撤 degraded/分段 + 同类组3只）；000300 货币 scored 51.5432/100（独立口径）。完整明细见 `reports/evidence/phase3B9_18/sample_scoring_results.json`。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA与52文件集合哈希不变；三门禁 false。
+- 交付：`reports/phase3B9_18_fund_screening_scoring.md`、`reports/evidence/phase3B9_18/`。

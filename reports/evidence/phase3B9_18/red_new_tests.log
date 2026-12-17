@@ -1,0 +1,17 @@
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_3b9_18_scoring.py ________________
+ImportError while importing test module 'D:\ymy\jj-agent\tests\test_3b9_18_scoring.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+D:\software\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_3b9_18_scoring.py:24: in <module>
+    from app.fund.research import scoring as SC  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: cannot import name 'scoring' from 'app.fund.research' (D:\ymy\jj-agent\app\fund\research\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_3b9_18_scoring.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.44s

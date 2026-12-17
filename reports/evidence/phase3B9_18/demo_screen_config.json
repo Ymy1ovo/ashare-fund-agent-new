@@ -1,0 +1,11 @@
+{
+  "type_groups": ["股票型基金", "混合型基金", "债券型基金", "指数型基金"],
+  "min_history_days": 1095,
+  "require_quality_ok": true,
+  "return_min": {"ret_36m": 0.0},
+  "max_drawdown_max": 0.35,
+  "volatility_max": 0.40,
+  "stability_min": 0.50,
+  "require_benchmark_available": false,
+  "require_peer_available": false
+}
