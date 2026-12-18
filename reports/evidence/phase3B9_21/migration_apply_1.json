@@ -1,0 +1,15 @@
+{
+  "db": "logs\\b921_rehearsal\\rehearsal_copy.db",
+  "backup": "logs\\b921_rehearsal\\backups\\rehearsal_copy.db.portfolio_backup_20261218_112517_181173",
+  "backup_verified": true,
+  "backup_integrity_check": "ok",
+  "changed": true,
+  "already_initialized": false,
+  "tables": {
+    "portfolio": 0,
+    "portfolio_holding": 0,
+    "portfolio_snapshot": 0,
+    "portfolio_snapshot_holding": 0
+  },
+  "migration_file": "phase3b9_19_portfolio.sql"
+}

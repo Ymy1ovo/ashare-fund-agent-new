@@ -1,0 +1,9 @@
+total tables 59 new ['portfolio', 'portfolio_holding', 'portfolio_snapshot', 'portfolio_snapshot_holding']
+indexes ['idx_portfolio_holding_fund', 'idx_portfolio_holding_portfolio', 'idx_portfolio_snapshot_holding_snapshot', 'idx_portfolio_snapshot_portfolio']
+fk {'portfolio': [], 'portfolio_holding': [('portfolio', 'portfolio_id', 'portfolio_id')], 'portfolio_snapshot': [('portfolio', 'portfolio_id', 'portfolio_id')], 'portfolio_snapshot_holding': [('portfolio_snapshot', 'snapshot_id', 'snapshot_id')]}
+foreign_key_check []
+integrity ok
+row count diffs on original tables {}
+original table schema diffs []
+copy sha 4f91fdf3520e7f885ef996ec8bb8c9269bf58e8b3f39fd78408bceae9d33bba0
+integrity_after ok

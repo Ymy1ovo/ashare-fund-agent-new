@@ -1,0 +1,19 @@
+2026-12-18 11:25:29.222 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+STEP initial_empty_state {"portfolios": 0}
+STEP create_portfolio {"portfolio_id": 1, "name": "3B-9.21 演练组合（模拟持仓）", "currency": "CNY"}
+STEP form_add_holdings {"count": 4, "holdings": [["110020", "易方达沪深300ETF联接", "matched", 21178.75, 35000.0], ["110022", "易方达消费行业股票", "matched", 6644.52, 20000.0], ["000015", "华夏纯债债券", "matched", 12488.29, 20000.0], ["000001", "华夏成长混合", "matched", 7142.86, 10000.0]]}
+STEP csv_template_download_button {"labels": ["下载 CSV 模板"]}
+STEP legal_csv_preview {"holdings_before_confirm": 4}
+STEP legal_csv_imported {"count": 5, "codes": ["110020", "110022", "000015", "000001", "000051"]}
+STEP bad_csv_blocked_atomic {"holdings_count": 5, "has_confirm_button": false}
+STEP update_portfolio {"name": "3B-9.21 演练组合（模拟持仓·已更新）", "currency": "USD"}
+STEP snapshot_A_created {"snapshots": [[1, "2026-11-18", "演练快照A（修改前）", 5]]}
+STEP edit_holding {"holding_id": 1, "old_market_value": 35000, "new_market_value": 38000}
+STEP delete_holding_second_confirm {"after_first_click_count": 5, "confirm_prompt": true}
+STEP delete_holding_confirmed {"count": 4, "codes": ["110020", "110022", "000015", "000001"]}
+STEP snapshot_B_created {"snapshots": [[1, "2026-11-18", "演练快照A（修改前）", 5], [2, "2026-12-18", "演练快照B（修改后）", 4]]}
+STEP snapshot_diff {"status": {"000001": "未变", "000015": "未变", "000051": "移除", "110020": "变更", "110022": "未变"}, "has_compare_section": true}
+STEP snapshot_immutable_after_current_edit {"snapshot_A_mv": 35000.0, "snapshot_B_mv": 38000.0, "current_mv": 40000.0}
+STEP analysis_checks {"checks": {"static_weight_warning": true, "correlation_disclaimer": true, "stress_disclaimer": true, "correlation_matrix": true, "stress_single": true, "stress_group": true, "snapshot_section": true, "structure_total_value": true}, "metrics": {"组合 ID": "1", "币种": "USD", "持仓数量": "4", "组合名称": "3B-9.21 演练组合（模拟持仓·已更新）", "组合总市值（元）": "90,000.00", "已知市值合计（元）": "90,000.00", "已知市值覆盖率": "100.00%（全部持仓已录入市值）", "最大单只持仓权重": "44.44%", "前三大持仓集中度": "88.89%", "前五大持仓集中度": "100.00%", "权重分母": "持仓市值合计", "近1个月": "-0.49%", "近3个月": "-7.12%", "近6个月": "-6.89%", "近12个月": "-7.35%", "累计收益（回溯）": "118.78%", "年化收益（可计算时）": "5.88%", "年化波动率（可计算时）": "13.72%", "最大回撤": "30.37%", "下行风险（可计算时）": "10.57%", "最差区间": "2015-06-12 ~ 2016-01-28，回撤 30.37%", "快照总市值（元）": "110,000.00", "最大单只权重": "31.82%", "前三大集中度": "72.73%", "持仓数": "5"}}
+STEP final_state {"holdings": [["110020", "易方达沪深300ETF联接", 40000.0, "matched"], ["110022", "易方达消费行业股票", 20000.0, "matched"], ["000015", "华夏纯债债券", 20000.0, "matched"], ["000001", "华夏成长混合", 10000.0, "matched"]], "snapshot_count": 2}
+ALL_STEPS_OK

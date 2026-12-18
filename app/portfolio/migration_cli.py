@@ -90,6 +90,24 @@ def create_verified_backup(db: Path, backup_dir: Path | None = None) -> tuple[Pa
     return backup, verification
 
 
+def restore_verified_backup(db: Path, backup: Path) -> dict:
+    """把已验证备份恢复为目标库，并再次校验恢复结果（仅用于失败回滚）。"""
+    verification = verify_backup_file(backup)
+    if not verification.get("ok"):
+        raise PortfolioMigrationError(
+            "回滚失败：备份验证不通过：" + str(verification.get("reason")))
+    try:
+        shutil.copy2(backup, db)
+    except OSError as exc:
+        raise PortfolioMigrationError(f"回滚失败：无法恢复备份：{exc}") from exc
+    restored = verify_backup_file(db)
+    if not restored.get("ok"):
+        raise PortfolioMigrationError(
+            "回滚失败：恢复后的数据库校验不通过：" + str(restored.get("reason")))
+    return {"restored": True, "integrity_check": restored.get("integrity_check"),
+            "backup": str(backup)}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="3B-9.19 portfolio tables migration (explicit apply)")
     parser.add_argument("--check", action="store_true")
@@ -111,7 +129,17 @@ def main(argv: list[str] | None = None) -> int:
         db = validate_apply_target(args.db)
         backup, verification = create_verified_backup(
             db, Path(args.backup_dir) if args.backup_dir else None)
-        result = ensure_portfolio_schema(db)
+        try:
+            result = ensure_portfolio_schema(db)
+        except (OSError, sqlite3.Error) as exc:
+            # 迁移函数用显式事务保证失败回滚；这里再以已验证备份兜底恢复，
+            # 确保目标库保持迁移前状态（不留下半成品表）。
+            rollback = restore_verified_backup(db, backup)
+            print(json.dumps({
+                "error": f"迁移失败：{exc}",
+                "rollback": rollback,
+            }, ensure_ascii=False, indent=2))
+            return 2
     except PortfolioMigrationError as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False, indent=2))
         return 2

@@ -1,0 +1,23 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ev = Path(r"D:\ymy\jj-agent\reports\evidence\phase3B9_21")
+with sync_playwright() as p:
+    b = p.chromium.launch(headless=True)
+    pg = b.new_page(viewport={"width": 1440, "height": 1000})
+    pg.goto("http://127.0.0.1:8772", wait_until="networkidle", timeout=60000)
+    pg.wait_for_timeout(7000)
+    pg.get_by_role("link", name="组合分析").click()
+    pg.wait_for_selector("text=场外基金组合分析工作台", timeout=60000)
+    pg.wait_for_timeout(7000)
+    text = pg.inner_text("body")
+    (ev / "streamlit_legacy_portfolio_text.txt").write_text(text, encoding="utf-8")
+    pg.screenshot(path=str(ev / "streamlit_legacy_entry_portfolio.png"))
+    print("exceptions", pg.locator('[data-testid="stException"]').count())
+    print("title", "场外基金组合分析工作台" in text)
+    print("portfolio", "3B-9.21 演练组合" in text)
+    print("holding_110020", "110020" in text)
+    print("static_warning", "静态权重回溯，不代表真实账户历史收益。" in text)
+    print("correlation_section", "基金两两收益相关系数矩阵" in text)
+    print("stress_section", "单只基金下跌 5% / 10% / 20% 的组合影响" in text)
+    print("snapshots", "历史快照" in text)
+    b.close()

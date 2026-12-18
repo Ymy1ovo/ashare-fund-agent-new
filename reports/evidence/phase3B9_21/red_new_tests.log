@@ -1,0 +1,98 @@
+FFFF..                                                                   [100%]
+================================== FAILURES ===================================
+__________ test_ensure_portfolio_schema_is_atomic_on_mid_sql_failure __________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-941/test_ensure_portfolio_schema_i0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CB6BC596D0>
+
+    def test_ensure_portfolio_schema_is_atomic_on_mid_sql_failure(tmp_path, monkeypatch):
+        db = _base_db(tmp_path)
+        before_sha, before_rows = _sha(db), _seed_rows(db)
+        original = PM.read_migration_sql
+        broken_sql = (
+            "CREATE TABLE portfolio_atomic_probe (id INTEGER);\n"
+            "CREATE TABLE portfolio_atomic_probe2 (id INTEGER);\n"
+            "THIS IS NOT VALID SQL;\n"
+        )
+        monkeypatch.setattr(PM, "read_migration_sql", lambda: broken_sql)
+        with pytest.raises(sqlite3.Error):
+            PM.ensure_portfolio_schema(db)
+        # 失败后不得留下任何半成品表；原数据与文件字节不变。
+        tables = _tables(db)
+>       assert "portfolio_atomic_probe" not in tables
+E       AssertionError: assert 'portfolio_atomic_probe' not in {'fund_seed', 'portfolio_atomic_probe', 'portfolio_atomic_probe2'}
+
+tests\test_3b9_21_migration_rehearsal.py:76: AssertionError
+___________ test_ensure_portfolio_schema_idempotent_reports_changed ___________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-941/test_ensure_portfolio_schema_i1')
+
+    def test_ensure_portfolio_schema_idempotent_reports_changed(tmp_path):
+        db = _base_db(tmp_path)
+        r1 = PM.ensure_portfolio_schema(db)
+        assert r1["changed"] is True
+>       assert r1["already_initialized"] is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'already_initialized'
+
+tests\test_3b9_21_migration_rehearsal.py:94: KeyError
+_______ test_cli_apply_failure_restores_backup_and_target_is_unchanged ________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-941/test_cli_apply_failure_restore0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CB6B8B5090>
+capsys = <_pytest.capture.CaptureFixture object at 0x000001CB6B8B4310>
+
+    def test_cli_apply_failure_restores_backup_and_target_is_unchanged(tmp_path, monkeypatch, capsys):
+        db = _base_db(tmp_path, "work.db")
+        before_sha, before_rows = _sha(db), _seed_rows(db)
+        backup_dir = tmp_path / "backups"
+        monkeypatch.setattr(PM, "read_migration_sql",
+                            lambda: "CREATE TABLE portfolio_cli_probe (id INTEGER);\nBAD SQL;\n")
+        code, out, err = _run(capsys, ["--apply", "--db", str(db),
+                                       "--backup-dir", str(backup_dir)])
+        assert code != 0
+        doc = json.loads(out)
+        assert "error" in doc
+        # 目标数据库保持原样（无半成品组合表），备份存在且可读
+>       assert _sha(db) == before_sha
+E       AssertionError: assert 'b0916e257add...c44622203b22b' == '0faf582f5b57...a5740c04cf849'
+E         
+E         - 0faf582f5b57694690abde441429a804d5bb2e5d532122fb836a5740c04cf849
+E         + b0916e257add729f857b0181bbfc68e02e4e6f12aacef2b3752c44622203b22b
+
+tests\test_3b9_21_migration_rehearsal.py:125: AssertionError
+_____________ test_cli_apply_success_then_second_apply_idempotent _____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-941/test_cli_apply_success_then_se0')
+capsys = <_pytest.capture.CaptureFixture object at 0x000001CB6BC39DD0>
+
+    def test_cli_apply_success_then_second_apply_idempotent(tmp_path, capsys):
+        db = _base_db(tmp_path, "work.db")
+        before_sha, before_rows = _sha(db), _seed_rows(db)
+        backup_dir = tmp_path / "backups"
+        code1, out1, _ = _run(capsys, ["--apply", "--db", str(db),
+                                       "--backup-dir", str(backup_dir)])
+        assert code1 == 0, out1
+        doc1 = json.loads(out1)
+        assert doc1["changed"] is True
+        assert doc1["backup_verified"] is True
+        backup1 = Path(doc1["backup"])
+        assert _sha(backup1) == before_sha
+        assert _tables(db) >= {"portfolio", "portfolio_holding",
+                               "portfolio_snapshot", "portfolio_snapshot_holding"}
+        assert _seed_rows(db) == before_rows
+        sha_after_first = _sha(db)
+        code2, out2, _ = _run(capsys, ["--apply", "--db", str(db),
+                                       "--backup-dir", str(backup_dir)])
+        assert code2 == 0, out2
+        doc2 = json.loads(out2)
+>       assert doc2["changed"] is False
+E       assert True is False
+
+tests\test_3b9_21_migration_rehearsal.py:165: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_21_migration_rehearsal.py::test_ensure_portfolio_schema_is_atomic_on_mid_sql_failure
+FAILED tests/test_3b9_21_migration_rehearsal.py::test_ensure_portfolio_schema_idempotent_reports_changed
+FAILED tests/test_3b9_21_migration_rehearsal.py::test_cli_apply_failure_restores_backup_and_target_is_unchanged
+FAILED tests/test_3b9_21_migration_rehearsal.py::test_cli_apply_success_then_second_apply_idempotent
+4 failed, 2 passed in 12.39s

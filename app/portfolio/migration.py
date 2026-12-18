@@ -101,10 +101,28 @@ def ensure_portfolio_schema(db_path: Path | str | None = None) -> dict:
     """幂等创建组合表；调用方必须先明确 db_path（临时库/副本），绝不由本函数猜测或写正式库。"""
     path = require_explicit_migration_path(db_path)
     with get_connection(path) as conn:
-        conn.executescript(read_migration_sql())
+        existing = {
+            r[0] for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        already = all(t in existing for t in PORTFOLIO_TABLES)
+        if already:
+            out = {}
+            for table in PORTFOLIO_TABLES:
+                out[table] = int(conn.execute(
+                    f"SELECT COUNT(*) FROM {table}").fetchone()[0])
+            return {"changed": False, "already_initialized": True,
+                    "tables": out, "migration_file": str(MIGRATION_FILE.name)}
+        # 显式事务包裹全部 DDL：中途任一语句失败由 get_connection 统一回滚，
+        # 不留下半成品表；executescript 自身会先隐式提交，故必须显式 BEGIN/COMMIT。
+        sql = read_migration_sql()
+        if sql.lstrip().upper().startswith("BEGIN"):
+            raise PortfolioMigrationError(
+                "迁移 SQL 不应自带事务控制；由迁移函数统一管理 BEGIN/COMMIT")
+        conn.executescript("BEGIN IMMEDIATE;\n" + sql + "\nCOMMIT;")
         out = {}
         for table in PORTFOLIO_TABLES:
             out[table] = int(conn.execute(
                 f"SELECT COUNT(*) FROM {table}").fetchone()[0])
-    return {"changed": True, "tables": out,
+    return {"changed": True, "already_initialized": False, "tables": out,
             "migration_file": str(MIGRATION_FILE.name)}

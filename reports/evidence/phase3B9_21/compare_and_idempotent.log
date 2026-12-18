@@ -1,0 +1,9 @@
+backup rehearsal_copy.db.portfolio_backup_20261218_112054_260062
+original tables identical after migration: 55 / 55 diffs: []
+portfolio_holding CHECK count 8 FK ON DELETE CASCADE True
+portfolio_snapshot_holding CHECK count 6 FK ON DELETE CASCADE True
+second apply exit 0
+second changed False already_initialized True tables {'portfolio': 0, 'portfolio_holding': 0, 'portfolio_snapshot': 0, 'portfolio_snapshot_holding': 0}
+copy bytes unchanged after second apply True
+portfolio rows after second apply {'portfolio': 0, 'portfolio_holding': 0, 'portfolio_snapshot': 0, 'portfolio_snapshot_holding': 0}
+tables after second apply 59 integrity ok

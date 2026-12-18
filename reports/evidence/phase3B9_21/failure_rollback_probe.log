@@ -1,0 +1,9 @@
+failure probe copy sha before: 401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348
+injected failure: OperationalError near "INVALID": syntax error
+rollback: {'restored': True, 'integrity_check': 'ok', 'backup': 'D:\\ymy\\jj-agent\\logs\\b921_rehearsal\\backups_failure_probe\\failure_probe_copy.db.portfolio_backup_20261218_112226_466584'}
+failure probe sha after rollback: 401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348 identical: True
+portfolio tables after rollback: []
+integrity: ok tables: 55
+restored copy sha: 401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348 backup sha: 401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348 same: True
+restored integrity: ok portfolio tables: [] tables: 55
+restored nav rows: 245656 max 2026-11-23

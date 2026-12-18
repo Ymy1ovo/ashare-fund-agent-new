@@ -1,0 +1,10 @@
+FORMAL_SNAPSHOT_IDENTICAL True
+db same: True
+tables same: True
+indexes same: True
+row_counts same: True
+fund_nav_max_date same: True
+fund_nav_by_kind same: True
+forward same: True
+portfolio_tables_present same: True
+before sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b after sha e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b size 401461248 401461248 mtime 1796087364436571000 1796087364436571000
