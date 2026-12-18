@@ -1,0 +1,13 @@
+schema_applied_to_copy_only {'changed': True, 'tables': {'portfolio': 1, 'portfolio_holding': 4, 'portfolio_snapshot': 0, 'portfolio_snapshot_holding': 0}, 'migration_file': 'phase3b9_19_portfolio.sql'}
+portfolio 2 holdings [('110020', '易方达沪深300ETF联接', 21178.75, 35000.0, 'matched'), ('000051', '华夏沪深300ETF联接', 16231.66, 25000.0, 'matched'), ('110022', '易方达消费行业股票', 6644.52, 20000.0, 'matched'), ('000015', '华夏纯债债券', 12488.29, 20000.0, 'matched')]
+elapsed 2.41
+structure {"total_market_value": 100000.0, "weights_complete": true, "by_type_group": [{"key": "债券型基金", "holding_count": 1, "holding_ids": [8], "market_value": 20000.0, "known_market_value": 20000.0, "weight": 0.2}, {"key": "指数型基金", "holding_count": 2, "holding_ids": [5, 6], "market_value": 60000.0, "known_market_value": 60000.0, "weight": 0.6}, {"key": "股票型基金", "holding_count": 1, "holding_ids": [7], "market_value": 20000.0, "known_market_value": 20000.0, "weight": 0.2}], "index_exposure": [{"key": "沪深300", "holding_count": 2, "holding_ids": [5, 6], "weight": 0.6, "evidence": "tracking_index/benchmark/index_scope 字段，未知不当作已识别"}], "max_single_weight": 0.35, "top3_weight": 0.8}
+performance status ok None
+perf mode static_current_weight_backfill sample 3310 dates 2013-03-08 2026-11-18
+returns {'ret_1m': ('ok', -0.008654), 'ret_3m': ('ok', -0.082275), 'ret_6m': ('ok', -0.085746), 'ret_12m': ('ok', -0.084184), 'ret_36m': ('ok', 0.099338), 'ret_since_inception': ('ok', 1.293171)}
+cumulative 1.29317057 annualized status ok 0.062464
+risk {'max_drawdown': 0.338106, 'volatility': 0.157187, 'downside_volatility': 0.121365} worst {'peak_date': '2015-06-12', 'trough_date': '2016-01-28', 'max_drawdown': 0.338106, 'recovery': {'value': 663, 'status': 'ok', 'reason': None, 'unit': '自然日', 'trough_date': '2016-01-28', 'recovered_date': '2017-11-21', 'within_same_segment': True}}
+correlation ok valid_pairs 6 pairs [('110020', '000051', 'ok', 0.99664765, 4185), ('110020', '110022', 'ok', 0.78618627, 3926), ('110020', '000015', 'ok', -0.03959538, 3309), ('000051', '110022', 'ok', 0.78744916, 3926), ('000051', '000015', 'ok', -0.04132971, 3309), ('110022', '000015', 'ok', -0.0462649, 3309)]
+stress status ok group [('股票型基金', 0.2, 2000.0, 0.02), ('指数型基金', 0.6, 6000.0, 0.06)]
+unavailable count 1 key_risks ['前三大持仓权重 80.00%，集中度较高；集中度仅是结构事实，不是买卖建议。', '发现 1 对高相关基金（|r|≥0.8）；高相关只表示历史走势相似，不是底层持仓重叠结论。', '组合静态权重合成序列的最大回撤约 33.81%（历史回撤不是未来损失上限）。', '当前持仓权重静态回溯不代表真实历史账户收益；没有完整历史持仓/现金流，不能用于业绩归因或回测。', '收益相关性、类型、指数/基准和名称不是底层股票持仓重叠；数据库无持仓穿透数据。', 'acc_nav 为累计净值代理非官方复权总回报；PIT/连续性未验证；本报告不构成投资建议或自动交易信号。']
+data quality ok_with_proxy_limitations excluded funds []

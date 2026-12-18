@@ -34,6 +34,7 @@ from app.database.indicators import (
     get_latest_version,
 )
 from app.logging_config import setup_logging
+from app.api.portfolio import router as portfolio_router
 
 _CODE_RE = re.compile(r"^\d{6}$")
 
@@ -51,6 +52,8 @@ app = FastAPI(
     description="阶段1B.1：ETF观察池、历史行情持久化、调整快照与行情查询",
     lifespan=lifespan,
 )
+
+app.include_router(portfolio_router)
 
 
 @app.get("/health")

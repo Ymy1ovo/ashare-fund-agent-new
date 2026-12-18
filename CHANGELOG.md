@@ -19049,3 +19049,16 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 测试：RED `8 failed in 15.09s`；新增专项 `8 passed in 10.79s`；联合专项 `23 passed in 18.96s`；完整 pytest 无 `--deselect`/`-k` **`4753 passed, 1 warning in 2043.84s (0:34:03)`**，failed=0、skipped=0、deselected=0，exit 0。
 - 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA与52文件集合哈希不变；三门禁 false。
 - 交付：`reports/phase3B9_18_1_quality_continuity_fix.md`、`reports/evidence/phase3B9_18_1/`。
+
+## 2026-12-18 — 阶段3B-9.19 场外基金组合分析与持仓风险辅助（第一版）
+
+- 实际开始 HEAD：`b7ad04a4e9931d95164f2c8a9fd4f4b6b67f66a9`（既有 DSH 前瞻观察日提交，父提交为任务基线 `8e8b835…`）；本轮未改前瞻资产，指纹按实际开始时点记录。
+- 新增 `migrations/phase3b9_19_portfolio.sql` 与 `app/portfolio/migration.py`/`migration_cli.py`：4 张组合表（portfolio/portfolio_holding/portfolio_snapshot/portfolio_snapshot_holding），只增表、幂等、显式执行；`--check` 只读、`--apply` 先备份；不在 main/init_db/DSH 任务自动迁移，正式库未迁移。
+- 新增 `app/portfolio/store.py`：组合/持仓/快照 CRUD、批量导入原子校验、同一基金不同份额分别记录；6位代码、非负金额/份额、成本净值>0、费率0–1、日期/份额与市值至少一项；主数据匹配成功/默认主份额/主数据无代码/份额不存在/份额归属冲突明确标记；额外字段拒绝。
+- 新增 `app/portfolio/analysis.py`：结构（总市值/权重分母/类型/产品类别/投资子类型/指数与方向暴露/最大单只/前3前5集中度）；历史收益/风险（当前持仓静态权重回溯 `static_current_weight_backfill` vs 历史快照权重回溯 `historical_snapshot_weight_backfill`，均非真实账户收益；所有持仓共同有效 acc_nav 日期交集对齐、不跨>15天缺口；组合日收益加权构造合成净值序列后复用 `compute_nav_indicators` 算窗口年化/波动/回撤，不加权单基金回撤）；相关性（相邻共同有效日期日收益 Pearson、最低30样本、|r|≥0.8高相关、不足对 insufficient_data、货币/未匹配不混算、不声称底层股票持仓重叠）；压力测试（单基金-5/-10/-20%、按互斥 type_group 的股票型/指数型同步-10%、静态非预测）；数据质量/不可用项/关键风险/数据日期/方法论与追溯。
+- 新增 `app/api/portfolio.py` 并在 `app/main.py` include_router：组合 CRUD、持仓 CRUD、批量导入、快照、structure/performance/correlations/stress-test/report；Pydantic extra=forbid 与参数校验，400/404/422/503；无交易/下单/支付宝接口。
+- 新增 `tests/test_3b9_19_portfolio.py` 11 项：CRUD/同基金不同份额/非法参数/未匹配；批量导入原子性与快照隔离；结构权重/类型/指数暴露/集中度/金额缺失；收益风险/日期对齐/回撤由合成序列/缺口降级；相关性高相关与不足；压力测试与互斥分组；报告追溯与不依赖基金评分；迁移幂等/显式备份；API 全链路/权限字段边界/schema 缺失503。
+- 测试：专项 `11 passed, 1 warning in 20.63s`；完整 pytest 无 `--deselect`/`-k` **`4764 passed, 1 warning in 1457.29s (0:24:17)`**，0 failed、0 skipped、0 deselected，exit 0；warning 为既有 StarletteDeprecationWarning。
+- 典型假设组合（正式库临时副本 `logs/b919_prod_work.db` 上显式建组合表并手工录入，随后清理副本；正式库未写）：4 只基金/100,000元：110020 35%、000051 25%、110022 20%、000015 20%；指数型60%/股票型20%/债券型20%；指数暴露沪深300 60%；top1 35%、top3 80%。静态回溯：共同净值日期3310，2013-03-08~2026-11-18；累计+129.3171%，年化6.2464%；1/3/6/12/36月=-0.8654%/-8.2275%/-8.5746%/-8.4184%/+9.9338%；年化波动15.72%、最大回撤33.81%（峰2015-06-12/谷2016-01-28/恢复663天）、下行波动12.14%；6对相关性全部可算，110020×000051 r=0.99664765（4185样本）高相关，其余与债券为-0.04左右；单基金110020权重35%在-5/-10/-20%损失1,750/3,500/7,000元；组-10%：股票型2,000元/2%、指数型6,000元/6%。注意：假设研究组合，不是真实账户/推荐。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA `c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda` 与62文件集合哈希 `e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698` 前后一致（开始前已有定时任务提交 b7ad04a，本轮未改）；三门禁 false。
+- 交付：`reports/phase3B9_19_portfolio_analysis.md`、`reports/evidence/phase3B9_19/`。

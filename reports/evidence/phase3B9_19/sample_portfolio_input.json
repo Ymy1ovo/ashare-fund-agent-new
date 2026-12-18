@@ -1,0 +1,11 @@
+{
+  "portfolio_name": "3B-9.19 典型研究组合（假设持仓）",
+  "currency": "CNY",
+  "holdings": [
+    {"fund_code": "110020", "share_code": "110020", "shares": 21178.75, "market_value": 35000.0, "recorded_at": "2026-12-18T08:00:00+08:00"},
+    {"fund_code": "000051", "share_code": "000051", "shares": 16231.66, "market_value": 25000.0, "recorded_at": "2026-12-18T08:00:00+08:00"},
+    {"fund_code": "110022", "share_code": "110022", "shares": 6644.52, "market_value": 20000.0, "recorded_at": "2026-12-18T08:00:00+08:00"},
+    {"fund_code": "000015", "share_code": "000015", "shares": 12488.29, "market_value": 20000.0, "recorded_at": "2026-12-18T08:00:00+08:00"}
+  ],
+  "note": "仅在正式库临时副本上手工录入的假设研究组合；不是真实账户或真实持仓，不连接支付宝；不代表推荐。"
+}
