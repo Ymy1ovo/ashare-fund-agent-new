@@ -19138,3 +19138,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_24_ledger_reconciliation.py` 14项手算反例：无分红手算、除息确认/持有/到账/不重复、除息后卖出仍收、除息日买入无分红、双分红叠加、零/负/空每份分红阻断、Portfolio 零额不起账负额抛错、reconcile 公式单元（篡改总额/到账/缺明细/公司行为现金）、验证 payload 真实对账、decide 对账阻断三态、正式 _run_backtest 对账失败阻断。RED `13 failed, 1 passed`；GREEN `14 passed in 21.37s`；相关回归 `459 passed, 1 warning in 253.02s`（1 处审计打桩同步新对账契约，断言未改）；完整 pytest 无 `-k`/`--deselect` **`4856 passed, 1 warning in 1411.80s (0:23:31)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
 - 交付：`reports/phase3B9_24_ledger_reconciliation.md`、`reports/evidence/phase3B9_24/`。
+
+## 2026-12-18 — 阶段3B-9.24.1 补齐验证流程全部内部回测的账本对账覆盖
+
+**只改 `app/validation/runner.py` 的对账覆盖：regime 走统一 `_run_backtest` 真实对账、benchmark 成功行与 insufficient 行纳入 fail-closed 汇总、收集器覆盖 WF 全部候选；不改账本公式/策略/撮合/收益算法，不碰正式库/历史记录/门禁/前瞻数据/23:00任务/样本。**
+
+- 修复前遗漏：`_build_regime_payload` 直调引擎从不 reconcile；最终汇总不收集 `bench_rows`；insufficient 场景清空 metrics 时连带丢失对账状态；汇总只保留恰好含 `reconciliation_ok` 的 payload，缺失字段被过滤后可伪全 True。
+- 统一收集：新增 `_collect_reconciliations/_record_reconciliation`（ContextVar 收集器），`_run_backtest` 每次完成内部回测后按审计上下文标签登记其实测对账结果（WF 全部候选训练、IS/OOS、benchmark、stress 均覆盖）；unlocked 在审计绑定期开启收集并在 finally 复位。regime 改为调用 `_run_backtest(role=ROLE_REGIME, scenario_key=proxy)`，正式模式对账失败抛 ValidationError 不降级、沙盒写入 payload 顶层 `reconciliation_ok/reconciliation`；审计登记顺序与错误传播保持既有语义。
+- insufficient：清 metrics 前先保存对账状态，行顶层落 `reconciliation_ok/reconciliation/backtest_completed`；指标隐藏行为不变。benchmark 成功行沿用真实 payload 并由汇总强制要求含键且为 True；覆盖不足/失败未完成行与已完成对账失败明确区分。
+- fail-closed 汇总 `_summarize_validation_reconciliation`：收集器条目 + IS/OOS + WF success 窗口 train/test（及已存 train 的 failed 窗口）+ labels_available 的 regime + benchmark success 行 + stress success 行（含 sparse 与已完成 insufficient）逐项要求 `reconciliation_ok is True`，缺键/None/False 整体 False 并逐条报错；unlocked 用其结果驱动 `decide_conclusion` 并写入 summary/notes。主回测通过不能掩盖 regime/benchmark 失败。
+- 新增 `tests/test_3b9_24_1_validation_reconciliation_coverage.py` 13项：regime 成功真实对账入 payload、正式失败阻断、沙盒失败留痕、benchmark 失败/缺字段汇总失败、insufficient 清 metrics 保对账（含失败上浮）、WF 缺字段失败、stress 失败失败、全 True 才 True、主过不掩 regime/benchmark、真实 `_run_backtest` 收集器缺失登记。RED `13 failed`；GREEN `13 passed in 25.37s`；相关回归 `509 passed, 1 warning in 230.88s`；完整 pytest 无 `-k`/`--deselect` **`4869 passed, 1 warning in 1789.08s (0:29:49)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
+- 交付：`reports/phase3B9_24_1_validation_reconciliation_coverage.md`、`reports/evidence/phase3B9_24_1/`。

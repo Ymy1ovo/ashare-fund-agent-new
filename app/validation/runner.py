@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import contextlib
 import contextvars
 import hashlib
 import json
@@ -186,6 +187,93 @@ def _metrics_payload(performance, result) -> dict:
     }
 
 
+# 3B-9.24.1：统一对账收集器。验证流程内每次完成的内部回测（IS/OOS/WF 全部
+# 候选、regime、benchmark、stress）都经 _run_backtest 在此登记其实测对账结果，
+# 最终汇总不得只看少数 payload 或过滤掉缺字段条目。
+_REC_COLLECTOR_VAR: contextvars.ContextVar = contextvars.ContextVar(
+    "validation_reconciliation_collector", default=None)
+
+
+@contextlib.contextmanager
+def _collect_reconciliations():
+    entries: list[dict] = []
+    token = _REC_COLLECTOR_VAR.set(entries)
+    try:
+        yield entries
+    finally:
+        _REC_COLLECTOR_VAR.reset(token)
+
+
+def _record_reconciliation(label: str, payload) -> None:
+    collector = _REC_COLLECTOR_VAR.get()
+    if collector is None:
+        return
+    if isinstance(payload, dict):
+        ok = payload.get("reconciliation_ok")
+        errs = list(((payload.get("reconciliation") or {}).get("errors") or []))
+    else:
+        ok, errs = None, []
+    collector.append({"label": label, "reconciliation_ok": ok, "errors": errs})
+
+
+def _summarize_validation_reconciliation(
+    *, collected, is_metrics, oos_metrics, window_rows,
+    regime_payload, bench_rows, stress_rows,
+) -> tuple[bool, list[str]]:
+    """汇总全部已完成内部回测的对账状态（fail closed）。
+
+    已完成回测缺 ``reconciliation_ok`` 或其值不是 True，整体即失败；
+    不得通过过滤缺失字段得到全 True。未完成的辅助行（数据不足、无回测）
+    不计入：bench insufficient/failed、WF insufficient_data 窗口、
+    stress failed/skipped、未完成的 insufficient 场景、labels 不可用的 regime。
+    """
+    entries: list[tuple[str, Any, list[str]]] = []
+
+    def _add(label: str, payload) -> None:
+        if not isinstance(payload, dict) or "reconciliation_ok" not in payload:
+            entries.append((label, None, [f"{label}: 缺少 reconciliation_ok"]))
+            return
+        errs = list(((payload.get("reconciliation") or {}).get("errors") or []))
+        entries.append((label, payload.get("reconciliation_ok"), errs))
+
+    for entry in collected or []:
+        label = str(entry.get("label") or "backtest")
+        ok = entry.get("reconciliation_ok")
+        errs = list(entry.get("errors") or [])
+        if ok is None and not errs:
+            errs = [f"{label}: 缺少 reconciliation_ok"]
+        entries.append((label, ok, errs))
+    _add("in_sample", is_metrics)
+    _add("out_of_sample", oos_metrics)
+    for idx, w in enumerate(window_rows or []):
+        if w.get("status") == "success":
+            _add(f"walkforward[{idx}].train", w.get("train_metrics"))
+            _add(f"walkforward[{idx}].test", w.get("test_metrics"))
+        elif isinstance(w.get("train_metrics"), dict) and w.get("train_metrics"):
+            _add(f"walkforward[{idx}].train", w.get("train_metrics"))
+    if isinstance(regime_payload, dict) and regime_payload.get("labels_available"):
+        _add("regime", regime_payload)
+    for row in bench_rows or []:
+        if row.get("status") == "success":
+            _add(f"benchmark:{row.get('key')}", row.get("metrics"))
+    for row in stress_rows or []:
+        if row.get("key") == "insufficient":
+            if row.get("backtest_completed"):
+                _add("stress:insufficient", row)
+        elif row.get("status") == "success":
+            _add(f"stress:{row.get('key')}", row.get("metrics"))
+    ok_all = bool(entries) and all(v is True for _label, v, _e in entries)
+    errors: list[str] = []
+    for label, value, errs in entries:
+        if value is not True:
+            errors.extend(str(e) for e in errs)
+            if not errs:
+                errors.append(f"{label}: reconciliation_ok={value!r}")
+            elif not any(label in e for e in errs):
+                errors.append(f"{label}: reconciliation_ok={value!r}")
+    return ok_all, errors
+
+
 def _apply_gate_execution_mode(result, execution_mode: str, gate_state: dict):
     """把运行时门禁结论落到验证结果上（幂等）。
 
@@ -289,6 +377,10 @@ def _run_backtest(
         annualization=config.annualization, risk_free_rate=config.risk_free_rate,
     )
     _payload = _metrics_payload(performance, result)
+    _ctx_now = audit.current_context()
+    _record_reconciliation(
+        f"{_ctx_now.role}:{_ctx_now.scenario_key}" if _ctx_now else "backtest",
+        _payload)
     if getattr(config, "execution_mode", "formal") != "research_sandbox":
         # 3B-9.24：账本对账失败不得进入正式验证（登记之前先阻断）。
         if _payload.get("reconciliation_ok") is not True:
@@ -492,6 +584,8 @@ def _run_validation_unlocked(
     save_validation_run(record, db_path=db_path)
     audit.init_audit_schema(db_path)
     _audit_ctx, _audit_token = audit.bind(vid)
+    _rec_entries: list[dict] = []
+    _rec_token = _REC_COLLECTOR_VAR.set(_rec_entries)
 
     notes: list[str] = []
     try:
@@ -609,21 +703,18 @@ def _run_validation_unlocked(
         fingerprint_after = _data_fingerprint(db_path)
         assert_no_data_mutation(fingerprint_before, fingerprint_after, "all")
 
-        # 3B-9.24：汇总全部内部回测的实际对账结果（缺失/任一失败都不得通过）。
-        _rec_payloads: list[dict] = [is_cell.metrics, oos_metrics]
-        for _w in window_rows:
-            for _k in ("train_metrics", "test_metrics"):
-                if isinstance(_w.get(_k), dict):
-                    _rec_payloads.append(_w[_k])
-        for _s in stress_rows:
-            if isinstance(_s.get("metrics"), dict) and _s["metrics"]:
-                _rec_payloads.append(_s["metrics"])
-        _rec_oks = [p.get("reconciliation_ok") for p in _rec_payloads
-                    if "reconciliation_ok" in p]
-        _reconciliation_ok = bool(_rec_oks) and all(v is True for v in _rec_oks)
-        _rec_errors = [
-            str(e) for p in _rec_payloads
-            for e in ((p.get("reconciliation") or {}).get("errors") or [])]
+        # 3B-9.24.1：统一汇总全部已完成内部回测的对账状态（fail closed）。
+        # 收集器覆盖每次 _run_backtest（含 WF 全部候选、regime、benchmark、
+        # stress），行级复核覆盖 builders 的成功行；任一缺失/失败整体失败。
+        _reconciliation_ok, _rec_errors = _summarize_validation_reconciliation(
+            collected=list(_rec_entries),
+            is_metrics=is_cell.metrics,
+            oos_metrics=oos_metrics,
+            window_rows=window_rows,
+            regime_payload=regime_payload,
+            bench_rows=bench_rows,
+            stress_rows=stress_rows,
+        )
 
         conclusion, reasons = decide_conclusion(
             analysis, oos_metrics, window_rows, regime_payload, stress_rows,
@@ -734,6 +825,7 @@ def _run_validation_unlocked(
         # 无论成功失败都解绑：失败时已登记的内部回测痕迹保留在
         # validation_backtest_runs，供 audit_trace() 判定 incomplete
         audit.reset(_audit_token)
+        _REC_COLLECTOR_VAR.reset(_rec_token)
 
 
 def _build_regime_payload(
@@ -799,22 +891,12 @@ def _build_regime_payload(
         }
 
     try:
-        # 阶段3A.3.2.3.6.1（缺陷 B）：与 `_run_backtest()` 保持一致——
-        # db_path 为空时解析成正式库路径，否则引擎不写公司行为明细；
-        # 且必须先落存在性凭证，再登记 validation 关联。
-        # `register_backtest()` 有凭证闸门，顺序颠倒会抛 AuditError。
-        from app.config import settings as _settings
-
-        regime_db = db_path if db_path is not None else _settings.database_path
-        engine = BacktestEngine(oos_cfg, oos_strategy, db_path=regime_db)
-        oos_result = engine.run(codes, indicator_version=config.indicator_version)
-        if config.execution_mode != "research_sandbox":
-            _require_formal(oos_result, "市场环境分组回测")
-            audit.register_run_evidence(oos_result, db_path=regime_db, codes=codes)
-            audit.register_backtest(
-                oos_result, role=audit.ROLE_REGIME,
-                scenario_key=config.regime_proxy_code, db_path=regime_db,
-            )
+        # 3B-9.24.1：与其它内部回测统一走 _run_backtest()——正式模式先真实
+        # 对账再登记（证据先于关联的既有顺序不变），沙盒保留对账状态。
+        oos_result, _oos_perf, _oos_payload = _run_backtest(
+            oos_cfg, oos_strategy, codes, config.indicator_version, db_path,
+            role=audit.ROLE_REGIME, scenario_key=config.regime_proxy_code,
+        )
         oos_nav, oos_returns, oos_statuses = risk_return_series(oos_result.daily)
         from app.backtest.metrics import return_sample_stats
 
@@ -867,6 +949,8 @@ def _build_regime_payload(
             "summary": regime_series.summary(),
             "stats": stats,
             "min_samples": MIN_REGIME_SAMPLES,
+            "reconciliation_ok": _oos_payload.get("reconciliation_ok"),
+            "reconciliation": _oos_payload.get("reconciliation"),
             "oos_return_diagnostics": {
                 "nav_days": oos_stats["nav_days"],
                 "first_day": oos_stats["first_day"],
@@ -880,6 +964,9 @@ def _build_regime_payload(
                 "presentation": "NaN 保留在原始交易日索引上，未压缩缺失日",
             },
         }
+    except ValidationError:
+        # 3B-9.24.1：正式模式对账失败是阻断信号，不得降级成 labels unavailable。
+        raise
     except Exception as exc:
         # 阶段3A.3.2.3.6.1（缺陷 B）：审计完整性错误必须向外传播，
         # 不能降级成「regime 全 unavailable 但 validation 仍 success」。
@@ -1250,6 +1337,10 @@ def _run_data_stress(
             # 判定完成后把 metrics 清空，避免被当作正常绩效指标读取
             raw_sharpe = metrics.get("sharpe_ratio")
             raw_cagr = metrics.get("cagr")
+            # 3B-9.24.1：清空绩效指标前先独立保存对账状态（与 metrics 解耦）。
+            _rec_ok = metrics.get("reconciliation_ok")
+            _rec = metrics.get("reconciliation")
+            _backtest_completed = run_error is None and bool(metrics)
             evaluation = evaluate_insufficient_result(
                 trading_days=trading_days,
                 min_required=config.min_validation_days,
@@ -1273,6 +1364,9 @@ def _run_data_stress(
                 # 数据不足是场景的预期结论，标记为 insufficient 而非 failed
                 "status": evaluation["status"],
                 "metrics": {},
+                "backtest_completed": _backtest_completed,
+                "reconciliation_ok": _rec_ok,
+                "reconciliation": _rec,
                 "evaluation": evaluation,
                 "reason": evaluation["reason"],
                 "range": f"{short_start}~{short_end}",
