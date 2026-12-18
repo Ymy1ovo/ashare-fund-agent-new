@@ -1,0 +1,17 @@
+{
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\phase3b9_22\\fund_agent_pre_portfolio_migration_20261218_130845.db",
+  "backup_sha256": "401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348",
+  "backup_size": 401461248,
+  "integrity_check": "ok",
+  "tables": 55,
+  "portfolio_tables": [],
+  "tables_identical_to_before": true,
+  "diff_tables": [],
+  "key_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 245656,
+    "fund_aum_history": 683
+  },
+  "nav_max_date": "2026-11-23"
+}

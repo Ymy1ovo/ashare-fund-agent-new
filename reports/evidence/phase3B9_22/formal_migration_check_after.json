@@ -1,0 +1,22 @@
+{
+  "initialized": true,
+  "tables": {
+    "portfolio": {
+      "exists": true,
+      "rows": 0
+    },
+    "portfolio_holding": {
+      "exists": true,
+      "rows": 0
+    },
+    "portfolio_snapshot": {
+      "exists": true,
+      "rows": 0
+    },
+    "portfolio_snapshot_holding": {
+      "exists": true,
+      "rows": 0
+    }
+  },
+  "reasons": []
+}

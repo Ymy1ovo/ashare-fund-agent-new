@@ -19102,3 +19102,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_21_migration_rehearsal.py` 6项（临时 SQLite）：SQL 中途失败原子回滚、幂等 changed 检测、CLI 失败恢复备份、CLI 成功+二次幂等、check 只读、外键/CHECK/级联删除。RED `4 failed, 2 passed`；修复后专项 `6 passed in 11.55s`；组合/迁移安全/工作台/演练联合回归 `49 passed, 1 warning in 51.07s`；完整 pytest 无 `-k`/`--deselect` **`4802 passed, 1 warning in 1253.69s (0:20:53)`**，failed=0、skipped=0、deselected=0，exit 0。
 - 正式库演练后只读快照与迁移前整对象完全一致（55表/133索引/所有行数/净值最大日期/前瞻指纹/SHA/size/mtime/integrity），正式库仍无任何 `portfolio*` 表；三门禁 false；未对正式库调用 `--apply`；未改前瞻采集任务。
 - 交付：`reports/phase3B9_21_portfolio_deployment_rehearsal.md`、`reports/evidence/phase3B9_21/`。**结论：副本演练通过，具备迁移部署依据；正式库迁移必须等待用户明确授权，本轮未执行。**
+
+## 2026-12-18 — 阶段3B-9.22 正式数据库组合表迁移与组合工作台上线
+
+**已获用户明确授权；正式库只新增组合4表/4索引，未建测试组合/模拟持仓；未改原基金业务数据、组合算法/API/页面、样本数量、前瞻采集任务与三门禁。普通 `--apply` 对正式库仍拒绝。**
+
+- `app/portfolio/migration_cli.py`：新增 `--apply-production` 专用授权入口：必须显式 `--db`、`--backup-file`、`--audit-log` 与确认字符串 `MIGRATE_PORTFOLIO_SCHEMA_TO_PRODUCTION`（常量 `PRODUCTION_CONFIRMATION`）；目标是配置正式库时走正式流程（SQLite backup API 备份→校验结构/行数/完整性→迁移→结构/数据验证→独立 JSONL 审计），不是正式库时仍按普通安全规则（已验证备份+事务迁移）。备份与目标相同（别名）或备份已存在时拒绝、不覆盖；确认错误/缺参拒绝；路径别名（相对、`..`、硬链接、目录 junction）必须带正确授权；迁移异常用已验证备份兜底恢复；迁移后验证失败恢复且不报告成功；审计至少记录 started/success/failed（不回显确认字符串）。
+- 正式迁移前：实际配置路径 `D:\ymy\jj-agent\data\fund_agent.db`，无 WAL/SHM/journal 侧车、无相关并发写入进程、integrity/quick_check ok、55表/133索引、无组合表；SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`；关键表行数（master120/share149/nav245656/aum683/fee90/subscription12）、净值最大日期2026-11-23、registry `c01499f1…`、62归档集合哈希 `e00902b2…` 已快照。
+- 正式备份：SQLite backup API 生成 `data/backups/phase3b9_22/fund_agent_pre_portfolio_migration_20261218_130845.db`，SHA256 `401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348`、401,461,248字节、integrity ok、55表逐行内容与迁移前一致。审计：`data/backups/phase3b9_22/production_migration_audit.jsonl` started 05:08:46Z → success 05:09:39Z（复制到 evidence）。
+- 正式迁移 exit 0：`backup_verified=true`、`is_production_target=true`、8项验证全 true、`changed=true`；仅新增 `portfolio/portfolio_holding/portfolio_snapshot/portfolio_snapshot_holding` 与4索引，FK为3个ON DELETE CASCADE、`foreign_key_check`空、integrity ok；原55表结构及逐行哈希55/55一致、133原索引保留；组合四表均为0行。迁移后正式库 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800`；前瞻registry/62归档与门禁不变。
+- 正式工作台只读验证：`inspect_portfolio_schema` initialized=true 四表0行；页面 AppTest 无异常、显示空组合引导、运行前后正式库SHA不变、未创建测试组合/快照；迁移后 `--check` exit0。
+- 新增 `tests/test_3b9_22_production_migration.py` 17项（临时哨兵正式库）：普通apply仍拒绝正式库、无确认/错误确认/缺db备份审计拒绝、正式别名无授权拒绝、备份同路径/已存在拒绝、临时库成功+WAL backup API、授权哨兵成功、SQL中途失败回滚、模拟后验失败恢复不报成功、二次幂等。RED 为入口不存在（collection error）；GREEN `17 passed`（含1项按逻辑等价修正断言）；联合回归 `66 passed, 1 warning in 70.62s`；完整 pytest 无 `-k`/`--deselect` **`4819 passed, 1 warning in 1677.40s (0:27:57)`**，0 failed、0 skipped、0 deselected，exit 0。测试后正式库仍为迁移后SHA、同上四表0行、integrity ok、无侧车。
+- 交付：`reports/phase3B9_22_production_migration.md`、`reports/evidence/phase3B9_22/`。

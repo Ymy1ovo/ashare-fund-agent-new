@@ -1,0 +1,13 @@
+2026-12-18 13:11:01.446 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+before page sha {'sha256': '5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e', 'size': 401489920, 'mtime_ns': 1797570560352060800}
+inspect {"initialized": true, "tables": {"portfolio": {"exists": true, "rows": 0}, "portfolio_holding": {"exists": true, "rows": 0}, "portfolio_snapshot": {"exists": true, "rows": 0}, "portfolio_snapshot_holding": {"exists": true, "rows": 0}}, "reasons": []}
+list_portfolios []
+exceptions []
+场外基金组合分析工作台 True
+还没有组合 True
+投资研究辅助 True
+不接入支付宝 True
+metrics {}
+after page sha {'sha256': '5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e', 'size': 401489920, 'mtime_ns': 1797570560352060800}
+UNCHANGED_BY_PAGE True
+list_after []

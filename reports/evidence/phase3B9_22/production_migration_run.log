@@ -1,0 +1,31 @@
+{
+  "db": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "backup": "data\\backups\\phase3b9_22\\fund_agent_pre_portfolio_migration_20261218_130845.db",
+  "backup_verified": true,
+  "backup_integrity_check": "ok",
+  "backup_sha256": "401e1904fa248f70bef981e08ea6b28e21c11eb31cb76f5c9eb9f926853c6348",
+  "is_production_target": true,
+  "verification": {
+    "passed": true,
+    "checks": {
+      "integrity_ok": true,
+      "tables_exact": true,
+      "original_tables_preserved": true,
+      "columns_exact": true,
+      "indexes_present": true,
+      "foreign_keys_exact": true,
+      "foreign_key_check_empty": true,
+      "check_constraints_present": true
+    },
+    "reasons": []
+  },
+  "changed": true,
+  "already_initialized": false,
+  "tables": {
+    "portfolio": 0,
+    "portfolio_holding": 0,
+    "portfolio_snapshot": 0,
+    "portfolio_snapshot_holding": 0
+  },
+  "migration_file": "phase3b9_19_portfolio.sql"
+}

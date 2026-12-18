@@ -1,0 +1,7 @@
+sha 5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e
+size 401489920 mtime_ns 1797570560352060800
+integrity ok fk []
+tables 59
+portfolio counts {'portfolio': 0, 'portfolio_holding': 0, 'portfolio_snapshot': 0, 'portfolio_snapshot_holding': 0}
+nav rows/max (245656, '2026-11-23')
+sidecars {'-wal': False, '-shm': False, '-journal': False}

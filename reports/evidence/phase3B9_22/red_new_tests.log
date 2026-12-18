@@ -1,0 +1,11 @@
+
+=================================== ERRORS ====================================
+_________ ERROR collecting tests/test_3b9_22_production_migration.py __________
+tests\test_3b9_22_production_migration.py:27: in <module>
+    CONFIRM = M.PRODUCTION_CONFIRMATION
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.portfolio.migration_cli' has no attribute 'PRODUCTION_CONFIRMATION'
+=========================== short test summary info ===========================
+ERROR tests/test_3b9_22_production_migration.py - AttributeError: module 'app...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.36s

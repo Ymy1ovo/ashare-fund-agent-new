@@ -1,0 +1,13 @@
+configured_database_path D:\ymy\jj-agent\data\fund_agent.db
+resolved D:\ymy\jj-agent\data\fund_agent.db
+exists True is_file True
+sidecar (main) True 401461248
+sidecar -wal False None
+sidecar -shm False None
+sidecar -journal False None
+sha256 e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b size 401461248 mtime_ns 1796087364436571000
+integrity ok
+journal_mode delete
+tables 55
+portfolio_tables []
+quick_check ok

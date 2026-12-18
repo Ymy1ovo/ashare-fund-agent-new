@@ -1,0 +1,6 @@
+DB {'path': 'D:\\ymy\\jj-agent\\data\\fund_agent.db', 'resolved': 'D:\\ymy\\jj-agent\\data\\fund_agent.db', 'sha256': 'e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b', 'size': 401461248, 'mtime_ns': 1796087364436571000, 'integrity_check': 'ok', 'journal_mode': 'delete'}
+tables 55 indexes 133 portfolio []
+sidecars {'-wal': (False, None), '-shm': (False, None), '-journal': (False, None)}
+nav max 2026-11-23
+forward {'registry_sha256': 'c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda', 'response_files': 62, 'response_set_sha256': 'e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698'}
+key counts {'fund_master': 120, 'fund_share_classes': 149, 'fund_nav_daily': 245656, 'fund_aum_history': 683, 'fund_fee_rules': 90, 'fund_subscription_status': 12}

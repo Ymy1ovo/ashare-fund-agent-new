@@ -1,0 +1,9 @@
+original tables identical: 55 / 55 diffs: []
+original indexes preserved: True
+new tables: ['portfolio', 'portfolio_holding', 'portfolio_snapshot', 'portfolio_snapshot_holding']
+new indexes: ['idx_portfolio_holding_fund', 'idx_portfolio_holding_portfolio', 'idx_portfolio_snapshot_holding_snapshot', 'idx_portfolio_snapshot_portfolio']
+portfolio row counts: {'portfolio': 0, 'portfolio_holding': 0, 'portfolio_snapshot': 0, 'portfolio_snapshot_holding': 0}
+after db: {'path': 'D:\\ymy\\jj-agent\\data\\fund_agent.db', 'resolved': 'D:\\ymy\\jj-agent\\data\\fund_agent.db', 'sha256': '5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e', 'size': 401489920, 'mtime_ns': 1797570560352060800, 'integrity_check': 'ok', 'foreign_key_check': [], 'journal_mode': 'delete'}
+before db sha/size/mtime: e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b 401461248 1796087364436571000
+after db sha/size/mtime: 5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e 401489920 1797570560352060800
+forward identical: True
