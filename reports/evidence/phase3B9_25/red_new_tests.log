@@ -1,0 +1,183 @@
+FFF.FFFFFF                                                               [100%]
+================================== FAILURES ===================================
+______________________ test_ma_window_changes_input_hash ______________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_ma_window_changes_input_h0/test_market.db')
+
+    def test_ma_window_changes_input_hash(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 6})
+        r20 = _run_engine(temp_db, dates, MovingAverageTrendStrategy(ma_window=20))
+        r60 = _run_engine(temp_db, dates, MovingAverageTrendStrategy(ma_window=60))
+>       assert r20.input_hash != r60.input_hash
+E       AssertionError: assert 'ecba6c3f36f2d0e5' != 'ecba6c3f36f2d0e5'
+E        +  where 'ecba6c3f36f2d0e5' = BacktestResult(run_id='9939cf717d44473c', config=BacktestConfig(start_date='2024-01-02', end_date='2024-01-09', initia...00'}, effective_formal_valuation=False, dividend_confirmations=[], dividend_settlements=[], corporate_action_ledger=[]).input_hash
+E        +  and   'ecba6c3f36f2d0e5' = BacktestResult(run_id='bc81190ad1f64120', config=BacktestConfig(start_date='2024-01-02', end_date='2024-01-09', initia...00'}, effective_formal_valuation=False, dividend_confirmations=[], dividend_settlements=[], corporate_action_ledger=[]).input_hash
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:60: AssertionError
+___________________ test_same_params_repeat_run_hash_stable ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_same_params_repeat_run_ha0/test_market.db')
+
+    def test_same_params_repeat_run_hash_stable(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 6})
+        r1 = _run_engine(temp_db, dates, MovingAverageTrendStrategy(ma_window=20))
+        r2 = _run_engine(temp_db, dates, MovingAverageTrendStrategy(ma_window=20))
+        assert r1.input_hash == r2.input_hash
+>       assert r1.strategy_params_hash == r2.strategy_params_hash
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'BacktestResult' object has no attribute 'strategy_params_hash'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:71: AttributeError
+_____________ test_weights_change_input_hash_and_key_order_stable _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_weights_change_input_hash0/test_market.db')
+
+    def test_weights_change_input_hash_and_key_order_stable(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 6, "510500": [20.0] * 6})
+        a = _run_engine(temp_db, dates,
+                        BuyAndHoldStrategy(weights={"510300": 0.75, "510500": 0.25}),
+                        codes=("510300", "510500"))
+        b = _run_engine(temp_db, dates,
+                        BuyAndHoldStrategy(weights={"510500": 0.25, "510300": 0.75}),
+                        codes=("510300", "510500"))
+        c = _run_engine(temp_db, dates,
+                        BuyAndHoldStrategy(weights={"510300": 0.5, "510500": 0.5}),
+                        codes=("510300", "510500"))
+        assert a.input_hash == b.input_hash  # 键顺序不影响
+>       assert a.strategy_params_hash == b.strategy_params_hash
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'BacktestResult' object has no attribute 'strategy_params_hash'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:86: AttributeError
+________________ test_strategy_params_persisted_and_read_back _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_strategy_params_persisted0/test_market.db')
+
+    def test_strategy_params_persisted_and_read_back(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 6, "510500": [20.0] * 6})
+        result = _run_engine(
+            temp_db, dates,
+            BuyAndHoldStrategy(weights={"510300": 0.75, "510500": 0.25}),
+            codes=("510300", "510500"))
+        perf = compute_performance(result.daily, result.trades, result.orders,
+                                   result.initial_cash)
+        save_result(result, perf, db_path=temp_db)
+        with get_connection(temp_db) as conn:
+            row = conn.execute(
+                "SELECT config_json, summary_json, input_hash FROM backtest_runs "
+                "WHERE run_id=?", (result.run_id,)).fetchone()
+        config_json, summary_json, stored_hash = json.loads(row[0]), json.loads(row[1]), row[2]
+>       snap_cfg = config_json["strategy_params_snapshot"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'strategy_params_snapshot'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:115: KeyError
+_______________ test_replay_uses_original_weights_not_defaults ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_replay_uses_original_weig0/test_market.db')
+
+    def test_replay_uses_original_weights_not_defaults(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 6, "510500": [20.0] * 6})
+        result = _run_engine(
+            temp_db, dates,
+            BuyAndHoldStrategy(weights={"510300": 0.75, "510500": 0.25}),
+            codes=("510300", "510500"))
+        perf = compute_performance(result.daily, result.trades, result.orders,
+                                   result.initial_cash)
+        save_result(result, perf, db_path=temp_db)
+        from app.replay.runner import replay_backtest
+        outcome = replay_backtest(result.run_id, db_path=temp_db,
+                                  execution_mode="research_sandbox", force=True)
+        assert outcome.status == "research_success", outcome.reason
+>       assert outcome.extra["params_consistent"] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'params_consistent'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:151: KeyError
+__________ test_historical_missing_weights_refused_and_row_unchanged __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_historical_missing_weight0/test_market.db')
+
+    def test_historical_missing_weights_refused_and_row_unchanged(temp_db):
+        from tests.test_replay_3a3_2_3_1 import _insert_backtest
+        _insert_backtest(temp_db, "bt_legacy_noweights", strategy="buy_and_hold")
+        with get_connection(temp_db) as conn:
+            before = conn.execute(
+                "SELECT * FROM backtest_runs WHERE run_id='bt_legacy_noweights'"
+            ).fetchone()
+        from app.replay.manifest import backtest_manifest
+        item = next(i for i in backtest_manifest(db_path=temp_db)
+                    if i["source_id"] == "bt_legacy_noweights")
+>       assert "strategy_param:weights" in item["missing_params"]
+E       AssertionError: assert 'strategy_param:weights' in []
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:175: AssertionError
+_________________ test_replay_refused_on_params_hash_mismatch _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_replay_refused_on_params_0/test_market.db')
+
+    def test_replay_refused_on_params_hash_mismatch(temp_db):
+        result = _save_ma_run(temp_db)
+    
+        def mutate(cfg, summ):
+            cfg["strategy_params_snapshot"]["params"]["ma_window"] = 60
+            summ["strategy_params_snapshot"]["params"]["ma_window"] = 60
+    
+>       _tamper_snapshot(temp_db, result.run_id, mutate)
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_3b9_25_strategy_parameter_fidelity.py:206: in _tamper_snapshot
+    mutate(config_json, summary_json)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cfg = {'allow_partial_fill': False, 'annualization': 252, 'apply_cash_distributions': True, 'apply_corporate_actions': True, ...}
+summ = {'accounting_basis': 'research_sandbox', 'corporate_action_ledger': [], 'cost_semantics': 'commission+taxes+slippage', 'dividend_confirmations': [], ...}
+
+    def mutate(cfg, summ):
+>       cfg["strategy_params_snapshot"]["params"]["ma_window"] = 60
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'strategy_params_snapshot'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:217: KeyError
+________________ test_replay_refused_on_unknown_schema_version ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_replay_refused_on_unknown0/test_market.db')
+
+    def test_replay_refused_on_unknown_schema_version(temp_db):
+>       from app.backtest.strategy_params import strategy_params_hash
+E       ModuleNotFoundError: No module named 'app.backtest.strategy_params'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:229: ModuleNotFoundError
+_________ test_validation_grid_ma_windows_have_distinct_fingerprints __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-973/test_validation_grid_ma_window0/test_market.db')
+
+    def test_validation_grid_ma_windows_have_distinct_fingerprints(temp_db):
+        from app.validation.runner import _run_backtest
+        from app.validation.config import ValidationConfig
+        dates = _seed_market(temp_db, {"510300": [10.0] * 10})
+        cfg_base = ValidationConfig(execution_mode="research_sandbox")
+        hashes = {}
+        for window in (5, 20, 60):
+            cfg = cfg_base.build_backtest_config(dates[0], dates[-1])
+            result, _perf, payload = _run_backtest(
+                cfg, MovingAverageTrendStrategy(ma_window=window),
+                ["510300"], None, db_path=temp_db)
+            hashes[window] = result.input_hash
+>           assert result.strategy_params_snapshot["params"]["ma_window"] == window
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'BacktestResult' object has no attribute 'strategy_params_snapshot'
+
+tests\test_3b9_25_strategy_parameter_fidelity.py:259: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_ma_window_changes_input_hash
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_same_params_repeat_run_hash_stable
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_weights_change_input_hash_and_key_order_stable
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_strategy_params_persisted_and_read_back
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_replay_uses_original_weights_not_defaults
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_historical_missing_weights_refused_and_row_unchanged
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_replay_refused_on_params_hash_mismatch
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_replay_refused_on_unknown_schema_version
+FAILED tests/test_3b9_25_strategy_parameter_fidelity.py::test_validation_grid_ma_windows_have_distinct_fingerprints
+9 failed, 1 passed in 19.99s

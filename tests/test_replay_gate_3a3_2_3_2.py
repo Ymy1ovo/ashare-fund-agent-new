@@ -167,7 +167,7 @@ def test_corporate_action_load_failure_aborts_replay(temp_db, monkeypatch):
                                    "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
                                    "transfer_fee_rate": 0.0},
                          "instrument_overrides": {}, "lot_size_override": None,
-                         "strategy_params": {},
+                         "strategy_params": {"weights": {}},
                      })
 
     def _boom(**kwargs):
@@ -269,7 +269,7 @@ def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, forma
                                    "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
                                    "transfer_fee_rate": 0.0},
                          "instrument_overrides": {}, "lot_size_override": None,
-                         "strategy_params": {},
+                         "strategy_params": {"weights": {}},
                      })
 
     called = {"save": False}
@@ -324,7 +324,7 @@ def test_backtest_non_formal_basis_rejected(temp_db, monkeypatch):
                                    "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
                                    "transfer_fee_rate": 0.0},
                          "instrument_overrides": {}, "lot_size_override": None,
-                         "strategy_params": {},
+                         "strategy_params": {"weights": {}},
                      })
     called = {"save": False}
     monkeypatch.setattr(storage_mod, "save_result",
@@ -373,7 +373,7 @@ def test_save_failure_leaves_no_success_attempt(temp_db, monkeypatch):
                                    "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
                                    "transfer_fee_rate": 0.0},
                          "instrument_overrides": {}, "lot_size_override": None,
-                         "strategy_params": {},
+                         "strategy_params": {"weights": {}},
                      })
 
     def _explode(*a, **k):
@@ -438,7 +438,7 @@ def _real_backtest_source(temp_db):
                                    "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
                                    "transfer_fee_rate": 0.0},
                          "instrument_overrides": {}, "lot_size_override": None,
-                         "strategy_params": {},
+                         "strategy_params": {"weights": {}},
                      })
     return dates
 
@@ -477,7 +477,7 @@ def test_no_duplicate_corporate_action_booking_on_repeat(temp_db):
                                    "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
                                    "transfer_fee_rate": 0.0},
                          "instrument_overrides": {}, "lot_size_override": None,
-                         "strategy_params": {},
+                         "strategy_params": {"weights": {}},
                      })
     first = replay_backtest("bt_ca2", db_path=temp_db)
     with get_connection(temp_db) as conn:

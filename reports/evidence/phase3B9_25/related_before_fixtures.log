@@ -1,0 +1,1006 @@
+........................................................................ [ 14%]
+...............................F........................................ [ 29%]
+........................................................................ [ 44%]
+......................F..........FFF.FF.FF...F.......FFFFFFFF.F.F....... [ 59%]
+..FF.....FFFF........................................................... [ 74%]
+........................................................................ [ 89%]
+.......F..........................................                       [100%]
+================================== FAILURES ===================================
+________________ test_same_day_order_sequence_is_deterministic ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_same_day_order_sequence_i0/test_market.db')
+
+    def test_same_day_order_sequence_is_deterministic(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 4, "510500": [20.0] * 4})
+        strategy = _FixedStrategy({
+            dates[0]: [TargetWeight("510500", 0.5), TargetWeight("510300", 0.5)],
+        })
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=100000)
+        first = BacktestEngine(config, strategy, db_path=temp_db).run(
+            ["510300", "510500"], indicator_version=None)
+        second = BacktestEngine(config, strategy, db_path=temp_db).run(
+            ["510300", "510500"], indicator_version=None)
+        assert [(t.code, t.trade_date, t.quantity, t.price) for t in first.trades] == \
+               [(t.code, t.trade_date, t.quantity, t.price) for t in second.trades]
+>       assert first.input_hash == second.input_hash
+E       AssertionError: assert '3a78e3daca182003' == 'abd2238abd528f4f'
+E         
+E         - abd2238abd528f4f
+E         + 3a78e3daca182003
+
+tests\test_backtest_integration.py:189: AssertionError
+_______________________ test_manifest_counts_backtests ________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_manifest_counts_backtests0/test_market.db')
+
+    def test_manifest_counts_backtests(temp_db):
+        _insert_backtest(temp_db, "bt_legacy_bh", strategy="buy_and_hold")
+        _insert_backtest(temp_db, "bt_legacy_ma", strategy="ma_trend")  # 缺 ma_window
+        _insert_backtest(temp_db, "bt_formal", strategy="buy_and_hold",
+                         accounting="ca-v2-receivable")
+        _insert_backtest(temp_db, "bt_unknown", strategy="buy_and_hold",
+                         accounting=None)
+    
+        records = {item["source_id"]: item for item in backtest_manifest(db_path=temp_db)}
+>       assert records["bt_legacy_bh"]["classification"] == CLASS_LEGACY
+E       AssertionError: assert 'non_replayable' == 'legacy'
+E         
+E         - legacy
+E         + non_replayable
+
+tests\test_replay_3a3_2_3_1.py:143: AssertionError
+______________ test_replay_creates_new_record_and_registers_link ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_creates_new_record0/test_market.db')
+
+    def test_replay_creates_new_record_and_registers_link(temp_db):
+        _seed_replayable_backtest(temp_db)
+        outcome = replay_backtest("bt_runnable", db_path=temp_db)
+>       assert outcome.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:314: AssertionError
+___________________ test_replay_is_idempotent_without_force ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_is_idempotent_with0/test_market.db')
+
+    def test_replay_is_idempotent_without_force(temp_db):
+        _seed_replayable_backtest(temp_db)
+        first = replay_backtest("bt_runnable", db_path=temp_db)
+        second = replay_backtest("bt_runnable", db_path=temp_db)
+>       assert first.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:356: AssertionError
+___________________ test_replay_force_creates_second_record ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_force_creates_seco0/test_market.db')
+
+    def test_replay_force_creates_second_record(temp_db):
+        _seed_replayable_backtest(temp_db)
+        first = replay_backtest("bt_runnable", db_path=temp_db)
+        second = replay_backtest("bt_runnable", force=True, db_path=temp_db)
+>       assert second.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:370: AssertionError
+__________________ test_replay_many_isolates_single_failure ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_many_isolates_sing0/test_market.db')
+
+    def test_replay_many_isolates_single_failure(temp_db):
+        _seed_replayable_backtest(temp_db)
+        _insert_backtest(temp_db, "bt_broken", strategy="ma_trend")
+        outcomes = replay_many(BACKTEST, ["bt_broken", "bt_runnable"], db_path=temp_db)
+        by_source = {item.source_id: item for item in outcomes}
+        assert by_source["bt_broken"].status == STATUS_FAILED
+>       assert by_source["bt_runnable"].status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:406: AssertionError
+___________________ test_replay_resumes_after_interruption ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_resumes_after_inte0/test_market.db')
+
+    def test_replay_resumes_after_interruption(temp_db):
+        """中断后重跑：已成功的跳过，未做的继续做完。"""
+        _seed_replayable_backtest(temp_db)
+        _insert_backtest(temp_db, "bt_broken", strategy="ma_trend")
+    
+        # 第一次只处理前一条，模拟中断
+        first = replay_many(BACKTEST, ["bt_runnable"], db_path=temp_db)
+>       assert first[0].status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:416: AssertionError
+____________________ test_replay_refuses_non_formal_result ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_refuses_non_formal0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890225D0>
+
+    def test_replay_refuses_non_formal_result(temp_db, monkeypatch):
+        """重放拿到的若不是正式口径，必须记为失败，不得写正式记录。"""
+        dates = _seed_replayable_backtest(temp_db)
+    
+        import app.backtest.engine as engine_mod
+    
+        class _FakeResult:
+            run_id = "fake0001"
+            accounting_basis = "disabled_non_official"
+            formal_valuation = False
+            daily: list = []
+            trades: list = []
+            orders: list = []
+            initial_cash = 100000.0
+            input_hash = "fakehash"
+    
+        class _FakeEngine:
+            corporate_action_digest = None
+    
+            def __init__(self, *args, **kwargs):
+                pass
+    
+            def run(self, *args, **kwargs):
+                return _FakeResult()
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _FakeEngine)
+        outcome = replay_backtest("bt_runnable", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_runnable', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_3a3_2_3_1.py:476: AssertionError
+___________________ test_pending_sources_lists_only_legacy ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_pending_sources_lists_onl0/test_market.db')
+
+    def test_pending_sources_lists_only_legacy(temp_db):
+        _insert_backtest(temp_db, "bt_legacy_bh", strategy="buy_and_hold")
+        _insert_backtest(temp_db, "bt_formal", strategy="buy_and_hold",
+                         accounting="ca-v2-receivable")
+        _insert_backtest(temp_db, "bt_ma", strategy="ma_trend")
+        targets = pending_sources(BACKTEST, db_path=temp_db)
+>       assert targets == ["bt_legacy_bh"]
+E       AssertionError: assert [] == ['bt_legacy_bh']
+E         
+E         Right contains one more item: 'bt_legacy_bh'
+E         Use -v to get more diff
+
+tests\test_replay_3a3_2_3_1.py:488: AssertionError
+______________ test_corporate_action_load_failure_aborts_replay _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_corporate_action_load_fai0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890D5A10>
+
+    def test_corporate_action_load_failure_aborts_replay(temp_db, monkeypatch):
+        """公司行为事件表读取失败 → 重放失败，不写正式记录。"""
+        import app.backtest.corporate_actions as ca
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_ca", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        def _boom(**kwargs):
+            raise RuntimeError("no such table: corporate_actions")
+    
+        monkeypatch.setattr(ca, "load_actions", _boom)
+        before = _count(temp_db, "backtest_runs")
+        outcome = replay_backtest("bt_ca", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+        assert _count(temp_db, "backtest_runs") == before
+        rows = _attempts(temp_db, BACKTEST)
+>       assert rows[0]["status"] == STATUS_FAILED
+               ^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_replay_gate_3a3_2_3_2.py:182: IndexError
+_____________ test_backtest_non_boolean_formal_valuation_fails[1] _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890F0C90>
+formal = 1
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+_____________ test_backtest_non_boolean_formal_valuation_fails[0] _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form1/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890222D0>
+formal = 0
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+____________ test_backtest_non_boolean_formal_valuation_fails[yes] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form2/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890FB390>
+formal = 'yes'
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+___________ test_backtest_non_boolean_formal_valuation_fails[True] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form3/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C8911CA10>
+formal = 'True'
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+__________ test_backtest_non_boolean_formal_valuation_fails[formal4] __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form4/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890F6950>
+formal = [1]
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+__________ test_backtest_non_boolean_formal_valuation_fails[formal5] __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form5/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C89015710>
+formal = (1,)
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+__________ test_backtest_non_boolean_formal_valuation_fails[formal6] __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form6/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C88E7A810>
+formal = {'a': 1}
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+____________ test_backtest_non_boolean_formal_valuation_fails[1.0] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_backtest_non_boolean_form7/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C8910C490>
+formal = 1.0
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:302: AssertionError
+_________________ test_save_failure_leaves_no_success_attempt _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_save_failure_leaves_no_su0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026C890D6210>
+
+    def test_save_failure_leaves_no_success_attempt(temp_db, monkeypatch):
+        """新记录保存失败 → failed，且库里没有新记录。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_savefail", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        def _explode(*a, **k):
+            raise OSError("disk full")
+    
+        monkeypatch.setattr(storage_mod, "save_result", _explode)
+        before = _count(temp_db, "backtest_runs")
+        outcome = replay_backtest("bt_savefail", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "disk full" in outcome.reason
+E       AssertionError: assert 'disk full' in '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）'
+E        +  where '策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）' = ReplayOutcome(source_id='bt_savefail', status='failed', replay_id=None, reason='策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）', attempt_id=None, extra={'execution_mode': 'formal', 'params_consistent': False}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:386: AssertionError
+________________ test_repeat_replay_does_not_duplicate_success ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_repeat_replay_does_not_du0/test_market.db')
+
+    def test_repeat_replay_does_not_duplicate_success(temp_db):
+        """同一 source 重复执行：第二次 skipped，success 行恒为 1。"""
+        _real_backtest_source(temp_db)
+        first = replay_backtest("bt_idem", db_path=temp_db)
+>       assert first.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_gate_3a3_2_3_2.py:450: AssertionError
+____________ test_replay_backtest_writes_corporate_action_details _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_backtest_writes_co0/test_market.db')
+
+    def test_replay_backtest_writes_corporate_action_details(temp_db):
+        """缺陷 A 回归：重放必须把公司行为应用与分红应收明细写进同一个库。"""
+        dates = _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_1", start=dates[0], end=dates[-1])
+    
+        out = replay_backtest("src_bh_1", db_path=temp_db)
+>       assert out.status == STATUS_SUCCESS, out.reason
+E       AssertionError: 策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）
+E       assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:150: AssertionError
+_______________ test_replay_backtest_details_not_cross_database _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_backtest_details_n0/test_market.db')
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_backtest_details_n0')
+
+    def test_replay_backtest_details_not_cross_database(temp_db, tmp_path):
+        """明细、记录、attempt 必须全在同一个库，不出现跨库写入。"""
+        dates = _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_2", start=dates[0], end=dates[-1])
+    
+        other = tmp_path / "other.db"
+        init_db(db_path=other)
+    
+        out = replay_backtest("src_bh_2", db_path=temp_db)
+>       assert out.status == STATUS_SUCCESS, out.reason
+E       AssertionError: 策略参数不可证明，拒绝忠实重放：缺少 weights（历史记录未保存实际权重，不得用默认等权补齐）
+E       assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:181: AssertionError
+___________ test_supersession_marks_old_attempt_without_touching_it ___________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_supersession_marks_old_at0/test_market.db')
+
+    def test_supersession_marks_old_attempt_without_touching_it(temp_db):
+        """失效标记是追加式的：旧 attempt 行原样保留，只新增关系记录。"""
+        _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_3",
+                          start="2024-01-02", end="2024-06-28")
+        out = replay_backtest("src_bh_3", db_path=temp_db)
+>       assert out.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:328: AssertionError
+_______________ test_superseded_attempt_not_counted_as_success ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_superseded_attempt_not_co0/test_market.db')
+
+    def test_superseded_attempt_not_counted_as_success(temp_db):
+        """被取代的旧结果不得再算成功重放。"""
+        _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_4",
+                          start="2024-01-02", end="2024-06-28")
+        out = replay_backtest("src_bh_4", db_path=temp_db)
+        assert find_success("backtest", "src_bh_4", temp_db) == out.replay_id
+    
+>       start_supersession("backtest", "src_bh_4",
+                           superseded_attempt_id=out.attempt_id,
+                           reason=REASON_MISSING_DETAILS, db_path=temp_db)
+
+tests\test_replay_fix_3a3_2_3_6_1.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+record_kind = 'backtest', source_record_id = 'src_bh_4'
+superseded_attempt_id = None, reason = 'missing_corporate_action_details'
+db_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_superseded_attempt_not_co0/test_market.db')
+
+    def start_supersession(
+        record_kind: str,
+        source_record_id: str,
+        *,
+        superseded_attempt_id: str,
+        reason: str,
+        db_path=None,
+    ) -> str:
+        """标记一条旧重放结果「已被取代」，返回 supersession_id。
+    
+        追加式：旧 attempt 行一律不改（`status` 仍是当年真实的 success），
+        只在这里新增一条关系记录。同一 attempt 只能被失效一次。
+        """
+        init_replay_schema(db_path)
+        with get_connection(db_path) as conn:
+            existing = conn.execute(
+                "SELECT supersession_id FROM replay_supersessions "
+                "WHERE superseded_attempt_id=?", (superseded_attempt_id,)
+            ).fetchone()
+            if existing is not None:
+                return str(existing[0])
+            row = conn.execute(
+                "SELECT replay_record_id FROM replay_attempts WHERE attempt_id=?",
+                (superseded_attempt_id,),
+            ).fetchone()
+            if row is None:
+>               raise ReplayError(f"待失效的 attempt 不存在：{superseded_attempt_id}")
+E               app.replay.manifest.ReplayError: 待失效的 attempt 不存在：None
+
+app\replay\registry.py:228: ReplayError
+_____________ test_superseded_replay_can_run_again_without_force ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_superseded_replay_can_run0/test_market.db')
+
+    def test_superseded_replay_can_run_again_without_force(temp_db):
+        """旧结果被取代后，重新执行不需要 force。"""
+        dates = _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_5", start=dates[0], end=dates[-1])
+        first = replay_backtest("src_bh_5", db_path=temp_db)
+>       assert first.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:377: AssertionError
+________________________ test_supersession_idempotent _________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_supersession_idempotent0/test_market.db')
+
+    def test_supersession_idempotent(temp_db):
+        """同一 attempt 重复标记返回同一个 supersession_id，不产生重复关系。"""
+        _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_6",
+                          start="2024-01-02", end="2024-06-28")
+        out = replay_backtest("src_bh_6", db_path=temp_db)
+    
+>       a = start_supersession("backtest", "src_bh_6",
+                               superseded_attempt_id=out.attempt_id,
+                               reason=REASON_MISSING_DETAILS, db_path=temp_db)
+
+tests\test_replay_fix_3a3_2_3_6_1.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+record_kind = 'backtest', source_record_id = 'src_bh_6'
+superseded_attempt_id = None, reason = 'missing_corporate_action_details'
+db_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_supersession_idempotent0/test_market.db')
+
+    def start_supersession(
+        record_kind: str,
+        source_record_id: str,
+        *,
+        superseded_attempt_id: str,
+        reason: str,
+        db_path=None,
+    ) -> str:
+        """标记一条旧重放结果「已被取代」，返回 supersession_id。
+    
+        追加式：旧 attempt 行一律不改（`status` 仍是当年真实的 success），
+        只在这里新增一条关系记录。同一 attempt 只能被失效一次。
+        """
+        init_replay_schema(db_path)
+        with get_connection(db_path) as conn:
+            existing = conn.execute(
+                "SELECT supersession_id FROM replay_supersessions "
+                "WHERE superseded_attempt_id=?", (superseded_attempt_id,)
+            ).fetchone()
+            if existing is not None:
+                return str(existing[0])
+            row = conn.execute(
+                "SELECT replay_record_id FROM replay_attempts WHERE attempt_id=?",
+                (superseded_attempt_id,),
+            ).fetchone()
+            if row is None:
+>               raise ReplayError(f"待失效的 attempt 不存在：{superseded_attempt_id}")
+E               app.replay.manifest.ReplayError: 待失效的 attempt 不存在：None
+
+app\replay\registry.py:228: ReplayError
+____________ test_replay_sandbox_runs_without_formal_success_stamp ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-975/test_replay_sandbox_runs_witho0/test_market.db')
+
+    def test_replay_sandbox_runs_without_formal_success_stamp(temp_db):
+        proc = _insert_replay_backtest(temp_db)
+        from app.replay.runner import replay_backtest
+        outcome = replay_backtest(proc, db_path=temp_db,
+                                  execution_mode="research_sandbox")
+>       assert outcome.status == "research_success"
+E       AssertionError: assert 'failed' == 'research_success'
+E         
+E         - research_success
+E         + failed
+
+tests\test_3b9_23_gate_enforcement.py:307: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_backtest_integration.py::test_same_day_order_sequence_is_deterministic
+FAILED tests/test_replay_3a3_2_3_1.py::test_manifest_counts_backtests - Asser...
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_creates_new_record_and_registers_link
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_is_idempotent_without_force
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_force_creates_second_record
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_many_isolates_single_failure
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_resumes_after_interruption
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_refuses_non_formal_result
+FAILED tests/test_replay_3a3_2_3_1.py::test_pending_sources_lists_only_legacy
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_corporate_action_load_failure_aborts_replay
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[1]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[0]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[yes]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[True]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[formal4]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[formal5]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[formal6]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[1.0]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_save_failure_leaves_no_success_attempt
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_repeat_replay_does_not_duplicate_success
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_replay_backtest_writes_corporate_action_details
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_replay_backtest_details_not_cross_database
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_supersession_marks_old_attempt_without_touching_it
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_superseded_attempt_not_counted_as_success
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_superseded_replay_can_run_again_without_force
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_supersession_idempotent - a...
+FAILED tests/test_3b9_23_gate_enforcement.py::test_replay_sandbox_runs_without_formal_success_stamp
+27 failed, 455 passed, 1 warning in 248.45s (0:04:08)

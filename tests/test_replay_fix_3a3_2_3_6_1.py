@@ -77,6 +77,7 @@ def _insert_bh_source(db_path, run_id, *, start, end, code="510300"):
     """写一条 buy_and_hold 的历史源记录，参数全部 recorded。"""
     config = {
         "weights": {}, "start_date": start, "end_date": end,
+        "strategy_params": {"weights": {}},
         "initial_cash": 1_000_000.0, "execution_price": "open",
         "costs": {"commission_rate": 0.00025, "min_commission": 5.0,
                   "slippage_bps": 5.0, "slippage_fixed": 0.0,

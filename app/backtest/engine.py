@@ -17,6 +17,9 @@ from app.backtest.data import BarData, load_bars, load_calendar, load_pool
 from app.backtest.execution import Quote
 from app.backtest.models import DailySnapshot, Order, Trade
 from app.backtest.portfolio import Portfolio
+from app.backtest.strategy_params import (
+    strategy_parameter_snapshot, strategy_params_hash,
+)
 from app.backtest.strategies.base import Strategy, StrategyContext, TargetWeight
 from app import gates as gate_module
 
@@ -62,6 +65,9 @@ class BacktestResult:
     dividend_confirmations: list[dict[str, Any]] = field(default_factory=list)
     dividend_settlements: list[dict[str, Any]] = field(default_factory=list)
     corporate_action_ledger: list[dict[str, Any]] = field(default_factory=list)
+    # 3B-9.25：实际策略参数快照与指纹
+    strategy_params_snapshot: dict[str, Any] = field(default_factory=dict)
+    strategy_params_hash: str = ""
 
     def nav_series(self) -> pd.Series:
         if not self.daily:
@@ -84,6 +90,8 @@ class BacktestResult:
             "execution_mode": self.execution_mode,
             "gate_state": self.gate_state,
             "effective_formal_valuation": self.effective_formal_valuation,
+            "strategy_params_snapshot": self.strategy_params_snapshot,
+            "strategy_params_hash": self.strategy_params_hash,
             "start_date": self.config.start_date,
             "end_date": self.config.end_date,
             "execution_price": self.config.execution_price,
@@ -101,6 +109,7 @@ def _input_hash(
     *,
     corporate_action_version: str | None = None,
     corporate_action_digest: str | None = None,
+    strategy_snapshot: dict | None = None,
 ) -> str:
     """输入哈希：参数 + 策略 + ETF池 + 指标版本 + 快照 + 行情指纹 + 公司行为。
 
@@ -108,10 +117,14 @@ def _input_hash(
     - 口径版本号（`ca-v1`/`ca-v2` 这类，标记会计规则）；
     - **本次实际参与的事件数据 SHA256**（标记数据内容）。
     因此即使版本号不变，只要事件内容变化，input_hash 必然变化。
+    3B-9.25：实际策略对象参数快照一并纳入（治理字段除外）。
     """
+    if strategy_snapshot is None:
+        strategy_snapshot = strategy_parameter_snapshot(strategy)
     payload = {
         "config": config.as_dict(),
         "strategy": [strategy.name, strategy.version],
+        "strategy_params": strategy_snapshot,
         "codes": sorted(codes),
         "indicator_version": indicator_version,
         "snapshot_ids": dict(sorted(snapshot_ids.items())),
@@ -929,11 +942,13 @@ class BacktestEngine:
 
         actions_digest = ca.compute_events_digest(actions)
         self.corporate_action_digest = actions_digest
+        _strategy_snapshot = strategy_parameter_snapshot(self.strategy)
         input_hash = _input_hash(
             self.config, self.strategy, self.codes, indicator_version, snapshot_ids,
             _frame_hash(bars),
             corporate_action_version=ca_version,
             corporate_action_digest=actions_digest,
+            strategy_snapshot=_strategy_snapshot,
         )
         return BacktestResult(
             run_id=resolved_run_id,
@@ -963,4 +978,6 @@ class BacktestEngine:
             dividend_confirmations=list(self.dividend_confirmations),
             dividend_settlements=list(self.dividend_settlements),
             corporate_action_ledger=list(self.corporate_action_ledger),
+            strategy_params_snapshot=dict(_strategy_snapshot),
+            strategy_params_hash=strategy_params_hash(_strategy_snapshot),
         )

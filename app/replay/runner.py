@@ -201,7 +201,9 @@ def _make_strategy(source: dict):
         window = source["strategy_params"].get("ma_window")
         if window is None:
             raise ReplayError(f"{source['source_id']} 缺少 ma_window")
-        return MovingAverageTrendStrategy(ma_window=int(window))
+        return MovingAverageTrendStrategy(
+            ma_window=int(window),
+            codes=source["strategy_params"].get("codes"))
     if source["strategy_name"] == "buy_and_hold":
         weights = source["strategy_params"].get("weights") or {}
         return BuyAndHoldStrategy(weights=weights)
@@ -235,6 +237,25 @@ def replay_backtest(
                 source_id=source_id, status=STATUS_FAILED,
                 reason=str(exc),
                 extra={**exc.as_dict(), "execution_mode": execution_mode})
+    # 3B-9.25：参数快照/历史缺参在登记 attempt 前先拒绝，不猜默认值。
+    _orig_snapshot = source.get("strategy_params_snapshot") or {}
+    if _orig_snapshot:
+        from app.backtest.strategy_params import verify_strategy_snapshot
+        _snap_ok, _snap_reasons = verify_strategy_snapshot(
+            _orig_snapshot, source.get("strategy_params_hash") or None)
+        if not _snap_ok:
+            return ReplayOutcome(
+                source_id=source_id, status=STATUS_FAILED,
+                reason="策略参数快照不可忠实重放：" + "；".join(_snap_reasons),
+                extra={"execution_mode": execution_mode,
+                       "original_strategy_params": _orig_snapshot.get("params") or {},
+                       "params_consistent": False})
+    elif "strategy_param:weights" in (source.get("missing_params") or []):
+        return ReplayOutcome(
+            source_id=source_id, status=STATUS_FAILED,
+            reason="策略参数不可证明，拒绝忠实重放：缺少 weights"
+                   "（历史记录未保存实际权重，不得用默认等权补齐）",
+            extra={"execution_mode": execution_mode, "params_consistent": False})
     # 阶段3A.3.2.3.6.1：find_success 已排除被取代的 attempt，
     # 所以这里有值的都是「仍然有效」的重放，不需要 force 也能重跑被取代的那条。
     reopen = _pending_supersession(BACKTEST, source_id, db_path)
@@ -284,6 +305,15 @@ def replay_backtest(
             result.daily, result.trades, result.orders, result.initial_cash,
             annualization=config.annualization, risk_free_rate=config.risk_free_rate,
         )
+        # 3B-9.25：重放参数必须与原始快照一致，否则不算忠实重放。
+        _replay_params = (getattr(result, "strategy_params_snapshot", {})
+                          .get("params") or {})
+        _orig_params = _orig_snapshot.get("params") or {}
+        _params_consistent = (not _orig_snapshot) or (_replay_params == _orig_params)
+        if not _params_consistent:
+            raise ReplayError(
+                f"重放策略参数与原始快照不一致：original={_orig_params!r} "
+                f"replay={_replay_params!r}")
         if save:
             save_result(result, performance, db_path=db_path)
             if execution_mode != "research_sandbox":
@@ -319,6 +349,9 @@ def replay_backtest(
             "gate_state": dict(_gate_state),
             "total_return": performance.total_return,
             "corporate_action_digest": engine.corporate_action_digest,
+            "original_strategy_params": _orig_params,
+            "replay_strategy_params": _replay_params,
+            "params_consistent": _params_consistent,
         },
     )
 

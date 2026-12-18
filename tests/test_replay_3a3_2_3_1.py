@@ -79,7 +79,8 @@ def _insert_backtest(db_path, run_id, *, strategy="buy_and_hold",
                   "slippage_bps": 5.0, "slippage_fixed": 0.0,
                   "stamp_duty_rate": 0.0, "transfer_fee_rate": 0.0},
         "instrument_overrides": {}, "lot_size_override": None,
-        "strategy_params": {},
+        # 3B-9.25：显式记录等权权重（可证明），缺失则不得忠实重放。
+        "strategy_params": {"weights": {}},
     }
     if ma_window is not None:
         payload["strategy_params"]["ma_window"] = ma_window
@@ -302,7 +303,7 @@ def _seed_replayable_backtest(temp_db):
                       "slippage_bps": 5.0, "slippage_fixed": 0.0,
                       "stamp_duty_rate": 0.0, "transfer_fee_rate": 0.0},
             "instrument_overrides": {}, "lot_size_override": None,
-            "strategy_params": {},
+            "strategy_params": {"weights": {}},
         },
     )
     return dates

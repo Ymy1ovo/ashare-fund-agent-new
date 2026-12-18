@@ -19150,3 +19150,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_24_1_validation_reconciliation_coverage.py` 13项：regime 成功真实对账入 payload、正式失败阻断、沙盒失败留痕、benchmark 失败/缺字段汇总失败、insufficient 清 metrics 保对账（含失败上浮）、WF 缺字段失败、stress 失败失败、全 True 才 True、主过不掩 regime/benchmark、真实 `_run_backtest` 收集器缺失登记。RED `13 failed`；GREEN `13 passed in 25.37s`；相关回归 `509 passed, 1 warning in 230.88s`；完整 pytest 无 `-k`/`--deselect` **`4869 passed, 1 warning in 1789.08s (0:29:49)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
 - 交付：`reports/phase3B9_24_1_validation_reconciliation_coverage.md`、`reports/evidence/phase3B9_24_1/`。
+
+## 2026-12-18 — 阶段3B-9.25 ETF 回测策略参数指纹、持久化与忠实重放
+
+**实际策略对象参数快照进 input_hash 并双写 config/summary；manifest 验证快照后按原始参数重放并核对一致性；历史缺参明确拒绝且原行不动；不迁移正式库、不改历史参数/input_hash/门禁/信号算法。**
+
+- 新增 `app/backtest/strategy_params.py`：schema `strategy-params-v1`；ma_trend 提取 ma_window+codes、buy_and_hold 提取 weights（键排序规范化），未知/失败提取标记 `unprovable` 且不提取任意运行期属性；canonical JSON SHA256 参数哈希；治理字段不进参数哈希。
+- 引擎：`_input_hash` 纳入完整策略快照（同参稳定、改 MA/权重/成本必变、键序无关）；`BacktestResult` 新增 snapshot/hash 并进 meta。存储：快照+哈希同时写入 `config_json` 与 `summary_json`（复用既有 JSON 列，无 DB 迁移）；API 顶层暴露快照/哈希。
+- Manifest/重放：优先读快照并验证 schema/哈希/可证明性（分别记 hash_mismatch/schema unsupported/unprovable），验证通过标 `snapshot_verified` 且参数以快照为准（含 ma codes）；无快照历史记录中 buy_and_hold 缺 weights 不再默认补 {}，记 `strategy_param:weights` 缺失。Runner 执行前拒绝无效快照/缺权重历史（不登记 attempt），`_make_strategy` 用保存参数（含 codes），执行后比对重放快照与原始快照，不一致失败，outcome 展示 original/replay 参数与 `params_consistent`。
+- 新增 `tests/test_3b9_25_strategy_parameter_fidelity.py` 10项：MA20/60 哈希不同、同参稳定、权重变/键序、成本变、落库 config/summary 一致且 API/manifest 可读、重放用原始 75/25 非默认、历史缺参拒绝且行逐字不变、篡改参数哈希拒绝、v999 schema（重算哈希后）仍拒绝、validation 网格 MA5/20/60 指纹互异。RED `9 failed, 1 passed`；GREEN `10 passed in 17.62s`；相关回归 `482 passed, 1 warning in 257.46s`（重放夹具补显式 weights 证明，断言未改）；完整 pytest 无 `-k`/`--deselect` **`4879 passed, 1 warning in 1891.12s (0:31:31)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
+- 交付：`reports/phase3B9_25_strategy_parameter_fidelity.md`、`reports/evidence/phase3B9_25/`。

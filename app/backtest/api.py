@@ -41,6 +41,16 @@ def get_run(run_id: str, db_path=None) -> dict[str, Any] | None:
     summary = payload.get("summary_json")
     payload["accounting_basis"] = accounting_basis_of(summary)
     payload["formal_valuation"] = formal_valuation_of(summary)
+    _snap = (payload.get("config_json") or {}).get("strategy_params_snapshot") \
+        if isinstance(payload.get("config_json"), dict) else None
+    if not _snap and isinstance(summary, dict):
+        _snap = summary.get("strategy_params_snapshot")
+    payload["strategy_params_snapshot"] = _snap or {}
+    payload["strategy_params_hash"] = (
+        (payload.get("config_json") or {}).get("strategy_params_hash")
+        if isinstance(payload.get("config_json"), dict) else None) \
+        or (summary.get("strategy_params_hash") if isinstance(summary, dict) else None) \
+        or ""
     return _with_current_gate_assessment(payload, summary)
 
 
@@ -65,6 +75,10 @@ def list_runs(limit: int = 20, db_path=None) -> list[dict[str, Any]]:
                 summary = None
         item["accounting_basis"] = accounting_basis_of(summary)
         item["formal_valuation"] = formal_valuation_of(summary)
+        item["strategy_params_snapshot"] = (
+            summary.get("strategy_params_snapshot") if isinstance(summary, dict) else None) or {}
+        item["strategy_params_hash"] = (
+            summary.get("strategy_params_hash") if isinstance(summary, dict) else "") or ""
         _with_current_gate_assessment(item, summary)
         payload.append(item)
     return payload

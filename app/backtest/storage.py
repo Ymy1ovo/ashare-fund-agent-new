@@ -82,7 +82,12 @@ def save_result(
         "dividend_confirmations": list(getattr(result, "dividend_confirmations", []) or []),
         "dividend_settlements": list(getattr(result, "dividend_settlements", []) or []),
         "corporate_action_ledger": list(getattr(result, "corporate_action_ledger", []) or []),
+        "strategy_params_snapshot": dict(getattr(result, "strategy_params_snapshot", {}) or {}),
+        "strategy_params_hash": getattr(result, "strategy_params_hash", "") or "",
     }
+    _config_payload = result.config.as_dict()
+    _config_payload["strategy_params_snapshot"] = summary["strategy_params_snapshot"]
+    _config_payload["strategy_params_hash"] = summary["strategy_params_hash"]
     with get_connection(db_path) as conn:
         conn.execute(
             """
@@ -108,7 +113,7 @@ def save_result(
                 result.run_id,
                 result.strategy_name,
                 result.strategy_version,
-                _json(result.config.as_dict()),
+            _json(_config_payload),
                 result.initial_cash,
                 result.config.start_date,
                 result.config.end_date,

@@ -1,0 +1,38 @@
+{
+  "db": {
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+    "size": 401489920,
+    "mtime_ns": 1797570560352060800,
+    "integrity_check": "ok"
+  },
+  "table_count": 59,
+  "portfolio_counts": {
+    "portfolio": 0,
+    "portfolio_holding": 0,
+    "portfolio_snapshot": 0,
+    "portfolio_snapshot_holding": 0
+  },
+  "backtest_runs": 507,
+  "validation_runs": 64,
+  "sidecars": {
+    "-wal": false,
+    "-shm": false,
+    "-journal": false
+  },
+  "forward": {
+    "registry_sha256": "c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda",
+    "response_files": 62,
+    "response_set_sha256": "e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698"
+  },
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": [],
+    "error": null
+  }
+}

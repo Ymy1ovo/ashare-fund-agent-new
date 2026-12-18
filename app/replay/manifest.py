@@ -16,6 +16,7 @@ import hashlib
 import json
 from typing import Any
 
+from app.backtest.strategy_params import verify_strategy_snapshot
 from app import gates as gate_module
 from app.database.db import get_connection
 
@@ -255,18 +256,66 @@ def backtest_manifest(db_path=None, *, successes: dict[str, str] | None = None) 
         params: dict[str, Any] = {"strategy_name": strategy_name}
         params_source: dict[str, str] = {}
 
-        # 策略真实参数：ma_trend 的 ma_window 从未落库
+        # 3B-9.25：优先读取新回测的策略参数快照并验证哈希/schema；
+        # 无快照的历史记录走旧 config.strategy_params，但缺参不得默认补齐。
+        _snapshot = (config.get("strategy_params_snapshot")
+                     or (summary.get("strategy_params_snapshot")
+                         if isinstance(summary, dict) else None))
+        _stored_hash = (config.get("strategy_params_hash")
+                        or (summary.get("strategy_params_hash")
+                            if isinstance(summary, dict) else None))
+        _snapshot_verified = False
+        _params_proof = "missing"
+        if _snapshot:
+            _snap_ok, _snap_reasons = verify_strategy_snapshot(
+                _snapshot, _stored_hash)
+            if _snap_ok:
+                _snapshot_verified = True
+                _params_proof = "snapshot_verified"
+            else:
+                _params_proof = "invalid"
+                for _r in _snap_reasons:
+                    if "hash mismatch" in _r:
+                        missing.append("strategy_params_hash_mismatch")
+                    elif "unsupported" in _r:
+                        missing.append(
+                            f"strategy_params_schema:unsupported:"
+                            f"{_snapshot.get('schema_version')!r}")
+                    elif "unprovable" in _r:
+                        missing.append("strategy_params_unprovable")
+                    else:
+                        missing.append("strategy_params_invalid")
+        # 策略真实参数：ma_trend 的 ma_window 从未落库（无快照的历史记录）
         if strategy_name == "ma_trend":
-            window = (config.get("strategy_params") or {}).get("ma_window")
+            _snap_params = (_snapshot or {}).get("params") or {}
+            window = (_snap_params.get("ma_window") if _snapshot_verified
+                      else (config.get("strategy_params") or {}).get("ma_window"))
             if window is None:
                 missing.append("strategy_param:ma_window")
                 params_source["ma_window"] = SRC_MISSING
             else:
                 params["ma_window"] = window
                 params_source["ma_window"] = SRC_RECORDED
+            if _snapshot_verified and "codes" in _snap_params:
+                params["codes"] = _snap_params.get("codes")
+                params_source["codes"] = SRC_RECORDED
         elif strategy_name == "buy_and_hold":
-            params["weights"] = (config.get("strategy_params") or {}).get("weights") or {}
-            params_source["weights"] = SRC_RECORDED
+            _snap_params = (_snapshot or {}).get("params") or {}
+            _sp = config.get("strategy_params") or {}
+            if _snapshot_verified and "weights" in _snap_params:
+                params["weights"] = _snap_params.get("weights") or {}
+                params_source["weights"] = SRC_RECORDED
+                if _params_proof == "missing":
+                    _params_proof = "snapshot_verified"
+            elif "weights" in _sp:
+                params["weights"] = _sp.get("weights") or {}
+                params_source["weights"] = SRC_RECORDED
+                if not _snapshot:
+                    _params_proof = "recorded"
+            else:
+                params["weights"] = {}
+                params_source["weights"] = SRC_MISSING
+                missing.append("strategy_param:weights")
         else:
             missing.append(f"strategy_unknown:{strategy_name}")
             params_source["strategy_name"] = SRC_MISSING
@@ -344,6 +393,9 @@ def backtest_manifest(db_path=None, *, successes: dict[str, str] | None = None) 
             "created_at": row["created_at"],
             "strategy_params": params,
             "params_source": params_source,
+            "strategy_params_snapshot": _snapshot or {},
+            "strategy_params_hash": _stored_hash or "",
+            "params_proof": {"strategy_params": _params_proof},
             "missing_params": missing,
             "replayable": not missing and accounting_class != CLASS_CURRENT_FORMAL,
             "classification": klass,
