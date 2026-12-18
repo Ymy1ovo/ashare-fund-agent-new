@@ -1,0 +1,479 @@
+FFFFFFFF.FFFFF                                                           [100%]
+================================== FAILURES ===================================
+______________ test_no_dividend_ledger_reconciles_with_hand_calc ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_no_dividend_ledger_reconc0/test_market.db')
+
+    def test_no_dividend_ledger_reconciles_with_hand_calc(temp_db):
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        plan = {dates[0]: [TargetWeight("510300", 1.0)]}
+        result, _engine = _run(temp_db, dates, ["510300"], plan=plan,
+                               execution_mode="research_sandbox")
+>       check = _reconcile_result(result)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b9_24_ledger_reconciliation.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = BacktestResult(run_id='6701f34d32f047b0', config=BacktestConfig(start_date='2024-01-02', end_date='2024-01-09', initia...1', 'incomplete_keys': [], 'error': None, 'checked_at': '2026-12-18T07:07:41+00:00'}, effective_formal_valuation=False)
+
+    def _reconcile_result(result):
+>       return reconcile(
+            result.daily, result.trades, result.initial_cash,
+            dividend_confirmations=getattr(result, "dividend_confirmations", None),
+            dividend_settlements=getattr(result, "dividend_settlements", None),
+            corporate_action_cashflows=getattr(result, "corporate_action_ledger", None),
+        )
+E       TypeError: reconcile() got an unexpected keyword argument 'dividend_confirmations'
+
+tests\test_3b9_24_ledger_reconciliation.py:34: TypeError
+___________ test_dividend_receivable_confirm_hold_settle_hand_calc ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_dividend_receivable_confi0/test_market.db')
+
+    def test_dividend_receivable_confirm_hold_settle_hand_calc(temp_db):
+        dates = _seed(temp_db, {"510300": [10.0] * 7})
+        # 信号日 dates[0] 买入 -> dates[1] 成交；登记日 dates[2]；除息 dates[3]；到账 dates[5]
+        _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=0.5,
+            record_date=dates[2], pay_date=dates[5],
+        )
+        plan = {dates[0]: [TargetWeight("510300", 1.0)]}
+        result, _engine = _run(temp_db, dates, ["510300"], plan=plan,
+                               execution_mode="research_sandbox")
+        by = _by_date(result)
+        shares = by[dates[2]].positions["510300"]
+        assert shares > 0
+        expected = shares * 0.5
+        # 除息日前：无应收
+        assert by[dates[2]].dividend_receivable == pytest.approx(0.0)
+        # 除息日：只确认应收，现金与登记日相同（无当日成交），总额含应收
+        assert by[dates[3]].dividend_receivable == pytest.approx(expected, abs=1e-6)
+        assert by[dates[3]].cash == pytest.approx(by[dates[2]].cash, abs=1e-6)
+        # 除息到到账之间：应收持续挂账，现金不变（价格恒定、无成交）
+        assert by[dates[4]].dividend_receivable == pytest.approx(expected, abs=1e-6)
+        assert by[dates[4]].cash == pytest.approx(by[dates[3]].cash, abs=1e-6)
+        # 到账日：应收清零，现金恰好增加 expected，总资产不因到账重复增加（价格恒定）
+        assert by[dates[5]].dividend_receivable == pytest.approx(0.0)
+        assert by[dates[5]].cash - by[dates[4]].cash == pytest.approx(expected, abs=1e-6)
+        assert by[dates[5]].total_assets == pytest.approx(by[dates[4]].total_assets, abs=1e-6)
+>       assert by[dates[3]].total_assets == pytest.approx(by[dates[2]].total_assets, abs=1e-6)
+E       assert 104925.25 == 99975.25 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 104925.25
+E         Expected: 99975.25 ± 1.0e-06
+
+tests\test_3b9_24_ledger_reconciliation.py:101: AssertionError
+____________ test_dividend_locked_at_record_survives_sale_after_ex ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_dividend_locked_at_record0/test_market.db')
+
+    def test_dividend_locked_at_record_survives_sale_after_ex(temp_db):
+        dates = _seed(temp_db, {"510300": [10.0] * 7})
+        _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=0.5,
+            record_date=dates[2], pay_date=dates[5],
+        )
+        # dates[0] 信号买入；dates[3](除息日)收盘后信号清仓 -> dates[4] 卖出（到账前）
+        plan = {
+            dates[0]: [TargetWeight("510300", 1.0)],
+            dates[3]: [TargetWeight("510300", 0.0)],
+        }
+        result, _engine = _run(temp_db, dates, ["510300"], plan=plan,
+                               execution_mode="research_sandbox")
+        by = _by_date(result)
+        shares = by[dates[2]].positions["510300"]
+        expected = shares * 0.5
+        assert by[dates[4]].positions.get("510300", 0) == 0  # 已卖出
+        assert by[dates[4]].dividend_receivable == pytest.approx(expected, abs=1e-6)
+        assert by[dates[5]].dividend_receivable == pytest.approx(0.0)
+        assert by[dates[5]].cash - by[dates[4]].cash == pytest.approx(expected, abs=1e-6)
+>       check = _reconcile_result(result)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b9_24_ledger_reconciliation.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = BacktestResult(run_id='a9d9b77dd0454786', config=BacktestConfig(start_date='2024-01-02', end_date='2024-01-10', initia...1', 'incomplete_keys': [], 'error': None, 'checked_at': '2026-12-18T07:07:43+00:00'}, effective_formal_valuation=False)
+
+    def _reconcile_result(result):
+>       return reconcile(
+            result.daily, result.trades, result.initial_cash,
+            dividend_confirmations=getattr(result, "dividend_confirmations", None),
+            dividend_settlements=getattr(result, "dividend_settlements", None),
+            corporate_action_cashflows=getattr(result, "corporate_action_ledger", None),
+        )
+E       TypeError: reconcile() got an unexpected keyword argument 'dividend_confirmations'
+
+tests\test_3b9_24_ledger_reconciliation.py:34: TypeError
+____________________ test_buy_on_ex_date_gets_no_dividend _____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_buy_on_ex_date_gets_no_di0/test_market.db')
+
+    def test_buy_on_ex_date_gets_no_dividend(temp_db):
+        dates = _seed(temp_db, {"510300": [10.0] * 7})
+        _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=0.5,
+            record_date=dates[2], pay_date=dates[5],
+        )
+        # 信号在登记日 dates[2] -> 成交在除息日 dates[3]；登记日收盘持仓为 0
+        plan = {dates[2]: [TargetWeight("510300", 1.0)]}
+        result, _engine = _run(temp_db, dates, ["510300"], plan=plan,
+                               execution_mode="research_sandbox")
+        assert result.trades and result.trades[0].trade_date.isoformat() == dates[3]
+        assert all(d.dividend_receivable == pytest.approx(0.0) for d in result.daily)
+>       assert result.dividend_confirmations == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'BacktestResult' object has no attribute 'dividend_confirmations'
+
+tests\test_3b9_24_ledger_reconciliation.py:158: AttributeError
+_____________ test_multiple_overlapping_dividends_sum_and_settle ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_multiple_overlapping_divi0/test_market.db')
+
+    def test_multiple_overlapping_dividends_sum_and_settle(temp_db):
+        dates = _seed(temp_db, {"510300": [10.0] * 8})
+        _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=0.5,
+            record_date=dates[2], pay_date=dates[6],
+        )
+        _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[5], effective_date=dates[5], cash_per_share=0.25,
+            record_date=dates[4], pay_date=dates[7],
+        )
+        plan = {dates[0]: [TargetWeight("510300", 1.0)]}
+        result, _engine = _run(temp_db, dates, ["510300"], plan=plan,
+                               execution_mode="research_sandbox")
+        by = _by_date(result)
+        shares = by[dates[2]].positions["510300"]
+        first, second = shares * 0.5, shares * 0.25
+        assert by[dates[3]].dividend_receivable == pytest.approx(first, abs=1e-6)
+        # 第二笔除息后两笔应收叠加
+        assert by[dates[5]].dividend_receivable == pytest.approx(first + second, abs=1e-6)
+        # 第一笔到账后只剩第二笔；现金恰好 +first
+        assert by[dates[6]].dividend_receivable == pytest.approx(second, abs=1e-6)
+        assert by[dates[6]].cash - by[dates[5]].cash == pytest.approx(first, abs=1e-6)
+        assert by[dates[7]].dividend_receivable == pytest.approx(0.0)
+        assert by[dates[7]].cash - by[dates[6]].cash == pytest.approx(second, abs=1e-6)
+>       check = _reconcile_result(result)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_3b9_24_ledger_reconciliation.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = BacktestResult(run_id='9567b921f7a34ea6', config=BacktestConfig(start_date='2024-01-02', end_date='2024-01-11', initia...1', 'incomplete_keys': [], 'error': None, 'checked_at': '2026-12-18T07:07:44+00:00'}, effective_formal_valuation=False)
+
+    def _reconcile_result(result):
+>       return reconcile(
+            result.daily, result.trades, result.initial_cash,
+            dividend_confirmations=getattr(result, "dividend_confirmations", None),
+            dividend_settlements=getattr(result, "dividend_settlements", None),
+            corporate_action_cashflows=getattr(result, "corporate_action_ledger", None),
+        )
+E       TypeError: reconcile() got an unexpected keyword argument 'dividend_confirmations'
+
+tests\test_3b9_24_ledger_reconciliation.py:34: TypeError
+_______________ test_invalid_dividend_per_share_blocks_run[0.0] _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_invalid_dividend_per_shar0/test_market.db')
+bad_cps = 0.0
+
+    @pytest.mark.parametrize("bad_cps", [0.0, -0.5, None])
+    def test_invalid_dividend_per_share_blocks_run(temp_db, bad_cps):
+        from app.backtest.engine import CorporateActionLoadError
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+>       _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=bad_cps,
+            record_date=dates[2], pay_date=dates[4],
+        )
+
+tests\test_3b9_24_ledger_reconciliation.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:124: in _insert_action
+    action = build_action(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\corporate_actions.py:459: in build_action
+    return CorporateAction(
+<string>:27: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = CorporateAction(action_id=0, code='510300', action_type='cash_distribution', ex_date=datetime.date(2024, 1, 5), effect...t_fingerprint=None, version_no=1, fractional_policy='unknown', compensation_price=None, compensation_price_source=None)
+
+    def __post_init__(self) -> None:
+        if self.action_type not in ACTION_TYPES:
+            raise CorporateActionError(f"未知的公司行为类型：{self.action_type}")
+        if not self.code:
+            raise CorporateActionError("公司行为缺少 ETF 代码")
+        if self.effective_date < self.ex_date:
+            raise CorporateActionError(
+                f"{self.code} 生效日 {self.effective_date} 早于除权日 {self.ex_date}"
+            )
+        if self.action_type in (ACTION_SPLIT, ACTION_REVERSE_SPLIT):
+            if self.share_ratio is None or self.share_ratio <= 0:
+                raise CorporateActionError(
+                    f"{self.code} {self.action_type} 缺少有效的份额比例"
+                )
+            if self.action_type == ACTION_SPLIT and self.share_ratio <= 1:
+                raise CorporateActionError(
+                    f"{self.code} 拆分比例必须 > 1，实际 {self.share_ratio}"
+                )
+            if self.action_type == ACTION_REVERSE_SPLIT and self.share_ratio >= 1:
+                raise CorporateActionError(
+                    f"{self.code} 合并比例必须 < 1，实际 {self.share_ratio}"
+                )
+        if self.action_type == ACTION_CASH_DISTRIBUTION:
+            if self.cash_per_share is None or self.cash_per_share <= 0:
+>               raise CorporateActionError(
+                    f"{self.code} 现金分红缺少有效的每份分红金额"
+                )
+E               app.backtest.corporate_actions.CorporateActionError: 510300 现金分红缺少有效的每份分红金额
+
+app\backtest\corporate_actions.py:143: CorporateActionError
+______________ test_invalid_dividend_per_share_blocks_run[-0.5] _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_invalid_dividend_per_shar1/test_market.db')
+bad_cps = -0.5
+
+    @pytest.mark.parametrize("bad_cps", [0.0, -0.5, None])
+    def test_invalid_dividend_per_share_blocks_run(temp_db, bad_cps):
+        from app.backtest.engine import CorporateActionLoadError
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+>       _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=bad_cps,
+            record_date=dates[2], pay_date=dates[4],
+        )
+
+tests\test_3b9_24_ledger_reconciliation.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:124: in _insert_action
+    action = build_action(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\corporate_actions.py:459: in build_action
+    return CorporateAction(
+<string>:27: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = CorporateAction(action_id=0, code='510300', action_type='cash_distribution', ex_date=datetime.date(2024, 1, 5), effect...t_fingerprint=None, version_no=1, fractional_policy='unknown', compensation_price=None, compensation_price_source=None)
+
+    def __post_init__(self) -> None:
+        if self.action_type not in ACTION_TYPES:
+            raise CorporateActionError(f"未知的公司行为类型：{self.action_type}")
+        if not self.code:
+            raise CorporateActionError("公司行为缺少 ETF 代码")
+        if self.effective_date < self.ex_date:
+            raise CorporateActionError(
+                f"{self.code} 生效日 {self.effective_date} 早于除权日 {self.ex_date}"
+            )
+        if self.action_type in (ACTION_SPLIT, ACTION_REVERSE_SPLIT):
+            if self.share_ratio is None or self.share_ratio <= 0:
+                raise CorporateActionError(
+                    f"{self.code} {self.action_type} 缺少有效的份额比例"
+                )
+            if self.action_type == ACTION_SPLIT and self.share_ratio <= 1:
+                raise CorporateActionError(
+                    f"{self.code} 拆分比例必须 > 1，实际 {self.share_ratio}"
+                )
+            if self.action_type == ACTION_REVERSE_SPLIT and self.share_ratio >= 1:
+                raise CorporateActionError(
+                    f"{self.code} 合并比例必须 < 1，实际 {self.share_ratio}"
+                )
+        if self.action_type == ACTION_CASH_DISTRIBUTION:
+            if self.cash_per_share is None or self.cash_per_share <= 0:
+>               raise CorporateActionError(
+                    f"{self.code} 现金分红缺少有效的每份分红金额"
+                )
+E               app.backtest.corporate_actions.CorporateActionError: 510300 现金分红缺少有效的每份分红金额
+
+app\backtest\corporate_actions.py:143: CorporateActionError
+______________ test_invalid_dividend_per_share_blocks_run[None] _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_invalid_dividend_per_shar2/test_market.db')
+bad_cps = None
+
+    @pytest.mark.parametrize("bad_cps", [0.0, -0.5, None])
+    def test_invalid_dividend_per_share_blocks_run(temp_db, bad_cps):
+        from app.backtest.engine import CorporateActionLoadError
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+>       _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=bad_cps,
+            record_date=dates[2], pay_date=dates[4],
+        )
+
+tests\test_3b9_24_ledger_reconciliation.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:124: in _insert_action
+    action = build_action(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\corporate_actions.py:459: in build_action
+    return CorporateAction(
+<string>:27: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = CorporateAction(action_id=0, code='510300', action_type='cash_distribution', ex_date=datetime.date(2024, 1, 5), effect...t_fingerprint=None, version_no=1, fractional_policy='unknown', compensation_price=None, compensation_price_source=None)
+
+    def __post_init__(self) -> None:
+        if self.action_type not in ACTION_TYPES:
+            raise CorporateActionError(f"未知的公司行为类型：{self.action_type}")
+        if not self.code:
+            raise CorporateActionError("公司行为缺少 ETF 代码")
+        if self.effective_date < self.ex_date:
+            raise CorporateActionError(
+                f"{self.code} 生效日 {self.effective_date} 早于除权日 {self.ex_date}"
+            )
+        if self.action_type in (ACTION_SPLIT, ACTION_REVERSE_SPLIT):
+            if self.share_ratio is None or self.share_ratio <= 0:
+                raise CorporateActionError(
+                    f"{self.code} {self.action_type} 缺少有效的份额比例"
+                )
+            if self.action_type == ACTION_SPLIT and self.share_ratio <= 1:
+                raise CorporateActionError(
+                    f"{self.code} 拆分比例必须 > 1，实际 {self.share_ratio}"
+                )
+            if self.action_type == ACTION_REVERSE_SPLIT and self.share_ratio >= 1:
+                raise CorporateActionError(
+                    f"{self.code} 合并比例必须 < 1，实际 {self.share_ratio}"
+                )
+        if self.action_type == ACTION_CASH_DISTRIBUTION:
+            if self.cash_per_share is None or self.cash_per_share <= 0:
+>               raise CorporateActionError(
+                    f"{self.code} 现金分红缺少有效的每份分红金额"
+                )
+E               app.backtest.corporate_actions.CorporateActionError: 510300 现金分红缺少有效的每份分红金额
+
+app\backtest\corporate_actions.py:143: CorporateActionError
+_________ test_reconcile_identity_includes_receivable_and_settlement __________
+
+    def test_reconcile_identity_includes_receivable_and_settlement():
+        daily = _manual_daily()
+>       check = reconcile(daily, [], 900.0,
+                          dividend_confirmations=[{"amount": 30.0, "confirm_date": "2024-01-03"}],
+                          dividend_settlements=[{"amount": 30.0, "settled_on": "2024-01-04"}],
+                          corporate_action_cashflows=[])
+E       TypeError: reconcile() got an unexpected keyword argument 'dividend_confirmations'
+
+tests\test_3b9_24_ledger_reconciliation.py:238: TypeError
+____ test_reconcile_includes_corporate_cash_compensation_in_cash_evolution ____
+
+    def test_reconcile_includes_corporate_cash_compensation_in_cash_evolution():
+        daily = _manual_daily()
+        daily[1].cash = 950.0
+        daily[1].total_assets = 1070.0
+        daily[2].cash = 980.0
+        daily[2].total_assets = 1070.0
+>       check = reconcile(
+            daily, [], 900.0,
+            dividend_confirmations=[{"amount": 30.0, "confirm_date": "2024-01-03"}],
+            dividend_settlements=[{"amount": 30.0, "settled_on": "2024-01-04"}],
+            corporate_action_cashflows=[
+                {"compensation_cash": 50.0, "effective_date": "2024-01-03"}])
+E       TypeError: reconcile() got an unexpected keyword argument 'dividend_confirmations'
+
+tests\test_3b9_24_ledger_reconciliation.py:273: TypeError
+_________ test_validation_metrics_payload_carries_real_reconciliation _________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_validation_metrics_payloa0/test_market.db')
+
+    def test_validation_metrics_payload_carries_real_reconciliation(temp_db):
+        from app.validation.runner import _metrics_payload
+        dates = _seed(temp_db, {"510300": [10.0] * 7})
+        _insert_action(
+            temp_db, code="510300", action_type=ACTION_CASH_DISTRIBUTION,
+            ex_date=dates[3], effective_date=dates[3], cash_per_share=0.5,
+            record_date=dates[2], pay_date=dates[5],
+        )
+        plan = {dates[0]: [TargetWeight("510300", 1.0)]}
+        result, _engine = _run(temp_db, dates, ["510300"], plan=plan,
+                               execution_mode="research_sandbox")
+        from app.backtest.metrics import compute_performance
+        perf = compute_performance(result.daily, result.trades, result.orders,
+                                   result.initial_cash)
+        payload = _metrics_payload(perf, result)
+>       assert payload["reconciliation_ok"] is True
+E       assert None is True
+
+tests\test_3b9_24_ledger_reconciliation.py:298: AssertionError
+__________ test_decide_conclusion_blocked_by_reconciliation_failure ___________
+
+    def test_decide_conclusion_blocked_by_reconciliation_failure():
+        from app.validation.runner import decide_conclusion
+    
+        class _Analysis:
+            best_sharpe = 1.0
+            risk_flags = []
+    
+        good_metrics = {"sharpe_ratio": 1.0, "total_return": 0.2, "max_drawdown": -0.05}
+        windows = [{"status": "success", "test_metrics": {"total_return": 0.1}}] * 3
+        regime = {"labels_available": True,
+                  "stats": {"bull": {"status": "ok"}, "bear": {"status": "ok"},
+                            "range": {"status": "ok"}}}
+>       conclusion, reasons = decide_conclusion(
+            _Analysis(), good_metrics, windows, regime, [], reconciliation_ok=False)
+E       TypeError: decide_conclusion() got an unexpected keyword argument 'reconciliation_ok'
+
+tests\test_3b9_24_ledger_reconciliation.py:314: TypeError
+_____________ test_formal_validation_run_reconcile_failure_raises _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-961/test_formal_validation_run_rec0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B2AEC81150>
+
+    def test_formal_validation_run_reconcile_failure_raises(temp_db, monkeypatch):
+        """正式模式下任一内部回测对账失败，_run_backtest 必须阻断而不是继续。"""
+        import app.backtest.metrics as metrics_mod
+        from app.validation import runner as runner_mod
+        from app.validation.config import ValidationConfig
+    
+        original = metrics_mod.reconcile
+    
+        def fake_reconcile(daily, trades, initial_cash, **kwargs):
+            return {"ok": False, "errors": ["模拟对账失败：期末现金不一致"]}
+    
+        monkeypatch.setattr(metrics_mod, "reconcile", fake_reconcile)
+        dates = _seed(temp_db, {"510300": [10.0] * 5})
+        cfg = ValidationConfig(execution_mode="formal").build_backtest_config(dates[0], dates[-1])
+        from app.backtest.strategies.buy_and_hold import BuyAndHoldStrategy
+        from app.validation.runner import ValidationError
+        with gates.gate_provider_override(lambda: {
+                "ready_for_backtest": True, "ready_for_formal_ranking": True,
+                "benchmark_fully_reproducible": True}):
+>           with runner_mod.audit.audit_scope(runner_mod.audit.ROLE_IN_SAMPLE, "test"):
+
+tests\test_3b9_24_ledger_reconciliation.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <app.validation.audit.audit_scope object at 0x000001B2AEC9BB10>
+
+    def __enter__(self):
+        base = current_context()
+        vid = self.explicit_validation_id or (base.validation_id if base else None)
+        if vid is None:
+>           raise AuditError("审计上下文缺少 validation_id，拒绝静默跳过登记")
+E           app.validation.audit.AuditError: 审计上下文缺少 validation_id，拒绝静默跳过登记
+
+app\validation\audit.py:145: AuditError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_no_dividend_ledger_reconciles_with_hand_calc
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_dividend_receivable_confirm_hold_settle_hand_calc
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_dividend_locked_at_record_survives_sale_after_ex
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_buy_on_ex_date_gets_no_dividend
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_multiple_overlapping_dividends_sum_and_settle
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_invalid_dividend_per_share_blocks_run[0.0]
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_invalid_dividend_per_share_blocks_run[-0.5]
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_invalid_dividend_per_share_blocks_run[None]
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_reconcile_identity_includes_receivable_and_settlement
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_reconcile_includes_corporate_cash_compensation_in_cash_evolution
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_validation_metrics_payload_carries_real_reconciliation
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_decide_conclusion_blocked_by_reconciliation_failure
+FAILED tests/test_3b9_24_ledger_reconciliation.py::test_formal_validation_run_reconcile_failure_raises
+13 failed, 1 passed in 18.82s

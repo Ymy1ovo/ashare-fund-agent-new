@@ -27,7 +27,7 @@ class Portfolio:
     不变量：
     - cash >= -1e-6（不允许透支）
     - 持仓数量不出现负值
-    - total_assets == cash + market_value
+    - total_assets == cash + market_value + dividend_receivable
     - 累计已付费用 == 各笔成交费用之和
     """
 

@@ -369,30 +369,141 @@ def yearly_table(daily: list[DailySnapshot]) -> list[dict[str, Any]]:
     return rows
 
 
+def _recon_event_date(item: dict, *keys: str):
+    for key in keys:
+        value = item.get(key)
+        if value is None:
+            continue
+        if hasattr(value, "isoformat"):
+            return value.isoformat()
+        return str(value)
+    return None
+
+
+def _recon_event_amount(item: dict, *keys: str) -> float:
+    for key in keys:
+        if item.get(key) is not None:
+            return float(item[key])
+    return 0.0
+
+
 def reconcile(
-    daily: list[DailySnapshot], trades: list[Trade], initial_cash: float
+    daily: list[DailySnapshot], trades: list[Trade], initial_cash: float,
+    *,
+    dividend_confirmations=None,
+    dividend_settlements=None,
+    corporate_action_cashflows=None,
+    initial_receivable: float = 0.0,
 ) -> dict[str, Any]:
-    """账本核对：现金 + 持仓市值 = 总资产；期初现金推演 = 期末现金。"""
+    """统一账本恒等式对账（3B-9.24）。
+
+    每日：``total_assets = cash + market_value + dividend_receivable``
+    现金：``cash(t) = cash(t-1) + 交易现金流(t) + 分红到账(t) + 公司行为现金(t)``
+    应收：``receivable(t) = receivable(t-1) + 确认(t) - 到账(t)``
+    费用：``fees_paid_cumulative`` 单调不减且期末等于成交费用合计。
+
+    分红在除息日只确认应收（不动现金），到账日应收转现金（总额不变、
+    不重复增加总资产/收益）。公司行为现金补偿（零碎份额折现等）计入
+    现金推演。任一快照含应收但未提供确认/到账明细时 fail closed。
+    """
     errors: list[str] = []
+    confirmations = list(dividend_confirmations or [])
+    settlements = list(dividend_settlements or [])
+    corp_cash = list(corporate_action_cashflows or [])
+    has_recv_detail = (dividend_confirmations is not None
+                       or dividend_settlements is not None)
+    if daily and not has_recv_detail and any(
+            abs(float(getattr(item, "dividend_receivable", 0.0) or 0.0)) > 1e-9
+            for item in daily):
+        errors.append("缺少分红确认/到账明细，无法对应收分红对账（fail closed）")
+    # 按日汇总非交易现金流
+    settle_by_day: dict[str, float] = {}
+    for item in settlements:
+        day = _recon_event_date(item, "settled_on", "pay_date", "date")
+        amount = _recon_event_amount(item, "amount", "cash_delta", "compensation_cash")
+        if day is not None:
+            settle_by_day[day] = settle_by_day.get(day, 0.0) + amount
+    corp_by_day: dict[str, float] = {}
+    corp_undated_total = 0.0
+    for item in corp_cash:
+        # 现金分红的 impact 不得在此重复计入：只认非分红的公司行为现金补偿。
+        if item.get("action_type") == "cash_distribution":
+            continue
+        amount = _recon_event_amount(
+            item, "compensation_cash", "cash_delta", "amount", "fractional_cash")
+        day = _recon_event_date(item, "effective_date", "date", "confirm_date")
+        if day is None:
+            corp_undated_total += amount
+        else:
+            corp_by_day[day] = corp_by_day.get(day, 0.0) + amount
+    confirm_by_day: dict[str, float] = {}
+    for item in confirmations:
+        day = _recon_event_date(item, "confirm_date", "ex_date", "date")
+        amount = _recon_event_amount(item, "amount", "cash_delta")
+        if day is not None:
+            confirm_by_day[day] = confirm_by_day.get(day, 0.0) + amount
+    trade_by_day: dict[str, float] = {}
+    for trade in trades:
+        day = trade.trade_date.isoformat() if hasattr(trade.trade_date, "isoformat") \
+            else str(trade.trade_date)
+        sign = -1 if trade.side == "buy" else 1
+        trade_by_day[day] = trade_by_day.get(day, 0.0) + (
+            sign * trade.gross_amount - trade.total_fees)
+    prev_cash = float(initial_cash)
+    prev_recv = float(initial_receivable)
+    prev_fees = 0.0
     for item in daily:
-        expected = item.cash + item.market_value
-        if abs(expected - item.total_assets) > 1e-6:
+        day = item.trade_date.isoformat()
+        receivable = float(getattr(item, "dividend_receivable", 0.0) or 0.0)
+        expected_total = item.cash + item.market_value + receivable
+        if abs(expected_total - item.total_assets) > 1e-6:
             errors.append(
-                f"{item.trade_date} 总资产不一致：cash+mv={expected:.4f} vs {item.total_assets:.4f}"
-            )
+                f"{item.trade_date} 总资产不一致：cash+mv+receivable="
+                f"{expected_total:.4f} vs {item.total_assets:.4f}")
         if item.cash < -1e-6:
             errors.append(f"{item.trade_date} 现金为负：{item.cash:.4f}")
+        if receivable < -1e-9:
+            errors.append(f"{item.trade_date} 分红应收为负：{receivable:.4f}")
+        fees = float(getattr(item, "fees_paid_cumulative", 0.0) or 0.0)
+        if fees + 1e-9 < prev_fees:
+            errors.append(f"{item.trade_date} 累计费用倒退：{prev_fees:.4f} -> {fees:.4f}")
+        prev_fees = fees
+        # 逐日现金推演（公司行为现金无日期条目只进期末合计，见下）
+        expected_cash = (prev_cash + trade_by_day.get(day, 0.0)
+                         + settle_by_day.get(day, 0.0) + corp_by_day.get(day, 0.0))
+        if corp_undated_total == 0.0 and abs(expected_cash - item.cash) > 1e-4:
+            errors.append(
+                f"{item.trade_date} 现金推演不一致：{expected_cash:.4f} vs {item.cash:.4f}")
+        prev_cash = float(item.cash)
+        if has_recv_detail:
+            expected_recv = (prev_recv + confirm_by_day.get(day, 0.0)
+                             - settle_by_day.get(day, 0.0))
+            if abs(expected_recv - receivable) > 1e-4:
+                errors.append(
+                    f"{item.trade_date} 分红应收推演不一致："
+                    f"{expected_recv:.4f} vs {receivable:.4f}")
+            prev_recv = receivable
     if daily:
-        cash_flow = 0.0
-        for trade in trades:
-            sign = -1 if trade.side == "buy" else 1
-            # 现金变动 = 成交金额 - 全部交易费用（佣金 + 印花税 + 过户费）
-            cash_flow += sign * trade.gross_amount - trade.total_fees
-        expected_cash = initial_cash + cash_flow
+        total_trade_flow = sum(trade_by_day.values())
+        total_settled = sum(settle_by_day.values()) + sum(
+            _recon_event_amount(i, "amount", "cash_delta", "compensation_cash")
+            for i in settlements if _recon_event_date(i, "settled_on", "pay_date", "date") is None)
+        total_corp = sum(corp_by_day.values()) + corp_undated_total
+        expected_cash = float(initial_cash) + total_trade_flow + total_settled + total_corp
         if abs(expected_cash - daily[-1].cash) > 1e-4:
             errors.append(
-                f"期末现金推演不一致：{expected_cash:.4f} vs {daily[-1].cash:.4f}"
-            )
+                f"期末现金推演不一致：{expected_cash:.4f} vs {daily[-1].cash:.4f}")
+        expected_receivable = float(initial_receivable) + sum(
+            _recon_event_amount(i, "amount", "cash_delta") for i in confirmations) - total_settled
+        final_receivable = float(getattr(daily[-1], "dividend_receivable", 0.0) or 0.0)
+        if has_recv_detail and abs(expected_receivable - final_receivable) > 1e-4:
+            errors.append(
+                f"期末分红应收推演不一致：{expected_receivable:.4f} vs {final_receivable:.4f}")
+        expected_fees = sum(float(t.total_fees) for t in trades)
+        final_fees = float(getattr(daily[-1], "fees_paid_cumulative", 0.0) or 0.0)
+        if abs(expected_fees - final_fees) > 1e-4:
+            errors.append(
+                f"期末累计费用不一致：成交费用合计 {expected_fees:.4f} vs {final_fees:.4f}")
     for trade in trades:
         if trade.quantity <= 0:
             errors.append(f"成交数量非正：trade={trade.trade_id}")

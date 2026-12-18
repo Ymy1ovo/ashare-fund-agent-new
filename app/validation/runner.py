@@ -150,6 +150,13 @@ class ValidationResult:
 
 
 def _metrics_payload(performance, result) -> dict:
+    from app.backtest.metrics import reconcile as _reconcile
+    _check = _reconcile(
+        result.daily, result.trades, result.initial_cash,
+        dividend_confirmations=getattr(result, "dividend_confirmations", None),
+        dividend_settlements=getattr(result, "dividend_settlements", None),
+        corporate_action_cashflows=getattr(result, "corporate_action_ledger", None),
+    )
     _mode = getattr(result, "execution_mode", "formal")
     _gate = getattr(result, "gate_state", {}) or {}
     _effective = bool(getattr(result, "effective_formal_valuation", False))
@@ -169,7 +176,8 @@ def _metrics_payload(performance, result) -> dict:
         "risk_sample_days": performance.risk_sample_days,
         "gap_return_days_excluded": performance.gap_return_days_excluded,
         "trading_days": performance.trading_days,
-        "reconciliation_ok": None,
+        "reconciliation_ok": bool(_check.get("ok")),
+        "reconciliation": _check,
         "notes": list(performance.notes),
         "execution_mode": _mode,
         "formal_valid": _effective,
@@ -276,6 +284,17 @@ def _run_backtest(
     detail_db = db_path if db_path is not None else _settings.database_path
     engine = BacktestEngine(config, strategy, db_path=detail_db)
     result = engine.run(codes, indicator_version=indicator_version)
+    performance = compute_performance(
+        result.daily, result.trades, result.orders, result.initial_cash,
+        annualization=config.annualization, risk_free_rate=config.risk_free_rate,
+    )
+    _payload = _metrics_payload(performance, result)
+    if getattr(config, "execution_mode", "formal") != "research_sandbox":
+        # 3B-9.24：账本对账失败不得进入正式验证（登记之前先阻断）。
+        if _payload.get("reconciliation_ok") is not True:
+            _errs = (_payload.get("reconciliation") or {}).get("errors") or []
+            raise ValidationError(
+                "账本对账失败，不得作为正式验证结果：" + "；".join(str(e) for e in _errs))
     if getattr(config, "execution_mode", "formal") != "research_sandbox":
         # 阶段3A.3.2.2.3：非正式会计口径的结果不得进入正式验证结论。
         # 这里 fail closed，而不是把 metrics 混进验证结果里。
@@ -306,11 +325,7 @@ def _run_backtest(
         )
     # 沙盒模式：不进入正式审计链路登记（登记函数本身要求正式口径），
     # 验证结论由 _apply_gate_execution_mode 降级为研究结果。
-    performance = compute_performance(
-        result.daily, result.trades, result.orders, result.initial_cash,
-        annualization=config.annualization, risk_free_rate=config.risk_free_rate,
-    )
-    return result, performance, _metrics_payload(performance, result)
+    return result, performance, _payload
 
 
 def _audit_role() -> str:
@@ -594,9 +609,30 @@ def _run_validation_unlocked(
         fingerprint_after = _data_fingerprint(db_path)
         assert_no_data_mutation(fingerprint_before, fingerprint_after, "all")
 
+        # 3B-9.24：汇总全部内部回测的实际对账结果（缺失/任一失败都不得通过）。
+        _rec_payloads: list[dict] = [is_cell.metrics, oos_metrics]
+        for _w in window_rows:
+            for _k in ("train_metrics", "test_metrics"):
+                if isinstance(_w.get(_k), dict):
+                    _rec_payloads.append(_w[_k])
+        for _s in stress_rows:
+            if isinstance(_s.get("metrics"), dict) and _s["metrics"]:
+                _rec_payloads.append(_s["metrics"])
+        _rec_oks = [p.get("reconciliation_ok") for p in _rec_payloads
+                    if "reconciliation_ok" in p]
+        _reconciliation_ok = bool(_rec_oks) and all(v is True for v in _rec_oks)
+        _rec_errors = [
+            str(e) for p in _rec_payloads
+            for e in ((p.get("reconciliation") or {}).get("errors") or [])]
+
         conclusion, reasons = decide_conclusion(
-            analysis, oos_metrics, window_rows, regime_payload, stress_rows
+            analysis, oos_metrics, window_rows, regime_payload, stress_rows,
+            reconciliation_ok=_reconciliation_ok,
         )
+        if not _reconciliation_ok:
+            notes.append(
+                "账本对账状态：未通过（reconciliation_ok=False）；"
+                + ("；".join(_rec_errors[:3]) if _rec_errors else "缺少对账结果"))
 
         notes.extend(split.notes)
         notes.append(warmup_note(best_window))
@@ -641,6 +677,8 @@ def _run_validation_unlocked(
             "gate_state": dict(_gate_state),
             "formal_valid": bool(result.formal_valid),
             "effective_formal_valuation": bool(result.formal_valid),
+            "reconciliation_ok": _reconciliation_ok,
+            "reconciliation_errors": _rec_errors,
         }
         record.status = "success"
         record.conclusion = conclusion
@@ -1252,10 +1290,17 @@ def decide_conclusion(
     windows: list[dict],
     regime: dict,
     stress: list[dict],
+    reconciliation_ok: bool | None = None,
 ) -> tuple[str, list[str]]:
     """按证据给出结论。只用三类结论，不看单一收益数字。"""
     supports: list[str] = []
     blockers: list[str] = []
+    # 3B-9.24：账本对账是正式结论的前置条件；缺失（None）按未通过处理，
+    # 不得解释成对账成功。
+    if reconciliation_ok is not True:
+        blockers.append(
+            f"账本对账未通过或缺失（reconciliation_ok={reconciliation_ok!r}），"
+            "不得给出正式通过结论")
 
     oos_sharpe = oos_metrics.get("sharpe_ratio")
     oos_return = oos_metrics.get("total_return")

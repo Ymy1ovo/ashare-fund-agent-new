@@ -1,0 +1,29 @@
+{
+  "db": {
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+    "size": 401489920,
+    "mtime_ns": 1797570560352060800,
+    "integrity_check": "ok"
+  },
+  "unchanged": {
+    "sha256": true,
+    "size": true,
+    "mtime_ns": true,
+    "integrity_check": true,
+    "forward": true,
+    "portfolio": true,
+    "backtest_runs": true,
+    "validation_runs": true
+  },
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": [],
+    "error": null
+  }
+}

@@ -497,7 +497,8 @@ def test_audit_db_path_redirects_registration(temp_db, tmp_path):
     original_payload = vrunner._metrics_payload
     vrunner.BacktestEngine = _FakeEngine
     vrunner.compute_performance = lambda *a, **kw: {}
-    vrunner._metrics_payload = lambda *a, **kw: {}
+    vrunner._metrics_payload = lambda *a, **kw: {
+        "reconciliation_ok": True, "reconciliation": {"ok": True, "errors": []}}
     try:
         with audit.audit_scope(audit.ROLE_STRESS_SPARSE, "sparse_data",
                                validation_id="val_audit"):

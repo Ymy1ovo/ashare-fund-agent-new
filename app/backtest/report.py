@@ -17,7 +17,12 @@ def _num(value: float | None, digits: int = 4) -> str:
 
 
 def render_report(result: BacktestResult, performance: Performance) -> str:
-    check = reconcile(result.daily, result.trades, result.initial_cash)
+    check = reconcile(
+        result.daily, result.trades, result.initial_cash,
+        dividend_confirmations=getattr(result, "dividend_confirmations", None),
+        dividend_settlements=getattr(result, "dividend_settlements", None),
+        corporate_action_cashflows=getattr(result, "corporate_action_ledger", None),
+    )
     lines = [
         "# 回测报告",
         "",

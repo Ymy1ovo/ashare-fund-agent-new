@@ -23,7 +23,12 @@ def save_result(
 ) -> dict[str, Any]:
     """写入回测记录；同一 run_id 重跑会覆盖该 run 的行，不覆盖历史 run。"""
     created = datetime.now().isoformat(timespec="seconds")
-    check = reconcile(result.daily, result.trades, result.initial_cash)
+    check = reconcile(
+        result.daily, result.trades, result.initial_cash,
+        dividend_confirmations=getattr(result, "dividend_confirmations", None),
+        dividend_settlements=getattr(result, "dividend_settlements", None),
+        corporate_action_cashflows=getattr(result, "corporate_action_ledger", None),
+    )
     from app.backtest.api import COST_SEMANTICS
 
     # 阶段3A.3.2.2.3：口径标记一律显式落盘。缺字段的历史结果按
@@ -74,6 +79,9 @@ def save_result(
         "gate_state": gate_state,
         "effective_formal_valuation": effective_formal,
         "gate_assessment": gate_assessment,
+        "dividend_confirmations": list(getattr(result, "dividend_confirmations", []) or []),
+        "dividend_settlements": list(getattr(result, "dividend_settlements", []) or []),
+        "corporate_action_ledger": list(getattr(result, "corporate_action_ledger", []) or []),
     }
     with get_connection(db_path) as conn:
         conn.execute(

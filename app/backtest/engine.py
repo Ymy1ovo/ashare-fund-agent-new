@@ -58,6 +58,10 @@ class BacktestResult:
     execution_mode: str = "formal"
     gate_state: dict[str, Any] = field(default_factory=gate_module.get_gate_state)
     effective_formal_valuation: bool = False
+    # 3B-9.24：分红应收确认/到账与公司行为现金明细（账本对账输入）
+    dividend_confirmations: list[dict[str, Any]] = field(default_factory=list)
+    dividend_settlements: list[dict[str, Any]] = field(default_factory=list)
+    corporate_action_ledger: list[dict[str, Any]] = field(default_factory=list)
 
     def nav_series(self) -> pd.Series:
         if not self.daily:
@@ -184,6 +188,7 @@ class BacktestEngine:
         # 本次回测实际参与的事件数据指纹（未参与的事件不影响它）
         self.corporate_action_digest: str | None = None
         self.dividend_settlements: list[dict] = []
+        self.dividend_confirmations: list[dict] = []
         self._pending_receivable: dict[int, float] = {}
         self.excluded_actions: list[dict] = []
         # 阶段3A.3.2.2：份额调整的完整账本留痕（成本转出 / 已实现盈亏）
@@ -323,6 +328,16 @@ class BacktestEngine:
             shares=impact.shares_before,
         )
         self._pending_receivable[action.action_id] = impact.cash_delta
+        self.dividend_confirmations.append({
+            "action_id": action.action_id,
+            "code": action.code,
+            "amount": float(impact.cash_delta),
+            "shares": int(impact.shares_before),
+            "ex_date": action.ex_date.isoformat() if action.ex_date else None,
+            "confirm_date": action.ex_date.isoformat() if action.ex_date else None,
+            "pay_date": action.pay_date.isoformat() if action.pay_date else None,
+            "record_date": action.record_date.isoformat() if action.record_date else None,
+        })
         if self._run_id_for_actions and self.db_path is not None:
             ca.record_application(
                 run_id=self._run_id_for_actions,
@@ -533,6 +548,9 @@ class BacktestEngine:
                     action_id=action.action_id,
                     action_type=action.action_type,
                 )
+                ledger["effective_date"] = (
+                    impact.effective_date.isoformat()
+                    if impact.effective_date else None)
                 self.corporate_action_ledger.append(ledger)
             # 份额调整的持久化在这里；现金分红的持久化在 _confirm_receivable 内完成，
             # 避免同一事件被 record_application 写两次。
@@ -942,4 +960,7 @@ class BacktestEngine:
                 and self.formal_valuation is True
                 and self.gate_state.get("ready_for_backtest") is True
                 and self.gate_state.get("status") == "ok"),
+            dividend_confirmations=list(self.dividend_confirmations),
+            dividend_settlements=list(self.dividend_settlements),
+            corporate_action_ledger=list(self.corporate_action_ledger),
         )

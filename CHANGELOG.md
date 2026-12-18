@@ -19127,3 +19127,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_23_gate_enforcement.py` 23项（临时库/provider注入）：默认关闭单源、未知/失败 fail closed、不同门禁组合阻断原因、正式引擎阻断/沙盒运行/门禁开正式运行、API 历史 True 当前降级且 DB 字节不变、回测/验证报告区分、验证入口阻断不落库+沙盒降级、重放正式阻断/沙盒 research_success、三个脚本先于 init_db 阻断、状态可追溯与 overall/gate_state 委托。RED 为 `app.gates` 不存在；GREEN `23 passed`；相关历史回归 `462 passed, 1 warning in 281.44s`（11 个旧正式口径测试文件仅新增显式打开门禁的 autouse 夹具，不改断言）；完整 pytest 无 `-k`/`--deselect` **`4842 passed, 1 warning in 1660.92s (0:27:40)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史标签计数/前瞻指纹不变，三门禁仍 False（source=static_closed）。
 - 交付：`reports/phase3B9_23_backtest_gate_enforcement.md`、`reports/evidence/phase3B9_23/`。
+
+## 2026-12-18 — 阶段3B-9.24 ETF 回测账本对账与现金分红应收一致性修复
+
+**统一恒等式 total=cash+mv+receivable；现金推演计入分红到账与公司行为现金；验证层真实消费 reconcile（不再硬编码 None）；未改正式数据库/历史记录/门禁/前瞻数据/23:00任务/样本/策略参数。**
+
+- 审计结论：引擎两步记账本身正确（除息日按登记日锁定份额确认应收不动现金、发放日应收转现金、快照总额含应收），缺陷在独立复算层：`reconcile` 每日恒等式漏应收、期末现金推演漏分红到账与公司行为现金补偿、无应收桥；`BacktestResult` 不携带确认/到账/公司行为账本明细；验证层 `_metrics_payload` 硬编码 `reconciliation_ok=None` 且 `decide_conclusion` 不消费对账，可在对账失败时仍给正式通过；Portfolio 类 docstring 旧恒等式与实现矛盾。
+- `app/backtest/metrics.py::reconcile` 重写为唯一恒等式：每日 `total=cash+mv+receivable`、逐日现金推演（交易+到账+公司行为现金）、应收桥（确认-到账）、费用单调与期末费用合计对账；快照含应收但无明细时 fail closed；现金分红与再投资/零碎现金补偿严格分开（现金分红 impact 不重复计入公司行为现金）。引擎新增 `dividend_confirmations` 留痕并把 settlements/corporate_action_ledger（含 effective_date）透传到 `BacktestResult`；存储 summary 同步落盘三组明细；报告/sell_probe 调用同步新签名。
+- 验证层：`_metrics_payload` 真实调用 reconcile 并记录 bool+errors；`_run_backtest` 正式模式在审计登记前对账失败即抛 ValidationError，沙盒保留失败状态继续研究；`decide_conclusion(reconciliation_ok=...)` 缺失/False 均阻断正式通过；unlocked 汇总全部内部回测对账结果传入结论并在 summary/notes 留痕（含 reconciliation_errors）。
+- 新增 `tests/test_3b9_24_ledger_reconciliation.py` 14项手算反例：无分红手算、除息确认/持有/到账/不重复、除息后卖出仍收、除息日买入无分红、双分红叠加、零/负/空每份分红阻断、Portfolio 零额不起账负额抛错、reconcile 公式单元（篡改总额/到账/缺明细/公司行为现金）、验证 payload 真实对账、decide 对账阻断三态、正式 _run_backtest 对账失败阻断。RED `13 failed, 1 passed`；GREEN `14 passed in 21.37s`；相关回归 `459 passed, 1 warning in 253.02s`（1 处审计打桩同步新对账契约，断言未改）；完整 pytest 无 `-k`/`--deselect` **`4856 passed, 1 warning in 1411.80s (0:23:31)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
+- 交付：`reports/phase3B9_24_ledger_reconciliation.md`、`reports/evidence/phase3B9_24/`。

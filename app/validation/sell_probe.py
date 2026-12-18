@@ -254,7 +254,12 @@ def run_controlled_sell(
         result.position_before = int(sell_order.quantity)
         result.triggered = "sell_proceeds_below_fee" in (sell_order.reason or "")
 
-    check = reconcile(backtest.daily, backtest.trades, backtest.initial_cash)
+    check = reconcile(
+        backtest.daily, backtest.trades, backtest.initial_cash,
+        dividend_confirmations=getattr(backtest, "dividend_confirmations", None),
+        dividend_settlements=getattr(backtest, "dividend_settlements", None),
+        corporate_action_cashflows=getattr(backtest, "corporate_action_ledger", None),
+    )
     result.reconcile_ok = bool(check["ok"])
     result.reconcile_errors = list(check["errors"])
     return result
