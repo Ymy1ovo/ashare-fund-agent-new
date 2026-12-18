@@ -19073,3 +19073,17 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 测试：迁移安全专项 `13 passed in 17.54s`；组合专项+迁移安全联合回归 `24 passed, 1 warning in 32.00s`；完整 pytest 无 `--deselect`/`-k` **`4777 passed, 1 warning in 1492.89s (0:24:52)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA `c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda` 与62文件集合哈希 `e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698` 前后一致；三门禁 false。
 - 交付：`reports/phase3B9_19_1_migration_safety.md`、`reports/evidence/phase3B9_19_1/`。
+
+## 2026-12-18 — 阶段3B-9.20 场外基金组合分析工作台（第一版）
+
+**只接入 Streamlit Dashboard；不改组合分析算法/组合 API/组合表结构/迁移逻辑；不执行正式库迁移；不连接支付宝；不生成交易指令；不改前瞻资产/样本数量/门禁/DSH 定时任务。**
+
+- 新增 `dashboard/pages/5_组合分析.py`（场外基金组合分析工作台）与 `app/portfolio/dashboard_service.py`（CSV 模板/解析校验、相关性矩阵、快照差异、格式化）；复用 `app.portfolio.analysis` 与 `store` 现有能力，不重复实现组合算法。
+- 页面 7 大区域：组合管理（创建/列表/选择/改名改币种/删除二次确认/时间与持仓数）；持仓录入（页面表单 + CSV 模板下载/上传预览/错误行展示/确认后原子导入 + 持仓表 + 编辑/删除二次确认 + 刷新）；组合概览（总市值/已知市值覆盖率/权重/类型分布/指数暴露/最大单只/前三大前五大集中度/图表，缺失市值不假装完整）；组合收益与风险（1/3/6/12 月收益、累计/年化、波动率、最大回撤、下行风险、最差区间、收益曲线、明细日期/样本/缺口/方法/质量/原因；显著“静态权重回溯，不代表真实账户历史收益。”）；相关性与重复暴露（相关系数矩阵、样本矩阵、高相关对、不足对及原因、明确相关性不等于底层股票持仓重叠）；压力测试（单基金 -5/-10/-20%、股票型/指数型同步 -10%、损失金额/比例、静态假设非预测、互斥分组不重复）；历史快照（创建/列表/选择查看结构/当前 vs 快照分析视角/两快照持仓变化比较）。
+- 数据安全：页面源码不调用 `init_db(`/`ensure_portfolio_schema`/迁移 CLI；组合表缺失显示“尚未初始化+需独立授权迁移”提示；测试 monkeypatch 证明页面操作不触发迁移/init_db；正式库只读指纹前后一致；冒烟只在临时副本上显式建表并清理。
+- 新增 `tests/test_3b9_20_portfolio_dashboard.py` 19 项（Streamlit AppTest 真实执行页面，tmp_path 临时 SQLite + monkeypatch settings）：导入/空状态、无组合表安全提示不迁移、组合创建不重复/更新、删除二次确认、持仓新增校验/未匹配保留/编辑/删除二次确认、CSV 模板/错误识别/预览/确认原子导入、缺失市值不填0、未匹配展示、数据不足与相关性不足、分析区域与图表、快照创建/旧快照不被污染/差异比较、无迁移/init_db 调用、辅助矩阵与差异。
+- 修复测试基础设施：Streamlit `AppTest.from_file` 会替换 `sys.modules["__main__"]` 且不恢复，导致既有 `multiprocessing spawn` 测试失败（首轮完整 2 failed/4794 passed）；页面测试加 autouse fixture 还原 `__main__`，不改页面生产逻辑/既有测试。
+- 测试：页面专项 `19 passed in 45.92s`；组合+迁移安全+页面联合回归 `43 passed, 1 warning in 55.82s`；完整 pytest 无 `-k`/`--deselect`/skip **`4796 passed, 1 warning in 1456.35s (0:24:16)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 真实冒烟：临时副本 + 隔离包装入口 `streamlit run ... --server.port 8765 --server.headless true`，health 200 ok；系统 Python Playwright 1.62 无头 Chromium 访问渲染，`title_present True`、`exceptions 0`、关键中文文案/相关性矩阵/压力情景/历史快照全部存在；截图 `streamlit_smoke_top/full/performance/correlation/stress.png`、日志/页面文本保存在 `reports/evidence/phase3B9_20/`；冒烟后已停止服务并删除临时副本。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA `c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda` 与62文件集合哈希 `e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698` 前后一致；三门禁 false。完整测试中既有网络审计测试重写了受版本控制的 PDF 证据文件，已 `git restore` 恢复为 HEAD 版本、未纳入提交。
+- 交付：`reports/phase3B9_20_portfolio_dashboard.md`、`reports/evidence/phase3B9_20/`。

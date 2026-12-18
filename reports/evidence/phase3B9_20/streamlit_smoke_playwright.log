@@ -1,0 +1,9 @@
+title_present True
+exceptions 0 alerts 4
+冒烟组合 => True
+静态权重回溯，不代表真实账户历史收益。 => True
+收益相关性不等于底层股票持仓重叠 => True
+压力测试是静态假设情景，不是收益预测。 => True
+基金两两收益相关系数矩阵 => True
+单只基金下跌 5% / 10% / 20% 的组合影响 => True
+历史快照 => True
