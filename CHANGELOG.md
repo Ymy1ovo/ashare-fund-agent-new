@@ -19062,3 +19062,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 典型假设组合（正式库临时副本 `logs/b919_prod_work.db` 上显式建组合表并手工录入，随后清理副本；正式库未写）：4 只基金/100,000元：110020 35%、000051 25%、110022 20%、000015 20%；指数型60%/股票型20%/债券型20%；指数暴露沪深300 60%；top1 35%、top3 80%。静态回溯：共同净值日期3310，2013-03-08~2026-11-18；累计+129.3171%，年化6.2464%；1/3/6/12/36月=-0.8654%/-8.2275%/-8.5746%/-8.4184%/+9.9338%；年化波动15.72%、最大回撤33.81%（峰2015-06-12/谷2016-01-28/恢复663天）、下行波动12.14%；6对相关性全部可算，110020×000051 r=0.99664765（4185样本）高相关，其余与债券为-0.04左右；单基金110020权重35%在-5/-10/-20%损失1,750/3,500/7,000元；组-10%：股票型2,000元/2%、指数型6,000元/6%。注意：假设研究组合，不是真实账户/推荐。
 - 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA `c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda` 与62文件集合哈希 `e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698` 前后一致（开始前已有定时任务提交 b7ad04a，本轮未改）；三门禁 false。
 - 交付：`reports/phase3B9_19_portfolio_analysis.md`、`reports/evidence/phase3B9_19/`。
+
+## 2026-12-18 — 阶段3B-9.19.1 组合数据库迁移 CLI 安全修复
+
+**只修复迁移安全，不改组合表结构、组合 API/分析算法、基金样本、前瞻资产、DSH 23:00 定时任务或门禁。**
+
+- `app/portfolio/migration.py`：新增 `PortfolioMigrationError`、`paths_equivalent`/`_canonical_path`（`Path.resolve(strict=False)`+`os.path.samefile`+规范化绝对路径）；`ensure_portfolio_schema()` 必须显式 `db_path`，None/空字符串抛 `PortfolioMigrationError`，不再经 `get_connection(None)` 回退正式数据库；`inspect_portfolio_schema()` 改用 SQLite `mode=ro` 只读检查，不写库、不创建缺失库。
+- `app/portfolio/migration_cli.py`：`--db` 无默认正式路径；`--apply` 无 `--db` 返回退出码 2；`validate_apply_target` 拦截正式路径的绝对/相对/规范化 `..`/硬链接/目录 junction 别名（无生产白名单/绕过参数）；`verify_backup_file` 校验备份存在、非空、SQLite 文件头、只读可打开、`PRAGMA integrity_check=ok`；`create_verified_backup` 复制失败或验证失败拒绝迁移；目标数据库不存在拒绝且不自动创建；成功输出 `backup_verified=true`/`backup_integrity_check="ok"`；`--check` 保持只读、无 `--db` 时只读检查配置路径。
+- 新增 `tests/test_3b9_19_1_migration_safety.py` 13 项（tmp_path 临时 SQLite + monkeypatch 临时正式哨兵，不接触真实正式库）：apply 无 --db 拒绝；正式路径绝对/相对/规范化/hardlink/junction 别名全部拒绝；ensure 无路径/空路径拒绝；临时库 apply 成功并验证备份及 seed 行；损坏备份/复制失败拒绝迁移；目标不存在不创建；check 前后指纹不变（含 mtime_ns）。
+- 测试：迁移安全专项 `13 passed in 17.54s`；组合专项+迁移安全联合回归 `24 passed, 1 warning in 32.00s`；完整 pytest 无 `--deselect`/`-k` **`4777 passed, 1 warning in 1492.89s (0:24:52)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库只读指纹前后完全一致：SHA256 `e2046938664385181b4ad9e9cb818c12bdb8fe8d62bb604b4722a6865cdeb01b`、401,461,248字节、mtime_ns `1796087364436571000`、integrity `ok`、fund_nav_daily 245,656行、daily_return非空0、acc_nav缺失83；前瞻 registry SHA `c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda` 与62文件集合哈希 `e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698` 前后一致；三门禁 false。
+- 交付：`reports/phase3B9_19_1_migration_safety.md`、`reports/evidence/phase3B9_19_1/`。
