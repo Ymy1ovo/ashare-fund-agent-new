@@ -23,6 +23,7 @@ from app.fund.benchmark_engine.loader import (
 from app.fund.benchmark_engine.timeline import (
     assess_timeline, select_version_for_date,
 )
+from app import gates as gate_module
 
 
 def _series_latest_dates(components) -> dict:
@@ -155,10 +156,12 @@ def _v_as_dict(v) -> dict:
 
 
 def overall_gate() -> dict:
-    """本阶段所有门禁保持关闭（供报告引用）。"""
+    """业务门禁唯一事实来源的对外引用（3B-9.23 起统一委托 app.gates）。"""
+    state = gate_module.get_gate_state()
     return {
-        "ready_for_backtest": False,
-        "ready_for_formal_ranking": False,
-        "benchmark_fully_reproducible": False,
-        "note": "3B-7.0.1 只修复计算正确性，未开放任何门禁",
+        **{key: state[key] for key in gate_module.GATE_KEYS},
+        "status": state["status"],
+        "source": state["source"],
+        "gate_version": state["gate_version"],
+        "note": "门禁状态以 app.gates 为唯一事实来源；正式执行必须运行时读取并 fail closed",
     }

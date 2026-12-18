@@ -152,6 +152,9 @@ def main() -> int:
         "- 停牌、零成交量、涨跌停不可成交时延期；超过 max_defer_days 过期。",
         "- 债券/商品 ETF 的交易规则标记为未确认，采用保守上限。",
         "- 回测结果仅用于验证引擎，不构成投资建议。",
+        "- 账本核对通过只代表账目自洽；历史 formal_valuation 为旧会计标签，"
+        "当前是否正式有效以 API 返回的 current_gates/current_formal_valid 为准，"
+        "门禁未开放时只能作为研究沙盒结果。",
         "",
     ]
     path = settings.report_dir / "phase3A_backtest_case.md"

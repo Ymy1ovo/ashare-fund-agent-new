@@ -1,0 +1,166 @@
+{
+  "db": {
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+    "size": 401489920,
+    "mtime_ns": 1797570560352060800,
+    "integrity_check": "ok",
+    "journal_mode": "delete"
+  },
+  "tables": [
+    "adjustment_runs",
+    "audit_sparse_applications",
+    "audit_sparse_receivables",
+    "backtest_daily_nav",
+    "backtest_orders",
+    "backtest_positions_daily",
+    "backtest_runs",
+    "backtest_trades",
+    "benchmark_composite",
+    "benchmark_composite_component",
+    "cal_source",
+    "corporate_action_applications",
+    "corporate_action_versions",
+    "corporate_actions",
+    "data_source_tests",
+    "dividend_receivables",
+    "etf_adjustment_snapshots",
+    "etf_daily_prices",
+    "etf_indicator_daily",
+    "etf_pool",
+    "fund_aum_history",
+    "fund_data_quality",
+    "fund_dividends",
+    "fund_fee_rules",
+    "fund_lifecycle_events",
+    "fund_manager_history",
+    "fund_master",
+    "fund_nav_daily",
+    "fund_share_classes",
+    "fund_subscription_status",
+    "index_daily",
+    "index_ingest_runs",
+    "index_master",
+    "index_publication_calendar",
+    "index_quality_checks",
+    "indicator_runs",
+    "market_calendar_day",
+    "portfolio",
+    "portfolio_holding",
+    "portfolio_snapshot",
+    "portfolio_snapshot_holding",
+    "replay_attempts",
+    "replay_supersessions",
+    "sqlite_sequence",
+    "sync_details",
+    "sync_runs",
+    "tr_candidate_master",
+    "tr_candidate_quality",
+    "tr_evidence_files",
+    "tr_index_daily_raw",
+    "tr_ingest_runs",
+    "tr_price_index_mapping",
+    "trade_calendar",
+    "validation_backtest_runs",
+    "validation_grid",
+    "validation_regime_stats",
+    "validation_runs",
+    "validation_stress",
+    "validation_windows"
+  ],
+  "table_count": 59,
+  "portfolio_counts": {
+    "portfolio": 0,
+    "portfolio_holding": 0,
+    "portfolio_snapshot": 0,
+    "portfolio_snapshot_holding": 0
+  },
+  "key_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 245656,
+    "backtest_runs": 507,
+    "validation_runs": 64
+  },
+  "backtest_formal_counts": [
+    [
+      "<null>",
+      493
+    ],
+    [
+      "ca-v2-receivable",
+      3
+    ],
+    [
+      "legacy_corporate_action_accounting",
+      11
+    ]
+  ],
+  "backtest_total": 507,
+  "validation_status_counts": [
+    [
+      "failed",
+      "<null>",
+      3
+    ],
+    [
+      "failed",
+      "有条件通过",
+      1
+    ],
+    [
+      "success",
+      "不通过",
+      36
+    ],
+    [
+      "success",
+      "有条件通过",
+      24
+    ]
+  ],
+  "validation_accounting_counts": [
+    [
+      "<null>",
+      2
+    ],
+    [
+      "ca-v2-receivable",
+      23
+    ],
+    [
+      "legacy_corporate_action_accounting",
+      39
+    ]
+  ],
+  "nav_max_date": "2026-11-23",
+  "sidecars": {
+    "-wal": false,
+    "-shm": false,
+    "-journal": false
+  },
+  "backtest_summary_labels": {
+    "formal_true": 496,
+    "formal_false": 0,
+    "missing": 11,
+    "basis_formal": 496
+  },
+  "forward": {
+    "registry_sha256": "c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda",
+    "response_files": 62,
+    "response_set_sha256": "e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698"
+  },
+  "gates_before": {
+    "overall_gate": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "note": "3B-7.0.1 只修复计算正确性，未开放任何门禁"
+    },
+    "integration_gate_state": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false
+    }
+  }
+}

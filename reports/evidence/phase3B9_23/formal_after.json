@@ -1,0 +1,93 @@
+{
+  "db": {
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+    "size": 401489920,
+    "mtime_ns": 1797570560352060800,
+    "integrity_check": "ok",
+    "journal_mode": "delete"
+  },
+  "table_count": 59,
+  "portfolio_counts": {
+    "portfolio": 0,
+    "portfolio_holding": 0,
+    "portfolio_snapshot": 0,
+    "portfolio_snapshot_holding": 0
+  },
+  "key_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 245656,
+    "backtest_runs": 507,
+    "validation_runs": 64
+  },
+  "backtest_summary_labels": {
+    "formal_true": 496,
+    "formal_false": 0,
+    "missing": 11,
+    "basis_formal": 496
+  },
+  "validation_status_counts": [
+    [
+      "failed",
+      "<null>",
+      3
+    ],
+    [
+      "failed",
+      "有条件通过",
+      1
+    ],
+    [
+      "success",
+      "不通过",
+      36
+    ],
+    [
+      "success",
+      "有条件通过",
+      24
+    ]
+  ],
+  "nav_max_date": "2026-11-23",
+  "sidecars": {
+    "-wal": false,
+    "-shm": false,
+    "-journal": false
+  },
+  "forward": {
+    "registry_sha256": "c01499f125fb6446ef410412716e7071d8c8ae996f2f7df8b243ef8187601dda",
+    "response_files": 62,
+    "response_set_sha256": "e00902b25f4dabe3d41241d41d92938b787cfd568d82427b52112b957c695698"
+  },
+  "gates_after": {
+    "get_gate_state": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "incomplete_keys": [],
+      "error": null
+    },
+    "overall_gate": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "note": "门禁状态以 app.gates 为唯一事实来源；正式执行必须运行时读取并 fail closed"
+    }
+  },
+  "unchanged": {
+    "db_sha256": true,
+    "db_size": true,
+    "db_mtime_ns": true,
+    "forward": true,
+    "backtest_labels": true,
+    "validation_status_counts": true,
+    "portfolio_counts": true
+  }
+}

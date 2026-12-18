@@ -7,6 +7,7 @@ from typing import Any
 
 from app.backtest.engine import BacktestResult
 from app.backtest.metrics import Performance, reconcile, yearly_table
+from app import gates as gate_module
 from app.database.db import get_connection
 
 
@@ -34,6 +35,27 @@ def save_result(
     formal = bool(formal) if isinstance(formal, bool) else False
     if accounting_basis != "formal_receivable":
         formal = False
+    # 3B-9.23：当前门禁有效性单独留痕；历史会计标签不因门禁关闭而改写，
+    # 但沙盒/未知门禁结果不得落盘为当前正式有效。
+    execution_mode = getattr(result, "execution_mode", "formal")
+    if execution_mode not in ("formal", "research_sandbox"):
+        execution_mode = "research_sandbox"
+    gate_state = getattr(result, "gate_state", None)
+    if not isinstance(gate_state, dict) or not gate_state:
+        gate_state = gate_module.get_gate_state()
+    effective_formal = bool(
+        execution_mode == "formal" and formal is True
+        and accounting_basis == "formal_receivable"
+        and gate_state.get("status") == "ok"
+        and gate_state.get("ready_for_backtest") is True)
+    gate_assessment = gate_module.assess_historical_run(
+        {"accounting_basis": accounting_basis, "formal_valuation": formal},
+        provider=lambda: dict(gate_state))
+    if execution_mode == "research_sandbox":
+        formal = False
+        effective_formal = False
+        gate_assessment["effective_formal_valuation"] = False
+        gate_assessment["current_formal_valid"] = False
 
     summary = {
         "performance": performance.as_dict(),
@@ -48,6 +70,10 @@ def save_result(
         # 正式回测与 apply_corporate_actions=False 的非正式结果
         "accounting_basis": accounting_basis,
         "formal_valuation": formal,
+        "execution_mode": execution_mode,
+        "gate_state": gate_state,
+        "effective_formal_valuation": effective_formal,
+        "gate_assessment": gate_assessment,
     }
     with get_connection(db_path) as conn:
         conn.execute(
@@ -174,4 +200,7 @@ def save_result(
         "reconciliation": check,
         "accounting_basis": accounting_basis,
         "formal_valuation": formal,
+        "execution_mode": execution_mode,
+        "effective_formal_valuation": effective_formal,
+        "gate_state": gate_state,
     }

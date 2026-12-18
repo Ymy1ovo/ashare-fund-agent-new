@@ -18,6 +18,7 @@ from app.backtest.execution import Quote
 from app.backtest.models import DailySnapshot, Order, Trade
 from app.backtest.portfolio import Portfolio
 from app.backtest.strategies.base import Strategy, StrategyContext, TargetWeight
+from app import gates as gate_module
 
 
 class BacktestError(RuntimeError):
@@ -53,6 +54,10 @@ class BacktestResult:
     # 阶段3A.3.2.2.2：口径标记，非正式口径不得进入正式策略评价
     accounting_basis: str = "formal_receivable"
     formal_valuation: bool = True
+    # 3B-9.23：运行时门禁快照与当前正式有效性（与历史会计标签兼容并存）
+    execution_mode: str = "formal"
+    gate_state: dict[str, Any] = field(default_factory=gate_module.get_gate_state)
+    effective_formal_valuation: bool = False
 
     def nav_series(self) -> pd.Series:
         if not self.daily:
@@ -72,6 +77,9 @@ class BacktestResult:
             "input_hash": self.input_hash,
             "accounting_basis": self.accounting_basis,
             "formal_valuation": self.formal_valuation,
+            "execution_mode": self.execution_mode,
+            "gate_state": self.gate_state,
+            "effective_formal_valuation": self.effective_formal_valuation,
             "start_date": self.config.start_date,
             "end_date": self.config.end_date,
             "execution_price": self.config.execution_price,
@@ -155,6 +163,13 @@ class BacktestEngine:
         calendar: list[date] | None = None,
     ) -> None:
         config.validate()
+        self.execution_mode = config.execution_mode
+        if self.execution_mode == "formal":
+            # 正式执行入口必须在加载日历/计算前读取唯一门禁来源；未知/失败 fail closed。
+            self.gate_state = gate_module.require_gate(
+                "ready_for_backtest", purpose="正式回测")
+        else:
+            self.gate_state = gate_module.gate_snapshot()
         self.config = config
         self.strategy = strategy
         self.db_path = db_path
@@ -176,8 +191,12 @@ class BacktestEngine:
         # 阶段3A.3.2.2.1：因证据/资格不足被阻断的事件
         self.blocked_actions: list[dict] = []
         # 阶段3A.3.2.2.2：会计口径与正式性标记
-        self.accounting_basis: str = "formal_receivable"
-        self.formal_valuation: bool = True
+        if self.execution_mode == "research_sandbox":
+            self.accounting_basis: str = "research_sandbox"
+            self.formal_valuation: bool = False
+        else:
+            self.accounting_basis: str = "formal_receivable"
+            self.formal_valuation: bool = True
         # 登记日 == 除息日、需推迟到收盘后处理的分红
         self._deferred_dividends: list = []
         # 权益登记日锁定的分红份额（action_id -> 份额）
@@ -915,4 +934,12 @@ class BacktestEngine:
             notes=self.notes,
             accounting_basis=self.accounting_basis,
             formal_valuation=self.formal_valuation,
+            execution_mode=self.execution_mode,
+            gate_state=dict(self.gate_state),
+            effective_formal_valuation=bool(
+                self.execution_mode == "formal"
+                and self.accounting_basis == "formal_receivable"
+                and self.formal_valuation is True
+                and self.gate_state.get("ready_for_backtest") is True
+                and self.gate_state.get("status") == "ok"),
         )

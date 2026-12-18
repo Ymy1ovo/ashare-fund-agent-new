@@ -45,6 +45,7 @@ from app.replay.manifest import (  # noqa: E402
 )
 from app.replay.registry import (  # noqa: E402
     STATUS_FAILED,
+    STATUS_RESEARCH_SUCCESS,
     STATUS_SKIPPED,
     STATUS_SUCCESS,
     init_replay_schema,
@@ -84,6 +85,7 @@ def run_one(label: str, start: str, end: str, codes: list[str], strategy,
     cfg = BacktestConfig(
         start_date=start, end_date=end, initial_cash=1_000_000.0,
         apply_corporate_actions=apply_ca,
+        execution_mode="research_sandbox",
     )
     engine = BacktestEngine(cfg, strategy)
     started = time.time()
@@ -170,7 +172,8 @@ def _legacy_comparison(args) -> int:
 
 
 def _print_outcome(outcome) -> None:
-    tag = {STATUS_SUCCESS: "OK  ", STATUS_SKIPPED: "SKIP", STATUS_FAILED: "FAIL"}[outcome.status]
+    tag = {STATUS_SUCCESS: "OK  ", STATUS_RESEARCH_SUCCESS: "RSCH",
+           STATUS_SKIPPED: "SKIP", STATUS_FAILED: "FAIL"}.get(outcome.status, "??  ")
     line = f"  [{tag}] {outcome.source_id}"
     if outcome.replay_id:
         line += f" -> {outcome.replay_id}"
@@ -189,6 +192,9 @@ def main() -> int:
     parser.add_argument("--legacy-comparison", action="store_true",
                         help="旧行为：3A.3.2 固定对照片段（不落库）")
     parser.add_argument("--out", default="data/replay_3a3_2.json")
+    parser.add_argument("--execution-mode", choices=("research_sandbox", "formal"),
+                        default="research_sandbox",
+                        help="默认研究沙盒；formal 必须通过 ready_for_backtest 门禁")
     args = parser.parse_args()
 
     if args.legacy_comparison:
@@ -211,12 +217,13 @@ def main() -> int:
             print(f"  可重放：{item['replayable']}")
             return 0 if item["replayable"] else 1
         try:
-            outcome = replay_backtest(args.source, force=args.force)
+            outcome = replay_backtest(args.source, force=args.force,
+                                  execution_mode=args.execution_mode)
         except ReplayError as exc:
             print(f"失败：{exc}")
             return 2
         _print_outcome(outcome)
-        ok = outcome.status in (STATUS_SUCCESS, STATUS_SKIPPED)
+        ok = outcome.status in (STATUS_SUCCESS, STATUS_RESEARCH_SUCCESS, STATUS_SKIPPED)
     else:
         targets = [i["source_id"] for i in backtest_manifest()
                    if i["classification"] == CLASS_LEGACY]
@@ -227,8 +234,10 @@ def main() -> int:
         if args.dry_run:
             return 0
         outcomes = replay_many(BACKTEST, targets, force=args.force,
-                               on_progress=_print_outcome)
-        ok = all(item.status in (STATUS_SUCCESS, STATUS_SKIPPED) for item in outcomes)
+                               on_progress=_print_outcome,
+                               execution_mode=args.execution_mode)
+        ok = all(item.status in (STATUS_SUCCESS, STATUS_RESEARCH_SUCCESS, STATUS_SKIPPED)
+               for item in outcomes)
 
     fp_after = fingerprint_from_db()
     same = fp_before.get("sha256") == fp_after.get("sha256")

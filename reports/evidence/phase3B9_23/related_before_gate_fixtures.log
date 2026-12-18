@@ -1,0 +1,3044 @@
+FFFFFFFFFFFF......FF..F.....................FFFF.FF..F.FF............... [ 21%]
+........................................................................ [ 42%]
+......FFFF.FF............FFFFFF.F..FFFFFFFFFFFFFFFFFF.FFF...FFFF..FFFFFF [ 64%]
+FFFFF..........................................................FFF...... [ 85%]
+...............................................                          [100%]
+================================== FAILURES ===================================
+___________________ test_buy_signal_executes_next_day_open ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_buy_signal_executes_next_0/test_market.db')
+
+    def test_buy_signal_executes_next_day_open(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0, 11.0, 12.0, 13.0]})
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=100000)
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_integration.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_____________________ test_signal_day_not_traded_same_day _____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_signal_day_not_traded_sam0/test_market.db')
+
+    def test_signal_day_not_traded_same_day(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0, 11.0, 12.0]})
+        strategy = _FixedStrategy({dates[1]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1])
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_integration.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_________________ test_no_lookahead_when_future_prices_change _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_no_lookahead_when_future_0/test_market.db')
+
+    def test_no_lookahead_when_future_prices_change(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0, 11.0, 12.0, 13.0, 14.0]})
+        cutoff = dates[2]
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(start_date=dates[0], end_date=cutoff)
+>       first = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_integration.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_____________________ test_zero_volume_defers_then_fills ______________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_zero_volume_defers_then_f0/test_market.db')
+
+    def test_zero_volume_defers_then_fills(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0, 11.0, 12.0, 13.0]})
+        with get_connection(temp_db) as conn:
+            conn.execute("UPDATE etf_daily_prices SET volume=0 WHERE code='510300' AND trade_date=?",
+                         (dates[1],))
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1], max_defer_days=3)
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_integration.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+__________________ test_zero_volume_expires_after_max_defer ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_zero_volume_expires_after0/test_market.db')
+
+    def test_zero_volume_expires_after_max_defer(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0, 11.0, 12.0]})
+        with get_connection(temp_db) as conn:
+            conn.execute("UPDATE etf_daily_prices SET volume=0 WHERE code='510300' AND trade_date>=?",
+                         (dates[1],))
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1], max_defer_days=0)
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_integration.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+___________________ test_multi_etf_rebalance_and_reconcile ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_multi_etf_rebalance_and_r0/test_market.db')
+
+    def test_multi_etf_rebalance_and_reconcile(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 4, "510500": [20.0] * 4})
+        strategy = _FixedStrategy({
+            dates[0]: [TargetWeight("510300", 0.5), TargetWeight("510500", 0.5)],
+        })
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=100000)
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ["510300", "510500"], indicator_version=None
+        )
+
+tests\test_backtest_integration.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________ test_same_day_order_sequence_is_deterministic ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_same_day_order_sequence_i0/test_market.db')
+
+    def test_same_day_order_sequence_is_deterministic(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 4, "510500": [20.0] * 4})
+        strategy = _FixedStrategy({
+            dates[0]: [TargetWeight("510500", 0.5), TargetWeight("510300", 0.5)],
+        })
+        config = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=100000)
+>       first = BacktestEngine(config, strategy, db_path=temp_db).run(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ["510300", "510500"], indicator_version=None)
+
+tests\test_backtest_integration.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_____________________ test_parameter_change_changes_hash ______________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_parameter_change_changes_0/test_market.db')
+
+    def test_parameter_change_changes_hash(temp_db):
+        dates = _seed_market(temp_db, {"510300": [10.0] * 4})
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        base = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=100000)
+        other = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=200000)
+>       a = BacktestEngine(base, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_integration.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________________ test_snapshot_mix_is_rejected ________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_snapshot_mix_is_rejected0/test_market.db')
+
+    def test_snapshot_mix_is_rejected(temp_db):
+        from app.backtest.data import BacktestDataError
+        dates = _seed_market(temp_db, {"510300": [10.0] * 4})
+        with get_connection(temp_db) as conn:
+            conn.execute(
+                "INSERT INTO etf_adjustment_snapshots "
+                "(run_id, code, status, collected_at, source, coverage_start, coverage_end, "
+                "matched_start, matched_end, raw_rows, qfq_rows, matched_rows, missing_rows, "
+                "is_current, created_at) VALUES (1,'510300','success','2024-01-01T00:00:00','test',"
+                "?,?,?,?,4,4,4,0,0,'2024-01-01T00:00:00')",
+                (dates[0], dates[-1], dates[0], dates[-1]),
+            )
+            other = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+            conn.execute("UPDATE etf_daily_prices SET adjustment_snapshot_id=? "
+                         "WHERE code='510300' AND trade_date=?", (other, dates[1]))
+        with pytest.raises(BacktestDataError):
+>           BacktestEngine(
+                BacktestConfig(start_date=dates[0], end_date=dates[-1]),
+                _FixedStrategy({}),
+                db_path=temp_db,
+            ).run(["510300"], indicator_version=None)
+
+tests\test_backtest_integration.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+___________________________ test_save_and_read_back ___________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_save_and_read_back0/test_market.db')
+
+    def test_save_and_read_back(temp_db) -> None:
+>       result, perf, saved = _run_and_save(temp_db)
+                              ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_storage.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_backtest_storage.py:23: in _run_and_save
+    result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+___________________________ test_save_is_idempotent ___________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_save_is_idempotent0/test_market.db')
+
+    def test_save_is_idempotent(temp_db) -> None:
+>       result, perf, _ = _run_and_save(temp_db)
+                          ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_storage.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_backtest_storage.py:23: in _run_and_save
+    result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_________________________ test_backtest_api_endpoints _________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_api_endpoints0/test_market.db')
+
+    def test_backtest_api_endpoints(temp_db) -> None:
+>       result, _, _ = _run_and_save(temp_db)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_backtest_storage.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_backtest_storage.py:23: in _run_and_save
+    result = BacktestEngine(config, strategy, db_path=temp_db).run(["510300"], indicator_version=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_______________ test_engine_keeps_partial_and_defers_remainder ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_engine_keeps_partial_and_0/test_market.db')
+
+    def test_engine_keeps_partial_and_defers_remainder(temp_db) -> None:
+        """引擎层：部分成交必须保留 partial，且剩余数量继续挂到下一日。"""
+        from app.backtest.engine import BacktestEngine
+        from app.backtest.strategies.base import TargetWeight
+        from tests.test_backtest_integration import _FixedStrategy, _seed_market
+    
+        dates = _seed_market(temp_db, {"510300": [10.0, 10.0, 10.0, 10.0]})
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(
+            start_date=dates[0], end_date=dates[-1],
+            initial_cash=1000, cash_shortfall_policy="reduce", max_defer_days=2,
+        )
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ["510300"], indicator_version=None
+        )
+
+tests\test_backtest_partial_fill.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________ test_partial_order_not_downgraded_to_rejected ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_partial_order_not_downgra0/test_market.db')
+
+    def test_partial_order_not_downgraded_to_rejected(temp_db) -> None:
+        """部分成交后，剩余部分即使被拒也不能把订单状态改成 rejected。"""
+        from app.backtest.engine import BacktestEngine
+        from app.backtest.strategies.base import TargetWeight
+        from app.database.db import get_connection
+        from tests.test_backtest_integration import _FixedStrategy, _seed_market
+    
+        dates = _seed_market(temp_db, {"510300": [10.0, 10.0, 10.0, 10.0, 10.0]})
+        strategy = _FixedStrategy({
+            dates[0]: [TargetWeight("510300", 1.0)],
+            dates[1]: [],
+        })
+        config = BacktestConfig(
+            start_date=dates[0], end_date=dates[-1],
+            initial_cash=2000, cash_shortfall_policy="reduce", max_defer_days=0,
+        )
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ["510300"], indicator_version=None
+        )
+
+tests\test_backtest_partial_fill.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________ test_partial_order_unfinished_at_backtest_end ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_partial_order_unfinished_0/test_market.db')
+
+    def test_partial_order_unfinished_at_backtest_end(temp_db) -> None:
+        """测试3：部分成交后直到回测结束都补不齐，状态必须保留 partial。"""
+        from app.backtest.engine import BacktestEngine
+        from app.backtest.strategies.base import TargetWeight
+        from app.database.db import get_connection
+        from tests.test_backtest_integration import _FixedStrategy, _seed_market
+    
+        dates = _seed_market(temp_db, {"510300": [10.0, 10.5, 10.5, 10.5, 10.5]})
+        with get_connection(temp_db) as conn:
+            conn.execute(
+                "UPDATE etf_daily_prices SET volume=0 WHERE code=? AND trade_date>=?",
+                ("510300", dates[2]),
+            )
+        strategy = _FixedStrategy({dates[0]: [TargetWeight("510300", 1.0)]})
+        config = BacktestConfig(
+            start_date=dates[0], end_date=dates[-1],
+            initial_cash=2000, cash_shortfall_policy="reduce", max_defer_days=5,
+        )
+>       result = BacktestEngine(config, strategy, db_path=temp_db).run(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ["510300"], indicator_version=None
+        )
+
+tests\test_backtest_partial_fill.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_________________________ test_new_run_summary_tagged _________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_run_summary_tagged0/test_market.db')
+
+    def test_new_run_summary_tagged(temp_db) -> None:
+        """新回测写入 summary 时必须带 cost_semantics 标记。"""
+        import json
+        import sqlite3
+    
+        from app.backtest.config import BacktestConfig
+        from app.backtest.engine import BacktestEngine
+        from app.backtest.metrics import compute_performance
+        from app.backtest.storage import save_result
+        from app.backtest.strategies.buy_and_hold import BuyAndHoldStrategy
+        from tests.test_backtest_integration import _seed_market
+    
+        dates = _seed_market(temp_db, {"510300": [10.0, 10.5, 11.0]})
+        cfg = BacktestConfig(start_date=dates[0], end_date=dates[-1], initial_cash=100_000)
+>       result = BacktestEngine(cfg, BuyAndHoldStrategy(), db_path=temp_db).run(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ["510300"], indicator_version=None
+        )
+
+tests\test_cost_aggregation.py:269: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_________________ test_sql_execution_error_raises_load_error __________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_sql_execution_error_raise0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B855600D0>
+
+    def test_sql_execution_error_raises_load_error(temp_db, monkeypatch):
+        """load_actions 执行 SQL 抛错 → Engine 必须抛 CorporateActionLoadError。"""
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+    
+        def _boom(**kwargs):
+            raise sqlite3.OperationalError("database disk image is malformed")
+    
+        monkeypatch.setattr(ca, "load_actions", _boom)
+>       cfg, engine = _engine(temp_db, dates, {})
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_phase3a3_2_2_3.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_phase3a3_2_2_3.py:48: in _engine
+    return cfg, BacktestEngine(cfg, _Fixed(plan), db_path=temp_db)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________ test_deserialization_error_raises_load_error _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_deserialization_error_rai0/test_market.db')
+
+    def test_deserialization_error_raises_load_error(temp_db):
+        """事件行反序列化失败（日期非法）→ Engine 必须抛 CorporateActionLoadError。
+    
+        走真实 load_actions → action_from_row 路径，不 monkeypatch。
+        """
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+        conn = sqlite3.connect(temp_db)
+        conn.execute(
+            "INSERT INTO corporate_actions "
+            "(code, action_type, ex_date, effective_date, share_ratio, source, status, "
+            " data_version, created_at, updated_at, evidence_status, fractional_policy) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            ("510300", "split", "not-a-date", dates[2], 2.0, "test", "confirmed",
+             "ca-v1", "x", "x", "official_confirmed", "truncate"),
+        )
+        conn.commit()
+        conn.close()
+    
+>       cfg, engine = _engine(temp_db, dates, {})
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_phase3a3_2_2_3.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_phase3a3_2_2_3.py:48: in _engine
+    return cfg, BacktestEngine(cfg, _Fixed(plan), db_path=temp_db)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________ test_load_failure_leaves_no_successful_record ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_load_failure_leaves_no_su0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8540A690>
+
+    def test_load_failure_leaves_no_successful_record(temp_db, monkeypatch):
+        """异常发生后不得留下可用于正式评价的回测记录。"""
+        from app.database.db import get_connection
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+    
+        def _boom(**kwargs):
+            raise sqlite3.OperationalError("no such table: corporate_actions")
+    
+        monkeypatch.setattr(ca, "load_actions", _boom)
+>       cfg, engine = _engine(temp_db, dates, _plan(dates))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_phase3a3_2_2_3.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_phase3a3_2_2_3.py:48: in _engine
+    return cfg, BacktestEngine(cfg, _Fixed(plan), db_path=temp_db)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_________________ test_non_formal_result_persists_both_fields _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_non_formal_result_persist0/test_market.db')
+
+    def test_non_formal_result_persists_both_fields(temp_db):
+        """apply_corporate_actions=False 的结果保存后，两个口径字段必须完整保留。"""
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+        _insert_action(temp_db, code="510300", action_type=ACTION_SPLIT,
+                       ex_date=dates[1], effective_date=dates[2], share_ratio=2.0,
+                       fractional_policy="truncate")
+>       result, engine = _run(temp_db, dates, ["510300"], plan=_plan(dates),
+                              apply_corporate_actions=False)
+
+tests\test_phase3a3_2_2_3.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:118: in _run
+    engine = BacktestEngine(cfg, _Fixed(plan), db_path=db_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+__________________ test_formal_result_persists_formal_basis ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_formal_result_persists_fo0/test_market.db')
+
+    def test_formal_result_persists_formal_basis(temp_db):
+        """正式口径回测的持久化结果不发生非预期变化。"""
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+>       result, engine = _run(temp_db, dates, ["510300"], plan=_plan(dates))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_phase3a3_2_2_3.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:118: in _run
+    engine = BacktestEngine(cfg, _Fixed(plan), db_path=db_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_______________ test_non_formal_backtest_rejected_by_validation _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_non_formal_backtest_rejec0/test_market.db')
+
+    def test_non_formal_backtest_rejected_by_validation(temp_db):
+        """验证层必须拒绝非正式口径的回测结果。"""
+        from app.validation.runner import ValidationError, _run_backtest
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+        cfg = BacktestConfig(start_date=dates[0], end_date=dates[-1],
+                             initial_cash=100000.0, apply_corporate_actions=False)
+        with pytest.raises(ValidationError, match="非正式会计口径"):
+>           _run_backtest(cfg, _Fixed(_plan(dates)), ["510300"], None, temp_db)
+
+tests\test_phase3a3_2_2_3.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\validation\runner.py:277: in _run_backtest
+    engine = BacktestEngine(config, strategy, db_path=detail_db)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+____________ test_missing_basis_is_persisted_as_unknown_not_formal ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_missing_basis_is_persiste0/test_market.db')
+
+    def test_missing_basis_is_persisted_as_unknown_not_formal(temp_db):
+        """结果对象缺少口径字段时不得默认为正式。"""
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+>       result, engine = _run(temp_db, dates, ["510300"], plan=_plan(dates))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_phase3a3_2_2_3.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:118: in _run
+    engine = BacktestEngine(cfg, _Fixed(plan), db_path=db_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+___________ test_disabled_basis_forces_non_formal_even_if_flag_true ___________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_disabled_basis_forces_non0/test_market.db')
+
+    def test_disabled_basis_forces_non_formal_even_if_flag_true(temp_db):
+        """口径为非正式时，formal_valuation 即使被置 True 也必须落盘为 False。"""
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+>       result, engine = _run(temp_db, dates, ["510300"], plan=_plan(dates))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_phase3a3_2_2_3.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_corporate_actions.py:118: in _run
+    engine = BacktestEngine(cfg, _Fixed(plan), db_path=db_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\backtest\engine.py:169: in __init__
+    self.gate_state = gate_module.require_gate(
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式回测', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+_______________ test_run_validation_public_entry_acquires_lock ________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_run_validation_public_ent0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8ED4F350>
+
+    def test_run_validation_public_entry_acquires_lock(tmp_path, monkeypatch) -> None:
+        """公开入口必须在执行期间真正持锁（行为验证，不看源码字符串）。"""
+        from app.validation import runner as runner_mod
+        from app.validation.concurrency import ConcurrencyError, run_with_write_lock
+    
+        observed = {}
+    
+        def fake_unlocked(config=None, **kwargs):
+            observed["held"] = runner_mod.validation_lock_held()
+    
+            def probe():
+                try:
+                    run_with_write_lock(lambda: None, lock_dir=tmp_path, timeout=0.2)
+                    observed["lock_free"] = True
+                except ConcurrencyError:
+                    observed["lock_free"] = False
+    
+            prober = threading.Thread(target=probe)
+            prober.start()
+            prober.join(10)
+            return _fake_result()
+    
+        monkeypatch.setattr(runner_mod, "_run_validation_unlocked", fake_unlocked)
+>       result = runner_mod.run_validation(lock_dir=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_final_acceptance.py:385: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\validation\runner.py:1425: in run_validation
+    gate_module.require_gate("ready_for_backtest", purpose="正式验证",
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式验证', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式验证被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+___________________ test_locked_context_does_not_reacquire ____________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_locked_context_does_not_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F149110>
+
+    def test_locked_context_does_not_reacquire(tmp_path, monkeypatch) -> None:
+        """持锁执行期间再次走公开入口，必须直接执行而不重复加锁（否则自锁死）。"""
+        from app.validation import runner as runner_mod
+    
+        depth = {"n": 0}
+        nested = {}
+    
+        def fake_unlocked(config=None, **kwargs):
+            depth["n"] += 1
+            if depth["n"] == 1:
+                # 真实场景：验证流程内部再次调用公开入口（压力测试、嵌套验证）
+                nested["held"] = runner_mod.validation_lock_held()
+                nested["result"] = runner_mod.run_validation(lock_dir=tmp_path)
+            return _fake_result()
+    
+        monkeypatch.setattr(runner_mod, "_run_validation_unlocked", fake_unlocked)
+    
+        box = []
+        worker = threading.Thread(
+            target=lambda: box.append(runner_mod.run_validation(lock_dir=tmp_path)),
+            daemon=True,
+        )
+        worker.start()
+        worker.join(20)
+    
+        assert not worker.is_alive(), "重入时重复加锁导致死锁"
+>       assert nested["held"] is True, "持锁期间未标记持锁"
+               ^^^^^^^^^^^^^^
+E       KeyError: 'held'
+
+tests\test_final_acceptance.py:419: KeyError
+_______________ test_run_concurrent_tasks_does_not_double_lock ________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_run_concurrent_tasks_does0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDFCC10>
+
+    def test_run_concurrent_tasks_does_not_double_lock(tmp_path, monkeypatch) -> None:
+        """临时库路径不得嵌套加锁：旧实现在同一线程重复获取 threading.Lock 会永久挂死。"""
+        from app.validation import runner as runner_mod
+        from app.validation.concurrency import _make_single_task
+    
+        seen = []
+    
+        def fake_unlocked(config=None, **kwargs):
+            seen.append(runner_mod.validation_lock_held())
+            time.sleep(0.05)
+            return _fake_result()
+    
+        monkeypatch.setattr(runner_mod, "_run_validation_unlocked", fake_unlocked)
+        monkeypatch.setattr(
+            "app.validation.storage.get_validation",
+            lambda vid=None, db_path=None: {"input_hash": "hash-1"},
+        )
+    
+        db = tmp_path / "temp_agent.db"
+        db.write_bytes(b"")
+        task, execute = _make_single_task("t1", {}, db_path=db)
+        box = []
+        worker = threading.Thread(target=lambda: box.append(execute()), daemon=True)
+        worker.start()
+        worker.join(30)
+    
+        assert not worker.is_alive(), "临时库路径嵌套加锁导致死锁"
+>       assert box and box[0].status == "ok", f"任务未成功：{box[0].error_message if box else None}"
+E       AssertionError: 任务未成功：GateBlockedError: 正式验证被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+E       assert ([ConcurrentTask(task_id='t1', params={}, validation_id=None, strategy_version=None, input_hash=None, data_fingerprint=...or(\napp.gates.GateBlockedError: 正式验证被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。\n'})] and 'failed' == 'ok'
+E         
+E         - ok
+E         + failed)
+
+tests\test_final_acceptance.py:452: AssertionError
+____________________ test_temp_db_two_threads_no_deadlock _____________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_temp_db_two_threads_no_de0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDEBA50>
+
+    def test_temp_db_two_threads_no_deadlock(tmp_path, monkeypatch) -> None:
+        """两个临时库任务并行调度：必须都完成，不得互相卡死。"""
+        from app.validation import runner as runner_mod
+        from app.validation.concurrency import _make_single_task
+    
+        def fake_unlocked(config=None, **kwargs):
+            time.sleep(0.2)
+            return _fake_result()
+    
+        monkeypatch.setattr(runner_mod, "_run_validation_unlocked", fake_unlocked)
+        monkeypatch.setattr(
+            "app.validation.storage.get_validation",
+            lambda vid=None, db_path=None: {"input_hash": "hash-1"},
+        )
+    
+        db = tmp_path / "temp_agent.db"
+        db.write_bytes(b"")
+        tasks = [_make_single_task(f"t{i}", {}, db_path=db) for i in (1, 2)]
+        box = []
+    
+        def run(execute):
+            box.append(execute())
+    
+        threads = [threading.Thread(target=run, args=(ex,), daemon=True) for _, ex in tasks]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(30)
+    
+        assert not any(thread.is_alive() for thread in threads), "临时库并发调度死锁"
+>       assert [t.status for t in box] == ["ok", "ok"]
+E       AssertionError: assert ['failed', 'failed'] == ['ok', 'ok']
+E         
+E         At index 0 diff: 'failed' != 'ok'
+E         Use -v to get more diff
+
+tests\test_final_acceptance.py:489: AssertionError
+_____________ test_public_entry_timeout_raises_concurrency_error ______________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_public_entry_timeout_rais0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDA1890>
+
+    def test_public_entry_timeout_raises_concurrency_error(tmp_path, monkeypatch) -> None:
+        """外部已持锁且超过等待上限时，公开入口必须抛 ConcurrencyError 而非静默执行。"""
+        from app.validation import runner as runner_mod
+        from app.validation.concurrency import ConcurrencyError, run_with_write_lock
+    
+        ran = []
+    
+        def fake_unlocked(config=None, **kwargs):
+            ran.append(1)
+            return _fake_result()
+    
+        monkeypatch.setattr(runner_mod, "_run_validation_unlocked", fake_unlocked)
+    
+        acquired = threading.Event()
+        release = threading.Event()
+    
+        def hold():
+            def inner():
+                acquired.set()
+                release.wait(20)
+    
+            run_with_write_lock(inner, lock_dir=tmp_path, timeout=30.0)
+    
+        holder = threading.Thread(target=hold, daemon=True)
+        holder.start()
+        assert acquired.wait(10), "外部锁未持有"
+    
+        try:
+            with pytest.raises(ConcurrencyError):
+>               runner_mod.run_validation(lock_dir=tmp_path, lock_timeout=0.5)
+
+tests\test_final_acceptance.py:533: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\validation\runner.py:1425: in run_validation
+    gate_module.require_gate("ready_for_backtest", purpose="正式验证",
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式验证', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式验证被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+________________ test_public_entry_releases_lock_on_exception _________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_public_entry_releases_loc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EC16610>
+
+    def test_public_entry_releases_lock_on_exception(tmp_path, monkeypatch) -> None:
+        """验证流程抛异常时锁必须释放、持锁标记复位，后续调用可正常加锁。"""
+        from app.validation import runner as runner_mod
+        from app.validation.concurrency import run_with_write_lock
+    
+        state = {"fail": True}
+    
+        def fake_unlocked(config=None, **kwargs):
+            if state["fail"]:
+                raise RuntimeError("boom")
+            return _fake_result()
+    
+        monkeypatch.setattr(runner_mod, "_run_validation_unlocked", fake_unlocked)
+    
+        with pytest.raises(RuntimeError):
+            runner_mod.run_validation(lock_dir=tmp_path)
+        assert runner_mod.validation_lock_held() is False, "异常后持锁标记未复位"
+    
+        # 锁确实被释放：另一线程能立刻拿到
+        got = []
+        worker = threading.Thread(
+            target=lambda: got.append(run_with_write_lock(lambda: "ok", lock_dir=tmp_path, timeout=5.0)),
+            daemon=True,
+        )
+        worker.start()
+        worker.join(10)
+        assert got == ["ok"], "异常后锁未释放"
+    
+        state["fail"] = False
+>       assert runner_mod.run_validation(lock_dir=tmp_path).status == "ok"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_final_acceptance.py:575: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\validation\runner.py:1425: in run_validation
+    gate_module.require_gate("ready_for_backtest", purpose="正式验证",
+app\gates.py:145: in require_gate
+    return require_gates([key], purpose=purpose, provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+keys = ['ready_for_backtest'], purpose = '正式验证', provider = None
+
+    def require_gates(keys: Iterable[str], *, purpose: str = "",
+                     provider: Any = None) -> dict[str, Any]:
+        required = list(keys)
+        for key in required:
+            if key not in GATE_KEYS:
+                raise ValueError(f"未知门禁键：{key}")
+        state = get_gate_state(provider)
+        blocked = [key for key in required
+                   if state.get("status") != "ok" or state.get(key) is not True]
+        if blocked:
+            reasons = _blocked_reasons(state, blocked)
+            label = purpose or "正式执行"
+>           raise GateBlockedError(
+                f"{label}被业务门禁阻断（{'; '.join(reasons)}）；"
+                "当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。",
+                gate_state=state, blocked_gates=blocked,
+                required_gates=required, purpose=purpose)
+E           app.gates.GateBlockedError: 正式验证被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+
+app\gates.py:160: GateBlockedError
+______________ test_replay_creates_new_record_and_registers_link ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_creates_new_record0/test_market.db')
+
+    def test_replay_creates_new_record_and_registers_link(temp_db):
+        _seed_replayable_backtest(temp_db)
+        outcome = replay_backtest("bt_runnable", db_path=temp_db)
+>       assert outcome.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:299: AssertionError
+___________________ test_replay_is_idempotent_without_force ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_is_idempotent_with0/test_market.db')
+
+    def test_replay_is_idempotent_without_force(temp_db):
+        _seed_replayable_backtest(temp_db)
+        first = replay_backtest("bt_runnable", db_path=temp_db)
+        second = replay_backtest("bt_runnable", db_path=temp_db)
+>       assert first.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:341: AssertionError
+___________________ test_replay_force_creates_second_record ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_force_creates_seco0/test_market.db')
+
+    def test_replay_force_creates_second_record(temp_db):
+        _seed_replayable_backtest(temp_db)
+        first = replay_backtest("bt_runnable", db_path=temp_db)
+        second = replay_backtest("bt_runnable", force=True, db_path=temp_db)
+>       assert second.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:355: AssertionError
+_______ test_replay_skips_non_replayable_source_without_creating_record _______
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_skips_non_replayab0/test_market.db')
+
+    def test_replay_skips_non_replayable_source_without_creating_record(temp_db):
+        dates = _seed(temp_db, {"510300": [10.0] * 4})
+        _insert_backtest(temp_db, "bt_nowindow", strategy="ma_trend",
+                         start=dates[0], end=dates[-1])
+        outcome = replay_backtest("bt_nowindow", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "ma_window" in outcome.reason
+E       AssertionError: assert 'ma_window' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_nowindow', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_c...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_3a3_2_3_1.py:375: AssertionError
+__________________ test_replay_many_isolates_single_failure ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_many_isolates_sing0/test_market.db')
+
+    def test_replay_many_isolates_single_failure(temp_db):
+        _seed_replayable_backtest(temp_db)
+        _insert_backtest(temp_db, "bt_broken", strategy="ma_trend")
+        outcomes = replay_many(BACKTEST, ["bt_broken", "bt_runnable"], db_path=temp_db)
+        by_source = {item.source_id: item for item in outcomes}
+        assert by_source["bt_broken"].status == STATUS_FAILED
+>       assert by_source["bt_runnable"].status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:391: AssertionError
+___________________ test_replay_resumes_after_interruption ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_resumes_after_inte0/test_market.db')
+
+    def test_replay_resumes_after_interruption(temp_db):
+        """中断后重跑：已成功的跳过，未做的继续做完。"""
+        _seed_replayable_backtest(temp_db)
+        _insert_backtest(temp_db, "bt_broken", strategy="ma_trend")
+    
+        # 第一次只处理前一条，模拟中断
+        first = replay_many(BACKTEST, ["bt_runnable"], db_path=temp_db)
+>       assert first[0].status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_3a3_2_3_1.py:401: AssertionError
+____________________ test_replay_refuses_non_formal_result ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_refuses_non_formal0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EEE9C50>
+
+    def test_replay_refuses_non_formal_result(temp_db, monkeypatch):
+        """重放拿到的若不是正式口径，必须记为失败，不得写正式记录。"""
+        dates = _seed_replayable_backtest(temp_db)
+    
+        import app.backtest.engine as engine_mod
+    
+        class _FakeResult:
+            run_id = "fake0001"
+            accounting_basis = "disabled_non_official"
+            formal_valuation = False
+            daily: list = []
+            trades: list = []
+            orders: list = []
+            initial_cash = 100000.0
+            input_hash = "fakehash"
+    
+        class _FakeEngine:
+            corporate_action_digest = None
+    
+            def __init__(self, *args, **kwargs):
+                pass
+    
+            def run(self, *args, **kwargs):
+                return _FakeResult()
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _FakeEngine)
+        outcome = replay_backtest("bt_runnable", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_runnable', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_c...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_3a3_2_3_1.py:461: AssertionError
+____________________ test_source_validation_params_missing ____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_source_validation_params_0/test_market.db')
+
+    def test_source_validation_params_missing(temp_db):
+        """原始参数不可证明 → failed，且不产生新 validation 记录。"""
+        _insert_validation(temp_db, "src_bad", config_hash="deadbeef")
+        before = _count(temp_db, "validation_runs")
+        outcome = replay_validation("src_bad", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "参数不可证明" in outcome.reason
+E       AssertionError: assert '参数不可证明' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_bad', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:114: AssertionError
+_______________ test_unknown_strategy_version_cannot_be_proven ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_unknown_strategy_version_0/test_market.db')
+
+    def test_unknown_strategy_version_cannot_be_proven(temp_db):
+        """策略版本不在已知字段集里 → config_hash 无法复现 → non_replayable。"""
+        _insert_validation(temp_db, "src_ver", config_hash=_known_config().params_hash())
+        with get_connection(temp_db) as conn:
+            conn.execute("UPDATE validation_runs SET strategy_version='9.9.9' "
+                         "WHERE validation_id='src_ver'")
+        outcome = replay_validation("src_ver", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "参数不可证明" in outcome.reason
+E       AssertionError: assert '参数不可证明' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_ver', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:131: AssertionError
+______________ test_corporate_action_load_failure_aborts_replay _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_corporate_action_load_fai0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F0E18D0>
+
+    def test_corporate_action_load_failure_aborts_replay(temp_db, monkeypatch):
+        """公司行为事件表读取失败 → 重放失败，不写正式记录。"""
+        import app.backtest.corporate_actions as ca
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_ca", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        def _boom(**kwargs):
+            raise RuntimeError("no such table: corporate_actions")
+    
+        monkeypatch.setattr(ca, "load_actions", _boom)
+        before = _count(temp_db, "backtest_runs")
+        outcome = replay_backtest("bt_ca", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+        assert _count(temp_db, "backtest_runs") == before
+        rows = _attempts(temp_db, BACKTEST)
+>       assert rows[0]["status"] == STATUS_FAILED
+               ^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_replay_gate_3a3_2_3_2.py:167: IndexError
+__________________ test_missing_new_validation_record_fails ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_missing_new_validation_re0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B85672610>
+
+    def test_missing_new_validation_record_fails(temp_db, monkeypatch):
+        """新 validation 记录查不到 → 不得登记成功。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="ghost_record", acct=None,
+                         row_exists=False)
+        before = _count(temp_db, "validation_runs")
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "查不到新 validation 记录" in outcome.reason
+E       AssertionError: assert '查不到新 validation 记录' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:181: AssertionError
+________________ test_new_record_accounting_version_none_fails ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_record_accounting_ver0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EEE8CD0>
+
+    def test_new_record_accounting_version_none_fails(temp_db, monkeypatch):
+        """新记录 accounting_version 为 None → 不得登记成功。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="rec_none", acct=None,
+                         row_exists=True)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "会计版本异常" in outcome.reason
+E       AssertionError: assert '会计版本异常' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:197: AssertionError
+_______________ test_new_record_accounting_version_empty_fails ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_record_accounting_ver1/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B85562050>
+
+    def test_new_record_accounting_version_empty_fails(temp_db, monkeypatch):
+        """新记录 accounting_version 为空字符串 → 不得登记成功。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="rec_empty", acct="")
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "会计版本异常" in outcome.reason
+E       AssertionError: assert '会计版本异常' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:210: AssertionError
+_ test_new_record_legacy_or_unknown_version_fails[legacy_corporate_action_accounting] _
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_record_legacy_or_unkn0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B85521390>
+acct = 'legacy_corporate_action_accounting'
+
+    @pytest.mark.parametrize("acct", [
+        "legacy_corporate_action_accounting",
+        "ca-v1",
+        "ca-v9-unknown",
+        "CA-V2-RECEIVABLE",
+    ])
+    def test_new_record_legacy_or_unknown_version_fails(temp_db, monkeypatch, acct):
+        """旧版本 / 未知版本 / 大小写变体一律拒绝。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="rec_old", acct=acct,
+                         row_exists=True)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "会计版本异常" in outcome.reason
+E       AssertionError: assert '会计版本异常' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:230: AssertionError
+___________ test_new_record_legacy_or_unknown_version_fails[ca-v1] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_record_legacy_or_unkn1/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B85522A50>
+acct = 'ca-v1'
+
+    @pytest.mark.parametrize("acct", [
+        "legacy_corporate_action_accounting",
+        "ca-v1",
+        "ca-v9-unknown",
+        "CA-V2-RECEIVABLE",
+    ])
+    def test_new_record_legacy_or_unknown_version_fails(temp_db, monkeypatch, acct):
+        """旧版本 / 未知版本 / 大小写变体一律拒绝。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="rec_old", acct=acct,
+                         row_exists=True)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "会计版本异常" in outcome.reason
+E       AssertionError: assert '会计版本异常' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:230: AssertionError
+_______ test_new_record_legacy_or_unknown_version_fails[ca-v9-unknown] ________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_record_legacy_or_unkn2/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDBD510>
+acct = 'ca-v9-unknown'
+
+    @pytest.mark.parametrize("acct", [
+        "legacy_corporate_action_accounting",
+        "ca-v1",
+        "ca-v9-unknown",
+        "CA-V2-RECEIVABLE",
+    ])
+    def test_new_record_legacy_or_unknown_version_fails(temp_db, monkeypatch, acct):
+        """旧版本 / 未知版本 / 大小写变体一律拒绝。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="rec_old", acct=acct,
+                         row_exists=True)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "会计版本异常" in outcome.reason
+E       AssertionError: assert '会计版本异常' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:230: AssertionError
+______ test_new_record_legacy_or_unknown_version_fails[CA-V2-RECEIVABLE] ______
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_new_record_legacy_or_unkn3/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDCC690>
+acct = 'CA-V2-RECEIVABLE'
+
+    @pytest.mark.parametrize("acct", [
+        "legacy_corporate_action_accounting",
+        "ca-v1",
+        "ca-v9-unknown",
+        "CA-V2-RECEIVABLE",
+    ])
+    def test_new_record_legacy_or_unknown_version_fails(temp_db, monkeypatch, acct):
+        """旧版本 / 未知版本 / 大小写变体一律拒绝。"""
+        _seed_validation(temp_db)
+        _fake_validation(monkeypatch, validation_id="rec_old", acct=acct,
+                         row_exists=True)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "会计版本异常" in outcome.reason
+E       AssertionError: assert '会计版本异常' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:230: AssertionError
+_____________ test_backtest_non_boolean_formal_valuation_fails[1] _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDFDD10>
+formal = 1
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+_____________ test_backtest_non_boolean_formal_valuation_fails[0] _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form1/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F0E3BD0>
+formal = 0
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+____________ test_backtest_non_boolean_formal_valuation_fails[yes] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form2/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B853B2950>
+formal = 'yes'
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+___________ test_backtest_non_boolean_formal_valuation_fails[True] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form3/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EFCA450>
+formal = 'True'
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+__________ test_backtest_non_boolean_formal_valuation_fails[formal4] __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form4/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDE8A10>
+formal = [1]
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+__________ test_backtest_non_boolean_formal_valuation_fails[formal5] __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form5/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F0F4210>
+formal = (1,)
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+__________ test_backtest_non_boolean_formal_valuation_fails[formal6] __________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form6/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F011A10>
+formal = {'a': 1}
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+____________ test_backtest_non_boolean_formal_valuation_fails[1.0] ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_backtest_non_boolean_form7/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EC16790>
+formal = 1.0
+
+    @pytest.mark.parametrize("formal", [1, 0, "yes", "True", [1], (1,), {"a": 1}, 1.0])
+    def test_backtest_non_boolean_formal_valuation_fails(temp_db, monkeypatch, formal):
+        """backtest 闸门对非布尔 formal_valuation 必须拒绝。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_gate", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        called = {"save": False}
+    
+        def _save(*a, **k):
+            called["save"] = True
+            return {}
+    
+        monkeypatch.setattr(storage_mod, "save_result", _save)
+        import app.replay.runner as runner_mod
+        monkeypatch.setattr(runner_mod, "save_result", _save, raising=False)
+    
+        class _Engine:
+            corporate_action_digest = "d"
+    
+            def __init__(self, *a, **k):
+                pass
+    
+            def run(self, *a, **k):
+                return SimpleNamespace(
+                    run_id="fake_bt", accounting_basis=ACCOUNTING_FORMAL,
+                    formal_valuation=formal, daily=[], trades=[], orders=[],
+                    initial_cash=100000.0, input_hash="h", snapshot_ids={},
+                    rules={}, config=None, notes=[], codes=[],
+                )
+    
+        monkeypatch.setattr(engine_mod, "BacktestEngine", _Engine)
+        outcome = replay_backtest("bt_gate", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "不是正式口径" in outcome.reason
+E       AssertionError: assert '不是正式口径' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_gate', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_close...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:287: AssertionError
+_________________ test_save_failure_leaves_no_success_attempt _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_save_failure_leaves_no_su0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B857173D0>
+
+    def test_save_failure_leaves_no_success_attempt(temp_db, monkeypatch):
+        """新记录保存失败 → failed，且库里没有新记录。"""
+        import app.backtest.engine as engine_mod
+        import app.backtest.storage as storage_mod
+    
+        dates = _seed(temp_db, {"510300": [10.0] * 6})
+        _insert_backtest(temp_db, "bt_savefail", strategy="buy_and_hold",
+                         start=dates[0], end=dates[-1],
+                         config={
+                             "start_date": dates[0], "end_date": dates[-1],
+                             "initial_cash": 100000.0, "execution_price": "open",
+                             "max_defer_days": 3, "risk_free_rate": 0.0,
+                             "annualization": 252, "rebalance_tolerance": 0.02,
+                             "cash_shortfall_policy": "reduce",
+                             "allow_partial_fill": False,
+                             "costs": {"commission_rate": 0.00025,
+                                       "min_commission": 5.0, "slippage_bps": 5.0,
+                                       "slippage_fixed": 0.0, "stamp_duty_rate": 0.0,
+                                       "transfer_fee_rate": 0.0},
+                             "instrument_overrides": {}, "lot_size_override": None,
+                             "strategy_params": {},
+                         })
+    
+        def _explode(*a, **k):
+            raise OSError("disk full")
+    
+        monkeypatch.setattr(storage_mod, "save_result", _explode)
+        before = _count(temp_db, "backtest_runs")
+        outcome = replay_backtest("bt_savefail", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "disk full" in outcome.reason
+E       AssertionError: assert 'disk full' in '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='bt_savefail', status='failed', replay_id=None, reason='正式重放被业务门禁阻断（ready_for_backtest: gate_c...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:371: AssertionError
+______________ test_finish_attempt_failure_does_not_fake_success ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_finish_attempt_failure_do0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EFCA850>
+
+    def test_finish_attempt_failure_does_not_fake_success(temp_db, monkeypatch):
+        """状态更新失败 → 库里不会出现 success 行。"""
+        import app.replay.runner as runner_mod
+    
+        _seed_validation(temp_db)
+        cfg = _known_config()
+    
+        class _Result:
+            validation_id = "rec_ok"
+            status = "success"
+            conclusion = "通过"
+            codes = ["510300"]
+    
+        import app.validation.runner as vrunner
+        monkeypatch.setattr(vrunner, "run_validation", lambda c, **kw: _Result())
+    
+        def _boom(*a, **k):
+            raise OSError("cannot write")
+    
+        monkeypatch.setattr(runner_mod, "finish_attempt", _boom)
+>       with pytest.raises(OSError):
+E       Failed: DID NOT RAISE OSError
+
+tests\test_replay_gate_3a3_2_3_2.py:400: Failed
+________________ test_repeat_replay_does_not_duplicate_success ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_repeat_replay_does_not_du0/test_market.db')
+
+    def test_repeat_replay_does_not_duplicate_success(temp_db):
+        """同一 source 重复执行：第二次 skipped，success 行恒为 1。"""
+        _real_backtest_source(temp_db)
+        first = replay_backtest("bt_idem", db_path=temp_db)
+>       assert first.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_gate_3a3_2_3_2.py:435: AssertionError
+_____________ test_replay_stamps_accounting_version_on_new_record _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_stamps_accounting_0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EDA0B10>
+
+    def test_replay_stamps_accounting_version_on_new_record(temp_db, monkeypatch):
+        """重放成功后新记录必须带 ca-v2-receivable 标记。
+    
+        `save_validation_run()` 的 INSERT 不含该列；不补标记，新记录天生为
+        NULL，重放永远过不了闸门——3A.3.2.3.3 第一次真实重放就是这样失败的。
+        """
+        _seed_validation(temp_db)
+    
+        import app.replay.runner as runner_mod
+        import app.validation.runner as vrunner
+        from app.validation.storage import save_validation_run, init_validation_schema
+        from app.validation.storage import ValidationRecord
+    
+        init_validation_schema(temp_db)
+    
+        def _run(cfg, **kwargs):
+            rec = ValidationRecord(
+                validation_id="realnew01",
+                strategy_name="ma_trend", strategy_version="1.0.0",
+                config_hash="h", eth_codes=["510300"], ma_window_grid=[5],
+                is_start="2024-01-02", is_end="2024-01-05",
+                oos_start="2024-01-08", oos_end="2024-01-12",
+                status="success", conclusion="不通过", input_hash="ih",
+            )
+            save_validation_run(rec, db_path=temp_db)
+            return SimpleNamespace(validation_id="realnew01", status="success",
+                                   conclusion="不通过", codes=["510300"])
+    
+        monkeypatch.setattr(vrunner, "run_validation", _run)
+        outcome = replay_validation("src_val", db_path=temp_db)
+>       assert outcome.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_gate_3a3_2_3_2.py:553: AssertionError
+__________________ test_failed_gate_downgrades_orphan_record __________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_failed_gate_downgrades_or0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8549B410>
+
+    def test_failed_gate_downgrades_orphan_record(temp_db, monkeypatch):
+        """闸门失败时，刚建出来的记录必须被降级为 failed，不能留假 success。"""
+        _seed_validation(temp_db)
+    
+        import app.replay.runner as runner_mod
+        import app.validation.runner as vrunner
+        from app.validation.storage import init_validation_schema, save_validation_run
+        from app.validation.storage import ValidationRecord
+    
+        init_validation_schema(temp_db)
+    
+        def _run(cfg, **kwargs):
+            rec = ValidationRecord(
+                validation_id="orphan01",
+                strategy_name="ma_trend", strategy_version="1.0.0",
+                config_hash="h", eth_codes=["510300"], ma_window_grid=[5],
+                is_start="2024-01-02", is_end="2024-01-05",
+                oos_start="2024-01-08", oos_end="2024-01-12",
+                status="success", conclusion="通过", input_hash="ih",
+            )
+            save_validation_run(rec, db_path=temp_db)
+            return SimpleNamespace(validation_id="orphan01", status="success",
+                                   conclusion="通过", codes=["510300"])
+    
+        monkeypatch.setattr(vrunner, "run_validation", _run)
+        # 让回查拿到 None，模拟「记录没落库」
+        monkeypatch.setattr(runner_mod, "_fetch_validation_record",
+                            lambda vid, *, db_path=None: None)
+        # 但降级需要真实库，故只伪造回查不伪造标记写入
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+        with get_connection(temp_db) as conn:
+            row = conn.execute(
+                "SELECT status, accounting_version FROM validation_runs "
+                "WHERE validation_id='orphan01'"
+            ).fetchone()
+>       assert row is not None
+E       assert None is not None
+
+tests\test_replay_gate_3a3_2_3_2.py:598: AssertionError
+_______________ test_validation_replay_event_load_failure_fails _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_validation_replay_event_l0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F0E2C50>
+
+    def test_validation_replay_event_load_failure_fails(temp_db, monkeypatch):
+        """validation 重放时事件表读取失败 → failed，不留 success 记录。
+    
+        验证层 `_events_digest_for()` 在 3A.3.2.2.3 已改为抛 ValidationError；
+        这里确认该异常能穿透到重放层并落成 failed。
+        """
+        import app.backtest.corporate_actions as ca
+    
+        _seed_validation(temp_db)
+        before = _count(temp_db, "validation_runs")
+    
+        def _boom(**kwargs):
+            raise RuntimeError("no such table: corporate_actions")
+    
+        monkeypatch.setattr(ca, "load_actions", _boom)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        # 空库会先在「验证区间内没有交易日」处终止；有行情时会终止于事件加载。
+        # 两条路径都必须是 failed，且都必须留下原因——这才是要断言的不变量。
+        assert outcome.status == STATUS_FAILED
+        assert outcome.reason
+        rows = _attempts(temp_db, VALIDATION)
+>       assert len(rows) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests\test_replay_gate_3a3_2_3_2.py:627: AssertionError
+___________ test_validation_replay_internal_failure_records_reason ____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_validation_replay_interna0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8F148150>
+
+    def test_validation_replay_internal_failure_records_reason(temp_db, monkeypatch):
+        """run_validation 内部抛错 → failed 且原因可查。"""
+        import app.validation.runner as vrunner
+    
+        _seed_validation(temp_db)
+    
+        def _explode(cfg, **kwargs):
+            raise RuntimeError("回测区间内没有交易日")
+    
+        monkeypatch.setattr(vrunner, "run_validation", _explode)
+        outcome = replay_validation("src_val", db_path=temp_db)
+        assert outcome.status == STATUS_FAILED
+>       assert "没有交易日" in outcome.reason
+E       AssertionError: assert '没有交易日' in '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+E        +  where '正式验证重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。' = ReplayOutcome(source_id='src_val', status='failed', replay_id=None, reason='正式验证重放被业务门禁阻断（ready_for_backtest: gate_clo...ce': 'static_closed', 'gate_version': '3B-9.23.v1', 'incomplete_keys': [], 'error': None}, 'execution_mode': 'formal'}).reason
+
+tests\test_replay_gate_3a3_2_3_2.py:653: AssertionError
+____________ test_replay_backtest_writes_corporate_action_details _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_backtest_writes_co0/test_market.db')
+
+    def test_replay_backtest_writes_corporate_action_details(temp_db):
+        """缺陷 A 回归：重放必须把公司行为应用与分红应收明细写进同一个库。"""
+        dates = _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_1", start=dates[0], end=dates[-1])
+    
+        out = replay_backtest("src_bh_1", db_path=temp_db)
+>       assert out.status == STATUS_SUCCESS, out.reason
+E       AssertionError: 正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+E       assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:135: AssertionError
+_______________ test_replay_backtest_details_not_cross_database _______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_backtest_details_n0/test_market.db')
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_replay_backtest_details_n0')
+
+    def test_replay_backtest_details_not_cross_database(temp_db, tmp_path):
+        """明细、记录、attempt 必须全在同一个库，不出现跨库写入。"""
+        dates = _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_2", start=dates[0], end=dates[-1])
+    
+        other = tmp_path / "other.db"
+        init_db(db_path=other)
+    
+        out = replay_backtest("src_bh_2", db_path=temp_db)
+>       assert out.status == STATUS_SUCCESS, out.reason
+E       AssertionError: 正式重放被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+E       assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:166: AssertionError
+_________________ test_regime_registers_evidence_before_link __________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_regime_registers_evidence0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EEC5A50>
+
+    def test_regime_registers_evidence_before_link(temp_db, monkeypatch):
+        """缺陷 B 回归：register_run_evidence 必须先于 register_backtest。"""
+        from app.validation import audit, runner as vrunner
+    
+        order: list[str] = []
+        real_evidence = audit.register_run_evidence
+        real_link = audit.register_backtest
+    
+        def spy_evidence(*a, **kw):
+            order.append("evidence")
+            return real_evidence(*a, **kw)
+    
+        def spy_link(*a, **kw):
+            order.append("link")
+            return real_link(*a, **kw)
+    
+        monkeypatch.setattr(audit, "register_run_evidence", spy_evidence)
+        monkeypatch.setattr(audit, "register_backtest", spy_link)
+    
+        cfg, split, oos_cfg, strategy = _regime_fixture(temp_db, "val_regime_1")
+        ctx, token = audit.bind("val_regime_1")
+        try:
+            payload = vrunner._build_regime_payload(
+                cfg, split, oos_cfg, strategy, ["510300"], temp_db)
+        finally:
+            audit.reset(token)
+    
+>       assert order[:2] == ["evidence", "link"], f"登记顺序错误：{order}"
+E       AssertionError: 登记顺序错误：[]
+E       assert [] == ['evidence', 'link']
+E         
+E         Right contains 2 more items, first extra item: 'evidence'
+E         Use -v to get more diff
+
+tests\test_replay_fix_3a3_2_3_6_1.py:216: AssertionError
+___________________ test_regime_missing_validation_id_fails ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_regime_missing_validation0/test_market.db')
+
+    def test_regime_missing_validation_id_fails(temp_db):
+        """没有 validation_id 时 regime 必须失败，不能返回正常统计。"""
+        from app.validation import audit, runner as vrunner
+    
+        cfg, split, oos_cfg, strategy = _regime_fixture(temp_db, "val_unused")
+>       with pytest.raises(audit.AuditError):
+E       Failed: DID NOT RAISE AuditError
+
+tests\test_replay_fix_3a3_2_3_6_1.py:236: Failed
+___________________ test_regime_evidence_failure_propagates ___________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_regime_evidence_failure_p0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EEE9B90>
+
+    def test_regime_evidence_failure_propagates(temp_db, monkeypatch):
+        """凭证登记失败必须向外抛，不能降级成 unavailable。"""
+        from app.validation import audit, runner as vrunner
+    
+        def boom(*a, **kw):
+            raise audit.AuditError("模拟凭证登记失败")
+    
+        monkeypatch.setattr(audit, "register_run_evidence", boom)
+    
+        cfg, split, oos_cfg, strategy = _regime_fixture(temp_db, "val_regime_2")
+        ctx, token = audit.bind("val_regime_2")
+        try:
+>           with pytest.raises(audit.AuditError):
+E           Failed: DID NOT RAISE AuditError
+
+tests\test_replay_fix_3a3_2_3_6_1.py:253: Failed
+_____________________ test_regime_link_failure_propagates _____________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_regime_link_failure_propa0/test_market.db')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8549AF10>
+
+    def test_regime_link_failure_propagates(temp_db, monkeypatch):
+        """关联登记失败同样必须向外抛。"""
+        from app.validation import audit, runner as vrunner
+    
+        def boom(*a, **kw):
+            raise audit.AuditError("模拟关联登记失败")
+    
+        monkeypatch.setattr(audit, "register_backtest", boom)
+    
+        cfg, split, oos_cfg, strategy = _regime_fixture(temp_db, "val_regime_3")
+        ctx, token = audit.bind("val_regime_3")
+        try:
+>           with pytest.raises(audit.AuditError):
+E           Failed: DID NOT RAISE AuditError
+
+tests\test_replay_fix_3a3_2_3_6_1.py:272: Failed
+________________ test_regime_stats_persisted_and_audit_passes _________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_regime_stats_persisted_an0/test_market.db')
+
+    def test_regime_stats_persisted_and_audit_passes(temp_db):
+        """正常路径：regime 统计落库，audit_completeness 不再报 regime 缺失。"""
+        from app.validation import audit, runner as vrunner
+    
+        cfg, split, oos_cfg, strategy = _regime_fixture(temp_db, "val_regime_4")
+        ctx, token = audit.bind("val_regime_4")
+        try:
+            payload = vrunner._build_regime_payload(
+                cfg, split, oos_cfg, strategy, ["510300"], temp_db)
+        finally:
+            audit.reset(token)
+    
+>       assert payload["labels_available"] is True, payload.get("error")
+E       AssertionError: 正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+E       assert False is True
+
+tests\test_replay_fix_3a3_2_3_6_1.py:291: AssertionError
+___________ test_supersession_marks_old_attempt_without_touching_it ___________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_supersession_marks_old_at0/test_market.db')
+
+    def test_supersession_marks_old_attempt_without_touching_it(temp_db):
+        """失效标记是追加式的：旧 attempt 行原样保留，只新增关系记录。"""
+        _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_3",
+                          start="2024-01-02", end="2024-06-28")
+        out = replay_backtest("src_bh_3", db_path=temp_db)
+>       assert out.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:313: AssertionError
+_______________ test_superseded_attempt_not_counted_as_success ________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_superseded_attempt_not_co0/test_market.db')
+
+    def test_superseded_attempt_not_counted_as_success(temp_db):
+        """被取代的旧结果不得再算成功重放。"""
+        _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_4",
+                          start="2024-01-02", end="2024-06-28")
+        out = replay_backtest("src_bh_4", db_path=temp_db)
+        assert find_success("backtest", "src_bh_4", temp_db) == out.replay_id
+    
+>       start_supersession("backtest", "src_bh_4",
+                           superseded_attempt_id=out.attempt_id,
+                           reason=REASON_MISSING_DETAILS, db_path=temp_db)
+
+tests\test_replay_fix_3a3_2_3_6_1.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+record_kind = 'backtest', source_record_id = 'src_bh_4'
+superseded_attempt_id = None, reason = 'missing_corporate_action_details'
+db_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_superseded_attempt_not_co0/test_market.db')
+
+    def start_supersession(
+        record_kind: str,
+        source_record_id: str,
+        *,
+        superseded_attempt_id: str,
+        reason: str,
+        db_path=None,
+    ) -> str:
+        """标记一条旧重放结果「已被取代」，返回 supersession_id。
+    
+        追加式：旧 attempt 行一律不改（`status` 仍是当年真实的 success），
+        只在这里新增一条关系记录。同一 attempt 只能被失效一次。
+        """
+        init_replay_schema(db_path)
+        with get_connection(db_path) as conn:
+            existing = conn.execute(
+                "SELECT supersession_id FROM replay_supersessions "
+                "WHERE superseded_attempt_id=?", (superseded_attempt_id,)
+            ).fetchone()
+            if existing is not None:
+                return str(existing[0])
+            row = conn.execute(
+                "SELECT replay_record_id FROM replay_attempts WHERE attempt_id=?",
+                (superseded_attempt_id,),
+            ).fetchone()
+            if row is None:
+>               raise ReplayError(f"待失效的 attempt 不存在：{superseded_attempt_id}")
+E               app.replay.manifest.ReplayError: 待失效的 attempt 不存在：None
+
+app\replay\registry.py:228: ReplayError
+_____________ test_superseded_replay_can_run_again_without_force ______________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_superseded_replay_can_run0/test_market.db')
+
+    def test_superseded_replay_can_run_again_without_force(temp_db):
+        """旧结果被取代后，重新执行不需要 force。"""
+        dates = _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_5", start=dates[0], end=dates[-1])
+        first = replay_backtest("src_bh_5", db_path=temp_db)
+>       assert first.status == STATUS_SUCCESS
+E       AssertionError: assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_replay_fix_3a3_2_3_6_1.py:362: AssertionError
+________________________ test_supersession_idempotent _________________________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_supersession_idempotent0/test_market.db')
+
+    def test_supersession_idempotent(temp_db):
+        """同一 attempt 重复标记返回同一个 supersession_id，不产生重复关系。"""
+        _seed_market(temp_db)
+        _insert_bh_source(temp_db, "src_bh_6",
+                          start="2024-01-02", end="2024-06-28")
+        out = replay_backtest("src_bh_6", db_path=temp_db)
+    
+>       a = start_supersession("backtest", "src_bh_6",
+                               superseded_attempt_id=out.attempt_id,
+                               reason=REASON_MISSING_DETAILS, db_path=temp_db)
+
+tests\test_replay_fix_3a3_2_3_6_1.py:386: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+record_kind = 'backtest', source_record_id = 'src_bh_6'
+superseded_attempt_id = None, reason = 'missing_corporate_action_details'
+db_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_supersession_idempotent0/test_market.db')
+
+    def start_supersession(
+        record_kind: str,
+        source_record_id: str,
+        *,
+        superseded_attempt_id: str,
+        reason: str,
+        db_path=None,
+    ) -> str:
+        """标记一条旧重放结果「已被取代」，返回 supersession_id。
+    
+        追加式：旧 attempt 行一律不改（`status` 仍是当年真实的 success），
+        只在这里新增一条关系记录。同一 attempt 只能被失效一次。
+        """
+        init_replay_schema(db_path)
+        with get_connection(db_path) as conn:
+            existing = conn.execute(
+                "SELECT supersession_id FROM replay_supersessions "
+                "WHERE superseded_attempt_id=?", (superseded_attempt_id,)
+            ).fetchone()
+            if existing is not None:
+                return str(existing[0])
+            row = conn.execute(
+                "SELECT replay_record_id FROM replay_attempts WHERE attempt_id=?",
+                (superseded_attempt_id,),
+            ).fetchone()
+            if row is None:
+>               raise ReplayError(f"待失效的 attempt 不存在：{superseded_attempt_id}")
+E               app.replay.manifest.ReplayError: 待失效的 attempt 不存在：None
+
+app\replay\registry.py:228: ReplayError
+_____________________ test_sparse_success_path_end_to_end _____________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_sparse_success_path_end_t0')
+
+    def test_sparse_success_path_end_to_end(tmp_path):
+        """sparse 成功路径端到端：真实回测 → 持久化 → 对账 → 删副本 → 返回。
+    
+        不依赖正式库，也不重跑历史回测。
+        """
+        from app.validation.audit import (
+            DETAIL_SPARSE_TABLE, ROLE_STRESS_SPARSE, audit_scope, bind, reset,
+        )
+        from app.validation.runner import _run_data_stress
+        from app.validation.stress import build_scenarios
+    
+        db_path, cfg, dates, workdir = _sparse_market_fixture(tmp_path)
+        scenario = next(s for s in build_scenarios(["sparse_data"])
+                        if s.key == "sparse_data")
+        split = type("S", (), {"oos_start": dates[40], "oos_end": dates[-1]})()
+    
+        ctx, token = bind("val_audit")
+        try:
+            with audit_scope(ROLE_STRESS_SPARSE, "sparse_data"):
+                row = _run_data_stress(scenario, cfg, split, ["510300"], 5,
+                                       db_path, validation_id="val_audit")
+        finally:
+            reset(token)
+    
+        # ---- 必须是真正的成功，不接受命名的失败 ----
+>       assert row["status"] == "success", row.get("reason")
+E       AssertionError: sparse 执行失败：正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+E       assert 'failed' == 'success'
+E         
+E         - success
+E         + failed
+
+tests\test_validation_audit_3a3_2_3_4.py:1111: AssertionError
+_____________ test_sparse_persist_failure_does_not_return_success _____________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_sparse_persist_failure_do0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EE614D0>
+
+    def test_sparse_persist_failure_does_not_return_success(tmp_path, monkeypatch):
+        """持久化失败时不得返回 success。"""
+        from app.validation import audit as audit_module
+        from app.validation.audit import ROLE_STRESS_SPARSE, audit_scope, bind, reset
+        from app.validation.runner import _run_data_stress
+        from app.validation.stress import build_scenarios
+    
+        db_path, cfg, dates, _ = _sparse_market_fixture(tmp_path)
+        scenario = next(s for s in build_scenarios(["sparse_data"])
+                        if s.key == "sparse_data")
+        split = type("S", (), {"oos_start": dates[40], "oos_end": dates[-1]})()
+    
+        def _boom(*args, **kwargs):
+            raise audit_module.AuditError("模拟持久化失败")
+    
+        monkeypatch.setattr(audit_module, "persist_sparse_details", _boom)
+    
+        ctx, token = bind("val_audit")
+        try:
+            with audit_scope(ROLE_STRESS_SPARSE, "sparse_data"):
+                row = _run_data_stress(scenario, cfg, split, ["510300"], 5,
+                                       db_path, validation_id="val_audit")
+        finally:
+            reset(token)
+    
+        assert row["status"] == "failed"
+>       assert "持久化失败" in row["reason"]
+E       AssertionError: assert '持久化失败' in 'sparse 执行失败：正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+
+tests\test_validation_audit_3a3_2_3_4.py:1197: AssertionError
+__________________ test_sparse_cleanup_failure_marks_failed ___________________
+
+tmp_path = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-954/test_sparse_cleanup_failure_ma0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B8EEE5D10>
+
+    def test_sparse_cleanup_failure_marks_failed(tmp_path, monkeypatch):
+        """副本清理失败时不得返回 success。"""
+        from app.validation import audit as audit_module
+        from app.validation.audit import ROLE_STRESS_SPARSE, audit_scope, bind, reset
+        from app.validation.runner import _run_data_stress
+        from app.validation.stress import build_scenarios
+    
+        db_path, cfg, dates, _ = _sparse_market_fixture(tmp_path)
+        scenario = next(s for s in build_scenarios(["sparse_data"])
+                        if s.key == "sparse_data")
+        split = type("S", (), {"oos_start": dates[40], "oos_end": dates[-1]})()
+    
+        def _boom(source_db):
+            raise OSError("模拟删除失败")
+    
+        monkeypatch.setattr(audit_module, "remove_sparse_copy", _boom)
+    
+        ctx, token = bind("val_audit")
+        try:
+            with audit_scope(ROLE_STRESS_SPARSE, "sparse_data"):
+                row = _run_data_stress(scenario, cfg, split, ["510300"], 5,
+                                       db_path, validation_id="val_audit")
+        finally:
+            reset(token)
+    
+        assert row["status"] == "failed"
+>       assert "清理失败" in row["reason"]
+E       AssertionError: assert '清理失败' in 'sparse 执行失败：正式回测被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。'
+
+tests\test_validation_audit_3a3_2_3_4.py:1233: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_final_acceptance.py::test_locked_context_does_not_reacquire
+  D:\ymy\jj-agent\.venv\Lib\site-packages\_pytest\threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (<lambda>)
+  
+  Traceback (most recent call last):
+    File "D:\software\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "D:\software\Python311\Lib\threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "D:\ymy\jj-agent\tests\test_final_acceptance.py", line 412, in <lambda>
+      target=lambda: box.append(runner_mod.run_validation(lock_dir=tmp_path)),
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "D:\ymy\jj-agent\app\validation\runner.py", line 1425, in run_validation
+      gate_module.require_gate("ready_for_backtest", purpose="正式验证",
+    File "D:\ymy\jj-agent\app\gates.py", line 145, in require_gate
+      return require_gates([key], purpose=purpose, provider=provider)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "D:\ymy\jj-agent\app\gates.py", line 160, in require_gates
+      raise GateBlockedError(
+  app.gates.GateBlockedError: 正式验证被业务门禁阻断（ready_for_backtest: gate_closed）；当前只能作为明确标记的研究沙盒结果，不得输出正式回测/估值/排名结论。
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_backtest_integration.py::test_buy_signal_executes_next_day_open
+FAILED tests/test_backtest_integration.py::test_signal_day_not_traded_same_day
+FAILED tests/test_backtest_integration.py::test_no_lookahead_when_future_prices_change
+FAILED tests/test_backtest_integration.py::test_zero_volume_defers_then_fills
+FAILED tests/test_backtest_integration.py::test_zero_volume_expires_after_max_defer
+FAILED tests/test_backtest_integration.py::test_multi_etf_rebalance_and_reconcile
+FAILED tests/test_backtest_integration.py::test_same_day_order_sequence_is_deterministic
+FAILED tests/test_backtest_integration.py::test_parameter_change_changes_hash
+FAILED tests/test_backtest_integration.py::test_snapshot_mix_is_rejected - ap...
+FAILED tests/test_backtest_storage.py::test_save_and_read_back - app.gates.Ga...
+FAILED tests/test_backtest_storage.py::test_save_is_idempotent - app.gates.Ga...
+FAILED tests/test_backtest_storage.py::test_backtest_api_endpoints - app.gate...
+FAILED tests/test_backtest_partial_fill.py::test_engine_keeps_partial_and_defers_remainder
+FAILED tests/test_backtest_partial_fill.py::test_partial_order_not_downgraded_to_rejected
+FAILED tests/test_backtest_partial_fill.py::test_partial_order_unfinished_at_backtest_end
+FAILED tests/test_cost_aggregation.py::test_new_run_summary_tagged - app.gate...
+FAILED tests/test_phase3a3_2_2_3.py::test_sql_execution_error_raises_load_error
+FAILED tests/test_phase3a3_2_2_3.py::test_deserialization_error_raises_load_error
+FAILED tests/test_phase3a3_2_2_3.py::test_load_failure_leaves_no_successful_record
+FAILED tests/test_phase3a3_2_2_3.py::test_non_formal_result_persists_both_fields
+FAILED tests/test_phase3a3_2_2_3.py::test_formal_result_persists_formal_basis
+FAILED tests/test_phase3a3_2_2_3.py::test_non_formal_backtest_rejected_by_validation
+FAILED tests/test_phase3a3_2_2_3.py::test_missing_basis_is_persisted_as_unknown_not_formal
+FAILED tests/test_phase3a3_2_2_3.py::test_disabled_basis_forces_non_formal_even_if_flag_true
+FAILED tests/test_final_acceptance.py::test_run_validation_public_entry_acquires_lock
+FAILED tests/test_final_acceptance.py::test_locked_context_does_not_reacquire
+FAILED tests/test_final_acceptance.py::test_run_concurrent_tasks_does_not_double_lock
+FAILED tests/test_final_acceptance.py::test_temp_db_two_threads_no_deadlock
+FAILED tests/test_final_acceptance.py::test_public_entry_timeout_raises_concurrency_error
+FAILED tests/test_final_acceptance.py::test_public_entry_releases_lock_on_exception
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_creates_new_record_and_registers_link
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_is_idempotent_without_force
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_force_creates_second_record
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_skips_non_replayable_source_without_creating_record
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_many_isolates_single_failure
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_resumes_after_interruption
+FAILED tests/test_replay_3a3_2_3_1.py::test_replay_refuses_non_formal_result
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_source_validation_params_missing
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_unknown_strategy_version_cannot_be_proven
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_corporate_action_load_failure_aborts_replay
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_missing_new_validation_record_fails
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_new_record_accounting_version_none_fails
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_new_record_accounting_version_empty_fails
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_new_record_legacy_or_unknown_version_fails[legacy_corporate_action_accounting]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_new_record_legacy_or_unknown_version_fails[ca-v1]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_new_record_legacy_or_unknown_version_fails[ca-v9-unknown]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_new_record_legacy_or_unknown_version_fails[CA-V2-RECEIVABLE]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[1]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[0]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[yes]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[True]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[formal4]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[formal5]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[formal6]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_backtest_non_boolean_formal_valuation_fails[1.0]
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_save_failure_leaves_no_success_attempt
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_finish_attempt_failure_does_not_fake_success
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_repeat_replay_does_not_duplicate_success
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_replay_stamps_accounting_version_on_new_record
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_failed_gate_downgrades_orphan_record
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_validation_replay_event_load_failure_fails
+FAILED tests/test_replay_gate_3a3_2_3_2.py::test_validation_replay_internal_failure_records_reason
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_replay_backtest_writes_corporate_action_details
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_replay_backtest_details_not_cross_database
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_regime_registers_evidence_before_link
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_regime_missing_validation_id_fails
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_regime_evidence_failure_propagates
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_regime_link_failure_propagates
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_regime_stats_persisted_and_audit_passes
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_supersession_marks_old_attempt_without_touching_it
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_superseded_attempt_not_counted_as_success
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_superseded_replay_can_run_again_without_force
+FAILED tests/test_replay_fix_3a3_2_3_6_1.py::test_supersession_idempotent - a...
+FAILED tests/test_validation_audit_3a3_2_3_4.py::test_sparse_success_path_end_to_end
+FAILED tests/test_validation_audit_3a3_2_3_4.py::test_sparse_persist_failure_does_not_return_success
+FAILED tests/test_validation_audit_3a3_2_3_4.py::test_sparse_cleanup_failure_marks_failed
+76 failed, 259 passed, 2 warnings in 201.10s (0:03:21)

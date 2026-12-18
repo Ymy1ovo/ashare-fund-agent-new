@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from app.fund.benchmark_engine.service import assess_fund_benchmark
+from app import gates as gate_module
 
 # 接入状态说明（供报告引用）
 INTEGRATION_STATUS = {
@@ -59,8 +60,5 @@ def attach_to_report(report: dict, *, db_path: Path | None = None,
 
 
 def gate_state() -> dict:
-    return {
-        "ready_for_backtest": False,
-        "ready_for_formal_ranking": False,
-        "benchmark_fully_reproducible": False,
-    }
+    state = gate_module.get_gate_state()
+    return {key: state[key] for key in gate_module.GATE_KEYS}

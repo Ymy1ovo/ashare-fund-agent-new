@@ -23,6 +23,8 @@ import math
 from datetime import datetime
 from pathlib import Path
 
+from app import gates as gate_module
+
 ROOT = Path(__file__).resolve().parents[3]
 EVID = ROOT / "reports" / "evidence" / "phase3B6_2_3_2_2_0"
 RAW = EVID / "raw"
@@ -1529,12 +1531,10 @@ def _matrix_summary(matrix):
             c["anchor_isolation"]["isolated"] for c in matrix),
         "anchor_violations_total": sum(
             len(c["anchor_isolation"]["violations"]) for c in matrix),
-        "gates": {
+        "gates": gate_module.report_gate_dict({
             "ready_for_research_analysis": True,
-            "ready_for_backtest": False,
-            "ready_for_formal_ranking": False,
             "ready_for_3b6_2_3_1_series_build": False,
-        },
+        }),
         "tier_distribution": {"T4": 0, "T5": 0},
         "grade_rule": ("等级由显式规则计算：Q0 数据不可用 / Q1 结构硬缺陷 / "
                        "Q2 连续性与占位未解决 / Q3 口径与可计算性通过 / "

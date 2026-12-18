@@ -76,6 +76,9 @@ class ValidationConfig:
     min_validation_days: int = MIN_VALIDATION_TRADING_DAYS
     exclude_insufficient: bool = True
     min_coverage_ratio: float = 0.95
+    # 3B-9.23：formal 必须通过 ready_for_backtest 门禁；research_sandbox
+    # 只输出研究结论。不进入 as_dict/params_hash，避免改变历史配置哈希。
+    execution_mode: str = "formal"
     notes: list[str] = field(default_factory=list)
 
     def validate(self) -> None:
@@ -107,9 +110,13 @@ class ValidationConfig:
             raise ValidationConfigError("成本参数不能为负")
         if not 0 < self.min_coverage_ratio <= 1:
             raise ValidationConfigError("min_coverage_ratio 必须在 (0, 1] 内")
+        if self.execution_mode not in ("formal", "research_sandbox"):
+            raise ValidationConfigError(
+                "execution_mode 只能是 formal 或 research_sandbox")
 
     def as_dict(self) -> dict[str, Any]:
         payload = asdict(self)
+        payload.pop("execution_mode", None)
         payload["ma_window_grid"] = list(self.ma_window_grid)
         payload["wf_grid"] = list(self.wf_grid)
         return payload
@@ -136,6 +143,7 @@ class ValidationConfig:
             risk_free_rate=overrides.pop("risk_free_rate", self.risk_free_rate),
             annualization=overrides.pop("annualization", self.annualization),
             rebalance_tolerance=overrides.pop("rebalance_tolerance", self.rebalance_tolerance),
+            execution_mode=overrides.pop("execution_mode", self.execution_mode),
             costs=costs,
         )
 

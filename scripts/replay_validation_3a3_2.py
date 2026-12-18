@@ -32,6 +32,7 @@ from app.replay.manifest import (  # noqa: E402
 )
 from app.replay.registry import (  # noqa: E402
     STATUS_FAILED,
+    STATUS_RESEARCH_SUCCESS,
     STATUS_SKIPPED,
     STATUS_SUCCESS,
     init_replay_schema,
@@ -46,7 +47,8 @@ SOURCE_VID = "32aead3291734f91"
 
 
 def _print_outcome(outcome) -> None:
-    tag = {STATUS_SUCCESS: "OK  ", STATUS_SKIPPED: "SKIP", STATUS_FAILED: "FAIL"}[outcome.status]
+    tag = {STATUS_SUCCESS: "OK  ", STATUS_RESEARCH_SUCCESS: "RSCH",
+           STATUS_SKIPPED: "SKIP", STATUS_FAILED: "FAIL"}.get(outcome.status, "??  ")
     line = f"  [{tag}] {outcome.source_id}"
     if outcome.replay_id:
         line += f" -> {outcome.replay_id}"
@@ -93,6 +95,9 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="忽略已有成功重放，强制重跑")
     parser.add_argument("--dry-run", action="store_true", help="只检查可重放性，不执行")
     parser.add_argument("--out", default="data/replay_validation_3a3_2.json")
+    parser.add_argument("--execution-mode", choices=("research_sandbox", "formal"),
+                        default="research_sandbox",
+                        help="默认研究沙盒；formal 必须通过 ready_for_backtest 门禁")
     args = parser.parse_args()
 
     if not args.source and not args.pending:
@@ -113,7 +118,8 @@ def main() -> int:
             _print_dry_run(item)
             return 0 if item["replayable"] else 1
         try:
-            outcome = replay_validation(args.source, force=args.force)
+            outcome = replay_validation(args.source, force=args.force,
+                                  execution_mode=args.execution_mode)
         except ReplayError as exc:
             print(f"失败：{exc}")
             return 2
@@ -130,7 +136,8 @@ def main() -> int:
         if args.dry_run:
             return 0
         outcomes = replay_many(VALIDATION, targets, force=args.force,
-                               on_progress=_print_outcome)
+                               on_progress=_print_outcome,
+                               execution_mode=args.execution_mode)
 
     fp_after = fingerprint_from_db()
     same = fp_before.get("sha256") == fp_after.get("sha256")
@@ -159,7 +166,8 @@ def main() -> int:
                    encoding="utf-8")
     print(f"\n行情指纹前后一致：{same}")
     print(f"输出 {out}")
-    ok = all(o.status in (STATUS_SUCCESS, STATUS_SKIPPED) for o in outcomes)
+    ok = all(o.status in (STATUS_SUCCESS, STATUS_RESEARCH_SUCCESS, STATUS_SKIPPED)
+             for o in outcomes)
     return 0 if (ok and same) else 1
 
 

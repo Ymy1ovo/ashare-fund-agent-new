@@ -15,6 +15,7 @@ import json
 import sys
 from pathlib import Path
 
+from app import gates as gate_module
 from app.fund.research.data_access import load_universe
 from app.fund.research.engine import analyze_by_code, analyze_universe
 
@@ -110,11 +111,8 @@ def cmd_codes_file(args) -> int:
         "result_count": len(results),
         "status_summary": summary,
         "results": results,
-        "gate": {
-            "ready_for_research_analysis": True,
-            "ready_for_backtest": False,
-            "ready_for_formal_ranking": False,
-        },
+        "gate": gate_module.report_gate_dict(
+            {"ready_for_research_analysis": True}),
     }
     text = json.dumps(doc, ensure_ascii=False, indent=1, default=_json_default)
     if args.json:

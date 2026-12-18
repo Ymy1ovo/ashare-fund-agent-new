@@ -12,6 +12,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from app import gates as gate_module  # noqa: E402
 from app.database.db import get_connection  # noqa: E402
 
 CURRENT = "ca-v2-receivable"
@@ -36,6 +37,15 @@ def main() -> int:
             if run.get("corporate_action_digest"):
                 digests[run["run_id"]] = run["corporate_action_digest"]
 
+    if not args.dry_run:
+        try:
+            gate_module.require_gate(
+                "ready_for_backtest",
+                purpose="正式标记历史回测/验证记录（finalize_replay_records）")
+        except gate_module.GateBlockedError as exc:
+            print(json.dumps({"error": str(exc), **exc.as_dict()},
+                             ensure_ascii=False, indent=2))
+            return 2
     with get_connection() as conn:
         if args.dry_run:
             print(f"将标记 validation {len(VALIDATION_IDS)} 条、backtest {len(BACKTEST_RUN_IDS)} 条")

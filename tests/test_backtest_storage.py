@@ -15,6 +15,21 @@ from app.main import app
 from tests.conftest import make_pool_record
 from tests.test_backtest_integration import _FixedStrategy, _seed_market
 
+# 3B-9.23：本文件为既有正式会计口径回归，显式打开业务门禁作为测试前置条件；
+# 生产默认关闭且由 test_3b9_23_gate_enforcement 覆盖，不在此文件重复模拟关闭路径。
+import pytest as _pytest_gate_fixture
+from app import gates as _gate_module_for_tests
+
+
+@_pytest_gate_fixture.fixture(autouse=True)
+def _open_business_gates_for_legacy_formal_tests():
+    with _gate_module_for_tests.gate_provider_override(lambda: {
+        "ready_for_backtest": True,
+        "ready_for_formal_ranking": True,
+        "benchmark_fully_reproducible": True,
+    }):
+        yield
+
 
 def _run_and_save(temp_db):
     dates = _seed_market(temp_db, {"510300": [10.0, 11.0, 12.0, 13.0]})

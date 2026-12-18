@@ -140,6 +140,11 @@ class BacktestConfig:
     # 是否在 event 日立即把现金分红计入现金（True，默认）
     # 若为 False 则只调整份额、不记分红现金（不得在生产回测中关闭）
     apply_cash_distributions: bool = True
+    # 3B-9.23：执行模式。formal 必须通过 ready_for_backtest 门禁；
+    # research_sandbox 为明确标记的研究运行（不输出正式估值结论）。
+    # execution_mode 不进入 as_dict/params_hash（治理模式不是策略经济参数，
+    # 以免改变历史配置哈希）；结果中以 gate 快照单独留痕。
+    execution_mode: str = "formal"
     costs: CostConfig = field(default_factory=CostConfig)
     instrument_overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
     strategy_params: dict[str, Any] = field(default_factory=dict)
@@ -161,10 +166,15 @@ class BacktestConfig:
             raise BacktestConfigError("rebalance_tolerance 必须在 [0, 1) 内")
         if not -1 < self.risk_free_rate < 1:
             raise BacktestConfigError("risk_free_rate 超出范围")
+        if self.execution_mode not in ("formal", "research_sandbox"):
+            raise BacktestConfigError(
+                "execution_mode 只能是 formal 或 research_sandbox")
         self.costs.validate()
 
     def as_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        payload = asdict(self)
+        payload.pop("execution_mode", None)
+        return payload
 
     def params_hash(self) -> str:
         payload = json.dumps(self.as_dict(), ensure_ascii=False, sort_keys=True)

@@ -19114,3 +19114,16 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 正式工作台只读验证：`inspect_portfolio_schema` initialized=true 四表0行；页面 AppTest 无异常、显示空组合引导、运行前后正式库SHA不变、未创建测试组合/快照；迁移后 `--check` exit0。
 - 新增 `tests/test_3b9_22_production_migration.py` 17项（临时哨兵正式库）：普通apply仍拒绝正式库、无确认/错误确认/缺db备份审计拒绝、正式别名无授权拒绝、备份同路径/已存在拒绝、临时库成功+WAL backup API、授权哨兵成功、SQL中途失败回滚、模拟后验失败恢复不报成功、二次幂等。RED 为入口不存在（collection error）；GREEN `17 passed`（含1项按逻辑等价修正断言）；联合回归 `66 passed, 1 warning in 70.62s`；完整 pytest 无 `-k`/`--deselect` **`4819 passed, 1 warning in 1677.40s (0:27:57)`**，0 failed、0 skipped、0 deselected，exit 0。测试后正式库仍为迁移后SHA、同上四表0行、integrity ok、无侧车。
 - 交付：`reports/phase3B9_22_production_migration.md`、`reports/evidence/phase3B9_22/`。
+
+## 2026-12-18 — 阶段3B-9.23 回测运行时门禁强制执行与正式估值标签安全治理
+
+**三门禁保持 False；门禁关闭/未知时正式回测、正式验证、正式重放与正式标记脚本 fail closed 并结构化阻断，研究沙盒仍可运行但明确非正式；未修改正式数据库、组合表、前瞻数据与23:00定时任务，未打开任何门禁。**
+
+- 新增唯一门禁来源 `app/gates.py`（GATE_VERSION `3B-9.23.v1`）：默认静态关闭三门禁；provider 注入可测；读取失败/缺字段/非布尔一律 fail closed（status=unknown、三门禁全 False）；`require_gate(s)` 抛带 blocked_gates/gate_state 的 `GateBlockedError`；`assess_historical_run` 保留历史会计字段并另行计算当前正式有效性；`report_gate_dict` 每次实时读取。`overall_gate/gate_state` 及基金研究/评分/组合等报告硬编码门禁字典全部改为委托该来源（app 内 False 字面量仅剩 gates.py 一处）。
+- 回测：`BacktestConfig.execution_mode`（formal 默认；不进 params_hash 以保历史哈希）；引擎 formal 在加载日历前复查 `ready_for_backtest`，sandbox 结果固定 `research_sandbox/False` 并带门禁快照；结果/落盘 summary 新增 execution_mode/gate_state/effective_formal_valuation/gate_assessment；报告头部输出门禁状态，非正式有效时明确声明研究沙盒（非正式估值）、账本核对通过≠正式通过。
+- 验证：`ValidationConfig.execution_mode` + `build_backtest_config` 透传；公开入口 `run_validation` 在加锁/落库前复查门禁（关闭不落任何记录），内部 unlocked 正式模式二次复查；sandbox 跳过正式双字段闸门与正式审计登记，证据结论降级为 `研究结果（非正式）` 并在 notes/summary 留痕门禁；`ValidationResult` 默认沙盒/非正式；验证报告非正式有效时强制研究结果展示。
+- 重放：`replay_backtest/replay_validation/replay_many` 新增 execution_mode（默认 formal）与 gate_provider；正式模式登记前复查门禁，阻断返回 failed+结构化 extra 且不新建记录；sandbox 不打正式标记、不关 supersession，终态新增 `research_success`（不计正式成功）；manifest 记录新增当前门禁评估字段，分类语义不变。`scripts/run_backtest.py`、`run_validation.py`、`replay_*.py` 默认改为 `--execution-mode research_sandbox`，formal 先于 init_db 复查并 exit 2；`finalize_replay_records.py` 非 dry-run 写标记前复查门禁（关闭时不连库不 UPDATE），关闭一条历史直写绕过通道。
+- 历史/API 兼容（不改库）：回测 API 保留 `formal_valuation/accounting_basis` 历史字段，新增 `gate_assessment/current_* /formal_status/block_reasons`；验证列表/详情保留 stored conclusion，新增 current_gates/current_formal_valid/display_conclusion；审计追溯每条 link 与顶层新增当前门禁判断。正式库只读统计：backtest 507 条（formal_true/basis 496、missing 11）、validation success 60（不通过36/有条件通过24），本阶段不删除、不回填、不伪造。
+- 新增 `tests/test_3b9_23_gate_enforcement.py` 23项（临时库/provider注入）：默认关闭单源、未知/失败 fail closed、不同门禁组合阻断原因、正式引擎阻断/沙盒运行/门禁开正式运行、API 历史 True 当前降级且 DB 字节不变、回测/验证报告区分、验证入口阻断不落库+沙盒降级、重放正式阻断/沙盒 research_success、三个脚本先于 init_db 阻断、状态可追溯与 overall/gate_state 委托。RED 为 `app.gates` 不存在；GREEN `23 passed`；相关历史回归 `462 passed, 1 warning in 281.44s`（11 个旧正式口径测试文件仅新增显式打开门禁的 autouse 夹具，不改断言）；完整 pytest 无 `-k`/`--deselect` **`4842 passed, 1 warning in 1660.92s (0:27:40)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史标签计数/前瞻指纹不变，三门禁仍 False（source=static_closed）。
+- 交付：`reports/phase3B9_23_backtest_gate_enforcement.md`、`reports/evidence/phase3B9_23/`。

@@ -31,6 +31,15 @@ def render_report(result: BacktestResult, performance: Performance) -> str:
         f"- 复权快照：{result.snapshot_ids}",
         f"- 输入哈希：`{result.input_hash}`",
         f"- 生成时间：{datetime.now().isoformat(timespec='seconds')}",
+        f"- 执行模式：{getattr(result, 'execution_mode', 'formal')}",
+        f"- 会计口径：{result.accounting_basis}；历史正式标记：{result.formal_valuation}",
+        f"- 当前正式有效：{getattr(result, 'effective_formal_valuation', False)}",
+        f"- 门禁状态：ready_for_backtest={getattr(result, 'gate_state', {}).get('ready_for_backtest') if isinstance(getattr(result, 'gate_state', None), dict) else 'unknown'}；"
+        f"ready_for_formal_ranking={getattr(result, 'gate_state', {}).get('ready_for_formal_ranking') if isinstance(getattr(result, 'gate_state', None), dict) else 'unknown'}",
+        ("- **当前门禁未开放正式回测：本报告为研究沙盒结果（非正式估值），"
+         "账本核对通过只代表账目自洽，不代表正式回测通过。**"
+         if not getattr(result, "effective_formal_valuation", False) else
+         "- 正式门禁已开放且会计口径为正式口径；本报告结论仍仅为回测结果，不构成投资建议。"),
         "",
         "## 1. 绩效",
         "",

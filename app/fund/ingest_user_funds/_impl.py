@@ -25,6 +25,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from app import gates as gate_module
 from app.config import settings
 from app.database.db import get_connection
 from app.fund.models import (
@@ -1065,9 +1066,7 @@ def ingest_many(codes: list[str], db_path: Path | None = None, *,
 
 
 def gate() -> dict:
-    return {
+    return gate_module.report_gate_dict({
         "ready_for_research_analysis": True,
-        "ready_for_backtest": False,
-        "ready_for_formal_ranking": False,
         "reason": "受控数据接入可用；正式回测与真实排名仍不具备条件",
-    }
+    })

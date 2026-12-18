@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from app.backtest.api import ACCOUNTING_FORMAL
+from app import gates as gate_module
 from app.database.db import get_connection
 from app.validation.audit_schema import (
     SPARSE_DETAIL_SCHEMA,
@@ -1275,6 +1276,12 @@ def audit_trace(validation_id: str, *, db_path=None) -> dict:
                 "status": run["status"],
                 "accounting_basis": run["accounting_basis"],
                 "formal_valuation": bool(run["formal_valuation"]),
+                "current_formal_valid": bool(
+                    bool(run["formal_valuation"])
+                    and run["accounting_basis"] == ACCOUNTING_FORMAL
+                    and gate_module.get_gate_state().get("status") == "ok"
+                    and gate_module.get_gate_state().get("ready_for_backtest") is True),
+                "current_gates": gate_module.get_gate_state(),
                 "input_hash": run["input_hash"],
                 "corporate_action_digest": run["corporate_action_digest"],
                 "application_count": len(apps),
@@ -1316,6 +1323,12 @@ def audit_trace(validation_id: str, *, db_path=None) -> dict:
         "found": True,
         "audit_status": status,
         "validation_status": vr["status"] if vr else None,
+        "current_gates": gate_module.get_gate_state(),
+        "current_formal_valid": bool(
+            vr and vr["status"] == "success"
+            and status == "complete"
+            and gate_module.get_gate_state().get("status") == "ok"
+            and gate_module.get_gate_state().get("ready_for_backtest") is True),
         "accounting_version": vr["accounting_version"] if vr else None,
         "input_hash": vr["input_hash"] if vr else None,
         "backtest_run_count": len(links),

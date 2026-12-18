@@ -4,7 +4,25 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from app import gates as gate_module
 from app.database.db import get_connection
+
+
+def _with_current_gate_assessment(payload: dict[str, Any],
+                                  summary: dict[str, Any] | None) -> dict[str, Any]:
+    """保留历史兼容字段，同时附加当前门禁判断（历史 True 不等于当前正式有效）。"""
+    assessment = gate_module.assess_historical_run(summary)
+    payload["gate_assessment"] = assessment
+    payload["historical_accounting_basis"] = assessment["historical_accounting_basis"]
+    payload["historical_formal_valuation"] = assessment["historical_formal_valuation"]
+    payload["historical_is_formal_run"] = assessment["historical_is_formal_run"]
+    payload["current_gates"] = assessment["current_gates"]
+    payload["current_formal_valid"] = assessment["current_formal_valid"]
+    payload["effective_formal_valuation"] = assessment["effective_formal_valuation"]
+    payload["formal_status"] = assessment["formal_status"]
+    payload["formal_block_reasons"] = assessment["formal_block_reasons"]
+    payload["block_reasons"] = assessment["block_reasons"]
+    return payload
 
 
 def get_run(run_id: str, db_path=None) -> dict[str, Any] | None:
@@ -23,7 +41,7 @@ def get_run(run_id: str, db_path=None) -> dict[str, Any] | None:
     summary = payload.get("summary_json")
     payload["accounting_basis"] = accounting_basis_of(summary)
     payload["formal_valuation"] = formal_valuation_of(summary)
-    return payload
+    return _with_current_gate_assessment(payload, summary)
 
 
 def list_runs(limit: int = 20, db_path=None) -> list[dict[str, Any]]:
@@ -47,6 +65,7 @@ def list_runs(limit: int = 20, db_path=None) -> list[dict[str, Any]]:
                 summary = None
         item["accounting_basis"] = accounting_basis_of(summary)
         item["formal_valuation"] = formal_valuation_of(summary)
+        _with_current_gate_assessment(item, summary)
         payload.append(item)
     return payload
 

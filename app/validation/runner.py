@@ -26,6 +26,7 @@ from typing import Any
 
 import pandas as pd
 
+from app import gates as gate_module
 from app.backtest.config import BacktestConfig
 from app.backtest.data import load_bars, load_calendar, load_pool
 from app.backtest.engine import BacktestEngine
@@ -142,9 +143,16 @@ class ValidationResult:
     status: str = "success"
     error: str | None = None
     data_fingerprint: dict = field(default_factory=dict)
+    # 3B-9.23：未显式设置时按研究沙盒/非正式处理，不默认声称正式有效。
+    execution_mode: str = "research_sandbox"
+    gate_state: dict = field(default_factory=gate_module.get_gate_state)
+    formal_valid: bool = False
 
 
 def _metrics_payload(performance, result) -> dict:
+    _mode = getattr(result, "execution_mode", "formal")
+    _gate = getattr(result, "gate_state", {}) or {}
+    _effective = bool(getattr(result, "effective_formal_valuation", False))
     return {
         "total_return": performance.total_return,
         "cagr": performance.cagr,
@@ -163,7 +171,50 @@ def _metrics_payload(performance, result) -> dict:
         "trading_days": performance.trading_days,
         "reconciliation_ok": None,
         "notes": list(performance.notes),
+        "execution_mode": _mode,
+        "formal_valid": _effective,
+        "effective_formal_valuation": _effective,
+        "gate_state": _gate,
     }
+
+
+def _apply_gate_execution_mode(result, execution_mode: str, gate_state: dict):
+    """把运行时门禁结论落到验证结果上（幂等）。
+
+    沙盒或门禁未开放时，正式“通过/有条件通过”不得作为正式结论输出；
+    改为研究结果并保留原证据理由。已降级的结果不重复加注。
+    """
+    effective = bool(
+        execution_mode == "formal"
+        and gate_state.get("status") == "ok"
+        and gate_state.get("ready_for_backtest") is True
+        and getattr(result, "formal_valid", True) is not False
+        and getattr(result, "execution_mode", "formal") == "formal")
+    # unlocked 已设置 formal_valid 时以其为准；公开包装的伪造/旧对象按模式判断。
+    existing_formal = getattr(result, "formal_valid", None)
+    if execution_mode == "formal" and gate_state.get("ready_for_backtest") is True \
+            and gate_state.get("status") == "ok":
+        effective = bool(existing_formal) if isinstance(existing_formal, bool) else True
+    try:
+        result.execution_mode = execution_mode
+        result.gate_state = dict(gate_state)
+        result.formal_valid = effective
+    except Exception:
+        pass
+    if not effective:
+        conclusion = getattr(result, "conclusion", None)
+        if conclusion in ("通过", "有条件通过"):
+            try:
+                result.conclusion = "研究结果（非正式）"
+            except Exception:
+                pass
+        notes = getattr(result, "notes", None)
+        if isinstance(notes, list) and not any("门禁" in str(n) for n in notes):
+            notes.append(
+                "门禁执行：当前正式回测门禁未开放（ready_for_backtest="
+                f"{gate_state.get('ready_for_backtest')}，状态={gate_state.get('status')}），"
+                "本结果仅为研究沙盒，非正式估值/验证通过结论。")
+    return result
 
 
 FORMAL_ACCOUNTING_BASIS = "formal_receivable"
@@ -225,33 +276,36 @@ def _run_backtest(
     detail_db = db_path if db_path is not None else _settings.database_path
     engine = BacktestEngine(config, strategy, db_path=detail_db)
     result = engine.run(codes, indicator_version=indicator_version)
-    # 阶段3A.3.2.2.3：非正式会计口径的结果不得进入正式验证结论。
-    # 这里 fail closed，而不是把 metrics 混进验证结果里。
-    _require_formal(result, "样本回测")
-    # 阶段3A.3.2.3.4.1：先落存在性凭证，再登记关联。
-    # 没有凭证的 run_id 不允许出现在 validation_backtest_runs 里，
-    # 因此这一步必须在登记之前、且必须成功。
-    audit.register_run_evidence(
-        result, db_path=audit_db_path if audit_db_path is not None else detail_db,
-        codes=codes,
-    )
-    # 阶段3A.3.2.3.4：登记到 validation 审计链路。
-    # role 缺省时从上下文取；上下文也没有则登记会抛错（不允许静默跳过）。
-    audit.register_backtest(
-        result,
-        role=role or _audit_role(),
-        scenario_key=scenario_key,
-        # sparse 场景回测跑在独立副本库上；明细留在副本，审计登记写主库，
-        # 并用 audit_note 说明「主库不可追溯明细」，不伪装成可追溯。
-        db_path=audit_db_path if audit_db_path is not None else detail_db,
-        detail_db_path=(
-            audit_detail_db_path if audit_detail_db_path is not None else detail_db
-        ),
-        detail_location=(
-            audit.DETAIL_EXTERNAL_MISSING if audit_detail_db_path is not None else None
-        ),
-        reason=audit_note,
-    )
+    if getattr(config, "execution_mode", "formal") != "research_sandbox":
+        # 阶段3A.3.2.2.3：非正式会计口径的结果不得进入正式验证结论。
+        # 这里 fail closed，而不是把 metrics 混进验证结果里。
+        _require_formal(result, "样本回测")
+        # 阶段3A.3.2.3.4.1：先落存在性凭证，再登记关联。
+        # 没有凭证的 run_id 不允许出现在 validation_backtest_runs 里，
+        # 因此这一步必须在登记之前、且必须成功。
+        audit.register_run_evidence(
+            result, db_path=audit_db_path if audit_db_path is not None else detail_db,
+            codes=codes,
+        )
+        # 阶段3A.3.2.3.4：登记到 validation 审计链路。
+        # role 缺省时从上下文取；上下文也没有则登记会抛错（不允许静默跳过）。
+        audit.register_backtest(
+            result,
+            role=role or _audit_role(),
+            scenario_key=scenario_key,
+            # sparse 场景回测跑在独立副本库上；明细留在副本，审计登记写主库，
+            # 并用 audit_note 说明「主库不可追溯明细」，不伪装成可追溯。
+            db_path=audit_db_path if audit_db_path is not None else detail_db,
+            detail_db_path=(
+                audit_detail_db_path if audit_detail_db_path is not None else detail_db
+            ),
+            detail_location=(
+                audit.DETAIL_EXTERNAL_MISSING if audit_detail_db_path is not None else None
+            ),
+            reason=audit_note,
+        )
+    # 沙盒模式：不进入正式审计链路登记（登记函数本身要求正式口径），
+    # 验证结论由 _apply_gate_execution_mode 降级为研究结果。
     performance = compute_performance(
         result.daily, result.trades, result.orders, result.initial_cash,
         annualization=config.annualization, risk_free_rate=config.risk_free_rate,
@@ -346,6 +400,12 @@ def _run_validation_unlocked(
     """
     config = config or ValidationConfig()
     config.validate()
+    _gate_state = gate_module.gate_snapshot()
+    if config.execution_mode == "formal":
+        gate_module.require_gate("ready_for_backtest", purpose="正式验证")
+        _formal_valid = True
+    else:
+        _formal_valid = False
     vid = validation_id or uuid.uuid4().hex[:16]
 
     calendar = load_calendar(config.is_start, config.oos_end, db_path=db_path)
@@ -558,7 +618,14 @@ def _run_validation_unlocked(
             conclusion_reasons=reasons,
             notes=notes,
             data_fingerprint=fingerprint_before,
+            execution_mode=config.execution_mode,
+            gate_state=dict(_gate_state),
+            formal_valid=_formal_valid,
         )
+        _apply_gate_execution_mode(result, config.execution_mode, _gate_state)
+        conclusion = result.conclusion
+        reasons = list(result.conclusion_reasons)
+        notes = list(result.notes)
 
         summary = {
             "conclusion": conclusion,
@@ -570,6 +637,10 @@ def _run_validation_unlocked(
             "window_success": sum(1 for row in window_rows if row["status"] == "success"),
             "data_fingerprint": fingerprint_before,
             "fingerprint_after": fingerprint_after,
+            "execution_mode": config.execution_mode,
+            "gate_state": dict(_gate_state),
+            "formal_valid": bool(result.formal_valid),
+            "effective_formal_valuation": bool(result.formal_valid),
         }
         record.status = "success"
         record.conclusion = conclusion
@@ -699,12 +770,13 @@ def _build_regime_payload(
         regime_db = db_path if db_path is not None else _settings.database_path
         engine = BacktestEngine(oos_cfg, oos_strategy, db_path=regime_db)
         oos_result = engine.run(codes, indicator_version=config.indicator_version)
-        _require_formal(oos_result, "市场环境分组回测")
-        audit.register_run_evidence(oos_result, db_path=regime_db, codes=codes)
-        audit.register_backtest(
-            oos_result, role=audit.ROLE_REGIME,
-            scenario_key=config.regime_proxy_code, db_path=regime_db,
-        )
+        if config.execution_mode != "research_sandbox":
+            _require_formal(oos_result, "市场环境分组回测")
+            audit.register_run_evidence(oos_result, db_path=regime_db, codes=codes)
+            audit.register_backtest(
+                oos_result, role=audit.ROLE_REGIME,
+                scenario_key=config.regime_proxy_code, db_path=regime_db,
+            )
         oos_nav, oos_returns, oos_statuses = risk_return_series(oos_result.daily)
         from app.backtest.metrics import return_sample_stats
 
@@ -1324,6 +1396,8 @@ def run_validation(
     stress_keys: list[str] | None = None,
     lock_dir=None,
     lock_timeout: float = DEFAULT_LOCK_TIMEOUT,
+    execution_mode: str | None = None,
+    gate_provider=None,
 ) -> ValidationResult:
     """统一验证入口：**自动经过全流程串行锁**。
 
@@ -1341,13 +1415,24 @@ def run_validation(
 
     绕过方式只有 `_run_validation_unlocked()`，它是内部函数，不对外承诺。
     """
+    from dataclasses import replace as _replace
+    _config = config or ValidationConfig()
+    if execution_mode is not None:
+        _config = _replace(_config, execution_mode=execution_mode)
+    _config.validate()
+    _gate_state = gate_module.gate_snapshot(gate_provider)
+    if _config.execution_mode == "formal":
+        gate_module.require_gate("ready_for_backtest", purpose="正式验证",
+                                 provider=gate_provider)
     if validation_lock_held():
         # 已持锁的内部调用：不再重复加锁
-        return _run_validation_unlocked(
-            config, db_path=db_path, validation_id=validation_id,
+        _result = _run_validation_unlocked(
+            _config, db_path=db_path, validation_id=validation_id,
             stress_keys=stress_keys,
         )
-    return _acquire_and_run(
-        config, db_path=db_path, validation_id=validation_id,
+        return _apply_gate_execution_mode(_result, _config.execution_mode, _gate_state)
+    _result = _acquire_and_run(
+        _config, db_path=db_path, validation_id=validation_id,
         stress_keys=stress_keys, lock_dir=lock_dir, lock_timeout=lock_timeout,
     )
+    return _apply_gate_execution_mode(_result, _config.execution_mode, _gate_state)

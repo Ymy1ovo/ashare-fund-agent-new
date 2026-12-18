@@ -12,6 +12,21 @@ import pytest
 from app.backtest.metrics import Performance, compute_performance
 from app.backtest.models import DailySnapshot, Trade
 
+# 3B-9.23：本文件为既有正式会计口径回归，显式打开业务门禁作为测试前置条件；
+# 生产默认关闭且由 test_3b9_23_gate_enforcement 覆盖，不在此文件重复模拟关闭路径。
+import pytest as _pytest_gate_fixture
+from app import gates as _gate_module_for_tests
+
+
+@_pytest_gate_fixture.fixture(autouse=True)
+def _open_business_gates_for_legacy_formal_tests():
+    with _gate_module_for_tests.gate_provider_override(lambda: {
+        "ready_for_backtest": True,
+        "ready_for_formal_ranking": True,
+        "benchmark_fully_reproducible": True,
+    }):
+        yield
+
 
 def _trade(
     trade_id: int = 1,

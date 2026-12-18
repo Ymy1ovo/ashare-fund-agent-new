@@ -14,6 +14,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
+from app import gates as gate_module
 from app.fund.research.data_access import load_nav_series, load_universe
 from app.fund.research.excess_return import (
     evaluate_excess_return, peer_relative_note,
@@ -252,9 +253,6 @@ def analyze_all_groups(db_path: Path | None = None) -> dict:
         "group_count": len(out),
         "summary_by_usability": summary,
         "groups": out,
-        "gate": {
-            "ready_for_research_analysis": True,
-            "ready_for_backtest": False,
-            "ready_for_formal_ranking": False,
-        },
+        "gate": gate_module.report_gate_dict(
+            {"ready_for_research_analysis": True}),
     }

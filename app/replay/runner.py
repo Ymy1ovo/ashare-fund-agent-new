@@ -17,6 +17,7 @@ from typing import Any
 from app.backtest.config import BacktestConfig, CostConfig
 from app.database.db import get_connection
 from app.backtest.api import ACCOUNTING_FORMAL, is_formal_run
+from app import gates as gate_module
 from app.replay.manifest import (
     BACKTEST,
     CURRENT_ACCOUNTING,
@@ -27,6 +28,7 @@ from app.replay.manifest import (
 )
 from app.replay.registry import (
     STATUS_FAILED,
+    STATUS_RESEARCH_SUCCESS,
     STATUS_SKIPPED,
     STATUS_SUCCESS,
     ReplayOutcome,
@@ -124,7 +126,7 @@ def _stamp_replay_record(run_id: str, digest: str | None, *, db_path=None) -> No
         )
 
 
-def build_backtest_config(source: dict) -> BacktestConfig:
+def build_backtest_config(source: dict, execution_mode: str = "formal") -> BacktestConfig:
     """用源记录参数构造回测配置；缺项直接报错，不填默认值。"""
     params = source["strategy_params"]
     missing = [name for name in ("start_date", "end_date", "initial_cash", "costs")
@@ -160,11 +162,12 @@ def build_backtest_config(source: dict) -> BacktestConfig:
         lot_size_override=params.get("lot_size_override"),
         # 重放只允许正式口径；源记录若曾关闭公司行为，重放也必须打开
         apply_corporate_actions=True,
+        execution_mode=execution_mode,
         strategy_params=dict(source["strategy_params"]),
     )
 
 
-def build_validation_config(source: dict):
+def build_validation_config(source: dict, execution_mode: str = "formal"):
     """用已证实的参数重建 ValidationConfig。"""
     from app.validation.config import ValidationConfig
 
@@ -186,6 +189,7 @@ def build_validation_config(source: dict):
     }
     fields["ma_window_grid"] = tuple(params["ma_window_grid"])
     fields["wf_grid"] = tuple(params["wf_grid"])
+    fields["execution_mode"] = execution_mode
     return ValidationConfig(**fields)
 
 
@@ -210,6 +214,8 @@ def replay_backtest(
     force: bool = False,
     save: bool = True,
     db_path=None,
+    execution_mode: str = "formal",
+    gate_provider=None,
 ) -> ReplayOutcome:
     """重放一条历史回测。
 
@@ -219,6 +225,16 @@ def replay_backtest(
     """
     db_path = effective_db_path(db_path)
     source = load_backtest_source(source_id, db_path)
+    _gate_state = gate_module.gate_snapshot(gate_provider)
+    if execution_mode == "formal":
+        try:
+            gate_module.require_gate("ready_for_backtest", purpose="正式重放",
+                                     provider=gate_provider)
+        except gate_module.GateBlockedError as exc:
+            return ReplayOutcome(
+                source_id=source_id, status=STATUS_FAILED,
+                reason=str(exc),
+                extra={**exc.as_dict(), "execution_mode": execution_mode})
     # 阶段3A.3.2.3.6.1：find_success 已排除被取代的 attempt，
     # 所以这里有值的都是「仍然有效」的重放，不需要 force 也能重跑被取代的那条。
     reopen = _pending_supersession(BACKTEST, source_id, db_path)
@@ -238,7 +254,7 @@ def replay_backtest(
     )
 
     try:
-        config = build_backtest_config(source)
+        config = build_backtest_config(source, execution_mode=execution_mode)
         strategy = _make_strategy(source)
     except ReplayError as exc:
         finish_attempt(attempt, STATUS_FAILED, reason=str(exc), db_path=db_path)
@@ -257,7 +273,8 @@ def replay_backtest(
         # `1 == True` 但 `1 is not True`，非布尔真值一律拒绝。
         basis = getattr(result, "accounting_basis", None)
         formal = getattr(result, "formal_valuation", None)
-        if (basis != ACCOUNTING_FORMAL
+        if execution_mode != "research_sandbox" and (
+                basis != ACCOUNTING_FORMAL
                 or not isinstance(formal, bool) or formal is not True):
             raise ReplayError(
                 f"重放结果不是正式口径（accounting_basis={basis!r}，"
@@ -269,29 +286,37 @@ def replay_backtest(
         )
         if save:
             save_result(result, performance, db_path=db_path)
-            _stamp_replay_record(result.run_id, engine.corporate_action_digest,
-                                 db_path=db_path)
+            if execution_mode != "research_sandbox":
+                _stamp_replay_record(result.run_id, engine.corporate_action_digest,
+                                     db_path=db_path)
     except Exception as exc:  # noqa: BLE001 单条失败不拖垮批量
         finish_attempt(attempt, STATUS_FAILED, reason=f"{type(exc).__name__}: {exc}",
                        db_path=db_path)
         return ReplayOutcome(source_id=source_id, status=STATUS_FAILED,
                              reason=f"{type(exc).__name__}: {exc}", attempt_id=attempt)
 
+    _finish_status = (STATUS_RESEARCH_SUCCESS
+                      if execution_mode == "research_sandbox" else STATUS_SUCCESS)
     finish_attempt(
-        attempt, STATUS_SUCCESS,
+        attempt, _finish_status,
         replay_record_id=result.run_id,
         replay_input_hash=result.input_hash,
         replay_accounting_version=result.accounting_basis,
         db_path=db_path,
     )
-    _close_supersession(BACKTEST, source_id, attempt, result.run_id, db_path)
+    if execution_mode != "research_sandbox":
+        _close_supersession(BACKTEST, source_id, attempt, result.run_id, db_path)
     return ReplayOutcome(
-        source_id=source_id, status=STATUS_SUCCESS, replay_id=result.run_id,
+        source_id=source_id, status=_finish_status, replay_id=result.run_id,
         attempt_id=attempt,
         extra={
             "input_hash": result.input_hash,
             "accounting_basis": result.accounting_basis,
             "formal_valuation": result.formal_valuation,
+            "execution_mode": execution_mode,
+            "effective_formal_valuation": bool(
+                getattr(result, "effective_formal_valuation", False)),
+            "gate_state": dict(_gate_state),
             "total_return": performance.total_return,
             "corporate_action_digest": engine.corporate_action_digest,
         },
@@ -346,6 +371,8 @@ def replay_validation(    source_id: str,
     *,
     force: bool = False,
     db_path=None,
+    execution_mode: str = "formal",
+    gate_provider=None,
 ) -> ReplayOutcome:
     """重放一条历史验证记录。
 
@@ -353,6 +380,16 @@ def replay_validation(    source_id: str,
     """
     db_path = effective_db_path(db_path)
     source = load_validation_source(source_id, db_path)
+    _gate_state = gate_module.gate_snapshot(gate_provider)
+    if execution_mode == "formal":
+        try:
+            gate_module.require_gate("ready_for_backtest", purpose="正式验证重放",
+                                     provider=gate_provider)
+        except gate_module.GateBlockedError as exc:
+            return ReplayOutcome(
+                source_id=source_id, status=STATUS_FAILED,
+                reason=str(exc),
+                extra={**exc.as_dict(), "execution_mode": execution_mode})
     reopen = _pending_supersession(VALIDATION, source_id, db_path)
     prior = find_success(VALIDATION, source_id, db_path)
     if prior and not force and reopen is None:
@@ -371,7 +408,7 @@ def replay_validation(    source_id: str,
     )
 
     try:
-        config = build_validation_config(source)
+        config = build_validation_config(source, execution_mode=execution_mode)
     except ReplayError as exc:
         finish_attempt(attempt, STATUS_FAILED, reason=str(exc), db_path=db_path)
         return ReplayOutcome(source_id=source_id, status=STATUS_FAILED,
@@ -380,12 +417,37 @@ def replay_validation(    source_id: str,
     from app.validation.runner import run_validation
 
     try:
-        result = run_validation(config, db_path=db_path)
+        result = run_validation(config, db_path=db_path,
+                                execution_mode=execution_mode,
+                                gate_provider=gate_provider)
     except Exception as exc:  # noqa: BLE001 单条失败不拖垮批量
         finish_attempt(attempt, STATUS_FAILED,
                        reason=f"{type(exc).__name__}: {exc}", db_path=db_path)
         return ReplayOutcome(source_id=source_id, status=STATUS_FAILED,
                              reason=f"{type(exc).__name__}: {exc}", attempt_id=attempt)
+
+    if execution_mode == "research_sandbox":
+        _row = _fetch_validation_record(result.validation_id, db_path=db_path)
+        _replay_hash = str(_row[0]) if _row and _row[0] else None
+        finish_attempt(
+            attempt, STATUS_RESEARCH_SUCCESS,
+            replay_record_id=result.validation_id,
+            replay_input_hash=_replay_hash,
+            replay_accounting_version=None,
+            db_path=db_path,
+        )
+        return ReplayOutcome(
+            source_id=source_id, status=STATUS_RESEARCH_SUCCESS,
+            replay_id=result.validation_id, attempt_id=attempt,
+            extra={
+                "input_hash": _replay_hash,
+                "conclusion": result.conclusion,
+                "etf_count": len(result.codes),
+                "execution_mode": execution_mode,
+                "effective_formal_valuation": False,
+                "gate_state": dict(_gate_state),
+            },
+        )
 
     # 先补口径标记，再回查；回查失败时把新记录降级，绝不留假 success
     try:
@@ -464,15 +526,21 @@ def replay_many(
     save: bool = True,
     db_path=None,
     on_progress=None,
+    execution_mode: str = "formal",
+    gate_provider=None,
 ) -> list[ReplayOutcome]:
     """批量重放：单条失败不影响其他记录，中断后未做的保持未做。"""
     outcomes: list[ReplayOutcome] = []
     for source_id in source_ids:
         try:
             if kind == BACKTEST:
-                outcome = replay_backtest(source_id, force=force, save=save, db_path=db_path)
+                outcome = replay_backtest(
+                    source_id, force=force, save=save, db_path=db_path,
+                    execution_mode=execution_mode, gate_provider=gate_provider)
             else:
-                outcome = replay_validation(source_id, force=force, db_path=db_path)
+                outcome = replay_validation(
+                    source_id, force=force, db_path=db_path,
+                    execution_mode=execution_mode, gate_provider=gate_provider)
         except Exception as exc:  # noqa: BLE001 单条隔离
             outcome = ReplayOutcome(
                 source_id=source_id, status=STATUS_FAILED,

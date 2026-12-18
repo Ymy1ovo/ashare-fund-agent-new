@@ -16,6 +16,7 @@ import hashlib
 import json
 from typing import Any
 
+from app import gates as gate_module
 from app.database.db import get_connection
 
 BACKTEST = "backtest"
@@ -296,6 +297,7 @@ def backtest_manifest(db_path=None, *, successes: dict[str, str] | None = None) 
         accounting_class = _accounting_class(row["accounting_version"], summary)
         basis = summary.get("accounting_basis")
         formal = summary.get("formal_valuation")
+        _assessment = gate_module.assess_historical_run(summary)
 
         if row["run_id"] in successes:
             klass = CLASS_REPLAYED
@@ -329,6 +331,12 @@ def backtest_manifest(db_path=None, *, successes: dict[str, str] | None = None) 
             "snapshot_ids": snapshots,
             "accounting_basis": basis,
             "formal_valuation": formal,
+            "gate_assessment": _assessment,
+            "current_gates": _assessment["current_gates"],
+            "current_formal_valid": _assessment["current_formal_valid"],
+            "effective_formal_valuation": _assessment["effective_formal_valuation"],
+            "formal_status": _assessment["formal_status"],
+            "formal_block_reasons": _assessment["formal_block_reasons"],
             "accounting_version": row["accounting_version"],
             "evidence_version": row["evidence_version"],
             "corporate_action_digest": summary.get("corporate_action_digest"),
@@ -415,6 +423,18 @@ def validation_manifest(db_path=None, *, successes: dict[str, str] | None = None
             "input_hash": row["input_hash"],
             "status": row["status"],
             "conclusion": row["conclusion"],
+            "current_gates": gate_module.get_gate_state(),
+            "current_formal_valid": bool(
+                accounting_class == CLASS_CURRENT_FORMAL
+                and row["status"] == "success"
+                and gate_module.get_gate_state().get("ready_for_backtest") is True
+                and gate_module.get_gate_state().get("status") == "ok"),
+            "formal_status": (
+                "current_formal_valid"
+                if accounting_class == CLASS_CURRENT_FORMAL and row["status"] == "success"
+                and gate_module.get_gate_state().get("ready_for_backtest") is True
+                else "historical_formal_but_current_gate_closed"
+                if accounting_class == CLASS_CURRENT_FORMAL else "not_formal"),
             "error_message": row["error_message"],
             "created_at": row["created_at"],
             "finished_at": row["finished_at"],

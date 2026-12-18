@@ -35,6 +35,32 @@ from app.database.indicators import (
 )
 from app.logging_config import setup_logging
 from app.api.portfolio import router as portfolio_router
+from app import gates as gate_module
+
+
+def _validation_gate_fields(payload: dict[str, Any]) -> dict[str, Any]:
+    """历史验证记录的当前门禁判断（不改写 stored conclusion）。"""
+    state = gate_module.get_gate_state()
+    stored = payload.get("conclusion")
+    current_valid = bool(
+        payload.get("status") == "success"
+        and stored in ("通过", "有条件通过")
+        and state.get("status") == "ok"
+        and state.get("ready_for_backtest") is True)
+    display = stored
+    if not current_valid and stored in ("通过", "有条件通过"):
+        display = "研究结果（非正式）"
+    return {
+        "current_gates": state,
+        "current_formal_valid": current_valid,
+        "effective_formal_valuation": current_valid,
+        "formal_status": ("current_formal_valid" if current_valid
+                          else "historical_formal_but_current_gate_closed"
+                          if stored in ("通过", "有条件通过")
+                          else "not_formal"),
+        "display_conclusion": display,
+        "stored_conclusion": stored,
+    }
 
 _CODE_RE = re.compile(r"^\d{6}$")
 
@@ -383,7 +409,10 @@ def backtest_positions(
 def validation_list(limit: int = Query(default=20, ge=1, le=200)) -> dict[str, Any]:
     from app.validation.storage import list_validations
 
-    return {"items": list_validations(limit=limit)}
+    items = list_validations(limit=limit)
+    for item in items:
+        item.update(_validation_gate_fields(item))
+    return {"items": items}
 
 
 @app.get("/api/validations/{validation_id}")
@@ -403,6 +432,7 @@ def validation_detail(validation_id: str) -> dict[str, Any]:
                         item[field] = _json.loads(item[field])
                     except _json.JSONDecodeError:
                         pass
+    payload.update(_validation_gate_fields(payload))
     return payload
 
 
@@ -426,8 +456,17 @@ def validation_backtest_runs(validation_id: str) -> dict[str, Any]:
 
     if not get_validation(validation_id):
         raise HTTPException(status_code=404, detail="验证记录不存在")
-    return {"validation_id": validation_id,
-            "items": list_backtest_runs(validation_id)}
+    items = list_backtest_runs(validation_id)
+    for item in items:
+        assessment = gate_module.assess_historical_run({
+            "accounting_basis": item.get("accounting_basis"),
+            "formal_valuation": item.get("formal_valuation"),
+        })
+        item["current_formal_valid"] = assessment["current_formal_valid"]
+        item["effective_formal_valuation"] = assessment["effective_formal_valuation"]
+        item["formal_status"] = assessment["formal_status"]
+        item["current_gates"] = assessment["current_gates"]
+    return {"validation_id": validation_id, "items": items}
 
 
 @app.get("/api/validations/{validation_id}/regime")

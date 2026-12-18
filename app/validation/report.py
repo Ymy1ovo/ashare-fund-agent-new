@@ -39,6 +39,15 @@ def render_validation_report(result) -> str:
     lines.append(f"- validation_id：`{result.validation_id}`")
     lines.append(f"- 策略：`{config.strategy_name}` v{config.strategy_version}")
     lines.append(f"- 生成时间：{__import__('datetime').datetime.now().isoformat(timespec='seconds')}")
+    _mode = getattr(result, "execution_mode", "research_sandbox")
+    _gate = getattr(result, "gate_state", {}) or {}
+    _formal_valid = bool(getattr(result, "formal_valid", False))
+    lines.append(f"- 正式门禁状态：ready_for_backtest={_gate.get('ready_for_backtest') if isinstance(_gate, dict) else 'unknown'}；"
+                 f"ready_for_formal_ranking={_gate.get('ready_for_formal_ranking') if isinstance(_gate, dict) else 'unknown'}；"
+                 f"benchmark_fully_reproducible={_gate.get('benchmark_fully_reproducible') if isinstance(_gate, dict) else 'unknown'}")
+    lines.append(f"- 执行模式：{_mode}；当前正式有效：{_formal_valid}")
+    if not _formal_valid:
+        lines.append("- **当前门禁未开放正式验证：以下结果为研究沙盒结果（研究结果），不是正式估值通过结论。**")
     lines.append("")
     lines.append("## 1. 验证配置与数据范围")
     lines.append("")
@@ -353,7 +362,10 @@ def render_validation_report(result) -> str:
 
     lines.append("## 12. 最终结论")
     lines.append("")
-    lines.append(f"**{result.conclusion}**")
+    _conclusion = result.conclusion
+    if not _formal_valid and _conclusion in ("通过", "有条件通过"):
+        _conclusion = "研究结果（非正式）"
+    lines.append(f"**{_conclusion}**")
     lines.append("")
     for reason in result.conclusion_reasons:
         lines.append(f"- {reason}")

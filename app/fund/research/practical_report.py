@@ -18,6 +18,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
+from app import gates as gate_module
 from app.fund.research.data_access import load_universe
 from app.fund.research.engine import analyze_by_code
 from app.fund.research.quality import (
@@ -26,12 +27,15 @@ from app.fund.research.quality import (
     grade_share_cost, worst_level,
 )
 
-GATE = {
-    "ready_for_research_analysis": True,
-    "ready_for_backtest": False,
-    "ready_for_formal_ranking": False,
-    "reason": "质量分级可用；正式回测与真实排名仍不具备条件",
-}
+def _gate_report() -> dict:
+    return gate_module.report_gate_dict({
+        "ready_for_research_analysis": True,
+        "reason": "质量分级可用；正式回测与真实排名仍不具备条件",
+    })
+
+
+# 向后兼容：模块级常量仅供旧引用读取，运行时报告使用 _gate_report() 实时值。
+GATE = _gate_report()
 
 # 结论三条硬边界（每份报告都带）
 CONCLUSION_BOUNDARY = {
@@ -239,7 +243,7 @@ def build_practical_report(code: str, db_path: Path | None = None, *,
             "status": base.get("status"),
             "reason": base.get("reason"),
             "report": None,
-            "gate": GATE,
+            "gate": _gate_report(),
         }
 
     report = base["reports"][0]
@@ -397,7 +401,7 @@ def build_practical_report(code: str, db_path: Path | None = None, *,
             ],
             "boundary": CONCLUSION_BOUNDARY,
         },
-        "gate": GATE,
+        "gate": _gate_report(),
     }
     return doc
 

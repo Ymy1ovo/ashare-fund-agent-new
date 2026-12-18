@@ -17,6 +17,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
+from app import gates as gate_module
 from app.database.db import get_connection
 from app.fund.research.classification import (
     classify_fund, index_scope as classify_index_scope, peer_group_key,
@@ -906,9 +907,7 @@ def build_portfolio_report(portfolio_id: int, db_path: Path | str | None = None,
         "automatic_trading": False,
         "uses_fund_score_for_portfolio_metrics": False,
         "readiness": {"ready_for_research_analysis": True,
-                      "ready_for_backtest": False,
-                      "ready_for_formal_ranking": False,
-                      "benchmark_fully_reproducible": False},
+                      **gate_module.report_gate_dict()},
     }
 
 

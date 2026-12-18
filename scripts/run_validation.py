@@ -17,6 +17,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.config import settings  # noqa: E402
 from app.database.db import init_db  # noqa: E402
+from app import gates as gate_module  # noqa: E402
 from app.validation.config import ValidationConfig  # noqa: E402
 from app.validation.report import render_validation_report  # noqa: E402
 from app.validation.runner import ValidationError, run_validation  # noqa: E402
@@ -32,8 +33,18 @@ def main() -> int:
     parser.add_argument("--stress", nargs="*", help="只跑指定压力场景")
     parser.add_argument("--no-save-report", action="store_true")
     parser.add_argument("--validation-id", default=None)
+    parser.add_argument("--execution-mode", choices=("research_sandbox", "formal"),
+                        default="research_sandbox",
+                        help="默认研究沙盒；formal 必须通过 ready_for_backtest 门禁")
     args = parser.parse_args()
 
+    if args.execution_mode == "formal":
+        try:
+            gate_module.require_gate("ready_for_backtest", purpose="正式验证（脚本）")
+        except gate_module.GateBlockedError as exc:
+            print(json.dumps({"error": str(exc), **exc.as_dict()},
+                             ensure_ascii=False, indent=2))
+            return 2
     init_db()
     config = ValidationConfig(
         is_start=args.is_start,
@@ -41,11 +52,17 @@ def main() -> int:
         oos_start=args.oos_start,
         oos_end=args.oos_end,
         initial_cash=args.cash,
+        execution_mode=args.execution_mode,
     )
     try:
         result = run_validation(
-            config, validation_id=args.validation_id, stress_keys=args.stress
+            config, validation_id=args.validation_id, stress_keys=args.stress,
+            execution_mode=args.execution_mode,
         )
+    except gate_module.GateBlockedError as exc:
+        print(json.dumps({"error": str(exc), **exc.as_dict()},
+                         ensure_ascii=False, indent=2))
+        return 2
     except ValidationError as exc:
         print(json.dumps({"status": "failed", "error": str(exc)}, ensure_ascii=False, indent=2))
         return 1
@@ -75,6 +92,9 @@ def main() -> int:
         "windows": len(result.windows),
         "windows_success": sum(1 for w in result.windows if w["status"] == "success"),
         "report": str(report_path),
+        "execution_mode": getattr(result, "execution_mode", args.execution_mode),
+        "formal_valid": bool(getattr(result, "formal_valid", False)),
+        "gate_state": getattr(result, "gate_state", {}),
     }
     summary_path = settings.data_dir / f"validation_summary_{result.validation_id}.json"
     summary_path.write_text(

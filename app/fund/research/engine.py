@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from app import gates as gate_module
 from app.fund.research.classification import PRODUCT_TAXONOMY
 from app.fund.research.data_access import (
     load_fee_info, load_money_series, load_nav_series, load_universe,
@@ -358,12 +359,10 @@ def analyze_by_code(code: str, db_path: Path | None = None) -> dict:
 
 
 def _gate() -> dict:
-    return {
+    return gate_module.report_gate_dict({
         "ready_for_research_analysis": True,
-        "ready_for_backtest": False,
-        "ready_for_formal_ranking": False,
         "reason": ("单只基金历史描述性分析可用；正式回测与真实排名仍不具备条件"),
-    }
+    })
 
 
 def merge_by_fund(reports: list[dict],
@@ -496,15 +495,13 @@ def analyze_universe(db_path: Path | None = None, *,
         "reports": reports,
         "merged_by_fund": merged,
         "peer_analysis": peers,
-        "gate": {
+        "gate": gate_module.report_gate_dict({
             "ready_for_research_analysis": True,
-            "ready_for_backtest": False,
-            "ready_for_formal_ranking": False,
             "reason": (
                 "研究性描述分析可用；正式回测与真实排名仍不具备条件"
                 "（净值连续性 cannot_verify、无风险利率与基准序列缺失、"
                 "费率无历史生效日、支付宝状态 unknown）"),
-        },
+        }),
     }
 
 

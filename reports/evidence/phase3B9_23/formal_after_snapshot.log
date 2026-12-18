@@ -1,0 +1,53 @@
+{
+  "db": {
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+    "size": 401489920,
+    "mtime_ns": 1797570560352060800,
+    "integrity_check": "ok",
+    "journal_mode": "delete"
+  },
+  "tables": 59,
+  "portfolio": {
+    "portfolio": 0,
+    "portfolio_holding": 0,
+    "portfolio_snapshot": 0,
+    "portfolio_snapshot_holding": 0
+  },
+  "labels": {
+    "formal_true": 496,
+    "formal_false": 0,
+    "missing": 11,
+    "basis_formal": 496
+  },
+  "unchanged": {
+    "db_sha256": true,
+    "db_size": true,
+    "db_mtime_ns": true,
+    "forward": true,
+    "backtest_labels": true,
+    "validation_status_counts": true,
+    "portfolio_counts": true
+  },
+  "gates": {
+    "get_gate_state": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "incomplete_keys": [],
+      "error": null
+    },
+    "overall_gate": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "note": "门禁状态以 app.gates 为唯一事实来源；正式执行必须运行时读取并 fail closed"
+    }
+  }
+}

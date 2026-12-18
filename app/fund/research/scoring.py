@@ -24,6 +24,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
+from app import gates as gate_module
 from app.database.db import get_connection
 
 # ---------------------------------------------------------------- 公开常量
@@ -825,14 +826,12 @@ def _base_result(record: dict, type_group: str, *, profile: str) -> dict:
         "key_metrics": _key_metrics(record, money=money),
         "uses_nav_metrics": not money,
         "returns_metrics_applicable": not money,
-        "readiness": {
+        "readiness": gate_module.report_gate_dict({
             "ready_for_research_scoring": True,
-            "ready_for_backtest": False,
-            "ready_for_formal_ranking": False,
             "formal_research_qualified": False,
             "ready_for_formal_ranking_note": (
                 "研究评分≠正式排名/投资资格；PIT、连续性与基准证据未全部验证"),
-        },
+        }),
     }
     return b
 
@@ -1094,9 +1093,7 @@ def score_funds(records: list[dict], *, peer_contexts: dict | None = None,
         "investment_advice": False,
         "is_forecast": False,
         "formal_research_qualified": False,
-        "readiness": {"ready_for_backtest": False,
-                      "ready_for_formal_ranking": False,
-                      "benchmark_fully_reproducible": False},
+        "readiness": gate_module.report_gate_dict(),
     }
 
 
@@ -1770,14 +1767,11 @@ def run_screening_and_scoring(db_path: Path | str | None = None, *,
         "universe": universe,
         "screening": screening,
         "scoring": scoring,
-        "gate": {
+        "gate": gate_module.report_gate_dict({
             "ready_for_research_scoring": True,
-            "ready_for_backtest": False,
-            "ready_for_formal_ranking": False,
-            "benchmark_fully_reproducible": False,
             "formal_research_qualified": False,
             "note": "研究评分第一版；不是正式投资研究资格、排名、Alpha或交易信号",
-        },
+        }),
     }
 
 
