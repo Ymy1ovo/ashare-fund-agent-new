@@ -25,7 +25,7 @@
 | 页面专项 RED | `list_funds_for_backtest` 不存在（ImportError，exit 2） | `red_new_tests.log` |
 | 专项 GREEN（10.1~10.4 + 页面4项） | **67 passed in 21.40s** | `green_new_tests.log` |
 | 相关回归（基金研究/评分/组合/回测引擎/涨跌幅/门禁/账本等） | **242 passed, 1 warning in 44.39s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4972 passed, 1 warning in 1819.24s (0:30:19)** | `full_pytest.log` |
 
 覆盖：list_funds 元数据与 has_complete_fees 标记、只读写拒绝、手动费率未确认拒绝与已确认标记 rule_verified=False、页面语法/沙盒提示/门禁展示/无买卖建议文案、AppTest 无报错渲染（真实库只读列表路径）。
 

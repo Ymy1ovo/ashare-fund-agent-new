@@ -1,0 +1,2 @@
+{"path": "D:\\ymy\\jj-agent\\data\\fund_agent.db", "sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e", "size": 401489920, "mtime_ns": 1797570560352060800, "integrity_check": "ok"}
+dividend_cols ['dividend_id', 'share_class_id', 'record_date', 'ex_date', 'pay_date', 'cash_per_share', 'per_10_raw', 'dividend_type', 'reinvest_nav', 'source', 'source_updated_at', 'ingested_at']

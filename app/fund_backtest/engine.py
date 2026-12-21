@@ -13,8 +13,8 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from app.fund_backtest.ledger import FundLedger
 from app.fund_backtest.models import (
-    FundBacktestError, FundRuleError, FundRuleSpec, OrderRequest, PendingOrder,
-    TradeConfirmation,
+    DividendEvent, DividendRecord, FundBacktestError, FundRuleError, FundRuleSpec,
+    OrderRequest, PendingOrder, TradeConfirmation,
 )
 
 
@@ -87,6 +87,7 @@ class FundBacktestConfig:
     end_date: str
     initial_cash: float
     allow_end_pending: bool = True
+    dividend_mode: str = "cash"
 
     def __post_init__(self) -> None:
         start = _parse_day(self.start_date, "start_date")
@@ -97,6 +98,9 @@ class FundBacktestConfig:
             raise FundRuleError(f"initial_cash 必须为正: {self.initial_cash!r}")
         if not isinstance(self.allow_end_pending, bool):
             raise FundRuleError(f"allow_end_pending 必须是 bool: {self.allow_end_pending!r}")
+        if self.dividend_mode not in ("cash", "reinvest"):
+            raise FundRuleError(
+                f"dividend_mode 仅支持 cash/reinvest: {self.dividend_mode!r}")
 
 
 @dataclass(frozen=True)
@@ -125,6 +129,8 @@ class FundBacktestResult:
     final_equity: float = 0.0
     total_return: float = 0.0
     nav_source_note: str = ""
+    dividend_receipts: tuple[DividendRecord, ...] = ()
+    total_dividend_income: float = 0.0
 
 
 def build_lump_sum_order(fund_code: str, trade_date: str, amount: float,
@@ -186,7 +192,8 @@ class FundBacktestEngine:
                  rules: Mapping[str, FundRuleSpec],
                  trading_days: Sequence[str],
                  nav_by_date: Mapping[str, Mapping[str, float]],
-                 *, nav_source_note: str = "") -> None:
+                 *, nav_source_note: str = "",
+                 dividends: Iterable[DividendEvent] | None = None) -> None:
         if not isinstance(config, FundBacktestConfig):
             raise FundRuleError(f"config 必须是 FundBacktestConfig: {config!r}")
         self.config = config
@@ -213,6 +220,12 @@ class FundBacktestEngine:
                 cleaned[iso] = _validate_nav_value(code, iso, value)
             self.nav_by_date[code] = cleaned
         self.nav_source_note = nav_source_note
+        self._dividends_by_day: dict[str, list[DividendEvent]] = {}
+        for event in sorted(dividends or (), key=lambda e: (
+                e.ex_date, e.fund_code, float(e.cash_per_share))):
+            if not isinstance(event, DividendEvent):
+                raise FundRuleError(f"dividends 必须是 DividendEvent: {event!r}")
+            self._dividends_by_day.setdefault(event.ex_date, []).append(event)
 
     def _require_nav(self, fund_code: str, day: str) -> float:
         per = self.nav_by_date.get(fund_code)
@@ -263,6 +276,14 @@ class FundBacktestEngine:
                     ledger.confirm_purchase(pending.order_id, nav_t, rule)
                 else:
                     ledger.confirm_redeem(pending.order_id, nav_t, rule)
+            # c2) 当日分红：确认之后、当日新单之前（资格含当日确认批次）
+            for event in self._dividends_by_day.get(day, []):
+                nav_ex = None
+                if self.config.dividend_mode == "reinvest" \
+                        and event.reinvest_nav is None:
+                    nav_ex = self._require_nav(event.fund_code, day)
+                ledger.apply_dividend(event, mode=self.config.dividend_mode,
+                                      nav_on_ex_date=nav_ex)
             # d) 当日新订单（输入顺序）
             for order in by_trade_day.get(day, []):
                 rule = self.rules.get(order.fund_code)
@@ -336,4 +357,7 @@ class FundBacktestEngine:
             total_fees_paid=ledger.total_fees_paid,
             final_equity=final_equity,
             total_return=final_equity / float(self.config.initial_cash) - 1.0,
-            nav_source_note=self.nav_source_note)
+            nav_source_note=self.nav_source_note,
+            dividend_receipts=tuple(ledger.dividend_receipts),
+            total_dividend_income=(ledger.dividend_cash_total
+                                   + ledger.dividend_reinvest_total))

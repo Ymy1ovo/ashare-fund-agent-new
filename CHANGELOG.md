@@ -19248,3 +19248,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 顺手项：`phase3B10_4` 报告占位符替换为真实完整结果（已核验落盘）。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
 - 交付：`reports/phase3B11_fund_backtest_dashboard.md`、`reports/evidence/phase3B11/`。
+
+## 2026-12-21 — 阶段3B-12 场外基金回测分红处理（现金分红/红利再投）+ 两处顺手小修复
+
+**最小增量扩展 fund_backtest 五模块与页面两处；分红守恒纳入对账（equity=initial+realized+unrealized+dividend_income−fees）；缺再投净值/坏分红值/重复派息一律 fail-closed。**
+
+- 模型：DividendEvent（cash_per_share/reinvest_nav 有限正数校验）与 DividendRecord 回执（DividendEventReceipt 别名）。账本 apply_dividend：资格=确认日<=除息日且剩余>0 批次（在途不享）；现金即时入可用现金、再投按 reinvest_nav 优先/除息净值回退免费折算生成新批次；重复事件键拒绝；再投首轮漏计守恒项被引擎测试捕获并修正。
+- 引擎：Config.dividend_mode（默认 cash 兼容）、dividends 分桶于确认后/新单前处理、Result 新增 dividend_receipts/total_dividend_income。适配器 load_fund_dividends 只读加载（坏值抛错、无记录 []），run_fund_backtest_from_db 自动加载（无分红表按无分红兼容）。指标新增三项分红收入与计数并校验总额一致。
+- 页面：FundBacktestConfig 构造入 try/except；新增分红方式单选；指标区与确认流展示分红。
+- 新增 `tests/test_3b12_fund_dividends.py` 10项：现金资格/在途不享/守恒/重复拒绝、再投优先净值与回退及新批次 FIFO 天数、缺净值/非正/NaN/Inf/重复/非法mode fail-closed、引擎现金vs再投手算差异、只读加载与坏值、无分红兼容、页面构造 AST 入try。RED 为 load_fund_dividends 不存在；GREEN 六文件合计 `77 passed`；相关回归 `274 passed`；完整 pytest 无 `-k`/`--deselect` **`4982 passed, 1 warning in 1499.87s (0:24:59)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 顺手项：`phase3B11` 报告第28行占位符替换为真实完整结果（已核验差异落盘）。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B12_fund_dividends.md`、`reports/evidence/phase3B12/`。

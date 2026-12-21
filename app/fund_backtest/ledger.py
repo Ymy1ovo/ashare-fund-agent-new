@@ -15,7 +15,8 @@ from typing import Any
 
 from app.fund_backtest.fees import calc_holding_days, resolve_purchase_fee, resolve_redeem_fee
 from app.fund_backtest.models import (
-    FeeBreakdown, FundBacktestError, FundRuleError, FundRuleSpec,
+    DividendEvent, DividendRecord, FeeBreakdown, FundBacktestError, FundRuleError,
+    FundRuleSpec,
     InsufficientBalanceError, InsufficientSharesError, OrderRequest,
     PendingOrder, ShareLot, TradeConfirmation,
 )
@@ -53,6 +54,10 @@ class FundLedger:
         self.confirmations: list[TradeConfirmation] = []
         self._lot_net_cost: dict[str, float] = {}
         self._lot_consumed: dict[str, float] = {}
+        self.dividend_cash_total = 0.0
+        self.dividend_reinvest_total = 0.0
+        self.dividend_receipts: list[DividendRecord] = []
+        self._dividend_keys: set[tuple[str, str, float]] = set()
 
     # ---------- helpers ----------
     def _sorted_lots(self) -> list[ShareLot]:
@@ -278,6 +283,68 @@ class FundLedger:
         del self.pending_orders[order_id]
         return amount
 
+    # ---------- dividends ----------
+    def apply_dividend(self, event: DividendEvent, *, mode: str = "cash",
+                       nav_on_ex_date: float | None = None) -> DividendRecord:
+        """应用一笔分红：现金入可用现金，或红利再投生成新份额批次。
+
+        资格份额 = 确认日 <= 除息日且剩余份额 > 0 的批次之和（在途未确认不享）。
+        现金口径：available_cash += gross 并累计 dividend_cash_total（即时到账，
+        无应收科目）。红利再投免申购费生成新批次（等额成本进入持仓成本，
+        市值增加 gross），两种方式的分红金额均计入守恒式 dividend_income 项。
+        """
+        if not isinstance(event, DividendEvent):
+            raise FundRuleError(f"event 必须是 DividendEvent: {event!r}")
+        if mode not in ("cash", "reinvest"):
+            raise FundRuleError(f"dividend mode 仅支持 cash/reinvest: {mode!r}")
+        key = (event.fund_code, event.ex_date, float(event.cash_per_share))
+        if key in self._dividend_keys:
+            raise FundBacktestError(f"分红事件重复应用，已拒绝: {key}")
+        nav_used: float | None = None
+        if mode == "reinvest":
+            nav_used = event.reinvest_nav if event.reinvest_nav is not None \
+                else nav_on_ex_date
+            if nav_used is None or not _is_number(nav_used) or float(nav_used) <= 0:
+                raise FundRuleError(
+                    "红利再投缺少合法净值（reinvest_nav 与除息日净值均不可用），"
+                    "fail-closed")
+            nav_used = float(nav_used)
+        eligible = sum(
+            lot.remaining_shares for lot in self.lots
+            if lot.fund_code == event.fund_code
+            and lot.confirm_date <= event.ex_date
+            and lot.remaining_shares > 0)
+        gross = eligible * float(event.cash_per_share)
+        event_id = f"{event.fund_code}|{event.ex_date}|{float(event.cash_per_share):.10g}"
+        new_shares = 0.0
+        lot_id: str | None = None
+        if mode == "cash":
+            if gross > 0:
+                self.available_cash += gross
+                self.dividend_cash_total += gross
+        else:
+            if gross > 0:
+                new_shares = gross / nav_used  # type: ignore[operator]
+                lot_id = f"div:{event_id}"
+                lot = ShareLot(
+                    lot_id=lot_id, fund_code=event.fund_code,
+                    trade_date=event.ex_date, confirm_date=event.ex_date,
+                    initial_shares=new_shares, remaining_shares=new_shares,
+                    confirm_nav=nav_used, cost_cash=gross)  # type: ignore[arg-type]
+                self.lots.append(lot)
+                self.lots = self._sorted_lots()
+                self._lot_net_cost[lot_id] = gross
+                self._lot_consumed.setdefault(lot_id, 0.0)
+                self.dividend_reinvest_total += gross
+        receipt = DividendRecord(
+            event_id=event_id, fund_code=event.fund_code, ex_date=event.ex_date,
+            pay_date=event.pay_date, mode=mode, eligible_shares=eligible,
+            cash_per_share=float(event.cash_per_share), gross_cash=gross,
+            reinvest_nav=nav_used, new_shares=new_shares, lot_id=lot_id)
+        self._dividend_keys.add(key)
+        self.dividend_receipts.append(receipt)
+        return receipt
+
     # ---------- valuation / reconcile ----------
     def holdings_market_value(self, nav_by_fund: dict[str, float]) -> float:
         total = 0.0
@@ -306,6 +373,8 @@ class FundLedger:
             errors.append(f"pending_purchase_cash 为负: {self.pending_purchase_cash}")
         if self.pending_redeem_cash < -1e-9:
             errors.append(f"pending_redeem_cash 为负: {self.pending_redeem_cash}")
+        if self.dividend_cash_total < -1e-9 or self.dividend_reinvest_total < -1e-9:
+            errors.append("分红累计金额出现负数（账本损坏）")
         reserved = self._reserved_by_lot()
         for lot in self.lots:
             if lot.remaining_shares < -1e-9:
@@ -340,7 +409,10 @@ class FundLedger:
         holdings_cost_net = sum(self._lot_net_cost.values())
         if equity is not None:
             unrealized = holdings_mv - holdings_cost_net
+            # 现金分红经可用现金、再投经新增份额市值进入权益，两者均计入分红收入项；
+            # 再投批次等额成本使 unrealized 在除息日不变，收入项如实增加 gross。
             expected = (self.initial_cash + self.realized_pnl + unrealized
+                        + self.dividend_cash_total + self.dividend_reinvest_total
                         - self.total_fees_paid)
             if abs(equity - expected) > 1e-6:
                 errors.append(
@@ -360,4 +432,8 @@ class FundLedger:
             "pending_redeem_cash": self.pending_redeem_cash,
             "holdings_market_value": holdings_mv,
             "holdings_cost_net": holdings_cost_net,
+            "dividend_cash_total": self.dividend_cash_total,
+            "dividend_reinvest_total": self.dividend_reinvest_total,
+            "dividend_income": (self.dividend_cash_total
+                                + self.dividend_reinvest_total),
         }

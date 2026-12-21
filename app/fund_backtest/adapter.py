@@ -19,7 +19,9 @@ from app.fund_backtest.engine import (
     FundBacktestConfig, FundBacktestEngine, FundBacktestResult, nav_records_to_map,
 )
 from app.fund_backtest.metrics import FundPerformanceSummary, summarize_fund_backtest
-from app.fund_backtest.models import FeeTier, FundRuleError, FundRuleSpec, OrderRequest
+from app.fund_backtest.models import (
+    DividendEvent, FeeTier, FundRuleError, FundRuleSpec, OrderRequest,
+)
 from dataclasses import replace as _dc_replace
 
 
@@ -189,6 +191,36 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
         min_purchase_amount=min_purchase)
 
 
+def load_fund_dividends(db_path, fund_code, start_date, end_date) -> list[DividendEvent]:
+    """只读加载区间分红事件（按 ex_date）；坏值经 DividendEvent 校验 fail-closed。"""
+    start = _parse_day(start_date, "start_date")
+    end = _parse_day(end_date, "end_date")
+    if start > end:
+        raise FundRuleError(f"start_date 不能晚于 end_date: {start} > {end}")
+    conn = _ro_connect(db_path)
+    try:
+        share_id, _min = _resolve_share_class(conn, fund_code)
+        rows = _query(
+            conn,
+            "SELECT record_date, ex_date, pay_date, cash_per_share, "
+            "reinvest_nav, source FROM fund_dividends "
+            "WHERE share_class_id=? AND ex_date>=? AND ex_date<=? "
+            "ORDER BY ex_date",
+            (share_id, start, end), what=f"{fund_code} 分红查询")
+    finally:
+        conn.close()
+    events: list[DividendEvent] = []
+    for row in rows:
+        events.append(DividendEvent(
+            fund_code=fund_code, ex_date=str(row["ex_date"]),
+            cash_per_share=row["cash_per_share"],
+            record_date=str(row["record_date"]) if row["record_date"] else None,
+            pay_date=str(row["pay_date"]) if row["pay_date"] else None,
+            reinvest_nav=row["reinvest_nav"],
+            source=str(row["source"] or "")))
+    return events
+
+
 def list_funds_for_backtest(db_path) -> list[dict[str, Any]]:
     """只读列出可回测份额基金（有净值记录者）的元数据与费率完整性标记。"""
     conn = _ro_connect(db_path)
@@ -268,7 +300,15 @@ def run_fund_backtest_from_db(db_path, config: FundBacktestConfig, fund_code: st
                   else orders_builder(trading_days))
     else:
         orders = list(orders_builder or [])
-    engine = FundBacktestEngine(config, {fund_code: rule}, trading_days, nav_map)
+    try:
+        dividends = load_fund_dividends(db_path, fund_code,
+                                        config.start_date, config.end_date)
+    except FundRuleError as exc:
+        if "no such table" not in str(exc):
+            raise
+        dividends = []  # 旧库无分红表时按无分红处理（兼容），坏数据本身仍 fail-closed
+    engine = FundBacktestEngine(config, {fund_code: rule}, trading_days, nav_map,
+                                dividends=dividends)
     result = engine.run(orders)
     summary = summarize_fund_backtest(result)
     return result, summary

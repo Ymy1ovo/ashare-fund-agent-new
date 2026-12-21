@@ -39,6 +39,10 @@ class FundPerformanceSummary:
     rejected_count: int
     pending_at_end_count: int
     all_reconcile_ok: bool
+    dividend_cash_income: float = 0.0
+    dividend_reinvest_income: float = 0.0
+    total_dividend_income: float = 0.0
+    dividend_count: int = 0
     research_only: bool = True
     is_formal_advice: bool = False
     note: str = "MVP研究沙盒汇总，不构成投资建议"
@@ -143,6 +147,25 @@ def summarize_fund_backtest(result: FundBacktestResult, *,
     end_date = curve[-1].trade_date
     calendar_days = (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days
     total_return = final_equity / initial - 1.0
+    div_cash = 0.0
+    div_reinvest = 0.0
+    div_receipts = tuple(getattr(result, "dividend_receipts", ()) or ())
+    for receipt in div_receipts:
+        gross = float(receipt.gross_cash)
+        if not math.isfinite(gross) or gross < 0:
+            raise FundBacktestError(f"分红回执金额非法: {receipt.event_id} {gross!r}")
+        if receipt.mode == "cash":
+            div_cash += gross
+        elif receipt.mode == "reinvest":
+            div_reinvest += gross
+        else:
+            raise FundBacktestError(f"未知分红回执方式: {receipt.mode!r}")
+    div_total = div_cash + div_reinvest
+    if abs(div_total - float(getattr(result, "total_dividend_income", 0.0))) > 1e-6:
+        raise FundBacktestError(
+            f"分红汇总不一致: receipts={div_total:.6f} vs "
+            f"total_dividend_income={getattr(result, 'total_dividend_income', 0.0)}"
+            "（fail-closed）")
     annualized_return: float | None = None
     if len(curve) >= 2 and calendar_days >= 1 and final_equity > 0:
         annualized_return = (final_equity / initial) ** (365.0 / calendar_days) - 1.0
@@ -180,6 +203,10 @@ def summarize_fund_backtest(result: FundBacktestResult, *,
         rejected_count=len(result.rejected_orders or ()),
         pending_at_end_count=len(result.pending_orders_at_end or ()),
         all_reconcile_ok=True,
+        dividend_cash_income=div_cash,
+        dividend_reinvest_income=div_reinvest,
+        total_dividend_income=div_total,
+        dividend_count=len(div_receipts),
         research_only=True,
         is_formal_advice=False,
     )

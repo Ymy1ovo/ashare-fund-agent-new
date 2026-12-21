@@ -265,3 +265,53 @@ class TradeConfirmation:
     shares: float
     cash_delta: float
     lot_consumptions: tuple[dict[str, Any], ...] = ()
+
+
+@dataclass(frozen=True)
+class DividendEvent:
+    """分红事件（除息日分红）。cash_per_share 必须为有限正数。"""
+
+    fund_code: str
+    ex_date: str
+    cash_per_share: float
+    record_date: str | None = None
+    pay_date: str | None = None
+    reinvest_nav: float | None = None
+    source: str = ""
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.fund_code, str) or not self.fund_code.strip():
+            raise FundRuleError(f"fund_code 必须是非空字符串: {self.fund_code!r}")
+        _parse_date(self.ex_date, "ex_date")
+        if self.record_date is not None:
+            _parse_date(self.record_date, "record_date")
+        if self.pay_date is not None:
+            _parse_date(self.pay_date, "pay_date")
+        if not _is_number(self.cash_per_share) or float(self.cash_per_share) <= 0:
+            raise FundRuleError(
+                f"cash_per_share 必须为有限正数: {self.cash_per_share!r}")
+        if self.reinvest_nav is not None and (
+                not _is_number(self.reinvest_nav) or float(self.reinvest_nav) <= 0):
+            raise FundRuleError(
+                f"reinvest_nav 必须为有限正数或 None: {self.reinvest_nav!r}")
+
+
+@dataclass(frozen=True)
+class DividendRecord:
+    """分红结算回执。"""
+
+    event_id: str
+    fund_code: str
+    ex_date: str
+    pay_date: str | None
+    mode: str  # cash | reinvest
+    eligible_shares: float
+    cash_per_share: float
+    gross_cash: float
+    reinvest_nav: float | None
+    new_shares: float
+    lot_id: str | None
+
+
+# 账本方法约定的返回别名（与 DividendRecord 同一类型）。
+DividendEventReceipt = DividendRecord

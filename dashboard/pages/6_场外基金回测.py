@@ -134,6 +134,7 @@ def main() -> None:
         initial_cash = st.number_input("初始资金（元）", min_value=0.0, value=10000.0,
                                        step=1000.0, key="fb_initial")
         mode_label = st.radio("投资模式", ["单笔申购", "定投"], key="fb_mode")
+        div_label = st.radio("分红方式", ["现金分红", "红利再投"], key="fb_div_mode")
         lump_amount = st.number_input("单笔申购金额（元）", min_value=0.0, value=10000.0,
                                       step=1000.0, key="fb_lump")
         dca_amount = st.number_input("每期定投金额（元）", min_value=0.0, value=2000.0,
@@ -201,9 +202,6 @@ def main() -> None:
         manual_rule = (m_purchase, (m_r_short, m_r_mid, m_r_long), bool(manual_ok))
         overrides = manual_rule  # 占位，运行时组装为 FundRuleSpec
     if st.button("运行回测", key="fb_run"):
-        cfg = FundBacktestConfig(
-            start_date=start_day.isoformat(), end_date=end_day.isoformat(),
-            initial_cash=float(initial_cash), allow_end_pending=True)
         freq_map = {"每隔 N 个交易日": "every_n_days",
                     "每月首个交易日": "monthly_first",
                     "每周首个交易日": "weekly_first"}
@@ -217,6 +215,10 @@ def main() -> None:
             return [build_lump_sum_order(code, first_day, float(lump_amount))]
 
         try:
+            cfg = FundBacktestConfig(
+                start_date=start_day.isoformat(), end_date=end_day.isoformat(),
+                initial_cash=float(initial_cash), allow_end_pending=True,
+                dividend_mode="reinvest" if div_label == "红利再投" else "cash")
             if isinstance(overrides, tuple):
                 rule_overrides: Any = build_manual_rule(
                     code, purchase_rate=float(overrides[0]),
@@ -247,6 +249,10 @@ def main() -> None:
                   f"{summary.total_fees_paid:.2f}（{summary.purchase_fees_paid:.2f}/{summary.redeem_fees_paid:.2f}）")
         m7.metric("费用拖累率", pct_text(summary.fee_drag_ratio))
         m8.metric("对账状态", "通过" if summary.all_reconcile_ok else "未通过")
+        st.metric("累计分红收入（现金/再投）",
+                  f"{summary.total_dividend_income:.2f}"
+                  f"（{summary.dividend_cash_income:.2f}/"
+                  f"{summary.dividend_reinvest_income:.2f}）")
         curve_df = pd.DataFrame([{
             "日期": p.trade_date,
             "总权益": p.total_equity,
@@ -267,6 +273,15 @@ def main() -> None:
                     str(item.get("holding_days")) for item in c.lot_consumptions),
             } for c in result.confirmations]
             st.dataframe(pd.DataFrame(conf_rows), use_container_width=True)
+            if result.dividend_receipts:
+                st.write("分红流水")
+                div_rows = [{
+                    "事件": r.event_id, "除息日": r.ex_date, "派息日": r.pay_date,
+                    "方式": r.mode, "资格份额": r.eligible_shares,
+                    "每份分红": r.cash_per_share, "分红金额": r.gross_cash,
+                    "再投净值": r.reinvest_nav, "新增份额": r.new_shares,
+                } for r in result.dividend_receipts]
+                st.dataframe(pd.DataFrame(div_rows), use_container_width=True)
         with tab_rej:
             st.dataframe(pd.DataFrame(list(result.rejected_orders)),
                          use_container_width=True)
