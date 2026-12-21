@@ -305,7 +305,7 @@ def test_no_formal_module_touched():
     if pkg.is_dir():
         # 3B-10.1 已授权独立 MVP 核心包：仅模型/费率/账本，无引擎/执行/数据层。
         names = {p.name for p in pkg.iterdir() if p.is_file()}
-        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py", "engine.py", "metrics.py"}, names
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py", "engine.py", "metrics.py", "adapter.py"}, names
 
 
 def test_3b3_was_design_only():

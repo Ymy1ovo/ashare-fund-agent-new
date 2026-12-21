@@ -38,7 +38,7 @@
 | 指标专项 RED | `app.fund_backtest.metrics` 不存在（collection error，exit 2） | `red_new_tests.log` |
 | 专项 GREEN（核心+引擎+指标+守卫） | **54 passed in 18.83s** | `green_new_tests.log` |
 | 相关回归（基金研究/评分/组合/回测引擎/涨跌幅/门禁/账本等） | **225 passed, 1 warning in 47.90s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4955 passed, 1 warning in 1705.50s (0:28:25)** | `full_pytest.log` |
 
 ## 4. 安全与兼容证据
 

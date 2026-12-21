@@ -19225,3 +19225,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 顺手项：三处守卫白名单仅新增 `metrics.py`；`phase3B10_2` 报告占位符替换为真实完整结果。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
 - 交付：`reports/phase3B10_3_fund_backtest_metrics.md`、`reports/evidence/phase3B10_3/`。
+
+## 2026-12-21 — 阶段3B-10.4 场外基金回测只读数据适配器（连接 app/fund 数据层 → app/fund_backtest）
+
+**只新增 `app/fund_backtest/adapter.py`（+导出），严格只读（SQLite URI mode=ro）；按真实 schema（fund_master/fund_share_classes/fund_nav_daily/fund_fee_rules，赎回类型 redemption）加载；不写正式库、不改既有逻辑。**
+
+- `load_fund_nav_map`：份额代码解析（精确优先、回退主份额），区间净值经 NavRecord+nav_records_to_map 严格校验（异常状态/NULL/Inf/非正 fail-closed），交易日为区间实际有效净值日并集（缺失不填造）。
+- `load_fund_fee_tiers`：purchase/redemption 档位经 FeeTier.from_fee_rule_record 适配并还原 holding_days_max_inclusive；无记录返回空元组不填默认费率。`build_rule_from_db`：require_fee_tiers 时任一侧为空抛 FundRuleError；最低申购额优先取份额表 min_purchase。
+- `run_fund_backtest_from_db`：一步串联加载→规则→订单（列表或按签名 callable）→引擎→summarize，作为下一阶段页面唯一调用入口。
+- 新增 `tests/test_3b10_4_fund_backtest_adapter.py` 13项（tmp_path 真实 schema）：只读连接写操作被拒且文件哈希不变、净值区间过滤/升序去重/坏值 fail-closed、未知基金/缺表抛错、缺费率 require 语义、多档解析、端到端 DCA 对账与费用守恒与研究标记。RED 为适配器模块不存在；GREEN 核心+引擎+指标+适配器+守卫合计 `67 passed`；相关回归 `247 passed`；完整 pytest 无 `-k`/`--deselect` **`4968 passed, 1 warning in 1727.26s (0:28:47)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 顺手项：三处守卫白名单仅新增 `adapter.py`；`phase3B10_3` 报告占位符替换为真实完整结果。注：任务书基线与仓库实际 HEAD（3B-10.3）不一致，以仓库 HEAD 为准并已在报告说明。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B10_4_fund_backtest_adapter.md`、`reports/evidence/phase3B10_4/`。
