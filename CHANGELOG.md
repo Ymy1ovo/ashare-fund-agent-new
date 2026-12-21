@@ -19203,3 +19203,15 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b10_1_fund_backtest_core.py` 19项：外扣含1折/内扣精确值、赎回<7天1.5%/7~29天0.5%/>=30天0%边界且不受折扣影响、缺失/重叠/未匹配/非正/非法mode fail-closed、FIFO跨批次拆算不同持有天数费率、T日净值语义、生命周期与防重复/防超额、适配器、守恒对账。RED 为模块不存在；GREEN `19 passed in 18.43s`；相关回归 `157 passed`；完整 pytest 无 `-k`/`--deselect` **`4924 passed, 1 warning in 1427.07s (0:23:47)`**，0 failed、0 skipped、0 deselected，exit 0。首轮完整测试 4 项历史守卫测试按旧口径拒绝 `*fund*backtest*` 路径，已按授权边界收窄（正式引擎禁区不变、仅豁免核心包并限制文件集合），修正后全绿。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
 - 交付：`reports/phase3B10_1_fund_backtest_core.md`、`reports/evidence/phase3B10_1/`。
+
+## 2026-12-21 — 阶段3B-10.2 独立场外基金回测引擎（MVP 第2步）：日净值驱动、定投/申赎调度与逐日对账
+
+**只扩展 `app/fund_backtest/engine.py`（+导出），不改 ETF 回测/基金既有逻辑、不写正式库；缺净值/NaN/Inf/非正/非法日期一律 fail-closed，禁止前值填充。**
+
+- 引擎：`FundBacktestConfig/DailyEquityPoint/FundBacktestResult` 与 `FundBacktestEngine.run()`；每日严格顺序为净值校验→到期赎回结算→在途确认（用申请日T净值，未知价）→当日新单（确认/到账日按完整交易日历偏移，超出日历显式 rejected）→日终对账（失败抛 FundBacktestError）。余额/份额/最小额不足与非交易日/区间外订单结构化记入 rejected_orders；期末在途按 `allow_end_pending` 保留估值对账或显式报错。
+- 调度：`build_lump_sum_order` 与 `build_dca_orders`（every_n_days/monthly_first/weekly_first，纯函数只生成订单，仍由引擎统一校验）。
+- 适配器：`nav_records_to_map` 只接受 (fund_code, NavRecord) 且 nav_status=normal、unit_nav 有限正数，重复/异常直接抛 FundRuleError。
+- 新增 `tests/test_3b10_2_fund_backtest_engine.py` 22项：T日净值确认（2.0而非次日9.0）、T+1确认/T+3到账生命周期与到账前不可用/当日先结算后可用、DCA每5日与余额不足被拒、月首/周首调度、FIFO跨批次费率、缺失/NaN/Inf/非正净值与坏日历 fail-closed、手算终值误差<1e-6 且逐日 reconcile_ok、NavRecord 适配器、期末在途守恒与禁止在途、非交易日/超日历拒绝。RED 为引擎模块不存在；GREEN 核心+引擎+守卫合计 `45 passed in 22.82s`；相关回归 `188 passed`；完整 pytest 无 `-k`/`--deselect` **`4946 passed, 1 warning in 1493.75s (0:24:53)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 顺手项：三处守卫测试白名单仅新增 `engine.py`；`phase3B10_1` 报告第42行占位符替换为真实完整结果。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B10_2_fund_backtest_engine.md`、`reports/evidence/phase3B10_2/`。

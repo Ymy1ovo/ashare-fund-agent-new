@@ -39,7 +39,7 @@
 | 核心专项 RED | `app.fund_backtest` 不存在（collection error，exit 2） | `red_new_tests.log` |
 | 核心专项 GREEN | **19 passed in 18.43s** | `green_new_tests.log` |
 | 相关回归（基金研究/评分/组合/回测引擎/涨跌幅等） | **157 passed, 1 warning in 38.47s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4924 passed, 1 warning in 1427.07s (0:23:47)** | `full_pytest.log` |
 
 覆盖任务 8 类要求：外扣含1折/内扣精确值、赎回阶梯边界与折扣无关、缺失/重叠/未匹配/非正/非法 mode 全抛 FundRuleError、分两批 FIFO 跨批次拆算不同持有天数与费率、未知价 T 日净值语义、完整生命周期与防重复/防超额、FeeRuleRecord 适配器、reconcile 守恒。
 
