@@ -298,7 +298,14 @@ def test_no_formal_module_touched():
     for rel in ("app/backtest", "app/validation", "app/quant"):
         assert (ROOT / rel).is_dir(), rel
     for pat in ("*fund*engine*", "*fund*backtest*", "*fund*execution*"):
-        assert not list((ROOT / "app").rglob(pat)), pat
+        hits = [p for p in (ROOT / "app").rglob(pat)
+                if "fund_backtest" not in p.parts]
+        assert not hits, (pat, hits)
+    pkg = ROOT / "app" / "fund_backtest"
+    if pkg.is_dir():
+        # 3B-10.1 已授权独立 MVP 核心包：仅模型/费率/账本，无引擎/执行/数据层。
+        names = {p.name for p in pkg.iterdir() if p.is_file()}
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py"}, names
 
 
 def test_3b3_was_design_only():

@@ -473,8 +473,15 @@ def test_baseline_recorded(payload):
 
 # ================================================================ 边界
 def test_no_formal_engine_added():
+    """正式引擎/执行层禁区不变；3B-10.1 已授权的独立核心包仅含 models/fees/ledger。"""
     for pat in ("*fund*engine*", "*fund*backtest*", "*fund*execution*"):
-        assert not list((ROOT / "app").rglob(pat)), pat
+        hits = [p for p in (ROOT / "app").rglob(pat)
+                if "fund_backtest" not in p.parts]
+        assert not hits, (pat, hits)
+    pkg = ROOT / "app" / "fund_backtest"
+    if pkg.is_dir():
+        names = {p.name for p in pkg.iterdir() if p.is_file()}
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py"}, names
 
 
 def test_migration_still_ten_tables():

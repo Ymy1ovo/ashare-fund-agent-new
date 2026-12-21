@@ -19192,3 +19192,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 文档：`reports/phase3B9_26_etf_price_limit_rules.md` 第82行占位符替换为 `4904 passed, 1 warning in 1458.72s (0:24:18)`。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
 - 交付：`reports/phase3B9_26_1_override_fix.md`、`reports/evidence/phase3B9_26_1/`。
+
+## 2026-12-21 — 阶段3B-10.1 独立场外基金回测模块（MVP 第1步）：核心模型、费率阶梯与 FIFO 份额账本
+
+**新建独立包 `app/fund_backtest/`（研究沙盒），不改 ETF 回测与基金既有逻辑、不写正式库；未知费率/规则一律 fail-closed 抛 FundRuleError，不填默认费率。**
+
+- `models.py`：异常体系（FundBacktestError/FundRuleError/InsufficientBalanceError/InsufficientSharesError）；`FeeTier`（rate∈[0,0.10]、金额下限含/上限不含、天数上限 inclusivity 明确、`from_fee_rule_record` 适配器 rate 缺失抛错）；`FundRuleSpec`（确认/到账天数、outer/inner、折扣(0,1]、最小额、tier_order 唯一性校验）；`ShareLot/OrderRequest/PendingOrder/FeeBreakdown/TradeConfirmation`。
+- `fees.py`：申购外扣 `net=gross/(1+eff)` 与内扣 `fee=gross*eff`（eff=rate×discount），赎回按持有天数唯一档位且不乘 purchase_discount；空表/无匹配/重叠/非正输入全部抛 FundRuleError；`calc_holding_days` 自然日差、倒序拒绝。
+- `ledger.py`：`FundLedger` 实现 submit→confirm（T日未知价）→redeem 预占→FIFO 确认→settle 全生命周期，防重复确认/结算/超额；`total_equity` 含在途与预占份额市值；`reconcile` 校验现金/在途非负、批次剩余+消耗守恒与 `equity=initial+realized+unrealized−fees`（已实现为毛口径、赎回费经 total_fees 单独扣除，容差 1e-6）。
+- 新增 `tests/test_3b10_1_fund_backtest_core.py` 19项：外扣含1折/内扣精确值、赎回<7天1.5%/7~29天0.5%/>=30天0%边界且不受折扣影响、缺失/重叠/未匹配/非正/非法mode fail-closed、FIFO跨批次拆算不同持有天数费率、T日净值语义、生命周期与防重复/防超额、适配器、守恒对账。RED 为模块不存在；GREEN `19 passed in 18.43s`；相关回归 `157 passed`；完整 pytest 无 `-k`/`--deselect` **`4924 passed, 1 warning in 1427.07s (0:23:47)`**，0 failed、0 skipped、0 deselected，exit 0。首轮完整测试 4 项历史守卫测试按旧口径拒绝 `*fund*backtest*` 路径，已按授权边界收窄（正式引擎禁区不变、仅豁免核心包并限制文件集合），修正后全绿。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B10_1_fund_backtest_core.md`、`reports/evidence/phase3B10_1/`。

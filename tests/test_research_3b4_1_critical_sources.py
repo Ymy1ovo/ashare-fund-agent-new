@@ -339,9 +339,15 @@ def test_alipay_source_marked_not_suitable(payload):
 
 # ================================================================ 边界
 def test_no_formal_data_layer_touched():
-    """本阶段不得新增场外基金回测引擎/执行层。"""
+    """不得新增场外基金正式回测/执行层（3B-10.1 已授权独立 MVP 核心包除外）。"""
     for pat in ("*fund*engine*", "*fund*backtest*", "*fund*execution*"):
-        assert not list((ROOT / "app").rglob(pat)), pat
+        hits = [p for p in (ROOT / "app").rglob(pat)
+                if "fund_backtest" not in p.parts]
+        assert not hits, (pat, hits)
+    pkg = ROOT / "app" / "fund_backtest"
+    if pkg.is_dir():
+        names = {p.name for p in pkg.iterdir() if p.is_file()}
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py"}, names
 
 
 def test_migration_file_unchanged():
@@ -640,9 +646,15 @@ def test_411_baseline_recorded(p411):
 
 
 def test_411_no_formal_layer_touched():
-    """本阶段不得新增场外基金回测引擎。"""
+    """不得新增场外基金正式回测引擎（3B-10.1 已授权独立 MVP 核心包除外）。"""
     for pat in ("*fund*engine*", "*fund*backtest*", "*fund*execution*"):
-        assert not list((ROOT / "app").rglob(pat)), pat
+        hits = [p for p in (ROOT / "app").rglob(pat)
+                if "fund_backtest" not in p.parts]
+        assert not hits, (pat, hits)
+    pkg = ROOT / "app" / "fund_backtest"
+    if pkg.is_dir():
+        names = {p.name for p in pkg.iterdir() if p.is_file()}
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py"}, names
 
 
 def test_411_migration_still_ten_tables():

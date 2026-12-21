@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+__________ ERROR collecting tests/test_3b10_1_fund_backtest_core.py ___________
+ImportError while importing test module 'D:\ymy\jj-agent\tests\test_3b10_1_fund_backtest_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+D:\software\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_3b10_1_fund_backtest_core.py:16: in <module>
+    from app.fund_backtest import (  # noqa: E402
+E   ModuleNotFoundError: No module named 'app.fund_backtest'
+=========================== short test summary info ===========================
+ERROR tests/test_3b10_1_fund_backtest_core.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.23s
