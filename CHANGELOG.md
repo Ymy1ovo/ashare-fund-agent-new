@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-21 — 阶段 3B-13 场外基金筛选、详情与多基金对比工作台
+
+- 新增 `app/fund_research_workbench/`（只读数据层 + 服务层）与 `dashboard/pages/7_基金筛选与对比.py`；所有页面与汇总显式携带 `research_only=True / is_formal_advice=False`，三项门禁保持关闭。
+- 复用 3B-9.18 既有筛选/评分与同类比较边界：只过滤、不排序、不排名；货币基金独立口径；跨 peer_key、缺口、端点未命中、货币混比等 fail-closed 阻断。
+- 新增 `tests/test_3b13_fund_screening_compare.py`：专项 `10 passed in 29.04s`；相关回归 `50 passed in 20.91s`；完整 pytest `4992 passed, 1 warning in 2077.88s (0:34:37)`，0 failed、0 skipped、exit 0。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 张表）；前瞻 registry/62 归档与三门禁不变。
+- 顺手修复 `reports/phase3B12_fund_dividends.md` 第 37 行原占位符为真实完整结果 `4982 passed, 1 warning in 1499.87s (0:24:59)`；写入 `.agents/agents/reviewer.md`。
+- 阶段报告：`reports/phase3B13_fund_screening_compare.md`；证据：`reports/evidence/phase3B13/`。
+
 ## 2026-12-09 — 阶段3B-7.0.4.2 验收材料最终校正
 
 **只改验收材料。不改 `app/`、不改 `tests/`、不重跑测试、不动数据库、不改原始日志。**

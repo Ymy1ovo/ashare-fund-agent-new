@@ -34,7 +34,7 @@
 | 分红专项 RED | `load_fund_dividends` 不存在（ImportError，exit 2） | `red_new_tests.log` |
 | 专项 GREEN（10.1~3B-12 共 6 文件） | **77 passed in 20.84s** | `green_new_tests.log` |
 | 相关回归（基金研究/评分/组合/回测引擎/集成/涨跌幅/门禁/账本等） | **274 passed, 1 warning in 68.39s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4982 passed, 1 warning in 1499.87s (0:24:59)** | `full_pytest.log` |
 
 覆盖：现金资格份额与在途不享、再投 reinvest_nav 优先与除息净值回退及新批次 FIFO 天数、缺净值/非正/NaN/Inf/重复/非法 mode 全 fail-closed、引擎同序列现金vs再投后续上涨手算差异、只读加载与坏值拒绝、页面构造 AST 入try 检查、10.1~10.4 兼容回归全绿。
 
