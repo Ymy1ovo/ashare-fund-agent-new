@@ -275,7 +275,9 @@ def backtest_manifest(db_path=None, *, successes: dict[str, str] | None = None) 
             else:
                 _params_proof = "invalid"
                 for _r in _snap_reasons:
-                    if "hash mismatch" in _r:
+                    if "hash missing" in _r:
+                        missing.append("strategy_params_hash_missing")
+                    elif "hash mismatch" in _r:
                         missing.append("strategy_params_hash_mismatch")
                     elif "unsupported" in _r:
                         missing.append(

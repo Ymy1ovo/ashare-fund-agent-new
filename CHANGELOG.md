@@ -19161,3 +19161,13 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_25_strategy_parameter_fidelity.py` 10项：MA20/60 哈希不同、同参稳定、权重变/键序、成本变、落库 config/summary 一致且 API/manifest 可读、重放用原始 75/25 非默认、历史缺参拒绝且行逐字不变、篡改参数哈希拒绝、v999 schema（重算哈希后）仍拒绝、validation 网格 MA5/20/60 指纹互异。RED `9 failed, 1 passed`；GREEN `10 passed in 17.62s`；相关回归 `482 passed, 1 warning in 257.46s`（重放夹具补显式 weights 证明，断言未改）；完整 pytest 无 `-k`/`--deselect` **`4879 passed, 1 warning in 1891.12s (0:31:31)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
 - 交付：`reports/phase3B9_25_strategy_parameter_fidelity.md`、`reports/evidence/phase3B9_25/`。
+
+## 2026-12-18 — 阶段3B-9.25.1 策略参数快照缺失哈希时必须拒绝验证
+
+**只改统一校验函数与 manifest 原因分类：快照必须 schema 支持+proof proven+存储哈希存在且匹配才可信；缺失哈希与不匹配分别报告并 fail closed；不改哈希算法与已保存记录。**
+
+- `app/backtest/strategy_params.py::verify_strategy_snapshot`：删除 `if expected_hash:` 跳过比较的边界——`expected_hash` 为 None/空/空白/非字符串时报 `strategy params hash missing`，非空字符串但与重算值不一致时报 `strategy params hash mismatch`，两类互不冒充。
+- `app/replay/manifest.py`：新增 `hash missing` 分支记 `strategy_params_hash_missing`（不再标 snapshot_verified、不可忠实重放）；config 缺哈希时仍回退 summary 有效哈希（既有兜底不变）。Runner 既有前置预检直接消费同一校验，缺失哈希在登记 attempt 前拒绝且不新建记录。
+- 新增 `tests/test_3b9_25_1_strategy_hash_fail_closed.py` 10项：四种缺失形态单元拒绝且原因区分、正确哈希通过/错误哈希 mismatch、双处缺失 manifest 不验证、空/None 哈希 replay 前置拒绝且 attempt/回测计数不变、summary 兜底通过、原有效快照正常 manifest+重放。RED `7 failed, 3 passed`；GREEN 与原专项合计 `20 passed in 22.95s`；相关回归 `266 passed, 1 warning in 212.78s`；完整 pytest 无 `-k`/`--deselect` **`4889 passed, 1 warning in 1314.72s (0:21:54)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
+- 交付：`reports/phase3B9_25_1_strategy_hash_fail_closed.md`、`reports/evidence/phase3B9_25_1/`。

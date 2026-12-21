@@ -1,0 +1,134 @@
+FFFF.FFF..                                                               [100%]
+================================== FAILURES ===================================
+_____________ test_verify_rejects_missing_or_nonstring_hash[None] _____________
+
+bad_hash = None
+
+    @pytest.mark.parametrize("bad_hash", [None, "", "   ", 123])
+    def test_verify_rejects_missing_or_nonstring_hash(bad_hash):
+        snap = strategy_parameter_snapshot(MovingAverageTrendStrategy(ma_window=20))
+        ok, reasons = verify_strategy_snapshot(snap, bad_hash)
+>       assert ok is False
+E       assert True is False
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:57: AssertionError
+_______________ test_verify_rejects_missing_or_nonstring_hash[] _______________
+
+bad_hash = ''
+
+    @pytest.mark.parametrize("bad_hash", [None, "", "   ", 123])
+    def test_verify_rejects_missing_or_nonstring_hash(bad_hash):
+        snap = strategy_parameter_snapshot(MovingAverageTrendStrategy(ma_window=20))
+        ok, reasons = verify_strategy_snapshot(snap, bad_hash)
+>       assert ok is False
+E       assert True is False
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:57: AssertionError
+_____________ test_verify_rejects_missing_or_nonstring_hash[   ] ______________
+
+bad_hash = '   '
+
+    @pytest.mark.parametrize("bad_hash", [None, "", "   ", 123])
+    def test_verify_rejects_missing_or_nonstring_hash(bad_hash):
+        snap = strategy_parameter_snapshot(MovingAverageTrendStrategy(ma_window=20))
+        ok, reasons = verify_strategy_snapshot(snap, bad_hash)
+        assert ok is False
+>       assert any("hash missing" in r for r in reasons), reasons
+E       AssertionError: ['strategy params hash mismatch']
+E       assert False
+E        +  where False = any(<generator object test_verify_rejects_missing_or_nonstring_hash.<locals>.<genexpr> at 0x000001B5F740FE00>)
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:58: AssertionError
+_____________ test_verify_rejects_missing_or_nonstring_hash[123] ______________
+
+bad_hash = 123
+
+    @pytest.mark.parametrize("bad_hash", [None, "", "   ", 123])
+    def test_verify_rejects_missing_or_nonstring_hash(bad_hash):
+        snap = strategy_parameter_snapshot(MovingAverageTrendStrategy(ma_window=20))
+        ok, reasons = verify_strategy_snapshot(snap, bad_hash)
+        assert ok is False
+>       assert any("hash missing" in r for r in reasons), reasons
+E       AssertionError: ['strategy params hash mismatch']
+E       assert False
+E        +  where False = any(<generator object test_verify_rejects_missing_or_nonstring_hash.<locals>.<genexpr> at 0x000001B5F7C34040>)
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:58: AssertionError
+_____________ test_manifest_not_verified_when_both_hashes_missing _____________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-980/test_manifest_not_verified_whe0/test_market.db')
+
+    def test_manifest_not_verified_when_both_hashes_missing(temp_db):
+        result = _save_ma_run(temp_db)
+    
+        def mutate(cfg, summ):
+            cfg.pop("strategy_params_hash", None)
+            summ.pop("strategy_params_hash", None)
+    
+        _tamper_snapshot(temp_db, result.run_id, mutate)
+        from app.replay.manifest import backtest_manifest
+        item = next(i for i in backtest_manifest(db_path=temp_db)
+                    if i["source_id"] == result.run_id)
+>       assert item["params_proof"]["strategy_params"] != "snapshot_verified"
+E       AssertionError: assert 'snapshot_verified' != 'snapshot_verified'
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:85: AssertionError
+___________ test_replay_rejected_before_attempt_when_hash_missing[] ___________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-980/test_replay_rejected_before_at0/test_market.db')
+bad_hash = ''
+
+    @pytest.mark.parametrize("bad_hash", ["", None])
+    def test_replay_rejected_before_attempt_when_hash_missing(temp_db, bad_hash):
+        result = _save_ma_run(temp_db)
+    
+        def mutate(cfg, summ):
+            cfg["strategy_params_hash"] = bad_hash
+            summ["strategy_params_hash"] = bad_hash
+    
+        _tamper_snapshot(temp_db, result.run_id, mutate)
+        from app.replay.runner import replay_backtest
+        runs_before, attempts_before = _run_count(temp_db), _attempt_count(temp_db)
+        outcome = replay_backtest(result.run_id, db_path=temp_db,
+                                  execution_mode="research_sandbox", force=True)
+>       assert outcome.status == "failed"
+E       AssertionError: assert 'research_success' == 'failed'
+E         
+E         - failed
+E         + research_success
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:104: AssertionError
+_________ test_replay_rejected_before_attempt_when_hash_missing[None] _________
+
+temp_db = WindowsPath('D:/ymy/jj-agent/pytest-of-007/pytest-980/test_replay_rejected_before_at1/test_market.db')
+bad_hash = None
+
+    @pytest.mark.parametrize("bad_hash", ["", None])
+    def test_replay_rejected_before_attempt_when_hash_missing(temp_db, bad_hash):
+        result = _save_ma_run(temp_db)
+    
+        def mutate(cfg, summ):
+            cfg["strategy_params_hash"] = bad_hash
+            summ["strategy_params_hash"] = bad_hash
+    
+        _tamper_snapshot(temp_db, result.run_id, mutate)
+        from app.replay.runner import replay_backtest
+        runs_before, attempts_before = _run_count(temp_db), _attempt_count(temp_db)
+        outcome = replay_backtest(result.run_id, db_path=temp_db,
+                                  execution_mode="research_sandbox", force=True)
+>       assert outcome.status == "failed"
+E       AssertionError: assert 'research_success' == 'failed'
+E         
+E         - failed
+E         + research_success
+
+tests\test_3b9_25_1_strategy_hash_fail_closed.py:104: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_verify_rejects_missing_or_nonstring_hash[None]
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_verify_rejects_missing_or_nonstring_hash[]
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_verify_rejects_missing_or_nonstring_hash[   ]
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_verify_rejects_missing_or_nonstring_hash[123]
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_manifest_not_verified_when_both_hashes_missing
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_replay_rejected_before_attempt_when_hash_missing[]
+FAILED tests/test_3b9_25_1_strategy_hash_fail_closed.py::test_replay_rejected_before_attempt_when_hash_missing[None]
+7 failed, 3 passed in 16.61s

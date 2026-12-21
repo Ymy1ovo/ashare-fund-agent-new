@@ -80,9 +80,13 @@ def strategy_parameter_snapshot(strategy) -> dict:
     }
 
 
-def verify_strategy_snapshot(snapshot, expected_hash: str | None = None,
+def verify_strategy_snapshot(snapshot, expected_hash=None,
                              ) -> tuple[bool, list[str]]:
-    """校验快照 schema/可证明性/哈希；返回 (ok, 原因列表)。"""
+    """校验快照 schema/可证明性/哈希；返回 (ok, 原因列表)。
+
+    3B-9.25.1：存储哈希必须存在且为非空字符串并与重算结果一致；
+    缺失（None/空/非字符串）与不匹配（值错误）分别报告，绝不跳过比较。
+    """
     reasons: list[str] = []
     if not isinstance(snapshot, dict) or not snapshot:
         return False, ["strategy_params_snapshot missing"]
@@ -92,8 +96,8 @@ def verify_strategy_snapshot(snapshot, expected_hash: str | None = None,
     if snapshot.get("proof_status") != PROOF_PROVEN:
         reasons.append(
             f"strategy params unprovable: missing={snapshot.get('missing_params')}")
-    if expected_hash:
-        actual = strategy_params_hash(snapshot)
-        if actual != expected_hash:
-            reasons.append("strategy params hash mismatch")
+    if not isinstance(expected_hash, str) or not expected_hash.strip():
+        reasons.append("strategy params hash missing")
+    elif strategy_params_hash(snapshot) != expected_hash:
+        reasons.append("strategy params hash mismatch")
     return (not reasons), reasons
