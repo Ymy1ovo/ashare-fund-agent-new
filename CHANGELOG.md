@@ -19237,3 +19237,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 顺手项：三处守卫白名单仅新增 `adapter.py`；`phase3B10_3` 报告占位符替换为真实完整结果。注：任务书基线与仓库实际 HEAD（3B-10.3）不一致，以仓库 HEAD 为准并已在报告说明。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
 - 交付：`reports/phase3B10_4_fund_backtest_adapter.md`、`reports/evidence/phase3B10_4/`。
+
+## 2026-12-21 — 阶段3B-11 Streamlit 场外基金回测研究沙盒工作台
+
+**新增 `dashboard/pages/6_场外基金回测.py` 与适配器只读 `list_funds_for_backtest` helper；不改 ETF 回测/基金/回测核心逻辑；全程 mode=ro 只读；无费率基金必须显式确认手动假设费率（未验证），禁止静默填默认。**
+
+- 页面：顶部研究沙盒横幅（动态读取 report_gate_dict 展示三门禁状态）；基金下拉（含净值条数/区间/[有费率]/[需手动假设费率]标签）、区间限制在可用净值范围内、初始资金默认10000、单笔/定投模式（三种频率与步长）、折扣与外扣/内扣、确认T+1/到账T+3参数；DB费率表格展示（来源/已验证标记）或手动假设费率勾选确认区；点击运行后经 run_fund_backtest_from_db 计算，展示八项指标卡、权益曲线、确认流水（含T日净值/费用/持有天数）、被拒/期末在途/每日权益/汇总JSON下载；FundRuleError/FundBacktestError 以 st.error 友好展示不吞异常。纯 helper 无 Streamlit 执行依赖（UI 仅 __main__ 入口）。
+- 适配器新增 `list_funds_for_backtest`（纯只读：代码/名称/净值数/日期范围/两类档位数/has_complete_fees）并导出，原函数行为未变。
+- 新增 `tests/test_3b11_fund_backtest_dashboard.py` 4项：列表元数据与费率标记及写拒绝、手动费率未确认拒绝与 rule_verified=False 标记、页面语法/沙盒提示/门禁展示/无买卖建议文案、AppTest 无报错渲染。RED 为 helper 不存在；GREEN 核心+引擎+指标+适配器+页面合计 `67 passed in 21.40s`（含AppTest）；相关回归 `242 passed`；完整 pytest 无 `-k`/`--deselect` **`4972 passed, 1 warning in 1819.24s (0:30:19)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 顺手项：`phase3B10_4` 报告占位符替换为真实完整结果（已核验落盘）。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B11_fund_backtest_dashboard.md`、`reports/evidence/phase3B11/`。

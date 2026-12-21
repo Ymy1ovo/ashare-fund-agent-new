@@ -42,7 +42,7 @@ GREEN：核心+引擎+指标+适配器+守卫合计 **67 passed in 21.98s**。
 | 适配器专项 RED | 模块不存在（collection error） | `red_new_tests.log` |
 | 专项 GREEN（10.1~10.4 + 守卫） | **67 passed in 21.98s** | `green_new_tests.log` |
 | 相关回归（基金研究/评分/组合/回测引擎/集成/涨跌幅/门禁/账本等） | **247 passed, 1 warning in 48.74s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4968 passed, 1 warning in 1727.26s (0:28:47)** | `full_pytest.log` |
 
 ## 5. 安全与兼容证据
 

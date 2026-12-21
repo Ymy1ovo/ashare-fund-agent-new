@@ -1,7 +1,7 @@
 """独立场外基金回测模块（3B-10.1 MVP 研究沙盒，不作为正式投资建议）。"""
 from app.fund_backtest.adapter import (
     build_rule_from_db, load_fund_fee_tiers, load_fund_nav_map,
-    run_fund_backtest_from_db,
+    list_funds_for_backtest, run_fund_backtest_from_db,
 )
 from app.fund_backtest.engine import (
     DailyEquityPoint, FundBacktestConfig, FundBacktestEngine,
@@ -33,6 +33,7 @@ __all__ = [
     "calc_max_drawdown", "format_summary_dict", "nav_records_to_map",
     "resolve_purchase_fee", "resolve_redeem_fee",
     "summarize_fund_backtest",
-    "build_rule_from_db", "load_fund_fee_tiers", "load_fund_nav_map",
+    "build_rule_from_db", "list_funds_for_backtest", "load_fund_fee_tiers",
+    "load_fund_nav_map",
     "run_fund_backtest_from_db",
 ]

@@ -189,6 +189,50 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
         min_purchase_amount=min_purchase)
 
 
+def list_funds_for_backtest(db_path) -> list[dict[str, Any]]:
+    """只读列出可回测份额基金（有净值记录者）的元数据与费率完整性标记。"""
+    conn = _ro_connect(db_path)
+    try:
+        rows = _query(conn, """
+            SELECT sc.share_class_code AS code,
+                   COALESCE(NULLIF(sc.share_class_name, ''), m.fund_name,
+                            sc.share_class_code) AS fund_name,
+                   COUNT(n.nav_date) AS nav_count,
+                   MIN(n.nav_date) AS min_nav_date,
+                   MAX(n.nav_date) AS max_nav_date,
+                   (SELECT COUNT(*) FROM fund_fee_rules f
+                     WHERE f.share_class_id = sc.share_class_id
+                       AND f.fee_type = 'purchase') AS purchase_tier_count,
+                   (SELECT COUNT(*) FROM fund_fee_rules f
+                     WHERE f.share_class_id = sc.share_class_id
+                       AND f.fee_type = 'redemption') AS redeem_tier_count
+            FROM fund_share_classes sc
+            JOIN fund_master m ON m.fund_id = sc.fund_id
+            LEFT JOIN fund_nav_daily n
+                   ON n.share_class_id = sc.share_class_id AND n.nav_kind = 'net_value'
+            GROUP BY sc.share_class_id, sc.share_class_code, sc.share_class_name, m.fund_name
+            HAVING COUNT(n.nav_date) > 0
+            ORDER BY sc.share_class_code
+        """, what="基金列表查询")
+    finally:
+        conn.close()
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        purchase_count = int(row["purchase_tier_count"] or 0)
+        redeem_count = int(row["redeem_tier_count"] or 0)
+        out.append({
+            "share_class_code": str(row["code"]),
+            "fund_name": str(row["fund_name"] or row["code"]),
+            "nav_count": int(row["nav_count"] or 0),
+            "min_nav_date": str(row["min_nav_date"]) if row["min_nav_date"] else None,
+            "max_nav_date": str(row["max_nav_date"]) if row["max_nav_date"] else None,
+            "purchase_tier_count": purchase_count,
+            "redeem_tier_count": redeem_count,
+            "has_complete_fees": purchase_count > 0 and redeem_count > 0,
+        })
+    return out
+
+
 def run_fund_backtest_from_db(db_path, config: FundBacktestConfig, fund_code: str,
                               orders_builder, *,
                               rule_overrides=None,
