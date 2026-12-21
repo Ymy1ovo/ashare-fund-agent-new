@@ -1,0 +1,18 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_partial_override_does_not_lock_price_limit _______________
+
+    def test_partial_override_does_not_lock_price_limit():
+        """只覆盖非涨跌幅字段时不得把类别默认 10% 误当显式涨跌幅 override。"""
+        rule = rule_for("159915", "宽基指数ETF",
+                        overrides={"159915": {"settlement_days": 0}},
+                        name="创业板ETF易方达", tracking_index="创业板指数(价格)")
+        assert rule.settlement_days == 0
+>       assert rule.price_limit_override_pct is None
+E       AssertionError: assert 0.1 is None
+E        +  where 0.1 = InstrumentRule(code='159915', category='宽基指数ETF', settlement_days=0, lot_size=100, price_limit_pct=0.1, confirmed=True...price_limit_version='override-v1', security_name='创业板ETF易方达', tracking_index='创业板指数(价格)', price_limit_override_pct=0.1).price_limit_override_pct
+
+tests\test_3b9_26_price_limit_rules.py:189: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_3b9_26_price_limit_rules.py::test_partial_override_does_not_lock_price_limit
+1 failed in 13.44s

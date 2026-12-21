@@ -179,6 +179,32 @@ def test_explicit_override_wins_with_known_status():
     assert rule.price_limit_pct_on(date(2024, 1, 2)) == pytest.approx(0.30)
 
 
+# ================================================================ 3B-9.26.1 override 作用域回归
+def test_partial_override_does_not_lock_price_limit():
+    """只覆盖非涨跌幅字段时不得把类别默认 10% 误当显式涨跌幅 override。"""
+    rule = rule_for("159915", "宽基指数ETF",
+                    overrides={"159915": {"settlement_days": 0}},
+                    name="创业板ETF易方达", tracking_index="创业板指数(价格)")
+    assert rule.settlement_days == 0
+    assert rule.price_limit_override_pct is None
+    assert rule.price_limit_pct_on(date(2020, 8, 21)) == pytest.approx(0.10)
+    assert rule.price_limit_pct_on(date(2020, 8, 24)) == pytest.approx(0.20)
+    assert rule.price_limit_pct_on(date(2024, 1, 2)) == pytest.approx(0.20)
+    # 显式涨跌幅 override 仍全日期生效
+    explicit = rule_for("159915", "宽基指数ETF",
+                        overrides={"159915": {"price_limit_pct": 0.30}},
+                        name="创业板ETF易方达")
+    assert explicit.price_limit_override_pct == pytest.approx(0.30)
+    assert explicit.price_limit_pct_on(date(2020, 8, 21)) == pytest.approx(0.30)
+    assert explicit.price_limit_pct_on(date(2024, 1, 2)) == pytest.approx(0.30)
+    # 显式 None 不得当作有效覆盖或触发报错，继续走日期感知解析
+    none_rule = rule_for("159915", "宽基指数ETF",
+                         overrides={"159915": {"price_limit_pct": None}},
+                         name="创业板ETF易方达")
+    assert none_rule.price_limit_override_pct is None
+    assert none_rule.price_limit_pct_on(date(2024, 1, 2)) == pytest.approx(0.20)
+
+
 # ================================================================ 9. 引擎按日期使用规则
 def _seeded_chinext(temp_db, prices, start):
     dates = _seed_market(temp_db, {"159915": prices}, start=start)

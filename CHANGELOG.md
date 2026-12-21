@@ -19182,3 +19182,13 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_26_price_limit_rules.py` 15项：159915生效前后差异与同对象互不覆盖、生效后涨停12.0阻断/11.5放行、跌停8.5放行/8.0阻断及生效前9.0阻断、超界异常价钳制阻断、普通ETF三时点10%回归、未知不默认（仅代码无元数据亦UNKNOWN）、缺元数据降级、override全日期生效、科创板生效日边界、真实引擎2020-08-24以+15%成交而2020-08-21同涨幅被10%阻断。RED 为规则模块不存在（collection error, exit 2）；GREEN `15 passed in 13.32s`；相关回归 `399 passed, 1 warning in 161.02s`；完整 pytest 无 `-k`/`--deselect` **`4904 passed, 1 warning in 1458.72s (0:24:18)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
 - 交付：`reports/phase3B9_26_etf_price_limit_rules.md`、`reports/evidence/phase3B9_26/`。
+
+## 2026-12-21 — 阶段3B-9.26.1 instrument_overrides 局部覆盖误锁死涨跌幅修复
+
+**只改 `rule_for` 的 override 提取作用域 + 补上一阶段报告占位符；局部覆盖非涨跌幅字段不再把类别默认10%误当显式涨跌幅 override，159915 日期规则恢复；不改 price_limits/execution/engine 及正式库/门禁/前瞻数据。**
+
+- `app/backtest/config.py::rule_for`：`override_pct` 仅当 `"price_limit_pct" in overrides[code]` 时取其值（显式 None 保持 None 不算覆盖）；否则继续走日期感知解析。显式涨跌幅 override 仍全日期生效。
+- 新增回归 `test_partial_override_does_not_lock_price_limit`：159915+`{"settlement_days":0}` 时 settlement=0、override_pct=None、2020-08-21→0.10、2020-08-24→0.20、2024→0.20；显式 0.30 全日期生效；显式 None 不报错且按日期规则。RED 为 override_pct 误读 0.1（1 failed）；GREEN 专项合计 `48 passed in 24.92s`；完整 pytest 无 `-k`/`--deselect` **`4905 passed, 1 warning in 1719.35s (0:28:39)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 文档：`reports/phase3B9_26_etf_price_limit_rules.md` 第82行占位符替换为 `4904 passed, 1 warning in 1458.72s (0:24:18)`。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B9_26_1_override_fix.md`、`reports/evidence/phase3B9_26_1/`。

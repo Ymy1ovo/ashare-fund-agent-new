@@ -79,7 +79,7 @@
 | 涨跌幅专项 RED | `app/backtest/price_limits` 不存在（collection error，exit 2） | `red_new_tests.log` |
 | 涨跌幅专项 GREEN | **15 passed in 13.32s** | `green_new_tests.log` |
 | 相关历史回归（回测引擎/撮合/公司行为/验证/重放/门禁与账本专项等 19 文件） | **399 passed, 1 warning in 161.02s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4904 passed, 1 warning in 1458.72s (0:24:18)** | `full_pytest.log` |
 
 ## 6. 安全与兼容证据
 

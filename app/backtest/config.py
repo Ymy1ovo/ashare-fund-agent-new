@@ -139,7 +139,10 @@ def rule_for(code: str, category: str, overrides: dict[str, dict[str, Any]] | No
     override_pct = None
     if overrides and code in overrides:
         payload.update(overrides[code])
-        override_pct = payload.get("price_limit_pct")
+        # 3B-9.26.1：仅显式给出 price_limit_pct 时才是涨跌幅 override；
+        # 只覆盖其它字段时不得把类别默认值误当显式覆盖（显式 None 同样不算）。
+        if "price_limit_pct" in overrides[code]:
+            override_pct = overrides[code]["price_limit_pct"]
     decision = resolve_price_limit(
         code, date.today(), category=category, name=name,
         tracking_index=tracking_index, override_pct=override_pct,
