@@ -7,7 +7,10 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
+from datetime import date
 from typing import Any
+
+from app.backtest.price_limits import PriceLimitDecision, resolve_price_limit
 
 
 class BacktestConfigError(ValueError):
@@ -66,6 +69,15 @@ class InstrumentRule:
     price_limit_pct: float = 0.10
     confirmed: bool = True
     notes: str = ""
+    # 3B-9.26：涨跌幅规则的日期感知决议元数据（price_limit_pct 为兼容字段，
+    # 实际撮合按交易日经 price_limit_pct_on() 动态解析）。
+    board: str = "unknown"
+    price_limit_status: str = "unknown"
+    price_limit_source: str = ""
+    price_limit_version: str = ""
+    security_name: str = ""
+    tracking_index: str = ""
+    price_limit_override_pct: float | None = None
 
     def validate(self) -> None:
         if self.settlement_days not in (0, 1):
@@ -74,6 +86,21 @@ class InstrumentRule:
             raise BacktestConfigError(f"{self.code} lot_size 必须为正")
         if not 0 < self.price_limit_pct <= 0.5:
             raise BacktestConfigError(f"{self.code} price_limit_pct 超出范围")
+        if self.price_limit_override_pct is not None and not (
+                0 < self.price_limit_override_pct <= 0.5):
+            raise BacktestConfigError(f"{self.code} price_limit override 超出范围")
+
+    def price_limit_decision(self, on_date) -> PriceLimitDecision:
+        return resolve_price_limit(
+            self.code, on_date, category=self.category,
+            name=self.security_name or None,
+            tracking_index=self.tracking_index or None,
+            override_pct=self.price_limit_override_pct,
+            category_known=self.category in CATEGORY_RULES)
+
+    def price_limit_pct_on(self, on_date) -> float | None:
+        decision = self.price_limit_decision(on_date)
+        return decision.pct if decision.status == "known" else None
 
 
 # 类别默认规则；单只代码可通过 overrides 覆盖。
@@ -96,24 +123,42 @@ DEFAULT_CATEGORY_RULE: dict[str, Any] = {
     "lot_size": 100,
     "price_limit_pct": 0.10,
     "confirmed": False,
-    "notes": "未知类别，采用T+1、10%涨跌幅的保守规则",
+    "notes": "未知类别：结算/整手按保守默认，涨跌幅规则未知不套用普通规则",
 }
 
-# 科创板/创业板相关 ETF 的 20% 涨跌幅（588/159/1599 等按代码前缀判断）
-PRICE_LIMIT_OVERRIDES = {
-    "588": (0.20, "科创板ETF，20%涨跌幅"),
-}
+def rule_for(code: str, category: str, overrides: dict[str, dict[str, Any]] | None = None,
+             *, name: str | None = None,
+             tracking_index: str | None = None) -> InstrumentRule:
+    """按类别 + 可验证元数据 + 日期规则生成交易规则。
 
-
-def rule_for(code: str, category: str, overrides: dict[str, dict[str, Any]] | None = None) -> InstrumentRule:
-    """按类别 + 代码覆盖生成交易规则。"""
+    涨跌幅不再按代码前缀猜测：板块由证券名称/跟踪指数识别，比例按交易日
+    经 price_limits 解析（含创业板 2020-08-24 前后切换）；无法确认时状态
+    为 unknown，撮合不得套用普通 10%（price_limit_pct 仅作兼容字段）。
+    """
     payload = dict(CATEGORY_RULES.get(category, DEFAULT_CATEGORY_RULE))
-    for prefix, (limit, note) in PRICE_LIMIT_OVERRIDES.items():
-        if code.startswith(prefix):
-            payload["price_limit_pct"] = limit
-            payload["notes"] = note
+    override_pct = None
     if overrides and code in overrides:
         payload.update(overrides[code])
+        override_pct = payload.get("price_limit_pct")
+    decision = resolve_price_limit(
+        code, date.today(), category=category, name=name,
+        tracking_index=tracking_index, override_pct=override_pct,
+        category_known=category in CATEGORY_RULES)
+    if override_pct is not None:
+        legacy_pct = float(override_pct)
+    elif decision.pct is not None:
+        legacy_pct = decision.pct
+    else:
+        legacy_pct = float(payload.get("price_limit_pct", 0.10))
+    payload["price_limit_pct"] = legacy_pct
+    payload["board"] = decision.board
+    payload["price_limit_status"] = decision.status
+    payload["price_limit_source"] = decision.source
+    payload["price_limit_version"] = decision.rule_version
+    payload["security_name"] = name or ""
+    payload["tracking_index"] = tracking_index or ""
+    payload["price_limit_override_pct"] = (
+        float(override_pct) if override_pct is not None else None)
     rule = InstrumentRule(code=code, category=category, **payload)
     rule.validate()
     return rule

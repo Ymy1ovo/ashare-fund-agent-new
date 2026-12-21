@@ -608,11 +608,18 @@ class BacktestEngine:
     def _rules(self, pool: dict[str, dict[str, Any]], codes: list[str]) -> dict[str, InstrumentRule]:
         rules = {}
         for code in codes:
-            category = str(pool.get(code, {}).get("category") or "未知")
-            rule = rule_for(code, category, self.config.instrument_overrides)
+            row = pool.get(code, {})
+            category = str(row.get("category") or "未知")
+            rule = rule_for(
+                code, category, self.config.instrument_overrides,
+                name=str(row.get("name") or "") or None,
+                tracking_index=str(row.get("tracking_index") or "") or None)
             rules[code] = rule
             if not rule.confirmed:
                 self.notes.append(f"{code} 交易规则未确认：{rule.notes or 'N/A'}")
+            if rule.price_limit_status != "known":
+                self.notes.append(
+                    f"{code} 涨跌幅规则未知，不套用默认比例")
         return rules
 
     def _build_quote(

@@ -19171,3 +19171,14 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 新增 `tests/test_3b9_25_1_strategy_hash_fail_closed.py` 10项：四种缺失形态单元拒绝且原因区分、正确哈希通过/错误哈希 mismatch、双处缺失 manifest 不验证、空/None 哈希 replay 前置拒绝且 attempt/回测计数不变、summary 兜底通过、原有效快照正常 manifest+重放。RED `7 failed, 3 passed`；GREEN 与原专项合计 `20 passed in 22.95s`；相关回归 `266 passed, 1 warning in 212.78s`；完整 pytest 无 `-k`/`--deselect` **`4889 passed, 1 warning in 1314.72s (0:21:54)`**，0 failed、0 skipped、0 deselected，exit 0。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
 - 交付：`reports/phase3B9_25_1_strategy_hash_fail_closed.md`、`reports/evidence/phase3B9_25_1/`。
+
+## 2026-12-21 — 阶段3B-9.26 ETF 回测涨跌幅限制规则可靠性治理
+
+**日期感知涨跌幅：创业板ETF（含159915）2020-08-24前10%、自该日起20%，科创板ETF自2019-07-22起20%，主板维持10%，元数据不足返回UNKNOWN且撮合阻断；不改正式库/策略信号/账本/门禁/前瞻数据。**
+
+- 新增 `app/backtest/price_limits.py`：按证券名称/跟踪指数文本识别板块（不凭代码前缀猜测），`resolve_price_limit(code,on_date,...)` 返回比例/状态/板块/生效日/来源/版本；显式 instrument override 优先。来源：深交所《创业板交易特别规定》(2020修订)——存量股票及相关基金涨跌幅限制2020-08-24调整为20%；上交所《科创板股票交易特别规定》——竞价交易20%（2019-07-22开市）。
+- `app/backtest/config.py`：删除仅覆盖 588 的前缀表，`rule_for(..., name, tracking_index)` 经解析器生成决议元数据，`InstrumentRule` 新增 board/status/source/version/security_name/tracking_index/override 字段及 `price_limit_pct_on(date)`；兼容字段 price_limit_pct 保留（今日决议或 override）。未知类别不再静默套用10%（撮合层阻断）。
+- `app/backtest/execution.py`：涨跌停按交易日动态比例计算并按0.001最小价位四舍五入；规则未知且前收盘有效 时返回 `price_limit_unknown` 阻断。`engine._rules` 传池内 name/tracking_index 并对未知规则留痕。
+- 新增 `tests/test_3b9_26_price_limit_rules.py` 15项：159915生效前后差异与同对象互不覆盖、生效后涨停12.0阻断/11.5放行、跌停8.5放行/8.0阻断及生效前9.0阻断、超界异常价钳制阻断、普通ETF三时点10%回归、未知不默认（仅代码无元数据亦UNKNOWN）、缺元数据降级、override全日期生效、科创板生效日边界、真实引擎2020-08-24以+15%成交而2020-08-21同涨幅被10%阻断。RED 为规则模块不存在（collection error, exit 2）；GREEN `15 passed in 13.32s`；相关回归 `399 passed, 1 warning in 161.02s`；完整 pytest 无 `-k`/`--deselect` **`4904 passed, 1 warning in 1458.72s (0:24:18)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，59表/组合四表0行/历史计数/前瞻指纹不变，三门禁仍 False。
+- 交付：`reports/phase3B9_26_etf_price_limit_rules.md`、`reports/evidence/phase3B9_26/`。

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 
 import pandas as pd
 
@@ -60,20 +61,41 @@ def base_price(quote: Quote, config: BacktestConfig) -> float:
     return quote.open if config.execution_price == "open" else quote.close
 
 
+def _dated_pct(quote: Quote, rule: InstrumentRule) -> float | None:
+    getter = getattr(rule, "price_limit_pct_on", None)
+    if callable(getter):
+        return getter(quote.trade_date)
+    return getattr(rule, "price_limit_pct", None)
+
+
+def _tick_round(value: float) -> float:
+    """涨跌停价按最小价位 0.001 四舍五入（交易所涨跌停价计算口径）。"""
+    return float(Decimal(str(value)).quantize(Decimal("0.001"),
+                                              rounding=ROUND_HALF_UP))
+
+
 def limit_prices(quote: Quote, rule: InstrumentRule) -> tuple[float | None, float | None]:
-    """涨跌停价；缺少前收盘时不限制。"""
+    """涨跌停价；缺少前收盘或规则未知时不给出价格（None, None）。"""
     if quote.prev_close is None or pd.isna(quote.prev_close) or quote.prev_close <= 0:
         return None, None
-    up = quote.prev_close * (1 + rule.price_limit_pct)
-    down = quote.prev_close * (1 - rule.price_limit_pct)
-    return round(up, 4), round(down, 4)
+    pct = _dated_pct(quote, rule)
+    if pct is None:
+        return None, None
+    up = _tick_round(quote.prev_close * (1 + pct))
+    down = _tick_round(quote.prev_close * (1 - pct))
+    return up, down
 
 
 def limit_blocked(quote: Quote, rule: InstrumentRule, side: str, price: float) -> str | None:
     """涨跌停导致的不可成交原因；可成交返回 None。
 
     保守规则：买入价 >= 涨停 视为买不到；卖出价 <= 跌停 视为卖不出。
+    3B-9.26：前收盘有效但涨跌幅规则未知时返回 price_limit_unknown，
+    不得假装成交条件已得到验证（前收盘缺失时沿用既有不限制行为）。
     """
+    if (quote.prev_close is not None and not pd.isna(quote.prev_close)
+            and quote.prev_close > 0 and _dated_pct(quote, rule) is None):
+        return "price_limit_unknown"
     up, down = limit_prices(quote, rule)
     if side == "buy" and up is not None and price >= up - 1e-9:
         return "limit_up_blocked"
