@@ -52,7 +52,7 @@ GREEN：核心+引擎专项合计 **45 passed in 22.82s**（含 4 项更新后�
 | 引擎专项 RED | 模块不存在（collection error） | `red_new_tests.log` |
 | 核心+引擎专项 GREEN | **45 passed in 22.82s** | `green_new_tests.log` |
 | 相关回归（基金研究/评分/组合/回测引擎/集成/涨跌幅等） | **188 passed, 1 warning in 41.89s** | `related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **FULL_PYTEST_RESULT** | `full_pytest.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **4946 passed, 1 warning in 1493.75s (0:24:53)** | `full_pytest.log` |
 
 ## 5. 历史守卫同步与文档
 

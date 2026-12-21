@@ -19215,3 +19215,13 @@ Sparse 明细表新增 `version_no` 与 `event_fingerprint` 两列保留版本�
 - 顺手项：三处守卫测试白名单仅新增 `engine.py`；`phase3B10_1` 报告第42行占位符替换为真实完整结果。
 - 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
 - 交付：`reports/phase3B10_2_fund_backtest_engine.md`、`reports/evidence/phase3B10_2/`。
+
+## 2026-12-21 — 阶段3B-10.3 场外基金回测 MVP 第3步：绩效指标、费用拆解与可复现研究汇总
+
+**只扩展 `app/fund_backtest/metrics.py`（+导出），汇总强制 research_only=True/is_formal_advice=False；费用拆解与对账字段篡改 fail-closed；不改既有引擎/账本/正式库。**
+
+- `FundPerformanceSummary`（frozen）：区间/天数/期终值/总收益/年化收益/最大回撤与峰谷日期/年化波动/Sharpe/三项费用与 fee_drag/计数/对账总flag，默认研究标记与“不构成投资建议”note。`calc_max_drawdown`（空序列抛错、单调上涨 0.0/None/None）、`calc_daily_returns`（前值非正抛 FundRuleError）、`summarize_fund_backtest`（对账flag/最终对账/终值不一致抛 FundBacktestError；purchase+redeem 费用与 total 误差>1e-6 抛错；短周期/零波动安全返回 None 不除零；年化按自然日365）、`format_summary_dict` JSON 友好且保留标记。
+- 新增 `tests/test_3b10_3_fund_backtest_metrics.py` 9项：手算曲线收益/回撤/峰谷精确、单调上涨回撤0、非正权益拒绝、零波动Sharpe=None、单日短周期三项None、真实申购+赎回费用拆解与drag/计数、DCA端到端JSON与标记、篡改费用/对账/终值 fail-closed。RED 为 metrics 模块不存在；GREEN 核心+引擎+指标+守卫合计 `54 passed`；相关回归 `225 passed`；完整 pytest 无 `-k`/`--deselect` **`4955 passed, 1 warning in 1705.50s (0:28:25)`**，0 failed、0 skipped、0 deselected，exit 0。
+- 顺手项：三处守卫白名单仅新增 `metrics.py`；`phase3B10_2` 报告占位符替换为真实完整结果。
+- 正式库前后 SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`、401,489,920字节、mtime_ns `1797570560352060800` 完全不变，三门禁仍 False。
+- 交付：`reports/phase3B10_3_fund_backtest_metrics.md`、`reports/evidence/phase3B10_3/`。

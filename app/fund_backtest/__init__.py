@@ -8,6 +8,10 @@ from app.fund_backtest.fees import (
     calc_holding_days, resolve_purchase_fee, resolve_redeem_fee,
 )
 from app.fund_backtest.ledger import FundLedger
+from app.fund_backtest.metrics import (
+    FundPerformanceSummary, calc_daily_returns, calc_max_drawdown,
+    format_summary_dict, summarize_fund_backtest,
+)
 from app.fund_backtest.models import (
     FeeBreakdown, FeeTier, FundBacktestError, FundRuleError, FundRuleSpec,
     InsufficientBalanceError, InsufficientSharesError, OrderRequest,
@@ -17,10 +21,12 @@ from app.fund_backtest.models import (
 __all__ = [
     "DailyEquityPoint", "FeeBreakdown", "FeeTier", "FundBacktestConfig",
     "FundBacktestEngine", "FundBacktestError", "FundBacktestResult",
-    "FundLedger",
+    "FundLedger", "FundPerformanceSummary",
     "FundRuleError", "FundRuleSpec", "InsufficientBalanceError",
     "InsufficientSharesError", "OrderRequest", "PendingOrder",
     "ShareLot", "TradeConfirmation", "build_dca_orders",
-    "build_lump_sum_order", "calc_holding_days", "nav_records_to_map",
+    "build_lump_sum_order", "calc_daily_returns", "calc_holding_days",
+    "calc_max_drawdown", "format_summary_dict", "nav_records_to_map",
     "resolve_purchase_fee", "resolve_redeem_fee",
+    "summarize_fund_backtest",
 ]
