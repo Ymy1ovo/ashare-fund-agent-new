@@ -22,7 +22,7 @@ from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
     RiskAlertConfig, evaluate_portfolio_risk_alerts,
 )
-from app.fund_research_workbench.service import build_fund_detail
+from app.fund_research_workbench.service import build_comparison, build_fund_detail
 
 router = APIRouter(prefix="/api/fund-research", tags=["fund-research"])
 
@@ -61,6 +61,14 @@ class RiskAlertRequest(BaseModel):
     as_of_date: str | None = None
 
 
+class FundCompareRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    codes: list[str]
+    start_date: str | None = None
+    end_date: str | None = None
+
+
 @router.get("/gates")
 def get_fund_research_gates() -> dict[str, Any]:
     return _flags()
@@ -97,6 +105,21 @@ def get_fund_research_fund_detail(
         raise HTTPException(
             status_code=404, detail=str(detail.get("reason") or "基金不存在"))
     return {**detail, **_flags()}
+
+
+@router.post("/compare")
+def post_fund_research_compare(req: FundCompareRequest) -> dict[str, Any]:
+    try:
+        payload = build_comparison(
+            _db_path(), req.codes,
+            start_date=req.start_date, end_date=req.end_date)
+    except WorkbenchDataError as exc:
+        raise HTTPException(status_code=503, detail=f"基金对比读取失败: {exc}") from exc
+    status = payload.get("status")
+    if status in ("invalid_request", "invalid_code"):
+        raise HTTPException(
+            status_code=400, detail=str(payload.get("reason") or "对比请求非法"))
+    return {**payload, **_flags()}
 
 
 @router.get("/data-gap-audit")

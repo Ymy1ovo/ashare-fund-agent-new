@@ -1,5 +1,11 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-26 P2 产品化（九）：场外基金对比只读 API（FastAPI）
+- `app/api/fund_research.py` 新增 `FundCompareRequest` 与 `POST /api/fund-research/compare`，复用只读工作台 `build_comparison`（`?mode=ro` + `PRAGMA query_only=ON`）；仅允许同一 `peer_key` 同类组共同区间描述性对比，不生成排名/超额收益/申赎信号；全部响应携带 `research_only=True / is_formal_advice=False` 与 `gates`。
+- 新增 `tests/test_3b26_fund_compare_api.py`；专项 `2 passed, 1 warning in 13.58s`；相关回归 `483 passed, 1 warning in 60.25s`；完整 pytest `5090 passed, 1 warning in 1601.79s (0:26:41)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B26_fund_compare_api.md`；证据：`reports/evidence/phase3B26/`。
+
 ## 2026-12-22 — 阶段 3B-25 P2 产品化（八）：场外基金详情只读 API（FastAPI）
 - `app/api/fund_research.py` 新增 `GET /api/fund-research/funds/{code}`（可选 `share_code`），复用只读工作台 `build_fund_detail`（`?mode=ro` + `PRAGMA query_only=ON`）；全部响应携带 `research_only=True / is_formal_advice=False` 与 `gates` 三门禁。
 - 新增 `tests/test_3b25_fund_detail_api.py`；专项 `2 passed, 1 warning in 14.79s`；相关回归 `481 passed, 1 warning in 58.22s`；完整 pytest `5088 passed, 1 warning in 1339.96s (0:22:19)`（0 failed、0 skipped、exit 0）。
