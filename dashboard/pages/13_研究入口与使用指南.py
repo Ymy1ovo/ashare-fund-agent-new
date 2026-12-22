@@ -1,0 +1,103 @@
+"""阶段 3B-27：场外基金研究统一入口与使用指南（只读静态导航页）。
+
+集中展示三项业务门禁状态、页面 6～12 导航、常用操作路径、只读研究 API
+端点与数据安全说明；不写数据库、不采集、不接交易接口。
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Any
+
+import streamlit as st
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from app.gates import report_gate_dict  # noqa: E402
+
+SANDBOX_NOTICE = (
+    "研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；"
+    "三项业务门禁当前关闭，不提供交易或申赎指令"
+)
+
+PAGES = (
+    (6, "场外基金回测", "单基金回测、持有期锁定、年度费率核对与报告下载"),
+    (7, "基金筛选与对比", "研究池筛选、单基金详情、同类组描述性对比（不排名）"),
+    (8, "多基金组合定投回测", "多基金共享现金池、定投/单笔申购与组合报告下载"),
+    (9, "每日研究日报", "生成并下载当日研究日报（可选只读前瞻观察目录）"),
+    (10, "历史研究日报", "加载历史日报列表、查看与两日对比"),
+    (11, "持仓偏离与风险预警", "组合/手工持仓偏离、集中度与风险阈值预警"),
+    (12, "用户配置", "保存风险偏好、投资期限、自选基金与风险预警默认阈值"),
+)
+
+QUICK_PATHS = (
+    "路径 A（查一只基金）：页面 7 → 输入 6 位代码 → 查看详情、指标、评分、净值走势与限制说明。",
+    "路径 B（同类对比）：页面 7 → 选择至少 2 只同一同类组份额 → 查看共同区间描述性对比。",
+    "路径 C（看今日研究）：页面 9 → 选择报告日期 → 生成并下载 Markdown/JSON 日报。",
+    "路径 D（查风险预警）：页面 11 → 选择组合或粘贴持仓 JSON → 评估并下载结果。",
+    "路径 E（保存研究参数）：页面 12 → 设置风险偏好与阈值 → 保存到独立用户配置目录。",
+)
+
+API_ENDPOINTS = (
+    ("GET", "/api/fund-research/gates", "三项业务门禁状态与研究沙盒标识"),
+    ("GET", "/api/fund-research/funds", "只读基金列表与元数据"),
+    ("GET", "/api/fund-research/funds/{code}", "单基金详情（可选 share_code）"),
+    ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
+    ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
+    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
+    ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
+)
+
+
+def gate_banner_text(gates: dict[str, Any]) -> str:
+    def word(key: str) -> str:
+        return "开启" if gates.get(key) else "关闭"
+
+    return (
+        f"{SANDBOX_NOTICE}（门禁状态：回测执行={word('ready_for_backtest')}，"
+        f"正式排名={word('ready_for_formal_ranking')}，"
+        f"基准可复现={word('benchmark_fully_reproducible')}）"
+    )
+
+
+def main() -> None:
+    st.set_page_config(page_title="场外基金研究入口与使用指南", page_icon="🧭", layout="wide")
+    gates = report_gate_dict()
+    st.title("场外基金研究入口与使用指南")
+    st.caption("研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；不接入支付宝或任何交易接口。")
+    st.warning(gate_banner_text(gates))
+    st.caption("研究沙盒标识：research_only=True，is_formal_advice=False；三项业务门禁保持关闭。")
+
+    st.subheader("业务门禁状态")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("回测执行门禁", "关闭" if not gates.get("ready_for_backtest") else "开启")
+    c2.metric("正式排名门禁", "关闭" if not gates.get("ready_for_formal_ranking") else "开启")
+    c3.metric("基准可复现门禁", "关闭" if not gates.get("benchmark_fully_reproducible") else "开启")
+
+    st.subheader("研究页面导航（页面 6～12）")
+    for page_no, title, desc in PAGES:
+        st.markdown(f"- **页面 {page_no} {title}**：{desc}")
+
+    st.subheader("常用操作路径")
+    for item in QUICK_PATHS:
+        st.markdown(f"- {item}")
+
+    st.subheader("只读研究 API（前缀 `/api/fund-research`）")
+    st.caption("所有 API 响应均携带 research_only=True、is_formal_advice=False 与三门禁状态；不提供写入/交易接口。")
+    for method, path, desc in API_ENDPOINTS:
+        st.markdown(f"- `{method} {path}`：{desc}")
+
+    st.subheader("数据与安全说明")
+    st.markdown(
+        "- 正式数据库 `data/fund_agent.db` 仅以只读方式打开（SQLite URI `?mode=ro`），不写入净值、费率、分红或组合表。\n"
+        "- 数据缺失、费率缺失或规则缺失时系统会明确提示或阻断（fail-closed），不伪造数据、不填 0。\n"
+        "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
+        "- 每日 23:00 前瞻观察采集任务由系统定时执行，页面与 API 不修改该任务与样本。"
+    )
+    st.caption("阶段 3B-27 · 本页为只读导航与说明，不写数据库、不修改 23:00 前瞻采集任务。")
+
+
+if __name__ == "__main__":
+    main()
