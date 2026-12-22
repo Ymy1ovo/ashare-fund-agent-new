@@ -6,6 +6,7 @@ research_only=True / is_formal_advice=False 与三门禁状态；不提供交易
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -21,8 +22,11 @@ from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
     RiskAlertConfig, evaluate_portfolio_risk_alerts,
 )
+from app.fund_research_workbench.service import build_fund_detail
 
 router = APIRouter(prefix="/api/fund-research", tags=["fund-research"])
+
+_CODE_RE = re.compile(r"^[0-9]{6}$")
 
 RESEARCH_NOTICE = (
     "研究沙盒只读接口：仅用于历史数据与前瞻观察研究，不构成任何正式投资建议；"
@@ -69,6 +73,30 @@ def get_fund_research_funds() -> dict[str, Any]:
     except (FundRuleError, FundBacktestError) as exc:
         raise HTTPException(status_code=503, detail=f"基金列表读取失败: {exc}") from exc
     return {**_flags(), "count": len(funds), "funds": funds}
+
+
+@router.get("/funds/{code}")
+def get_fund_research_fund_detail(
+    code: str,
+    share_code: str | None = Query(
+        None, description="可选指定份额代码（6 位数字）"),
+) -> dict[str, Any]:
+    if not _CODE_RE.match(code):
+        raise HTTPException(status_code=400, detail="基金代码必须是六位数字")
+    if share_code is not None and not _CODE_RE.match(share_code):
+        raise HTTPException(status_code=400, detail="份额代码必须是六位数字")
+    try:
+        detail = build_fund_detail(_db_path(), code, share_code=share_code)
+    except WorkbenchDataError as exc:
+        raise HTTPException(status_code=503, detail=f"基金详情读取失败: {exc}") from exc
+    status = detail.get("status")
+    if status == "invalid_code":
+        raise HTTPException(
+            status_code=400, detail=str(detail.get("reason") or "基金代码非法"))
+    if status == "not_found":
+        raise HTTPException(
+            status_code=404, detail=str(detail.get("reason") or "基金不存在"))
+    return {**detail, **_flags()}
 
 
 @router.get("/data-gap-audit")
