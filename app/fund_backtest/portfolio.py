@@ -34,6 +34,7 @@ VALID_FREQUENCIES = ("every_n_days", "monthly_first", "weekly_first")
 _RULE_OVERRIDE_KEYS = {
     "purchase_confirm_days", "redeem_confirm_days", "redeem_settle_days",
     "purchase_discount", "purchase_fee_mode", "require_fee_tiers",
+    "holding_period_mode", "holding_period_days",
 }
 
 

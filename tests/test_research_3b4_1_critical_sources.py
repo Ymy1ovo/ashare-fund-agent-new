@@ -347,7 +347,7 @@ def test_no_formal_data_layer_touched():
     pkg = ROOT / "app" / "fund_backtest"
     if pkg.is_dir():
         names = {p.name for p in pkg.iterdir() if p.is_file()}
-        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py", "engine.py", "metrics.py", "adapter.py", "portfolio.py", "report_export.py"}, names
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py", "engine.py", "metrics.py", "adapter.py", "portfolio.py", "report_export.py", "holding.py"}, names
 
 
 def test_migration_file_unchanged():
@@ -654,7 +654,7 @@ def test_411_no_formal_layer_touched():
     pkg = ROOT / "app" / "fund_backtest"
     if pkg.is_dir():
         names = {p.name for p in pkg.iterdir() if p.is_file()}
-        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py", "engine.py", "metrics.py", "adapter.py", "portfolio.py", "report_export.py"}, names
+        assert names <= {"__init__.py", "models.py", "fees.py", "ledger.py", "engine.py", "metrics.py", "adapter.py", "portfolio.py", "report_export.py", "holding.py"}, names
 
 
 def test_411_migration_still_ten_tables():

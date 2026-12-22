@@ -132,6 +132,8 @@ class FundRuleSpec:
     min_redeem_shares: float = 0.01
     rule_source: str = ""
     rule_verified: bool = False
+    holding_period_mode: str = "none"
+    holding_period_days: int = 0
 
     def __post_init__(self) -> None:
         if not isinstance(self.fund_code, str) or not self.fund_code.strip():
@@ -154,6 +156,22 @@ class FundRuleSpec:
             raise FundRuleError(f"min_purchase_amount 非法: {self.min_purchase_amount!r}")
         if not _is_number(self.min_redeem_shares) or float(self.min_redeem_shares) <= 0:
             raise FundRuleError(f"min_redeem_shares 必须为正: {self.min_redeem_shares!r}")
+        if self.holding_period_mode not in ("none", "lock", "rolling"):
+            raise FundRuleError(
+                f"holding_period_mode 仅支持 none/lock/rolling: {self.holding_period_mode!r}")
+        if isinstance(self.holding_period_days, bool) \
+                or not isinstance(self.holding_period_days, int) \
+                or self.holding_period_days < 0:
+            raise FundRuleError(
+                f"holding_period_days 必须是非负整数: {self.holding_period_days!r}")
+        if self.holding_period_mode == "none" and self.holding_period_days != 0:
+            raise FundRuleError(
+                f"holding_period_mode=none 时 holding_period_days 必须为 0: {self.holding_period_days!r}")
+        if self.holding_period_mode in ("lock", "rolling") \
+                and self.holding_period_days <= 0:
+            raise FundRuleError(
+                f"holding_period_mode={self.holding_period_mode} 时 "
+                f"holding_period_days 必须为正整数: {self.holding_period_days!r}")
         object.__setattr__(self, "purchase_fee_tiers",
                            tuple(self.purchase_fee_tiers or ()))
         object.__setattr__(self, "redeem_fee_tiers",

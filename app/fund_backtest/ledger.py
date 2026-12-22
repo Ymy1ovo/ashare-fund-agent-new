@@ -14,6 +14,7 @@ from datetime import date
 from typing import Any
 
 from app.fund_backtest.fees import calc_holding_days, resolve_purchase_fee, resolve_redeem_fee
+from app.fund_backtest.holding import holding_period_state, summarize_redeemable
 from app.fund_backtest.models import (
     DividendEvent, DividendRecord, FeeBreakdown, FundBacktestError, FundRuleError,
     FundRuleSpec,
@@ -91,6 +92,20 @@ class FundLedger:
     def total_shares(self, fund_code: str | None = None) -> float:
         return sum(lot.remaining_shares for lot in self.lots
                    if fund_code is None or lot.fund_code == fund_code)
+
+    def redeemable_shares(self, fund_code: str, trade_date: Any,
+                          rule: FundRuleSpec) -> float:
+        """指定申请日可赎回份额（排除在途预占与持有期锁定份额）。"""
+        return summarize_redeemable(
+            self.lots, self._reserved_by_lot(), fund_code, trade_date, rule
+        )["redeemable"]
+
+    def locked_shares(self, fund_code: str, trade_date: Any,
+                      rule: FundRuleSpec) -> float:
+        """指定申请日因持有期锁定而不可赎回的份额。"""
+        return summarize_redeemable(
+            self.lots, self._reserved_by_lot(), fund_code, trade_date, rule
+        )["locked"]
 
     # ---------- purchase ----------
     def submit_purchase(self, order: OrderRequest, rule: FundRuleSpec,
@@ -184,6 +199,14 @@ class FundLedger:
         if need > available + 1e-9:
             raise InsufficientSharesError(
                 f"可用份额不足: 需要 {need}, 可用 {available}")
+        summary = summarize_redeemable(
+            self.lots, reserved, order.fund_code, order.trade_date, rule)
+        if need > float(summary["redeemable"]) + 1e-9:
+            raise InsufficientSharesError(
+                f"可用份额不足（持有期锁定）: 需要 {need}, "
+                f"可赎回 {float(summary['redeemable'])}, "
+                f"锁定 {float(summary['locked'])}, "
+                f"下一开放日 {summary['next_open_date']}")
         allocations: list[dict[str, Any]] = []
         remaining_need = need
         for lot in self._sorted_lots():
@@ -194,9 +217,15 @@ class FundLedger:
             free = lot.remaining_shares - reserved.get(lot.lot_id, 0.0)
             if free <= 1e-12:
                 continue
+            state = holding_period_state(lot, order.trade_date, rule)
+            if state["locked"]:
+                continue
             take = min(free, remaining_need)
             allocations.append({"lot_id": lot.lot_id, "shares": take})
             remaining_need -= take
+        if remaining_need > 1e-9:
+            raise InsufficientSharesError(
+                f"可用份额不足（持有期锁定）: 需要 {need}, 剩余未分配 {remaining_need}")
         pending = PendingOrder(
             order_id=order.order_id, fund_code=order.fund_code, side="redeem",
             trade_date=order.trade_date, confirm_date=str(confirm_date)[:10],

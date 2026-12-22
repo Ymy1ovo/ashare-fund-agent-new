@@ -24,6 +24,7 @@ from app.fund_backtest.adapter import (  # noqa: E402
 from app.fund_backtest.engine import (  # noqa: E402
     FundBacktestConfig, build_dca_orders, build_lump_sum_order,
 )
+from app.fund_backtest.holding import normalize_holding_period  # noqa: E402
 from app.fund_backtest.metrics import format_summary_dict  # noqa: E402
 from app.fund_backtest.report_export import (  # noqa: E402
     build_confirmations_csv, build_dividends_csv, build_equity_curve_csv,
@@ -36,6 +37,11 @@ from app.fund_backtest.models import (  # noqa: E402
 
 SANDBOX_NOTICE = "研究沙盒：仅用于历史数据回测研究，不构成正式投资建议；三项业务门禁当前关闭"
 MANUAL_RULE_SOURCE = "用户假设费率，未验证"
+HOLDING_MODE_LABELS = {
+    "无持有期限制": "none",
+    "最短持有期锁定": "lock",
+    "滚动持有期": "rolling",
+}
 
 
 def default_db_path() -> Path:
@@ -54,6 +60,8 @@ def gate_banner_text(gates: dict[str, Any]) -> str:
 
 def fund_label(fund: dict[str, Any]) -> str:
     tag = "[有费率]" if fund.get("has_complete_fees") else "[需手动假设费率]"
+    if fund.get("holding_period_hint"):
+        tag += "[持有期提示]"
     return (
         f"{fund.get('share_class_code', '')} {fund.get('fund_name', '')}｜"
         f"净值 {fund.get('nav_count', 0)} 条"
@@ -69,7 +77,9 @@ def build_manual_rule(fund_code: str, *, purchase_rate: float,
                       redeem_settle_days: int = 3,
                       purchase_discount: float = 1.0,
                       purchase_fee_mode: str = "outer",
-                      min_purchase_amount: float = 10.0) -> FundRuleSpec:
+                      min_purchase_amount: float = 10.0,
+                      holding_period_mode: str = "none",
+                      holding_period_days: int = 0) -> FundRuleSpec:
     """手动假设费率规则；未显式确认时 fail-closed，禁止静默套用。"""
     if not confirmed:
         raise FundRuleError(
@@ -101,6 +111,8 @@ def build_manual_rule(fund_code: str, *, purchase_rate: float,
             min_purchase_amount=min_purchase_amount,
             rule_source=MANUAL_RULE_SOURCE,
             rule_verified=False,
+            holding_period_mode=holding_period_mode,
+            holding_period_days=holding_period_days,
         )
     except (TypeError, ValueError) as exc:
         raise FundRuleError(f"手动假设费率非法: {exc}") from exc
@@ -108,6 +120,16 @@ def build_manual_rule(fund_code: str, *, purchase_rate: float,
 
 def pct_text(value: float | None) -> str:
     return "N/A" if value is None else f"{value * 100:.2f}%"
+
+
+def validate_holding_period_choice(fund: dict[str, Any], mode: str,
+                                   days: int) -> tuple[str, int]:
+    """校验页面持有期选择；名称含持有期特征但选择 none 时 fail-closed。"""
+    hp_mode, hp_days = normalize_holding_period(mode, days)
+    if fund.get("holding_period_hint") and hp_mode == "none":
+        raise FundRuleError(
+            "该基金名称含持有期/滚动持有特征，禁止按无持有期规则运行（fail-closed）")
+    return hp_mode, hp_days
 
 
 def main() -> None:
@@ -161,6 +183,18 @@ def main() -> None:
                                          key="fb_redeem_confirm")
         redeem_settle = st.number_input("赎回到账天数（T+）", min_value=0, value=3, step=1,
                                         key="fb_redeem_settle")
+        holding_label = st.selectbox(
+            "持有期规则", list(HOLDING_MODE_LABELS),
+            index=1 if fund.get("holding_period_hint") else 0,
+            key="fb_holding_mode")
+        holding_days = st.number_input(
+            "持有期天数（自然日）", min_value=0, value=0, step=1,
+            key="fb_holding_days")
+    holding_mode_code = HOLDING_MODE_LABELS[holding_label]
+    if fund.get("holding_period_hint"):
+        st.warning(
+            "该基金名称含持有期/滚动持有特征，但数据库无结构化持有期天数；"
+            "请显式选择持有期规则并填写天数（fail-closed，不自动推断）。")
     manual_rule = None
     overrides: Any = None
     if fund["has_complete_fees"]:
@@ -188,6 +222,8 @@ def main() -> None:
             "redeem_settle_days": int(redeem_settle),
             "purchase_discount": float(discount),
             "purchase_fee_mode": "outer" if fee_mode_label == "外扣法" else "inner",
+            "holding_period_mode": holding_mode_code,
+            "holding_period_days": int(holding_days),
         }
     else:
         st.warning("该基金库内缺少完整费率规则：必须显式确认手动假设费率后才能运行。")
@@ -220,6 +256,8 @@ def main() -> None:
             return [build_lump_sum_order(code, first_day, float(lump_amount))]
 
         try:
+            holding_mode_code, holding_days_int = validate_holding_period_choice(
+                fund, holding_mode_code, int(holding_days))
             cfg = FundBacktestConfig(
                 start_date=start_day.isoformat(), end_date=end_day.isoformat(),
                 initial_cash=float(initial_cash), allow_end_pending=True,
@@ -233,7 +271,9 @@ def main() -> None:
                     redeem_confirm_days=int(redeem_confirm),
                     redeem_settle_days=int(redeem_settle),
                     purchase_discount=float(discount),
-                    purchase_fee_mode="outer" if fee_mode_label == "外扣法" else "inner")
+                    purchase_fee_mode="outer" if fee_mode_label == "外扣法" else "inner",
+                    holding_period_mode=holding_mode_code,
+                    holding_period_days=int(holding_days))
             else:
                 rule_overrides = overrides
             result, summary = run_fund_backtest_from_db(

@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-16 场外基金回测进阶（三）：持有期锁定 / 滚动持有基金规则
+- 新增 `app/fund_backtest/holding.py` 与 `tests/test_3b16_holding_period.py`；`FundRuleSpec` 增加 `holding_period_mode`（none/lock/rolling）与 `holding_period_days`；仅同步 3 个守卫测试白名单追加 `holding.py`。
+- 账本 `submit_redeem` 按赎回申请日校验持有期：lock 自确认日起锁定 N 个自然日，rolling 仅每 N 个自然日到期日可赎回；FIFO 仅消耗可赎回批次，锁定不足整笔拒绝（含持有期锁定原因），不部分成交、不静默跳过；默认 none 完全兼容。
+- 只读 DB 适配与页面 6/8 支持显式持有期配置；库内无结构化持有期天数，基金名称含持有期/滚动持有/最短持有特征但未显式配置或显式 none 一律 fail-closed。
+- 专项 `17 passed in 15.20s`；相关回归 `406 passed in 29.34s`；完整 pytest `5045 passed, 1 warning in 1513.87s (0:25:13)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B16_holding_period.md`；证据：`reports/evidence/phase3B16/`。
+
 ## 2026-12-22 — 阶段 3B-15 场外基金回测进阶（二）：回测结果只读导出报告（Markdown / HTML / CSV）
 - 新增 `app/fund_backtest/report_export.py` 与 `tests/test_3b15_report_export.py`；在 `app/fund_backtest/__init__.py` 导出报告 API；仅同步 3 个守卫测试白名单追加 `report_export.py`。
 - 只读消费内存回测结果（可带多基金拆解），不触碰数据库；对研究标识、逐日/最终对账、起止日期、终值、费用、分红、笔数与拆解合计做 fail-closed 校验；Markdown/HTML/汇总/权益/确认/分红/被拒/拆解 CSV 均带门禁状态与研究沙盒标识，缺失数值显示 N/A 或空值不填 0，HTML 全量转义，文件导出拒绝覆盖。

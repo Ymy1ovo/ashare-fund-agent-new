@@ -18,6 +18,9 @@ from app.fund.models import NavRecord
 from app.fund_backtest.engine import (
     FundBacktestConfig, FundBacktestEngine, FundBacktestResult, nav_records_to_map,
 )
+from app.fund_backtest.holding import (
+    detect_holding_period_hint, normalize_holding_period,
+)
 from app.fund_backtest.metrics import FundPerformanceSummary, summarize_fund_backtest
 from app.fund_backtest.models import (
     DividendEvent, FeeTier, FundRuleError, FundRuleSpec, OrderRequest,
@@ -163,22 +166,63 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
                        redeem_confirm_days: int = 1, redeem_settle_days: int = 3,
                        purchase_discount: float = 1.0,
                        purchase_fee_mode: str = "outer",
-                       require_fee_tiers: bool = True) -> FundRuleSpec:
-    """从 DB 费率档位构造规则；require_fee_tiers 时任一侧为空即 fail-closed。"""
+                       require_fee_tiers: bool = True,
+                       holding_period_mode: str | None = None,
+                       holding_period_days: int | None = None) -> FundRuleSpec:
+    """从 DB 费率档位构造规则；require_fee_tiers 时任一侧为空即 fail-closed。
+
+    持有期规则：DB 无结构化持有期天数字段，默认 none/0；若基金名称含
+    持有期/滚动持有特征，必须显式提供 holding_period_mode/holding_period_days，
+    否则 fail-closed（禁止静默按普通开放式基金处理）。
+    """
     purchase_tiers, redeem_tiers = load_fund_fee_tiers(db_path, fund_code)
     if require_fee_tiers and (not purchase_tiers or not redeem_tiers):
         raise FundRuleError(
             f"{fund_code} 费率档位缺失（purchase={len(purchase_tiers)}, "
             f"redeem={len(redeem_tiers)}），拒绝构造规则（fail-closed）")
     min_purchase = 10.0
+    hint = False
     conn = _ro_connect(db_path)
     try:
-        _share_id, raw_min = _resolve_share_class(conn, fund_code)
+        share_id, raw_min = _resolve_share_class(conn, fund_code)
         if isinstance(raw_min, (int, float)) and not isinstance(raw_min, bool) \
                 and math.isfinite(float(raw_min)) and float(raw_min) > 0:
             min_purchase = float(raw_min)
+        name_rows = _query(
+            conn,
+            "SELECT share_class_name, fund_id FROM fund_share_classes "
+            "WHERE share_class_id = ?", (share_id,), what=f"{fund_code} 名称查询")
+        if name_rows:
+            share_name = name_rows[0]["share_class_name"]
+            master_name = ""
+            try:
+                master_rows = conn.execute(
+                    "SELECT fund_name FROM fund_master WHERE fund_id = ?",
+                    (name_rows[0]["fund_id"],)).fetchall()
+                if master_rows:
+                    master_name = master_rows[0]["fund_name"]
+            except sqlite3.Error:
+                # 旧库 fund_master 可能无 fund_name 列；仅影响名称提示，不阻断旧库兼容
+                master_name = ""
+            hint = detect_holding_period_hint(share_name, master_name)
     finally:
         conn.close()
+    if (holding_period_mode is None) != (holding_period_days is None):
+        raise FundRuleError(
+            "holding_period_mode 与 holding_period_days 必须同时提供（fail-closed）")
+    if holding_period_mode is None:
+        if hint:
+            raise FundRuleError(
+                f"{fund_code} 名称含持有期/滚动持有特征，但库内无结构化持有期天数，"
+                "必须显式提供 holding_period_mode/holding_period_days（fail-closed）")
+        hp_mode, hp_days = "none", 0
+    else:
+        hp_mode, hp_days = normalize_holding_period(
+            holding_period_mode, holding_period_days)
+        if hint and hp_mode == "none":
+            raise FundRuleError(
+                f"{fund_code} 名称含持有期/滚动持有特征，禁止显式按无持有期处理"
+                "（fail-closed）")
     return FundRuleSpec(
         fund_code=fund_code,
         purchase_confirm_days=purchase_confirm_days,
@@ -188,7 +232,9 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
         redeem_fee_tiers=redeem_tiers,
         purchase_fee_mode=purchase_fee_mode,
         purchase_discount=purchase_discount,
-        min_purchase_amount=min_purchase)
+        min_purchase_amount=min_purchase,
+        holding_period_mode=hp_mode,
+        holding_period_days=hp_days)
 
 
 def load_fund_dividends(db_path, fund_code, start_date, end_date) -> list[DividendEvent]:
@@ -229,6 +275,8 @@ def list_funds_for_backtest(db_path) -> list[dict[str, Any]]:
             SELECT sc.share_class_code AS code,
                    COALESCE(NULLIF(sc.share_class_name, ''), m.fund_name,
                             sc.share_class_code) AS fund_name,
+                   sc.share_class_name AS share_class_name,
+                   m.fund_name AS master_fund_name,
                    COUNT(n.nav_date) AS nav_count,
                    MIN(n.nav_date) AS min_nav_date,
                    MAX(n.nav_date) AS max_nav_date,
@@ -255,6 +303,8 @@ def list_funds_for_backtest(db_path) -> list[dict[str, Any]]:
         out.append({
             "share_class_code": str(row["code"]),
             "fund_name": str(row["fund_name"] or row["code"]),
+            "holding_period_hint": detect_holding_period_hint(
+                row["share_class_name"], row["master_fund_name"]),
             "nav_count": int(row["nav_count"] or 0),
             "min_nav_date": str(row["min_nav_date"]) if row["min_nav_date"] else None,
             "max_nav_date": str(row["max_nav_date"]) if row["max_nav_date"] else None,
@@ -284,7 +334,8 @@ def run_fund_backtest_from_db(db_path, config: FundBacktestConfig, fund_code: st
     elif isinstance(rule_overrides, Mapping):
         allowed = {"purchase_confirm_days", "redeem_confirm_days",
                    "redeem_settle_days", "purchase_discount",
-                   "purchase_fee_mode", "require_fee_tiers"}
+                   "purchase_fee_mode", "require_fee_tiers",
+                   "holding_period_mode", "holding_period_days"}
         unknown = set(rule_overrides) - allowed
         if unknown:
             raise FundRuleError(f"rule_overrides 含未知键: {sorted(unknown)}")

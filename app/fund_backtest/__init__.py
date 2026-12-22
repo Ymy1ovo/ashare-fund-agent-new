@@ -12,6 +12,10 @@ from app.fund_backtest.fees import (
     calc_holding_days, resolve_purchase_fee, resolve_redeem_fee,
 )
 from app.fund_backtest.ledger import FundLedger
+from app.fund_backtest.holding import (
+    VALID_HOLDING_PERIOD_MODES, detect_holding_period_hint, holding_period_state,
+    normalize_holding_period, summarize_redeemable,
+)
 from app.fund_backtest.metrics import (
     FundPerformanceSummary, calc_daily_returns, calc_max_drawdown,
     format_summary_dict, summarize_fund_backtest,
@@ -54,4 +58,6 @@ __all__ = [
     "build_summary_csv", "build_equity_curve_csv", "build_confirmations_csv",
     "build_dividends_csv", "build_rejected_orders_csv", "build_breakdown_csv",
     "export_backtest_report", "validate_report_inputs",
+    "VALID_HOLDING_PERIOD_MODES", "detect_holding_period_hint",
+    "holding_period_state", "normalize_holding_period", "summarize_redeemable",
 ]

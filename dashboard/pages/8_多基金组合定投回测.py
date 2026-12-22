@@ -21,6 +21,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.fund_backtest.adapter import list_funds_for_backtest  # noqa: E402
 from app.fund_backtest.engine import FundBacktestConfig  # noqa: E402
+from app.fund_backtest.holding import normalize_holding_period  # noqa: E402
 from app.fund_backtest.models import FundBacktestError, FundRuleError  # noqa: E402
 from app.fund_backtest.portfolio import (  # noqa: E402
     PortfolioFundPlan, format_portfolio_summary_dict, portfolio_breakdown,
@@ -34,6 +35,11 @@ from app.fund_backtest.report_export import (  # noqa: E402
 from app.gates import report_gate_dict  # noqa: E402
 
 SANDBOX_NOTICE = "研究沙盒：仅用于历史数据回测研究，不构成正式投资建议；三项业务门禁当前关闭"
+HOLDING_MODE_LABELS = {
+    "无持有期限制": "none",
+    "最短持有期锁定": "lock",
+    "滚动持有期": "rolling",
+}
 
 
 def database_path() -> Path:
@@ -92,7 +98,9 @@ def build_rule_overrides(selected_codes: list[str], *,
                          redeem_confirm_days: int,
                          redeem_settle_days: int,
                          purchase_discount: float,
-                         purchase_fee_mode: str) -> dict[str, dict[str, Any]]:
+                         purchase_fee_mode: str,
+                         holding_period_mode: str = "none",
+                         holding_period_days: int = 0) -> dict[str, dict[str, Any]]:
     if not selected_codes:
         raise FundRuleError("至少选择 1 只基金")
     if purchase_fee_mode not in ("outer", "inner"):
@@ -109,12 +117,16 @@ def build_rule_overrides(selected_codes: list[str], *,
             raise FundRuleError(f"{name} 必须是非负整数: {value!r}")
     if redeem_settle_days < redeem_confirm_days:
         raise FundRuleError("redeem_settle_days 必须 >= redeem_confirm_days")
+    hp_mode, hp_days = normalize_holding_period(holding_period_mode,
+                                                holding_period_days)
     common = {
         "purchase_confirm_days": int(purchase_confirm_days),
         "redeem_confirm_days": int(redeem_confirm_days),
         "redeem_settle_days": int(redeem_settle_days),
         "purchase_discount": float(purchase_discount),
         "purchase_fee_mode": purchase_fee_mode,
+        "holding_period_mode": hp_mode,
+        "holding_period_days": hp_days,
     }
     return {code: dict(common) for code in selected_codes}
 
@@ -339,6 +351,17 @@ def main() -> None:
                                          value=1, step=1, key="pfb_redeem_confirm")
         redeem_settle = st.number_input("赎回到账天数（T+）", min_value=0, value=3,
                                         step=1, key="pfb_redeem_settle")
+        holding_label = st.selectbox(
+            "持有期规则（统一应用到所选基金）", list(HOLDING_MODE_LABELS),
+            key="pfb_holding_mode")
+        holding_days = st.number_input(
+            "持有期天数（自然日，统一应用）", min_value=0, value=0, step=1,
+            key="pfb_holding_days")
+    holding_mode_code = HOLDING_MODE_LABELS[holding_label]
+    if any(f.get("holding_period_hint") for f in selected_funds):
+        st.warning(
+            "所选基金名称含持有期/滚动持有特征，但数据库无结构化持有期天数；"
+            "必须显式选择持有期规则并填写天数（fail-closed，不自动推断）。")
     amounts_by_code: dict[str, float] = {}
     if selected_codes:
         st.subheader("各基金金额设置")
@@ -368,7 +391,9 @@ def main() -> None:
                 redeem_confirm_days=int(redeem_confirm),
                 redeem_settle_days=int(redeem_settle),
                 purchase_discount=float(discount),
-                purchase_fee_mode="outer" if fee_mode_label == "外扣法" else "inner")
+                purchase_fee_mode="outer" if fee_mode_label == "外扣法" else "inner",
+                holding_period_mode=holding_mode_code,
+                holding_period_days=int(holding_days))
             cfg = FundBacktestConfig(
                 start_date=start_day.isoformat(), end_date=end_day.isoformat(),
                 initial_cash=float(initial_cash), allow_end_pending=True,
