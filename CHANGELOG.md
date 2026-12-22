@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-19 P2 产品化（二）：每日研究日报历史归档、列表与对比查看
+- 新增 `app/fund_research_workbench/daily_report_history.py`、`dashboard/pages/10_历史研究日报.py` 与 `tests/test_3b19_daily_report_history.py`；在 `app/fund_research_workbench/__init__.py` 导出历史 API。
+- 归档复用 `export_daily_report` 只追加不覆盖；列表只读扫描历史目录按日期倒序，损坏/缺 JSON 标记 invalid，非法文件名 fail-closed；支持加载指定日报与对比数据/前瞻摘要变化；页面 10 提供历史列表/查看/对比。
+- 不写正式库、无迁移、不改 23:00 前瞻采集任务；所有结果带 research_only=True / is_formal_advice=False 与门禁状态。
+- 专项 `5 passed in 14.93s`；相关回归 `436 passed in 39.89s`；完整 pytest `5065 passed, 1 warning in 1443.37s (0:24:03)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B19_daily_report_history.md`；证据：`reports/evidence/phase3B19/`。
+
 ## 2026-12-22 — 阶段 3B-18 P2 产品化（一）：每日基金研究日报生成（只读研究沙盒）
 - 新增 `app/fund_research_workbench/daily_report.py`、`scripts/generate_daily_research_report.py`、`dashboard/pages/9_每日研究日报.py` 与 `tests/test_3b18_daily_report.py`；在 `app/fund_research_workbench/__init__.py` 导出 API。
 - 数据库只读（mode=ro + query_only=ON）汇总基金/份额/净值/费率/分红/数据质量；前瞻目录只读汇总 registry 观察、报告日新增、最新前瞻净值、滞后天数与响应归档；缺失显示 N/A/不可用不填 0。

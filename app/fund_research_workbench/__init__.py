@@ -11,6 +11,10 @@ from app.fund_research_workbench.daily_report import (
     DAILY_REPORT_NOTE, build_daily_research_report, export_daily_report,
     load_data_summary, load_forward_summary, render_daily_report_markdown,
 )
+from app.fund_research_workbench.daily_report_history import (
+    HISTORY_NOTE, HISTORY_PREFIX, archive_daily_report, compare_daily_reports,
+    list_daily_reports, load_daily_report,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -19,4 +23,6 @@ __all__ = [
     "database_path", "load_research_snapshot", "ro_connect", "ro_session",
     "DAILY_REPORT_NOTE", "build_daily_research_report", "export_daily_report",
     "load_data_summary", "load_forward_summary", "render_daily_report_markdown",
+    "HISTORY_NOTE", "HISTORY_PREFIX", "archive_daily_report",
+    "compare_daily_reports", "list_daily_reports", "load_daily_report",
 ]
