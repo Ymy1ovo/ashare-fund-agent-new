@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-22 P2 产品化（五）：用户参数配置与非技术用户验收
+- 新增 `app/fund_research_workbench/user_config.py`、`dashboard/pages/12_用户配置.py`、`reports/non_technical_user_guide.md` 与 `tests/test_3b22_user_config.py`；`__init__.py` 导出用户配置 API。
+- 配置校验风险偏好/投资期限/可接受回撤/自选基金/风险预警阈值；独立存储 `current.json` + 只追加 `history.jsonl`，不写正式库；损坏/非法配置 fail-closed；页面 12 可查看/保存配置与历史。
+- 提供覆盖页面 6～12 的非技术用户操作指南（启动、导航、操作路径、安全说明、常见问题）；不改 23:00 前瞻采集任务。
+- 专项 `4 passed in 16.82s`；相关回归 `450 passed in 52.57s`；完整 pytest `5079 passed, 1 warning in 1622.77s (0:27:02)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B22_user_config.md`；证据：`reports/evidence/phase3B22/`。
+
 ## 2026-12-22 — 阶段 3B-21 P2 产品化（四）：持仓偏离与风险预警页面（Streamlit 只读研究沙盒）
 - 新增 `dashboard/pages/11_持仓偏离与风险预警.py`、`tests/test_3b21_risk_alert_page.py`；`risk_alerts.py` 新增只读 `list_portfolios_ro` 并导出。
 - 页面支持只读选择组合或手工持仓/指标/目标权重 JSON，配置集中度/现金/回撤/波动/净值滞后/偏离容差阈值，展示 Markdown 与事件表并下载 Markdown/JSON；缺失指标显式 missing 不填 0。

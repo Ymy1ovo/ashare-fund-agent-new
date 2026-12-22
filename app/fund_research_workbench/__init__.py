@@ -20,6 +20,10 @@ from app.fund_research_workbench.risk_alerts import (
     export_risk_alerts, list_portfolios_ro, load_portfolio_holdings_ro,
     render_risk_alert_markdown, validate_holdings,
 )
+from app.fund_research_workbench.user_config import (
+    USER_CONFIG_NOTE, VALID_RISK_PREFERENCES, UserConfig, list_config_history,
+    load_user_config, save_user_config, validate_user_config,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -33,4 +37,7 @@ __all__ = [
     "RISK_ALERT_NOTE", "RiskAlertConfig", "evaluate_portfolio_risk_alerts",
     "export_risk_alerts", "load_portfolio_holdings_ro",
     "render_risk_alert_markdown", "validate_holdings", "list_portfolios_ro",
+    "USER_CONFIG_NOTE", "VALID_RISK_PREFERENCES", "UserConfig",
+    "list_config_history", "load_user_config", "save_user_config",
+    "validate_user_config",
 ]
