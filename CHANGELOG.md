@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-14 多基金组合级定投回测 + Streamlit 工作台
+
+- 新增 `app/fund_backtest/portfolio.py`、`dashboard/pages/8_多基金组合定投回测.py` 与 `tests/test_3b14_portfolio_backtest.py`；复用既有回测引擎/账本/指标，不修改其核心逻辑，仅同步 3 个守卫测试白名单加入 `portfolio.py`。
+- 组合计划支持多基金共享现金池、单笔/定投（every_n_days / monthly_first / weekly_first）按计划顺序下单、现金不足显式拒绝、分基金费用/分红/被拒拆解与总额 fail-closed 校验；只读 DB 适配与 Streamlit 研究沙盒工作台。
+- 专项 `26 passed in 15.19s`；相关回归 `353 passed in 24.89s`；完整 pytest `5018 passed, 1 warning in 1554.20s (0:25:54)`，0 failed、0 skipped、exit 0。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B14_portfolio_backtest.md`；证据：`reports/evidence/phase3B14/`。
+
 ## 2026-12-21 — 阶段 3B-13 场外基金筛选、详情与多基金对比工作台
 
 - 新增 `app/fund_research_workbench/`（只读数据层 + 服务层）与 `dashboard/pages/7_基金筛选与对比.py`；所有页面与汇总显式携带 `research_only=True / is_formal_advice=False`，三项门禁保持关闭。

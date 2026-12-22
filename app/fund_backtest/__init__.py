@@ -22,6 +22,10 @@ from app.fund_backtest.models import (
     InsufficientBalanceError, InsufficientSharesError, OrderRequest,
     PendingOrder, ShareLot, TradeConfirmation,
 )
+from app.fund_backtest.portfolio import (
+    PortfolioFundPlan, build_portfolio_orders, format_portfolio_summary_dict,
+    portfolio_breakdown, run_portfolio_backtest, run_portfolio_backtest_from_db,
+)
 
 __all__ = [
     "DailyEquityPoint", "FeeBreakdown", "FeeTier", "FundBacktestConfig",
@@ -38,4 +42,6 @@ __all__ = [
     "build_rule_from_db", "list_funds_for_backtest", "load_fund_fee_tiers",
     "load_fund_dividends", "load_fund_nav_map",
     "run_fund_backtest_from_db",
+    "PortfolioFundPlan", "build_portfolio_orders", "format_portfolio_summary_dict",
+    "portfolio_breakdown", "run_portfolio_backtest", "run_portfolio_backtest_from_db",
 ]
