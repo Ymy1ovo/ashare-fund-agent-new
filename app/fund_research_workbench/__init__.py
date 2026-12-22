@@ -15,6 +15,11 @@ from app.fund_research_workbench.daily_report_history import (
     HISTORY_NOTE, HISTORY_PREFIX, archive_daily_report, compare_daily_reports,
     list_daily_reports, load_daily_report,
 )
+from app.fund_research_workbench.risk_alerts import (
+    RISK_ALERT_NOTE, RiskAlertConfig, evaluate_portfolio_risk_alerts,
+    export_risk_alerts, load_portfolio_holdings_ro,
+    render_risk_alert_markdown, validate_holdings,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -25,4 +30,7 @@ __all__ = [
     "load_data_summary", "load_forward_summary", "render_daily_report_markdown",
     "HISTORY_NOTE", "HISTORY_PREFIX", "archive_daily_report",
     "compare_daily_reports", "list_daily_reports", "load_daily_report",
+    "RISK_ALERT_NOTE", "RiskAlertConfig", "evaluate_portfolio_risk_alerts",
+    "export_risk_alerts", "load_portfolio_holdings_ro",
+    "render_risk_alert_markdown", "validate_holdings",
 ]
