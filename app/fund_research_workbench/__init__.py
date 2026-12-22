@@ -24,6 +24,10 @@ from app.fund_research_workbench.user_config import (
     USER_CONFIG_NOTE, VALID_RISK_PREFERENCES, UserConfig, list_config_history,
     load_user_config, save_user_config, validate_user_config,
 )
+from app.fund_research_workbench.data_gap_audit import (
+    DATA_GAP_NOTE, audit_data_coverage, export_data_gap_audit,
+    render_data_gap_audit_markdown,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -40,4 +44,6 @@ __all__ = [
     "USER_CONFIG_NOTE", "VALID_RISK_PREFERENCES", "UserConfig",
     "list_config_history", "load_user_config", "save_user_config",
     "validate_user_config",
+    "DATA_GAP_NOTE", "audit_data_coverage", "export_data_gap_audit",
+    "render_data_gap_audit_markdown",
 ]

@@ -26,7 +26,7 @@ USER_CONFIG_NOTE = (
     "用户参数配置仅用于研究沙盒中的筛选/风险预警默认阈值，不构成任何正式投资建议；"
     "配置独立存储，不写入正式数据库。"
 )
-_CODE_RE = re.compile(r"^\d{6}$")
+_CODE_RE = re.compile(r"^[0-9]{6}$")
 _FIELDS = (
     "risk_preference", "investment_horizon_years", "max_acceptable_drawdown",
     "watchlist", "max_single_fund_weight", "max_top3_weight", "max_cash_weight",

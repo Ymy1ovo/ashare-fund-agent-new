@@ -52,6 +52,7 @@ def test_user_config_validation():
         {"max_acceptable_drawdown": 0},
         {"max_acceptable_drawdown": 1.1},
         {"watchlist": ["12345"]},
+        {"watchlist": ["０００００１"]},
         {"watchlist": ["000001", "000001"]},
         {"watchlist": "000001"},
         {"max_single_fund_weight": 0},
@@ -170,5 +171,4 @@ def test_non_technical_guide_content():
     for word in FORBIDDEN:
         assert word not in text, word
     for p in range(6, 13):
-        assert f"dashboard/pages/{p}_" in "\n".join(
-            str(x.relative_to(ROOT).as_posix()) for x in (ROOT / "dashboard" / "pages").glob(f"{p}_*.py")) or p in (6, 7, 8, 9, 10, 11, 12)
+        assert list((ROOT / "dashboard" / "pages").glob(f"{p}_*.py")), p

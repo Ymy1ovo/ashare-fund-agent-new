@@ -205,17 +205,44 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
                 # 旧库 fund_master 可能无 fund_name 列；仅影响名称提示，不阻断旧库兼容
                 master_name = ""
             hint = detect_holding_period_hint(share_name, master_name)
+        structured_hp = None
+        try:
+            hp_table = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' "
+                "AND name='fund_holding_period_rules'").fetchone()
+            if hp_table is not None:
+                hp_rows = conn.execute(
+                    "SELECT holding_period_mode, holding_period_days "
+                    "FROM fund_holding_period_rules WHERE share_class_id=?",
+                    (share_id,)).fetchall()
+                if len(hp_rows) > 1:
+                    raise FundRuleError(
+                        f"{fund_code} 存在多条结构化持有期规则（fail-closed）")
+                if hp_rows:
+                    structured_hp = normalize_holding_period(
+                        hp_rows[0]["holding_period_mode"],
+                        hp_rows[0]["holding_period_days"])
+        except sqlite3.Error:
+            # 结构化持有期表结构不完整时 fail-closed
+            raise FundRuleError(
+                f"{fund_code} fund_holding_period_rules 表查询失败（fail-closed）")
     finally:
         conn.close()
     if (holding_period_mode is None) != (holding_period_days is None):
         raise FundRuleError(
             "holding_period_mode 与 holding_period_days 必须同时提供（fail-closed）")
     if holding_period_mode is None:
-        if hint:
+        if structured_hp is not None:
+            if hint and structured_hp[0] == "none":
+                raise FundRuleError(
+                    f"{fund_code} 名称含持有期特征但结构化规则为 none（fail-closed）")
+            hp_mode, hp_days = structured_hp
+        elif hint:
             raise FundRuleError(
                 f"{fund_code} 名称含持有期/滚动持有特征，但库内无结构化持有期天数，"
                 "必须显式提供 holding_period_mode/holding_period_days（fail-closed）")
-        hp_mode, hp_days = "none", 0
+        else:
+            hp_mode, hp_days = "none", 0
     else:
         hp_mode, hp_days = normalize_holding_period(
             holding_period_mode, holding_period_days)

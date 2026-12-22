@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-23 P2 产品化（六）：数据覆盖只读审计与补强准备
+- 新增 `app/fund_research_workbench/data_gap_audit.py`、`scripts/audit_fund_data_coverage.py` 与 `tests/test_3b23_data_gap_audit.py`；`adapter.py` 支持可选结构化持有期表 `fund_holding_period_rules` 只读加载；`__init__.py` 导出审计 API。
+- 正式库只读审计：120 基金/149 份额/245656 净值（最新 2026-11-23）/376 分红；管理费+托管费仅 12/149 份额；持有期名称提示 12 个、结构化表不存在、min_holding 全 NULL；组合表 0 行；年度费率列全 NULL。缺口显式列出，不伪造/不填 0、不写正式库。
+- 顺手修复 3B-22 非阻塞项：自选代码正则改为 ASCII `[0-9]{6}`，页面 6～12 存在性断言改为真实文件检查。
+- 专项 `4 passed in 13.58s`；相关回归 `454 passed in 50.03s`；完整 pytest `5083 passed, 1 warning in 1751.63s (0:29:11)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B23_data_gap_audit.md`；证据：`reports/evidence/phase3B23/`（含正式库只读审计报告）。
+
 ## 2026-12-22 — 阶段 3B-22 P2 产品化（五）：用户参数配置与非技术用户验收
 - 新增 `app/fund_research_workbench/user_config.py`、`dashboard/pages/12_用户配置.py`、`reports/non_technical_user_guide.md` 与 `tests/test_3b22_user_config.py`；`__init__.py` 导出用户配置 API。
 - 配置校验风险偏好/投资期限/可接受回撤/自选基金/风险预警阈值；独立存储 `current.json` + 只追加 `history.jsonl`，不写正式库；损坏/非法配置 fail-closed；页面 12 可查看/保存配置与历史。
