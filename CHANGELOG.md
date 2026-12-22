@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-24 P2 产品化（七）：场外基金研究只读 API（FastAPI）
+- 新增 `app/api/fund_research.py` 与 `tests/test_3b24_fund_research_api.py`；`app/main.py` 注册 `/api/fund-research` 只读路由。
+- 提供 `/gates`、`/funds`、`/data-gap-audit`、`/daily-report`、`/risk-alerts/evaluate`；全部带 `research_only=True / is_formal_advice=False` 与三门禁状态；只读 DB/纯内存计算，不提供写入/交易接口。
+- 专项 `3 passed, 1 warning in 17.30s`；相关回归 `479 passed, 1 warning in 64.49s`；完整 pytest `5086 passed, 1 warning in 1347.60s (0:22:27)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B24_fund_research_api.md`；证据：`reports/evidence/phase3B24/`。
+
 ## 2026-12-22 — 阶段 3B-23 P2 产品化（六）：数据覆盖只读审计与补强准备
 - 新增 `app/fund_research_workbench/data_gap_audit.py`、`scripts/audit_fund_data_coverage.py` 与 `tests/test_3b23_data_gap_audit.py`；`adapter.py` 支持可选结构化持有期表 `fund_holding_period_rules` 只读加载；`__init__.py` 导出审计 API。
 - 正式库只读审计：120 基金/149 份额/245656 净值（最新 2026-11-23）/376 分红；管理费+托管费仅 12/149 份额；持有期名称提示 12 个、结构化表不存在、min_holding 全 NULL；组合表 0 行；年度费率列全 NULL。缺口显式列出，不伪造/不填 0、不写正式库。
