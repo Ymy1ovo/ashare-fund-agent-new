@@ -26,6 +26,12 @@ from app.fund_backtest.portfolio import (
     PortfolioFundPlan, build_portfolio_orders, format_portfolio_summary_dict,
     portfolio_breakdown, run_portfolio_backtest, run_portfolio_backtest_from_db,
 )
+from app.fund_backtest.report_export import (
+    build_breakdown_csv, build_confirmations_csv, build_dividends_csv,
+    build_equity_curve_csv, build_rejected_orders_csv, build_summary_csv,
+    export_backtest_report, render_backtest_report_html,
+    render_backtest_report_markdown, validate_report_inputs,
+)
 
 __all__ = [
     "DailyEquityPoint", "FeeBreakdown", "FeeTier", "FundBacktestConfig",
@@ -44,4 +50,8 @@ __all__ = [
     "run_fund_backtest_from_db",
     "PortfolioFundPlan", "build_portfolio_orders", "format_portfolio_summary_dict",
     "portfolio_breakdown", "run_portfolio_backtest", "run_portfolio_backtest_from_db",
+    "render_backtest_report_markdown", "render_backtest_report_html",
+    "build_summary_csv", "build_equity_curve_csv", "build_confirmations_csv",
+    "build_dividends_csv", "build_rejected_orders_csv", "build_breakdown_csv",
+    "export_backtest_report", "validate_report_inputs",
 ]

@@ -25,6 +25,11 @@ from app.fund_backtest.engine import (  # noqa: E402
     FundBacktestConfig, build_dca_orders, build_lump_sum_order,
 )
 from app.fund_backtest.metrics import format_summary_dict  # noqa: E402
+from app.fund_backtest.report_export import (  # noqa: E402
+    build_confirmations_csv, build_dividends_csv, build_equity_curve_csv,
+    build_rejected_orders_csv, build_summary_csv, render_backtest_report_html,
+    render_backtest_report_markdown,
+)
 from app.fund_backtest.models import (  # noqa: E402
     FeeTier, FundBacktestError, FundRuleError, FundRuleSpec,
 )
@@ -262,8 +267,8 @@ def main() -> None:
         } for p in result.equity_curve])
         st.subheader("权益曲线")
         st.line_chart(curve_df.set_index("日期"))
-        tab_conf, tab_rej, tab_pen, tab_curve, tab_json = st.tabs(
-            ["确认流水", "被拒订单", "期末在途", "每日权益", "汇总JSON"])
+        tab_conf, tab_rej, tab_pen, tab_curve, tab_json, tab_export = st.tabs(
+            ["确认流水", "被拒订单", "期末在途", "每日权益", "汇总JSON", "报告导出"])
         with tab_conf:
             conf_rows = [{
                 "订单": c.order_id, "方向": c.side, "申请日": c.trade_date,
@@ -302,6 +307,51 @@ def main() -> None:
             st.download_button("下载汇总JSON", data=text,
                                file_name="fund_backtest_summary.json",
                                mime="application/json", key="fb_download")
+        with tab_export:
+            try:
+                md_text = render_backtest_report_markdown(
+                    result, summary, title=f"场外基金回测报告 {code}")
+                html_text = render_backtest_report_html(
+                    result, summary, title=f"场外基金回测报告 {code}")
+                summary_csv = build_summary_csv(result, summary)
+                equity_csv = build_equity_curve_csv(result)
+                conf_csv = build_confirmations_csv(result)
+                div_csv = build_dividends_csv(result)
+                rej_csv = build_rejected_orders_csv(result)
+            except (FundRuleError, FundBacktestError) as exc:
+                st.error(f"报告导出生成失败：{type(exc).__name__}: {exc}")
+            else:
+                st.download_button(
+                    "下载 Markdown 报告", data=md_text,
+                    file_name=f"fund_backtest_report_{code}.md",
+                    mime="text/markdown", key="fb_dl_md")
+                st.download_button(
+                    "下载 HTML 报告", data=html_text,
+                    file_name=f"fund_backtest_report_{code}.html",
+                    mime="text/html", key="fb_dl_html")
+                st.download_button(
+                    "下载汇总CSV", data=summary_csv,
+                    file_name=f"fund_backtest_summary_{code}.csv",
+                    mime="text/csv", key="fb_dl_summary_csv")
+                st.download_button(
+                    "下载权益曲线CSV", data=equity_csv,
+                    file_name=f"fund_backtest_equity_{code}.csv",
+                    mime="text/csv", key="fb_dl_equity_csv")
+                st.download_button(
+                    "下载确认流水CSV", data=conf_csv,
+                    file_name=f"fund_backtest_confirmations_{code}.csv",
+                    mime="text/csv", key="fb_dl_conf_csv")
+                st.download_button(
+                    "下载分红流水CSV", data=div_csv,
+                    file_name=f"fund_backtest_dividends_{code}.csv",
+                    mime="text/csv", key="fb_dl_div_csv")
+                st.download_button(
+                    "下载被拒订单CSV", data=rej_csv,
+                    file_name=f"fund_backtest_rejected_{code}.csv",
+                    mime="text/csv", key="fb_dl_rej_csv")
+                st.caption(
+                    "报告均带 research_only=True / is_formal_advice=False "
+                    "研究沙盒标识，不构成投资建议。")
 
 
 if __name__ == "__main__":

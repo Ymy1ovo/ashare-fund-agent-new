@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-15 场外基金回测进阶（二）：回测结果只读导出报告（Markdown / HTML / CSV）
+- 新增 `app/fund_backtest/report_export.py` 与 `tests/test_3b15_report_export.py`；在 `app/fund_backtest/__init__.py` 导出报告 API；仅同步 3 个守卫测试白名单追加 `report_export.py`。
+- 只读消费内存回测结果（可带多基金拆解），不触碰数据库；对研究标识、逐日/最终对账、起止日期、终值、费用、分红、笔数与拆解合计做 fail-closed 校验；Markdown/HTML/汇总/权益/确认/分红/被拒/拆解 CSV 均带门禁状态与研究沙盒标识，缺失数值显示 N/A 或空值不填 0，HTML 全量转义，文件导出拒绝覆盖。
+- 页面 6 与页面 8 新增“报告导出”标签页，提供 Markdown/HTML/CSV 下载；页面 8 额外提供分基金拆解 CSV。
+- 专项 `10 passed in 16.17s`；相关回归 `379 passed in 27.80s`；完整 pytest `5028 passed, 1 warning in 1540.31s (0:25:40)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B15_report_export.md`；证据：`reports/evidence/phase3B15/`。
+
 ## 2026-12-22 — 阶段 3B-14 多基金组合级定投回测 + Streamlit 工作台
 
 - 新增 `app/fund_backtest/portfolio.py`、`dashboard/pages/8_多基金组合定投回测.py` 与 `tests/test_3b14_portfolio_backtest.py`；复用既有回测引擎/账本/指标，不修改其核心逻辑，仅同步 3 个守卫测试白名单加入 `portfolio.py`。

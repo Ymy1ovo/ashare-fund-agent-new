@@ -26,6 +26,11 @@ from app.fund_backtest.portfolio import (  # noqa: E402
     PortfolioFundPlan, format_portfolio_summary_dict, portfolio_breakdown,
     run_portfolio_backtest_from_db,
 )
+from app.fund_backtest.report_export import (  # noqa: E402
+    build_breakdown_csv, build_confirmations_csv, build_dividends_csv,
+    build_equity_curve_csv, build_rejected_orders_csv, build_summary_csv,
+    render_backtest_report_html, render_backtest_report_markdown,
+)
 from app.gates import report_gate_dict  # noqa: E402
 
 SANDBOX_NOTICE = "研究沙盒：仅用于历史数据回测研究，不构成正式投资建议；三项业务门禁当前关闭"
@@ -166,8 +171,8 @@ def render_results(result, summary, breakdown: dict[str, Any],
     st.subheader("组合权益曲线")
     st.line_chart(curve_df.set_index("日期"))
     payload = format_portfolio_summary_dict(summary, breakdown)
-    tab_bd, tab_conf, tab_rej, tab_curve, tab_json = st.tabs(
-        ["分基金拆解", "确认流水", "被拒订单", "每日权益", "汇总JSON"])
+    tab_bd, tab_conf, tab_rej, tab_curve, tab_json, tab_export = st.tabs(
+        ["分基金拆解", "确认流水", "被拒订单", "每日权益", "汇总JSON", "报告导出"])
     with tab_bd:
         st.dataframe(breakdown_dataframe(breakdown), use_container_width=True,
                      hide_index=True)
@@ -205,6 +210,57 @@ def render_results(result, summary, breakdown: dict[str, Any],
         st.download_button("下载组合汇总JSON", data=text,
                            file_name="fund_portfolio_backtest_summary.json",
                            mime="application/json", key="pfb_download")
+    with tab_export:
+        try:
+            report_title = "多基金组合回测报告（研究沙盒）"
+            md_text = render_backtest_report_markdown(
+                result, summary, title=report_title, breakdown=breakdown)
+            html_text = render_backtest_report_html(
+                result, summary, title=report_title, breakdown=breakdown)
+            summary_csv = build_summary_csv(result, summary)
+            equity_csv = build_equity_curve_csv(result)
+            conf_csv = build_confirmations_csv(result)
+            div_csv = build_dividends_csv(result)
+            rej_csv = build_rejected_orders_csv(result)
+            bd_csv = build_breakdown_csv(breakdown)
+        except (FundRuleError, FundBacktestError) as exc:
+            st.error(f"报告导出生成失败：{type(exc).__name__}: {exc}")
+        else:
+            st.download_button(
+                "下载 Markdown 报告", data=md_text,
+                file_name="fund_portfolio_backtest_report.md",
+                mime="text/markdown", key="pfb_dl_md")
+            st.download_button(
+                "下载 HTML 报告", data=html_text,
+                file_name="fund_portfolio_backtest_report.html",
+                mime="text/html", key="pfb_dl_html")
+            st.download_button(
+                "下载汇总CSV", data=summary_csv,
+                file_name="fund_portfolio_backtest_summary.csv",
+                mime="text/csv", key="pfb_dl_summary_csv")
+            st.download_button(
+                "下载权益曲线CSV", data=equity_csv,
+                file_name="fund_portfolio_backtest_equity.csv",
+                mime="text/csv", key="pfb_dl_equity_csv")
+            st.download_button(
+                "下载确认流水CSV", data=conf_csv,
+                file_name="fund_portfolio_backtest_confirmations.csv",
+                mime="text/csv", key="pfb_dl_conf_csv")
+            st.download_button(
+                "下载分红流水CSV", data=div_csv,
+                file_name="fund_portfolio_backtest_dividends.csv",
+                mime="text/csv", key="pfb_dl_div_csv")
+            st.download_button(
+                "下载被拒订单CSV", data=rej_csv,
+                file_name="fund_portfolio_backtest_rejected.csv",
+                mime="text/csv", key="pfb_dl_rej_csv")
+            st.download_button(
+                "下载分基金拆解CSV", data=bd_csv,
+                file_name="fund_portfolio_backtest_breakdown.csv",
+                mime="text/csv", key="pfb_dl_bd_csv")
+            st.caption(
+                "报告均带 research_only=True / is_formal_advice=False "
+                "研究沙盒标识，不构成投资建议。")
     st.caption(
         f"已选基金：{'、'.join(selected_codes)}；研究沙盒标识："
         f"research_only={payload.get('research_only')}，"
