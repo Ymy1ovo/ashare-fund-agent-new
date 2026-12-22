@@ -75,6 +75,10 @@ def test_config_and_holdings_validation():
         [{"fund_code": "000001", "weight": float("nan")}],
         [{"fund_code": "000001", "weight": 0.0}],
         [{"fund_code": "000001", "market_value": -1.0}],
+        [{"fund_code": "000001", "weight": True}],
+        [{"fund_code": "000001", "market_value": True}],
+        [{"fund_code": "000001", "weight": 0.5},
+         {"fund_code": "000051", "market_value": 100.0}],
     ):
         with pytest.raises(WorkbenchDataError):
             validate_holdings(bad)
@@ -158,6 +162,32 @@ def test_evaluate_metrics_thresholds_stale_and_cash():
     assert p3["alerts"] == []
     assert p3["alert_counts"]["total"] == 0
 
+    # 空指标 / 部分指标：不得误报 covered，缺键显式 missing 且已有键仍评估
+    p_empty = evaluate_portfolio_risk_alerts(
+        [{"fund_code": "000001", "weight": 0.5}],
+        metrics_by_fund={"000001": {}}, as_of_date="2026-12-22")
+    assert p_empty["metrics_available"] is True
+    assert p_empty["metrics_coverage"] == {"covered": [], "missing": ["000001"]}
+    empty_alerts = [a for a in p_empty["alerts"]
+                    if a["rule_id"] == "missing_risk_metrics"]
+    assert len(empty_alerts) == 1
+    assert empty_alerts[0]["details"]["missing_keys"] == [
+        "annualized_volatility", "latest_nav_date", "max_drawdown"]
+
+    p_partial = evaluate_portfolio_risk_alerts(
+        [{"fund_code": "000001", "weight": 0.5}],
+        metrics_by_fund={"000001": {
+            "max_drawdown": -0.25, "latest_nav_date": "2026-12-01"}},
+        config=RiskAlertConfig(max_single_fund_weight=0.6, max_top3_weight=1.0,
+                               max_stale_days=7, max_drawdown_warn=0.2),
+        as_of_date="2026-12-22")
+    assert p_partial["metrics_coverage"] == {"covered": [], "missing": ["000001"]}
+    rules_partial = {a["rule_id"] for a in p_partial["alerts"]}
+    assert {"missing_risk_metrics", "drawdown_threshold", "stale_nav_data"} <= rules_partial
+    miss = [a for a in p_partial["alerts"]
+            if a["rule_id"] == "missing_risk_metrics"][0]
+    assert miss["details"]["missing_keys"] == ["annualized_volatility"]
+
 
 def test_evaluate_invalid_inputs_fail_closed():
     with pytest.raises(WorkbenchDataError):
@@ -174,6 +204,9 @@ def test_evaluate_invalid_inputs_fail_closed():
     with pytest.raises(WorkbenchDataError):
         evaluate_portfolio_risk_alerts(
             _holdings(), metrics_by_fund={"000001": "bad-metrics"})
+    with pytest.raises(WorkbenchDataError):
+        evaluate_portfolio_risk_alerts(
+            _holdings(), metrics_by_fund={"000001": {"unknown_key": 1}})
     with pytest.raises(WorkbenchDataError):
         evaluate_portfolio_risk_alerts(
             _holdings(), target_weights={"000001": 1.2})

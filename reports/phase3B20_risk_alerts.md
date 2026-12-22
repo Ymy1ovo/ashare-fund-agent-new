@@ -3,7 +3,7 @@
 - 执行日期：2026-12-22（Asia/Shanghai）
 - 基线提交：`0c01c2543a9702416b408ecbe2bc4e59485d2494`（3B-19 已通过独立验收；开工前核对）
 - 范围：新增 `app/fund_research_workbench/risk_alerts.py`、`scripts/evaluate_portfolio_risk_alerts.py`、专项测试 `tests/test_3b20_risk_alerts.py`；在 `app/fund_research_workbench/__init__.py` 导出预警 API。未修改正式数据库、无迁移；未改动 23:00 前瞻采集任务；三门禁保持 False。
-- 结论：**持仓偏离与风险预警引擎已落地：纯内存校验持仓权重/市值并计算现金比例，支持单基金集中度、前三大集中度、现金比例、目标权重偏离、最大回撤/年化波动率/净值滞后阈值与缺失指标事件；可选只读加载既有组合表（SQLite URI `?mode=ro` + `query_only=ON`）；缺失指标显式 missing 不填 0；输出带 `research_only=True / is_formal_advice=False` 的可解释 Markdown/JSON（拒绝覆盖），提供 CLI。完整 pytest 5072 passed, 1 warning in 1744.47s（29:04），0 failed、0 skipped、exit 0；正式库与前瞻资产前后快照完全一致，三门禁保持 False。**
+- 结论：**持仓偏离与风险预警引擎已落地：纯内存校验持仓权重/市值并计算现金比例，支持单基金集中度、前三大集中度、现金比例、目标权重偏离、最大回撤/年化波动率/净值滞后阈值与缺失指标事件；可选只读加载既有组合表（SQLite URI `?mode=ro` + `query_only=ON`）；缺失指标显式 missing 不填 0；输出带 `research_only=True / is_formal_advice=False` 的可解释 Markdown/JSON（拒绝覆盖），提供 CLI。完整 pytest 5072 passed, 1 warning in 1490.27s（24:50），0 failed、0 skipped、exit 0；正式库与前瞻资产前后快照完全一致，三门禁保持 False。**
 
 ## 1. 设计边界与口径
 
@@ -17,7 +17,7 @@
   - `drawdown_threshold`：`abs(max_drawdown)` > `max_drawdown_warn`（默认 0.20）。
   - `volatility_threshold`：`annualized_volatility` > `max_volatility_warn`（默认 0.30）。
   - `stale_nav_data`：`latest_nav_date` 距 `as_of_date` > `max_stale_days`（默认 7）；`latest_nav_date` 晚于报告日 fail-closed。
-  - `missing_risk_metrics`：未提供指标或某持仓缺指标时显式 warning，不填 0。
+  - `missing_risk_metrics`：未提供指标或某持仓缺指标时显式 warning，不填 0；空指标条目（`{}`）或部分指标条目同样计入 `missing`，记录缺失键（`missing_keys`），仅无缺键才计入 `covered`；已提供的指标仍照常评估阈值。
 - 指标输入 fail-closed：`metrics_by_fund` 必须是 Mapping，仅允许 `max_drawdown/annualized_volatility/latest_nav_date` 键；NaN/Inf/负波动/非法日期/未知键一律抛 `WorkbenchDataError`。
 - 输出：事件含 `rule_id/severity/fund_code/message/details/data_as_of/research_only=True/is_formal_advice=False`；按严重度（high>warning>info）排序并统计计数；所有文本无违禁买卖建议措辞。
 
@@ -41,11 +41,11 @@
 
 | 范围 | 结果 | 证据 |
 |---|---|---|
-| 3B-20 专项测试 | **7 passed in 12.89s**（exit 0） | `reports/evidence/phase3B20/green_new_tests.log` |
-| 相关回归（3 个守卫白名单 + 3B-10.1~10.4 + 3B-11~3B-20） | **443 passed in 60.16s**（exit 0） | `reports/evidence/phase3B20/related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **5072 passed, 1 warning in 1744.47s (0:29:04)**（0 failed, 0 skipped, exit 0） | `reports/evidence/phase3B20/full_pytest.log` |
+| 3B-20 专项测试 | **7 passed in 15.34s**（exit 0） | `reports/evidence/phase3B20/green_new_tests.log` |
+| 相关回归（3 个守卫白名单 + 3B-10.1~10.4 + 3B-11~3B-20） | **443 passed in 44.25s**（exit 0） | `reports/evidence/phase3B20/related_history.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **5072 passed, 1 warning in 1490.27s (0:24:50)**（0 failed, 0 skipped, exit 0） | `reports/evidence/phase3B20/full_pytest.log` |
 
-专项覆盖：阈值配置与持仓校验全量 fail-closed（weight/market_value 二选一、重复代码、合计越界、NaN/负值/布尔）；集中度/现金/目标偏离（含未持有目标基金）事件与计数；回撤/波动/净值滞后阈值与 stale_days 计算；指标缺失标记不填 0；非法日期/指标/未知指标键/目标权重越界/非法 config fail-closed；临时 SQLite 只读组合加载（SHA256 前后不变、缺失组合/库 fail-closed）；Markdown 渲染与导出拒绝覆盖/非法前缀/空目录；CLI 成功与失败路径。
+专项覆盖：阈值配置与持仓校验全量 fail-closed（weight/market_value 二选一与跨项混合拒绝、重复代码、合计越界、NaN/负值/布尔）；集中度/现金/目标偏离（含未持有目标基金）事件与计数；回撤/波动/净值滞后阈值与 stale_days 计算；指标缺失标记不填 0（含空指标 `{}` 与部分指标：covered 不含缺键基金、missing 与 missing_keys 正确、已有键仍评估阈值）；非法日期/指标/未知指标键/目标权重越界/非法 config fail-closed；临时 SQLite 只读组合加载（SHA256 前后不变、缺失组合/库 fail-closed）；Markdown 渲染与导出拒绝覆盖/非法前缀/空目录；CLI 成功与失败路径。
 
 ## 5. 安全与证据
 

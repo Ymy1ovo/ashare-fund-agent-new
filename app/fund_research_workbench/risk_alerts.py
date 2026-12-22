@@ -182,6 +182,9 @@ def _validate_metrics(metrics_by_fund: Mapping[str, Any]) -> dict[str, dict[str,
     for code, raw in metrics_by_fund.items():
         if not isinstance(code, str) or not code.strip():
             raise WorkbenchDataError(f"metrics_by_fund 基金代码非法: {code!r}")
+        norm_code = code.strip()
+        if norm_code in out:
+            raise WorkbenchDataError(f"metrics_by_fund 存在重复基金代码: {norm_code}")
         if not isinstance(raw, Mapping):
             raise WorkbenchDataError(f"{code} 指标必须是 Mapping: {raw!r}")
         unknown = set(raw) - _METRIC_KEYS
@@ -198,7 +201,7 @@ def _validate_metrics(metrics_by_fund: Mapping[str, Any]) -> dict[str, dict[str,
         if raw.get("latest_nav_date") is not None:
             item["latest_nav_date"] = _date(raw["latest_nav_date"],
                                             f"{code} latest_nav_date")
-        out[code.strip()] = item
+        out[norm_code] = item
     return out
 
 
@@ -212,10 +215,13 @@ def _validate_targets(target_weights: Mapping[str, Any] | None) -> dict[str, flo
     for code, raw in target_weights.items():
         if not isinstance(code, str) or not code.strip():
             raise WorkbenchDataError(f"target_weights 基金代码非法: {code!r}")
+        norm_code = code.strip()
+        if norm_code in out:
+            raise WorkbenchDataError(f"target_weights 存在重复基金代码: {norm_code}")
         w = _finite(raw, f"target_weights[{code}]")
         if w < 0 or w > 1:
             raise WorkbenchDataError(f"target_weights[{code}] 必须在 [0,1] 内: {w!r}")
-        out[code.strip()] = w
+        out[norm_code] = w
         total += w
     if total > 1.0 + 1e-9:
         raise WorkbenchDataError(f"target_weights 合计超过 1: {total!r}")
@@ -314,8 +320,16 @@ def evaluate_portfolio_risk_alerts(
                     f"{code} 缺少风险指标（不填 0，标记 missing）",
                     {"missing_keys": sorted(_METRIC_KEYS)}, day))
                 continue
-            covered.append(code)
             m = metrics[code]
+            missing_keys = sorted(_METRIC_KEYS - set(m))
+            if missing_keys:
+                missing.append(code)
+                alerts.append(_alert(
+                    "missing_risk_metrics", "warning", code,
+                    f"{code} 缺少风险指标（不填 0，标记 missing）",
+                    {"missing_keys": missing_keys}, day))
+            else:
+                covered.append(code)
             if "max_drawdown" in m:
                 dd = abs(m["max_drawdown"])
                 if dd > config.max_drawdown_warn + 1e-12:
