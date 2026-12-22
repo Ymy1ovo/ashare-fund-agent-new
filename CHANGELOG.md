@@ -3,7 +3,8 @@
 ## 2026-12-22 — 阶段 3B-24 P2 产品化（七）：场外基金研究只读 API（FastAPI）
 - 新增 `app/api/fund_research.py` 与 `tests/test_3b24_fund_research_api.py`；`app/main.py` 注册 `/api/fund-research` 只读路由。
 - 提供 `/gates`、`/funds`、`/data-gap-audit`、`/daily-report`、`/risk-alerts/evaluate`；全部带 `research_only=True / is_formal_advice=False` 与三门禁状态；只读 DB/纯内存计算，不提供写入/交易接口。
-- 专项 `3 passed, 1 warning in 17.30s`；相关回归 `479 passed, 1 warning in 64.49s`；完整 pytest `5086 passed, 1 warning in 1347.60s (0:22:27)`（0 failed、0 skipped、exit 0）。
+- 专项 `3 passed, 1 warning in 14.00s`；相关回归 `479 passed, 1 warning in 57.69s`；完整 pytest `5086 passed, 1 warning in 1475.50s (0:24:35)`（0 failed、0 skipped、exit 0）。
+- 独立验收修复：为 `/data-gap-audit` 与 `/risk-alerts/evaluate` 响应合并 `_flags()` 门禁，5 个端点统一断言 `gates` 三项 false、`source=static_closed`、`gate_version=3B-9.23.v1`。
 - 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
 - 阶段报告：`reports/phase3B24_fund_research_api.md`；证据：`reports/evidence/phase3B24/`。
 

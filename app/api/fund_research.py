@@ -74,7 +74,7 @@ def get_fund_research_funds() -> dict[str, Any]:
 @router.get("/data-gap-audit")
 def get_fund_research_data_gap_audit() -> dict[str, Any]:
     try:
-        return audit_data_coverage(_db_path())
+        return {**audit_data_coverage(_db_path()), **_flags()}
     except WorkbenchDataError as exc:
         raise HTTPException(status_code=503, detail=f"数据覆盖审计失败: {exc}") from exc
 
@@ -104,8 +104,8 @@ def post_fund_research_risk_alerts(req: RiskAlertRequest) -> dict[str, Any]:
     except WorkbenchDataError as exc:
         raise HTTPException(status_code=400, detail=f"阈值配置非法: {exc}") from exc
     try:
-        return evaluate_portfolio_risk_alerts(
+        return {**evaluate_portfolio_risk_alerts(
             req.holdings, metrics_by_fund=req.metrics_by_fund, config=cfg,
-            target_weights=req.target_weights, as_of_date=req.as_of_date)
+            target_weights=req.target_weights, as_of_date=req.as_of_date), **_flags()}
     except WorkbenchDataError as exc:
         raise HTTPException(status_code=400, detail=f"风险预警评估失败: {exc}") from exc

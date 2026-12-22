@@ -3,7 +3,7 @@
 - 执行日期：2026-12-22（Asia/Shanghai）
 - 基线提交：`88f40162df34c95d0f6939c1d5cdcfb514e3a341`（3B-23 已通过独立验收；开工前核对）
 - 范围：新增 `app/api/fund_research.py`（FastAPI 路由），在 `app/main.py` 注册；新增专项测试 `tests/test_3b24_fund_research_api.py`。未修改正式数据库、无迁移；未改动 23:00 前瞻采集任务；三门禁保持 False。
-- 结论：**场外基金研究只读 API 已落地：提供门禁状态、只读基金列表、数据覆盖审计、每日研究日报与纯内存风险预警评估端点；全部返回 `research_only=True / is_formal_advice=False` 与门禁状态；只读复用 `mode=ro` 加载器，不提供任何写入/交易/下单接口；非法参数/缺失库按 400/503 fail-closed。完整 pytest 5086 passed, 1 warning in 1347.60s（22:27），0 failed、0 skipped、exit 0；正式库与前瞻资产前后快照完全一致，三门禁保持 False。**
+- 结论：**场外基金研究只读 API 已落地：提供门禁状态、只读基金列表、数据覆盖审计、每日研究日报与纯内存风险预警评估端点；全部返回 `research_only=True / is_formal_advice=False` 与门禁状态；只读复用 `mode=ro` 加载器，不提供任何写入/交易/下单接口；非法参数/缺失库按 400/503 fail-closed。完整 pytest 5086 passed, 1 warning in 1475.50s（24:35），0 failed、0 skipped、exit 0；正式库与前瞻资产前后快照完全一致，三门禁保持 False。**
 
 ## 1. 端点清单（前缀 `/api/fund-research`）
 
@@ -16,7 +16,7 @@
 ## 2. 安全边界
 
 - 全部只读：DB 访问复用 `list_funds_for_backtest` / `ro_session`（SQLite URI `?mode=ro` + `PRAGMA query_only=ON`）；风险预警为纯内存计算；不提供写入/交易/下单接口；`app/main.py` 仅新增 router 注册，未改既有路由逻辑。
-- 所有响应显式携带 `research_only=True`、`is_formal_advice=False`（每日/审计/预警 payload 自带，门禁与基金列表响应外层附加）。
+- 所有响应显式携带 `research_only=True`、`is_formal_advice=False` 与 `gates` 三项门禁状态（`/data-gap-audit`、`/risk-alerts/evaluate` 在路由层合并 `_flags()`；`/daily-report` 与 `/gates`、`/funds` 均包含 `gates`）。
 - 请求模型 `ConfigDict(extra="forbid")` 拒绝未知字段（如 `auto_trade` 返回 422）；错误响应不泄露内部堆栈。
 - 测试仅使用 `tmp_path` 临时 SQLite 与临时前瞻目录，不触碰正式库。
 
@@ -24,11 +24,11 @@
 
 | 范围 | 结果 | 证据 |
 |---|---|---|
-| 3B-24 专项测试 | **3 passed, 1 warning in 17.30s**（exit 0） | `reports/evidence/phase3B24/green_new_tests.log` |
-| 相关回归（3 个守卫白名单 + 3B-10.1~10.4 + 3B-11~3B-24 + 既有 API/组合测试） | **479 passed, 1 warning in 64.49s**（exit 0） | `reports/evidence/phase3B24/related_history.log` |
-| 完整 pytest（无 `-k`/`--deselect`/skip） | **5086 passed, 1 warning in 1347.60s (0:22:27)**（0 failed, 0 skipped, exit 0） | `reports/evidence/phase3B24/full_pytest.log` |
+| 3B-24 专项测试 | **3 passed, 1 warning in 14.00s**（exit 0） | `reports/evidence/phase3B24/green_new_tests.log` |
+| 相关回归（3 个守卫白名单 + 3B-10.1~10.4 + 3B-11~3B-24 + 既有 API/组合测试） | **479 passed, 1 warning in 57.69s**（exit 0） | `reports/evidence/phase3B24/related_history.log` |
+| 完整 pytest（无 `-k`/`--deselect`/skip） | **5086 passed, 1 warning in 1475.50s (0:24:35)**（0 failed, 0 skipped, exit 0） | `reports/evidence/phase3B24/full_pytest.log` |
 
-专项覆盖：`/gates` 研究标识与三门禁 false；`/funds` 临时库只读列表与字段；`/data-gap-audit` 审计计数/缺口；`/daily-report` 默认不含前瞻、`include_forward=true` 临时 registry 统计、非法日期 400、缺参数 422；`/risk-alerts/evaluate` 集中度/偏离/回撤/波动/滞后事件、空指标 missing、未知字段 422、非法配置/持仓 400；缺库 503；调用前后临时 DB SHA256 不变。
+专项覆盖：`/gates` 研究标识与三门禁 false；`/funds` 临时库只读列表与字段；`/data-gap-audit` 审计计数/缺口与三门禁；`/daily-report` 默认不含前瞻、`include_forward=true` 临时 registry 统计、非法日期 400、缺参数 422、三门禁；`/risk-alerts/evaluate` 集中度/偏离/回撤/波动/滞后事件、空指标 missing、未知字段 422、非法配置/持仓 400、三门禁；全部 5 个端点均断言 `gates` 三项 false、`source=static_closed`、`gate_version=3B-9.23.v1`；缺库 503；调用前后临时 DB SHA256 不变。
 
 ## 4. 安全与证据
 
@@ -51,3 +51,9 @@
 - 修改：`app/main.py`（注册只读路由）
 - 新增证据：`reports/evidence/phase3B24/`（`formal_before.json`、`formal_after.json`、`formal_after_snapshot.log`、`green_new_tests.log`、`related_history.log`、`full_pytest.log`、`rehearsal_scripts/01_snapshot.py`、`02_final_snapshot.py`）
 - 新增报告：`reports/phase3B24_fund_research_api.md`；修改：`CHANGELOG.md`
+
+## 7. 独立验收修复记录
+
+- 首轮 Muse 独立验收【打回】：`/data-gap-audit` 与 `/risk-alerts/evaluate` 响应缺少三门禁 `gates`。
+- 最小修复：两路由响应合并 `_flags()`（携带 `gates`），专项测试对全部 5 个端点统一断言 `gates` 三项 false、`source=static_closed`、`gate_version=3B-9.23.v1`；未改下层引擎与数据层。
+- 修复后复跑：专项 `3 passed in 14.00s`、相关 `479 passed in 57.69s`、完整 `5086 passed in 1475.50s (0:24:35)`；正式库/前瞻/三门禁快照仍一致。

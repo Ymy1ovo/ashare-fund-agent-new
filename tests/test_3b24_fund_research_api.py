@@ -64,6 +64,15 @@ def _write_forward(root: Path) -> None:
         json.dumps({"schema_version": 1, "observations": obs}), encoding="utf-8")
 
 
+def _assert_gates(payload):
+    gates = payload["gates"]
+    assert gates["ready_for_backtest"] is False
+    assert gates["ready_for_formal_ranking"] is False
+    assert gates["benchmark_fully_reproducible"] is False
+    assert gates["source"] == "static_closed"
+    assert gates["gate_version"] == "3B-9.23.v1"
+
+
 def test_fund_research_api_readonly_and_flags(tmp_path, monkeypatch):
     db = _create_db(tmp_path)
     _write_forward(tmp_path / "forward_observation")
@@ -75,14 +84,13 @@ def test_fund_research_api_readonly_and_flags(tmp_path, monkeypatch):
     assert r.status_code == 200
     g = r.json()
     assert g["research_only"] is True and g["is_formal_advice"] is False
-    assert g["gates"]["ready_for_backtest"] is False
-    assert g["gates"]["ready_for_formal_ranking"] is False
-    assert g["gates"]["benchmark_fully_reproducible"] is False
+    _assert_gates(g)
 
     r = client.get("/api/fund-research/funds")
     assert r.status_code == 200
     data = r.json()
     assert data["research_only"] is True and data["is_formal_advice"] is False
+    _assert_gates(data)
     assert data["count"] == 1
     assert data["funds"][0]["share_class_code"] == "000001"
     assert data["funds"][0]["holding_period_hint"] is False
@@ -92,6 +100,7 @@ def test_fund_research_api_readonly_and_flags(tmp_path, monkeypatch):
     audit = r.json()
     assert audit["phase"] == "3B-23"
     assert audit["research_only"] is True and audit["is_formal_advice"] is False
+    _assert_gates(audit)
     assert audit["summary"]["share_class_count"] == 1
     assert audit["gap_count"] == len(audit["gaps"])
 
@@ -101,6 +110,7 @@ def test_fund_research_api_readonly_and_flags(tmp_path, monkeypatch):
     daily = r.json()
     assert daily["report_date"] == "2026-12-22"
     assert daily["research_only"] is True and daily["is_formal_advice"] is False
+    _assert_gates(daily)
     assert daily["forward_summary"]["available"] is False
     assert daily["data_summary"]["nav_rows_count"] == 2
 
@@ -108,6 +118,8 @@ def test_fund_research_api_readonly_and_flags(tmp_path, monkeypatch):
                    params={"report_date": "2026-12-22", "include_forward": True})
     assert r.status_code == 200
     daily2 = r.json()
+    assert daily2["research_only"] is True and daily2["is_formal_advice"] is False
+    _assert_gates(daily2)
     assert daily2["forward_summary"]["available"] is True
     assert daily2["forward_summary"]["forward_observations"] == 1
     assert daily2["forward_summary"]["lag_days"] == 1
@@ -137,6 +149,7 @@ def test_fund_research_api_risk_alerts_and_validation(tmp_path, monkeypatch):
     assert r.status_code == 200
     payload = r.json()
     assert payload["research_only"] is True and payload["is_formal_advice"] is False
+    _assert_gates(payload)
     rules = {a["rule_id"] for a in payload["alerts"]}
     assert {"single_fund_concentration", "weight_deviation",
             "drawdown_threshold", "volatility_threshold",
@@ -148,6 +161,8 @@ def test_fund_research_api_risk_alerts_and_validation(tmp_path, monkeypatch):
         "as_of_date": "2026-12-22"})
     assert r2.status_code == 200
     p2 = r2.json()
+    assert p2["research_only"] is True and p2["is_formal_advice"] is False
+    _assert_gates(p2)
     assert p2["metrics_coverage"] == {"covered": [], "missing": ["000001"]}
     assert any(a["rule_id"] == "missing_risk_metrics" for a in p2["alerts"])
     # 校验：未知字段 422、非法配置/持仓 400
