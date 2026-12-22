@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-18 P2 产品化（一）：每日基金研究日报生成（只读研究沙盒）
+- 新增 `app/fund_research_workbench/daily_report.py`、`scripts/generate_daily_research_report.py`、`dashboard/pages/9_每日研究日报.py` 与 `tests/test_3b18_daily_report.py`；在 `app/fund_research_workbench/__init__.py` 导出 API。
+- 数据库只读（mode=ro + query_only=ON）汇总基金/份额/净值/费率/分红/数据质量；前瞻目录只读汇总 registry 观察、报告日新增、最新前瞻净值、滞后天数与响应归档；缺失显示 N/A/不可用不填 0。
+- 生成带研究沙盒标识与门禁状态的 Markdown/JSON 日报，导出到指定目录并拒绝覆盖；CLI 与页面 9 可生成/下载；不改 23:00 前瞻采集任务、不写正式库、无迁移。
+- 专项 `9 passed in 13.77s`；相关回归 `431 passed in 37.58s`；完整 pytest `5060 passed, 1 warning in 1479.98s (0:24:39)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B18_daily_report.md`；证据：`reports/evidence/phase3B18/`。
+
 ## 2026-12-22 — 阶段 3B-17 场外基金回测进阶（四）：管理费 / 托管费显式核对
 - 新增 `app/fund_backtest/annual_fees.py` 与 `tests/test_3b17_annual_fees.py`；在 `app/fund_backtest/__init__.py` 导出年度费率 API；仅同步 3 个守卫测试白名单追加 `annual_fees.py`。
 - 只读加载 `fund_fee_rules` 的 management/custody/sales_service 年度费率，校验 `is_annual=1`、费率范围、无重复规则、与 `fund_share_classes` 费率列一致；缺管理费/托管费默认 fail-closed，显式允许不完整时返回 None/incomplete 不填 0。
