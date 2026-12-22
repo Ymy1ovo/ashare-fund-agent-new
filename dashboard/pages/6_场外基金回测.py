@@ -25,6 +25,7 @@ from app.fund_backtest.engine import (  # noqa: E402
     FundBacktestConfig, build_dca_orders, build_lump_sum_order,
 )
 from app.fund_backtest.holding import normalize_holding_period  # noqa: E402
+from app.fund_backtest.annual_fees import reconcile_annual_fees  # noqa: E402
 from app.fund_backtest.metrics import format_summary_dict  # noqa: E402
 from app.fund_backtest.report_export import (  # noqa: E402
     build_confirmations_csv, build_dividends_csv, build_equity_curve_csv,
@@ -130,6 +131,25 @@ def validate_holding_period_choice(fund: dict[str, Any], mode: str,
         raise FundRuleError(
             "该基金名称含持有期/滚动持有特征，禁止按无持有期规则运行（fail-closed）")
     return hp_mode, hp_days
+
+
+def build_annual_fee_audit_row(db_path, fund_code: str, result) -> dict[str, Any]:
+    """构造管理费/托管费显式核对展示行（缺失显示 None，不填 0）。"""
+    audit = reconcile_annual_fees(db_path, fund_code, result=result,
+                                  require_complete=False)
+    return {
+        "基金代码": fund_code,
+        "管理费率(年)": audit["management_fee"],
+        "托管费率(年)": audit["custody_fee"],
+        "销售服务费率(年)": audit["sales_service_fee"],
+        "管理+托管合计": audit["combined_management_custody_rate"],
+        "平均持仓市值": audit["average_holdings_market_value"],
+        "估算年管理费": audit["estimated_annual_management_fee"],
+        "估算年托管费": audit["estimated_annual_custody_fee"],
+        "估算管理+托管": audit["estimated_annual_management_custody_fee"],
+        "状态": audit["status"],
+        "缺失项": ",".join(audit["missing"]) if audit["missing"] else "",
+    }
 
 
 def main() -> None:
@@ -281,6 +301,19 @@ def main() -> None:
         except (FundRuleError, FundBacktestError) as exc:
             st.error(f"回测未运行：{type(exc).__name__}: {exc}")
             return
+        try:
+            fee_row = build_annual_fee_audit_row(db_path, code, result)
+        except (FundRuleError, FundBacktestError) as exc:
+            st.warning(f"管理费/托管费显式核对失败：{type(exc).__name__}: {exc}")
+        else:
+            st.subheader("管理费/托管费显式核对")
+            st.dataframe(pd.DataFrame([fee_row]), use_container_width=True)
+            if fee_row["状态"] != "ok":
+                st.warning(
+                    "库内缺年度管理费/托管费规则；缺失项显示 N/A，不填 0（fail-closed）。")
+            st.caption(
+                "管理费/托管费通常已嵌入净值，本核对仅作显式披露，不重复扣减回测权益；"
+                "估算金额基于回测期间平均持仓市值。")
         st.subheader("核心指标")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("总收益率", pct_text(summary.total_return))

@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-17 场外基金回测进阶（四）：管理费 / 托管费显式核对
+- 新增 `app/fund_backtest/annual_fees.py` 与 `tests/test_3b17_annual_fees.py`；在 `app/fund_backtest/__init__.py` 导出年度费率 API；仅同步 3 个守卫测试白名单追加 `annual_fees.py`。
+- 只读加载 `fund_fee_rules` 的 management/custody/sales_service 年度费率，校验 `is_annual=1`、费率范围、无重复规则、与 `fund_share_classes` 费率列一致；缺管理费/托管费默认 fail-closed，显式允许不完整时返回 None/incomplete 不填 0。
+- 传入回测结果时按平均持仓市值估算年度费用金额，明确标注已嵌入净值、不重复扣减回测权益；页面 6/8 回测完成后展示“管理费/托管费显式核对”表。
+- 专项 `6 passed in 20.69s`；相关回归 `412 passed in 43.34s`；完整 pytest `5051 passed, 1 warning in 1704.25s (0:28:24)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B17_annual_fees.md`；证据：`reports/evidence/phase3B17/`。
+
 ## 2026-12-22 — 阶段 3B-16 场外基金回测进阶（三）：持有期锁定 / 滚动持有基金规则
 - 新增 `app/fund_backtest/holding.py` 与 `tests/test_3b16_holding_period.py`；`FundRuleSpec` 增加 `holding_period_mode`（none/lock/rolling）与 `holding_period_days`；仅同步 3 个守卫测试白名单追加 `holding.py`。
 - 账本 `submit_redeem` 按赎回申请日校验持有期：lock 自确认日起锁定 N 个自然日，rolling 仅每 N 个自然日到期日可赎回；FIFO 仅消耗可赎回批次，锁定不足整笔拒绝（含持有期锁定原因），不部分成交、不静默跳过；默认 none 完全兼容。

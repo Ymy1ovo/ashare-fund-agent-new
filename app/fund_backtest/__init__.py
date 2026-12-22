@@ -3,6 +3,10 @@ from app.fund_backtest.adapter import (
     build_rule_from_db, load_fund_fee_tiers, load_fund_nav_map,
     list_funds_for_backtest, load_fund_dividends, run_fund_backtest_from_db,
 )
+from app.fund_backtest.annual_fees import (
+    ANNUAL_FEE_NOTE, ANNUAL_FEE_TYPES, REQUIRED_ANNUAL_FEE_TYPES,
+    AnnualFeeRates, load_annual_fee_rates, reconcile_annual_fees,
+)
 from app.fund_backtest.engine import (
     DailyEquityPoint, FundBacktestConfig, FundBacktestEngine,
     FundBacktestResult, build_dca_orders, build_lump_sum_order,
@@ -60,4 +64,6 @@ __all__ = [
     "export_backtest_report", "validate_report_inputs",
     "VALID_HOLDING_PERIOD_MODES", "detect_holding_period_hint",
     "holding_period_state", "normalize_holding_period", "summarize_redeemable",
+    "AnnualFeeRates", "ANNUAL_FEE_TYPES", "REQUIRED_ANNUAL_FEE_TYPES",
+    "ANNUAL_FEE_NOTE", "load_annual_fee_rates", "reconcile_annual_fees",
 ]
