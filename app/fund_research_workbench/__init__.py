@@ -17,7 +17,7 @@ from app.fund_research_workbench.daily_report_history import (
 )
 from app.fund_research_workbench.risk_alerts import (
     RISK_ALERT_NOTE, RiskAlertConfig, evaluate_portfolio_risk_alerts,
-    export_risk_alerts, load_portfolio_holdings_ro,
+    export_risk_alerts, list_portfolios_ro, load_portfolio_holdings_ro,
     render_risk_alert_markdown, validate_holdings,
 )
 
@@ -32,5 +32,5 @@ __all__ = [
     "compare_daily_reports", "list_daily_reports", "load_daily_report",
     "RISK_ALERT_NOTE", "RiskAlertConfig", "evaluate_portfolio_risk_alerts",
     "export_risk_alerts", "load_portfolio_holdings_ro",
-    "render_risk_alert_markdown", "validate_holdings",
+    "render_risk_alert_markdown", "validate_holdings", "list_portfolios_ro",
 ]

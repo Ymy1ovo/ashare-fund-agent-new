@@ -388,6 +388,17 @@ def evaluate_portfolio_risk_alerts(
     }
 
 
+def list_portfolios_ro(db_path: Path | str) -> list[dict[str, Any]]:
+    """只读列出组合（不写数据库；表缺失 fail-closed）。"""
+    with ro_session(db_path) as conn:
+        if not table_exists(conn, "portfolio"):
+            raise WorkbenchDataError("组合表缺失: portfolio（fail-closed）")
+        rows = query(conn, "SELECT portfolio_id, portfolio_name FROM portfolio "
+                     "ORDER BY portfolio_id", what="组合列表查询")
+    return [{"portfolio_id": int(r["portfolio_id"]),
+             "portfolio_name": str(r["portfolio_name"] or "")} for r in rows]
+
+
 def load_portfolio_holdings_ro(db_path: Path | str,
                                portfolio_id: int) -> list[dict[str, Any]]:
     """只读加载组合持仓并计算权重（不写数据库；缺失/空组合 fail-closed）。"""

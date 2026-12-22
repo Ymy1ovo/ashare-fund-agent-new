@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-22 — 阶段 3B-21 P2 产品化（四）：持仓偏离与风险预警页面（Streamlit 只读研究沙盒）
+- 新增 `dashboard/pages/11_持仓偏离与风险预警.py`、`tests/test_3b21_risk_alert_page.py`；`risk_alerts.py` 新增只读 `list_portfolios_ro` 并导出。
+- 页面支持只读选择组合或手工持仓/指标/目标权重 JSON，配置集中度/现金/回撤/波动/净值滞后/偏离容差阈值，展示 Markdown 与事件表并下载 Markdown/JSON；缺失指标显式 missing 不填 0。
+- 不写正式库、无迁移、不改 23:00 前瞻采集任务；不输出违禁建议词。
+- 专项 `3 passed in 18.80s`；相关回归 `446 passed in 58.56s`；完整 pytest `5075 passed, 1 warning in 1864.75s (0:31:04)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry/响应集合前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B21_risk_alert_page.md`；证据：`reports/evidence/phase3B21/`。
+
 ## 2026-12-22 — 阶段 3B-20 P2 产品化（三）：持仓偏离与风险预警引擎（离线研究沙盒）
 - 新增 `app/fund_research_workbench/risk_alerts.py`、`scripts/evaluate_portfolio_risk_alerts.py` 与 `tests/test_3b20_risk_alerts.py`；在 `app/fund_research_workbench/__init__.py` 导出预警 API。
 - 纯内存评估单基金/前三大集中度、现金比例、目标权重偏离、最大回撤/波动率/净值滞后阈值与缺失指标事件；可选只读加载 `portfolio`/`portfolio_holding`；缺失指标显式 missing 不填 0（空/部分指标条目也计入 missing 并记录 missing_keys）；输出带研究沙盒标识的 Markdown/JSON 并拒绝覆盖。
