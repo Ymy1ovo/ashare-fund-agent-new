@@ -1,5 +1,11 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-28 P2 产品化（十一）：入口页按需只读数据覆盖摘要
+- `dashboard/pages/13_研究入口与使用指南.py` 新增“读取只读数据覆盖摘要”按钮，复用 3B-23 `audit_data_coverage`（`?mode=ro` + `PRAGMA query_only=ON`），展示基金本体数/份额数/净值记录/最新净值日/缺口数与缺口明细；未点击不访问数据库，缺库 fail-closed 显示错误。
+- 新增 `tests/test_3b28_entry_audit_summary.py`；专项 `2 passed in 14.71s`；相关回归 `487 passed, 1 warning in 71.34s`；完整 pytest `5094 passed, 1 warning in 1555.75s (0:25:55)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B28_entry_audit_summary.md`；证据：`reports/evidence/phase3B28/`。
+
 ## 2026-12-22 — 阶段 3B-27 P2 产品化（十）：研究入口与使用指南页面（页面 13）
 - 新增 `dashboard/pages/13_研究入口与使用指南.py`：只读静态导航页，集中展示三门禁状态、`research_only=True / is_formal_advice=False`、页面 6～12 导航、常用操作路径、7 个 `/api/fund-research` 端点与安全说明；更新 `reports/non_technical_user_guide.md` 补充页面 13。
 - 新增 `tests/test_3b27_research_entry_page.py`；专项 `2 passed in 12.35s`；相关回归 `485 passed, 1 warning in 57.38s`；完整 pytest `5092 passed, 1 warning in 1518.47s (0:25:18)`（0 failed、0 skipped、exit 0）。

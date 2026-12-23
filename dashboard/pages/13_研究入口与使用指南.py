@@ -1,7 +1,7 @@
-"""阶段 3B-27：场外基金研究统一入口与使用指南（只读静态导航页）。
+"""阶段 3B-27/3B-28：场外基金研究统一入口与使用指南（只读导航页 + 按需只读摘要）。
 
 集中展示三项业务门禁状态、页面 6～12 导航、常用操作路径、只读研究 API
-端点与数据安全说明；不写数据库、不采集、不接交易接口。
+端点、按需只读数据覆盖摘要与数据安全说明；不写数据库、不采集、不接交易接口。
 """
 from __future__ import annotations
 
@@ -16,6 +16,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.gates import report_gate_dict  # noqa: E402
+from app.database import db as db_module  # noqa: E402
+from app.fund_research_workbench.data_access_ro import WorkbenchDataError  # noqa: E402
+from app.fund_research_workbench.data_gap_audit import audit_data_coverage  # noqa: E402
 
 SANDBOX_NOTICE = (
     "研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；"
@@ -62,6 +65,11 @@ def gate_banner_text(gates: dict[str, Any]) -> str:
     )
 
 
+def load_audit_summary(db_path: Path | str) -> dict[str, Any]:
+    """按需读取只读数据覆盖摘要（底层 ro_session，不写库）。"""
+    return audit_data_coverage(db_path)
+
+
 def main() -> None:
     st.set_page_config(page_title="场外基金研究入口与使用指南", page_icon="🧭", layout="wide")
     gates = report_gate_dict()
@@ -89,6 +97,33 @@ def main() -> None:
     for method, path, desc in API_ENDPOINTS:
         st.markdown(f"- `{method} {path}`：{desc}")
 
+    st.subheader("只读数据覆盖摘要（按需加载）")
+    st.caption("点击后以只读方式读取正式库并汇总数据规模与缺口；不写入任何数据，不伪造、不填 0。")
+    if st.button("读取只读数据覆盖摘要", key="entry_audit_btn"):
+        try:
+            audit = load_audit_summary(db_module.settings.database_path)
+        except WorkbenchDataError as exc:
+            st.error(f"只读数据覆盖摘要读取失败：{exc}")
+        except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+            st.error(f"只读数据覆盖摘要读取失败：{type(exc).__name__}: {exc}")
+        else:
+            summary = audit.get("summary") or {}
+            a1, a2, a3, a4, a5 = st.columns(5)
+            a1.metric("基金本体数", summary.get("fund_master_count", 0))
+            a2.metric("份额数", summary.get("share_class_count", 0))
+            a3.metric("净值记录", f"{int(summary.get('nav_rows_count') or 0):,}")
+            a4.metric("最新净值日", summary.get("latest_nav_date") or "N/A")
+            a5.metric("缺口数", audit.get("gap_count", 0))
+            st.caption(
+                f"审计生成时间：{audit.get('generated_at') or 'N/A'}；"
+                f"research_only={audit.get('research_only')}，"
+                f"is_formal_advice={audit.get('is_formal_advice')}；"
+                "缺口显式列出，不伪造、不填 0。")
+            for gap in audit.get("gaps") or []:
+                st.markdown(
+                    f"- **{gap.get('severity')} / {gap.get('gap_id')}**："
+                    f"{gap.get('title')}（{gap.get('detail')}）")
+
     st.subheader("数据与安全说明")
     st.markdown(
         "- 正式数据库 `data/fund_agent.db` 仅以只读方式打开（SQLite URI `?mode=ro`），不写入净值、费率、分红或组合表。\n"
@@ -96,7 +131,7 @@ def main() -> None:
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
         "- 每日 23:00 前瞻观察采集任务由系统定时执行，页面与 API 不修改该任务与样本。"
     )
-    st.caption("阶段 3B-27 · 本页为只读导航与说明，不写数据库、不修改 23:00 前瞻采集任务。")
+    st.caption("阶段 3B-28 · 本页为只读导航与按需只读摘要，不写数据库、不修改 23:00 前瞻采集任务。")
 
 
 if __name__ == "__main__":
