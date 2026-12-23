@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-30 P2 数据治理：数据补录准备（只读清单/证据校验/回填演练）
+- 新增 `app/fund_research_workbench/backfill_prep.py`、`scripts/prepare_fund_data_backfill.py`、`tests/test_3b30_backfill_prep.py`；`__init__.py` 导出补录准备 API。只读生成缺口清单/CSV 模板/Markdown 报告；严格校验来源与费率（拒绝缺来源、非法费率、重复键、无证据 0 费率）；只读预演 insert/skip/conflict 计划，不写正式库。
+- 正式库只读清单：120 基金/149 份额，141 份额缺费率（690 条缺失：purchase 141/redemption 138/management 137/custody 137/sales_service 137），12 个持有期名称提示，结构化持有期表不可用；证据位于 `reports/evidence/phase3B30/backfill/`。
+- 专项 `4 passed in 16.11s`；相关回归 `494 passed, 1 warning in 73.52s`；完整 pytest `5101 passed, 1 warning in 1726.09s (0:28:46)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B30_backfill_prep.md`；证据：`reports/evidence/phase3B30/`。
+
 ## 2026-12-23 — 阶段 3B-29 P2 产品化（十二）：只读 API 发现/健康检查与入口页缺键 N/A 修复
 - `app/api/fund_research.py` 新增 `GET /api/fund-research/endpoints`（9 个只读端点清单与 flags/gates）与 `GET /api/fund-research/health`（`ro_session` 执行 `SELECT 1`，缺库/异常 503 且不创建文件）；全部响应携带 `research_only=True / is_formal_advice=False` 与 `gates`。
 - `dashboard/pages/13_研究入口与使用指南.py` 新增 `format_summary_metric`/`audit_summary_metrics`，摘要计数缺键/None 统一显示 `N/A`（不填 0），API 清单同步为 9 个端点。

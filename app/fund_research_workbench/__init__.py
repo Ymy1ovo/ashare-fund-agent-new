@@ -28,6 +28,12 @@ from app.fund_research_workbench.data_gap_audit import (
     DATA_GAP_NOTE, audit_data_coverage, export_data_gap_audit,
     render_data_gap_audit_markdown,
 )
+from app.fund_research_workbench.backfill_prep import (
+    ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
+    build_backfill_gap_manifest, export_backfill_manifest, plan_backfill,
+    render_backfill_manifest_markdown, render_backfill_template_csv,
+    validate_backfill_manifest,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -46,4 +52,8 @@ __all__ = [
     "validate_user_config",
     "DATA_GAP_NOTE", "audit_data_coverage", "export_data_gap_audit",
     "render_data_gap_audit_markdown",
+    "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
+    "build_backfill_gap_manifest", "export_backfill_manifest",
+    "plan_backfill", "render_backfill_manifest_markdown",
+    "render_backfill_template_csv", "validate_backfill_manifest",
 ]

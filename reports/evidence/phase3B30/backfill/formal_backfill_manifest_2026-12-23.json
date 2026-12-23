@@ -1,0 +1,2216 @@
+{
+  "phase": "3B-30",
+  "generated_at": "2026-12-23T10:03:02+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "数据补录准备仅用于研究沙盒：只读生成缺口清单与校验计划，不写正式库；实际补录需官方来源证据、独立备份与明确迁移授权；缺失项不填 0、不伪造。",
+  "summary": {
+    "fund_count": 120,
+    "share_class_count": 149,
+    "missing_fee_share_count": 141,
+    "missing_fee_row_count": 690,
+    "missing_by_fee_type": {
+      "purchase": 141,
+      "redemption": 138,
+      "management": 137,
+      "custody": 137,
+      "sales_service": 137
+    },
+    "holding_period_hint_count": 12,
+    "structured_holding_period_table_available": false
+  },
+  "missing_fee_items": [
+    {
+      "share_class_id": 105,
+      "share_code": "000001",
+      "share_name": "华夏成长混合",
+      "fund_id": 76,
+      "fund_code": "000001",
+      "fund_name": "华夏成长混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 113,
+      "share_code": "000003",
+      "share_name": "中海可转换债券A",
+      "fund_id": 84,
+      "fund_code": "000003",
+      "fund_name": "中海可转换债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 119,
+      "share_code": "000005",
+      "share_name": "嘉实增强信用债券",
+      "fund_id": 90,
+      "fund_code": "000005",
+      "fund_name": "嘉实增强信用债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 106,
+      "share_code": "000006",
+      "share_name": "西部利得量化成长混合A",
+      "fund_id": 77,
+      "fund_code": "000006",
+      "fund_name": "西部利得量化成长混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 26,
+      "share_code": "000007",
+      "share_name": "鹏华国有企业债债券型证券投资基金",
+      "fund_id": 23,
+      "fund_code": "000007",
+      "fund_name": "鹏华国有企业债债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 125,
+      "share_code": "000008",
+      "share_name": "嘉实中证500ETF联接",
+      "fund_id": 96,
+      "fund_code": "000008",
+      "fund_name": "嘉实中证500ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 128,
+      "share_code": "000009",
+      "share_name": "易方达天天理财货币A",
+      "fund_id": 99,
+      "fund_code": "000009",
+      "fund_name": "易方达天天理财货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 107,
+      "share_code": "000011",
+      "share_name": "华夏大盘精选混合",
+      "fund_id": 78,
+      "fund_code": "000011",
+      "fund_name": "华夏大盘精选混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 120,
+      "share_code": "000014",
+      "share_name": "华夏聚利债券A",
+      "fund_id": 91,
+      "fund_code": "000014",
+      "fund_name": "华夏聚利债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 24,
+      "share_code": "000016",
+      "share_name": "华夏纯债债券C",
+      "fund_id": 21,
+      "fund_code": "000015",
+      "fund_name": "华夏纯债债券",
+      "missing_fee_types": [
+        "purchase"
+      ]
+    },
+    {
+      "share_class_id": 108,
+      "share_code": "000017",
+      "share_name": "财通可持续混合A",
+      "fund_id": 79,
+      "fund_code": "000017",
+      "fund_name": "财通可持续混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 109,
+      "share_code": "000020",
+      "share_name": "景顺长城品质投资",
+      "fund_id": 80,
+      "fund_code": "000020",
+      "fund_name": "景顺长城品质投资",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 110,
+      "share_code": "000021",
+      "share_name": "华夏优势增长混合",
+      "fund_id": 81,
+      "fund_code": "000021",
+      "fund_name": "华夏优势增长混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 27,
+      "share_code": "000022",
+      "share_name": "南方中债中期票据指数债券型发起式证券投资基金",
+      "fund_id": 24,
+      "fund_code": "000022",
+      "fund_name": "南方中债中期票据指数债券型发起式证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 28,
+      "share_code": "000023",
+      "share_name": "南方中债中期票据指数债券型发起式证券投资基金",
+      "fund_id": 24,
+      "fund_code": "000022",
+      "fund_name": "南方中债中期票据指数债券型发起式证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 121,
+      "share_code": "000024",
+      "share_name": "大摩双利增强债券A",
+      "fund_id": 92,
+      "fund_code": "000024",
+      "fund_name": "大摩双利增强债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 29,
+      "share_code": "000026",
+      "share_name": "泰达宏利信用合利定期开放债券型证券投资基金",
+      "fund_id": 25,
+      "fund_code": "000026",
+      "fund_name": "泰达宏利信用合利定期开放债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 30,
+      "share_code": "000027",
+      "share_name": "泰达宏利信用合利定期开放债券型证券投资基金",
+      "fund_id": 25,
+      "fund_code": "000026",
+      "fund_name": "泰达宏利信用合利定期开放债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 114,
+      "share_code": "000028",
+      "share_name": "华富安鑫债券A",
+      "fund_id": 85,
+      "fund_code": "000028",
+      "fund_name": "华富安鑫债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 111,
+      "share_code": "000029",
+      "share_name": "富国宏观策略灵活配置混合A",
+      "fund_id": 82,
+      "fund_code": "000029",
+      "fund_name": "富国宏观策略灵活配置混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 112,
+      "share_code": "000030",
+      "share_name": "长城核心优选混合A",
+      "fund_id": 83,
+      "fund_code": "000030",
+      "fund_name": "长城核心优选混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 100,
+      "share_code": "000032",
+      "share_name": "易方达信用债A",
+      "fund_id": 73,
+      "fund_code": "000032",
+      "fund_name": "易方达信用债",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 101,
+      "share_code": "000033",
+      "share_name": "易方达信用债C",
+      "fund_id": 73,
+      "fund_code": "000032",
+      "fund_name": "易方达信用债",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 122,
+      "share_code": "000037",
+      "share_name": "广发景宁纯债A",
+      "fund_id": 93,
+      "fund_code": "000037",
+      "fund_name": "广发景宁纯债",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 115,
+      "share_code": "000045",
+      "share_name": "工银产业债券A",
+      "fund_id": 86,
+      "fund_code": "000045",
+      "fund_name": "工银产业债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 123,
+      "share_code": "000047",
+      "share_name": "华夏双债债券A",
+      "fund_id": 94,
+      "fund_code": "000047",
+      "fund_name": "华夏双债债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 31,
+      "share_code": "000049",
+      "share_name": "中银标普全球精选自然资源等权重指数证券投资基金",
+      "fund_id": 26,
+      "fund_code": "000049",
+      "fund_name": "中银标普全球精选自然资源等权重指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 32,
+      "share_code": "000050",
+      "share_name": "长盛纯债债券型证券投资基金",
+      "fund_id": 27,
+      "fund_code": "000050",
+      "fund_name": "长盛纯债债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 33,
+      "share_code": "000052",
+      "share_name": "长盛纯债债券型证券投资基金",
+      "fund_id": 27,
+      "fund_code": "000050",
+      "fund_name": "长盛纯债债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 124,
+      "share_code": "000053",
+      "share_name": "鹏华永诚一年定开债券A",
+      "fund_id": 95,
+      "fund_code": "000053",
+      "fund_name": "鹏华永诚一年定开债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 116,
+      "share_code": "000054",
+      "share_name": "鹏华双债增利债券",
+      "fund_id": 87,
+      "fund_code": "000054",
+      "fund_name": "鹏华双债增利债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 34,
+      "share_code": "000060",
+      "share_name": "国联安中证股债动态策略指数证券投资基金",
+      "fund_id": 28,
+      "fund_code": "000060",
+      "fund_name": "国联安中证股债动态策略指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 35,
+      "share_code": "000062",
+      "share_name": "银华量化智慧动力灵活配置混合型证券投资基金",
+      "fund_id": 29,
+      "fund_code": "000062",
+      "fund_name": "银华量化智慧动力灵活配置混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 117,
+      "share_code": "000067",
+      "share_name": "民生加银可转债A",
+      "fund_id": 88,
+      "fund_code": "000067",
+      "fund_name": "民生加银可转债",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 36,
+      "share_code": "000087",
+      "share_name": "嘉实中证金边中期国债交易型开放式指数证券投资基金联接基金",
+      "fund_id": 30,
+      "fund_code": "000087",
+      "fund_name": "嘉实中证金边中期国债交易型开放式指数证券投资基金联接基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 37,
+      "share_code": "000088",
+      "share_name": "嘉实中证金边中期国债交易型开放式指数证券投资基金联接基金",
+      "fund_id": 30,
+      "fund_code": "000087",
+      "fund_name": "嘉实中证金边中期国债交易型开放式指数证券投资基金联接基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 38,
+      "share_code": "000091",
+      "share_name": "信诚新双盈分级债券型证券投资基金",
+      "fund_id": 31,
+      "fund_code": "000091",
+      "fund_name": "信诚新双盈分级债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 39,
+      "share_code": "000092",
+      "share_name": "信诚新双盈分级债券型证券投资基金",
+      "fund_id": 31,
+      "fund_code": "000091",
+      "fund_name": "信诚新双盈分级债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 40,
+      "share_code": "000093",
+      "share_name": "信诚新双盈分级债券型证券投资基金",
+      "fund_id": 31,
+      "fund_code": "000091",
+      "fund_name": "信诚新双盈分级债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 118,
+      "share_code": "000107",
+      "share_name": "富国稳健增强债券A",
+      "fund_id": 89,
+      "fund_code": "000107",
+      "fund_name": "富国稳健增强债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 135,
+      "share_code": "000176",
+      "share_name": "嘉实沪深300指数研究增强",
+      "fund_id": 106,
+      "fund_code": "000176",
+      "fund_name": "嘉实沪深300指数研究增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 25,
+      "share_code": "000198",
+      "share_name": "天弘余额宝货币",
+      "fund_id": 22,
+      "fund_code": "000198",
+      "fund_name": "天弘余额宝货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption"
+      ]
+    },
+    {
+      "share_class_id": 129,
+      "share_code": "000203",
+      "share_name": "国富日日收益货币A",
+      "fund_id": 100,
+      "fund_code": "000203",
+      "fund_name": "国富日日收益货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 130,
+      "share_code": "000210",
+      "share_name": "光大现金宝货币A",
+      "fund_id": 101,
+      "fund_code": "000210",
+      "fund_name": "光大现金宝货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 131,
+      "share_code": "000300",
+      "share_name": "德邦德利货币A",
+      "fund_id": 102,
+      "fund_code": "000300",
+      "fund_name": "德邦德利货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 136,
+      "share_code": "000311",
+      "share_name": "景顺长城沪深300指数增强A",
+      "fund_id": 107,
+      "fund_code": "000311",
+      "fund_name": "景顺长城沪深300指数增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 137,
+      "share_code": "000312",
+      "share_name": "华安沪深300增强",
+      "fund_id": 108,
+      "fund_code": "000312",
+      "fund_name": "华安沪深300增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 132,
+      "share_code": "000324",
+      "share_name": "华润元大现金收益货币A",
+      "fund_id": 103,
+      "fund_code": "000324",
+      "fund_name": "华润元大现金收益货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 102,
+      "share_code": "000509",
+      "share_name": "广发钱袋子货币",
+      "fund_id": 74,
+      "fund_code": "000509",
+      "fund_name": "广发钱袋子货币",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 133,
+      "share_code": "000613",
+      "share_name": "国寿安保沪深300ETF联接A",
+      "fund_id": 104,
+      "fund_code": "000613",
+      "fund_name": "国寿安保沪深300ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 141,
+      "share_code": "000673",
+      "share_name": "融通四季添利债(LOF)C",
+      "fund_id": 112,
+      "fund_code": "000673",
+      "fund_name": "融通四季添利债(LOF)",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 91,
+      "share_code": "000961",
+      "share_name": "天弘沪深300ETF联接A",
+      "fund_id": 66,
+      "fund_code": "000961",
+      "fund_name": "天弘沪深300ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 126,
+      "share_code": "000962",
+      "share_name": "天弘中证500指数A",
+      "fund_id": 97,
+      "fund_code": "000962",
+      "fund_name": "天弘中证500指数",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 138,
+      "share_code": "001050",
+      "share_name": "汇添富中证500指数增强A",
+      "fund_id": 109,
+      "fund_code": "001050",
+      "fund_name": "汇添富中证500指数增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 147,
+      "share_code": "001051",
+      "share_name": "华夏上证50ETF联接",
+      "fund_id": 118,
+      "fund_code": "001051",
+      "fund_name": "华夏上证50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 97,
+      "share_code": "001052",
+      "share_name": "华夏中证500ETF联接",
+      "fund_id": 70,
+      "fund_code": "001052",
+      "fund_name": "华夏中证500ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 127,
+      "share_code": "001214",
+      "share_name": "华泰柏瑞中证500ETF联接A",
+      "fund_id": 98,
+      "fund_code": "001214",
+      "fund_name": "华泰柏瑞中证500ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 148,
+      "share_code": "001237",
+      "share_name": "博时上证50ETF联接",
+      "fund_id": 119,
+      "fund_code": "001237",
+      "fund_name": "博时上证50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 139,
+      "share_code": "001351",
+      "share_name": "诺安中证500增强A",
+      "fund_id": 110,
+      "fund_code": "001351",
+      "fund_name": "诺安中证500增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 103,
+      "share_code": "001548",
+      "share_name": "天弘上证50ETF联接A",
+      "fund_id": 75,
+      "fund_code": "001548",
+      "fund_name": "天弘上证50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 104,
+      "share_code": "001549",
+      "share_name": "天弘上证50ETF联接C",
+      "fund_id": 75,
+      "fund_code": "001548",
+      "fund_name": "天弘上证50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 140,
+      "share_code": "001556",
+      "share_name": "天弘中证500指数增强A",
+      "fund_id": 111,
+      "fund_code": "001556",
+      "fund_name": "天弘中证500指数增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 149,
+      "share_code": "001592",
+      "share_name": "天弘创业板ETF联接A",
+      "fund_id": 120,
+      "fund_code": "001592",
+      "fund_name": "天弘创业板ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 151,
+      "share_code": "001879",
+      "share_name": "长城创业板指数增强A",
+      "fund_id": 122,
+      "fund_code": "001879",
+      "fund_name": "长城创业板指数增强",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 142,
+      "share_code": "001883",
+      "share_name": "中欧新动力混合",
+      "fund_id": 113,
+      "fund_code": "001883",
+      "fund_name": "中欧新动力混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 143,
+      "share_code": "001886",
+      "share_name": "中欧成长E",
+      "fund_id": 114,
+      "fund_code": "001886",
+      "fund_name": "中欧成长",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 144,
+      "share_code": "001888",
+      "share_name": "中欧盛世成长",
+      "fund_id": 115,
+      "fund_code": "001888",
+      "fund_name": "中欧盛世成长",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 145,
+      "share_code": "001889",
+      "share_name": "中欧增强回报债券E",
+      "fund_id": 116,
+      "fund_code": "001889",
+      "fund_name": "中欧增强回报债券",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 98,
+      "share_code": "001938",
+      "share_name": "中欧时代先锋",
+      "fund_id": 71,
+      "fund_code": "001938",
+      "fund_name": "中欧时代先锋",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 146,
+      "share_code": "002592",
+      "share_name": "中欧纯债E",
+      "fund_id": 117,
+      "fund_code": "002592",
+      "fund_name": "中欧纯债",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 150,
+      "share_code": "002656",
+      "share_name": "南方创业板ETF联接",
+      "fund_id": 121,
+      "fund_code": "002656",
+      "fund_name": "南方创业板ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 134,
+      "share_code": "002987",
+      "share_name": "广发沪深300ETF联接C",
+      "fund_id": 105,
+      "fund_code": "002987",
+      "fund_name": "广发沪深300ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 152,
+      "share_code": "003765",
+      "share_name": "广发创业板ETF联接A",
+      "fund_id": 123,
+      "fund_code": "003765",
+      "fund_name": "广发创业板ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 153,
+      "share_code": "004746",
+      "share_name": "易方达50指数C",
+      "fund_id": 124,
+      "fund_code": "004746",
+      "fund_name": "易方达50指数",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 154,
+      "share_code": "005880",
+      "share_name": "建信上证50ETF发起联接A",
+      "fund_id": 125,
+      "fund_code": "005880",
+      "fund_name": "建信上证50ETF发起联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 19,
+      "share_code": "007301",
+      "share_name": "国联安中证半导体ETF联接C",
+      "fund_id": 17,
+      "fund_code": "007300",
+      "fund_name": "国联安中证半导体ETF联接",
+      "missing_fee_types": [
+        "purchase"
+      ]
+    },
+    {
+      "share_class_id": 41,
+      "share_code": "010001",
+      "share_name": "创金合信研究精选股票型证券投资基金",
+      "fund_id": 32,
+      "fund_code": "010001",
+      "fund_name": "创金合信研究精选股票型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 42,
+      "share_code": "010002",
+      "share_name": "创金合信研究精选股票型证券投资基金",
+      "fund_id": 32,
+      "fund_code": "010001",
+      "fund_name": "创金合信研究精选股票型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 43,
+      "share_code": "010006",
+      "share_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "fund_id": 33,
+      "fund_code": "010006",
+      "fund_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 44,
+      "share_code": "010007",
+      "share_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "fund_id": 33,
+      "fund_code": "010006",
+      "fund_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 45,
+      "share_code": "010046",
+      "share_name": "博时金福安一年持有期混合型发起式基金",
+      "fund_id": 34,
+      "fund_code": "010046",
+      "fund_name": "博时金福安一年持有期混合型发起式基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 46,
+      "share_code": "010047",
+      "share_name": "博时金福安一年持有期混合型发起式基金",
+      "fund_id": 34,
+      "fund_code": "010046",
+      "fund_name": "博时金福安一年持有期混合型发起式基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 47,
+      "share_code": "010059",
+      "share_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金",
+      "fund_id": 35,
+      "fund_code": "010059",
+      "fund_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 48,
+      "share_code": "010060",
+      "share_name": "华泰柏瑞景利混合型证券投资基金",
+      "fund_id": 36,
+      "fund_code": "010060",
+      "fund_name": "华泰柏瑞景利混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 49,
+      "share_code": "010061",
+      "share_name": "华泰柏瑞景利混合型证券投资基金",
+      "fund_id": 36,
+      "fund_code": "010060",
+      "fund_name": "华泰柏瑞景利混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 50,
+      "share_code": "010066",
+      "share_name": "方正富邦中证500指数增强型证券投资基金",
+      "fund_id": 37,
+      "fund_code": "010066",
+      "fund_name": "方正富邦中证500指数增强型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 51,
+      "share_code": "010067",
+      "share_name": "方正富邦中证500指数增强型证券投资基金",
+      "fund_id": 37,
+      "fund_code": "010066",
+      "fund_name": "方正富邦中证500指数增强型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 52,
+      "share_code": "010070",
+      "share_name": "方正富邦ESG主题投资混合型证券投资基金",
+      "fund_id": 38,
+      "fund_code": "010070",
+      "fund_name": "方正富邦ESG主题投资混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 53,
+      "share_code": "010071",
+      "share_name": "方正富邦ESG主题投资混合型证券投资基金",
+      "fund_id": 38,
+      "fund_code": "010070",
+      "fund_name": "方正富邦ESG主题投资混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 54,
+      "share_code": "010074",
+      "share_name": "南方誉隆一年持有期混合型证券投资基金",
+      "fund_id": 39,
+      "fund_code": "010074",
+      "fund_name": "南方誉隆一年持有期混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 55,
+      "share_code": "010075",
+      "share_name": "南方誉隆一年持有期混合型证券投资基金",
+      "fund_id": 39,
+      "fund_code": "010074",
+      "fund_name": "南方誉隆一年持有期混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 56,
+      "share_code": "010078",
+      "share_name": "博时恒荣一年持有期混合型证券投资基金",
+      "fund_id": 40,
+      "fund_code": "010078",
+      "fund_name": "博时恒荣一年持有期混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 57,
+      "share_code": "010079",
+      "share_name": "博时恒荣一年持有期混合型证券投资基金",
+      "fund_id": 40,
+      "fund_code": "010078",
+      "fund_name": "博时恒荣一年持有期混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 58,
+      "share_code": "010080",
+      "share_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金",
+      "fund_id": 41,
+      "fund_code": "010080",
+      "fund_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 59,
+      "share_code": "010096",
+      "share_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "fund_id": 42,
+      "fund_code": "010096",
+      "fund_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 60,
+      "share_code": "010097",
+      "share_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "fund_id": 42,
+      "fund_code": "010096",
+      "fund_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 61,
+      "share_code": "010098",
+      "share_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "fund_id": 42,
+      "fund_code": "010096",
+      "fund_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 155,
+      "share_code": "011608",
+      "share_name": "易方达上证科创50ETF联接A",
+      "fund_id": 126,
+      "fund_code": "011608",
+      "fund_name": "易方达上证科创50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 157,
+      "share_code": "011610",
+      "share_name": "华泰柏瑞科创板50ETF联接A",
+      "fund_id": 128,
+      "fund_code": "011610",
+      "fund_name": "华泰柏瑞科创板50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 158,
+      "share_code": "011612",
+      "share_name": "华夏科创50ETF联接A",
+      "fund_id": 129,
+      "fund_code": "011612",
+      "fund_name": "华夏科创50ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 94,
+      "share_code": "012344",
+      "share_name": "嘉实领先优势混合A",
+      "fund_id": 68,
+      "fund_code": "012344",
+      "fund_name": "嘉实领先优势混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 95,
+      "share_code": "012345",
+      "share_name": "嘉实领先优势混合C",
+      "fund_id": 68,
+      "fund_code": "012344",
+      "fund_name": "嘉实领先优势混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 92,
+      "share_code": "012346",
+      "share_name": "易方达港股通成长混合A",
+      "fund_id": 67,
+      "fund_code": "012346",
+      "fund_name": "易方达港股通成长混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 93,
+      "share_code": "012347",
+      "share_name": "易方达港股通成长混合C",
+      "fund_id": 67,
+      "fund_code": "012346",
+      "fund_name": "易方达港股通成长混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 17,
+      "share_code": "012414",
+      "share_name": "招商中证白酒指数(LOF)C",
+      "fund_id": 16,
+      "fund_code": "161725",
+      "fund_name": "招商中证白酒指数(LOF)",
+      "missing_fee_types": [
+        "purchase"
+      ]
+    },
+    {
+      "share_class_id": 156,
+      "share_code": "013810",
+      "share_name": "广发科创50ETF发起式联接A",
+      "fund_id": 127,
+      "fund_code": "013810",
+      "fund_name": "广发科创50ETF发起式联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 159,
+      "share_code": "019510",
+      "share_name": "华宝中证A500ETF联接A",
+      "fund_id": 130,
+      "fund_code": "019510",
+      "fund_name": "华宝中证A500ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 62,
+      "share_code": "020025",
+      "share_name": "国泰中小板300成长交易型开放式指数证券投资基金联接基金",
+      "fund_id": 43,
+      "fund_code": "020025",
+      "fund_name": "国泰中小板300成长交易型开放式指数证券投资基金联接基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 63,
+      "share_code": "020027",
+      "share_name": "国泰信用债券型证券投资基金",
+      "fund_id": 44,
+      "fund_code": "020027",
+      "fund_name": "国泰信用债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 64,
+      "share_code": "020028",
+      "share_name": "国泰信用债券型证券投资基金",
+      "fund_id": 44,
+      "fund_code": "020027",
+      "fund_name": "国泰信用债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 65,
+      "share_code": "020029",
+      "share_name": "国泰创利债券型证券投资基金",
+      "fund_id": 45,
+      "fund_code": "020029",
+      "fund_name": "国泰创利债券型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 66,
+      "share_code": "020035",
+      "share_name": "国泰上证5年期国债交易型开放式指数证券投资基金联接基金",
+      "fund_id": 46,
+      "fund_code": "020035",
+      "fund_name": "国泰上证5年期国债交易型开放式指数证券投资基金联接基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 67,
+      "share_code": "020036",
+      "share_name": "国泰上证5年期国债交易型开放式指数证券投资基金联接基金",
+      "fund_id": 46,
+      "fund_code": "020035",
+      "fund_name": "国泰上证5年期国债交易型开放式指数证券投资基金联接基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 68,
+      "share_code": "020048",
+      "share_name": "红塔红土中债0-3年政策性金融债指数证券投资基金",
+      "fund_id": 47,
+      "fund_code": "020048",
+      "fund_name": "红塔红土中债0-3年政策性金融债指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 69,
+      "share_code": "020049",
+      "share_name": "红塔红土中债0-3年政策性金融债指数证券投资基金",
+      "fund_id": 47,
+      "fund_code": "020048",
+      "fund_name": "红塔红土中债0-3年政策性金融债指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 162,
+      "share_code": "020073",
+      "share_name": "财通中证A500指数A",
+      "fund_id": 133,
+      "fund_code": "020073",
+      "fund_name": "财通中证A500指数",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 163,
+      "share_code": "022421",
+      "share_name": "大成中证A500指数发起式A",
+      "fund_id": 134,
+      "fund_code": "022421",
+      "fund_name": "大成中证A500指数发起式",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 160,
+      "share_code": "022424",
+      "share_name": "广发中证A500ETF联接A",
+      "fund_id": 131,
+      "fund_code": "022424",
+      "fund_name": "广发中证A500ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 161,
+      "share_code": "022426",
+      "share_name": "泰康中证A500ETF联接A",
+      "fund_id": 132,
+      "fund_code": "022426",
+      "fund_name": "泰康中证A500ETF联接",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 164,
+      "share_code": "022432",
+      "share_name": "中欧中证A500指数发起A",
+      "fund_id": 135,
+      "fund_code": "022432",
+      "fund_name": "中欧中证A500指数发起",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 96,
+      "share_code": "050002",
+      "share_name": "博时裕富沪深300指数A",
+      "fund_id": 69,
+      "fund_code": "050002",
+      "fund_name": "博时裕富沪深300指数",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 70,
+      "share_code": "240021",
+      "share_name": "华宝兴业活期通货币市场基金",
+      "fund_id": 48,
+      "fund_code": "240021",
+      "fund_name": "华宝兴业活期通货币市场基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 71,
+      "share_code": "501000",
+      "share_name": "国金鑫新灵活配置混合型证券投资基金",
+      "fund_id": 49,
+      "fund_code": "501000",
+      "fund_name": "国金鑫新灵活配置混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 72,
+      "share_code": "501002",
+      "share_name": "长信价值优选混合型证券投资基金",
+      "fund_id": 50,
+      "fund_code": "501002",
+      "fund_name": "长信价值优选混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 73,
+      "share_code": "501003",
+      "share_name": "长信量化优选混合型证券投资基金",
+      "fund_id": 51,
+      "fund_code": "501003",
+      "fund_name": "长信量化优选混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 74,
+      "share_code": "501020",
+      "share_name": "国泰中证国有企业改革指数证券投资基金",
+      "fund_id": 52,
+      "fund_code": "501020",
+      "fund_name": "国泰中证国有企业改革指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 75,
+      "share_code": "501023",
+      "share_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金",
+      "fund_id": 53,
+      "fund_code": "501023",
+      "fund_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 76,
+      "share_code": "501027",
+      "share_name": "国泰融信灵活配置混合型证券投资基金",
+      "fund_id": 54,
+      "fund_code": "501027",
+      "fund_name": "国泰融信灵活配置混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 77,
+      "share_code": "501033",
+      "share_name": "银华惠安定期开放混合型证券投资基金",
+      "fund_id": 55,
+      "fund_code": "501033",
+      "fund_name": "银华惠安定期开放混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 78,
+      "share_code": "501035",
+      "share_name": "创金合信鼎鑫睿选定期开放混合型证券投资基金",
+      "fund_id": 56,
+      "fund_code": "501035",
+      "fund_name": "创金合信鼎鑫睿选定期开放混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 79,
+      "share_code": "501039",
+      "share_name": "汇添富睿丰混合型证券投资基金",
+      "fund_id": 57,
+      "fund_code": "501039",
+      "fund_name": "汇添富睿丰混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 80,
+      "share_code": "501040",
+      "share_name": "汇添富睿丰混合型证券投资基金",
+      "fund_id": 57,
+      "fund_code": "501039",
+      "fund_name": "汇添富睿丰混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 81,
+      "share_code": "501041",
+      "share_name": "汇添富弘安混合型证券投资基金",
+      "fund_id": 58,
+      "fund_code": "501041",
+      "fund_name": "汇添富弘安混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 82,
+      "share_code": "501042",
+      "share_name": "汇添富弘安混合型证券投资基金",
+      "fund_id": 58,
+      "fund_code": "501041",
+      "fund_name": "汇添富弘安混合型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 83,
+      "share_code": "501055",
+      "share_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金",
+      "fund_id": 59,
+      "fund_code": "501055",
+      "fund_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 84,
+      "share_code": "501067",
+      "share_name": "招商富时中国A-H50指数型证券投资基金",
+      "fund_id": 60,
+      "fund_code": "501067",
+      "fund_name": "招商富时中国A-H50指数型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 85,
+      "share_code": "501068",
+      "share_name": "招商富时中国A-H50指数型证券投资基金",
+      "fund_id": 60,
+      "fund_code": "501067",
+      "fund_name": "招商富时中国A-H50指数型证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 86,
+      "share_code": "501069",
+      "share_name": "华宝标普中国A股质量价值指数证券投资基金",
+      "fund_id": 61,
+      "fund_code": "501069",
+      "fund_name": "华宝标普中国A股质量价值指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 87,
+      "share_code": "501072",
+      "share_name": "国金标普中国A股低波红利指数增强证券投资基金",
+      "fund_id": 62,
+      "fund_code": "501072",
+      "fund_name": "国金标普中国A股低波红利指数增强证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 88,
+      "share_code": "501086",
+      "share_name": "华宝MSCI中国A股国际通ESG通用指数证券投资基金",
+      "fund_id": 63,
+      "fund_code": "501086",
+      "fund_name": "华宝MSCI中国A股国际通ESG通用指数证券投资基金",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    },
+    {
+      "share_class_id": 99,
+      "share_code": "519066",
+      "share_name": "汇添富蓝筹稳健混合",
+      "fund_id": 72,
+      "fund_code": "519066",
+      "fund_name": "汇添富蓝筹稳健混合",
+      "missing_fee_types": [
+        "purchase",
+        "redemption",
+        "management",
+        "custody",
+        "sales_service"
+      ]
+    }
+  ],
+  "holding_period_hint_items": [
+    {
+      "share_class_id": 124,
+      "share_code": "000053",
+      "share_name": "鹏华永诚一年定开债券A",
+      "fund_name": "鹏华永诚一年定开债券",
+      "hint_keyword": "定开"
+    },
+    {
+      "share_class_id": 43,
+      "share_code": "010006",
+      "share_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "fund_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 44,
+      "share_code": "010007",
+      "share_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "fund_name": "南方誉鼎一年持有期混合型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 45,
+      "share_code": "010046",
+      "share_name": "博时金福安一年持有期混合型发起式基金",
+      "fund_name": "博时金福安一年持有期混合型发起式基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 46,
+      "share_code": "010047",
+      "share_name": "博时金福安一年持有期混合型发起式基金",
+      "fund_name": "博时金福安一年持有期混合型发起式基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 54,
+      "share_code": "010074",
+      "share_name": "南方誉隆一年持有期混合型证券投资基金",
+      "fund_name": "南方誉隆一年持有期混合型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 55,
+      "share_code": "010075",
+      "share_name": "南方誉隆一年持有期混合型证券投资基金",
+      "fund_name": "南方誉隆一年持有期混合型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 56,
+      "share_code": "010078",
+      "share_name": "博时恒荣一年持有期混合型证券投资基金",
+      "fund_name": "博时恒荣一年持有期混合型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 57,
+      "share_code": "010079",
+      "share_name": "博时恒荣一年持有期混合型证券投资基金",
+      "fund_name": "博时恒荣一年持有期混合型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 59,
+      "share_code": "010096",
+      "share_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "fund_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 60,
+      "share_code": "010097",
+      "share_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "fund_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "hint_keyword": "持有期"
+    },
+    {
+      "share_class_id": 61,
+      "share_code": "010098",
+      "share_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "fund_name": "博远鑫享三个月持有期债券型证券投资基金",
+      "hint_keyword": "持有期"
+    }
+  ],
+  "limitations": [
+    "本模块只读生成清单、校验证据与演练计划，不写入正式数据库。",
+    "实际补录需官方来源证据、独立备份与明确迁移授权；缺失费率不填 0。",
+    "rate=0 必须提供显式零费率证据（zero_fee_evidence），不得把缺失当 0。",
+    "禁止从基金名称推断持有期天数；结构化持有期规则需合同/招募书等来源证据。"
+  ]
+}
