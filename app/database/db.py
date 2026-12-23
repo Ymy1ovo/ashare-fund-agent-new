@@ -10,10 +10,23 @@ from __future__ import annotations
 import json
 import sqlite3
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
 from app.config import ensure_runtime_dirs, settings
+
+_READONLY_DB_MODE: ContextVar[bool] = ContextVar("readonly_db_mode", default=False)
+
+
+@contextmanager
+def readonly_db_mode() -> Iterator[None]:
+    """在上下文内让 get_connection 使用 SQLite ?mode=ro + query_only=ON。"""
+    token = _READONLY_DB_MODE.set(True)
+    try:
+        yield
+    finally:
+        _READONLY_DB_MODE.reset(token)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS data_source_tests (
@@ -511,15 +524,26 @@ WHERE code = ? AND trade_date = ?
 @contextmanager
 def get_connection(db_path: Path | None = None) -> Iterator[sqlite3.Connection]:
     """获取 SQLite 连接，异常时回滚并向上抛出。"""
-    ensure_runtime_dirs()
     path = db_path or settings.database_path
-    path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path, timeout=10)
-    conn.row_factory = sqlite3.Row
-    # Windows 下临时目录配置异常时，文件型临时表会报 unable to open database file；
-    # 小规模个人行情库使用内存临时表更稳定，同时设置锁等待。
-    conn.execute("PRAGMA temp_store = MEMORY")
-    conn.execute("PRAGMA busy_timeout = 5000")
+    if _READONLY_DB_MODE.get():
+        p = Path(path)
+        if not p.is_file():
+            raise sqlite3.OperationalError(f"数据库文件不存在（只读模式）: {p}")
+        conn = sqlite3.connect(
+            "file:" + p.resolve().as_posix() + "?mode=ro", uri=True, timeout=10)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA query_only = ON")
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
+    else:
+        ensure_runtime_dirs()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(path, timeout=10)
+        conn.row_factory = sqlite3.Row
+        # Windows 下临时目录配置异常时，文件型临时表会报 unable to open database file；
+        # 小规模个人行情库使用内存临时表更稳定，同时设置锁等待。
+        conn.execute("PRAGMA temp_store = MEMORY")
+        conn.execute("PRAGMA busy_timeout = 5000")
     try:
         yield conn
         conn.commit()

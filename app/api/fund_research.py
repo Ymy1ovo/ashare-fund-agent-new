@@ -17,6 +17,9 @@ from app import gates as gate_module
 from app.database import db as db_module
 from app.fund_backtest.adapter import list_funds_for_backtest
 from app.fund_backtest.models import FundBacktestError, FundRuleError
+from app.fund.research.practical_report import (
+    build_practical_report, report_to_markdown,
+)
 from app.fund_research_workbench.daily_report import build_daily_research_report
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
@@ -38,6 +41,7 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/gates", "三项业务门禁状态与研究沙盒标识"),
     ("GET", "/api/fund-research/funds", "只读基金列表与元数据"),
     ("GET", "/api/fund-research/funds/{code}", "单基金详情（可选 share_code）"),
+    ("GET", "/api/fund-research/funds/{code}/report", "单基金实用报告摘要（可选 Markdown）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
@@ -151,6 +155,37 @@ def get_fund_research_fund_detail(
         raise HTTPException(
             status_code=404, detail=str(detail.get("reason") or "基金不存在"))
     return {**detail, **_flags()}
+
+
+@router.get("/funds/{code}/report")
+def get_fund_research_report(
+    code: str,
+    include_markdown: bool = Query(
+        False, description="是否同时返回 Markdown 报告文本"),
+) -> dict[str, Any]:
+    if not _CODE_RE.match(code):
+        raise HTTPException(status_code=400, detail="基金代码必须是六位数字")
+    db_path = _db_path()
+    if not db_path.is_file():
+        raise HTTPException(
+            status_code=503, detail="基金报告读取失败: 数据库文件不存在")
+    try:
+        with db_module.readonly_db_mode():
+            doc = build_practical_report(code, db_path)
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"基金报告读取失败: {exc}") from exc
+    status = doc.get("status")
+    if status == "invalid_code":
+        raise HTTPException(
+            status_code=400, detail=str(doc.get("reason") or "基金代码非法"))
+    if status == "not_found":
+        raise HTTPException(
+            status_code=404, detail=str(doc.get("reason") or "基金不存在"))
+    payload = {**doc, **_flags()}
+    if include_markdown:
+        payload["markdown"] = report_to_markdown(doc)
+    return payload
 
 
 @router.post("/compare")

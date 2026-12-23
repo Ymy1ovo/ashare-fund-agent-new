@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-36 P2 产品化（十三）：基金实用报告只读摘要 API 与只读连接上下文
+- `app/database/db.py` 新增 `readonly_db_mode()`（ContextVar）；只读上下文内 `get_connection` 使用 SQLite URI `?mode=ro` + `PRAGMA query_only=ON`，缺失库抛错且不创建文件，默认行为不变。
+- `app/api/fund_research.py` 新增 `GET /api/fund-research/funds/{code}/report`（可选 `include_markdown`），复用 3B-5.5 `build_practical_report`/`report_to_markdown`；非法代码 400、不存在 404、缺库/异常 503，全部响应带 `research_only=True / is_formal_advice=False` 与三门禁 `gates`；`API_ENDPOINTS` 与入口页清单同步为 10 个端点。
+- 新增 `tests/test_3b36_fund_report_api.py`（3 项）；更新 `tests/test_3b29_api_discovery_health.py` 端点断言。
+- 专项+入口/API 关联测试 `10 passed, 1 warning in 23.66s`；相关回归 `514 passed, 1 warning in 135.34s (0:02:15)`；完整 pytest `5121 passed, 1 warning in 1918.57s (0:31:58)`（0 failed、0 skipped、exit 0）；真实库 000001 只读冒烟 200 且库 SHA256 不变。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B36_fund_report_api.md`；证据：`reports/evidence/phase3B36/`。
+
 ## 2026-12-23 — 阶段 3B-35 P2 数据治理：申购/赎回费率阶梯补录（F10 第三方 C 级）
 - 新增 `app/fund_research_workbench/f10_tier_backfill.py`、`scripts/collect_f10_tier_evidence.py`、`scripts/apply_tier_backfill.py`、`tests/test_3b35_f10_tier_backfill.py`；`__init__.py` 导出；解析前端申购/赎回阶梯（排除后端表），固定费用/特殊条款/不可解析区间跳过不填 0。
 - 独立备份 `data/backups/fund_agent.backup_3b35_20261223_151158.db`（SHA256 同补录前 `1b143e08...`、integrity ok）后，事务插入 386 条（purchase 154、redemption 232，全部 C 级）；purchase 覆盖 8→69/149 份额（174 行），redemption 覆盖 11→79/149 份额（266 行）；仅 `fund_fee_rules` 478→864 行，其余 58 表不变。

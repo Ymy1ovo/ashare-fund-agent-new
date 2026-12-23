@@ -47,6 +47,7 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/gates", "三项业务门禁状态与研究沙盒标识"),
     ("GET", "/api/fund-research/funds", "只读基金列表与元数据"),
     ("GET", "/api/fund-research/funds/{code}", "单基金详情（可选 share_code）"),
+    ("GET", "/api/fund-research/funds/{code}/report", "单基金实用报告摘要（可选 Markdown）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
