@@ -28,6 +28,11 @@ from app.fund_research_workbench.data_gap_audit import (
     DATA_GAP_NOTE, audit_data_coverage, export_data_gap_audit,
     render_data_gap_audit_markdown,
 )
+from app.fund_research_workbench.decision_brief import (
+    DECISION_NOTE, POSTURE_CONDITIONAL, POSTURE_INSUFFICIENT,
+    POSTURE_LABELS, POSTURE_RESEARCH_READY, build_decision_brief,
+    decision_to_json, render_decision_brief_markdown,
+)
 from app.fund_research_workbench.backfill_prep import (
     ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
     build_backfill_gap_manifest, export_backfill_manifest, plan_backfill,
@@ -62,6 +67,9 @@ __all__ = [
     "validate_user_config",
     "DATA_GAP_NOTE", "audit_data_coverage", "export_data_gap_audit",
     "render_data_gap_audit_markdown",
+    "DECISION_NOTE", "POSTURE_CONDITIONAL", "POSTURE_INSUFFICIENT",
+    "POSTURE_LABELS", "POSTURE_RESEARCH_READY", "build_decision_brief",
+    "decision_to_json", "render_decision_brief_markdown",
     "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",

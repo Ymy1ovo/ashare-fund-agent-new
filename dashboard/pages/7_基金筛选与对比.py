@@ -20,6 +20,9 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.fund_research_workbench import service as WB  # noqa: E402
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError  # noqa: E402
+from app.fund_research_workbench.decision_brief import (  # noqa: E402
+    build_decision_brief, decision_to_json, render_decision_brief_markdown,
+)
 from app.gates import report_gate_dict  # noqa: E402
 
 SANDBOX_NOTICE = WB.SANDBOX_NOTICE
@@ -436,6 +439,35 @@ def _render_comparison(cmp: dict[str, Any]) -> None:
         f"ranking_generated={cmp.get('ranking_generated')}")
 
 
+def _render_decision_brief(doc: dict[str, Any]) -> None:
+    d = doc.get("decision") or {}
+    if doc.get("status") != "found":
+        st.warning(
+            f"未生成研究判断：{doc.get('status')} —— {doc.get('reason')}")
+        return
+    cols = st.columns(3)
+    cols[0].metric("研究判断", d.get("posture_label") or "N/A")
+    cols[1].metric("置信度", d.get("confidence") or "N/A")
+    counts = d.get("flag_counts") or {}
+    cols[2].metric(
+        "限制(高/中/低)",
+        f"{counts.get('high', 0)}/{counts.get('medium', 0)}/{counts.get('low', 0)}")
+    st.caption(
+        "研究判断卡不依赖用户持仓，只基于历史数据完整性与证据等级；"
+        "不预测未来收益，不构成正式投资建议或交易指令。")
+    st.markdown(render_decision_brief_markdown(doc))
+    st.download_button(
+        "下载研究判断卡JSON（含沙盒标识）",
+        data=decision_to_json(doc),
+        file_name=f"decision_brief_{doc.get('query')}.json",
+        mime="application/json", key="wb_dl_decision_json")
+    st.download_button(
+        "下载研究判断卡Markdown",
+        data=render_decision_brief_markdown(doc),
+        file_name=f"decision_brief_{doc.get('query')}.md",
+        mime="text/markdown", key="wb_dl_decision_md")
+
+
 def main() -> None:
     st.set_page_config(page_title="场外基金筛选与对比工作台", page_icon="🔎", layout="wide")
     gates = report_gate_dict()
@@ -505,7 +537,8 @@ def main() -> None:
     sum_cols[5].metric("门禁", "全部关闭" if all_closed else "存在开启项")
     passed = [it for it in workspace["items"] if it.get("screening_status") == "pass"]
     others = [it for it in workspace["items"] if it.get("screening_status") != "pass"]
-    tab_screen, tab_detail, tab_compare = st.tabs(["筛选结果", "单基金详情", "多基金对比"])
+    tab_screen, tab_detail, tab_compare, tab_decision = st.tabs(
+        ["筛选结果", "单基金详情", "多基金对比", "研究判断卡"])
     with tab_screen:
         st.info(
             "筛选复用 3B-9.18 既有筛选器；只过滤、不排序、不做跨类型排名。"
@@ -597,6 +630,22 @@ def main() -> None:
                                         default=str),
                         file_name="fund_comparison.json",
                         mime="application/json", key="wb_dl_cmp")
+    with tab_decision:
+        st.info(
+            "研究判断卡只基于基金历史数据完整性与证据等级，不依赖任何持仓信息；"
+            "输出研究判断、理由、限制与改变条件，不输出正式买卖指令。")
+        dec_code = st.text_input(
+            "输入 6 位基金/份额代码", key="wb_decision_code").strip()
+        if st.button("生成研究判断卡", key="wb_decision_btn"):
+            if not (len(dec_code) == 6 and dec_code.isdigit()):
+                st.error("请输入 6 位数字基金/份额代码。")
+            else:
+                try:
+                    decision_doc = build_decision_brief(dec_code, db_path)
+                except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+                    st.error(f"研究判断卡生成失败：{type(exc).__name__}: {exc}")
+                else:
+                    _render_decision_brief(decision_doc)
 
 
 if __name__ == "__main__":

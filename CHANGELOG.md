@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-38 P2 产品化（十五）：基金研究判断卡（不依赖持仓，Agent 决策辅助）
+- 新增 `app/fund_research_workbench/decision_brief.py`（`build_decision_brief` / `render_decision_brief_markdown` / `decision_to_json`）：复用 3B-5.5 实用报告，把数据质量、核心指标证据、同类比较、费率证据与缺口收敛为 `research_ready` / `conditional_research` / `insufficient_evidence` 三档研究判断，输出理由、风险限制、改变条件与结论边界；不依赖用户持仓。
+- `app/api/fund_research.py` 新增 `GET /api/fund-research/funds/{code}/decision`（可选 `include_markdown`）；新增 CLI `scripts/generate_fund_decision_brief.py`；页面 7 新增“研究判断卡”标签页；`API_ENDPOINTS` 与入口页清单同步为 14 个端点；新增 `tests/test_3b38_decision_brief.py`（4 项）。
+- 专项+关联测试 `22 passed, 1 warning in 36.69s`；相关回归 `521 passed, 1 warning in 81.57s (0:01:21)`；完整 pytest `5128 passed, 1 warning in 1498.42s (0:24:58)`（0 failed、0 skipped、exit 0）；真实库 001938/000509 `research_ready`、000001 `conditional_research`，只读冒烟库 SHA256 不变。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B38_decision_brief.md`；证据：`reports/evidence/phase3B38/`。
+
 ## 2026-12-23 — 阶段 3B-37 P2 产品化（十四）：每日研究日报历史只读 API（列表/查看/对比）
 - `app/api/fund_research.py` 新增 `GET /daily-report/history`、`GET /daily-report/history/compare`、`GET /daily-report/history/{report_date}`（可选 `include_markdown`），复用 3B-19 `list_daily_reports`/`load_daily_report`/`compare_daily_reports`；只读扫描 `reports/daily_research`，缺目录返回空列表、非法日期/同日对比 400、缺失 404、损坏/非目录 503，全部响应带 flags 与三门禁 `gates`；`API_ENDPOINTS` 与入口页清单同步为 13 个端点。
 - 新增 `tests/test_3b37_daily_report_history_api.py`（3 项）；更新 `tests/test_3b29_api_discovery_health.py` 端点断言。

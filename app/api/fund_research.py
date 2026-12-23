@@ -28,6 +28,9 @@ from app.fund_research_workbench.daily_report_history import (
     HISTORY_PREFIX, compare_daily_reports, list_daily_reports,
     load_daily_report,
 )
+from app.fund_research_workbench.decision_brief import (
+    build_decision_brief, render_decision_brief_markdown,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -49,6 +52,7 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/funds", "只读基金列表与元数据"),
     ("GET", "/api/fund-research/funds/{code}", "单基金详情（可选 share_code）"),
     ("GET", "/api/fund-research/funds/{code}/report", "单基金实用报告摘要（可选 Markdown）"),
+    ("GET", "/api/fund-research/funds/{code}/decision", "单基金研究判断卡（可选 Markdown，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
@@ -228,6 +232,36 @@ def get_fund_research_report(
     payload = {**doc, **_flags()}
     if include_markdown:
         payload["markdown"] = report_to_markdown(doc)
+    return payload
+
+
+@router.get("/funds/{code}/decision")
+def get_fund_research_decision(
+    code: str,
+    include_markdown: bool = Query(
+        False, description="是否同时返回 Markdown 判断卡文本"),
+) -> dict[str, Any]:
+    if not _CODE_RE.match(code):
+        raise HTTPException(status_code=400, detail="基金代码必须是六位数字")
+    db_path = _db_path()
+    if not db_path.is_file():
+        raise HTTPException(
+            status_code=503, detail="基金判断卡读取失败: 数据库文件不存在")
+    try:
+        doc = build_decision_brief(code, db_path)
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"基金判断卡读取失败: {exc}") from exc
+    status = doc.get("status")
+    if status == "invalid_code":
+        raise HTTPException(
+            status_code=400, detail=str(doc.get("reason") or "基金代码非法"))
+    if status == "not_found":
+        raise HTTPException(
+            status_code=404, detail=str(doc.get("reason") or "基金不存在"))
+    payload = {**doc, **_flags()}
+    if include_markdown:
+        payload["markdown"] = render_decision_brief_markdown(doc)
     return payload
 
 
