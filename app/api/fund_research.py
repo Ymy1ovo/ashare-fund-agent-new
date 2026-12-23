@@ -5,6 +5,7 @@ research_only=True / is_formal_advice=False 与三门禁状态；不提供交易
 """
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 import re
 import sqlite3
@@ -20,7 +21,13 @@ from app.fund_backtest.models import FundBacktestError, FundRuleError
 from app.fund.research.practical_report import (
     build_practical_report, report_to_markdown,
 )
-from app.fund_research_workbench.daily_report import build_daily_research_report
+from app.fund_research_workbench.daily_report import (
+    build_daily_research_report, render_daily_report_markdown,
+)
+from app.fund_research_workbench.daily_report_history import (
+    HISTORY_PREFIX, compare_daily_reports, list_daily_reports,
+    load_daily_report,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -45,6 +52,9 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
+    ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
+    ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
+    ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
     ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
     ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
     ("GET", "/api/fund-research/health", "只读数据库健康检查（?mode=ro）"),
@@ -66,6 +76,39 @@ def _db_path() -> Path:
 
 def _forward_root() -> Path:
     return _db_path().parent / "forward_observation"
+
+
+def _daily_history_dir() -> Path:
+    report_dir = getattr(db_module.settings, "report_dir", None)
+    if report_dir is None:
+        report_dir = _db_path().parent.parent / "reports"
+    return Path(report_dir) / "daily_research"
+
+
+def _validate_date_param(value: str, label: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise HTTPException(status_code=400, detail=f"{label} 非法: {value!r}")
+    try:
+        date.fromisoformat(value)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=f"{label} 非法: {value!r}") from exc
+    return value
+
+
+def _history_entry_payload(entry: dict[str, Any]) -> dict[str, Any]:
+    out = dict(entry)
+    for key in ("json_path", "markdown_path"):
+        value = out.get(key)
+        if isinstance(value, Path):
+            out[key] = value.name
+    return out
+
+
+def _check_history_dir(history_dir: Path) -> None:
+    if history_dir.exists() and not history_dir.is_dir():
+        raise HTTPException(
+            status_code=503, detail=f"历史日报路径不是目录: {history_dir.name}")
 
 
 class RiskAlertRequest(BaseModel):
@@ -225,6 +268,69 @@ def get_fund_research_daily_report(
         msg = str(exc)
         status = 400 if ("report_date" in msg or "日期" in msg) else 503
         raise HTTPException(status_code=status, detail=f"日报生成失败: {exc}") from exc
+
+
+@router.get("/daily-report/history")
+def get_fund_research_daily_report_history() -> dict[str, Any]:
+    history_dir = _daily_history_dir()
+    try:
+        entries = list_daily_reports(history_dir, allow_missing=True)
+    except (WorkbenchDataError, OSError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史日报列表读取失败: {exc}") from exc
+    reports = [_history_entry_payload(e) for e in entries]
+    return {
+        **_flags(),
+        "directory_exists": history_dir.is_dir(),
+        "count": len(reports),
+        "reports": reports,
+    }
+
+
+@router.get("/daily-report/history/compare")
+def get_fund_research_daily_report_history_compare(
+    date_a: str = Query(..., description="对比日期 A（YYYY-MM-DD）"),
+    date_b: str = Query(..., description="对比日期 B（YYYY-MM-DD）"),
+) -> dict[str, Any]:
+    day_a = _validate_date_param(date_a, "date_a")
+    day_b = _validate_date_param(date_b, "date_b")
+    if day_a == day_b:
+        raise HTTPException(status_code=400, detail="对比日期不能相同")
+    history_dir = _daily_history_dir()
+    _check_history_dir(history_dir)
+    for day in (day_a, day_b):
+        path = history_dir / f"{HISTORY_PREFIX}{day}.json"
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail=f"历史日报不存在: {day}")
+    try:
+        cmp = compare_daily_reports(history_dir, day_a, day_b)
+    except (WorkbenchDataError, OSError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史日报对比失败: {exc}") from exc
+    return {**cmp, **_flags()}
+
+
+@router.get("/daily-report/history/{report_date}")
+def get_fund_research_daily_report_history_detail(
+    report_date: str,
+    include_markdown: bool = Query(
+        False, description="是否同时返回 Markdown 日报文本"),
+) -> dict[str, Any]:
+    day = _validate_date_param(report_date, "report_date")
+    history_dir = _daily_history_dir()
+    _check_history_dir(history_dir)
+    path = history_dir / f"{HISTORY_PREFIX}{day}.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail=f"历史日报不存在: {day}")
+    try:
+        payload = load_daily_report(history_dir, day)
+        result = {**payload, **_flags()}
+        if include_markdown:
+            result["markdown"] = render_daily_report_markdown(payload)
+    except (WorkbenchDataError, OSError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史日报读取失败: {exc}") from exc
+    return result
 
 
 @router.post("/risk-alerts/evaluate")

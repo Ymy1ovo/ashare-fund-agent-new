@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-37 P2 产品化（十四）：每日研究日报历史只读 API（列表/查看/对比）
+- `app/api/fund_research.py` 新增 `GET /daily-report/history`、`GET /daily-report/history/compare`、`GET /daily-report/history/{report_date}`（可选 `include_markdown`），复用 3B-19 `list_daily_reports`/`load_daily_report`/`compare_daily_reports`；只读扫描 `reports/daily_research`，缺目录返回空列表、非法日期/同日对比 400、缺失 404、损坏/非目录 503，全部响应带 flags 与三门禁 `gates`；`API_ENDPOINTS` 与入口页清单同步为 13 个端点。
+- 新增 `tests/test_3b37_daily_report_history_api.py`（3 项）；更新 `tests/test_3b29_api_discovery_health.py` 端点断言。
+- 专项+关联测试 `13 passed, 1 warning in 19.37s`；相关回归 `517 passed, 1 warning in 93.78s (0:01:33)`；完整 pytest `5124 passed, 1 warning in 1721.28s (0:28:41)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B37_daily_report_history_api.md`；证据：`reports/evidence/phase3B37/`。
+
 ## 2026-12-23 — 阶段 3B-36 P2 产品化（十三）：基金实用报告只读摘要 API 与只读连接上下文
 - `app/database/db.py` 新增 `readonly_db_mode()`（ContextVar）；只读上下文内 `get_connection` 使用 SQLite URI `?mode=ro` + `PRAGMA query_only=ON`，缺失库抛错且不创建文件，默认行为不变。
 - `app/api/fund_research.py` 新增 `GET /api/fund-research/funds/{code}/report`（可选 `include_markdown`），复用 3B-5.5 `build_practical_report`/`report_to_markdown`；非法代码 400、不存在 404、缺库/异常 503，全部响应带 `research_only=True / is_formal_advice=False` 与三门禁 `gates`；`API_ENDPOINTS` 与入口页清单同步为 10 个端点。
