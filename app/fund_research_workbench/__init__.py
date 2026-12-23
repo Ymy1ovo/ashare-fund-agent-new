@@ -34,6 +34,10 @@ from app.fund_research_workbench.backfill_prep import (
     render_backfill_manifest_markdown, render_backfill_template_csv,
     validate_backfill_manifest,
 )
+from app.fund_research_workbench.f10_fee_backfill import (
+    F10_ANNUAL_TYPES, F10_DISCLAIMER, F10_EVIDENCE_LEVEL, F10_SOURCE,
+    apply_backfill, collect_f10_fee_evidence, parse_f10_jjfl_page,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -56,4 +60,6 @@ __all__ = [
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",
     "render_backfill_template_csv", "validate_backfill_manifest",
+    "F10_ANNUAL_TYPES", "F10_DISCLAIMER", "F10_EVIDENCE_LEVEL", "F10_SOURCE",
+    "apply_backfill", "collect_f10_fee_evidence", "parse_f10_jjfl_page",
 ]

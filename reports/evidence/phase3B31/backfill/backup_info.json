@@ -1,0 +1,116 @@
+{
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_before_sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+  "db_after_sha256": "aae913b7862add0a78a98c35d163819106ce9550f81d50aa04776573f499cbbe",
+  "db_after_size": 401793024,
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_3b31_20261223_111413.db",
+  "backup_size": 401489920,
+  "backup_sha256": "5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e",
+  "backup_integrity_check": "ok",
+  "db_after_integrity_check": "ok",
+  "table_count_before": 59,
+  "table_count_after": 59,
+  "changed_tables": {
+    "fund_fee_rules": {
+      "before": 90,
+      "after": 417
+    }
+  },
+  "fee_type_counts": [
+    {
+      "fee_type": "custody",
+      "n": 125,
+      "min_rate": 0.0004,
+      "max_rate": 0.003
+    },
+    {
+      "fee_type": "management",
+      "n": 125,
+      "min_rate": 0.0015,
+      "max_rate": 0.015
+    },
+    {
+      "fee_type": "purchase",
+      "n": 20,
+      "min_rate": 0.002,
+      "max_rate": 0.015
+    },
+    {
+      "fee_type": "redemption",
+      "n": 34,
+      "min_rate": 0.0,
+      "max_rate": 0.015
+    },
+    {
+      "fee_type": "sales_service",
+      "n": 113,
+      "min_rate": 0.0,
+      "max_rate": 0.008
+    }
+  ],
+  "evidence_level_counts": [
+    {
+      "evidence_level": "A-",
+      "n": 11
+    },
+    {
+      "evidence_level": "C",
+      "n": 406
+    }
+  ],
+  "backfilled_row_counts": [
+    {
+      "fee_type": "custody",
+      "n": 113
+    },
+    {
+      "fee_type": "management",
+      "n": 113
+    },
+    {
+      "fee_type": "sales_service",
+      "n": 101
+    }
+  ],
+  "backfilled_sample": [
+    {
+      "share_class_id": 105,
+      "fee_type": "custody",
+      "rate": 0.002,
+      "rate_original": 0.002,
+      "is_annual": 1,
+      "source": "fundf10.eastmoney.com",
+      "evidence_level": "C",
+      "source_name": "天天基金F10费率页",
+      "source_url": "http://fundf10.eastmoney.com/jjfl_000001.html",
+      "fetched_at": "2026-12-23T03:12:35+00:00",
+      "ingested_at": "2026-12-23T11:14:21"
+    },
+    {
+      "share_class_id": 105,
+      "fee_type": "management",
+      "rate": 0.012,
+      "rate_original": 0.012,
+      "is_annual": 1,
+      "source": "fundf10.eastmoney.com",
+      "evidence_level": "C",
+      "source_name": "天天基金F10费率页",
+      "source_url": "http://fundf10.eastmoney.com/jjfl_000001.html",
+      "fetched_at": "2026-12-23T03:12:35+00:00",
+      "ingested_at": "2026-12-23T11:14:21"
+    },
+    {
+      "share_class_id": 113,
+      "fee_type": "custody",
+      "rate": 0.002,
+      "rate_original": 0.002,
+      "is_annual": 1,
+      "source": "fundf10.eastmoney.com",
+      "evidence_level": "C",
+      "source_name": "天天基金F10费率页",
+      "source_url": "http://fundf10.eastmoney.com/jjfl_000003.html",
+      "fetched_at": "2026-12-23T03:04:39+00:00",
+      "ingested_at": "2026-12-23T11:14:21"
+    }
+  ]
+}

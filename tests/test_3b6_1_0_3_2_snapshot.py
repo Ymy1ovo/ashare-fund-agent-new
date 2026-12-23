@@ -240,4 +240,4 @@ def test_gate_unchanged(r01):
 def test_database_fingerprint_untouched():
     from app.fund.ingest_user_funds import db_fingerprint
     assert db_fingerprint()["sha256"] == (
-        "115ac91eee7c26424952e6df23ddeeafe2435974fe5e81a8ba6bbcabfe387dd4")
+        "e79025ddc49d317d65ad4cca61f0c8ed6f4df49395f47fed88555e3f1b082b00")

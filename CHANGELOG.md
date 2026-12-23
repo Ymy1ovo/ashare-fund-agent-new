@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-31 P2 数据治理：年度费率数据补录（F10 第三方 C 级，备份后事务写入）
+- 用户授权后完成正式库年度费率补录：先独立备份 `data/backups/fund_agent.backup_3b31_20261223_111413.db`（SHA256 同补录前 `5c3eba74...`、integrity ok），再事务向 `fund_fee_rules` 插入 327 条（management 113、custody 113、sales_service 101），全部标 `evidence_level=C`、`source=fundf10.eastmoney.com`；management/custody 覆盖 12→125/149，sales_service 12→113/149。
+- 正式库补录后 SHA256 `aae913b7862add0a78a98c35d163819106ce9550f81d50aa04776573f499cbbe`、大小 401,793,024、integrity ok；表级审计仅 `fund_fee_rules` 变化（90→417 行），其余 58 表行数完全一致。
+- 新增 `app/fund_research_workbench/f10_fee_backfill.py`、`scripts/collect_f10_fee_evidence.py`、`scripts/apply_fee_backfill.py`、`tests/test_3b31_f10_fee_backfill.py`；更新 4 个历史 DB 指纹测试基线为补录后指纹 `e79025dd...`（旧指纹已由备份验证）。
+- 专项 `3 passed in 14.46s`；相关回归 `497 passed, 1 warning in 70.34s`；完整 pytest `5104 passed, 1 warning in 1444.09s (0:24:04)`（0 failed、0 skipped、exit 0）。
+- 前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False；24 个无费率字段份额未填 0，持有期结构化缺口未动。
+- 阶段报告：`reports/phase3B31_f10_fee_backfill.md`；证据：`reports/evidence/phase3B31/`。
+
 ## 2026-12-23 — 阶段 3B-30 P2 数据治理：数据补录准备（只读清单/证据校验/回填演练）
 - 新增 `app/fund_research_workbench/backfill_prep.py`、`scripts/prepare_fund_data_backfill.py`、`tests/test_3b30_backfill_prep.py`；`__init__.py` 导出补录准备 API。只读生成缺口清单/CSV 模板/Markdown 报告；严格校验来源与费率（拒绝缺来源、非法费率、重复键、无证据 0 费率）；只读预演 insert/skip/conflict 计划，不写正式库。
 - 正式库只读清单：120 基金/149 份额，141 份额缺费率（690 条缺失：purchase 141/redemption 138/management 137/custody 137/sales_service 137），12 个持有期名称提示，结构化持有期表不可用；证据位于 `reports/evidence/phase3B30/backfill/`。
