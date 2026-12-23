@@ -83,6 +83,61 @@ def audit_data_coverage(db_path: Path | str, *,
             "WHERE f.fee_type IN ('management','custody') ORDER BY sc.share_class_code",
             what="年度费率份额列表")]
         fee_coverage["management_custody_codes"] = mgmt_codes
+        fm_cols = {r[1] for r in query(
+            conn, "PRAGMA table_info(fund_master)", what="基金主表列检查")}
+        lifecycle_coverage: dict[str, Any] = {
+            "available": False, "by_status": {}, "non_terminated": None}
+        if "lifecycle_status" in fm_cols:
+            status_totals = {str(r["status"]): int(r["n"]) for r in query(
+                conn,
+                "SELECT COALESCE(m.lifecycle_status,'unknown') AS status, COUNT(*) AS n "
+                "FROM fund_share_classes sc JOIN fund_master m ON m.fund_id=sc.fund_id "
+                "GROUP BY COALESCE(m.lifecycle_status,'unknown') ORDER BY status",
+                what="生命周期份额统计")}
+
+            def _covered_by_status(ftypes: tuple[str, ...]) -> dict[str, int]:
+                placeholders = ",".join("?" for _ in ftypes)
+                rows = query(
+                    conn,
+                    "SELECT COALESCE(m.lifecycle_status,'unknown') AS status, COUNT(*) AS n "
+                    "FROM (SELECT sc.share_class_id FROM fund_share_classes sc "
+                    "JOIN fund_fee_rules f ON f.share_class_id=sc.share_class_id "
+                    "WHERE f.fee_type IN (" + placeholders + ") "
+                    "GROUP BY sc.share_class_id HAVING COUNT(DISTINCT f.fee_type)=?) x "
+                    "JOIN fund_share_classes sc ON sc.share_class_id=x.share_class_id "
+                    "JOIN fund_master m ON m.fund_id=sc.fund_id "
+                    "GROUP BY COALESCE(m.lifecycle_status,'unknown')",
+                    (*ftypes, len(ftypes)), what="生命周期覆盖率统计")
+                return {str(r["status"]): int(r["n"]) for r in rows}
+
+            mc_cov = _covered_by_status(("management", "custody"))
+            ss_cov = _covered_by_status(("sales_service",))
+            by_status: dict[str, Any] = {}
+            for st, total in sorted(status_totals.items()):
+                mc = mc_cov.get(st, 0)
+                ss = ss_cov.get(st, 0)
+                by_status[st] = {
+                    "share_class_count": total,
+                    "management_custody_both_classes": mc,
+                    "management_custody_missing_classes": total - mc,
+                    "sales_service_classes": ss,
+                    "sales_service_missing_classes": total - ss,
+                }
+            nonterm = [st for st in by_status if st != "terminated"]
+            nt_total = sum(by_status[st]["share_class_count"] for st in nonterm)
+            nt_mc = sum(by_status[st]["management_custody_both_classes"] for st in nonterm)
+            nt_ss = sum(by_status[st]["sales_service_classes"] for st in nonterm)
+            lifecycle_coverage = {
+                "available": True,
+                "by_status": by_status,
+                "non_terminated": {
+                    "share_class_count": nt_total,
+                    "management_custody_both_classes": nt_mc,
+                    "management_custody_missing_classes": nt_total - nt_mc,
+                    "sales_service_classes": nt_ss,
+                    "sales_service_missing_classes": nt_total - nt_ss,
+                },
+            }
         # 持有期结构化数据
         hint_rows = query(
             conn,
@@ -148,17 +203,50 @@ def audit_data_coverage(db_path: Path | str, *,
     }
     gaps: list[dict[str, Any]] = []
     if fee_coverage["management_custody_both_classes"] < total_classes:
-        gaps.append({
-            "gap_id": "management_custody_fee_coverage",
-            "severity": "warning",
-            "title": "年度管理费/托管费覆盖不足",
-            "detail": (
-                f"仅 {fee_coverage['management_custody_both_classes']}/{total_classes} "
-                "个份额同时具备 management+custody 规则"),
-            "recommendation": (
-                "从官方公告/费率页补录 fund_fee_rules 并保留来源证据；"
-                "补录正式库前需备份与明确迁移授权；缺失项页面 fail-closed 显示 N/A"),
-        })
+        if lifecycle_coverage.get("available") and lifecycle_coverage.get("non_terminated"):
+            nt = lifecycle_coverage["non_terminated"]
+            nt_missing = nt["management_custody_missing_classes"]
+            if nt_missing == 0:
+                term = (lifecycle_coverage.get("by_status") or {}).get("terminated") or {}
+                gaps.append({
+                    "gap_id": "management_custody_fee_coverage",
+                    "severity": "info",
+                    "title": "年度管理费/托管费仅终止份额缺失",
+                    "detail": (
+                        f"总覆盖 {fee_coverage['management_custody_both_classes']}/{total_classes}；"
+                        f"非终止份额 {nt['management_custody_both_classes']}/{nt['share_class_count']} 已覆盖；"
+                        f"终止份额 {term.get('management_custody_both_classes', 0)}/"
+                        f"{term.get('share_class_count', 0)}（"
+                        f"{term.get('management_custody_missing_classes', 0)} 个终止份额无费率页/未补录，不填 0）"),
+                    "recommendation": (
+                        "非终止份额年度费率已覆盖；终止份额历史费率需官方历史公告/合同归档补证，"
+                        "缺失项保持 N/A"),
+                })
+            else:
+                gaps.append({
+                    "gap_id": "management_custody_fee_coverage",
+                    "severity": "warning",
+                    "title": "年度管理费/托管费覆盖不足",
+                    "detail": (
+                        f"总覆盖 {fee_coverage['management_custody_both_classes']}/{total_classes}；"
+                        f"非终止份额 {nt['management_custody_both_classes']}/{nt['share_class_count']}，"
+                        f"缺 {nt_missing} 个"),
+                    "recommendation": (
+                        "从官方公告/费率页补录 fund_fee_rules 并保留来源证据；"
+                        "补录正式库前需备份与明确迁移授权；缺失项页面 fail-closed 显示 N/A"),
+                })
+        else:
+            gaps.append({
+                "gap_id": "management_custody_fee_coverage",
+                "severity": "warning",
+                "title": "年度管理费/托管费覆盖不足",
+                "detail": (
+                    f"仅 {fee_coverage['management_custody_both_classes']}/{total_classes} "
+                    "个份额同时具备 management+custody 规则"),
+                "recommendation": (
+                    "从官方公告/费率页补录 fund_fee_rules 并保留来源证据；"
+                    "补录正式库前需备份与明确迁移授权；缺失项页面 fail-closed 显示 N/A"),
+            })
     if (not structured_table) or (structured_count == 0) \
             or hint_codes or (min_holding_nonnull == 0):
         gaps.append({
@@ -208,6 +296,7 @@ def audit_data_coverage(db_path: Path | str, *,
             "dividend_count": div_count,
         },
         "fee_coverage": fee_coverage,
+        "lifecycle_coverage": lifecycle_coverage,
         "holding_period": holding_period,
         "portfolio": portfolio,
         "data_quality": quality,
@@ -288,6 +377,33 @@ def render_data_gap_audit_markdown(payload: Mapping[str, Any]) -> str:
         "",
         f"- 年度费率覆盖份额：{'、'.join(fee.get('management_custody_codes') or []) or 'N/A'}",
         "",
+    ]
+    lc = payload.get("lifecycle_coverage")
+    if isinstance(lc, Mapping) and lc.get("available"):
+        lines.extend(["## 生命周期分层费率覆盖", ""])
+        rows = []
+        for st, d in (lc.get("by_status") or {}).items():
+            if not isinstance(d, Mapping):
+                continue
+            rows.append((
+                st, _fmt(d.get("share_class_count")),
+                _fmt(d.get("management_custody_both_classes")),
+                _fmt(d.get("management_custody_missing_classes")),
+                _fmt(d.get("sales_service_classes")),
+                _fmt(d.get("sales_service_missing_classes")),
+            ))
+        lines.append(_md_table(
+            ["生命周期", "份额数", "管理+托管覆盖", "管理+托管缺失",
+             "销售服务覆盖", "销售服务缺失"], rows))
+        nt = lc.get("non_terminated") or {}
+        lines.append("")
+        lines.append(
+            f"- 非终止份额管理+托管覆盖：{_fmt(nt.get('management_custody_both_classes'))}"
+            f"/{_fmt(nt.get('share_class_count'))}；"
+            f"销售服务覆盖：{_fmt(nt.get('sales_service_classes'))}"
+            f"/{_fmt(nt.get('share_class_count'))}")
+        lines.append("")
+    lines.extend([
         "## 持有期与组合",
         "",
         _md_table(["项目", "值"], [
@@ -302,7 +418,7 @@ def render_data_gap_audit_markdown(payload: Mapping[str, Any]) -> str:
         "",
         "## 数据缺口",
         "",
-    ]
+    ])
     if gaps:
         lines.append(_md_table(
             ["缺口", "级别", "标题", "详情", "建议"],

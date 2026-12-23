@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-32 P2 数据治理：数据覆盖审计生命周期分层口径
+- `app/fund_research_workbench/data_gap_audit.py` 新增 `lifecycle_coverage`（按 `fund_master.lifecycle_status` 分层统计年度费率覆盖）与 Markdown“生命周期分层费率覆盖”节；`management_custody_fee_coverage` 在非终止份额全覆盖时降级 info，非终止仍有缺失时保持 warning；无 lifecycle 列时保持旧口径兼容。
+- 补录后正式审计：120 基金/149 份额；management+custody 125/149（非终止 unknown 86/86，terminated 39/63，缺 24 个终止份额）；sales_service 113/149（非终止 82/86，终止 31/63）；缺口 management_custody_fee_coverage 降级 info；持有期 warning 仍存在。
+- 新增 `tests/test_3b32_lifecycle_fee_audit.py`；专项+3B-23 回归 `7 passed in 14.54s`；相关回归 `500 passed, 1 warning in 74.56s`；完整 pytest `5107 passed, 1 warning in 1785.20s (0:29:45)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `aae913b7862add0a78a98c35d163819106ce9550f81d50aa04776573f499cbbe`，401,793,024 字节，mtime_ns `1797995661556743500`，integrity ok，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B32_lifecycle_fee_audit.md`；证据：`reports/evidence/phase3B32/`。
+
 ## 2026-12-23 — 阶段 3B-31 P2 数据治理：年度费率数据补录（F10 第三方 C 级，备份后事务写入）
 - 用户授权后完成正式库年度费率补录：先独立备份 `data/backups/fund_agent.backup_3b31_20261223_111413.db`（SHA256 同补录前 `5c3eba74...`、integrity ok），再事务向 `fund_fee_rules` 插入 327 条（management 113、custody 113、sales_service 101），全部标 `evidence_level=C`、`source=fundf10.eastmoney.com`；management/custody 覆盖 12→125/149，sales_service 12→113/149。
 - 正式库补录后 SHA256 `aae913b7862add0a78a98c35d163819106ce9550f81d50aa04776573f499cbbe`、大小 401,793,024、integrity ok；表级审计仅 `fund_fee_rules` 变化（90→417 行），其余 58 表行数完全一致。
