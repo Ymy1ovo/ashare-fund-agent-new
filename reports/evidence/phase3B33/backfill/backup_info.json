@@ -1,0 +1,66 @@
+{
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_before_sha256": "aae913b7862add0a78a98c35d163819106ce9550f81d50aa04776573f499cbbe",
+  "db_after_sha256": "9e9069c42619de72cbf8f994084f2a78ef8aec443394cd79891f453abfc264e2",
+  "db_after_size": 401858560,
+  "db_after_mtime_ns": 1798004993310895300,
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_3b33_20261223_134945.db",
+  "backup_size": 401793024,
+  "backup_sha256": "aae913b7862add0a78a98c35d163819106ce9550f81d50aa04776573f499cbbe",
+  "backup_integrity_check": "ok",
+  "db_after_integrity_check": "ok",
+  "table_count_before": 59,
+  "table_count_after": 59,
+  "changed_tables": {
+    "fund_fee_rules": {
+      "before": 417,
+      "after": 478
+    }
+  },
+  "fee_type_counts": [
+    {
+      "fee_type": "custody",
+      "n": 149
+    },
+    {
+      "fee_type": "management",
+      "n": 149
+    },
+    {
+      "fee_type": "purchase",
+      "n": 20
+    },
+    {
+      "fee_type": "redemption",
+      "n": 34
+    },
+    {
+      "fee_type": "sales_service",
+      "n": 126
+    }
+  ],
+  "backfilled_row_counts": [
+    {
+      "fee_type": "custody",
+      "n": 137
+    },
+    {
+      "fee_type": "management",
+      "n": 137
+    },
+    {
+      "fee_type": "sales_service",
+      "n": 114
+    }
+  ],
+  "lifecycle_share_counts": [
+    {
+      "lifecycle_status": "terminated",
+      "shares": 63
+    },
+    {
+      "lifecycle_status": "unknown",
+      "shares": 86
+    }
+  ]
+}

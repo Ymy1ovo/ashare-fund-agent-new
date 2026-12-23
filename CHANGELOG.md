@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-33 P2 数据治理：终止份额年度费率补录（F10 jbgk 回退）
+- `f10_fee_backfill.py` 增加 F10 `jbgk` 基本概况页回退（`jjfl` 无年度费率字段/失败时回退）；采集 36 个仍缺年度费率字段份额、85 条证据、0 errors。
+- 独立备份 `data/backups/fund_agent.backup_3b33_20261223_134945.db`（SHA256 同补录前 `aae913b7...`、integrity ok）后，事务向 `fund_fee_rules` 插入 61 条（management 24、custody 24、sales_service 13，全部 C 级）；management/custody 覆盖 149/149，sales_service 126/149；仅 `fund_fee_rules` 417→478 行，其余 58 表不变。
+- 正式库补录后 SHA256 `9e9069c42619de72cbf8f994084f2a78ef8aec443394cd79891f453abfc264e2`、大小 401,858,560、integrity ok；4 个历史指纹测试基线更新为 `1813fe15...`（备份复算仍为旧值 `e79025dd...`）。
+- 补录后审计：`management_custody_fee_coverage` 缺口消失；剩余 `holding_period_structured_data`(warning)、`portfolio_holdings_empty`(info)、`annual_fee_share_class_columns`(info)。
+- 新增 `tests/test_3b33_terminated_f10_fallback.py`；专项+3B-31 回归 `5 passed in 14.05s`；相关回归 `502 passed, 1 warning in 72.87s`；指纹测试 `4 passed in 33.74s`；完整 pytest `5109 passed, 1 warning in 1472.46s (0:24:32)`（0 failed、0 skipped、exit 0）。
+- 前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B33_terminated_f10_fallback.md`；证据：`reports/evidence/phase3B33/`。
+
 ## 2026-12-23 — 阶段 3B-32 P2 数据治理：数据覆盖审计生命周期分层口径
 - `app/fund_research_workbench/data_gap_audit.py` 新增 `lifecycle_coverage`（按 `fund_master.lifecycle_status` 分层统计年度费率覆盖）与 Markdown“生命周期分层费率覆盖”节；`management_custody_fee_coverage` 在非终止份额全覆盖时降级 info，非终止仍有缺失时保持 warning；无 lifecycle 列时保持旧口径兼容。
 - 补录后正式审计：120 基金/149 份额；management+custody 125/149（非终止 unknown 86/86，terminated 39/63，缺 24 个终止份额）；sales_service 113/149（非终止 82/86，终止 31/63）；缺口 management_custody_fee_coverage 降级 info；持有期 warning 仍存在。

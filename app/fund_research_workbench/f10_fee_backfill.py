@@ -35,6 +35,7 @@ F10_DISCLAIMER = (
 F10_ANNUAL_TYPES = ("management", "custody", "sales_service")
 _USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 _URL_TMPL = "http://fundf10.eastmoney.com/jjfl_{code}.html"
+_URL_JBGK_TMPL = "http://fundf10.eastmoney.com/jbgk_{code}.html"
 _CODE_RE = re.compile(r"^[0-9]{6}$")
 
 
@@ -80,11 +81,13 @@ def parse_f10_jjfl_page(html: str, share_code: str) -> dict[str, Any]:
 
 
 def fetch_f10_page(share_code: str, *, transport: Callable | None = None,
-                   timeout: int = 15) -> dict[str, Any]:
-    """抓取单个份额 F10 费率页（每只一次请求，无重试）。"""
+                   timeout: int = 15, page: str = "jjfl") -> dict[str, Any]:
+    """抓取单个份额 F10 费率页/基本概况页（每只一次请求，无重试）。"""
     if not _CODE_RE.match(share_code):
         raise WorkbenchDataError(f"非法份额代码: {share_code!r}")
-    url = _URL_TMPL.format(code=share_code)
+    if page not in ("jjfl", "jbgk"):
+        raise WorkbenchDataError(f"非法 F10 页面类型: {page!r}")
+    url = (_URL_TMPL if page == "jjfl" else _URL_JBGK_TMPL).format(code=share_code)
     fetched_at = _now_iso()
     try:
         if transport is not None:
@@ -96,16 +99,19 @@ def fetch_f10_page(share_code: str, *, transport: Callable | None = None,
                 status = getattr(resp, "status", 200)
         if status != 200:
             return {"share_code": share_code, "url": url, "ok": False,
-                    "error": f"HTTP {status}", "fetched_at": fetched_at}
+                    "page": page, "error": f"HTTP {status}",
+                    "fetched_at": fetched_at}
         raw = body if isinstance(body, bytes) else str(body).encode("utf-8")
         html = raw.decode("utf-8", errors="replace")
         return {
             "share_code": share_code, "url": url, "ok": True, "html": html,
+            "page": page,
             "page_sha256": hashlib.sha256(raw).hexdigest(),
             "fetched_at": fetched_at,
         }
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         return {"share_code": share_code, "url": url, "ok": False,
+                "page": page,
                 "error": f"{type(exc).__name__}: {exc}"[:300],
                 "fetched_at": fetched_at}
 
@@ -122,46 +128,73 @@ def collect_f10_fee_evidence(share_codes: Iterable[str], *,
     errors: list[dict[str, Any]] = []
     pages: list[dict[str, Any]] = []
     for idx, code in enumerate(codes, 1):
-        page = fetch_f10_page(code, transport=transport, timeout=timeout)
+        page = fetch_f10_page(code, transport=transport, timeout=timeout, page="jjfl")
         pages.append({k: v for k, v in page.items() if k != "html"})
-        if not page.get("ok"):
-            errors.append({"share_code": code, "error": page.get("error")})
+        parsed: dict[str, Any] | None = None
+        chosen_page = page
+        if page.get("ok"):
+            try:
+                parsed = parse_f10_jjfl_page(page["html"], code)
+            except ValueError as exc:
+                parsed = None
+                page_error = f"parse: {exc}"
+            else:
+                page_error = None
+        else:
+            page_error = page.get("error")
+        found_any = bool(parsed) and any(
+            parsed.get(ft) is not None for ft in F10_ANNUAL_TYPES)
+        if not found_any:
+            # 终止份额 jjfl 费率页可能不再提供数据，回退 jbgk 基本概况页
+            fb = fetch_f10_page(code, transport=transport, timeout=timeout, page="jbgk")
+            pages.append({k: v for k, v in fb.items() if k != "html"})
+            if fb.get("ok"):
+                try:
+                    fb_parsed = parse_f10_jjfl_page(fb["html"], code)
+                except ValueError as exc:
+                    fb_parsed = None
+                    page_error = f"parse: {exc}"
+                else:
+                    page_error = None
+                    if any(fb_parsed.get(ft) is not None for ft in F10_ANNUAL_TYPES):
+                        parsed = fb_parsed
+                        chosen_page = fb
+                        found_any = True
+            else:
+                if not page_error:
+                    page_error = fb.get("error")
+        if not found_any or parsed is None:
+            errors.append({"share_code": code,
+                           "error": page_error or "未解析到年度费率字段"})
             if progress:
                 progress(idx, len(codes), code)
+            if delay_seconds and idx < len(codes):
+                time.sleep(delay_seconds)
             continue
-        try:
-            parsed = parse_f10_jjfl_page(page["html"], code)
-        except ValueError as exc:
-            errors.append({"share_code": code, "error": f"parse: {exc}"})
-            if progress:
-                progress(idx, len(codes), code)
-            continue
-        found_any = False
         for fee_type in F10_ANNUAL_TYPES:
             rate = parsed.get(fee_type)
             if rate is None:
                 continue
-            found_any = True
             item = {
                 "share_code": code,
                 "fee_type": fee_type,
                 "rate": rate,
                 "source_name": F10_SOURCE_NAME,
-                "source_url": page["url"],
+                "source_url": chosen_page["url"],
                 "evidence_level": F10_EVIDENCE_LEVEL,
                 "effective_from": None,
                 "zero_fee_evidence": (
                     "F10费率页显示 0.00%（每年）" if rate == 0 else ""),
                 "note": (
-                    f"F10第三方页面快照 fetched_at={page['fetched_at']} "
-                    f"sha256={page['page_sha256'][:16]}…；未回源官方公告"),
-                "fetched_at": page["fetched_at"],
-                "page_sha256": page["page_sha256"],
+                    f"F10第三方页面快照 page={chosen_page.get('page')} "
+                    f"fetched_at={chosen_page['fetched_at']} "
+                    f"sha256={chosen_page['page_sha256'][:16]}…；未回源官方公告"),
+                "fetched_at": chosen_page["fetched_at"],
+                "page_sha256": chosen_page["page_sha256"],
+                "page_type": chosen_page.get("page"),
                 "raw_snippet": parsed.get("raw_snippet", ""),
             }
             items.append(item)
-        if not found_any:
-            errors.append({"share_code": code, "error": "未解析到年度费率字段"})
         if progress:
             progress(idx, len(codes), code)
         if delay_seconds and idx < len(codes):
