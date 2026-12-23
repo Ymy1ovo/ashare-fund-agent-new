@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-35 P2 数据治理：申购/赎回费率阶梯补录（F10 第三方 C 级）
+- 新增 `app/fund_research_workbench/f10_tier_backfill.py`、`scripts/collect_f10_tier_evidence.py`、`scripts/apply_tier_backfill.py`、`tests/test_3b35_f10_tier_backfill.py`；`__init__.py` 导出；解析前端申购/赎回阶梯（排除后端表），固定费用/特殊条款/不可解析区间跳过不填 0。
+- 独立备份 `data/backups/fund_agent.backup_3b35_20261223_151158.db`（SHA256 同补录前 `1b143e08...`、integrity ok）后，事务插入 386 条（purchase 154、redemption 232，全部 C 级）；purchase 覆盖 8→69/149 份额（174 行），redemption 覆盖 11→79/149 份额（266 行）；仅 `fund_fee_rules` 478→864 行，其余 58 表不变。
+- 正式库补录后 SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`、大小 402,255,872、integrity ok；4 个历史指纹测试基线更新为 `f2fdf6d6...`（备份复算仍为旧值 `7bc87265...`）。
+- 采集：78 个非终止缺失份额、393 条 items、7 errors（无阶梯表）、91 skipped；终止份额 63 个 F10 无阶梯表未补录；持有期结构化 warning 与组合持仓 info 缺口仍存在。
+- 专项 `4 passed in 13.96s`；相关回归 `511 passed, 1 warning in 73.78s`；指纹测试 `4 passed in 34.12s`；完整 pytest `5118 passed, 1 warning in 1554.68s (0:25:54)`（0 failed、0 skipped、exit 0）。
+- 前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B35_f10_tier_backfill.md`；证据：`reports/evidence/phase3B35/`。
+
 ## 2026-12-23 — 阶段 3B-34 P2 数据治理：年度费率冗余列回填（fund_share_classes）
 - `f10_fee_backfill.py` 新增 `plan_annual_fee_columns`/`apply_annual_fee_columns`；新增 CLI `scripts/backfill_annual_fee_columns.py`、测试 `tests/test_3b34_annual_fee_columns.py`；`__init__.py` 导出。
 - 独立备份 `data/backups/fund_agent.backup_3b34_20261223_142526.db`（SHA256 同补录前 `9e9069c4...`、integrity ok）后，事务回填 `fund_share_classes` 年度费率三列 149 份额/423 字段（management 149、custody 149、sales_service 125；NULL 保持 NULL 不填 0）；仅 `fund_share_classes` 内容变化，其余 58 表不变。

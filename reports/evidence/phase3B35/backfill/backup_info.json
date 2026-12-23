@@ -1,0 +1,69 @@
+{
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_before_sha256": "1b143e088575f189985996baaf4e3e00a20fd9118e00b68b9a7ca710cd2e7391",
+  "db_after_sha256": "385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734",
+  "db_after_size": 402255872,
+  "db_after_mtime_ns": 1798009926208566500,
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_3b35_20261223_151158.db",
+  "backup_size": 401862656,
+  "backup_sha256": "1b143e088575f189985996baaf4e3e00a20fd9118e00b68b9a7ca710cd2e7391",
+  "backup_integrity_check": "ok",
+  "db_after_integrity_check": "ok",
+  "db_fingerprint_before": "7bc872655922ecaae2a5a1ce99867eddb582e8853a65a827924766148c38f0fd",
+  "db_fingerprint_after": "f2fdf6d6f373d7620e587e5e826d9dcc9b48ff0e6061ffe3261c6413b7aeb1d8",
+  "changed_table_digests": {
+    "fund_fee_rules": {
+      "before": {
+        "rows": 478,
+        "sha256": "c6d51be5e428457545664acaed24b58beaa9f82ec2b8b85e3fceb322fb5f36c7"
+      },
+      "after": {
+        "rows": 864,
+        "sha256": "77b5f123f03a5ded925b7273f4bb89781d0d416ea869406ea0fa52a58d618e0d"
+      }
+    }
+  },
+  "fee_type_coverage": [
+    [
+      "custody",
+      149,
+      149
+    ],
+    [
+      "management",
+      149,
+      149
+    ],
+    [
+      "purchase",
+      69,
+      174
+    ],
+    [
+      "redemption",
+      79,
+      266
+    ],
+    [
+      "sales_service",
+      126,
+      126
+    ]
+  ],
+  "purchase_redemption_by_lifecycle": [
+    [
+      "purchase",
+      "unknown",
+      69
+    ],
+    [
+      "redemption",
+      "unknown",
+      79
+    ]
+  ],
+  "sample_000001_tiers": {
+    "purchase": 3,
+    "redemption": 2
+  }
+}

@@ -39,6 +39,11 @@ from app.fund_research_workbench.f10_fee_backfill import (
     F10_SOURCE, apply_annual_fee_columns, apply_backfill,
     collect_f10_fee_evidence, parse_f10_jjfl_page, plan_annual_fee_columns,
 )
+from app.fund_research_workbench.f10_tier_backfill import (
+    TIER_FEE_TYPES, apply_tier_backfill, collect_f10_tier_evidence,
+    list_tier_gap_codes, parse_f10_jjfl_tiers, plan_tier_backfill,
+    validate_tier_manifest,
+)
 
 __all__ = [
     "BOUNDARY", "IS_FORMAL_ADVICE", "PHASE", "RESEARCH_ONLY",
@@ -64,4 +69,7 @@ __all__ = [
     "F10_ANNUAL_TYPES", "F10_DISCLAIMER", "F10_EVIDENCE_LEVEL", "F10_SOURCE",
     "apply_backfill", "collect_f10_fee_evidence", "parse_f10_jjfl_page",
     "ANNUAL_COLUMN_MAP", "apply_annual_fee_columns", "plan_annual_fee_columns",
+    "TIER_FEE_TYPES", "apply_tier_backfill", "collect_f10_tier_evidence",
+    "list_tier_gap_codes", "parse_f10_jjfl_tiers", "plan_tier_backfill",
+    "validate_tier_manifest",
 ]
