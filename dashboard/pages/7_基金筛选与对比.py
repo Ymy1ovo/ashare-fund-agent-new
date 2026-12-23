@@ -23,6 +23,10 @@ from app.fund_research_workbench.data_access_ro import WorkbenchDataError  # noq
 from app.fund_research_workbench.decision_brief import (  # noqa: E402
     build_decision_brief, decision_to_json, render_decision_brief_markdown,
 )
+from app.fund_research_workbench.batch_decision import (  # noqa: E402
+    batch_decision_to_json, build_batch_decision_summary,
+    render_batch_decision_markdown,
+)
 from app.gates import report_gate_dict  # noqa: E402
 
 SANDBOX_NOTICE = WB.SANDBOX_NOTICE
@@ -468,6 +472,33 @@ def _render_decision_brief(doc: dict[str, Any]) -> None:
         mime="text/markdown", key="wb_dl_decision_md")
 
 
+def _render_batch_decision(doc: dict[str, Any]) -> None:
+    if doc.get("status") != "ok":
+        st.warning(
+            f"未生成批量判断摘要：{doc.get('status')} —— {doc.get('reason')}")
+        return
+    pc = doc.get("posture_counts") or {}
+    cols = st.columns(4)
+    cols[0].metric("同类组", doc.get("peer_key") or "N/A")
+    cols[1].metric("可进入常规研究", pc.get("research_ready", 0))
+    cols[2].metric("有条件研究", pc.get("conditional_research", 0))
+    cols[3].metric("证据不足", pc.get("insufficient_evidence", 0))
+    st.caption(
+        "批量摘要按输入顺序展示，不按收益或评分排序、不生成正式排名；"
+        "只允许同一可验证同类组，不依赖持仓。")
+    st.markdown(render_batch_decision_markdown(doc))
+    st.download_button(
+        "下载批量判断摘要JSON（含沙盒标识）",
+        data=batch_decision_to_json(doc),
+        file_name="batch_decision_brief.json",
+        mime="application/json", key="wb_dl_batch_decision_json")
+    st.download_button(
+        "下载批量判断摘要Markdown",
+        data=render_batch_decision_markdown(doc),
+        file_name="batch_decision_brief.md",
+        mime="text/markdown", key="wb_dl_batch_decision_md")
+
+
 def main() -> None:
     st.set_page_config(page_title="场外基金筛选与对比工作台", page_icon="🔎", layout="wide")
     gates = report_gate_dict()
@@ -646,6 +677,24 @@ def main() -> None:
                     st.error(f"研究判断卡生成失败：{type(exc).__name__}: {exc}")
                 else:
                     _render_decision_brief(decision_doc)
+        st.divider()
+        st.subheader("批量研究判断摘要（同组基金）")
+        st.caption(
+            "输入 2-10 个同一可验证同类组代码（逗号或空格分隔）；"
+            "跨组或货币/净值混合会被拒绝；按输入顺序展示，不生成正式排名。")
+        batch_text = st.text_input(
+            "输入同组代码", key="wb_batch_decision_codes").strip()
+        if st.button("生成批量判断摘要", key="wb_batch_decision_btn"):
+            batch_codes = [
+                x.strip() for x in batch_text.replace("，", " ").replace(",", " ").split()
+                if x.strip()
+            ]
+            try:
+                batch_doc = build_batch_decision_summary(db_path, batch_codes)
+            except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+                st.error(f"批量判断摘要生成失败：{type(exc).__name__}: {exc}")
+            else:
+                _render_batch_decision(batch_doc)
 
 
 if __name__ == "__main__":

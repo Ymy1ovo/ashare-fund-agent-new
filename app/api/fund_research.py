@@ -31,6 +31,9 @@ from app.fund_research_workbench.daily_report_history import (
 from app.fund_research_workbench.decision_brief import (
     build_decision_brief, render_decision_brief_markdown,
 )
+from app.fund_research_workbench.batch_decision import (
+    build_batch_decision_summary, render_batch_decision_markdown,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -53,6 +56,7 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/funds/{code}", "单基金详情（可选 share_code）"),
     ("GET", "/api/fund-research/funds/{code}/report", "单基金实用报告摘要（可选 Markdown）"),
     ("GET", "/api/fund-research/funds/{code}/decision", "单基金研究判断卡（可选 Markdown，不依赖持仓）"),
+    ("POST", "/api/fund-research/decisions/batch", "同类组多基金批量研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
@@ -131,6 +135,13 @@ class FundCompareRequest(BaseModel):
     codes: list[str]
     start_date: str | None = None
     end_date: str | None = None
+
+
+class DecisionBatchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    codes: list[str]
+    include_markdown: bool = False
 
 
 @router.get("/gates")
@@ -263,6 +274,28 @@ def get_fund_research_decision(
     if include_markdown:
         payload["markdown"] = render_decision_brief_markdown(doc)
     return payload
+
+
+@router.post("/decisions/batch")
+def post_fund_research_decisions_batch(
+    req: DecisionBatchRequest,
+) -> dict[str, Any]:
+    try:
+        payload = build_batch_decision_summary(_db_path(), req.codes)
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"批量研究判断摘要读取失败: {exc}") from exc
+    status = payload.get("status")
+    if status in ("invalid_request", "invalid_code", "not_comparable"):
+        raise HTTPException(
+            status_code=400, detail=str(payload.get("reason") or "批量请求非法"))
+    if status == "not_found":
+        raise HTTPException(
+            status_code=404, detail=str(payload.get("reason") or "基金不存在"))
+    out = {**payload, **_flags()}
+    if req.include_markdown:
+        out["markdown"] = render_batch_decision_markdown(payload)
+    return out
 
 
 @router.post("/compare")

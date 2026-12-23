@@ -1,0 +1,63 @@
+{
+  "status_code": 200,
+  "status": "ok",
+  "peer_key": "active_equity|中证800",
+  "same_peer_group": true,
+  "ranking_generated": false,
+  "count": 3,
+  "posture_counts": {
+    "research_ready": 2,
+    "conditional_research": 1,
+    "insufficient_evidence": 0
+  },
+  "funds": [
+    {
+      "code": "000001",
+      "name": "华夏成长混合",
+      "posture": "conditional_research",
+      "confidence": "medium",
+      "flag_counts": {
+        "high": 0,
+        "medium": 5,
+        "low": 3
+      }
+    },
+    {
+      "code": "000021",
+      "name": "华夏优势增长混合",
+      "posture": "research_ready",
+      "confidence": "medium",
+      "flag_counts": {
+        "high": 0,
+        "medium": 0,
+        "low": 3
+      }
+    },
+    {
+      "code": "519066",
+      "name": "汇添富蓝筹稳健混合",
+      "posture": "research_ready",
+      "confidence": "medium",
+      "flag_counts": {
+        "high": 0,
+        "medium": 0,
+        "low": 3
+      }
+    }
+  ],
+  "markdown_first_line": "# 批量研究判断摘要",
+  "research_only": true,
+  "is_formal_advice": false,
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "db_unchanged": true
+}
+D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
