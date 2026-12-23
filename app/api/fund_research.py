@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
+import sqlite3
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -17,7 +18,7 @@ from app.database import db as db_module
 from app.fund_backtest.adapter import list_funds_for_backtest
 from app.fund_backtest.models import FundBacktestError, FundRuleError
 from app.fund_research_workbench.daily_report import build_daily_research_report
-from app.fund_research_workbench.data_access_ro import WorkbenchDataError
+from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
     RiskAlertConfig, evaluate_portfolio_risk_alerts,
@@ -31,6 +32,18 @@ _CODE_RE = re.compile(r"^[0-9]{6}$")
 RESEARCH_NOTICE = (
     "研究沙盒只读接口：仅用于历史数据与前瞻观察研究，不构成任何正式投资建议；"
     "三项业务门禁当前关闭，不提供交易或申赎指令。"
+)
+
+API_ENDPOINTS = (
+    ("GET", "/api/fund-research/gates", "三项业务门禁状态与研究沙盒标识"),
+    ("GET", "/api/fund-research/funds", "只读基金列表与元数据"),
+    ("GET", "/api/fund-research/funds/{code}", "单基金详情（可选 share_code）"),
+    ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
+    ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
+    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
+    ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
+    ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
+    ("GET", "/api/fund-research/health", "只读数据库健康检查（?mode=ro）"),
 )
 
 
@@ -72,6 +85,39 @@ class FundCompareRequest(BaseModel):
 @router.get("/gates")
 def get_fund_research_gates() -> dict[str, Any]:
     return _flags()
+
+
+@router.get("/endpoints")
+def get_fund_research_endpoints() -> dict[str, Any]:
+    endpoints = [
+        {"method": method, "path": path, "description": desc,
+         "read_only": True, "writes_database": False}
+        for method, path, desc in API_ENDPOINTS
+    ]
+    return {
+        **_flags(),
+        "api_prefix": "/api/fund-research",
+        "count": len(endpoints),
+        "endpoints": endpoints,
+    }
+
+
+@router.get("/health")
+def get_fund_research_health() -> dict[str, Any]:
+    db_path = _db_path()
+    try:
+        with ro_session(db_path) as conn:
+            row = conn.execute("SELECT 1").fetchone()
+    except (WorkbenchDataError, sqlite3.Error) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"只读数据库健康检查失败: {exc}") from exc
+    return {
+        **_flags(),
+        "status": "ok",
+        "read_only": True,
+        "database_file": db_path.name,
+        "probe_ok": bool(row and row[0] == 1),
+    }
 
 
 @router.get("/funds")

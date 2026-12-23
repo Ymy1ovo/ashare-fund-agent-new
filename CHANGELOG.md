@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-29 P2 产品化（十二）：只读 API 发现/健康检查与入口页缺键 N/A 修复
+- `app/api/fund_research.py` 新增 `GET /api/fund-research/endpoints`（9 个只读端点清单与 flags/gates）与 `GET /api/fund-research/health`（`ro_session` 执行 `SELECT 1`，缺库/异常 503 且不创建文件）；全部响应携带 `research_only=True / is_formal_advice=False` 与 `gates`。
+- `dashboard/pages/13_研究入口与使用指南.py` 新增 `format_summary_metric`/`audit_summary_metrics`，摘要计数缺键/None 统一显示 `N/A`（不填 0），API 清单同步为 9 个端点。
+- 新增 `tests/test_3b29_api_discovery_health.py`；专项 `3 passed, 1 warning in 15.92s`；相关回归 `490 passed, 1 warning in 69.40s`；完整 pytest `5097 passed, 1 warning in 1493.91s (0:24:53)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `5c3eba74f05edf4971060a381e5cf73f6ffe9422e09b35b59277562e5124199e`，401,489,920 字节，mtime_ns `1797570560352060800`，integrity ok，59 表）；前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B29_api_discovery_health.md`；证据：`reports/evidence/phase3B29/`。
+
 ## 2026-12-23 — 阶段 3B-28 P2 产品化（十一）：入口页按需只读数据覆盖摘要
 - `dashboard/pages/13_研究入口与使用指南.py` 新增“读取只读数据覆盖摘要”按钮，复用 3B-23 `audit_data_coverage`（`?mode=ro` + `PRAGMA query_only=ON`），展示基金本体数/份额数/净值记录/最新净值日/缺口数与缺口明细；未点击不访问数据库，缺库 fail-closed 显示错误。
 - 新增 `tests/test_3b28_entry_audit_summary.py`；专项 `2 passed in 14.71s`；相关回归 `487 passed, 1 warning in 71.34s`；完整 pytest `5094 passed, 1 warning in 1555.75s (0:25:55)`（0 failed、0 skipped、exit 0）。

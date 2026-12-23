@@ -1,4 +1,4 @@
-"""阶段 3B-27/3B-28：场外基金研究统一入口与使用指南（只读导航页 + 按需只读摘要）。
+"""阶段 3B-27～3B-29：场外基金研究统一入口与使用指南（只读导航页 + 按需只读摘要）。
 
 集中展示三项业务门禁状态、页面 6～12 导航、常用操作路径、只读研究 API
 端点、按需只读数据覆盖摘要与数据安全说明；不写数据库、不采集、不接交易接口。
@@ -51,6 +51,8 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
     ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
+    ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
+    ("GET", "/api/fund-research/health", "只读数据库健康检查（?mode=ro）"),
 )
 
 
@@ -68,6 +70,26 @@ def gate_banner_text(gates: dict[str, Any]) -> str:
 def load_audit_summary(db_path: Path | str) -> dict[str, Any]:
     """按需读取只读数据覆盖摘要（底层 ro_session，不写库）。"""
     return audit_data_coverage(db_path)
+
+
+def format_summary_metric(value: Any, *, thousands: bool = False) -> str:
+    """摘要指标展示：缺键/None 显式显示 N/A，不填 0。"""
+    if value is None:
+        return "N/A"
+    if thousands:
+        return f"{int(value):,}"
+    return str(value)
+
+
+def audit_summary_metrics(audit: dict[str, Any]) -> list[tuple[str, str]]:
+    summary = audit.get("summary") or {}
+    return [
+        ("基金本体数", format_summary_metric(summary.get("fund_master_count"))),
+        ("份额数", format_summary_metric(summary.get("share_class_count"))),
+        ("净值记录", format_summary_metric(summary.get("nav_rows_count"), thousands=True)),
+        ("最新净值日", str(summary.get("latest_nav_date") or "N/A")),
+        ("缺口数", format_summary_metric(audit.get("gap_count"))),
+    ]
 
 
 def main() -> None:
@@ -107,13 +129,10 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
             st.error(f"只读数据覆盖摘要读取失败：{type(exc).__name__}: {exc}")
         else:
-            summary = audit.get("summary") or {}
-            a1, a2, a3, a4, a5 = st.columns(5)
-            a1.metric("基金本体数", summary.get("fund_master_count", 0))
-            a2.metric("份额数", summary.get("share_class_count", 0))
-            a3.metric("净值记录", f"{int(summary.get('nav_rows_count') or 0):,}")
-            a4.metric("最新净值日", summary.get("latest_nav_date") or "N/A")
-            a5.metric("缺口数", audit.get("gap_count", 0))
+            metrics = audit_summary_metrics(audit)
+            cols = st.columns(len(metrics))
+            for col, (label, value) in zip(cols, metrics):
+                col.metric(label, value)
             st.caption(
                 f"审计生成时间：{audit.get('generated_at') or 'N/A'}；"
                 f"research_only={audit.get('research_only')}，"
@@ -131,7 +150,7 @@ def main() -> None:
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
         "- 每日 23:00 前瞻观察采集任务由系统定时执行，页面与 API 不修改该任务与样本。"
     )
-    st.caption("阶段 3B-28 · 本页为只读导航与按需只读摘要，不写数据库、不修改 23:00 前瞻采集任务。")
+    st.caption("阶段 3B-29 · 本页为只读导航与按需只读摘要，不写数据库、不修改 23:00 前瞻采集任务。")
 
 
 if __name__ == "__main__":
