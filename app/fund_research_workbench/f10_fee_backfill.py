@@ -22,7 +22,9 @@ from typing import Any, Callable, Iterable, Mapping
 from app.fund_research_workbench.backfill_prep import (
     BACKFILL_NOTE, plan_backfill, validate_backfill_manifest,
 )
-from app.fund_research_workbench.data_access_ro import WorkbenchDataError
+from app.fund_research_workbench.data_access_ro import (
+    WorkbenchDataError, query, ro_session,
+)
 
 PHASE = "3B-31"
 F10_SOURCE = "fundf10.eastmoney.com"
@@ -322,6 +324,157 @@ def apply_backfill(db_path: Path | str, manifest: Mapping[str, Any], *,
         **plan,
         "applied": True,
         "inserted_count": len(inserts),
+        "backup_path": str(backup_path),
+        "backup_sha256": backup_sha,
+        "backup_integrity_check": backup_integrity,
+        "db_after": {
+            "sha256": _sha256_file(db),
+            "size": db.stat().st_size,
+            "mtime_ns": db.stat().st_mtime_ns,
+            "integrity_check": _integrity(db),
+        },
+    }
+
+
+ANNUAL_COLUMN_MAP = {
+    "management": "management_fee",
+    "custody": "custody_fee",
+    "sales_service": "sales_service_fee",
+}
+
+
+def plan_annual_fee_columns(db_path: Path | str) -> dict[str, Any]:
+    """只读生成 fund_share_classes 年度费率冗余列回填计划（源自 fund_fee_rules）。"""
+    db = Path(db_path)
+    with ro_session(db) as conn:
+        cols = {r[1] for r in query(
+            conn, "PRAGMA table_info(fund_share_classes)", what="份额表列检查")}
+        missing = [c for c in ANNUAL_COLUMN_MAP.values() if c not in cols]
+        if missing:
+            raise WorkbenchDataError(f"fund_share_classes 缺少年度费率列: {missing}")
+        fee_rows = [dict(r) for r in query(
+            conn,
+            "SELECT share_class_id, fee_type, rate FROM fund_fee_rules "
+            "WHERE fee_type IN ('management','custody','sales_service')",
+            what="年度费率查询")]
+        fees: dict[int, dict[str, float]] = {}
+        for r in fee_rows:
+            sid = int(r["share_class_id"])
+            ft = str(r["fee_type"])
+            raw = r.get("rate")
+            if raw is None:
+                # 明确 NULL 保持 NULL，不填 0
+                continue
+            val = float(raw)
+            if not math.isfinite(val) or val < 0 or val > 1:
+                raise WorkbenchDataError(f"份额 {sid} {ft} 费率越界: {raw!r}")
+            bucket = fees.setdefault(sid, {})
+            if ft in bucket and not math.isclose(bucket[ft], val, abs_tol=1e-12):
+                raise WorkbenchDataError(
+                    f"份额 {sid} {ft} 存在多个不同费率，拒绝自动回填冗余列")
+            bucket[ft] = val
+        current_rows = [dict(r) for r in query(
+            conn,
+            "SELECT share_class_id, management_fee, custody_fee, sales_service_fee "
+            "FROM fund_share_classes ORDER BY share_class_id",
+            what="现有年度费率列查询")]
+    updates: list[dict[str, Any]] = []
+    for cur in current_rows:
+        sid = int(cur["share_class_id"])
+        bucket = fees.get(sid, {})
+        new_vals: dict[str, float | None] = {}
+        changed: dict[str, float] = {}
+        for ft, col in ANNUAL_COLUMN_MAP.items():
+            target = bucket.get(ft)
+            existing = cur.get(col)
+            if target is None:
+                new_vals[col] = existing
+            else:
+                new_vals[col] = target
+                if existing is None or not math.isclose(
+                        float(existing), target, abs_tol=1e-12):
+                    changed[col] = target
+        if changed:
+            updates.append({
+                "share_class_id": sid,
+                "management_fee": new_vals.get("management_fee"),
+                "custody_fee": new_vals.get("custody_fee"),
+                "sales_service_fee": new_vals.get("sales_service_fee"),
+                "changed_fields": sorted(changed),
+            })
+    return {
+        "phase": PHASE,
+        "research_only": True,
+        "is_formal_advice": False,
+        "notice": BACKFILL_NOTE,
+        "summary": {
+            "share_class_total": len(current_rows),
+            "share_classes_with_any_update": len(updates),
+            "update_field_count": sum(len(u["changed_fields"]) for u in updates),
+        },
+        "updates": updates,
+    }
+
+
+def apply_annual_fee_columns(db_path: Path | str, *, backup_dir: Path | str,
+                             apply: bool = False,
+                             backup_prefix: str = "fund_agent.backup_3b34"
+                             ) -> dict[str, Any]:
+    """回填 fund_share_classes 年度费率冗余列；默认 dry-run，apply=True 先备份再事务写入。"""
+    db = Path(db_path)
+    plan = plan_annual_fee_columns(db)
+    if not apply:
+        return {**plan, "status": "ok", "applied": False,
+                "backup_path": None, "updated_rows": 0}
+    updates = plan["updates"]
+    if not updates:
+        return {
+            **plan, "status": "ok", "applied": True, "backup_path": None,
+            "updated_rows": 0,
+            "db_after": {
+                "sha256": _sha256_file(db),
+                "size": db.stat().st_size,
+                "mtime_ns": db.stat().st_mtime_ns,
+                "integrity_check": _integrity(db),
+            },
+        }
+    bdir = Path(backup_dir)
+    bdir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_path = bdir / f"{backup_prefix}_{ts}.db"
+    suffix = 1
+    while backup_path.exists():
+        backup_path = bdir / f"{backup_prefix}_{ts}_{suffix}.db"
+        suffix += 1
+    before_sha = _sha256_file(db)
+    shutil.copy2(db, backup_path)
+    backup_sha = _sha256_file(backup_path)
+    backup_integrity = _integrity(backup_path)
+    if backup_sha != before_sha or backup_integrity != "ok":
+        raise WorkbenchDataError(
+            f"备份校验失败: sha_match={backup_sha == before_sha} integrity={backup_integrity}")
+    conn = sqlite3.connect(db, timeout=10)
+    try:
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("BEGIN")
+        for u in updates:
+            conn.execute(
+                "UPDATE fund_share_classes SET management_fee=?, custody_fee=?, "
+                "sales_service_fee=? WHERE share_class_id=?",
+                (u.get("management_fee"), u.get("custody_fee"),
+                 u.get("sales_service_fee"), int(u["share_class_id"])))
+        conn.commit()
+    except Exception as exc:
+        conn.rollback()
+        raise WorkbenchDataError(
+            f"年度费率冗余列回填失败，已回滚: {type(exc).__name__}: {exc}") from exc
+    finally:
+        conn.close()
+    return {
+        **plan,
+        "status": "ok",
+        "applied": True,
+        "updated_rows": len(updates),
         "backup_path": str(backup_path),
         "backup_sha256": backup_sha,
         "backup_integrity_check": backup_integrity,

@@ -1,0 +1,58 @@
+{
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_before_sha256": "9e9069c42619de72cbf8f994084f2a78ef8aec443394cd79891f453abfc264e2",
+  "db_after_sha256": "1b143e088575f189985996baaf4e3e00a20fd9118e00b68b9a7ca710cd2e7391",
+  "db_after_size": 401862656,
+  "db_after_mtime_ns": 1798007133864043700,
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_3b34_20261223_142526.db",
+  "backup_size": 401858560,
+  "backup_sha256": "9e9069c42619de72cbf8f994084f2a78ef8aec443394cd79891f453abfc264e2",
+  "backup_integrity_check": "ok",
+  "db_after_integrity_check": "ok",
+  "db_fingerprint_before": "1813fe15484f3787fce7cf2d927b2eac6e337e2f24201ba8b36b60a5dae5372f",
+  "db_fingerprint_after": "7bc872655922ecaae2a5a1ce99867eddb582e8853a65a827924766148c38f0fd",
+  "changed_table_digests": {
+    "fund_share_classes": {
+      "before": {
+        "rows": 149,
+        "sha256": "dde36e44f04d2ff9bdc1de75620b58a6dd625a7d7b9187fe78fee68070525bf5"
+      },
+      "after": {
+        "rows": 149,
+        "sha256": "f92381a3c3990985bc5ecfa8c7f94dbfbfc14a53efe3dc7b9aabb9d216d33549"
+      }
+    }
+  },
+  "annual_columns_nonnull": {
+    "management_fee": 149,
+    "custody_fee": 149,
+    "sales_service_fee": 125,
+    "share_classes": 149
+  },
+  "sample": [
+    [
+      "000001",
+      0.012,
+      0.002,
+      null
+    ],
+    [
+      "000051",
+      0.0015,
+      0.0005,
+      0.0
+    ],
+    [
+      "000198",
+      0.003,
+      0.0007,
+      0.0025
+    ],
+    [
+      "110022",
+      0.012,
+      0.002,
+      null
+    ]
+  ]
+}

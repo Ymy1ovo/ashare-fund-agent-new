@@ -35,8 +35,9 @@ from app.fund_research_workbench.backfill_prep import (
     validate_backfill_manifest,
 )
 from app.fund_research_workbench.f10_fee_backfill import (
-    F10_ANNUAL_TYPES, F10_DISCLAIMER, F10_EVIDENCE_LEVEL, F10_SOURCE,
-    apply_backfill, collect_f10_fee_evidence, parse_f10_jjfl_page,
+    ANNUAL_COLUMN_MAP, F10_ANNUAL_TYPES, F10_DISCLAIMER, F10_EVIDENCE_LEVEL,
+    F10_SOURCE, apply_annual_fee_columns, apply_backfill,
+    collect_f10_fee_evidence, parse_f10_jjfl_page, plan_annual_fee_columns,
 )
 
 __all__ = [
@@ -62,4 +63,5 @@ __all__ = [
     "render_backfill_template_csv", "validate_backfill_manifest",
     "F10_ANNUAL_TYPES", "F10_DISCLAIMER", "F10_EVIDENCE_LEVEL", "F10_SOURCE",
     "apply_backfill", "collect_f10_fee_evidence", "parse_f10_jjfl_page",
+    "ANNUAL_COLUMN_MAP", "apply_annual_fee_columns", "plan_annual_fee_columns",
 ]

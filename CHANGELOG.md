@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-23 — 阶段 3B-34 P2 数据治理：年度费率冗余列回填（fund_share_classes）
+- `f10_fee_backfill.py` 新增 `plan_annual_fee_columns`/`apply_annual_fee_columns`；新增 CLI `scripts/backfill_annual_fee_columns.py`、测试 `tests/test_3b34_annual_fee_columns.py`；`__init__.py` 导出。
+- 独立备份 `data/backups/fund_agent.backup_3b34_20261223_142526.db`（SHA256 同补录前 `9e9069c4...`、integrity ok）后，事务回填 `fund_share_classes` 年度费率三列 149 份额/423 字段（management 149、custody 149、sales_service 125；NULL 保持 NULL 不填 0）；仅 `fund_share_classes` 内容变化，其余 58 表不变。
+- 正式库回填后 SHA256 `1b143e088575f189985996baaf4e3e00a20fd9118e00b68b9a7ca710cd2e7391`、大小 401,862,656、integrity ok；4 个历史指纹测试基线更新为 `7bc87265...`（备份复算仍为旧值 `1813fe15...`）。
+- 回填后审计：`annual_fee_share_class_columns` 缺口消失；剩余 `holding_period_structured_data`(warning)、`portfolio_holdings_empty`(info)。
+- 专项 `5 passed in 13.73s`；相关回归 `507 passed, 1 warning in 71.35s`；指纹测试 `4 passed in 32.12s`；完整 pytest `5114 passed, 1 warning in 1473.30s (0:24:33)`（0 failed、0 skipped、exit 0）。
+- 前瞻 registry `4f6233e9...`、92 文件、response_set `4919c9ac...` 前后一致；三门禁保持 False。
+- 阶段报告：`reports/phase3B34_annual_fee_columns.md`；证据：`reports/evidence/phase3B34/`。
+
 ## 2026-12-23 — 阶段 3B-33 P2 数据治理：终止份额年度费率补录（F10 jbgk 回退）
 - `f10_fee_backfill.py` 增加 F10 `jbgk` 基本概况页回退（`jjfl` 无年度费率字段/失败时回退）；采集 36 个仍缺年度费率字段份额、85 条证据、0 errors。
 - 独立备份 `data/backups/fund_agent.backup_3b33_20261223_134945.db`（SHA256 同补录前 `aae913b7...`、integrity ok）后，事务向 `fund_fee_rules` 插入 61 条（management 24、custody 24、sales_service 13，全部 C 级）；management/custody 覆盖 149/149，sales_service 126/149；仅 `fund_fee_rules` 417→478 行，其余 58 表不变。

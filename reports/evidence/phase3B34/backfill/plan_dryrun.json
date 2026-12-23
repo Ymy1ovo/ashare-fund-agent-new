@@ -1,0 +1,1632 @@
+{
+  "phase": "3B-31",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "数据补录准备仅用于研究沙盒：只读生成缺口清单与校验计划，不写正式库；实际补录需官方来源证据、独立备份与明确迁移授权；缺失项不填 0、不伪造。",
+  "summary": {
+    "share_class_total": 149,
+    "share_classes_with_any_update": 149,
+    "update_field_count": 423
+  },
+  "updates": [
+    {
+      "share_class_id": 14,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 15,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 16,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 17,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.001,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 18,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 19,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 20,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 21,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 22,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 23,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 24,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 25,
+      "management_fee": 0.003,
+      "custody_fee": 0.0007,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 26,
+      "management_fee": 0.006,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 27,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 28,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.003,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 29,
+      "management_fee": 0.005,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 30,
+      "management_fee": 0.005,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.003,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 31,
+      "management_fee": 0.011000000000000001,
+      "custody_fee": 0.003,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 32,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 33,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0034999999999999996,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 34,
+      "management_fee": 0.01,
+      "custody_fee": 0.0022,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 35,
+      "management_fee": 0.015,
+      "custody_fee": 0.0025,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 36,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 37,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.003,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 38,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 39,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 40,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 41,
+      "management_fee": 0.015,
+      "custody_fee": 0.0025,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 42,
+      "management_fee": 0.015,
+      "custody_fee": 0.0025,
+      "sales_service_fee": 0.005,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 43,
+      "management_fee": 0.006,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 44,
+      "management_fee": 0.006,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.006,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 45,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 46,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 47,
+      "management_fee": 0.009000000000000001,
+      "custody_fee": 0.0005,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 48,
+      "management_fee": 0.006,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 49,
+      "management_fee": 0.006,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 50,
+      "management_fee": 0.01,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 51,
+      "management_fee": 0.01,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 52,
+      "management_fee": 0.008,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 53,
+      "management_fee": 0.008,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0015,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 54,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 55,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.006,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 56,
+      "management_fee": 0.008,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 57,
+      "management_fee": 0.008,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 58,
+      "management_fee": 0.009000000000000001,
+      "custody_fee": 0.0005,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 59,
+      "management_fee": 0.004,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 60,
+      "management_fee": 0.004,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 61,
+      "management_fee": 0.004,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0001,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 62,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 63,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 64,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 65,
+      "management_fee": 0.0034999999999999996,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 66,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 67,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 68,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 69,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.001,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 70,
+      "management_fee": 0.0033,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0001,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 71,
+      "management_fee": 0.012,
+      "custody_fee": 0.001,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 72,
+      "management_fee": 0.012,
+      "custody_fee": 0.001,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 73,
+      "management_fee": 0.012,
+      "custody_fee": 0.0015,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 74,
+      "management_fee": 0.005,
+      "custody_fee": 0.0015,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 75,
+      "management_fee": 0.0075,
+      "custody_fee": 0.0015,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 76,
+      "management_fee": 0.009000000000000001,
+      "custody_fee": 0.0025,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 77,
+      "management_fee": 0.006,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 78,
+      "management_fee": 0.015,
+      "custody_fee": 0.0025,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 79,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 80,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 81,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 82,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.008,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 83,
+      "management_fee": 0.015,
+      "custody_fee": 0.0025,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 84,
+      "management_fee": 0.008,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 85,
+      "management_fee": 0.008,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 86,
+      "management_fee": 0.0075,
+      "custody_fee": 0.001,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 87,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 88,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 91,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 92,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 93,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 94,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 95,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.005,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 96,
+      "management_fee": 0.0098,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 97,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 98,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 99,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 100,
+      "management_fee": 0.0034999999999999996,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 101,
+      "management_fee": 0.0034999999999999996,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.004,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 102,
+      "management_fee": 0.003,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0022,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 103,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 104,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.002,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 105,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 106,
+      "management_fee": 0.012,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 107,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 108,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 109,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 110,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 111,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 112,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 113,
+      "management_fee": 0.0075,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 114,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 115,
+      "management_fee": 0.006,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 116,
+      "management_fee": 0.005,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 117,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 118,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 119,
+      "management_fee": 0.003,
+      "custody_fee": 0.0005,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 120,
+      "management_fee": 0.006999999999999999,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 121,
+      "management_fee": 0.0075,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 122,
+      "management_fee": 0.003,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 123,
+      "management_fee": 0.006,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 124,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 125,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 126,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 127,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 128,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0004,
+      "sales_service_fee": 0.0015,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 129,
+      "management_fee": 0.0033,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 130,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 131,
+      "management_fee": 0.0024,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0011,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 132,
+      "management_fee": 0.0033,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 133,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 134,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.002,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 135,
+      "management_fee": 0.01,
+      "custody_fee": 0.0018,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 136,
+      "management_fee": 0.01,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 137,
+      "management_fee": 0.01,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 138,
+      "management_fee": 0.008,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 139,
+      "management_fee": 0.01,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 140,
+      "management_fee": 0.006,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 141,
+      "management_fee": 0.006,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.003,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 142,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": null,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee"
+      ]
+    },
+    {
+      "share_class_id": 143,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 144,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 145,
+      "management_fee": 0.003,
+      "custody_fee": 0.0008,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 146,
+      "management_fee": 0.003,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 147,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 148,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 149,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 150,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 151,
+      "management_fee": 0.01,
+      "custody_fee": 0.0015,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 152,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 153,
+      "management_fee": 0.012,
+      "custody_fee": 0.002,
+      "sales_service_fee": 0.0025,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 154,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 155,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 156,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 157,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 158,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 159,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 160,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 161,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 162,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 163,
+      "management_fee": 0.0015,
+      "custody_fee": 0.0005,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    },
+    {
+      "share_class_id": 164,
+      "management_fee": 0.005,
+      "custody_fee": 0.001,
+      "sales_service_fee": 0.0,
+      "changed_fields": [
+        "custody_fee",
+        "management_fee",
+        "sales_service_fee"
+      ]
+    }
+  ],
+  "status": "ok",
+  "applied": false,
+  "backup_path": null,
+  "updated_rows": 0
+}
