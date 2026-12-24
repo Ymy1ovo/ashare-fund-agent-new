@@ -68,6 +68,9 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
+    ("GET", "/api/fund-research/decision-snapshots", "研究判断历史快照列表（只读目录）"),
+    ("GET", "/api/fund-research/decision-snapshots/compare", "两份历史研究判断快照稳定性/变化对比"),
+    ("GET", "/api/fund-research/decision-snapshots/{snapshot_id}", "指定历史研究判断快照（可选后续净值验证）"),
     ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
     ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
     ("GET", "/api/fund-research/health", "只读数据库健康检查（?mode=ro）"),
@@ -141,6 +144,13 @@ def render_decision_summary(summary: dict[str, Any]) -> None:
         st.markdown("- 关键理由：")
         for item in (dec.get("key_reasons") or [])[:3]:
             st.markdown(f"  - {item}")
+        cc = dec.get("confidence_components") or {}
+        if cc:
+            st.caption(
+                f"置信度证据：总体质量 {cc.get('overall_quality_level') or 'N/A'}，"
+                f"核心证据齐备={cc.get('core_evidence_all_ok')}，"
+                f"高/中优先级限制 {cc.get('high_severity_flag_count', 0)}/"
+                f"{cc.get('medium_severity_flag_count', 0)}")
         st.caption(
             f"完整判断卡请到页面 7 查看；"
             f"research_only={result.get('research_only')}，"
@@ -158,6 +168,12 @@ def render_decision_summary(summary: dict[str, Any]) -> None:
                 f"（{f.get('share_code')}）：{f.get('posture_label')}，"
                 f"置信度 {f.get('confidence')}")
         st.caption("不按收益/评分排序，不生成正式排名，不依赖持仓。")
+        gm = result.get("group_meta") or {}
+        if gm.get("reliability_level"):
+            reasons = "；".join(
+                str(x) for x in (gm.get("reliability_reasons") or [])) or "—"
+            st.caption(
+                f"同类组划分可靠性：{gm.get('reliability_level')}（{reasons}）")
     else:
         st.warning(
             f"研究判断摘要未生成：{status} —— "
@@ -207,7 +223,10 @@ def main() -> None:
         st.markdown(f"- {item}")
 
     st.subheader("只读研究 API（前缀 `/api/fund-research`）")
-    st.caption("所有 API 响应均携带 research_only=True、is_formal_advice=False 与三门禁状态；不提供写入/交易接口。")
+    st.caption(
+        "所有 API 响应均携带 research_only=True、is_formal_advice=False 与三门禁状态；"
+        "不提供写入/交易接口。历史判断快照详情支持 ?include_validation=true "
+        "只读查看快照日期之后实际净值变化（描述性，不证明预测力）。")
     for method, path, desc in API_ENDPOINTS:
         st.markdown(f"- `{method} {path}`：{desc}")
 
@@ -264,7 +283,12 @@ def main() -> None:
             if not choices:
                 st.info("暂无可整组判断的同类组（需可验证 peer_key 且成员 2～10 只）。")
             else:
-                labels = {pk: f"{pk}（{n} 只）" for pk, n in choices}
+                rel_map = {
+                    g.get("peer_key"): g.get("reliability_level")
+                    for g in (listing.get("groups") or [])}
+                labels = {
+                    pk: f"{pk}（{n} 只，可靠性 {rel_map.get(pk) or 'N/A'}）"
+                    for pk, n in choices}
                 sel_group = st.selectbox(
                     "选择同类组", list(labels),
                     format_func=lambda k: labels.get(k, k),
@@ -287,7 +311,7 @@ def main() -> None:
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
         "- 原每日 23:00 前瞻观察定时任务已删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。"
     )
-    st.caption("阶段 3B-43 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
+    st.caption("阶段 3B-44 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,375 @@
+{
+  "phase": "3B-44",
+  "schema_version": 1,
+  "snapshot_id": "decision_snapshot_2026-12-24_single_001ff1da459c",
+  "snapshot_date": "2026-12-24",
+  "snapshot_type": "single",
+  "snapshot_key": "001938",
+  "created_at": "2026-12-24T15:23:03+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "研究沙盒研究判断历史留档：只追加不覆盖；对比只展示判断/证据变化，不构成正式投资建议或交易指令；不依赖用户持仓。",
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "decision_summary": {
+    "phase": "3B-38",
+    "query": "001938",
+    "research_only": true,
+    "is_formal_advice": false,
+    "notice": "研究沙盒研究判断卡：仅基于历史数据、数据质量与证据等级给出研究判断，不预测未来收益，不构成任何正式投资建议、交易指令或正式排名依据。",
+    "gates": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "incomplete_keys": []
+    },
+    "status": "found",
+    "generated_at": "2026-12-24T15:23:03",
+    "decision": {
+      "posture": "research_ready",
+      "posture_label": "可进入常规研究",
+      "posture_reason": "数据质量与核心指标证据达到常规研究条件",
+      "verdict": "当前数据质量与核心证据达到常规描述性研究条件；结论仅限历史数据与证据边界，不能推导未来收益或形成正式排名。",
+      "confidence": "medium",
+      "confidence_basis": "核心证据齐备，但总体数据质量 B（有条件可用，存在明确限制）限制置信度上限",
+      "confidence_components": {
+        "overall_quality_level": "B",
+        "series_quality_level": "A",
+        "source_quality_level": "B",
+        "core_evidence_checks": {
+          "ret_12m_ok": true,
+          "max_drawdown_available": true,
+          "annualized_volatility_ok": true
+        },
+        "core_evidence_all_ok": true,
+        "high_severity_flag_count": 0,
+        "medium_severity_flag_count": 0,
+        "computable_indicators": 10,
+        "not_computable_indicators": 2,
+        "not_applicable_indicators": 1,
+        "calibration_rule": "high=总体数据质量 A 且无高/中优先级限制；medium=核心证据齐备但存在来源/数据限制；low=核心证据不足或存在高优先级限制"
+      },
+      "key_reasons": [
+        "数据质量总等级 B（有条件可用，存在明确限制）：2678 条记录，覆盖 2015-11-03 ~ 2026-11-20，超阈值缺口 0 处",
+        "近1年收益 -6.52%（证据等级 A，状态 ok；仅描述性历史观察）",
+        "近3年收益 15.62%（证据等级 A，状态 ok；仅描述性历史观察）",
+        "年化收益 10.26%（证据等级 A，状态 ok；仅描述性历史观察）",
+        "最大回撤 29.21%（证据等级 A，状态 ok；仅描述性历史观察）",
+        "年化波动率 15.39%（证据等级 A，状态 ok；仅描述性历史观察）",
+        "日波动率 0.99%（证据等级 A，状态 ok；仅描述性历史观察）",
+        "同类比较证据等级 C（状态 small_sample）：样本量小于 5",
+        "A/C 份额成本证据等级 not_applicable（状态 single_share）：单一份额"
+      ],
+      "risk_flags": [
+        {
+          "code": "source_third_party",
+          "severity": "low",
+          "message": "来源为第三方公开接口，非基金公司原始披露",
+          "evidence": "第三方聚合数据，非基金公司原始披露；不得冒充支付宝数据"
+        },
+        {
+          "code": "peer_comparison_limited",
+          "severity": "low",
+          "message": "同类比较证据不足，不能做有效同类对照（不影响单基金基础研究）",
+          "evidence": "样本量小于 5"
+        },
+        {
+          "code": "continuity_cannot_verify",
+          "severity": "low",
+          "message": "无真实净值公布日历，连续性只能标 cannot_verify",
+          "evidence": "缺口与空值不跨越、不插值"
+        }
+      ],
+      "flag_counts": {
+        "high": 0,
+        "medium": 0,
+        "low": 3
+      },
+      "what_would_change_judgment": [
+        "补充历史净值/收益记录、延长覆盖区间后重新计算数据质量总等级",
+        "同类组达到至少 5 个可验证本体后，可补充描述性同类对照（仍不做正式排名）",
+        "补充可验证基准收益序列后可计算超额收益与信息比率",
+        "补充可靠无风险利率序列后可计算 Sharpe",
+        "如后续出现新的数据缺口、费率证据或官方合同/招募书披露，需重新运行判断"
+      ],
+      "boundary": {
+        "is_forecast": false,
+        "is_investment_advice": false,
+        "can_be_used_as": "描述性历史观察",
+        "cannot_be_used_as": [
+          "未来收益预测",
+          "买入或卖出建议",
+          "跨类别正式排名依据",
+          "单一年度收益推导长期结论"
+        ]
+      }
+    },
+    "basic_info": {
+      "fund_code": "001938",
+      "fund_name": "中欧时代先锋",
+      "share_code": "001938",
+      "share_name": "中欧时代先锋",
+      "fund_company": "中欧基金管理公司",
+      "established_date": "2015-11-03",
+      "benchmark": "90%×中证500指数收益率+10%×中证综合债券指数收益率",
+      "tracking_index": null,
+      "lifecycle_status": "unknown",
+      "product_class": "active_equity",
+      "investment_subtype": "active",
+      "is_money_fund": false,
+      "peer_group": {
+        "product_class": "active_equity",
+        "investment_subtype": "active",
+        "tracking_family": null,
+        "grouping_source": "benchmark",
+        "benchmark_family": "中证500",
+        "benchmark_confidence": "medium",
+        "benchmark_reason": "从基准文本提取到唯一指数族「中证500」；该基准为加权复合表述，按主基准归组",
+        "peer_key": "active_equity|中证500",
+        "verifiable_group": true
+      }
+    },
+    "data_quality": {
+      "overall_level": "B",
+      "level_meaning": "有条件可用，存在明确限制",
+      "coverage": {
+        "rows": 2678,
+        "date_min": "2015-11-03",
+        "date_max": "2026-11-20",
+        "span_years": 11.05,
+        "gap_count_over_threshold": 0,
+        "continuity_verification": "cannot_verify"
+      },
+      "weakest_indicator_level": "D",
+      "level_counts": {
+        "A": 9,
+        "D": 2,
+        "C": 1,
+        "not_applicable": 1
+      },
+      "computable_count": 10,
+      "not_applicable_count": 1,
+      "not_computable_count": 2
+    },
+    "core_metrics": {
+      "ret_12m": {
+        "key": "ret_12m",
+        "label": "近1年收益",
+        "value": -0.06517,
+        "value_display": "-6.52%",
+        "status": "ok",
+        "quality_level": "A",
+        "evidence": "近1年收益：2025-11-20 → 2026-11-20，3.1456 → 2.9406（acc_nav）",
+        "limitation": null,
+        "reason": null
+      },
+      "ret_36m": {
+        "key": "ret_36m",
+        "label": "近3年收益",
+        "value": 0.156169,
+        "value_display": "15.62%",
+        "status": "ok",
+        "quality_level": "A",
+        "evidence": "近3年收益：2023-11-20 → 2026-11-20，2.5434 → 2.9406（acc_nav）",
+        "limitation": null,
+        "reason": null
+      },
+      "annualized_return": {
+        "key": "annualized_return",
+        "label": "年化收益",
+        "value": 0.102562,
+        "value_display": "10.26%",
+        "status": "ok",
+        "quality_level": "A",
+        "evidence": "成立以来年化 0.102562，按实际自然日间隔复合年化；计算区间 2015-11-03 → 2026-11-20，跨度 4035 天",
+        "limitation": "年化是折算值，不等于未来可实现收益",
+        "reason": null
+      },
+      "max_drawdown": {
+        "key": "max_drawdown",
+        "label": "最大回撤",
+        "value": 0.292096,
+        "value_display": "29.21%",
+        "status": "ok",
+        "quality_level": "A",
+        "evidence": "全区间连续，1 段，无超阈值缺口与空值",
+        "limitation": "净值连续性仍为 cannot_verify（无真实公布日历）",
+        "reason": null
+      },
+      "annualized_volatility": {
+        "key": "annualized_volatility",
+        "label": "年化波动率",
+        "value": 0.15386,
+        "value_display": "15.39%",
+        "status": "ok",
+        "quality_level": "A",
+        "evidence": "年化因子 242.5，依据 观测频率：2677 个有效日收益 / 11.04 年 ≈ 242.5 次/年；1 天间隔占比 78.7%，无超阈值缺口 → 确认为逐交易日公布，按观测频率年化（参考值 252，实际用 242.5）",
+        "limitation": "年化波动是观测频率的折算，不是未来风险承诺",
+        "reason": null
+      },
+      "daily_volatility": {
+        "key": "daily_volatility",
+        "label": "日波动率",
+        "value": 0.00988028,
+        "value_display": "0.99%",
+        "status": "ok",
+        "quality_level": "A",
+        "evidence": "日波动 0.00988028（样本 2677 点，观测频率 242.5 次/年）",
+        "limitation": "只描述观测到的高频波动，不含未观测日",
+        "reason": null
+      },
+      "sharpe": {
+        "key": "sharpe",
+        "label": "Sharpe",
+        "value": null,
+        "value_display": "N/A",
+        "status": "not_available",
+        "quality_level": "D",
+        "evidence": "无可靠无风险利率数据源",
+        "limitation": "**不把 0 冒充真实无风险利率**，因此不输出常规 Sharpe",
+        "reason": "无风险利率无可靠数据源，不输出常规 Sharpe"
+      },
+      "excess_return": {
+        "key": "excess_return",
+        "label": "超额收益",
+        "value": null,
+        "value_display": "N/A",
+        "status": "not_computed",
+        "quality_level": "D",
+        "evidence": "库内无基准收益序列（只有基准描述文本，没有基准净值）",
+        "limitation": "缺基准序列时禁止计算超额收益",
+        "reason": "无基准收益序列，禁止计算超额收益"
+      },
+      "peer_comparison": {
+        "key": "peer_comparison",
+        "label": "同类比较",
+        "value": 2,
+        "value_display": "200.00%",
+        "status": "small_sample",
+        "quality_level": "C",
+        "evidence": "同类组 active_equity|中证500，2 个本体，分组来源 benchmark（置信度 medium）",
+        "limitation": "样本量小，只能描述性对照，不能推广为同类排名",
+        "reason": "样本量小于 5"
+      },
+      "share_cost_comparison": {
+        "key": "share_cost_comparison",
+        "label": "A/C份额成本比较",
+        "value": 1,
+        "value_display": "100.00%",
+        "status": "single_share",
+        "quality_level": "not_applicable",
+        "evidence": "该本体只有 1 个份额，不存在 A/C 成本比较",
+        "limitation": "无份额差异可比较",
+        "reason": "单一份额"
+      }
+    },
+    "money_metrics": null,
+    "data_gaps": {
+      "quality_flags": [],
+      "max_gap_days": 11,
+      "max_gap_at": [
+        "2020-01-23",
+        "2020-02-03"
+      ],
+      "gap_count_over_threshold": 0,
+      "null_unit_nav": 0,
+      "null_acc_nav": 0,
+      "duplicate_dates": 0,
+      "nonpositive_unit_nav": 0,
+      "continuity_verification": "cannot_verify",
+      "not_computable": {
+        "sharpe": {
+          "status": "not_available",
+          "reason": "无风险利率无可靠数据源，不输出常规 Sharpe"
+        },
+        "excess_return": {
+          "status": "not_computed",
+          "reason": "无基准收益序列，禁止计算超额收益"
+        }
+      },
+      "missing_core_indicators": [],
+      "missing_supporting_indicators": [
+        "sharpe",
+        "excess_return"
+      ]
+    },
+    "peer_context": {
+      "peer_group": {
+        "peer_key": "active_equity|中证500",
+        "member_count": 2,
+        "fund_ids": [
+          67,
+          71
+        ],
+        "grouping_source": "benchmark",
+        "benchmark_confidence": "medium",
+        "verifiable_group": true,
+        "index_scope": null,
+        "benchmark_family": "中证500",
+        "deduped_by_fund_id": true
+      },
+      "grade": {
+        "value": 2,
+        "status": "small_sample",
+        "quality_level": "C",
+        "level_meaning": "证据不足，只能展示有限描述性信息",
+        "evidence": "同类组 active_equity|中证500，2 个本体，分组来源 benchmark（置信度 medium）",
+        "limitation": "样本量小，只能描述性对照，不能推广为同类排名",
+        "reason": "样本量小于 5"
+      },
+      "cross_group_comparison_allowed": false,
+      "ranking_generated": false
+    },
+    "share_cost": {
+      "grade": {
+        "value": 1,
+        "status": "single_share",
+        "quality_level": "not_applicable",
+        "level_meaning": "该指标在产品类型上不适用，不参与质量评定",
+        "evidence": "该本体只有 1 个份额，不存在 A/C 成本比较",
+        "limitation": "无份额差异可比较",
+        "reason": "单一份额"
+      },
+      "reason": "费率字段不完整、持有期口径 unknown、支付宝实际费率不可验证 → 不给出 A/C 优劣结论",
+      "buy_sell_conclusion": null
+    },
+    "facts": [
+      "数据覆盖 2015-11-03 ~ 2026-11-20，共 2678 条记录",
+      "净值连续性为 cannot_verify（无真实基金公布日历，无法验证每个交易日是否都该有净值）",
+      "主要收益口径为 acc_nav（累计净值，含分红再投资代理）",
+      "分红修复未使用（dividend_repair_used=False）"
+    ],
+    "conditional_judgements": [
+      "近1年收益 -6.5170%：窗口端点精确命中、窗口内无超阈值缺口，可作**描述性**事实；但不能据此推断未来",
+      "近3年收益 15.6169%：窗口端点精确命中、窗口内无超阈值缺口，可作**描述性**事实；但不能据此推断未来",
+      "最大回撤 29.2096% 覆盖全区间，但净值连续性仍未验证"
+    ],
+    "cannot_prove_yet": [
+      "未来收益：本项目不做任何收益预测",
+      "支付宝可购买状态：无公开合法数据源，恒 unknown",
+      "支付宝实际费率：不可验证，不用天天基金费率冒充",
+      "真实净值公布日历：不可得，连续性恒 cannot_verify",
+      "Sharpe / Sortino：无可靠无风险利率，拒绝计算（不把 0 当利率）",
+      "超额收益 / 信息比率 / Beta：库内无基准收益序列"
+    ],
+    "limitations": [
+      "净值连续性 cannot_verify（无真实公布日历）",
+      "分红记录不完整，未用其修复历史收益",
+      "规模与经理只有当前快照，不能作历史时点因子",
+      "支付宝可购买状态与实际费率均不可验证",
+      "同类样本量小，只能描述性对照",
+      "不构成投资建议，不预测未来收益"
+    ],
+    "source_report_phase": "3B-5.5"
+  }
+}

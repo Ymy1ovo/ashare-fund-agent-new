@@ -40,6 +40,14 @@ from app.fund_research_workbench.batch_decision import (
 from app.fund_research_workbench.peer_group_decision import (
     PEER_GROUP_NOTE, build_peer_group_decision, list_peer_groups,
 )
+from app.fund_research_workbench.decision_history import (
+    SNAPSHOT_NOTE, SNAPSHOT_PREFIX, archive_decision_snapshot,
+    compare_decision_snapshots, list_decision_snapshots,
+    load_decision_snapshot, make_snapshot_payload,
+)
+from app.fund_research_workbench.decision_validation import (
+    VALIDATION_NOTE, validate_snapshot_against_nav,
+)
 from app.fund_research_workbench.backfill_prep import (
     ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
     build_backfill_gap_manifest, export_backfill_manifest, plan_backfill,
@@ -80,6 +88,10 @@ __all__ = [
     "BATCH_NOTE", "MAX_BATCH_CODES", "batch_decision_to_json",
     "build_batch_decision_summary", "render_batch_decision_markdown",
     "PEER_GROUP_NOTE", "build_peer_group_decision", "list_peer_groups",
+    "SNAPSHOT_NOTE", "SNAPSHOT_PREFIX", "archive_decision_snapshot",
+    "compare_decision_snapshots", "list_decision_snapshots",
+    "load_decision_snapshot", "make_snapshot_payload",
+    "VALIDATION_NOTE", "validate_snapshot_against_nav",
     "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",

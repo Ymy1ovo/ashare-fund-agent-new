@@ -462,6 +462,21 @@ def _render_decision_brief(doc: dict[str, Any]) -> None:
     st.caption(
         "研究判断卡不依赖用户持仓，只基于历史数据完整性与证据等级；"
         "不预测未来收益，不构成正式投资建议或交易指令。")
+    cc = d.get("confidence_components") or {}
+    if cc:
+        checks = cc.get("core_evidence_checks") or {}
+        checks_text = "、".join(
+            f"{k}={'是' if v else '否'}" for k, v in checks.items()) or "N/A"
+        st.caption(
+            f"置信度证据分解：总体质量 {cc.get('overall_quality_level') or 'N/A'} / "
+            f"序列质量 {cc.get('series_quality_level') or 'N/A'} / "
+            f"来源质量 {cc.get('source_quality_level') or 'N/A'}；"
+            f"核心证据齐备={cc.get('core_evidence_all_ok')}（{checks_text}）；"
+            f"高/中优先级限制 {cc.get('high_severity_flag_count', 0)}/"
+            f"{cc.get('medium_severity_flag_count', 0)}；"
+            f"可计算指标 {cc.get('computable_indicators')} / "
+            f"不可计算 {cc.get('not_computable_indicators')} / "
+            f"不适用 {cc.get('not_applicable_indicators')}")
     st.markdown(render_decision_brief_markdown(doc))
     st.download_button(
         "下载研究判断卡JSON（含沙盒标识）",
@@ -509,6 +524,12 @@ def _render_batch_decision(doc: dict[str, Any]) -> None:
     st.caption(
         "批量摘要按输入顺序展示，不按收益或评分排序、不生成正式排名；"
         "只允许同一可验证同类组，不依赖持仓。")
+    gm = doc.get("group_meta") or {}
+    if gm.get("reliability_level"):
+        reasons = "；".join(
+            str(x) for x in (gm.get("reliability_reasons") or [])) or "—"
+        st.caption(
+            f"同类组划分可靠性：{gm.get('reliability_level')}（{reasons}）")
     st.markdown(render_batch_decision_markdown(doc))
     st.download_button(
         "下载批量判断摘要JSON（含沙盒标识）",

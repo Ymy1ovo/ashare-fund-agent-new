@@ -37,6 +37,13 @@ from app.fund_research_workbench.batch_decision import (
 from app.fund_research_workbench.peer_group_decision import (
     build_peer_group_decision, list_peer_groups,
 )
+from app.fund_research_workbench.decision_history import (
+    compare_decision_snapshots, list_decision_snapshots,
+    load_decision_snapshot, snapshot_file_exists, validate_snapshot_id,
+)
+from app.fund_research_workbench.decision_validation import (
+    validate_snapshot_against_nav,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -68,6 +75,9 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
+    ("GET", "/api/fund-research/decision-snapshots", "研究判断历史快照列表（只读目录）"),
+    ("GET", "/api/fund-research/decision-snapshots/compare", "两份历史研究判断快照稳定性/变化对比"),
+    ("GET", "/api/fund-research/decision-snapshots/{snapshot_id}", "指定历史研究判断快照（可选后续净值验证）"),
     ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
     ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
     ("GET", "/api/fund-research/health", "只读数据库健康检查（?mode=ro）"),
@@ -98,6 +108,13 @@ def _daily_history_dir() -> Path:
     return Path(report_dir) / "daily_research"
 
 
+def _decision_history_dir() -> Path:
+    report_dir = getattr(db_module.settings, "report_dir", None)
+    if report_dir is None:
+        report_dir = _db_path().parent.parent / "reports"
+    return Path(report_dir) / "decision_snapshots"
+
+
 def _validate_date_param(value: str, label: str) -> str:
     if not isinstance(value, str) or not re.fullmatch(
             r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
@@ -122,6 +139,14 @@ def _check_history_dir(history_dir: Path) -> None:
     if history_dir.exists() and not history_dir.is_dir():
         raise HTTPException(
             status_code=503, detail=f"历史日报路径不是目录: {history_dir.name}")
+
+
+def _validate_snapshot_id_param(value: str, label: str = "snapshot_id") -> str:
+    try:
+        return validate_snapshot_id(value)
+    except WorkbenchDataError as exc:
+        raise HTTPException(
+            status_code=400, detail=f"{label} 非法: {value!r}") from exc
 
 
 class RiskAlertRequest(BaseModel):
@@ -459,6 +484,76 @@ def get_fund_research_daily_report_history_detail(
     except (WorkbenchDataError, OSError) as exc:
         raise HTTPException(
             status_code=503, detail=f"历史日报读取失败: {exc}") from exc
+    return result
+
+
+@router.get("/decision-snapshots")
+def get_fund_research_decision_snapshots() -> dict[str, Any]:
+    history_dir = _decision_history_dir()
+    _check_history_dir(history_dir)
+    try:
+        entries = list_decision_snapshots(history_dir, allow_missing=True)
+    except (WorkbenchDataError, OSError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史判断快照列表读取失败: {exc}") from exc
+    return {
+        **_flags(),
+        "directory_exists": history_dir.is_dir(),
+        "count": len(entries),
+        "snapshots": entries,
+    }
+
+
+@router.get("/decision-snapshots/compare")
+def get_fund_research_decision_snapshots_compare(
+    left_id: str = Query(..., description="左侧历史判断快照 ID"),
+    right_id: str = Query(..., description="右侧历史判断快照 ID"),
+) -> dict[str, Any]:
+    left = _validate_snapshot_id_param(left_id, "left_id")
+    right = _validate_snapshot_id_param(right_id, "right_id")
+    history_dir = _decision_history_dir()
+    _check_history_dir(history_dir)
+    for sid in (left, right):
+        if not snapshot_file_exists(history_dir, sid):
+            raise HTTPException(
+                status_code=404, detail=f"历史判断快照不存在: {sid}")
+    try:
+        cmp = compare_decision_snapshots(history_dir, left, right)
+    except (WorkbenchDataError, OSError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史判断快照对比失败: {exc}") from exc
+    if cmp.get("status") in ("invalid_request", "not_comparable"):
+        raise HTTPException(
+            status_code=400,
+            detail=str(cmp.get("reason") or "历史判断快照不可对比"))
+    return {**cmp, **_flags()}
+
+
+@router.get("/decision-snapshots/{snapshot_id}")
+def get_fund_research_decision_snapshot_detail(
+    snapshot_id: str,
+    include_validation: bool = Query(
+        False, description="是否只读校验快照日期之后实际净值变化"),
+) -> dict[str, Any]:
+    sid = _validate_snapshot_id_param(snapshot_id)
+    history_dir = _decision_history_dir()
+    _check_history_dir(history_dir)
+    if not snapshot_file_exists(history_dir, sid):
+        raise HTTPException(
+            status_code=404, detail=f"历史判断快照不存在: {sid}")
+    try:
+        payload = load_decision_snapshot(history_dir, sid)
+    except (WorkbenchDataError, OSError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史判断快照读取失败: {exc}") from exc
+    result = {**payload, **_flags()}
+    if include_validation:
+        try:
+            result["nav_validation"] = validate_snapshot_against_nav(
+                payload, _db_path())
+        except (WorkbenchDataError, sqlite3.Error, OSError) as exc:
+            raise HTTPException(
+                status_code=503, detail=f"后续净值验证读取失败: {exc}") from exc
     return result
 
 

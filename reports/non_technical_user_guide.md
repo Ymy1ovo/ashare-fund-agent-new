@@ -18,7 +18,7 @@ cd D:\ymy\jj-agent
 ## 2. 页面导航
 
 - **页面 6 场外基金回测**：选择基金、设置区间与费率，运行回测，查看确认流水/被拒订单/分红，并下载 Markdown/HTML/CSV 报告；支持持有期锁定/滚动持有与年度管理费/托管费显式核对。
-- **页面 7 基金筛选与对比**：按条件筛选研究池、查看单只基金详情、生成不依赖持仓的研究判断卡与批量判断摘要（按代码或按同类组自动）、同组多基金对比；只过滤不排序、不生成正式排名。
+- **页面 7 基金筛选与对比**：按条件筛选研究池、查看单只基金详情、生成不依赖持仓的研究判断卡（展示置信度证据分解）与批量判断摘要（按代码或按同类组自动，整组摘要展示同类组划分可靠性）、同组多基金对比；只过滤不排序、不生成正式排名。
 - **页面 8 多基金组合定投回测**：多基金共享初始现金池，按计划定投/单笔申购，查看分基金拆解、年度费率核对与报告下载。
 - **页面 9 每日研究日报**：选择报告日期，可选填写 1 只单基金 / 2-10 只同组研究判断代码，或直接填写同类组 `peer_key` 自动整组判断，点击“生成每日研究日报”，可勾选同时归档到 `reports/daily_research`（拒绝覆盖），查看数据库汇总、前瞻观察新增与滞后、研究判断摘要，下载 Markdown/JSON。
 - **页面 10 历史研究日报**：输入历史日报目录，加载列表，查看某日日报或选择两个日期对比数据/前瞻摘要变化。
@@ -50,12 +50,24 @@ cd D:\ymy\jj-agent
 2. 选择风险偏好，填写投资期限、可接受最大回撤、自选基金代码（6 位数字，逗号分隔）及风险预警阈值。
 3. 点击“保存配置”；配置只写入 `data/user_config/current.json` 与只追加的 `data/user_config/history.jsonl`，不写入正式数据库。
 
+### 路径 E：归档与对比历史研究判断（3B-44 基础能力）
+1. 归档单只基金判断快照（只追加、拒绝覆盖，不写数据库）：
+   `PYTHONUTF8=1 .venv\Scripts\python.exe scripts/archive_decision_snapshot.py --date 2026-12-24 --code 001938`
+2. 归档同类组整组判断快照：
+   `PYTHONUTF8=1 .venv\Scripts\python.exe scripts/archive_decision_snapshot.py --date 2026-12-24 --peer-key "active_equity|中证800"`
+3. 只读查看历史快照/对比（API，需先启动 `uvicorn app.main:app --host 127.0.0.1 --port 8000`）：
+   - `GET /api/fund-research/decision-snapshots`（列表）
+   - `GET /api/fund-research/decision-snapshots/{snapshot_id}?include_validation=true`（详情 + 快照日后实际净值描述性观察）
+   - `GET /api/fund-research/decision-snapshots/compare?left_id=...&right_id=...`（档位/置信度/风险限制/缺失指标变化）
+4. 说明：历史快照默认存放在 `reports/decision_snapshots`；置信度分解仅说明证据充分度，同类组可靠性分 `blocked/low/medium/high`；后续净值观察不足 20 条时返回 `insufficient_horizon`，不推测判断有效性。
+
 ## 4. 数据与安全说明
 
 - 正式数据库 `data/fund_agent.db` 全程只读打开（SQLite URI `?mode=ro`），不会写入净值、费率、分红或组合表；页面 12 仅写独立用户配置目录。
 - 数据缺失、费率缺失或规则缺失时系统会明确提示或阻断（fail-closed），不会填默认 0 或伪造数据。
 - 所有页面与输出带 `research_only=True`、`is_formal_advice=False` 研究沙盒标识；三项业务门禁保持关闭。
-- 每日 23:00 前瞻观察采集任务由系统定时执行，与页面操作解耦；页面不修改该任务。
+- 原每日 23:00 前瞻观察采集任务已按用户要求删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。
+- 研究判断历史快照只追加不覆盖；历史快照只用于稳定性与变化追踪，不构成正式投资建议或交易指令。
 
 ## 5. 常见问题
 

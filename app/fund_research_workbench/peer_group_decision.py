@@ -61,11 +61,47 @@ def _members_from_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return members
 
 
+def _group_reliability(
+    peer_key: str, rows: list[dict[str, Any]], meta: dict[str, Any],
+) -> tuple[str, list[str]]:
+    pg = ((rows[0] if rows else {}).get("peer_group") or {})
+    reasons: list[str] = []
+    key_ok = _valid_peer_key(peer_key)
+    if not key_ok:
+        reasons.append("peer_key 缺失或基准/指数族为 unknown")
+    verifiable = pg.get("verifiable_group")
+    if verifiable is False:
+        reasons.append("verifiable_group=False")
+    src = pg.get("grouping_source")
+    conf = pg.get("benchmark_confidence")
+    n = int(meta.get("member_count") or 0)
+    if src in (None, "", "unknown"):
+        reasons.append(f"分组来源未知（{src!r}）")
+    if conf in (None, "", "none", "low"):
+        reasons.append(f"基准置信度不足（{conf!r}）")
+    if n < 2:
+        reasons.append(f"成员仅 {n} 只")
+    if not key_ok or verifiable is False:
+        return "blocked", reasons
+    if src in (None, "", "unknown") or conf in (None, "", "none", "low") or n < 2:
+        return "low", reasons
+    if (conf == "high" and n >= 5
+            and src in ("benchmark", "tracking_index", "product_type")):
+        return "high", reasons
+    if conf != "high":
+        reasons.append(f"基准置信度 {conf!r} 未达 high")
+    if n < 5:
+        reasons.append(f"成员数 {n} < 5，仅适合描述性对照")
+    if src not in ("benchmark", "tracking_index", "product_type"):
+        reasons.append(f"分组来源 {src!r} 非跟踪指数/基准")
+    return "medium", reasons
+
+
 def _group_meta(peer_key: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     head = rows[0] if rows else {}
     pg = head.get("peer_group") or {}
     members = _members_from_rows(rows)
-    return {
+    meta = {
         "peer_key": peer_key,
         "member_count": len(members),
         "share_count": len(rows),
@@ -78,6 +114,10 @@ def _group_meta(peer_key: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
         "benchmark_family": pg.get("benchmark_family"),
         "members": members,
     }
+    level, reasons = _group_reliability(peer_key, rows, meta)
+    meta["reliability_level"] = level
+    meta["reliability_reasons"] = reasons
+    return meta
 
 
 def list_peer_groups(db_path: Path | str) -> dict[str, Any]:

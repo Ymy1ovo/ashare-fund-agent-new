@@ -282,6 +282,50 @@ def _confidence(posture: str, quality: dict[str, Any],
     return "low", "存在关键限制或核心证据不足，判断置信度低"
 
 
+def _confidence_components(
+    *, is_money: bool, quality: dict[str, Any],
+    indicators: dict[str, dict[str, Any]], indicator_meta: dict[str, Any],
+    flags: list[dict[str, Any]], money_section: dict[str, Any] | None,
+) -> dict[str, Any]:
+    comps = quality.get("components") or {}
+    series = comps.get("series") or {}
+    source = comps.get("source") or {}
+    if is_money:
+        ms = money_section or {}
+        core_checks = {
+            "seven_day_annual_ok":
+                (ms.get("seven_day_annual") or {}).get("status") == "ok",
+            "per_10k_yield_ok":
+                (ms.get("per_10k_yield") or {}).get("status") == "ok",
+        }
+    else:
+        core_checks = {
+            "ret_12m_ok": (indicators.get("ret_12m") or {}).get("status") == "ok",
+            "max_drawdown_available": (indicators.get("max_drawdown") or {}).get(
+                "status") in ("ok", "degraded"),
+            "annualized_volatility_ok":
+                (indicators.get("annualized_volatility") or {}).get("status") == "ok",
+        }
+    return {
+        "overall_quality_level": quality.get("overall_level"),
+        "series_quality_level": series.get("quality_level"),
+        "source_quality_level": source.get("quality_level"),
+        "core_evidence_checks": core_checks,
+        "core_evidence_all_ok": all(core_checks.values()),
+        "high_severity_flag_count": sum(
+            1 for f in flags if f.get("severity") == "high"),
+        "medium_severity_flag_count": sum(
+            1 for f in flags if f.get("severity") == "medium"),
+        "computable_indicators": indicator_meta.get("computable_count"),
+        "not_computable_indicators": indicator_meta.get("not_computable_count"),
+        "not_applicable_indicators": indicator_meta.get("not_applicable_count"),
+        "calibration_rule": (
+            "high=总体数据质量 A 且无高/中优先级限制；"
+            "medium=核心证据齐备但存在来源/数据限制；"
+            "low=核心证据不足或存在高优先级限制"),
+    }
+
+
 def _key_reasons(
     *, is_money: bool, quality: dict[str, Any],
     indicators: dict[str, dict[str, Any]],
@@ -420,6 +464,9 @@ def build_decision_brief(code: str, db_path: Path | None = None, *,
         flags=flags, money_section=money_section)
     confidence, confidence_basis = _confidence(
         posture, quality, flags)
+    confidence_components = _confidence_components(
+        is_money=is_money, quality=quality, indicators=indicators,
+        indicator_meta=indicator_meta, flags=flags, money_section=money_section)
     reasons = _key_reasons(
         is_money=is_money, quality=quality, indicators=indicators,
         peer=peer, cost=cost, basic=basic, money_section=money_section)
@@ -473,6 +520,7 @@ def build_decision_brief(code: str, db_path: Path | None = None, *,
         "verdict": verdict_templates[posture],
         "confidence": confidence,
         "confidence_basis": confidence_basis,
+        "confidence_components": confidence_components,
         "key_reasons": reasons,
         "risk_flags": flags,
         "flag_counts": {

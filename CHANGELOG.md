@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-24 — 阶段 3B-44 第二阶段基础能力补齐：置信度证据分解、同类组可靠性、历史判断快照与后续净值验证骨架
+- `decision_brief.py` 新增 `confidence_components`（总体/序列/来源质量等级、核心证据检查、风险标记计数、可计算指标计数与校准口径）；`peer_group_decision.py` 新增 `reliability_level`（blocked/low/medium/high）与 `reliability_reasons`；页面 7/13 同步展示。
+- 新增 `decision_history.py`（单只/批量/整组判断快照只追加归档、列表、读取、稳定性/变化对比；非法文件名/ID/损坏 fail-closed；同 ID invalid_request、跨类型 not_comparable）与 `decision_validation.py`（快照日后净值只读描述性验证，不足 20 条返回 insufficient_horizon）；新增 CLI `scripts/archive_decision_snapshot.py`；API 新增 3 个只读快照端点（17→20）并同步入口页清单；用户指南新增路径 E。
+- 真实归档 2026-12-24 快照 2 份：`decision_snapshot_2026-12-24_single_001ff1da459c`（001938 `research_ready`）、`decision_snapshot_2026-12-24_peer_group_46b0fb3ca4c9`（`active_equity|中证800`，可靠性 medium）；真实库冒烟：列表 200 count=2、详情/后续验证 200（`insufficient_horizon`，诚实不推测）、跨类型/同 ID 对比 400、同类组 28 组可靠性 blocked 7/low 9/medium 12/high 0、`db_unchanged=true`。
+- 新增 `tests/test_3b44_decision_history_and_quality.py`（4 项），更新 `tests/test_3b29_api_discovery_health.py`（端点数 20）；专项+关联 `29 passed, 1 warning in 101.17s`；相关回归 `540 passed, 1 warning in 177.71s (0:02:57)`；完整 pytest `5147 passed, 1 warning in 1609.20s (0:26:49)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `05a7251c...`、102 文件，前后一致；三门禁保持 False；未注册定时任务。
+- 阶段报告：`reports/phase3B44_decision_history_quality_base.md`；证据：`reports/evidence/phase3B44/`。
+
 ## 2026-12-24 — 阶段 3B-43 第一阶段收口：日报归档闭环、入口页同类组联动与端到端验收
 - 页面 9 新增“同时归档到历史日报目录（拒绝覆盖）”选项，并真实归档 `reports/daily_research/daily_research_report_2026-12-24.{md,json}`（含 `active_equity|中证800` 整组判断摘要）；页面 13 新增可整组判断同类组列表/选择联动（无需手输 peer_key），并更新已删除 23:00 定时任务说明。
 - 新增 `tests/test_3b43_first_stage_closure.py`（2 项）：端到端链路（同类组→整组判断→单基金→批量→日报→两日归档→历史列表/查看/对比）与页面静态/助手验证；用户指南同步。

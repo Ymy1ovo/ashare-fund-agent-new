@@ -48,7 +48,7 @@ def test_endpoints_discovery_and_flags(tmp_path, monkeypatch):
     assert payload["research_only"] is True and payload["is_formal_advice"] is False
     _assert_gates(payload)
     assert payload["api_prefix"] == "/api/fund-research"
-    assert payload["count"] == len(payload["endpoints"]) == 17
+    assert payload["count"] == len(payload["endpoints"]) == 20
     paths = {e["path"] for e in payload["endpoints"]}
     expected = {
         "/api/fund-research/gates",
@@ -65,6 +65,9 @@ def test_endpoints_discovery_and_flags(tmp_path, monkeypatch):
         "/api/fund-research/daily-report/history",
         "/api/fund-research/daily-report/history/compare",
         "/api/fund-research/daily-report/history/{report_date}",
+        "/api/fund-research/decision-snapshots",
+        "/api/fund-research/decision-snapshots/compare",
+        "/api/fund-research/decision-snapshots/{snapshot_id}",
         "/api/fund-research/risk-alerts/evaluate",
         "/api/fund-research/endpoints",
         "/api/fund-research/health",

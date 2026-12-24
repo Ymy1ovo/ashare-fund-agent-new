@@ -1,0 +1,64 @@
+{
+  "snapshot_files": [
+    "decision_snapshot_2026-12-24_peer_group_46b0fb3ca4c9.json",
+    "decision_snapshot_2026-12-24_single_001ff1da459c.json"
+  ],
+  "list_status": 200,
+  "list_count": 2,
+  "list_ids": [
+    "decision_snapshot_2026-12-24_single_001ff1da459c",
+    "decision_snapshot_2026-12-24_peer_group_46b0fb3ca4c9"
+  ],
+  "detail_status": 200,
+  "detail_phase": "3B-44",
+  "detail_key": "001938",
+  "detail_type": "single",
+  "detail_posture": "research_ready",
+  "validation_status": 200,
+  "nav_validation_status": "insufficient_evidence",
+  "nav_validation_item_status": "insufficient_horizon",
+  "nav_validation_observations": 0,
+  "peer_detail_status": 200,
+  "peer_group_meta_reliability": "medium",
+  "peer_nav_validation_status": "insufficient_evidence",
+  "peer_nav_items": [
+    {
+      "code": "000001",
+      "status": "insufficient_horizon",
+      "obs": 0
+    },
+    {
+      "code": "000021",
+      "status": "insufficient_horizon",
+      "obs": 0
+    },
+    {
+      "code": "519066",
+      "status": "insufficient_horizon",
+      "obs": 0
+    }
+  ],
+  "compare_different_type_status": 400,
+  "compare_same_id_status": 400,
+  "endpoints_count": 20,
+  "peer_group_count": 28,
+  "peer_reliability_counts": {
+    "blocked": 7,
+    "medium": 12,
+    "low": 9
+  },
+  "research_only": true,
+  "is_formal_advice": false,
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "db_unchanged": true
+}
+D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
