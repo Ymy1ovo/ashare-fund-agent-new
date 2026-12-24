@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-24 — 阶段 3B-41 P2 产品化（十八）：同类组发现与按 peer_key 的整组研究判断
+- 新增 `app/fund_research_workbench/peer_group_decision.py`（`list_peer_groups` / `build_peer_group_decision`）：只读列出同类组（按 peer_key 字典序），按 peer_key 自动选择每只基金主份额并按 fund_code 升序复用 3B-39 批量判断；unknown/成员不足 2 只/超过 10 只/不存在均 fail-closed，不排名、不依赖持仓。
+- `app/api/fund_research.py` 新增 `GET /api/fund-research/peer-groups` 与 `POST /api/fund-research/peer-groups/decision`；新增 CLI `scripts/generate_peer_group_decision.py`；页面 7 新增按同类组自动生成判断摘要；`API_ENDPOINTS` 与入口页清单同步为 17 个端点；新增 `tests/test_3b41_peer_group_decision.py`（3 项）。
+- 专项+关联测试 `21 passed, 1 warning in 69.55s (0:01:09)`；相关回归 `531 passed, 1 warning in 144.11s (0:02:24)`；完整 pytest `5138 passed, 1 warning in 1646.43s (0:27:26)`（0 failed、0 skipped、exit 0）；真实库冒烟：28 组/13 可整组判断，`active_equity|中证800` 2 ready/1 conditional，不存在 404、unknown 400，库 SHA256 不变。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `05a7251c...`、102 文件，前后一致；三门禁保持 False；未注册定时任务。
+- 阶段报告：`reports/phase3B41_peer_group_decision.md`；证据：`reports/evidence/phase3B41/`。
+
 ## 2026-12-24 — 阶段 3B-40 P2 产品化（十七）：研究判断摘要接入每日研究日报与入口页速览
 - `app/fund_research_workbench/daily_report.py` 支持可选 `decision_codes`（1 只单基金或 2-10 只同组批量），日报 payload 增加 `decision_summary`，Markdown 增加“研究判断摘要”节；未传代码时旧日报输出不变。
 - `GET /api/fund-research/daily-report` 新增 `decision_codes` 参数（跨组/非法 400、不存在 404）；CLI 新增 `--decision-codes`（状态异常退出 1 不写文件）；页面 9 新增可选判断代码输入；页面 13 新增“研究判断速览（按需加载）”；新增 `tests/test_3b40_daily_report_decision_integration.py`（4 项）。

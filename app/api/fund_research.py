@@ -34,6 +34,9 @@ from app.fund_research_workbench.decision_brief import (
 from app.fund_research_workbench.batch_decision import (
     build_batch_decision_summary, render_batch_decision_markdown,
 )
+from app.fund_research_workbench.peer_group_decision import (
+    build_peer_group_decision, list_peer_groups,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -57,6 +60,8 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/funds/{code}/report", "单基金实用报告摘要（可选 Markdown）"),
     ("GET", "/api/fund-research/funds/{code}/decision", "单基金研究判断卡（可选 Markdown，不依赖持仓）"),
     ("POST", "/api/fund-research/decisions/batch", "同类组多基金批量研究判断摘要（不排名，不依赖持仓）"),
+    ("GET", "/api/fund-research/peer-groups", "只读同类组发现列表（不排名）"),
+    ("POST", "/api/fund-research/peer-groups/decision", "按 peer_key 自动生成整组研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断摘要）"),
@@ -141,6 +146,13 @@ class DecisionBatchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     codes: list[str]
+    include_markdown: bool = False
+
+
+class PeerGroupDecisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    peer_key: str
     include_markdown: bool = False
 
 
@@ -292,6 +304,38 @@ def post_fund_research_decisions_batch(
     if status == "not_found":
         raise HTTPException(
             status_code=404, detail=str(payload.get("reason") or "基金不存在"))
+    out = {**payload, **_flags()}
+    if req.include_markdown:
+        out["markdown"] = render_batch_decision_markdown(payload)
+    return out
+
+
+@router.get("/peer-groups")
+def get_fund_research_peer_groups() -> dict[str, Any]:
+    try:
+        payload = list_peer_groups(_db_path())
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"同类组列表读取失败: {exc}") from exc
+    return {**payload, **_flags()}
+
+
+@router.post("/peer-groups/decision")
+def post_fund_research_peer_group_decision(
+    req: PeerGroupDecisionRequest,
+) -> dict[str, Any]:
+    try:
+        payload = build_peer_group_decision(_db_path(), req.peer_key)
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"整组研究判断读取失败: {exc}") from exc
+    status = payload.get("status")
+    if status in ("invalid_request", "invalid_code", "not_comparable"):
+        raise HTTPException(
+            status_code=400, detail=str(payload.get("reason") or "同类组请求非法"))
+    if status == "not_found":
+        raise HTTPException(
+            status_code=404, detail=str(payload.get("reason") or "同类组不存在"))
     out = {**payload, **_flags()}
     if req.include_markdown:
         out["markdown"] = render_batch_decision_markdown(payload)

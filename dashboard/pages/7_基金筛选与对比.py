@@ -27,6 +27,9 @@ from app.fund_research_workbench.batch_decision import (  # noqa: E402
     batch_decision_to_json, build_batch_decision_summary,
     render_batch_decision_markdown,
 )
+from app.fund_research_workbench.peer_group_decision import (  # noqa: E402
+    build_peer_group_decision,
+)
 from app.gates import report_gate_dict  # noqa: E402
 
 SANDBOX_NOTICE = WB.SANDBOX_NOTICE
@@ -472,6 +475,26 @@ def _render_decision_brief(doc: dict[str, Any]) -> None:
         mime="text/markdown", key="wb_dl_decision_md")
 
 
+def peer_group_options(items: list[dict[str, Any]]) -> list[tuple[str, int]]:
+    """从筛选结果中提取可用于批量判断的同类组（按 peer_key 字典序）。"""
+    grouped: dict[str, set[str]] = {}
+    for it in items:
+        pk = it.get("peer_key")
+        if not isinstance(pk, str) or not pk.strip():
+            continue
+        key = pk.strip()
+        if key.startswith("unknown") or key.endswith("|unknown"):
+            continue
+        fund_key = str(it.get("fund_code") or it.get("share_code") or "")
+        if fund_key:
+            grouped.setdefault(key, set()).add(fund_key)
+    return [
+        (pk, len(grouped[pk]))
+        for pk in sorted(grouped)
+        if 2 <= len(grouped[pk]) <= 10
+    ]
+
+
 def _render_batch_decision(doc: dict[str, Any]) -> None:
     if doc.get("status") != "ok":
         st.warning(
@@ -695,6 +718,20 @@ def main() -> None:
                 st.error(f"批量判断摘要生成失败：{type(exc).__name__}: {exc}")
             else:
                 _render_batch_decision(batch_doc)
+        peer_opts = peer_group_options(all_items)
+        if peer_opts:
+            peer_labels = {pk: f"{pk}（{n} 只）" for pk, n in peer_opts}
+            sel_peer = st.selectbox(
+                "或选择同类组自动生成整组判断", list(peer_labels),
+                format_func=lambda k: peer_labels.get(k, k),
+                key="wb_peer_group_decision")
+            if st.button("按同类组生成判断摘要", key="wb_peer_group_decision_btn"):
+                try:
+                    peer_doc = build_peer_group_decision(db_path, sel_peer)
+                except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+                    st.error(f"整组判断摘要生成失败：{type(exc).__name__}: {exc}")
+                else:
+                    _render_batch_decision(peer_doc)
 
 
 if __name__ == "__main__":

@@ -37,6 +37,9 @@ from app.fund_research_workbench.batch_decision import (
     BATCH_NOTE, MAX_BATCH_CODES, batch_decision_to_json,
     build_batch_decision_summary, render_batch_decision_markdown,
 )
+from app.fund_research_workbench.peer_group_decision import (
+    PEER_GROUP_NOTE, build_peer_group_decision, list_peer_groups,
+)
 from app.fund_research_workbench.backfill_prep import (
     ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
     build_backfill_gap_manifest, export_backfill_manifest, plan_backfill,
@@ -76,6 +79,7 @@ __all__ = [
     "decision_to_json", "render_decision_brief_markdown",
     "BATCH_NOTE", "MAX_BATCH_CODES", "batch_decision_to_json",
     "build_batch_decision_summary", "render_batch_decision_markdown",
+    "PEER_GROUP_NOTE", "build_peer_group_decision", "list_peer_groups",
     "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",
