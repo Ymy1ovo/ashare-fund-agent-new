@@ -29,12 +29,21 @@ def main(argv: list[str] | None = None) -> int:
                         help="日报输出目录")
     parser.add_argument("--require-forward", action="store_true",
                         help="前瞻观察不可用时直接失败")
+    parser.add_argument("--decision-codes", default=None,
+                        help="可选：研究判断代码，1 只单基金或 2-10 只同组（逗号分隔）")
     args = parser.parse_args(argv)
     try:
         payload = build_daily_research_report(
             Path(args.db), report_date=args.date,
             forward_root=Path(args.forward_root),
-            require_forward=bool(args.require_forward))
+            require_forward=bool(args.require_forward),
+            decision_codes=args.decision_codes)
+        ds = payload.get("decision_summary")
+        if isinstance(ds, dict) and ds.get("status") not in ("found", "ok"):
+            print(
+                f"研究判断摘要生成失败: {ds.get('status')}: {ds.get('reason')}",
+                file=sys.stderr)
+            return 1
         paths = export_daily_report(payload, Path(args.out_dir))
     except (WorkbenchDataError, FileExistsError, OSError, ValueError) as exc:
         print(f"日报生成失败: {type(exc).__name__}: {exc}", file=sys.stderr)

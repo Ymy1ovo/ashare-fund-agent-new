@@ -59,7 +59,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/decisions/batch", "同类组多基金批量研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
-    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
+    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断摘要）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
@@ -325,16 +325,30 @@ def get_fund_research_data_gap_audit() -> dict[str, Any]:
 def get_fund_research_daily_report(
     report_date: str = Query(..., description="报告日期 YYYY-MM-DD"),
     include_forward: bool = Query(False, description="是否读取前瞻观察目录"),
+    decision_codes: str | None = Query(
+        None, description="可选：研究判断代码，1 只单基金或 2-10 只同组（逗号分隔）"),
 ) -> dict[str, Any]:
     try:
-        return build_daily_research_report(
+        payload = build_daily_research_report(
             _db_path(), report_date=report_date,
             forward_root=_forward_root() if include_forward else None,
-            require_forward=False)
+            require_forward=False, decision_codes=decision_codes)
     except WorkbenchDataError as exc:
         msg = str(exc)
         status = 400 if ("report_date" in msg or "日期" in msg) else 503
         raise HTTPException(status_code=status, detail=f"日报生成失败: {exc}") from exc
+    ds = payload.get("decision_summary")
+    if isinstance(ds, dict):
+        ds_status = ds.get("status")
+        if ds_status in ("invalid_request", "invalid_code", "not_comparable"):
+            raise HTTPException(
+                status_code=400,
+                detail=f"研究判断摘要参数非法: {ds.get('reason')}")
+        if ds_status == "not_found":
+            raise HTTPException(
+                status_code=404,
+                detail=f"研究判断摘要基金不存在: {ds.get('reason')}")
+    return payload
 
 
 @router.get("/daily-report/history")

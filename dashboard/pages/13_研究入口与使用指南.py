@@ -17,8 +17,14 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.gates import report_gate_dict  # noqa: E402
 from app.database import db as db_module  # noqa: E402
+from app.fund_research_workbench.batch_decision import (  # noqa: E402
+    build_batch_decision_summary,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError  # noqa: E402
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage  # noqa: E402
+from app.fund_research_workbench.decision_brief import (  # noqa: E402
+    build_decision_brief,
+)
 
 SANDBOX_NOTICE = (
     "研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；"
@@ -39,7 +45,7 @@ QUICK_PATHS = (
     "路径 A（查一只基金）：页面 7 → 输入 6 位代码 → 查看详情、指标、评分、研究判断卡、净值走势与限制说明。",
     "路径 A2（同组批量判断）：页面 7 → 研究判断卡标签页 → 输入 2-10 个同组代码 → 生成批量研究判断摘要。",
     "路径 B（同类对比）：页面 7 → 选择至少 2 只同一同类组份额 → 查看共同区间描述性对比。",
-    "路径 C（看今日研究）：页面 9 → 选择报告日期 → 生成并下载 Markdown/JSON 日报。",
+    "路径 C（看今日研究）：页面 9 → 选择报告日期（可选填研究判断代码）→ 生成并下载 Markdown/JSON 日报。",
     "路径 D（查风险预警）：页面 11 → 选择组合或粘贴持仓 JSON → 评估并下载结果。",
     "路径 E（保存研究参数）：页面 12 → 设置风险偏好与阈值 → 保存到独立用户配置目录。",
 )
@@ -53,7 +59,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/decisions/batch", "同类组多基金批量研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
-    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察）"),
+    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断摘要）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
@@ -77,6 +83,25 @@ def gate_banner_text(gates: dict[str, Any]) -> str:
 def load_audit_summary(db_path: Path | str) -> dict[str, Any]:
     """按需读取只读数据覆盖摘要（底层 ro_session，不写库）。"""
     return audit_data_coverage(db_path)
+
+
+def summarize_decision_input(db_path: Path | str,
+                             codes_text: str) -> dict[str, Any]:
+    """按需读取研究判断速览：1 只单基金，或 2-10 只同组批量。"""
+    tokens = [
+        x.strip() for x in str(codes_text).replace("，", " ").replace(",", " ").split()
+        if x.strip()
+    ]
+    if not tokens:
+        return {"type": "empty", "status": "empty",
+                "reason": "请输入至少 1 个 6 位基金/份额代码", "result": None}
+    if len(tokens) == 1:
+        doc = build_decision_brief(tokens[0], Path(db_path))
+        return {"type": "single", "status": doc.get("status"),
+                "reason": doc.get("reason"), "result": doc}
+    doc = build_batch_decision_summary(Path(db_path), tokens)
+    return {"type": "batch", "status": doc.get("status"),
+            "reason": doc.get("reason"), "result": doc}
 
 
 def format_summary_metric(value: Any, *, thousands: bool = False) -> str:
@@ -149,6 +174,57 @@ def main() -> None:
                 st.markdown(
                     f"- **{gap.get('severity')} / {gap.get('gap_id')}**："
                     f"{gap.get('title')}（{gap.get('detail')}）")
+
+    st.subheader("研究判断速览（按需加载）")
+    st.caption(
+        "输入 6 位代码：单只生成研究判断卡摘要，2-10 只同组代码生成批量判断摘要；"
+        "不依赖持仓、不写库，详细卡见页面 7。")
+    dec_input = st.text_input(
+        "研究判断代码（单个或同组多个，逗号分隔）", value="",
+        key="entry_decision_codes")
+    if st.button("读取研究判断摘要", key="entry_decision_btn"):
+        try:
+            summary = summarize_decision_input(
+                db_module.settings.database_path, dec_input)
+        except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+            st.error(f"研究判断读取失败：{type(exc).__name__}: {exc}")
+        else:
+            typ = summary.get("type")
+            status = summary.get("status")
+            result = summary.get("result") or {}
+            if typ == "single" and status == "found":
+                dec = result.get("decision") or {}
+                cols = st.columns(3)
+                cols[0].metric("研究判断", dec.get("posture_label") or "N/A")
+                cols[1].metric("置信度", dec.get("confidence") or "N/A")
+                counts = dec.get("flag_counts") or {}
+                cols[2].metric(
+                    "限制(高/中/低)",
+                    f"{counts.get('high', 0)}/{counts.get('medium', 0)}/{counts.get('low', 0)}")
+                st.markdown("- 关键理由：")
+                for item in (dec.get("key_reasons") or [])[:3]:
+                    st.markdown(f"  - {item}")
+                st.caption(
+                    f"完整判断卡请到页面 7 查看；"
+                    f"research_only={result.get('research_only')}，"
+                    f"is_formal_advice={result.get('is_formal_advice')}")
+            elif typ == "batch" and status == "ok":
+                pc = result.get("posture_counts") or {}
+                cols = st.columns(4)
+                cols[0].metric("同类组", result.get("peer_key") or "N/A")
+                cols[1].metric("可进入常规研究", pc.get("research_ready", 0))
+                cols[2].metric("有条件研究", pc.get("conditional_research", 0))
+                cols[3].metric("证据不足", pc.get("insufficient_evidence", 0))
+                for f in result.get("funds") or []:
+                    st.markdown(
+                        f"- `{f.get('requested_code')}` {f.get('fund_name')}"
+                        f"（{f.get('share_code')}）：{f.get('posture_label')}，"
+                        f"置信度 {f.get('confidence')}")
+                st.caption("按输入顺序展示，不按收益/评分排序，不生成正式排名。")
+            else:
+                st.warning(
+                    f"研究判断摘要未生成：{status} —— "
+                    f"{summary.get('reason') or '未知原因'}")
 
     st.subheader("数据与安全说明")
     st.markdown(

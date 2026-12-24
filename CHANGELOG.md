@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-24 — 阶段 3B-40 P2 产品化（十七）：研究判断摘要接入每日研究日报与入口页速览
+- `app/fund_research_workbench/daily_report.py` 支持可选 `decision_codes`（1 只单基金或 2-10 只同组批量），日报 payload 增加 `decision_summary`，Markdown 增加“研究判断摘要”节；未传代码时旧日报输出不变。
+- `GET /api/fund-research/daily-report` 新增 `decision_codes` 参数（跨组/非法 400、不存在 404）；CLI 新增 `--decision-codes`（状态异常退出 1 不写文件）；页面 9 新增可选判断代码输入；页面 13 新增“研究判断速览（按需加载）”；新增 `tests/test_3b40_daily_report_decision_integration.py`（4 项）。
+- 专项+关联测试 `23 passed, 1 warning in 45.56s`；相关回归 `528 passed, 1 warning in 138.34s (0:02:18)`；完整 pytest `5135 passed, 1 warning in 1817.16s (0:30:17)`（0 failed、0 skipped、exit 0）；真实库日报冒烟：单只 001938 `research_ready`、批量 000001/000021/519066 2 ready/1 conditional、跨组 400，库 SHA256 不变。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `05a7251c...`、102 文件，前后一致；三门禁保持 False；原定时任务已删除、未重新注册。
+- 阶段报告：`reports/phase3B40_daily_report_decision.md`；证据：`reports/evidence/phase3B40/`。
+
 ## 2026-12-23 — 阶段 3B-39 P2 产品化（十六）：同组多基金批量研究判断摘要（只读，不排名，不依赖持仓）
 - 新增 `app/fund_research_workbench/batch_decision.py`（`build_batch_decision_summary` / `render_batch_decision_markdown` / `batch_decision_to_json`）：仅允许同一可验证 `peer_key`（2～10 只），按输入顺序分组展示三档判断，输出每只基金理由/限制/缺口/改变条件与组内共性限制、下一步核查；`ranking_generated=False`，不依赖持仓。
 - `app/api/fund_research.py` 新增 `POST /api/fund-research/decisions/batch`（`codes`、可选 `include_markdown`）；新增 CLI `scripts/generate_batch_decision_brief.py`；页面 7“研究判断卡”标签页新增批量摘要；`API_ENDPOINTS` 与入口页清单同步为 15 个端点；新增 `tests/test_3b39_batch_decision.py`（3 项）。

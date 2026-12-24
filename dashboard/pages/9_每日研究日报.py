@@ -54,17 +54,25 @@ def main() -> None:
         forward_root = st.text_input(
             "前瞻观察目录（只读）", value=str(default_forward_root()),
             key="dr_forward")
+    decision_codes = st.text_input(
+        "可选：研究判断代码（1 只单基金，或 2-10 只同组代码，逗号分隔）",
+        value="", key="dr_decision_codes")
     if st.button("生成每日研究日报", key="dr_run"):
         try:
             payload = build_daily_research_report(
                 database_path(), report_date=report_day.isoformat(),
-                forward_root=Path(forward_root), require_forward=False)
+                forward_root=Path(forward_root), require_forward=False,
+                decision_codes=decision_codes)
             md_text = render_daily_report_markdown(payload)
             json_text = json.dumps(payload, ensure_ascii=False, indent=2,
                                    allow_nan=False)
         except (WorkbenchDataError, ValueError, OSError) as exc:
             st.error(f"日报生成失败：{type(exc).__name__}: {exc}")
             return
+        ds = payload.get("decision_summary")
+        if isinstance(ds, dict) and ds.get("status") not in ("found", "ok"):
+            st.warning(
+                f"研究判断摘要未生成：{ds.get('status')} —— {ds.get('reason')}")
         st.markdown(md_text)
         st.download_button(
             "下载 Markdown 日报", data=md_text,

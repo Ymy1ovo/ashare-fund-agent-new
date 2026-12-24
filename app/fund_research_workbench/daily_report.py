@@ -15,9 +15,11 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from app import gates as gate_module
+from app.fund_research_workbench.batch_decision import build_batch_decision_summary
 from app.fund_research_workbench.data_access_ro import (
     WorkbenchDataError, query, ro_session, table_exists, valid_iso_date,
 )
+from app.fund_research_workbench.decision_brief import build_decision_brief
 
 PHASE = "3B-18"
 RESEARCH_ONLY = True
@@ -214,12 +216,69 @@ def load_forward_summary(forward_root: Path | str, *, report_date: Any) -> dict[
     }
 
 
+def _normalize_decision_codes(decision_codes: Any) -> list[str]:
+    if decision_codes is None:
+        return []
+    if isinstance(decision_codes, str):
+        raw = decision_codes.replace("，", " ").replace(",", " ").split()
+    else:
+        raw = []
+        for item in decision_codes:
+            raw.extend(str(item).replace("，", " ").replace(",", " ").split())
+    return [str(x).strip() for x in raw if str(x).strip()]
+
+
+def _build_decision_summary(db_path: Path | str,
+                            decision_codes: Any) -> dict[str, Any] | None:
+    codes = _normalize_decision_codes(decision_codes)
+    if not codes:
+        return None
+    if len(codes) == 1:
+        doc = build_decision_brief(codes[0], db_path)
+        return {
+            "type": "single",
+            "status": doc.get("status"),
+            "reason": doc.get("reason"),
+            "result": doc,
+        }
+    doc = build_batch_decision_summary(db_path, codes)
+    return {
+        "type": "batch",
+        "status": doc.get("status"),
+        "reason": doc.get("reason"),
+        "result": doc,
+    }
+
+
+def _decision_note(decision_summary: Mapping[str, Any]) -> str:
+    typ = decision_summary.get("type")
+    status = decision_summary.get("status")
+    res = decision_summary.get("result") or {}
+    if typ == "single" and status == "found":
+        b = res.get("basic_info") or {}
+        d = res.get("decision") or {}
+        return (
+            f"研究判断摘要：{b.get('fund_name')}（{b.get('share_code')}）→ "
+            f"{d.get('posture_label')}（置信度 {d.get('confidence')}）。")
+    if typ == "batch" and status == "ok":
+        pc = res.get("posture_counts") or {}
+        return (
+            f"研究判断摘要：同类组 {res.get('peer_key')} 共 {res.get('count')} 只，"
+            f"可进入常规研究 {pc.get('research_ready', 0)} / "
+            f"有条件研究 {pc.get('conditional_research', 0)} / "
+            f"证据不足 {pc.get('insufficient_evidence', 0)}。")
+    return (
+        f"研究判断摘要不可用：状态 {status}；"
+        f"原因 {decision_summary.get('reason') or '未知'}")
+
+
 def build_daily_research_report(
     db_path: Path | str,
     *,
     report_date: Any,
     forward_root: Path | str | None = None,
     require_forward: bool = False,
+    decision_codes: Any = None,
     generated_at: str | None = None,
 ) -> dict[str, Any]:
     """构建每日研究日报 payload（只读 DB/前瞻目录，不写库）。"""
@@ -262,6 +321,9 @@ def build_daily_research_report(
             notes.append("数据质量记录均为 ok 或无记录。")
     else:
         notes.append("数据质量表不可用（不填 0）。")
+    decision_summary = _build_decision_summary(db_path, decision_codes)
+    if decision_summary is not None:
+        notes.append(_decision_note(decision_summary))
     return {
         "phase": PHASE,
         "report_date": day,
@@ -272,6 +334,7 @@ def build_daily_research_report(
         "gates": gates,
         "data_summary": data_summary,
         "forward_summary": forward_summary,
+        "decision_summary": decision_summary,
         "key_notes": notes,
         "limitations": list(_LIMITATIONS),
     }
@@ -303,6 +366,78 @@ def _md_table(headers: Sequence[str], rows: Sequence[Sequence[Any]]) -> str:
 
 def _gate_word(value: bool) -> str:
     return "开启 (True)" if value else "关闭 (False)"
+
+
+def _render_decision_summary_markdown(
+    decision_summary: Mapping[str, Any],
+) -> list[str]:
+    lines: list[str] = ["## 研究判断摘要", ""]
+    typ = decision_summary.get("type")
+    status = decision_summary.get("status")
+    result = decision_summary.get("result") or {}
+    if typ == "single":
+        if status != "found":
+            lines.append(
+                f"研究判断摘要不可用：`{status}` —— {_fmt(decision_summary.get('reason'))}")
+            lines.append("")
+            return lines
+        b = result.get("basic_info") or {}
+        d = result.get("decision") or {}
+        lines.append(f"- 基金：{b.get('fund_name')}（{b.get('share_code')}）")
+        lines.append(
+            f"- 判断：**{d.get('posture_label')}**（`{d.get('posture')}`），"
+            f"置信度 {d.get('confidence')}")
+        lines.append("- 关键理由：")
+        for item in (d.get("key_reasons") or [])[:4]:
+            lines.append(f"  - {_fmt(item)}")
+        flags = d.get("risk_flags") or []
+        if flags:
+            lines.append(
+                "- 风险标记：" + "；".join(
+                    f"[{f.get('severity')}] `{f.get('code')}` {f.get('message')}"
+                    for f in flags))
+        lines.append("- 判断改变条件：")
+        for item in (d.get("what_would_change_judgment") or [])[:3]:
+            lines.append(f"  - {_fmt(item)}")
+        lines.append("")
+        return lines
+    if typ == "batch":
+        if status != "ok":
+            lines.append(
+                f"批量研究判断摘要不可用：`{status}` —— {_fmt(decision_summary.get('reason'))}")
+            lines.append("")
+            return lines
+        pc = result.get("posture_counts") or {}
+        lines.append(
+            f"- 同类组：`{result.get('peer_key')}`；数量：{_fmt(result.get('count'))}；"
+            f"可进入常规研究 {_fmt(pc.get('research_ready'))} / "
+            f"有条件研究 {_fmt(pc.get('conditional_research'))} / "
+            f"证据不足 {_fmt(pc.get('insufficient_evidence'))}")
+        lines.append("- 展示顺序：按输入代码顺序，不按收益/评分排序，不生成正式排名")
+        lines.append("")
+        rows = []
+        for f in result.get("funds") or []:
+            fc = f.get("flag_counts") or {}
+            rows.append((
+                f.get("requested_code"), f.get("fund_name"), f.get("share_code"),
+                f.get("posture_label"), f.get("confidence"),
+                f"{fc.get('high', 0)}/{fc.get('medium', 0)}/{fc.get('low', 0)}",
+            ))
+        lines.append(_md_table(
+            ["代码", "基金", "份额", "判断", "置信度", "限制(高/中/低)"], rows))
+        gs = result.get("group_summary") or {}
+        checks = gs.get("next_checks") or []
+        if checks:
+            lines.append("")
+            lines.append("- 组内下一步核查：")
+            for item in checks[:4]:
+                lines.append(f"  - {_fmt(item)}")
+        lines.append("")
+        return lines
+    lines.append(
+        f"- 状态：`{status}`；原因：{_fmt(decision_summary.get('reason'))}")
+    lines.append("")
+    return lines
 
 
 def render_daily_report_markdown(payload: Mapping[str, Any]) -> str:
@@ -401,6 +536,9 @@ def render_daily_report_markdown(payload: Mapping[str, Any]) -> str:
             f"前瞻观察不可用：{_fmt(fwd.get('reason'))}",
             "",
         ])
+    decision_summary = payload.get("decision_summary")
+    if isinstance(decision_summary, Mapping):
+        lines.extend(_render_decision_summary_markdown(decision_summary))
     lines.extend(["## 关键提醒", ""])
     for note in payload.get("key_notes") or []:
         lines.append(f"- {_fmt(note)}")
