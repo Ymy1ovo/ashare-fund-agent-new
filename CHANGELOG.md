@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-24 — 阶段 3B-45 历史研究判断快照产品化：稳定性汇总、手动批量归档与页面只读入口
+- 新增 `decision_stability.py`（按类型/key 分组对比相邻快照，输出 stable/changed_explained/changed_unexplained/insufficient_history、变化计数与待解释变化；损坏 JSON 计数、非法文件名 fail-closed）；API 新增 `GET /api/fund-research/decision-snapshots/stability`（20→21）并同步入口页清单；页面 13 新增只读历史判断快照区（稳定性汇总、单份详情含可选 `include_validation`、两份对比）；用户指南路径 E 更新。
+- 新增手动批量归档 CLI `scripts/archive_daily_decision_snapshots.py`（`--code/--codes/--peer-key/--peer-groups` 去重、重复跳过幂等返回 0、异常返回 1，不写库、不注册定时任务）；真实归档新快照 `decision_snapshot_2026-12-24_single_8e4511af8e55`（000509），复用跳过 001938 与 `active_equity|中证800`，真实目录共 3 份。
+- 新增 `tests/test_3b45_decision_snapshot_product.py`（3 项），更新 `tests/test_3b29_api_discovery_health.py`（端点数 21）；专项+关联 `21 passed, 1 warning in 77.07s (0:01:17)`；相关回归 `543 passed, 1 warning in 178.44s (0:02:58)`；完整 pytest `5150 passed, 1 warning in 1853.08s (0:30:53)`（0 failed、0 skipped、exit 0）。
+- 真实库冒烟：列表 200 count=3、稳定性 200（3 序列均 `insufficient_history`）、000509 详情/后续验证 200（`insufficient_horizon`）、同类型不同 key 对比 200（added=1/removed=1）、端点 21、`db_unchanged=true`、三门禁 False；正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `05a7251c...`、102 文件，前后一致；未注册定时任务。
+- 阶段报告：`reports/phase3B45_decision_snapshot_product.md`；证据：`reports/evidence/phase3B45/`。
+
 ## 2026-12-24 — 阶段 3B-44 第二阶段基础能力补齐：置信度证据分解、同类组可靠性、历史判断快照与后续净值验证骨架
 - `decision_brief.py` 新增 `confidence_components`（总体/序列/来源质量等级、核心证据检查、风险标记计数、可计算指标计数与校准口径）；`peer_group_decision.py` 新增 `reliability_level`（blocked/low/medium/high）与 `reliability_reasons`；页面 7/13 同步展示。
 - 新增 `decision_history.py`（单只/批量/整组判断快照只追加归档、列表、读取、稳定性/变化对比；非法文件名/ID/损坏 fail-closed；同 ID invalid_request、跨类型 not_comparable）与 `decision_validation.py`（快照日后净值只读描述性验证，不足 20 条返回 insufficient_horizon）；新增 CLI `scripts/archive_decision_snapshot.py`；API 新增 3 个只读快照端点（17→20）并同步入口页清单；用户指南新增路径 E。

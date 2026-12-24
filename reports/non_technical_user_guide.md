@@ -24,7 +24,7 @@ cd D:\ymy\jj-agent
 - **页面 10 历史研究日报**：输入历史日报目录，加载列表，查看某日日报或选择两个日期对比数据/前瞻摘要变化。
 - **页面 11 持仓偏离与风险预警**：只读选择组合（或手工粘贴持仓 JSON），可选粘贴指标/目标权重 JSON，设置阈值后点击“评估风险预警”，查看事件与下载 Markdown/JSON。
 - **页面 12 用户配置**：设置风险偏好、投资期限、可接受回撤、自选基金与风险预警默认阈值，保存后形成独立配置与历史记录。
-- **页面 13 研究入口与使用指南**：集中查看三项业务门禁状态、页面 6～12 导航、常用操作路径、只读 API 端点与数据安全说明；可按代码/同类组 peer_key 读取研究判断速览，也可展开可整组判断的同类组列表直接选择。原 23:00 前瞻定时任务已删除，当前前瞻观察仅手动运行 runner。
+- **页面 13 研究入口与使用指南**：集中查看三项业务门禁状态、页面 6～12 导航、常用操作路径、只读 API 端点与数据安全说明；可按代码/同类组 peer_key 读取研究判断速览，也可展开可整组判断的同类组列表直接选择；勾选“显示历史判断快照列表（只读）”可查看稳定性汇总、单份详情（可选后续净值观察）与两份对比。原 23:00 前瞻定时任务已删除，当前前瞻观察仅手动运行 runner。
 
 ## 3. 常见操作路径
 
@@ -50,16 +50,20 @@ cd D:\ymy\jj-agent
 2. 选择风险偏好，填写投资期限、可接受最大回撤、自选基金代码（6 位数字，逗号分隔）及风险预警阈值。
 3. 点击“保存配置”；配置只写入 `data/user_config/current.json` 与只追加的 `data/user_config/history.jsonl`，不写入正式数据库。
 
-### 路径 E：归档与对比历史研究判断（3B-44 基础能力）
+### 路径 E：归档与对比历史研究判断（3B-44～3B-45 基础能力）
 1. 归档单只基金判断快照（只追加、拒绝覆盖，不写数据库）：
    `PYTHONUTF8=1 .venv\Scripts\python.exe scripts/archive_decision_snapshot.py --date 2026-12-24 --code 001938`
 2. 归档同类组整组判断快照：
    `PYTHONUTF8=1 .venv\Scripts\python.exe scripts/archive_decision_snapshot.py --date 2026-12-24 --peer-key "active_equity|中证800"`
-3. 只读查看历史快照/对比（API，需先启动 `uvicorn app.main:app --host 127.0.0.1 --port 8000`）：
+3. 手动批量归档（重复跳过、不恢复定时任务）：
+   `PYTHONUTF8=1 .venv\Scripts\python.exe scripts/archive_daily_decision_snapshots.py --date 2026-12-24 --code 001938 --peer-groups`
+4. 只读查看历史快照/对比/稳定性（API，需先启动 `uvicorn app.main:app --host 127.0.0.1 --port 8000`）：
    - `GET /api/fund-research/decision-snapshots`（列表）
    - `GET /api/fund-research/decision-snapshots/{snapshot_id}?include_validation=true`（详情 + 快照日后实际净值描述性观察）
    - `GET /api/fund-research/decision-snapshots/compare?left_id=...&right_id=...`（档位/置信度/风险限制/缺失指标变化）
-4. 说明：历史快照默认存放在 `reports/decision_snapshots`；置信度分解仅说明证据充分度，同类组可靠性分 `blocked/low/medium/high`；后续净值观察不足 20 条时返回 `insufficient_horizon`，不推测判断有效性。
+   - `GET /api/fund-research/decision-snapshots/stability`（按类型/key 分组稳定性汇总，单快照返回 `insufficient_history`）
+5. 页面 13 勾选“显示历史判断快照列表（只读）”可直接查看稳定性汇总、单份详情与两份对比。
+6. 说明：历史快照默认存放在 `reports/decision_snapshots`；置信度分解仅说明证据充分度，同类组可靠性分 `blocked/low/medium/high`；后续净值观察不足 20 条时返回 `insufficient_horizon`，不推测判断有效性；稳定性汇总对“档位/置信度变化但无证据变化”标记待解释。
 
 ## 4. 数据与安全说明
 

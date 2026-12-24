@@ -48,6 +48,9 @@ from app.fund_research_workbench.decision_history import (
 from app.fund_research_workbench.decision_validation import (
     VALIDATION_NOTE, validate_snapshot_against_nav,
 )
+from app.fund_research_workbench.decision_stability import (
+    STABILITY_NOTE, summarize_decision_stability,
+)
 from app.fund_research_workbench.backfill_prep import (
     ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
     build_backfill_gap_manifest, export_backfill_manifest, plan_backfill,
@@ -92,6 +95,7 @@ __all__ = [
     "compare_decision_snapshots", "list_decision_snapshots",
     "load_decision_snapshot", "make_snapshot_payload",
     "VALIDATION_NOTE", "validate_snapshot_against_nav",
+    "STABILITY_NOTE", "summarize_decision_stability",
     "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",

@@ -44,6 +44,9 @@ from app.fund_research_workbench.decision_history import (
 from app.fund_research_workbench.decision_validation import (
     validate_snapshot_against_nav,
 )
+from app.fund_research_workbench.decision_stability import (
+    summarize_decision_stability,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -77,6 +80,7 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
     ("GET", "/api/fund-research/decision-snapshots", "研究判断历史快照列表（只读目录）"),
     ("GET", "/api/fund-research/decision-snapshots/compare", "两份历史研究判断快照稳定性/变化对比"),
+    ("GET", "/api/fund-research/decision-snapshots/stability", "历史研究判断快照稳定性汇总（按类型/key 分组，只读）"),
     ("GET", "/api/fund-research/decision-snapshots/{snapshot_id}", "指定历史研究判断快照（可选后续净值验证）"),
     ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
     ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
@@ -527,6 +531,18 @@ def get_fund_research_decision_snapshots_compare(
             status_code=400,
             detail=str(cmp.get("reason") or "历史判断快照不可对比"))
     return {**cmp, **_flags()}
+
+
+@router.get("/decision-snapshots/stability")
+def get_fund_research_decision_snapshots_stability() -> dict[str, Any]:
+    history_dir = _decision_history_dir()
+    _check_history_dir(history_dir)
+    try:
+        payload = summarize_decision_stability(history_dir, allow_missing=True)
+    except (WorkbenchDataError, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503, detail=f"历史判断快照稳定性汇总失败: {exc}") from exc
+    return {**payload, **_flags()}
 
 
 @router.get("/decision-snapshots/{snapshot_id}")

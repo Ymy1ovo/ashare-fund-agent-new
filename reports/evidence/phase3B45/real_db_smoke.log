@@ -1,0 +1,75 @@
+{
+  "snapshot_files": [
+    "decision_snapshot_2026-12-24_peer_group_46b0fb3ca4c9.json",
+    "decision_snapshot_2026-12-24_single_001ff1da459c.json",
+    "decision_snapshot_2026-12-24_single_8e4511af8e55.json"
+  ],
+  "list_status": 200,
+  "list_count": 3,
+  "list_keys": [
+    "000509",
+    "001938",
+    "active_equity|中证800"
+  ],
+  "stability_status": 200,
+  "stability_phase": "3B-45",
+  "stability_directory_exists": true,
+  "stability_summary": {
+    "series_count": 3,
+    "snapshot_count": 3,
+    "invalid_snapshot_count": 0,
+    "insufficient_history_series_count": 3,
+    "stable_series_count": 0,
+    "changed_explained_series_count": 0,
+    "changed_unexplained_series_count": 0,
+    "posture_changed_count": 0,
+    "confidence_changed_count": 0,
+    "evidence_changed_count": 0,
+    "explanation_required_count": 0,
+    "unexplained_change_count": 0
+  },
+  "stability_series": [
+    {
+      "series_key": "peer_group:active_equity|中证800",
+      "point_count": 1,
+      "status": "insufficient_history"
+    },
+    {
+      "series_key": "single:000509",
+      "point_count": 1,
+      "status": "insufficient_history"
+    },
+    {
+      "series_key": "single:001938",
+      "point_count": 1,
+      "status": "insufficient_history"
+    }
+  ],
+  "detail_000509_status": 200,
+  "detail_000509_phase": "3B-44",
+  "detail_000509_type": "single",
+  "detail_000509_posture": "research_ready",
+  "detail_000509_nav_validation_status": "insufficient_evidence",
+  "detail_000509_nav_validation_item": "insufficient_horizon",
+  "compare_different_key_status": 200,
+  "compare_different_key_stability": "changed",
+  "compare_added_removed": [
+    1,
+    1
+  ],
+  "endpoints_count": 21,
+  "research_only": true,
+  "is_formal_advice": false,
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "db_unchanged": true
+}
+D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

@@ -28,6 +28,15 @@ from app.fund_research_workbench.decision_brief import (  # noqa: E402
 from app.fund_research_workbench.peer_group_decision import (  # noqa: E402
     build_peer_group_decision, list_peer_groups,
 )
+from app.fund_research_workbench.decision_history import (  # noqa: E402
+    compare_decision_snapshots, list_decision_snapshots, load_decision_snapshot,
+)
+from app.fund_research_workbench.decision_stability import (  # noqa: E402
+    summarize_decision_stability,
+)
+from app.fund_research_workbench.decision_validation import (  # noqa: E402
+    validate_snapshot_against_nav,
+)
 
 SANDBOX_NOTICE = (
     "研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；"
@@ -70,6 +79,7 @@ API_ENDPOINTS = (
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
     ("GET", "/api/fund-research/decision-snapshots", "研究判断历史快照列表（只读目录）"),
     ("GET", "/api/fund-research/decision-snapshots/compare", "两份历史研究判断快照稳定性/变化对比"),
+    ("GET", "/api/fund-research/decision-snapshots/stability", "历史研究判断快照稳定性汇总（按类型/key 分组，只读）"),
     ("GET", "/api/fund-research/decision-snapshots/{snapshot_id}", "指定历史研究判断快照（可选后续净值验证）"),
     ("POST", "/api/fund-research/risk-alerts/evaluate", "纯内存持仓偏离与风险预警评估"),
     ("GET", "/api/fund-research/endpoints", "只读 API 端点发现列表"),
@@ -200,6 +210,21 @@ def audit_summary_metrics(audit: dict[str, Any]) -> list[tuple[str, str]]:
     ]
 
 
+def default_snapshot_dir() -> Path:
+    report_dir = getattr(db_module.settings, "report_dir", None)
+    if report_dir is None:
+        report_dir = Path(db_module.settings.database_path).parent.parent / "reports"
+    return Path(report_dir) / "decision_snapshots"
+
+
+def snapshot_entry_label(entry: dict[str, Any]) -> str:
+    return (
+        f"{entry.get('snapshot_date') or 'N/A'} | "
+        f"{entry.get('snapshot_type') or 'N/A'} | "
+        f"{entry.get('snapshot_key') or 'N/A'} | "
+        f"{entry.get('snapshot_id') or 'N/A'}")
+
+
 def main() -> None:
     st.set_page_config(page_title="场外基金研究入口与使用指南", page_icon="🧭", layout="wide")
     gates = report_gate_dict()
@@ -226,7 +251,8 @@ def main() -> None:
     st.caption(
         "所有 API 响应均携带 research_only=True、is_formal_advice=False 与三门禁状态；"
         "不提供写入/交易接口。历史判断快照详情支持 ?include_validation=true "
-        "只读查看快照日期之后实际净值变化（描述性，不证明预测力）。")
+        "只读查看快照日期之后实际净值变化（描述性，不证明预测力），"
+        "并支持 /stability 查看按类型/key 分组的稳定性汇总。")
     for method, path, desc in API_ENDPOINTS:
         st.markdown(f"- `{method} {path}`：{desc}")
 
@@ -304,6 +330,145 @@ def main() -> None:
                     else:
                         render_decision_summary(group_summary)
 
+    st.subheader("历史研究判断快照（只读）")
+    st.caption(
+        "未恢复定时任务；快照由手动 CLI（scripts/archive_daily_decision_snapshots.py）"
+        "只追加归档，本区只读查看列表、稳定性汇总、详情与两份对比。")
+    show_snapshots = st.checkbox(
+        "显示历史判断快照列表（只读）", value=False,
+        key="entry_show_decision_snapshots")
+    if show_snapshots:
+        snap_dir = default_snapshot_dir()
+        try:
+            entries = list_decision_snapshots(snap_dir, allow_missing=True)
+            stability = summarize_decision_stability(snap_dir, allow_missing=True)
+        except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+            st.error(f"历史判断快照读取失败：{type(exc).__name__}: {exc}")
+        else:
+            valid_entries = [e for e in entries if e.get("valid") is True]
+            st.caption(
+                f"快照目录：{snap_dir}；共 {len(entries)} 份"
+                f"（有效 {len(valid_entries)}，异常 {len(entries) - len(valid_entries)}）。")
+            sm = stability.get("summary") or {}
+            cols = st.columns(4)
+            cols[0].metric("判断序列", sm.get("series_count", 0))
+            cols[1].metric("稳定序列", sm.get("stable_series_count", 0))
+            cols[2].metric("历史不足", sm.get("insufficient_history_series_count", 0))
+            cols[3].metric("待解释变化", sm.get("unexplained_change_count", 0))
+            for s in stability.get("series") or []:
+                st.markdown(
+                    f"- `{s.get('snapshot_type')}` / `{s.get('snapshot_key')}`："
+                    f"{s.get('point_count')} 个快照日，状态 `{s.get('status')}`，"
+                    f"档位变化 {s.get('posture_changed_count')}，"
+                    f"置信度变化 {s.get('confidence_changed_count')}，"
+                    f"证据变化 {s.get('evidence_changed_count')}，"
+                    f"待解释 {s.get('unexplained_change_count')}")
+            if not entries:
+                st.info("暂无历史判断快照；请先手动运行归档 CLI。")
+            elif not valid_entries:
+                st.warning("当前历史判断快照均损坏，未展示可选详情/对比。")
+            else:
+                labels = {e["snapshot_id"]: snapshot_entry_label(e)
+                          for e in valid_entries}
+                sel_id = st.selectbox(
+                    "选择历史判断快照", list(labels),
+                    format_func=lambda k: labels.get(k, k),
+                    key="entry_snapshot_select")
+                include_validation = st.checkbox(
+                    "同时只读查看快照日后实际净值观察（include_validation）",
+                    value=False, key="entry_snapshot_validation")
+                if st.button("查看所选历史判断快照",
+                             key="entry_snapshot_detail_btn"):
+                    try:
+                        snap = load_decision_snapshot(snap_dir, sel_id)
+                        validation = None
+                        if include_validation:
+                            validation = validate_snapshot_against_nav(
+                                snap, db_module.settings.database_path)
+                    except Exception as exc:  # noqa: BLE001
+                        st.error(
+                            f"历史判断快照读取失败：{type(exc).__name__}: {exc}")
+                    else:
+                        dsum = snap.get("decision_summary") or {}
+                        dec = dsum.get("decision") or {}
+                        st.markdown(
+                            f"**`{snap.get('snapshot_id')}`**："
+                            f"日期 {snap.get('snapshot_date')}；"
+                            f"类型 `{snap.get('snapshot_type')}`；"
+                            f"key `{snap.get('snapshot_key')}`")
+                        if snap.get("snapshot_type") == "single":
+                            st.caption(
+                                f"判断 {dec.get('posture_label') or 'N/A'}"
+                                f"（`{dec.get('posture')}`），"
+                                f"置信度 {dec.get('confidence') or 'N/A'}")
+                        else:
+                            pc = dsum.get("posture_counts") or {}
+                            st.caption(
+                                f"成员 {dsum.get('count')} 只；可常规研究 "
+                                f"{pc.get('research_ready', 0)} / 有条件 "
+                                f"{pc.get('conditional_research', 0)} / 证据不足 "
+                                f"{pc.get('insufficient_evidence', 0)}")
+                        if validation is not None:
+                            st.caption(
+                                f"后续净值观察：`{validation.get('status')}`；"
+                                "仅描述性，不证明判断预测能力。")
+                            for r in validation.get("results") or []:
+                                extra = (
+                                    f"，后续累计变化 "
+                                    f"{r.get('post_snapshot_cumulative_change')}"
+                                    if r.get("post_snapshot_cumulative_change") is not None
+                                    else "")
+                                st.markdown(
+                                    f"  - `{r.get('share_code')}`："
+                                    f"`{r.get('status')}`，观察 "
+                                    f"{r.get('observations', 0)} 条{extra}")
+                if len(valid_entries) >= 2:
+                    ids = list(labels)
+                    left_id = st.selectbox(
+                        "对比左侧快照", ids,
+                        format_func=lambda k: labels.get(k, k),
+                        key="entry_snapshot_left")
+                    right_id = st.selectbox(
+                        "对比右侧快照", ids,
+                        index=min(1, len(ids) - 1),
+                        format_func=lambda k: labels.get(k, k),
+                        key="entry_snapshot_right")
+                    if st.button("对比所选历史判断快照",
+                                 key="entry_snapshot_compare_btn"):
+                        try:
+                            cmp = compare_decision_snapshots(
+                                snap_dir, left_id, right_id)
+                        except Exception as exc:  # noqa: BLE001
+                            st.error(
+                                f"历史判断快照对比失败：{type(exc).__name__}: {exc}")
+                        else:
+                            if cmp.get("status") != "ok":
+                                st.warning(
+                                    f"不可对比：`{cmp.get('status')}` —— "
+                                    f"{cmp.get('reason')}")
+                            else:
+                                cs = cmp.get("summary") or {}
+                                st.caption(
+                                    f"稳定性 `{cs.get('overall_stability')}`；"
+                                    f"档位变化 {cs.get('posture_changed_count')}，"
+                                    f"置信度变化 {cs.get('confidence_changed_count')}，"
+                                    f"证据变化 {cs.get('evidence_changed_count')}，"
+                                    f"需解释={cs.get('explanation_required')}")
+                                for e in cmp.get("entities") or []:
+                                    if e.get("change") != "compared":
+                                        st.markdown(
+                                            f"- `{e.get('entity_key')}`："
+                                            f"`{e.get('change')}`")
+                                    else:
+                                        st.markdown(
+                                            f"- `{e.get('entity_key')}`："
+                                            f"{e.get('posture_before')} → "
+                                            f"{e.get('posture_after')}，"
+                                            f"置信度 {e.get('confidence_before')} → "
+                                            f"{e.get('confidence_after')}，"
+                                            f"稳定={e.get('stable')}，"
+                                            f"需解释={e.get('explanation_required')}")
+
     st.subheader("数据与安全说明")
     st.markdown(
         "- 正式数据库 `data/fund_agent.db` 仅以只读方式打开（SQLite URI `?mode=ro`），不写入净值、费率、分红或组合表。\n"
@@ -311,7 +476,7 @@ def main() -> None:
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
         "- 原每日 23:00 前瞻观察定时任务已删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。"
     )
-    st.caption("阶段 3B-44 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
+    st.caption("阶段 3B-45 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
 
 
 if __name__ == "__main__":
