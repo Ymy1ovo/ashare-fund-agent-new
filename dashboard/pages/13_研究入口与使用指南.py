@@ -25,6 +25,9 @@ from app.fund_research_workbench.data_gap_audit import audit_data_coverage  # no
 from app.fund_research_workbench.decision_brief import (  # noqa: E402
     build_decision_brief,
 )
+from app.fund_research_workbench.peer_group_decision import (  # noqa: E402
+    build_peer_group_decision,
+)
 
 SANDBOX_NOTICE = (
     "研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；"
@@ -61,7 +64,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/peer-groups/decision", "按 peer_key 自动生成整组研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
-    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断摘要）"),
+    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断/同类组整组判断）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
@@ -89,14 +92,20 @@ def load_audit_summary(db_path: Path | str) -> dict[str, Any]:
 
 def summarize_decision_input(db_path: Path | str,
                              codes_text: str) -> dict[str, Any]:
-    """按需读取研究判断速览：1 只单基金，或 2-10 只同组批量。"""
+    """按需读取研究判断速览：1 只单基金、2-10 只同组，或 peer_key 整组判断。"""
+    raw = str(codes_text).strip()
+    if not raw:
+        return {"type": "empty", "status": "empty",
+                "reason": "请输入至少 1 个 6 位基金/份额代码或同类组 peer_key",
+                "result": None}
+    if "|" in raw:
+        doc = build_peer_group_decision(Path(db_path), raw)
+        return {"type": "peer_group", "status": doc.get("status"),
+                "reason": doc.get("reason"), "result": doc}
     tokens = [
-        x.strip() for x in str(codes_text).replace("，", " ").replace(",", " ").split()
+        x.strip() for x in raw.replace("，", " ").replace(",", " ").split()
         if x.strip()
     ]
-    if not tokens:
-        return {"type": "empty", "status": "empty",
-                "reason": "请输入至少 1 个 6 位基金/份额代码", "result": None}
     if len(tokens) == 1:
         doc = build_decision_brief(tokens[0], Path(db_path))
         return {"type": "single", "status": doc.get("status"),
@@ -180,9 +189,10 @@ def main() -> None:
     st.subheader("研究判断速览（按需加载）")
     st.caption(
         "输入 6 位代码：单只生成研究判断卡摘要，2-10 只同组代码生成批量判断摘要；"
+        "也可输入同类组 peer_key（如 active_equity|中证800）自动整组判断；"
         "不依赖持仓、不写库，详细卡见页面 7。")
     dec_input = st.text_input(
-        "研究判断代码（单个或同组多个，逗号分隔）", value="",
+        "研究判断代码（单个/同组多个，逗号分隔）或同类组 peer_key", value="",
         key="entry_decision_codes")
     if st.button("读取研究判断摘要", key="entry_decision_btn"):
         try:
@@ -210,7 +220,7 @@ def main() -> None:
                     f"完整判断卡请到页面 7 查看；"
                     f"research_only={result.get('research_only')}，"
                     f"is_formal_advice={result.get('is_formal_advice')}")
-            elif typ == "batch" and status == "ok":
+            elif typ in ("batch", "peer_group") and status == "ok":
                 pc = result.get("posture_counts") or {}
                 cols = st.columns(4)
                 cols[0].metric("同类组", result.get("peer_key") or "N/A")

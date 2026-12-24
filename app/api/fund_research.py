@@ -64,7 +64,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/peer-groups/decision", "按 peer_key 自动生成整组研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
-    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断摘要）"),
+    ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断/同类组整组判断）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
     ("GET", "/api/fund-research/daily-report/history/{report_date}", "指定日期历史研究日报（可选 Markdown）"),
@@ -371,15 +371,19 @@ def get_fund_research_daily_report(
     include_forward: bool = Query(False, description="是否读取前瞻观察目录"),
     decision_codes: str | None = Query(
         None, description="可选：研究判断代码，1 只单基金或 2-10 只同组（逗号分隔）"),
+    decision_peer_key: str | None = Query(
+        None, description="可选：同类组 peer_key，自动生成整组研究判断摘要"),
 ) -> dict[str, Any]:
     try:
         payload = build_daily_research_report(
             _db_path(), report_date=report_date,
             forward_root=_forward_root() if include_forward else None,
-            require_forward=False, decision_codes=decision_codes)
+            require_forward=False, decision_codes=decision_codes,
+            decision_peer_key=decision_peer_key)
     except WorkbenchDataError as exc:
         msg = str(exc)
-        status = 400 if ("report_date" in msg or "日期" in msg) else 503
+        status = 400 if (
+            "report_date" in msg or "日期" in msg or "decision" in msg) else 503
         raise HTTPException(status_code=status, detail=f"日报生成失败: {exc}") from exc
     ds = payload.get("decision_summary")
     if isinstance(ds, dict):

@@ -57,12 +57,16 @@ def main() -> None:
     decision_codes = st.text_input(
         "可选：研究判断代码（1 只单基金，或 2-10 只同组代码，逗号分隔）",
         value="", key="dr_decision_codes")
+    decision_peer_key = st.text_input(
+        "可选：或输入同类组 peer_key（如 active_equity|中证800，自动整组判断；与上方代码二选一）",
+        value="", key="dr_decision_peer_key")
     if st.button("生成每日研究日报", key="dr_run"):
         try:
             payload = build_daily_research_report(
                 database_path(), report_date=report_day.isoformat(),
                 forward_root=Path(forward_root), require_forward=False,
-                decision_codes=decision_codes)
+                decision_codes=decision_codes,
+                decision_peer_key=decision_peer_key)
             md_text = render_daily_report_markdown(payload)
             json_text = json.dumps(payload, ensure_ascii=False, indent=2,
                                    allow_nan=False)

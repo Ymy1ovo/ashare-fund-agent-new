@@ -20,6 +20,9 @@ from app.fund_research_workbench.data_access_ro import (
     WorkbenchDataError, query, ro_session, table_exists, valid_iso_date,
 )
 from app.fund_research_workbench.decision_brief import build_decision_brief
+from app.fund_research_workbench.peer_group_decision import (
+    build_peer_group_decision,
+)
 
 PHASE = "3B-18"
 RESEARCH_ONLY = True
@@ -228,9 +231,25 @@ def _normalize_decision_codes(decision_codes: Any) -> list[str]:
     return [str(x).strip() for x in raw if str(x).strip()]
 
 
-def _build_decision_summary(db_path: Path | str,
-                            decision_codes: Any) -> dict[str, Any] | None:
+def _build_decision_summary(
+    db_path: Path | str,
+    decision_codes: Any,
+    decision_peer_key: Any = None,
+) -> dict[str, Any] | None:
     codes = _normalize_decision_codes(decision_codes)
+    peer_key = (str(decision_peer_key).strip()
+                if decision_peer_key is not None else "")
+    if codes and peer_key:
+        raise WorkbenchDataError(
+            "decision_codes 与 decision_peer_key 不能同时使用")
+    if peer_key:
+        doc = build_peer_group_decision(db_path, peer_key)
+        return {
+            "type": "peer_group",
+            "status": doc.get("status"),
+            "reason": doc.get("reason"),
+            "result": doc,
+        }
     if not codes:
         return None
     if len(codes) == 1:
@@ -260,10 +279,11 @@ def _decision_note(decision_summary: Mapping[str, Any]) -> str:
         return (
             f"研究判断摘要：{b.get('fund_name')}（{b.get('share_code')}）→ "
             f"{d.get('posture_label')}（置信度 {d.get('confidence')}）。")
-    if typ == "batch" and status == "ok":
+    if typ in ("batch", "peer_group") and status == "ok":
         pc = res.get("posture_counts") or {}
+        label = "同类组整组研究判断" if typ == "peer_group" else "研究判断摘要"
         return (
-            f"研究判断摘要：同类组 {res.get('peer_key')} 共 {res.get('count')} 只，"
+            f"{label}：同类组 {res.get('peer_key')} 共 {res.get('count')} 只，"
             f"可进入常规研究 {pc.get('research_ready', 0)} / "
             f"有条件研究 {pc.get('conditional_research', 0)} / "
             f"证据不足 {pc.get('insufficient_evidence', 0)}。")
@@ -279,6 +299,7 @@ def build_daily_research_report(
     forward_root: Path | str | None = None,
     require_forward: bool = False,
     decision_codes: Any = None,
+    decision_peer_key: Any = None,
     generated_at: str | None = None,
 ) -> dict[str, Any]:
     """构建每日研究日报 payload（只读 DB/前瞻目录，不写库）。"""
@@ -321,7 +342,8 @@ def build_daily_research_report(
             notes.append("数据质量记录均为 ok 或无记录。")
     else:
         notes.append("数据质量表不可用（不填 0）。")
-    decision_summary = _build_decision_summary(db_path, decision_codes)
+    decision_summary = _build_decision_summary(
+        db_path, decision_codes, decision_peer_key)
     if decision_summary is not None:
         notes.append(_decision_note(decision_summary))
     return {
@@ -401,19 +423,22 @@ def _render_decision_summary_markdown(
             lines.append(f"  - {_fmt(item)}")
         lines.append("")
         return lines
-    if typ == "batch":
+    if typ in ("batch", "peer_group"):
         if status != "ok":
-            lines.append(
-                f"批量研究判断摘要不可用：`{status}` —— {_fmt(decision_summary.get('reason'))}")
+            label = ("整组研究判断摘要不可用" if typ == "peer_group"
+                     else "批量研究判断摘要不可用")
+            lines.append(f"{label}：`{status}` —— {_fmt(decision_summary.get('reason'))}")
             lines.append("")
             return lines
         pc = result.get("posture_counts") or {}
+        ordering = (result.get("selection_note")
+                    or "按输入代码顺序，不按收益/评分排序，不生成正式排名")
         lines.append(
             f"- 同类组：`{result.get('peer_key')}`；数量：{_fmt(result.get('count'))}；"
             f"可进入常规研究 {_fmt(pc.get('research_ready'))} / "
             f"有条件研究 {_fmt(pc.get('conditional_research'))} / "
             f"证据不足 {_fmt(pc.get('insufficient_evidence'))}")
-        lines.append("- 展示顺序：按输入代码顺序，不按收益/评分排序，不生成正式排名")
+        lines.append(f"- 展示顺序：{ordering}")
         lines.append("")
         rows = []
         for f in result.get("funds") or []:
