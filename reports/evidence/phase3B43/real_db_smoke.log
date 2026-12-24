@@ -1,0 +1,29 @@
+{
+  "history_files": [
+    "daily_research_report_2026-12-24.json",
+    "daily_research_report_2026-12-24.md"
+  ],
+  "list_status": 200,
+  "list_count": 1,
+  "detail_status": 200,
+  "detail_report_date": "2026-12-24",
+  "detail_decision_type": "peer_group",
+  "detail_decision_status": "ok",
+  "detail_peer_key": "active_equity|中证800",
+  "markdown_has_decision_section": true,
+  "peer_group_count": 28,
+  "research_only": true,
+  "is_formal_advice": false,
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "db_unchanged": true
+}
+D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

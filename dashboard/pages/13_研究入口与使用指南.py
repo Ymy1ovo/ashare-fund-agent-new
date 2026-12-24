@@ -26,7 +26,7 @@ from app.fund_research_workbench.decision_brief import (  # noqa: E402
     build_decision_brief,
 )
 from app.fund_research_workbench.peer_group_decision import (  # noqa: E402
-    build_peer_group_decision,
+    build_peer_group_decision, list_peer_groups,
 )
 
 SANDBOX_NOTICE = (
@@ -115,6 +115,55 @@ def summarize_decision_input(db_path: Path | str,
             "reason": doc.get("reason"), "result": doc}
 
 
+def peer_group_choices(listing: dict[str, Any]) -> list[tuple[str, int]]:
+    """从同类组列表中筛出可整组判断的同类组（按 peer_key 字典序）。"""
+    out = []
+    for g in listing.get("groups") or []:
+        if g.get("valid_for_batch_decision") is True:
+            out.append((str(g.get("peer_key")), int(g.get("member_count") or 0)))
+    return out
+
+
+def render_decision_summary(summary: dict[str, Any]) -> None:
+    """渲染研究判断速览结果（页面内复用）。"""
+    typ = summary.get("type")
+    status = summary.get("status")
+    result = summary.get("result") or {}
+    if typ == "single" and status == "found":
+        dec = result.get("decision") or {}
+        cols = st.columns(3)
+        cols[0].metric("研究判断", dec.get("posture_label") or "N/A")
+        cols[1].metric("置信度", dec.get("confidence") or "N/A")
+        counts = dec.get("flag_counts") or {}
+        cols[2].metric(
+            "限制(高/中/低)",
+            f"{counts.get('high', 0)}/{counts.get('medium', 0)}/{counts.get('low', 0)}")
+        st.markdown("- 关键理由：")
+        for item in (dec.get("key_reasons") or [])[:3]:
+            st.markdown(f"  - {item}")
+        st.caption(
+            f"完整判断卡请到页面 7 查看；"
+            f"research_only={result.get('research_only')}，"
+            f"is_formal_advice={result.get('is_formal_advice')}")
+    elif typ in ("batch", "peer_group") and status == "ok":
+        pc = result.get("posture_counts") or {}
+        cols = st.columns(4)
+        cols[0].metric("同类组", result.get("peer_key") or "N/A")
+        cols[1].metric("可进入常规研究", pc.get("research_ready", 0))
+        cols[2].metric("有条件研究", pc.get("conditional_research", 0))
+        cols[3].metric("证据不足", pc.get("insufficient_evidence", 0))
+        for f in result.get("funds") or []:
+            st.markdown(
+                f"- `{f.get('requested_code')}` {f.get('fund_name')}"
+                f"（{f.get('share_code')}）：{f.get('posture_label')}，"
+                f"置信度 {f.get('confidence')}")
+        st.caption("不按收益/评分排序，不生成正式排名，不依赖持仓。")
+    else:
+        st.warning(
+            f"研究判断摘要未生成：{status} —— "
+            f"{summary.get('reason') or '未知原因'}")
+
+
 def format_summary_metric(value: Any, *, thousands: bool = False) -> str:
     """摘要指标展示：缺键/None 显式显示 N/A，不填 0。"""
     if value is None:
@@ -201,51 +250,44 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
             st.error(f"研究判断读取失败：{type(exc).__name__}: {exc}")
         else:
-            typ = summary.get("type")
-            status = summary.get("status")
-            result = summary.get("result") or {}
-            if typ == "single" and status == "found":
-                dec = result.get("decision") or {}
-                cols = st.columns(3)
-                cols[0].metric("研究判断", dec.get("posture_label") or "N/A")
-                cols[1].metric("置信度", dec.get("confidence") or "N/A")
-                counts = dec.get("flag_counts") or {}
-                cols[2].metric(
-                    "限制(高/中/低)",
-                    f"{counts.get('high', 0)}/{counts.get('medium', 0)}/{counts.get('low', 0)}")
-                st.markdown("- 关键理由：")
-                for item in (dec.get("key_reasons") or [])[:3]:
-                    st.markdown(f"  - {item}")
-                st.caption(
-                    f"完整判断卡请到页面 7 查看；"
-                    f"research_only={result.get('research_only')}，"
-                    f"is_formal_advice={result.get('is_formal_advice')}")
-            elif typ in ("batch", "peer_group") and status == "ok":
-                pc = result.get("posture_counts") or {}
-                cols = st.columns(4)
-                cols[0].metric("同类组", result.get("peer_key") or "N/A")
-                cols[1].metric("可进入常规研究", pc.get("research_ready", 0))
-                cols[2].metric("有条件研究", pc.get("conditional_research", 0))
-                cols[3].metric("证据不足", pc.get("insufficient_evidence", 0))
-                for f in result.get("funds") or []:
-                    st.markdown(
-                        f"- `{f.get('requested_code')}` {f.get('fund_name')}"
-                        f"（{f.get('share_code')}）：{f.get('posture_label')}，"
-                        f"置信度 {f.get('confidence')}")
-                st.caption("按输入顺序展示，不按收益/评分排序，不生成正式排名。")
+            render_decision_summary(summary)
+    show_groups = st.checkbox(
+        "显示可整组判断的同类组列表（只读）", value=False,
+        key="entry_show_peer_groups")
+    if show_groups:
+        try:
+            listing = list_peer_groups(db_module.settings.database_path)
+        except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+            st.error(f"同类组列表读取失败：{type(exc).__name__}: {exc}")
+        else:
+            choices = peer_group_choices(listing)
+            if not choices:
+                st.info("暂无可整组判断的同类组（需可验证 peer_key 且成员 2～10 只）。")
             else:
-                st.warning(
-                    f"研究判断摘要未生成：{status} —— "
-                    f"{summary.get('reason') or '未知原因'}")
+                labels = {pk: f"{pk}（{n} 只）" for pk, n in choices}
+                sel_group = st.selectbox(
+                    "选择同类组", list(labels),
+                    format_func=lambda k: labels.get(k, k),
+                    key="entry_peer_group_select")
+                if st.button("用所选同类组生成整组判断",
+                             key="entry_peer_group_btn"):
+                    try:
+                        group_summary = summarize_decision_input(
+                            db_module.settings.database_path, sel_group)
+                    except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+                        st.error(
+                            f"整组判断读取失败：{type(exc).__name__}: {exc}")
+                    else:
+                        render_decision_summary(group_summary)
 
     st.subheader("数据与安全说明")
     st.markdown(
         "- 正式数据库 `data/fund_agent.db` 仅以只读方式打开（SQLite URI `?mode=ro`），不写入净值、费率、分红或组合表。\n"
         "- 数据缺失、费率缺失或规则缺失时系统会明确提示或阻断（fail-closed），不伪造数据、不填 0。\n"
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
-        "- 每日 23:00 前瞻观察采集任务由系统定时执行，页面与 API 不修改该任务与样本。"
+        "- 原每日 23:00 前瞻观察定时任务已删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。"
     )
-    st.caption("阶段 3B-29 · 本页为只读导航与按需只读摘要，不写数据库、不修改 23:00 前瞻采集任务。")
+    st.caption("阶段 3B-43 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
 
 
 if __name__ == "__main__":

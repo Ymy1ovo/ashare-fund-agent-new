@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-24 — 阶段 3B-43 第一阶段收口：日报归档闭环、入口页同类组联动与端到端验收
+- 页面 9 新增“同时归档到历史日报目录（拒绝覆盖）”选项，并真实归档 `reports/daily_research/daily_research_report_2026-12-24.{md,json}`（含 `active_equity|中证800` 整组判断摘要）；页面 13 新增可整组判断同类组列表/选择联动（无需手输 peer_key），并更新已删除 23:00 定时任务说明。
+- 新增 `tests/test_3b43_first_stage_closure.py`（2 项）：端到端链路（同类组→整组判断→单基金→批量→日报→两日归档→历史列表/查看/对比）与页面静态/助手验证；用户指南同步。
+- 专项+关联测试 `13 passed, 1 warning in 44.20s`；相关回归 `536 passed, 1 warning in 147.48s (0:02:27)`；完整 pytest `5143 passed, 1 warning in 1526.05s (0:25:26)`（0 failed、0 skipped、exit 0）；真实库冒烟：历史日报列表 200（count=1）、2026-12-24 详情含 peer_group 整组摘要、同类组 28 组、库 SHA256 不变。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `05a7251c...`、102 文件，前后一致；三门禁保持 False；未注册定时任务。
+- 阶段报告：`reports/phase3B43_first_stage_closure.md`；证据：`reports/evidence/phase3B43/`。
+
 ## 2026-12-24 — 阶段 3B-42 P2 产品化（十九）：同类组整组研究判断接入每日研究日报与入口页速览
 - `app/fund_research_workbench/daily_report.py` 新增可选 `decision_peer_key`（与 `decision_codes` 互斥），复用 3B-41 整组判断，`decision_summary.type=peer_group`；`render_daily_report_markdown` 同步展示同类组分布/成员表/下一步核查，旧日报保持兼容。
 - `GET /api/fund-research/daily-report` 新增 `decision_peer_key` 参数（codes+peer_key 400、不存在 404、unknown/单成员 400）；CLI 新增 `--decision-peer-key`（互斥/异常退出 1 不写文件）；页面 9 新增 peer_key 输入；页面 13 `summarize_decision_input` 支持 peer_key 整组速览；新增 `tests/test_3b42_peer_group_daily_report.py`（3 项）。

@@ -14,7 +14,8 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.gates import report_gate_dict  # noqa: E402
 from app.fund_research_workbench.daily_report import (  # noqa: E402
-    build_daily_research_report, render_daily_report_markdown,
+    build_daily_research_report, export_daily_report,
+    render_daily_report_markdown,
 )
 from app.fund_research_workbench.data_access_ro import (  # noqa: E402
     WorkbenchDataError, database_path,
@@ -25,6 +26,10 @@ SANDBOX_NOTICE = "研究沙盒：仅用于历史数据与前瞻观察记录汇�
 
 def default_forward_root() -> Path:
     return PROJECT_ROOT / "data" / "forward_observation"
+
+
+def default_history_dir() -> Path:
+    return PROJECT_ROOT / "reports" / "daily_research"
 
 
 def gate_banner_text(gates: dict) -> str:
@@ -60,6 +65,9 @@ def main() -> None:
     decision_peer_key = st.text_input(
         "可选：或输入同类组 peer_key（如 active_equity|中证800，自动整组判断；与上方代码二选一）",
         value="", key="dr_decision_peer_key")
+    archive_history = st.checkbox(
+        "同时归档到历史日报目录 reports/daily_research（拒绝覆盖）",
+        value=False, key="dr_archive_history")
     if st.button("生成每日研究日报", key="dr_run"):
         try:
             payload = build_daily_research_report(
@@ -73,6 +81,14 @@ def main() -> None:
         except (WorkbenchDataError, ValueError, OSError) as exc:
             st.error(f"日报生成失败：{type(exc).__name__}: {exc}")
             return
+        if archive_history:
+            try:
+                archived = export_daily_report(payload, default_history_dir())
+            except (FileExistsError, WorkbenchDataError, OSError, ValueError) as exc:
+                st.error(f"日报归档失败：{type(exc).__name__}: {exc}")
+            else:
+                st.success(
+                    "已归档：" + "；".join(str(p) for p in archived.values()))
         ds = payload.get("decision_summary")
         if isinstance(ds, dict) and ds.get("status") not in ("found", "ok"):
             st.warning(
