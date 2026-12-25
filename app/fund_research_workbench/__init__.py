@@ -46,10 +46,15 @@ from app.fund_research_workbench.decision_history import (
     load_decision_snapshot, make_snapshot_payload,
 )
 from app.fund_research_workbench.decision_validation import (
-    VALIDATION_NOTE, validate_snapshot_against_nav,
+    DEFAULT_WINDOWS, VALIDATION_NOTE, validate_snapshot_against_nav,
+    validate_snapshot_multi_window,
 )
 from app.fund_research_workbench.decision_stability import (
     STABILITY_NOTE, summarize_decision_stability,
+)
+from app.fund_research_workbench.data_completeness_priority import (
+    COMPLETENESS_NOTE, build_data_completeness_priorities,
+    render_completeness_priorities_markdown,
 )
 from app.fund_research_workbench.backfill_prep import (
     ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
@@ -95,7 +100,10 @@ __all__ = [
     "compare_decision_snapshots", "list_decision_snapshots",
     "load_decision_snapshot", "make_snapshot_payload",
     "VALIDATION_NOTE", "validate_snapshot_against_nav",
+    "validate_snapshot_multi_window", "DEFAULT_WINDOWS",
     "STABILITY_NOTE", "summarize_decision_stability",
+    "COMPLETENESS_NOTE", "build_data_completeness_priorities",
+    "render_completeness_priorities_markdown",
     "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",

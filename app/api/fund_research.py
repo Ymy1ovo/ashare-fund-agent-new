@@ -42,10 +42,13 @@ from app.fund_research_workbench.decision_history import (
     load_decision_snapshot, snapshot_file_exists, validate_snapshot_id,
 )
 from app.fund_research_workbench.decision_validation import (
-    validate_snapshot_against_nav,
+    validate_snapshot_against_nav, validate_snapshot_multi_window,
 )
 from app.fund_research_workbench.decision_stability import (
     summarize_decision_stability,
+)
+from app.fund_research_workbench.data_completeness_priority import (
+    build_data_completeness_priorities,
 )
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
@@ -74,6 +77,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/peer-groups/decision", "按 peer_key 自动生成整组研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
+    ("GET", "/api/fund-research/data-completeness-priorities", "数据完整性与验证样本优先级只读审计"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断/同类组整组判断）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
@@ -394,6 +398,18 @@ def get_fund_research_data_gap_audit() -> dict[str, Any]:
         raise HTTPException(status_code=503, detail=f"数据覆盖审计失败: {exc}") from exc
 
 
+@router.get("/data-completeness-priorities")
+def get_fund_research_data_completeness_priorities() -> dict[str, Any]:
+    try:
+        payload = build_data_completeness_priorities(
+            _db_path(), history_dir=_decision_history_dir())
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"数据完整性优先级读取失败: {exc}") from exc
+    return {**payload, **_flags()}
+
+
 @router.get("/daily-report")
 def get_fund_research_daily_report(
     report_date: str = Query(..., description="报告日期 YYYY-MM-DD"),
@@ -566,6 +582,8 @@ def get_fund_research_decision_snapshot_detail(
     if include_validation:
         try:
             result["nav_validation"] = validate_snapshot_against_nav(
+                payload, _db_path())
+            result["nav_validation_windows"] = validate_snapshot_multi_window(
                 payload, _db_path())
         except (WorkbenchDataError, sqlite3.Error, OSError) as exc:
             raise HTTPException(

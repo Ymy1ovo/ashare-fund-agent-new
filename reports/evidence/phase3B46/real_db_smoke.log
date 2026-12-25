@@ -1,0 +1,185 @@
+{
+  "endpoints_count": 22,
+  "priority_status": 200,
+  "priority_phase": "3B-46",
+  "priority_as_of_date": "2026-12-25",
+  "priority_item_count": 9,
+  "priority_counts": {
+    "P1": 4,
+    "P2": 4,
+    "P3": 1
+  },
+  "priority_ids": [
+    "fee:purchase_redeem_coverage",
+    "audit:holding_period_structured_data",
+    "data:nav_freshness",
+    "peer:reliability_blocked_low",
+    "data:quality_non_ok",
+    "history:insufficient_series",
+    "fee:sales_service_coverage",
+    "peer:no_high_reliability_group",
+    "audit:portfolio_holdings_empty"
+  ],
+  "p1_items": [
+    {
+      "id": "fee:purchase_redeem_coverage",
+      "count": 80,
+      "title": "申购/赎回费率双覆盖不足"
+    },
+    {
+      "id": "audit:holding_period_structured_data",
+      "count": null,
+      "title": "持有期天数缺少结构化数据"
+    },
+    {
+      "id": "data:nav_freshness",
+      "count": 32,
+      "title": "正式库最新净值日期滞后"
+    },
+    {
+      "id": "peer:reliability_blocked_low",
+      "count": 16,
+      "title": "同类组可靠性为 blocked/low"
+    }
+  ],
+  "peer_reliability_summary": {
+    "group_count": 28,
+    "reliability_counts": {
+      "blocked": 7,
+      "low": 9,
+      "medium": 12,
+      "high": 0
+    },
+    "valid_for_batch_decision_count": 13,
+    "blocked_low_examples": [
+      {
+        "peer_key": "active_equity|unknown",
+        "reliability_level": "blocked",
+        "member_count": 4,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "verifiable_group=False",
+          "分组来源未知（'unknown'）"
+        ]
+      },
+      {
+        "peer_key": "bond_mixed|unknown",
+        "reliability_level": "blocked",
+        "member_count": 2,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "分组来源未知（'unknown'）",
+          "基准置信度不足（'none'）"
+        ]
+      },
+      {
+        "peer_key": "bond_pure|unknown",
+        "reliability_level": "blocked",
+        "member_count": 12,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "分组来源未知（'unknown'）",
+          "基准置信度不足（'none'）"
+        ]
+      },
+      {
+        "peer_key": "etf_linked|broad|unknown",
+        "reliability_level": "blocked",
+        "member_count": 1,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "verifiable_group=False",
+          "分组来源未知（'unknown'）"
+        ]
+      },
+      {
+        "peer_key": "etf_linked|unknown|unknown",
+        "reliability_level": "blocked",
+        "member_count": 2,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "verifiable_group=False",
+          "分组来源未知（'unknown'）"
+        ]
+      }
+    ]
+  },
+  "snapshot_stability_summary": {
+    "series_count": 3,
+    "snapshot_count": 3,
+    "invalid_snapshot_count": 0,
+    "insufficient_history_series_count": 3,
+    "stable_series_count": 0,
+    "changed_explained_series_count": 0,
+    "changed_unexplained_series_count": 0,
+    "posture_changed_count": 0,
+    "confidence_changed_count": 0,
+    "evidence_changed_count": 0,
+    "explanation_required_count": 0,
+    "unexplained_change_count": 0
+  },
+  "audit_summary": {
+    "fund_master_count": 120,
+    "share_class_count": 149,
+    "nav_rows_count": 245656,
+    "latest_nav_date": "2026-11-23",
+    "dividend_count": 376
+  },
+  "detail_status": 200,
+  "nav_validation_status": "insufficient_evidence",
+  "nav_validation_item": "insufficient_horizon",
+  "multi_window_phase": "3B-46",
+  "multi_window_status": "insufficient_evidence",
+  "multi_window_windows": [
+    20,
+    60,
+    120
+  ],
+  "multi_window_summary": [
+    {
+      "window": 20,
+      "min_observations": 20,
+      "overall_status": "insufficient_evidence",
+      "descriptive_available_entities": 0,
+      "insufficient_horizon_entities": 1,
+      "no_data_entities": 0
+    },
+    {
+      "window": 60,
+      "min_observations": 60,
+      "overall_status": "insufficient_evidence",
+      "descriptive_available_entities": 0,
+      "insufficient_horizon_entities": 1,
+      "no_data_entities": 0
+    },
+    {
+      "window": 120,
+      "min_observations": 120,
+      "overall_status": "insufficient_evidence",
+      "descriptive_available_entities": 0,
+      "insufficient_horizon_entities": 1,
+      "no_data_entities": 0
+    }
+  ],
+  "multi_window_first_entity": "insufficient_horizon",
+  "multi_window_total_obs": 0,
+  "research_only": true,
+  "is_formal_advice": false,
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "db_unchanged": true
+}
+D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

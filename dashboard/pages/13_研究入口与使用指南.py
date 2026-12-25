@@ -35,7 +35,10 @@ from app.fund_research_workbench.decision_stability import (  # noqa: E402
     summarize_decision_stability,
 )
 from app.fund_research_workbench.decision_validation import (  # noqa: E402
-    validate_snapshot_against_nav,
+    validate_snapshot_against_nav, validate_snapshot_multi_window,
+)
+from app.fund_research_workbench.data_completeness_priority import (  # noqa: E402
+    build_data_completeness_priorities,
 )
 
 SANDBOX_NOTICE = (
@@ -73,6 +76,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/peer-groups/decision", "按 peer_key 自动生成整组研究判断摘要（不排名，不依赖持仓）"),
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
+    ("GET", "/api/fund-research/data-completeness-priorities", "数据完整性与验证样本优先级只读审计"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断/同类组整组判断）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
@@ -382,8 +386,11 @@ def main() -> None:
                     try:
                         snap = load_decision_snapshot(snap_dir, sel_id)
                         validation = None
+                        validation_windows = None
                         if include_validation:
                             validation = validate_snapshot_against_nav(
+                                snap, db_module.settings.database_path)
+                            validation_windows = validate_snapshot_multi_window(
                                 snap, db_module.settings.database_path)
                     except Exception as exc:  # noqa: BLE001
                         st.error(
@@ -422,6 +429,13 @@ def main() -> None:
                                     f"  - `{r.get('share_code')}`："
                                     f"`{r.get('status')}`，观察 "
                                     f"{r.get('observations', 0)} 条{extra}")
+                        if validation_windows is not None:
+                            ws = validation_windows.get("window_summary") or []
+                            st.caption(
+                                "多窗口观察（首个 N 条快照后净值）："
+                                + "；".join(
+                                    f"{x.get('window')}条={x.get('overall_status')}"
+                                    for x in ws))
                 if len(valid_entries) >= 2:
                     ids = list(labels)
                     left_id = st.selectbox(
@@ -469,6 +483,32 @@ def main() -> None:
                                             f"稳定={e.get('stable')}，"
                                             f"需解释={e.get('explanation_required')}")
 
+    st.subheader("数据完整性与验证样本优先级（只读）")
+    st.caption(
+        "只读汇总数据覆盖缺口、同类组可靠性、净值新鲜度与快照样本不足；"
+        "不自动补数、不写库。")
+    if st.button("读取数据完整性优先级", key="entry_completeness_btn"):
+        try:
+            prio = build_data_completeness_priorities(
+                db_module.settings.database_path,
+                history_dir=default_snapshot_dir())
+        except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+            st.error(f"数据完整性优先级读取失败：{type(exc).__name__}: {exc}")
+        else:
+            pc = prio.get("priority_counts") or {}
+            cols = st.columns(3)
+            cols[0].metric("P1", pc.get("P1", 0))
+            cols[1].metric("P2", pc.get("P2", 0))
+            cols[2].metric("P3", pc.get("P3", 0))
+            for item in prio.get("items") or []:
+                st.markdown(
+                    f"- **[{item.get('priority')}] {item.get('title')}**"
+                    f"（`{item.get('item_id')}`）：{item.get('detail')}；"
+                    f"下一步：{item.get('next_action')}")
+            st.caption(
+                f"as_of_date={prio.get('as_of_date')}；"
+                "仅只读优先级，不自动写入正式库。")
+
     st.subheader("数据与安全说明")
     st.markdown(
         "- 正式数据库 `data/fund_agent.db` 仅以只读方式打开（SQLite URI `?mode=ro`），不写入净值、费率、分红或组合表。\n"
@@ -476,7 +516,7 @@ def main() -> None:
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
         "- 原每日 23:00 前瞻观察定时任务已删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。"
     )
-    st.caption("阶段 3B-45 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
+    st.caption("阶段 3B-46 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
 
 
 if __name__ == "__main__":

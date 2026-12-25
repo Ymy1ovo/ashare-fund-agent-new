@@ -24,7 +24,7 @@ cd D:\ymy\jj-agent
 - **页面 10 历史研究日报**：输入历史日报目录，加载列表，查看某日日报或选择两个日期对比数据/前瞻摘要变化。
 - **页面 11 持仓偏离与风险预警**：只读选择组合（或手工粘贴持仓 JSON），可选粘贴指标/目标权重 JSON，设置阈值后点击“评估风险预警”，查看事件与下载 Markdown/JSON。
 - **页面 12 用户配置**：设置风险偏好、投资期限、可接受回撤、自选基金与风险预警默认阈值，保存后形成独立配置与历史记录。
-- **页面 13 研究入口与使用指南**：集中查看三项业务门禁状态、页面 6～12 导航、常用操作路径、只读 API 端点与数据安全说明；可按代码/同类组 peer_key 读取研究判断速览，也可展开可整组判断的同类组列表直接选择；勾选“显示历史判断快照列表（只读）”可查看稳定性汇总、单份详情（可选后续净值观察）与两份对比。原 23:00 前瞻定时任务已删除，当前前瞻观察仅手动运行 runner。
+- **页面 13 研究入口与使用指南**：集中查看三项业务门禁状态、页面 6～12 导航、常用操作路径、只读 API 端点与数据安全说明；可按代码/同类组 peer_key 读取研究判断速览，也可展开可整组判断的同类组列表直接选择；勾选“显示历史判断快照列表（只读）”可查看稳定性汇总、单份详情（可选后续净值观察与多窗口摘要）与两份对比；点击“读取数据完整性优先级”可查看 P1/P2/P3 缺口优先级。原 23:00 前瞻定时任务已删除，当前前瞻观察仅手动运行 runner。
 
 ## 3. 常见操作路径
 
@@ -64,6 +64,15 @@ cd D:\ymy\jj-agent
    - `GET /api/fund-research/decision-snapshots/stability`（按类型/key 分组稳定性汇总，单快照返回 `insufficient_history`）
 5. 页面 13 勾选“显示历史判断快照列表（只读）”可直接查看稳定性汇总、单份详情与两份对比。
 6. 说明：历史快照默认存放在 `reports/decision_snapshots`；置信度分解仅说明证据充分度，同类组可靠性分 `blocked/low/medium/high`；后续净值观察不足 20 条时返回 `insufficient_horizon`，不推测判断有效性；稳定性汇总对“档位/置信度变化但无证据变化”标记待解释。
+
+### 路径 F：多窗口后续验证与数据完整性优先级（3B-46）
+1. 快照详情 `GET /api/fund-research/decision-snapshots/{snapshot_id}?include_validation=true` 除原有 `nav_validation` 外，还返回 `nav_validation_windows`：按快照日后首个 20/60/120 条有效净值分别计算描述性变化与回撤；不足窗口显示 `insufficient_horizon`，部分窗口可用显示 `partial_descriptive`。
+2. 只读优先级 API：`GET /api/fund-research/data-completeness-priorities`，汇总 P1/P2/P3 清单（净值新鲜度滞后、同类组可靠性 blocked/low、费率/持有期缺口、快照历史不足等）。
+3. 命令行查看/导出：
+   `PYTHONUTF8=1 .venv\Scripts\python.exe scripts/audit_completeness_priorities.py --format markdown`
+   （可加 `--out-dir 目录` 导出 `completeness_priorities.md/.json`，拒绝覆盖）
+4. 页面 13 点击“读取数据完整性优先级”直接查看。
+5. 说明：优先级仅用于排定数据核查/补证顺序，不自动写入正式库、不伪造数据、不填 0；P1 不代表正式投资建议。
 
 ## 4. 数据与安全说明
 

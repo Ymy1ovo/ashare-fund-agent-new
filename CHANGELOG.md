@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-25 — 阶段 3B-46 多窗口后续净值观察与数据完整性优先级审计
+- `decision_validation.py` 新增 `validate_snapshot_multi_window`（快照日后首个 20/60/120 条有效净值窗口，描述性累计/回撤；状态 `descriptive_available / partial_descriptive / insufficient_horizon / insufficient_evidence`；窗口非法 fail-closed）；快照详情 `include_validation=true` 同时返回 `nav_validation_windows`；页面 13 展示多窗口摘要。
+- 新增 `data_completeness_priority.py`（复用 3B-23 覆盖审计、3B-41 同类组可靠性与 3B-45 快照稳定性，输出 P1/P2/P3 只读清单，不自动补数/不写库）与 CLI `scripts/audit_completeness_priorities.py`；API 新增 `GET /api/fund-research/data-completeness-priorities`（端点 21→22）并同步入口页与指南路径 F；页面 13 新增“读取数据完整性优先级”按钮。
+- 真实审计（as_of 2026-12-25）：9 项（P1=4/P2=4/P3=1）——P1 为申赎费率缺 80 份额（69/149）、持有期结构化缺失（12 个名称提示份额、结构化表不可用）、最新净值 2026-11-23 滞后 32 天、同类组 blocked+low=16（28 组：7/9/12/0）；P2 含数据质量非 ok 29 条、快照历史不足 3 序列、销售服务费缺 23 份额、无 high 可靠性组；P3 为用户组合持仓为空。
+- 新增 `tests/test_3b46_validation_windows_and_priority.py`（3 项），更新 `tests/test_3b29_api_discovery_health.py`（端点数 22）；专项+关联 `24 passed, 1 warning in 85.59s (0:01:25)`；相关回归 `546 passed, 1 warning in 184.37s (0:03:04)`；完整 pytest `5153 passed, 1 warning in 1812.81s (0:30:12)`（0 failed、0 skipped、exit 0）。
+- 真实库冒烟：端点 22、优先级 200（item_count=9）、000509 详情 `include_validation=true` 200（`nav_validation=insufficient_evidence/insufficient_horizon`；`nav_validation_windows` phase 3B-46、3 窗口均 `insufficient_evidence`、观察 0 条）、`db_unchanged=true`、三门禁 False；正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `05a7251c...`、102 文件，前后一致；未注册定时任务。
+- 阶段报告：`reports/phase3B46_validation_windows_priority.md`；证据：`reports/evidence/phase3B46/`。
+
 ## 2026-12-24 — 阶段 3B-45 历史研究判断快照产品化：稳定性汇总、手动批量归档与页面只读入口
 - 新增 `decision_stability.py`（按类型/key 分组对比相邻快照，输出 stable/changed_explained/changed_unexplained/insufficient_history、变化计数与待解释变化；损坏 JSON 计数、非法文件名 fail-closed）；API 新增 `GET /api/fund-research/decision-snapshots/stability`（20→21）并同步入口页清单；页面 13 新增只读历史判断快照区（稳定性汇总、单份详情含可选 `include_validation`、两份对比）；用户指南路径 E 更新。
 - 新增手动批量归档 CLI `scripts/archive_daily_decision_snapshots.py`（`--code/--codes/--peer-key/--peer-groups` 去重、重复跳过幂等返回 0、异常返回 1，不写库、不注册定时任务）；真实归档新快照 `decision_snapshot_2026-12-24_single_8e4511af8e55`（000509），复用跳过 001938 与 `active_equity|中证800`，真实目录共 3 份。
