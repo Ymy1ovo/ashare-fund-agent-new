@@ -254,7 +254,7 @@ def test_completeness_api_multi_window_api_and_page(base_db, tmp_path, monkeypat
 
     r_ep = client.get("/api/fund-research/endpoints")
     assert r_ep.status_code == 200
-    assert r_ep.json()["count"] == 22
+    assert r_ep.json()["count"] == 23
 
     r_prio = client.get("/api/fund-research/data-completeness-priorities")
     assert r_prio.status_code == 200
@@ -293,7 +293,7 @@ def test_completeness_api_multi_window_api_and_page(base_db, tmp_path, monkeypat
         "数据完整性与验证样本优先级（只读）", "读取数据完整性优先级",
         "entry_completeness_btn",
         "/api/fund-research/data-completeness-priorities",
-        "多窗口观察", "阶段 3B-46",
+        "多窗口观察", "阶段 3B-47",
     ):
         assert needed in text, needed
     _scan_forbidden(text)

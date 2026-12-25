@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-25 — 阶段 3B-47 正式决策就绪度只读审计与门禁前检查
+- 新增 `formal_readiness.py`（7 项阻塞检查：门禁开启、净值滞后 ≤5 天、多窗口验证样本、跨日快照稳定性、high 可靠性同类组、P1 清零、数据质量非 ok 清零；不修改 `app/gates.py`、不写库、不补数）；新增只读 API `GET /api/fund-research/formal-readiness`（22→23）、CLI `scripts/audit_formal_readiness.py`、页面 13 按钮与用户指南路径 G。
+- 真实审计（as_of 2026-12-25）：`status=blocked`、7/7 未通过——门禁全 False、最新净值 2026-11-23 滞后 32 天、已验证序列 0/3、稳定序列 0/3（3 序列均 `insufficient_history`）、high 可靠性组 0/28（7/9/12/0）、P1 项 4 个、数据质量非 ok 29 条；端点 23、`db_unchanged=true`、三门禁 False；明确不宣称可正式投资。
+- 新增 `tests/test_3b47_formal_readiness.py`（3 项），更新 `tests/test_3b29_api_discovery_health.py` 与 `tests/test_3b46_validation_windows_and_priority.py`（端点数 23/页面阶段）；专项+关联 `27 passed, 1 warning in 91.54s (0:01:31)`；相关回归 `549 passed, 1 warning in 195.58s (0:03:15)`；完整 pytest `5159 passed, 1 warning in 1474.30s (0:24:34)`（0 failed、0 skipped、exit 0）。
+- 正式库前后快照一致（SHA256 `385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734`，402,255,872 字节，integrity `ok`，59 表）；前瞻 registry `8f655eed...`、112 文件，前后一致；未注册定时任务。
+- 阶段报告：`reports/phase3B47_formal_readiness_audit.md`；证据：`reports/evidence/phase3B47/`。
+
 ## 2026-12-25 — 维护：前瞻观察 registry 存储瘦身（历史基线重复观察去重）
 - 根因：`record_observations` 每次全量拉取都对每个历史基线日期追加完整 history 项，5 只样本基金约 19,370 个历史日期每日重复，`registry.json` 膨胀至 91,851,754 字节（87.6MiB，212,869 history 项），触发 GitHub >50MB 警告并接近 100MB 硬限制。
 - 修改：`app/fund/forward_observation/store.py` 历史基线仅在 `nav_value/extra/source_name/evidence_level/parser_version` 签名变化时追加 history，前瞻条目保留全部重复历史，新增幂等 `compact_registry`；新增 CLI `scripts/compact_forward_registry.py`（`--dry-run`/`--root`）；不触碰 responses 原始响应与正式库。

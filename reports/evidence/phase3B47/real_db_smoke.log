@@ -1,0 +1,91 @@
+{
+  "endpoints_count": 23,
+  "status_code": 200,
+  "phase": "3B-47",
+  "policy_version": "3B-47.v1",
+  "status": "blocked",
+  "ready_for_formal_investment": false,
+  "as_of_date": "2026-12-25",
+  "check_count": 7,
+  "blocking_reason_count": 7,
+  "checks": [
+    {
+      "key": "gates_open",
+      "passed": false,
+      "detail": "当前静态门禁保持关闭；本审计不修改 app/gates.py"
+    },
+    {
+      "key": "nav_freshness",
+      "passed": false,
+      "detail": "最新净值 2026-11-23，as_of_date 2026-12-25，滞后 32 天"
+    },
+    {
+      "key": "validation_samples",
+      "passed": false,
+      "detail": "已验证序列 0/3，可用窗口对 0 个"
+    },
+    {
+      "key": "stability_samples",
+      "passed": false,
+      "detail": "可用稳定序列 0/3；状态分布 {'insufficient_history': 3}"
+    },
+    {
+      "key": "peer_reliability",
+      "passed": false,
+      "detail": "high 可靠性同类组 0/28"
+    },
+    {
+      "key": "data_completeness_p1",
+      "passed": false,
+      "detail": "P1 项 4 个：['fee:purchase_redeem_coverage', 'audit:holding_period_structured_data', 'data:nav_freshness', 'peer:reliability_blocked_low']"
+    },
+    {
+      "key": "data_quality_non_ok",
+      "passed": false,
+      "detail": "非 ok 记录 29 条"
+    }
+  ],
+  "blocking_reasons": [
+    "gates_open: 当前静态门禁保持关闭；本审计不修改 app/gates.py",
+    "nav_freshness: 最新净值 2026-11-23，as_of_date 2026-12-25，滞后 32 天",
+    "validation_samples: 已验证序列 0/3，可用窗口对 0 个",
+    "stability_samples: 可用稳定序列 0/3；状态分布 {'insufficient_history': 3}",
+    "peer_reliability: high 可靠性同类组 0/28",
+    "data_completeness_p1: P1 项 4 个：['fee:purchase_redeem_coverage', 'audit:holding_period_structured_data', 'data:nav_freshness', 'peer:reliability_blocked_low']",
+    "data_quality_non_ok: 非 ok 记录 29 条"
+  ],
+  "summary": {
+    "latest_nav_date": "2026-11-23",
+    "lag_days": 32,
+    "series_count": 3,
+    "validated_series_count": 0,
+    "descriptive_window_pairs": 0,
+    "stable_ready_series_count": 0,
+    "stability_status_counts": {
+      "insufficient_history": 3
+    },
+    "high_reliability_groups": 0,
+    "peer_reliability_counts": {
+      "blocked": 7,
+      "low": 9,
+      "medium": 12,
+      "high": 0
+    },
+    "p1_item_count": 4,
+    "data_quality_non_ok_count": 29
+  },
+  "research_only": true,
+  "is_formal_advice": false,
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "db_unchanged": true
+}
+D:\ymy\jj-agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

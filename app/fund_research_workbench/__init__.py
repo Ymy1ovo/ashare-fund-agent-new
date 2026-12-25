@@ -56,6 +56,10 @@ from app.fund_research_workbench.data_completeness_priority import (
     COMPLETENESS_NOTE, build_data_completeness_priorities,
     render_completeness_priorities_markdown,
 )
+from app.fund_research_workbench.formal_readiness import (
+    FORMAL_READINESS_NOTE, build_formal_readiness,
+    render_formal_readiness_markdown,
+)
 from app.fund_research_workbench.backfill_prep import (
     ALLOWED_EVIDENCE_LEVELS, ALLOWED_FEE_TYPES, BACKFILL_NOTE,
     build_backfill_gap_manifest, export_backfill_manifest, plan_backfill,
@@ -104,6 +108,8 @@ __all__ = [
     "STABILITY_NOTE", "summarize_decision_stability",
     "COMPLETENESS_NOTE", "build_data_completeness_priorities",
     "render_completeness_priorities_markdown",
+    "FORMAL_READINESS_NOTE", "build_formal_readiness",
+    "render_formal_readiness_markdown",
     "ALLOWED_EVIDENCE_LEVELS", "ALLOWED_FEE_TYPES", "BACKFILL_NOTE",
     "build_backfill_gap_manifest", "export_backfill_manifest",
     "plan_backfill", "render_backfill_manifest_markdown",

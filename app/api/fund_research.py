@@ -50,6 +50,9 @@ from app.fund_research_workbench.decision_stability import (
 from app.fund_research_workbench.data_completeness_priority import (
     build_data_completeness_priorities,
 )
+from app.fund_research_workbench.formal_readiness import (
+    build_formal_readiness,
+)
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError, ro_session
 from app.fund_research_workbench.data_gap_audit import audit_data_coverage
 from app.fund_research_workbench.risk_alerts import (
@@ -78,6 +81,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/data-completeness-priorities", "数据完整性与验证样本优先级只读审计"),
+    ("GET", "/api/fund-research/formal-readiness", "正式决策就绪度只读审计（不打开门禁）"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断/同类组整组判断）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
@@ -407,6 +411,18 @@ def get_fund_research_data_completeness_priorities() -> dict[str, Any]:
         raise HTTPException(
             status_code=503,
             detail=f"数据完整性优先级读取失败: {exc}") from exc
+    return {**payload, **_flags()}
+
+
+@router.get("/formal-readiness")
+def get_fund_research_formal_readiness() -> dict[str, Any]:
+    try:
+        payload = build_formal_readiness(
+            _db_path(), _decision_history_dir())
+    except (WorkbenchDataError, sqlite3.Error, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"正式决策就绪度审计失败: {exc}") from exc
     return {**payload, **_flags()}
 
 

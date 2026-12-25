@@ -40,6 +40,9 @@ from app.fund_research_workbench.decision_validation import (  # noqa: E402
 from app.fund_research_workbench.data_completeness_priority import (  # noqa: E402
     build_data_completeness_priorities,
 )
+from app.fund_research_workbench.formal_readiness import (  # noqa: E402
+    build_formal_readiness,
+)
 
 SANDBOX_NOTICE = (
     "研究沙盒：仅用于历史数据研究，不构成任何正式投资建议；"
@@ -77,6 +80,7 @@ API_ENDPOINTS = (
     ("POST", "/api/fund-research/compare", "同类组多基金描述性对比（不排名）"),
     ("GET", "/api/fund-research/data-gap-audit", "数据覆盖只读审计与缺口清单"),
     ("GET", "/api/fund-research/data-completeness-priorities", "数据完整性与验证样本优先级只读审计"),
+    ("GET", "/api/fund-research/formal-readiness", "正式决策就绪度只读审计（不打开门禁）"),
     ("GET", "/api/fund-research/daily-report", "每日研究日报（可选前瞻观察/研究判断/同类组整组判断）"),
     ("GET", "/api/fund-research/daily-report/history", "每日研究日报历史列表（只读目录）"),
     ("GET", "/api/fund-research/daily-report/history/compare", "两份历史研究日报摘要对比"),
@@ -509,6 +513,32 @@ def main() -> None:
                 f"as_of_date={prio.get('as_of_date')}；"
                 "仅只读优先级，不自动写入正式库。")
 
+    st.subheader("正式决策就绪度（只读）")
+    st.caption(
+        "只读检查门禁、数据新鲜度、验证样本、快照稳定性、同类组可靠性与数据完整性；"
+        "不打开门禁、不写库、不构成正式投资建议。")
+    if st.button("读取正式决策就绪度", key="entry_formal_readiness_btn"):
+        try:
+            readiness = build_formal_readiness(
+                db_module.settings.database_path,
+                history_dir=default_snapshot_dir())
+        except Exception as exc:  # noqa: BLE001 - 页面需显示可理解错误
+            st.error(f"正式决策就绪度审计失败：{type(exc).__name__}: {exc}")
+        else:
+            st.markdown(
+                f"**当前状态：`{readiness.get('status')}`**；"
+                f"ready_for_formal_investment="
+                f"{readiness.get('ready_for_formal_investment')}；"
+                f"阻塞项 {readiness.get('blocking_reason_count', 0)} 个")
+            for c in readiness.get("checks") or []:
+                mark = "通过" if c.get("passed") else "未通过"
+                st.markdown(
+                    f"- {mark} `{c.get('key')}` {c.get('title')}："
+                    f"{c.get('detail')}")
+            st.caption(
+                f"策略版本 {readiness.get('policy_version')}；"
+                "本检查不修改 app/gates.py 门禁策略。")
+
     st.subheader("数据与安全说明")
     st.markdown(
         "- 正式数据库 `data/fund_agent.db` 仅以只读方式打开（SQLite URI `?mode=ro`），不写入净值、费率、分红或组合表。\n"
@@ -516,7 +546,7 @@ def main() -> None:
         "- 所有页面与 API 输出均带 `research_only=True`、`is_formal_advice=False` 标识；三项业务门禁保持关闭。\n"
         "- 原每日 23:00 前瞻观察定时任务已删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。"
     )
-    st.caption("阶段 3B-46 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
+    st.caption("阶段 3B-47 · 本页为只读导航与按需只读摘要，不写数据库；原 23:00 定时任务已删除。")
 
 
 if __name__ == "__main__":
