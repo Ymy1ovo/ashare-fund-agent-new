@@ -1,0 +1,1575 @@
+{
+  "pipeline": "daily_formal_pipeline",
+  "date": "2026-12-25",
+  "started_at": "2026-12-25T13:42:17+08:00",
+  "status": "ok",
+  "db": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "trading_day": true,
+  "trading_day_basis": "trade_calendar",
+  "db_sha256_before": "10654dcbeee0dae7891c5cfca86e34c7407b72f4094c08e2da1df0aa3f6fe6fe",
+  "refresh_codes": 149,
+  "refresh": {
+    "requested": 149,
+    "status_counts": {
+      "already_present": 147,
+      "failed": 2
+    },
+    "rows_inserted_or_updated": 0,
+    "results": [
+      {
+        "code": "000001",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 6073,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000003",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3332,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000005",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3363,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000006",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1889,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000007",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1298,
+        "rejected": 0,
+        "date_max": "2018-08-07"
+      },
+      {
+        "code": "000008",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3330,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000009",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4853,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000011",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 5440,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000014",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3171,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000015",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3336,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000016",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3336,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000017",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3330,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000020",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3340,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000021",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4889,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000022",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1180,
+        "rejected": 0,
+        "date_max": "2018-04-25"
+      },
+      {
+        "code": "000023",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1180,
+        "rejected": 0,
+        "date_max": "2018-04-25"
+      },
+      {
+        "code": "000024",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3309,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000026",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1357,
+        "rejected": 0,
+        "date_max": "2018-10-09"
+      },
+      {
+        "code": "000027",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1357,
+        "rejected": 0,
+        "date_max": "2018-10-09"
+      },
+      {
+        "code": "000028",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3316,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000029",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3294,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000030",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3323,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000032",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3312,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000033",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3312,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000037",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1624,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000045",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3305,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000047",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3330,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000049",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2265,
+        "rejected": 0,
+        "date_max": "2023-01-17"
+      },
+      {
+        "code": "000050",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1236,
+        "rejected": 0,
+        "date_max": "2018-05-17"
+      },
+      {
+        "code": "000051",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4246,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000052",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1236,
+        "rejected": 0,
+        "date_max": "2018-05-17"
+      },
+      {
+        "code": "000053",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3221,
+        "rejected": 0,
+        "date_max": "2026-12-18"
+      },
+      {
+        "code": "000054",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3341,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000060",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 900,
+        "rejected": 0,
+        "date_max": "2017-03-28"
+      },
+      {
+        "code": "000062",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1283,
+        "rejected": 0,
+        "date_max": "2018-09-27"
+      },
+      {
+        "code": "000067",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3324,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000087",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2188,
+        "rejected": 0,
+        "date_max": "2022-06-14"
+      },
+      {
+        "code": "000088",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2188,
+        "rejected": 0,
+        "date_max": "2022-06-14"
+      },
+      {
+        "code": "000091",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1742,
+        "rejected": 0,
+        "date_max": "2020-06-22"
+      },
+      {
+        "code": "000092",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1677,
+        "rejected": 0,
+        "date_max": "2020-06-22"
+      },
+      {
+        "code": "000093",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1677,
+        "rejected": 0,
+        "date_max": "2020-06-22"
+      },
+      {
+        "code": "000107",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3289,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000176",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2896,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000198",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4955,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000203",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4842,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000210",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3916,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000300",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4257,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000311",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3201,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000312",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3205,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000324",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3874,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000478",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3122,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000509",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4708,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000613",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3055,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000673",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1611,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000961",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2906,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "000962",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2906,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001050",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2850,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001051",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2858,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001052",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2826,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001214",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2818,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001237",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2822,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001351",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2803,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001548",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2788,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001549",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2788,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001556",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2799,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001592",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2795,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001879",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2317,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001883",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2736,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001886",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2736,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001888",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2736,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001889",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2736,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "001938",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2702,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "002592",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2614,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "002656",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2575,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "002987",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2552,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "003765",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2326,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "004746",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2329,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "005880",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1972,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "007300",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1825,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "007301",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1825,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "010001",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 577,
+        "rejected": 0,
+        "date_max": "2023-06-19"
+      },
+      {
+        "code": "010002",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 577,
+        "rejected": 0,
+        "date_max": "2023-06-19"
+      },
+      {
+        "code": "010006",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1207,
+        "rejected": 0,
+        "date_max": "2025-11-27"
+      },
+      {
+        "code": "010007",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1207,
+        "rejected": 0,
+        "date_max": "2025-11-27"
+      },
+      {
+        "code": "010046",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 728,
+        "rejected": 0,
+        "date_max": "2023-09-07"
+      },
+      {
+        "code": "010047",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 728,
+        "rejected": 0,
+        "date_max": "2023-09-07"
+      },
+      {
+        "code": "010059",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1077,
+        "rejected": 0,
+        "date_max": "2025-03-04"
+      },
+      {
+        "code": "010060",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 721,
+        "rejected": 0,
+        "date_max": "2023-09-05"
+      },
+      {
+        "code": "010061",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 720,
+        "rejected": 0,
+        "date_max": "2023-09-05"
+      },
+      {
+        "code": "010066",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 437,
+        "rejected": 0,
+        "date_max": "2022-09-23"
+      },
+      {
+        "code": "010067",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 437,
+        "rejected": 0,
+        "date_max": "2022-09-23"
+      },
+      {
+        "code": "010070",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 852,
+        "rejected": 0,
+        "date_max": "2024-07-09"
+      },
+      {
+        "code": "010071",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 852,
+        "rejected": 0,
+        "date_max": "2024-07-09"
+      },
+      {
+        "code": "010074",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 547,
+        "rejected": 0,
+        "date_max": "2023-09-13"
+      },
+      {
+        "code": "010075",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 547,
+        "rejected": 0,
+        "date_max": "2023-09-13"
+      },
+      {
+        "code": "010078",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 632,
+        "rejected": 0,
+        "date_max": "2023-05-19"
+      },
+      {
+        "code": "010079",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 632,
+        "rejected": 0,
+        "date_max": "2023-05-19"
+      },
+      {
+        "code": "010080",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1296,
+        "rejected": 0,
+        "date_max": "2026-01-20"
+      },
+      {
+        "code": "010096",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 863,
+        "rejected": 0,
+        "date_max": "2024-06-25"
+      },
+      {
+        "code": "010097",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 863,
+        "rejected": 0,
+        "date_max": "2024-06-25"
+      },
+      {
+        "code": "010098",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 863,
+        "rejected": 0,
+        "date_max": "2024-06-25"
+      },
+      {
+        "code": "011608",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1387,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "011610",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1395,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "011612",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1391,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "012344",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1301,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "012345",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1301,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "012346",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1254,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "012347",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1254,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "012414",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1364,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "013810",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1260,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "019510",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 468,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "020025",
+        "status": "failed",
+        "reason": "刷新净值请求失败（未写入）：JSParseException: <anonymous>:2: SyntaxError: Unexpected token '<'\n<!doctype html>\n^\n\nSyntaxError: Unexpected token '<'\n",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 0,
+        "rejected": 0,
+        "date_max": null
+      },
+      {
+        "code": "020027",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1436,
+        "rejected": 0,
+        "date_max": "2018-07-13"
+      },
+      {
+        "code": "020028",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1436,
+        "rejected": 0,
+        "date_max": "2018-07-13"
+      },
+      {
+        "code": "020029",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 635,
+        "rejected": 0,
+        "date_max": "2017-08-15"
+      },
+      {
+        "code": "020035",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1394,
+        "rejected": 0,
+        "date_max": "2018-11-29"
+      },
+      {
+        "code": "020036",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1394,
+        "rejected": 0,
+        "date_max": "2018-11-29"
+      },
+      {
+        "code": "020048",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 493,
+        "rejected": 0,
+        "date_max": "2026-01-30"
+      },
+      {
+        "code": "020049",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 493,
+        "rejected": 0,
+        "date_max": "2026-01-30"
+      },
+      {
+        "code": "020073",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 177,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "022421",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 514,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "022424",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 519,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "022426",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 517,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "022432",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 515,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "050002",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 5668,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "110020",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4212,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "110022",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3953,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "161005",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 5150,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "161725",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2820,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      },
+      {
+        "code": "240021",
+        "status": "failed",
+        "reason": "刷新净值请求失败（未写入）：JSParseException: <anonymous>:2: SyntaxError: Unexpected token '<'\n<!doctype html>\n^\n\nSyntaxError: Unexpected token '<'\n",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 0,
+        "rejected": 0,
+        "date_max": null
+      },
+      {
+        "code": "501000",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2120,
+        "rejected": 0,
+        "date_max": "2024-03-12"
+      },
+      {
+        "code": "501002",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2053,
+        "rejected": 0,
+        "date_max": "2024-06-28"
+      },
+      {
+        "code": "501003",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 316,
+        "rejected": 0,
+        "date_max": "2018-08-06"
+      },
+      {
+        "code": "501020",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 293,
+        "rejected": 0,
+        "date_max": "2018-06-25"
+      },
+      {
+        "code": "501023",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1196,
+        "rejected": 0,
+        "date_max": "2021-12-17"
+      },
+      {
+        "code": "501027",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1517,
+        "rejected": 0,
+        "date_max": "2023-07-25"
+      },
+      {
+        "code": "501033",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 124,
+        "rejected": 0,
+        "date_max": "2019-04-03"
+      },
+      {
+        "code": "501035",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 362,
+        "rejected": 0,
+        "date_max": "2019-02-25"
+      },
+      {
+        "code": "501039",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1480,
+        "rejected": 0,
+        "date_max": "2024-01-16"
+      },
+      {
+        "code": "501040",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1480,
+        "rejected": 0,
+        "date_max": "2024-01-16"
+      },
+      {
+        "code": "501041",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1256,
+        "rejected": 0,
+        "date_max": "2024-01-22"
+      },
+      {
+        "code": "501042",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1256,
+        "rejected": 0,
+        "date_max": "2024-01-22"
+      },
+      {
+        "code": "501055",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 728,
+        "rejected": 0,
+        "date_max": "2021-04-09"
+      },
+      {
+        "code": "501067",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1007,
+        "rejected": 0,
+        "date_max": "2023-02-15"
+      },
+      {
+        "code": "501068",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1007,
+        "rejected": 0,
+        "date_max": "2023-02-15"
+      },
+      {
+        "code": "501069",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1014,
+        "rejected": 0,
+        "date_max": "2023-03-28"
+      },
+      {
+        "code": "501072",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 605,
+        "rejected": 0,
+        "date_max": "2021-12-07"
+      },
+      {
+        "code": "501086",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 998,
+        "rejected": 0,
+        "date_max": "2023-10-11"
+      },
+      {
+        "code": "519066",
+        "status": "already_present",
+        "reason": "刷新完成：已有净值数据未变化（幂等）",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 4485,
+        "rejected": 0,
+        "date_max": "2026-12-24"
+      }
+    ]
+  },
+  "db_after": {
+    "sha256": "10654dcbeee0dae7891c5cfca86e34c7407b72f4094c08e2da1df0aa3f6fe6fe",
+    "latest_nav_date": "2026-12-24",
+    "nav_rows": 312935
+  },
+  "forward": {
+    "skipped": true,
+    "reason": "flag --skip-forward"
+  },
+  "snapshots": {
+    "results": [
+      {
+        "type": "single",
+        "key": "001938",
+        "status": "skipped_exists"
+      },
+      {
+        "type": "single",
+        "key": "000509",
+        "status": "skipped_exists"
+      },
+      {
+        "type": "peer_group",
+        "key": "active_equity|中证800",
+        "status": "skipped_exists"
+      }
+    ],
+    "archived": 0,
+    "skipped": 3,
+    "errors": 0
+  },
+  "readiness": {
+    "status": "blocked",
+    "ready_for_formal_investment": false,
+    "blocking_reason_count": 5,
+    "blocking_keys": [
+      "gates_open",
+      "validation_samples",
+      "peer_reliability",
+      "data_completeness_p1",
+      "data_quality_non_ok"
+    ],
+    "summary": {
+      "latest_nav_date": "2026-12-24",
+      "lag_days": 1,
+      "series_count": 3,
+      "validated_series_count": 0,
+      "descriptive_window_pairs": 0,
+      "stable_ready_series_count": 3,
+      "stability_status_counts": {
+        "stable": 3
+      },
+      "high_reliability_groups": 0,
+      "peer_reliability_counts": {
+        "blocked": 7,
+        "low": 9,
+        "medium": 12,
+        "high": 0
+      },
+      "p1_item_count": 3,
+      "data_quality_non_ok_count": 29
+    }
+  },
+  "finished_at": "2026-12-25T13:46:35+08:00"
+}

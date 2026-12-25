@@ -1,0 +1,1 @@
+TaskName: JjAgentDailyPipeline State: Ready Actions: D:\ymy\jj-agent\.venv\Scripts\python.exe D:\ymy\jj-agent\scripts\daily_formal_pipeline.py StartWhenAvailable: True DisallowStartIfOnBatteries: False StopIfGoingOnBatteries: False ExecutionTimeLimit: PT3H MultipleInstances: IgnoreNew LogonType: Interactive RunLevel: Limited Triggers: 2026-12-25T23:00:00 daily

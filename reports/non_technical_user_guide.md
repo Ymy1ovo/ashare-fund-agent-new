@@ -82,12 +82,21 @@ cd D:\ymy\jj-agent
 3. 页面 13 点击“读取正式决策就绪度”查看检查清单与阻塞原因。
 4. 说明：本审计只评估证据是否满足预设就绪条件，**不修改 `app/gates.py` 静态门禁、不自动补数、不输出正式投资建议或交易指令**；即使全部通过仍需人工复核并单独评审门禁放行。
 
+### 路径 H：每日收盘数据流水线与定时任务（W1，授权写入）
+1. 每个交易日 23:00 由 Windows 计划任务 `JjAgentDailyPipeline` 自动执行 `scripts/daily_formal_pipeline.py`：备份正式库 → 研究池非终止份额净值增量刷新（保留历史值）→ 5 只样本基金前瞻观察采集（21:00 后未采集时）→ 归档默认判断快照（001938、000509、active_equity|中证800）→ 只读复核正式决策就绪度 → 写 `reports/daily_pipeline/` 摘要并尽力提交推送。
+2. 手动运行（与定时任务一致）：
+   `PYTHONUTF8=1 .venv\Scripts\python.exe scripts\daily_formal_pipeline.py`
+   （`--include-terminated` 可刷新全部 149 份额；`--skip-forward` / `--skip-snapshots` / `--no-git` 等用于单步排障）
+3. 日志：`logs/daily_pipeline.log`；最近摘要：`reports/daily_pipeline/latest.json`；每日备份保留最近 3 份于 `data/backups/fund_agent_before_daily_pipeline_*.db`。
+4. 重新注册任务：`powershell -ExecutionPolicy Bypass -File scripts/register_daily_task.ps1`（非交易日自动跳过并退出 0；失败按份额显式记录，不伪造数据、不填 0）。
+5. 说明：该流水线不修改 `app/gates.py`，不改变研究沙盒标识；页面与 API 对正式库仍只读。
+
 ## 4. 数据与安全说明
 
-- 正式数据库 `data/fund_agent.db` 全程只读打开（SQLite URI `?mode=ro`），不会写入净值、费率、分红或组合表；页面 12 仅写独立用户配置目录。
+- 页面与 API 对正式数据库 `data/fund_agent.db` 全程只读打开（SQLite URI `?mode=ro`）；页面 12 仅写独立用户配置目录；唯一授权写入路径为 `scripts/daily_formal_pipeline.py`（执行前备份、单份额事务、历史值保护，授权日期 2026-12-25）。
 - 数据缺失、费率缺失或规则缺失时系统会明确提示或阻断（fail-closed），不会填默认 0 或伪造数据。
 - 所有页面与输出带 `research_only=True`、`is_formal_advice=False` 研究沙盒标识；三项业务门禁保持关闭。
-- 原每日 23:00 前瞻观察采集任务已按用户要求删除；当前前瞻观察仅通过手动运行 runner 采集，页面与 API 只读。
+- 原 Antigravity 23:00 前瞻采集任务已删除；现由 Windows 计划任务 `JjAgentDailyPipeline` 每交易日 23:00 统一执行数据刷新、前瞻观察与快照归档（Interactive only，需用户已登录 Windows）。
 - 研究判断历史快照只追加不覆盖；历史快照只用于稳定性与变化追踪，不构成正式投资建议或交易指令。
 
 ## 5. 常见问题

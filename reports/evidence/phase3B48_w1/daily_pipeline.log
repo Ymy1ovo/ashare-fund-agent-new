@@ -1,0 +1,59 @@
+[2026-12-25T13:27:48] pipeline start date=2026-12-25 db=D:\ymy\jj-agent\data\fund_agent.db
+[2026-12-25T13:27:52] backup -> fund_agent_before_daily_pipeline_20261225_132749.db pruned=[]
+[2026-12-25T13:27:56] refresh progress 1/1 status={'refreshed': 1}
+[2026-12-25T13:27:56] refresh done requested=1 status={'refreshed': 1} rows_written=23
+[2026-12-25T13:27:57] db after: latest_nav=2026-12-24 rows=245679
+[2026-12-25T13:27:57] forward: {'skipped': True, 'reason': 'flag --skip-forward'}
+[2026-12-25T13:28:11] pipeline start date=2026-12-25 db=D:\ymy\jj-agent\data\fund_agent.db
+[2026-12-25T13:28:15] backup -> fund_agent_before_daily_pipeline_20261225_132813.db pruned=[]
+[2026-12-25T13:28:49] refresh progress 10/149 status={'already_present': 1, 'refreshed': 8, 'rejected': 1}
+[2026-12-25T13:29:00] refresh progress 20/149 status={'already_present': 1, 'refreshed': 18, 'rejected': 1}
+[2026-12-25T13:29:09] refresh progress 30/149 status={'already_present': 1, 'refreshed': 27, 'rejected': 2}
+[2026-12-25T13:29:17] refresh progress 40/149 status={'already_present': 1, 'refreshed': 36, 'rejected': 3}
+[2026-12-25T13:31:13] refresh progress 50/149 status={'already_present': 1, 'refreshed': 46, 'rejected': 3}
+[2026-12-25T13:31:45] refresh progress 60/149 status={'already_present': 1, 'refreshed': 56, 'rejected': 3}
+[2026-12-25T13:31:55] refresh progress 70/149 status={'already_present': 1, 'refreshed': 66, 'rejected': 3}
+[2026-12-25T13:32:06] refresh progress 80/149 status={'already_present': 1, 'refreshed': 76, 'rejected': 3}
+[2026-12-25T13:32:22] refresh progress 90/149 status={'already_present': 1, 'refreshed': 86, 'rejected': 3}
+[2026-12-25T13:32:26] refresh progress 100/149 status={'already_present': 1, 'refreshed': 96, 'rejected': 3}
+[2026-12-25T13:32:34] refresh progress 110/149 status={'already_present': 1, 'refreshed': 106, 'rejected': 3}
+[2026-12-25T13:32:41] refresh progress 120/149 status={'already_present': 1, 'refreshed': 115, 'rejected': 3, 'failed': 1}
+[2026-12-25T13:32:48] refresh progress 130/149 status={'already_present': 1, 'refreshed': 124, 'rejected': 3, 'failed': 2}
+[2026-12-25T13:32:54] refresh progress 140/149 status={'already_present': 1, 'refreshed': 134, 'rejected': 3, 'failed': 2}
+[2026-12-25T13:32:59] refresh progress 149/149 status={'already_present': 1, 'refreshed': 143, 'rejected': 3, 'failed': 2}
+[2026-12-25T13:32:59] refresh done requested=149 status={'already_present': 1, 'refreshed': 143, 'rejected': 3, 'failed': 2} rows_written=63226
+[2026-12-25T13:33:01] db after: latest_nav=2026-12-24 rows=308905
+[2026-12-25T13:33:01] forward: {'skipped': True, 'reason': 'flag --skip-forward'}
+[2026-12-25T13:33:15] snapshots: archived=3 skipped=0 errors=0
+[2026-12-25T13:33:15] readiness: blocked blocking=5
+[2026-12-25T13:35:59] pipeline start date=2026-12-25 db=D:\ymy\jj-agent\data\fund_agent.db
+[2026-12-25T13:36:03] refresh progress 1/1 status={'failed': 1}
+[2026-12-25T13:36:03] refresh done requested=1 status={'failed': 1} rows_written=0
+[2026-12-25T13:36:04] db after: latest_nav=2026-12-24 rows=308905
+[2026-12-25T13:36:04] forward: {'skipped': True, 'reason': 'flag --skip-forward'}
+[2026-12-25T13:36:19] pipeline start date=2026-12-25 db=D:\ymy\jj-agent\data\fund_agent.db
+[2026-12-25T13:36:25] refresh progress 5/5 status={'refreshed': 3, 'failed': 2}
+[2026-12-25T13:36:25] refresh done requested=5 status={'refreshed': 3, 'failed': 2} rows_written=4030
+[2026-12-25T13:36:27] db after: latest_nav=2026-12-24 rows=312935
+[2026-12-25T13:36:27] forward: {'skipped': True, 'reason': 'flag --skip-forward'}
+[2026-12-25T13:42:17] pipeline start date=2026-12-25 db=D:\ymy\jj-agent\data\fund_agent.db
+[2026-12-25T13:42:52] refresh progress 10/149 status={'already_present': 10}
+[2026-12-25T13:42:59] refresh progress 20/149 status={'already_present': 20}
+[2026-12-25T13:43:06] refresh progress 30/149 status={'already_present': 30}
+[2026-12-25T13:43:12] refresh progress 40/149 status={'already_present': 40}
+[2026-12-25T13:45:06] refresh progress 50/149 status={'already_present': 50}
+[2026-12-25T13:45:38] refresh progress 60/149 status={'already_present': 60}
+[2026-12-25T13:45:45] refresh progress 70/149 status={'already_present': 70}
+[2026-12-25T13:45:52] refresh progress 80/149 status={'already_present': 80}
+[2026-12-25T13:45:55] refresh progress 90/149 status={'already_present': 90}
+[2026-12-25T13:45:58] refresh progress 100/149 status={'already_present': 100}
+[2026-12-25T13:46:02] refresh progress 110/149 status={'already_present': 110}
+[2026-12-25T13:46:06] refresh progress 120/149 status={'already_present': 119, 'failed': 1}
+[2026-12-25T13:46:13] refresh progress 130/149 status={'already_present': 128, 'failed': 2}
+[2026-12-25T13:46:17] refresh progress 140/149 status={'already_present': 138, 'failed': 2}
+[2026-12-25T13:46:22] refresh progress 149/149 status={'already_present': 147, 'failed': 2}
+[2026-12-25T13:46:22] refresh done requested=149 status={'already_present': 147, 'failed': 2} rows_written=0
+[2026-12-25T13:46:24] db after: latest_nav=2026-12-24 rows=312935
+[2026-12-25T13:46:24] forward: {'skipped': True, 'reason': 'flag --skip-forward'}
+[2026-12-25T13:46:35] snapshots: archived=0 skipped=3 errors=0
+[2026-12-25T13:46:35] readiness: blocked blocking=5

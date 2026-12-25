@@ -1,0 +1,30 @@
+﻿
+Folder: \
+HostName:                             DESKTOP-DABCS08
+TaskName:                             \JjAgentDailyPipeline
+Next Run Time:                        2026-12-25 23:00:00
+Status:                               Ready
+Logon Mode:                           Interactive only
+Last Run Time:                        1999-11-30 00:00:00
+Last Result:                          267011
+Author:                               DESKTOP-DABCS08\007
+Task To Run:                          D:\ymy\jj-agent\.venv\Scripts\python.exe D:\ymy\jj-agent\scripts\daily_formal_pipeline.py
+Start In:                             N/A
+Comment:                              N/A
+Scheduled Task State:                 Enabled
+Idle Time:                            Disabled
+Power Management:                     
+Run As User:                          007
+Delete Task If Not Rescheduled:       Disabled
+Stop Task If Runs X Hours and X Mins: 03:00:00
+Schedule:                             Scheduling data is not available in this format.
+Schedule Type:                        Daily 
+Start Time:                           23:00:00
+Start Date:                           2026-12-25
+End Date:                             N/A
+Days:                                 Every 1 day(s)
+Months:                               N/A
+Repeat: Every:                        Disabled
+Repeat: Until: Time:                  Disabled
+Repeat: Until: Duration:              Disabled
+Repeat: Stop If Still Running:        Disabled

@@ -1,0 +1,10 @@
+{
+  "captured_from": "data/backups/fund_agent_before_daily_pipeline_20261225_132749.db",
+  "backup_sha256": "5a135dc500af82289ad1c9f57669860ed0d06e111c3dd126d3051d0bd6bfb5cf",
+  "backup_size_bytes": 402255872,
+  "integrity_check": "ok",
+  "nav_rows": 245656,
+  "latest_nav_date": "2026-11-23",
+  "share_lifecycle_counts": {"unknown": 86, "terminated": 63},
+  "note": "3B-47 baseline report recorded original file SHA256 385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734 and 402,255,872 bytes; sqlite backup API copy has different physical SHA but same logical content (245,656 rows, max nav 2026-11-23, integrity ok)."
+}

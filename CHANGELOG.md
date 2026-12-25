@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-25 — 维护/W1：正式库初始增量刷新与每日收盘流水线定时任务（授权）
+- 授权与边界：按用户 2026-12-25 明确授权，在备份与历史值保护下执行正式库增量刷新；不修改 `app/gates.py`、不重建/覆盖库、不伪造数据/不填 0；所有输出保持 `research_only=True`、`is_formal_advice=False`。
+- 新增 `scripts/daily_formal_pipeline.py`（交易日判断→备份→研究池净值增量刷新→前瞻观察（21:00 后未采集时）→默认快照归档→只读就绪度复检→summary/日志→可选自动提交推送）与 `scripts/register_daily_task.ps1`；新增 Windows 计划任务 `JjAgentDailyPipeline`（每天 23:00，Interactive only，`StartWhenAvailable`、3 小时上限、`MultipleInstances=IgnoreNew`，动作 `.venv\Scripts\python.exe scripts\daily_formal_pipeline.py`）。
+- 修复：`UserFundIngestor` 新增 `skip_fingerprint` 批量开关（默认不变）；默认取数新增 `_finite_or_none` 将 NaN/±Inf 归一为 `None`（000005 历史 acc_nav 缺失，不填 0）；`data_completeness_priority.py` 与 `formal_readiness.py` 共享 `NAV_FRESHNESS_MAX_LAG_DAYS=5`，消除滞后 1 天仍报 P1 的口径漂移。
+- 真实库刷新（149 份额，含终止）：前序完整备份 `fund_agent_before_daily_pipeline_20261225_132749.db`（402,255,872 字节，245,656 行，最新 2026-11-23，integrity ok）；首次全量 `refreshed=143 / already_present=1 / rejected=3 / failed=2`，写入 63,226 行；5 份额复跑补 4,030 行（000005 至 2026-12-24、000049 至 2023-01-17、000091 至 2020-06-22；020025/240021 终止且数据源 HTML 仍失败 0 行）；幂等复跑 149 全为 `already_present=147 / failed=2`、写入 0。最终库 413,810,688 字节、SHA256 `10654dcbeee0dae7891c5cfca86e34c7407b72f4094c08e2da1df0aa3f6fe6fe`、`integrity_check=ok`、`fund_nav_daily=312,935` 行（+67,279）、最新净值 `2026-12-24`（12-21～12-24 每日 85 份额）。
+- 快照：归档 2026-12-25 三份（single 001938、single 000509、peer_group active_equity|中证800），12-24 三份保留；跨日稳定性 3/3 `stable`。就绪度复检（as_of 2026-12-25）`status=blocked`、阻塞 7→5（通过 `nav_freshness` 滞后 1 天、`stability_samples`；仍阻塞 `gates_open`、`validation_samples` 0/3、`peer_reliability` 0/28、`data_completeness_p1` 3 项、`data_quality_non_ok` 29）；明确不宣称可正式投资。
+- 测试：新增 `tests/test_daily_formal_pipeline.py`（4 项）；7 个测试文件关联回归 `67 passed, 1 warning in 39.86s`；`compileall` 退出码 0；本步为授权维护，未跑完整 pytest。
+- 报告：`reports/phase3B48_w1_data_refresh_daily_pipeline.md`；证据：`reports/evidence/phase3B48_w1/`；指南更新路径 H 与授权写入/定时任务说明。
+
 ## 2026-12-25 — 阶段 3B-47 正式决策就绪度只读审计与门禁前检查
 - 新增 `formal_readiness.py`（7 项阻塞检查：门禁开启、净值滞后 ≤5 天、多窗口验证样本、跨日快照稳定性、high 可靠性同类组、P1 清零、数据质量非 ok 清零；不修改 `app/gates.py`、不写库、不补数）；新增只读 API `GET /api/fund-research/formal-readiness`（22→23）、CLI `scripts/audit_formal_readiness.py`、页面 13 按钮与用户指南路径 G。
 - 真实审计（as_of 2026-12-25）：`status=blocked`、7/7 未通过——门禁全 False、最新净值 2026-11-23 滞后 32 天、已验证序列 0/3、稳定序列 0/3（3 序列均 `insufficient_history`）、high 可靠性组 0/28（7/9/12/0）、P1 项 4 个、数据质量非 ok 29 条；端点 23、`db_unchanged=true`、三门禁 False；明确不宣称可正式投资。

@@ -213,15 +213,28 @@ def _fetch_basic_default(code: str) -> dict:
     }
 
 
+def _finite_or_none(value) -> float | None:
+    """数据源 NaN/±Inf 视为缺失 NULL（不伪造、不填 0），供质量层按缺失处理。"""
+    if value is None:
+        return None
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
+
+
 def _fetch_nav_default(code: str, kind: str) -> list[dict]:
     import akshare as ak
     if kind == "unit":
         df = ak.fund_open_fund_info_em(symbol=code, indicator="单位净值走势")
-        return [{"nav_date": r["净值日期"], "unit_nav": r["单位净值"]}
+        return [{"nav_date": r["净值日期"],
+                 "unit_nav": _finite_or_none(r["单位净值"])}
                 for _, r in df.iterrows()]
     if kind == "acc":
         df = ak.fund_open_fund_info_em(symbol=code, indicator="累计净值走势")
-        return [{"nav_date": r["净值日期"], "acc_nav": r["累计净值"]}
+        return [{"nav_date": r["净值日期"],
+                 "acc_nav": _finite_or_none(r["累计净值"])}
                 for _, r in df.iterrows()]
     return []
 
@@ -230,8 +243,8 @@ def _fetch_money_default(code: str) -> list[dict]:
     import akshare as ak
     df = ak.fund_money_fund_info_em(symbol=code)
     return [{"nav_date": r["净值日期"],
-             "per_10k_yield": r["每万份收益"],
-             "seven_day_annual": r["7日年化收益率"]}
+             "per_10k_yield": _finite_or_none(r["每万份收益"]),
+             "seven_day_annual": _finite_or_none(r["7日年化收益率"])}
             for _, r in df.iterrows()]
 
 
@@ -448,7 +461,8 @@ class UserFundIngestor:
                  fetch_nav: Callable[[str, str], list[dict]] | None = None,
                  fetch_money: Callable[[str], list[dict]] | None = None,
                  fetch_dividend: Callable[[str], list[dict]] | None = None,
-                 timeout_sec: float = 60.0):
+                 timeout_sec: float = 60.0,
+                 skip_fingerprint: bool = False):
         self.db_path = db_path
         self.funds = FundRepository(db_path)
         self.nav = NavRepository(db_path)
@@ -458,6 +472,13 @@ class UserFundIngestor:
         self._money = fetch_money or _fetch_money_default
         self._div = fetch_dividend or _fetch_dividend_default
         self.timeout_sec = timeout_sec
+        self.skip_fingerprint = bool(skip_fingerprint)
+
+    def _fp(self) -> dict | None:
+        """批量刷新可跳过高成本逐基金指纹；默认仍返回真实内容指纹。"""
+        if self.skip_fingerprint:
+            return None
+        return db_fingerprint(self.db_path)
 
     # ---------- 预检 ----------
     def precheck(self, code: str) -> tuple[str, str]:
@@ -533,7 +554,7 @@ class UserFundIngestor:
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
             try:
-                res.fingerprint_after = db_fingerprint(self.db_path)
+                res.fingerprint_after = self._fp()
             except Exception:
                 pass
             return res
@@ -552,7 +573,7 @@ class UserFundIngestor:
             res.status, res.reason = st, why
             return res
 
-        res.fingerprint_before = db_fingerprint(self.db_path)
+        res.fingerprint_before = self._fp()
 
         # 已存在基金：进入增量刷新（保留原 fund_id / 份额 / 分类）。
         existing = self._existing_fund(code)
@@ -569,14 +590,14 @@ class UserFundIngestor:
             res.reason = f"基本信息获取失败：{type(exc).__name__}: {exc}"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
 
         name = basic.get("name") or ""
         if not name:
             res.status = ST_NOT_FOUND
             res.reason = f"接口未返回该代码的基本信息（{code} 可能不存在）"
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
 
         # 产品分类（用与 3B-5.x 相同的规则，不按名称猜跟踪指数）
@@ -593,7 +614,7 @@ class UserFundIngestor:
             res.reason = (f"产品分类 {cls['product_class']} 不属于场外默认范围"
                           f"（{cls['basis']}）")
             res.product_class = cls["product_class"]
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
 
         money = cls["product_class"] == "money_market" or is_money_fund(name)
@@ -613,7 +634,7 @@ class UserFundIngestor:
             res.reason = f"净值获取失败：{type(exc).__name__}: {exc}"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
 
         # 无任何净值 → 不写入，标记无数据
@@ -624,7 +645,7 @@ class UserFundIngestor:
             res.reason = "接口未返回任何净值/货币收益记录；不写入半成品"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
 
         ts = now_iso()
@@ -638,7 +659,7 @@ class UserFundIngestor:
             res.reason = f"首次导入解析失败（未写入）：{exc}"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
         if parse_rejects:
             res.status = ST_REJECTED
@@ -646,14 +667,14 @@ class UserFundIngestor:
                           + "；".join(parse_rejects[:3]))
             res.refresh = _refresh_payload(
                 "rejected", rejected=len(parse_rejects), reasons=parse_rejects)
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
         if not recs:
             res.status = ST_FAILED
             res.reason = "首次导入失败：响应中没有可写入的有效净值记录；未写入"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
 
         # ---- 写入阶段：先开启真实事务，所有写入共用同一 conn ----
@@ -699,7 +720,7 @@ class UserFundIngestor:
             res.date_min = res.quality.get("date_min")
             res.date_max = res.quality.get("date_max")
             self._commit_tx()
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             res.status = ST_INGESTED
             res.reason = "接入成功（归入已存在本体）"
             return res
@@ -801,7 +822,7 @@ class UserFundIngestor:
 
         # 全部写入成功 → 提交
         self._commit_tx()
-        res.fingerprint_after = db_fingerprint(self.db_path)
+        res.fingerprint_after = self._fp()
         res.status = ST_INGESTED
         res.reason = "接入成功"
         return res
@@ -828,13 +849,13 @@ class UserFundIngestor:
             res.reason = f"库内基金本体存在但未找到份额代码 {code}，拒绝刷新"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             return res
         if not allow_update:
             res.status = ST_ALREADY_PRESENT
             res.reason = "allow_update=False：跳过已存在基金刷新（未取数、未写入）"
             res.refresh = _refresh_payload("unchanged")
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             self._fill_existing_audit(res, share_id)
             return res
 
@@ -851,7 +872,7 @@ class UserFundIngestor:
             res.reason = f"刷新净值请求失败（未写入）：{type(exc).__name__}: {exc}"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             self._fill_existing_audit(res, share_id)
             return res
 
@@ -864,7 +885,7 @@ class UserFundIngestor:
             res.reason = "刷新失败：接口未返回任何净值/货币收益记录；未写入"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             self._fill_existing_audit(res, share_id)
             return res
 
@@ -877,7 +898,7 @@ class UserFundIngestor:
             res.reason = f"刷新解析失败（未写入）：{exc}"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             self._fill_existing_audit(res, share_id)
             return res
 
@@ -887,7 +908,7 @@ class UserFundIngestor:
                           + "；".join(rejects[:3]))
             res.refresh = _refresh_payload(
                 "rejected", rejected=len(rejects), reasons=rejects)
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             self._fill_existing_audit(res, share_id)
             return res
         if not recs:
@@ -895,7 +916,7 @@ class UserFundIngestor:
             res.reason = "刷新失败：响应中没有可写入的有效净值记录；未写入"
             res.refresh = _refresh_payload(
                 "failed", failed=1, reasons=[res.reason])
-            res.fingerprint_after = db_fingerprint(self.db_path)
+            res.fingerprint_after = self._fp()
             self._fill_existing_audit(res, share_id)
             return res
 
@@ -913,7 +934,7 @@ class UserFundIngestor:
                 res.reason = ("刷新质量拒绝（历史值/来源冲突，事务已回滚，历史值保留）："
                               + "；".join(res.refresh["reasons"][:3]))
                 res.nav_rows_written = 0
-                res.fingerprint_after = db_fingerprint(self.db_path)
+                res.fingerprint_after = self._fp()
                 self._fill_existing_audit(res, share_id)
                 return res
             res.quality = audit_new_nav(
@@ -931,7 +952,7 @@ class UserFundIngestor:
             res.refresh = _refresh_payload(
                 "failed", failed=max(1, len(recs)), reasons=[res.reason])
             try:
-                res.fingerprint_after = db_fingerprint(self.db_path)
+                res.fingerprint_after = self._fp()
             except Exception:
                 pass
             try:
@@ -943,7 +964,7 @@ class UserFundIngestor:
         res.refresh = _refresh_from_stats(st_nav)
         res.nav_rows_written = (int(st_nav.get("inserted", 0))
                                 + int(st_nav.get("updated", 0)))
-        res.fingerprint_after = db_fingerprint(self.db_path)
+        res.fingerprint_after = self._fp()
         if res.nav_rows_written > 0:
             res.status = ST_REFRESHED
             res.reason = (

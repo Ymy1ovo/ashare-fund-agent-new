@@ -15,6 +15,7 @@ from typing import Any, Mapping
 from app import gates as gate_module
 from app.fund_research_workbench.data_access_ro import WorkbenchDataError
 from app.fund_research_workbench.data_completeness_priority import (
+    NAV_FRESHNESS_MAX_LAG_DAYS,
     build_data_completeness_priorities,
 )
 from app.fund_research_workbench.decision_history import load_decision_snapshot
@@ -29,7 +30,7 @@ PHASE = "3B-47"
 POLICY_VERSION = "3B-47.v1"
 RESEARCH_ONLY = True
 IS_FORMAL_ADVICE = False
-MAX_NAV_LAG_DAYS = 5
+MAX_NAV_LAG_DAYS = NAV_FRESHNESS_MAX_LAG_DAYS
 MIN_VALIDATED_SERIES = 1
 MIN_STABILITY_SERIES = 1
 MIN_HIGH_RELIABILITY_GROUPS = 1

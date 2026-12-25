@@ -22,6 +22,7 @@ from app.fund_research_workbench.decision_stability import (
 from app.fund_research_workbench.peer_group_decision import list_peer_groups
 
 PHASE = "3B-46"
+NAV_FRESHNESS_MAX_LAG_DAYS = 5
 RESEARCH_ONLY = True
 IS_FORMAL_ADVICE = False
 COMPLETENESS_NOTE = (
@@ -214,7 +215,7 @@ def build_data_completeness_priorities(
             "can_auto_fix": False,
             "evidence_required": True,
         })
-    elif lag_days > 0:
+    elif lag_days > NAV_FRESHNESS_MAX_LAG_DAYS:
         add({
             "item_id": "data:nav_freshness",
             "priority": "P1",
