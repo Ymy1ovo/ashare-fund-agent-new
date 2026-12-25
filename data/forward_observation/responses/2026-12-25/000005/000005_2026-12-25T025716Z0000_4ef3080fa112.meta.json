@@ -1,0 +1,20 @@
+{
+  "observation_id": "000005_2026-12-25T025716Z0000_4ef3080fa112",
+  "fund_code": "000005",
+  "source_name": "eastmoney_pingzhongdata",
+  "source_kind": "third_party",
+  "evidence_level": "L4_third_party_structured",
+  "request_url": "https://fund.eastmoney.com/pingzhongdata/000005.js",
+  "request_method": "GET",
+  "request_started_at_utc": "2026-12-25T02:57:16+00:00",
+  "request_finished_at_utc": "2026-12-25T02:57:16+00:00",
+  "request_status": "ok",
+  "http_status": 200,
+  "response_content_type": "application/javascript",
+  "response_sha256": "4ef3080fa112eb0961e21f64e0d78d5a362044ea7bdfbf8a9f92e46d8f02909f",
+  "prototype_version": "0.1.0-3B-9.9",
+  "parse_status": "SUCCESS_WITH_NAV",
+  "parse_detail": "3363 net_value points",
+  "evidence_schema_version": 1,
+  "archived_at_utc": "2026-12-25T02:57:16+00:00"
+}
