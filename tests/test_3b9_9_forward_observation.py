@@ -81,7 +81,7 @@ def test_03_success_no_nav_no_first_observed(tmp_path):
     assert S.load_registry(tmp_path)["observations"] == {}
 
 
-# 4 后续重复观察不覆盖首次观察时间
+# 4 后续重复观察不覆盖首次观察时间（历史基线重复相同值不重复追加 history）
 def test_04_repeat_does_not_overwrite_first(tmp_path):
     t = _fake_ok(PING_BODY)
     R.run_once(_fund(), tmp_path, transport=t)
@@ -90,7 +90,9 @@ def test_04_repeat_does_not_overwrite_first(tmp_path):
     R.run_once(_fund(), tmp_path, transport=t)
     second = S.load_registry(tmp_path)["observations"]
     assert {k: v["first_observed_at_utc"] for k, v in second.items()} == first_ts
-    assert all(len(v["history"]) == 2 for v in second.values())
+    assert all(len(v["history"]) == 1 for v in second.values())
+    assert all(v["history"][0]["observed_at_utc"] == v["first_observed_at_utc"]
+               for v in second.values())
 
 
 # 5 同一净值变化时保留历史观察
@@ -496,13 +498,17 @@ def test_34_new_records_use_current_parser_version(tmp_path):
 
 
 def test_35_repeat_keeps_first_and_version_history(tmp_path):
-    """重复观察不覆盖首次时间；各次历史保留各自解析器版本。"""
+    """前瞻记录重复观察不覆盖首次时间；各次历史保留各自解析器版本。"""
     from app.fund.forward_observation import store as S2
-    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    import datetime
+    future_ms = int(datetime.datetime(2026, 12, 20, 0, 0,
+                      tzinfo=datetime.timezone.utc).timestamp() * 1000)
+    body = ('var Data_netWorthTrend = [{"x":%d,"y":1.6}];' % future_ms).encode()
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(body))
     first = S2.load_registry(tmp_path)
     k = next(iter(first["observations"]))
     t0 = first["observations"][k]["first_observed_at_utc"]
-    R.run_once(_fund(), tmp_path, transport=_fake_ok(PING_BODY))
+    R.run_once(_fund(), tmp_path, transport=_fake_ok(body))
     reg = S2.load_registry(tmp_path)
     e = reg["observations"][k]
     assert e["first_observed_at_utc"] == t0

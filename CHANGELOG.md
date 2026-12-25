@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-25 — 维护：前瞻观察 registry 存储瘦身（历史基线重复观察去重）
+- 根因：`record_observations` 每次全量拉取都对每个历史基线日期追加完整 history 项，5 只样本基金约 19,370 个历史日期每日重复，`registry.json` 膨胀至 91,851,754 字节（87.6MiB，212,869 history 项），触发 GitHub >50MB 警告并接近 100MB 硬限制。
+- 修改：`app/fund/forward_observation/store.py` 历史基线仅在 `nav_value/extra/source_name/evidence_level/parser_version` 签名变化时追加 history，前瞻条目保留全部重复历史，新增幂等 `compact_registry`；新增 CLI `scripts/compact_forward_registry.py`（`--dry-run`/`--root`）；不触碰 responses 原始响应与正式库。
+- 实库瘦身：23,484 条目（基线 23,435 / 前瞻 49）与 `forward_max_nav_date=2026-12-24` 不变；history 212,869 → 38,916（去重 173,953，保留 0.1.0→0.2.0 解析版本过渡）；registry 91,851,754 → 29,182,524 字节（-68.23%，节省 62,669,230 字节）；二次 dry-run dropped=0；112 响应文件集合 SHA256 `b5417655...`、正式库 SHA256 `385ce4a1...`/245,656 行/integrity ok 不变；日报前瞻摘要仍为 total 23,484 / FORWARD 49 / latest_forward 2026-12-24。
+- 测试：新增 `tests/test_forward_registry_compact.py`（3 项），更新 `tests/test_3b9_9_forward_observation.py` 基线重复断言；相关测试 `94 passed, 1 warning in 87.15s (0:01:27)`；未迁移 Git LFS（文件已降至 29.18MB < 50MB，历史大 blob 已推送不改写）。
+- 阶段报告：`reports/forward_registry_compaction_2026-12-25.md`；证据：`reports/evidence/forward_registry_compaction_2026-12-25/`。
+
 ## 2026-12-25 — 阶段 3B-46 多窗口后续净值观察与数据完整性优先级审计
 - `decision_validation.py` 新增 `validate_snapshot_multi_window`（快照日后首个 20/60/120 条有效净值窗口，描述性累计/回撤；状态 `descriptive_available / partial_descriptive / insufficient_horizon / insufficient_evidence`；窗口非法 fail-closed）；快照详情 `include_validation=true` 同时返回 `nav_validation_windows`；页面 13 展示多窗口摘要。
 - 新增 `data_completeness_priority.py`（复用 3B-23 覆盖审计、3B-41 同类组可靠性与 3B-45 快照稳定性，输出 P1/P2/P3 只读清单，不自动补数/不写库）与 CLI `scripts/audit_completeness_priorities.py`；API 新增 `GET /api/fund-research/data-completeness-priorities`（端点 21→22）并同步入口页与指南路径 F；页面 13 新增“读取数据完整性优先级”按钮。

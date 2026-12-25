@@ -2,7 +2,9 @@
 
 - 根目录默认 data/forward_observation/（与正式数据库完全隔离）。
 - 原始响应按日期/基金分目录归档，同一次响应绝不覆盖（observation_id 唯一）。
-- registry.json 只追加、不改写 first_observed_at、不删除历史观察。
+- registry.json 保留首次观察时间与历史版本；前瞻记录保留全部重复观察历史，
+  历史基线记录仅保留首次与发生数值/来源/解析版本变化的版本，避免每天重复
+  写入相同历史基线观察导致 registry 持续膨胀。原始响应字节仍是完整审计证据。
 - 本模块绝不触碰 data/fund_agent.db。
 """
 from __future__ import annotations
@@ -190,6 +192,94 @@ def reclassify_baseline_boundary(root: Path,
     return {"fixed": fixed, "kept_forward": already, "total": len(obs)}
 
 
+def _history_signature(item: dict) -> tuple:
+    """历史观察去重签名：忽略仅时间/观察 ID 不同的完全重复记录。"""
+    if not isinstance(item, dict):
+        return (repr(item),)
+    extra = item.get("extra")
+    try:
+        extra_key = json.dumps(extra, sort_keys=True, ensure_ascii=False,
+                               default=str)
+    except (TypeError, ValueError):
+        extra_key = repr(extra)
+    return (
+        item.get("nav_value"),
+        extra_key,
+        item.get("source_name"),
+        item.get("evidence_level"),
+        item.get("parser_version"),
+    )
+
+
+def _should_append_history(entry: dict, hist_item: dict) -> bool:
+    hist = entry.get("history") or []
+    if not hist:
+        return True
+    return _history_signature(hist[-1]) != _history_signature(hist_item)
+
+
+def compact_registry(root: Path, *, dry_run: bool = False,
+                     baseline_start: str = BASELINE_START_DATE) -> dict:
+    """对历史基线重复观察做幂等存储瘦身；前瞻记录与首次观察时间不变。
+
+    只压缩 HISTORICAL_BASELINE 条目中签名完全相同的重复 history 项；
+    发生 nav_value/extra/来源/证据等级/解析版本变化的版本全部保留。
+    不修改 observations 键集合、first_observed_at_utc、forward 条目历史、
+    任何 responses 原始响应文件。
+    """
+    root = Path(root)
+    reg = load_registry(root)
+    obs = reg.get("observations", {})
+    path = _registry_path(root)
+    before_bytes = path.stat().st_size if path.exists() else 0
+    total = len(obs)
+    baseline_n = forward_n = entries_changed = 0
+    before_items = after_items = 0
+    for e in obs.values():
+        if not isinstance(e, dict):
+            continue
+        hist = e.get("history")
+        if not isinstance(hist, list):
+            continue
+        before_items += len(hist)
+        eligible = e.get("forward_observation_eligible")
+        if not isinstance(eligible, bool):
+            _, eligible = _classify(str(e.get("nav_date") or ""), baseline_start)
+        if eligible:
+            forward_n += 1
+            after_items += len(hist)
+            continue
+        baseline_n += 1
+        kept: list = []
+        last_sig = None
+        for item in hist:
+            sig = _history_signature(item)
+            if not kept or sig != last_sig:
+                kept.append(item)
+                last_sig = sig
+        if len(kept) != len(hist):
+            e["history"] = kept
+            entries_changed += 1
+        after_items += len(kept)
+    dropped = before_items - after_items
+    if not dry_run and dropped > 0:
+        save_registry(root, reg)
+    after_bytes = path.stat().st_size if path.exists() else 0
+    return {
+        "dry_run": bool(dry_run),
+        "root": str(root),
+        "total_entries": total,
+        "baseline_entries": baseline_n,
+        "forward_entries": forward_n,
+        "entries_changed": entries_changed,
+        "history_items_before": before_items,
+        "history_items_after": after_items,
+        "dropped_history_items": dropped,
+        "registry_bytes_before": before_bytes,
+        "registry_bytes_after": after_bytes,
+    }
+
+
 def record_observations(root: Path, fund_code: str, nav_type: str,
                         source_name: str, evidence_level: str,
                         records: list, observed_at_utc: str,
@@ -198,7 +288,8 @@ def record_observations(root: Path, fund_code: str, nav_type: str,
     """登记一批净值观察。返回 {new_first, repeated, new_forward, new_baseline}。
 
     同一 (fund, nav_date, nav_type) 首次出现才写入 first_observed_at_utc，
-    后续重复只追加历史，不改写首次时间；净值变化保留逐次记录。
+    后续重复不改写首次时间；前瞻记录保留逐次历史，历史基线仅在
+    nav_value/extra/来源/证据等级/解析版本变化时追加历史，避免存储膨胀。
     新键按 nav_date 与基线启动日划分 HISTORICAL_BASELINE / FORWARD。
     """
     reg = load_registry(root)
@@ -242,7 +333,12 @@ def record_observations(root: Path, fund_code: str, nav_type: str,
                 new_baseline += 1
             new_first += 1
         else:
-            entry["history"].append(hist_item)
+            eligible = entry.get("forward_observation_eligible")
+            if not isinstance(eligible, bool):
+                _, eligible = _classify(str(entry.get("nav_date") or ""),
+                                        baseline_start)
+            if eligible or _should_append_history(entry, hist_item):
+                entry["history"].append(hist_item)
             repeated += 1
     save_registry(root, reg)
     return {"new_first": new_first, "repeated": repeated,

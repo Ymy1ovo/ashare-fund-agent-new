@@ -1,0 +1,33 @@
+{
+  "dry_run": {
+    "entries": 23484,
+    "baseline_entries": 23435,
+    "forward_entries": 49,
+    "entries_changed": 19334,
+    "history_items_before": 212869,
+    "history_items_after": 38916,
+    "dropped_history_items": 173953,
+    "registry_bytes_before": 91851754,
+    "registry_bytes_after": 91851754
+  },
+  "compact": {
+    "entries": 23484,
+    "baseline_entries": 23435,
+    "forward_entries": 49,
+    "entries_changed": 19334,
+    "history_items_before": 212869,
+    "history_items_after": 38916,
+    "dropped_history_items": 173953,
+    "registry_bytes_before": 91851754,
+    "registry_bytes_after": 29182524,
+    "registry_bytes_saved": 62669230,
+    "reduction_ratio": 0.6823
+  },
+  "idempotence_check": {
+    "dropped_history_items": 0,
+    "entries_changed": 0,
+    "registry_bytes_before": 29182524,
+    "registry_bytes_after": 29182524
+  },
+  "test_result": "94 passed, 1 warning in 87.15s (0:01:27)"
+}

@@ -1,0 +1,46 @@
+{
+  "mode": "before",
+  "registry": {
+    "path": "D:\\ymy\\jj-agent\\data\\forward_observation\\registry.json",
+    "sha256": "4b16717d69e8a6335a4dca4448f6d30b168f64b901bf5fc871f4dd9c84446c1e",
+    "bytes": 91851754,
+    "schema_version": 1,
+    "entries": 23484,
+    "baseline_entries": 23435,
+    "forward_entries": 49,
+    "history_items": 212869,
+    "history_len_distribution": {
+      "1": 4106,
+      "2": 5,
+      "3": 8,
+      "4": 6,
+      "5": 8,
+      "6": 6,
+      "7": 8,
+      "8": 7,
+      "9": 7,
+      "10": 4106,
+      "11": 15210,
+      "12": 7
+    },
+    "forward_max_nav_date": "2026-12-24",
+    "forward_by_fund": [
+      "000001",
+      "000005",
+      "000051",
+      "000198",
+      "050002"
+    ]
+  },
+  "responses": {
+    "file_count": 112,
+    "response_set_sha256": "b5417655c096779e221344feab8fca2034bc9701ce6e26709df5d4f476ff4240"
+  },
+  "database": {
+    "db_sha256": "385ce4a15dc8353a9a1d0a237257af43d5014ce0841a2f858be4e67db4066734",
+    "db_size": 402255872,
+    "db_mtime_ns": 1798009926208566500,
+    "integrity": "ok",
+    "nav_rows": 245656
+  }
+}
