@@ -1,0 +1,102 @@
+{
+  "evidence": {
+    "requested_codes": 80,
+    "items": 248,
+    "items_by_fee_type": {
+      "purchase": 93,
+      "redemption": 155
+    },
+    "zero_fee_items": 88,
+    "errors": 24,
+    "error_codes": [
+      "000007",
+      "000022",
+      "000023",
+      "000026",
+      "000027",
+      "000050",
+      "000052",
+      "000060",
+      "000062",
+      "000091",
+      "000092",
+      "000093",
+      "020025",
+      "020027",
+      "020028",
+      "020029",
+      "020035",
+      "020036",
+      "240021",
+      "501003",
+      "501020",
+      "501033",
+      "501035",
+      "501055"
+    ],
+    "skipped": {
+      "期限或费率无法解析/特殊条款": 7,
+      "固定费用/无百分比费率": 24
+    },
+    "validation": {
+      "valid": true,
+      "error_count": 0,
+      "errors": []
+    }
+  },
+  "backfill": {
+    "planned_insert": 224,
+    "skip_existing": 24,
+    "conflict": 0,
+    "inserted_count": 224,
+    "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w2_fee_tiers_20261225_144338.db",
+    "backup_sha256": "10654dcbeee0dae7891c5cfca86e34c7407b72f4094c08e2da1df0aa3f6fe6fe",
+    "backup_integrity_check": "ok",
+    "db_after": {
+      "sha256": "86e43b03235b3fbbd05c468d947423bc36576e48c3cf7eafdefdc0de6ce9759a",
+      "size": 414052352,
+      "mtime_ns": 1798181027876789800,
+      "integrity_check": "ok"
+    }
+  },
+  "coverage_after": {
+    "purchase_shares": 125,
+    "purchase_rows": 267,
+    "redemption_shares": 125,
+    "redemption_rows": 397,
+    "dual_coverage_shares": 125,
+    "total_shares": 149,
+    "missing_dual": 24,
+    "missing_by_lifecycle": {
+      "terminated": 24,
+      "unknown": 0
+    },
+    "missing_codes": [
+      "000007",
+      "000022",
+      "000023",
+      "000026",
+      "000027",
+      "000050",
+      "000052",
+      "000060",
+      "000062",
+      "000091",
+      "000092",
+      "000093",
+      "020025",
+      "020027",
+      "020028",
+      "020029",
+      "020035",
+      "020036",
+      "240021",
+      "501003",
+      "501020",
+      "501033",
+      "501035",
+      "501055"
+    ],
+    "active_dual_coverage": "86/86"
+  }
+}

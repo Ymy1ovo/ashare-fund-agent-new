@@ -1,0 +1,384 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-25T14:46:30+08:00",
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "non_ok_before": 29,
+  "planned_resolve": 13,
+  "remaining_non_ok": 16,
+  "items": [
+    {
+      "quality_id": 33,
+      "check_name": "redemption_fee_missing",
+      "record_key": "000051:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:32",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 3 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "000051",
+        "redemption_rules": 3,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 35,
+      "check_name": "redemption_fee_missing",
+      "record_key": "110020:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:33",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 4 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "110020",
+        "redemption_rules": 4,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 38,
+      "check_name": "redemption_fee_missing",
+      "record_key": "161725:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:35",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 4 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "161725",
+        "redemption_rules": 4,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 41,
+      "check_name": "redemption_fee_missing",
+      "record_key": "012414:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:36",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 2 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "012414",
+        "redemption_rules": 2,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 43,
+      "check_name": "redemption_fee_missing",
+      "record_key": "007300:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:38",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 3 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "007300",
+        "redemption_rules": 3,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 45,
+      "check_name": "redemption_fee_missing",
+      "record_key": "007301:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:39",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 2 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "007301",
+        "redemption_rules": 2,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 47,
+      "check_name": "redemption_fee_missing",
+      "record_key": "110022:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:41",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 4 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "110022",
+        "redemption_rules": 4,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 50,
+      "check_name": "redemption_fee_missing",
+      "record_key": "161005:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:43",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 2 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "161005",
+        "redemption_rules": 2,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 52,
+      "check_name": "redemption_fee_missing",
+      "record_key": "000478:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:46",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 4 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "000478",
+        "redemption_rules": 4,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 55,
+      "check_name": "redemption_fee_missing",
+      "record_key": "000015:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:47",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 3 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "000015",
+        "redemption_rules": 3,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 58,
+      "check_name": "redemption_fee_missing",
+      "record_key": "000016:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:41:49",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 3 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "000016",
+        "redemption_rules": 3,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 60,
+      "check_name": "redemption_fee_missing",
+      "record_key": "000198:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值",
+      "old_checked_at": "2026-11-19T13:42:20",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "当前数据源无赎回费阶梯字段，按规定保持 NULL，未填行业平均值；复核(2026-12-25T14:46:30+08:00)：库内已有 1 条 redemption 费率规则（source=fundf10.eastmoney.com，evidence_level=C），原缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "share_code": "000198",
+        "redemption_rules": 1,
+        "levels": "C",
+        "sources": "fundf10.eastmoney.com"
+      }
+    },
+    {
+      "quality_id": 62,
+      "check_name": "redemption_fee_tier_missing",
+      "record_key": "global:redemption_fee",
+      "old_status": "missing",
+      "old_detail": "赎回费阶梯无任何数据源，rate 保持 NULL，未填行业平均",
+      "old_checked_at": "2026-11-19T13:42:20",
+      "new_status": "ok",
+      "new_severity": "info",
+      "new_detail": "赎回费阶梯无任何数据源，rate 保持 NULL，未填行业平均；复核(2026-12-25T14:46:30+08:00)：库内已有 125 个份额、664 条 purchase/redemption 阶梯规则（evidence_level=C），原全局缺口已补齐。",
+      "new_checked_at": "2026-12-25T14:46:30+08:00",
+      "evidence": {
+        "shares_with_tiers": 125,
+        "tier_rows": 664,
+        "levels": "C"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "quality_id": 34,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "000051:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 36,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "110020:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 39,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "161725:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 42,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "012414:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 44,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "007300:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 46,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "007301:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 48,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "110022:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 51,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "161005:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 53,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "000478:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 56,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "000015:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 59,
+      "check_name": "manager_tenure_unknown",
+      "record_key": "000016:tenure",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 61,
+      "check_name": "liquidated_fund_list_missing",
+      "record_key": "global:liquidated_names",
+      "status": "missing",
+      "severity": "warning",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 63,
+      "check_name": "alipay_purchasable_unknown",
+      "record_key": "global:alipay",
+      "status": "missing",
+      "severity": "info",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 64,
+      "check_name": "nav_gap_over_15d",
+      "record_key": "050002:gap",
+      "status": "warning",
+      "severity": "warning",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 65,
+      "check_name": "nav_gap_over_15d",
+      "record_key": "000001:gap",
+      "status": "warning",
+      "severity": "warning",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    },
+    {
+      "quality_id": 66,
+      "check_name": "nav_gap_over_15d",
+      "record_key": "000037:gap",
+      "status": "warning",
+      "severity": "warning",
+      "reason": "当前库内仍无直接证据或属于不可补造缺口，保持原状"
+    }
+  ],
+  "applied": true,
+  "updated_count": 13,
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w2_quality_20261225_144630.db",
+  "backup_sha256": "86e43b03235b3fbbd05c468d947423bc36576e48c3cf7eafdefdc0de6ce9759a",
+  "backup_integrity_check": "ok",
+  "db_after": {
+    "sha256": "3770f007b5748262714a62fe09b04e867e1c128f06cae33611943efcbc9e4d00",
+    "size": 414052352,
+    "integrity_check": "ok"
+  },
+  "non_ok_after": 16
+}

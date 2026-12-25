@@ -76,6 +76,14 @@ def _parse_percent(text: str) -> float | None:
     return round(float(m.group(1)) / 100.0, 8)
 
 
+def _is_explicit_zero_text(text: str) -> bool:
+    """F10 表格中的显式零费表述（不收取/不收费/--- 且费率列 0.00%）。"""
+    s = str(text or "").strip()
+    if s in {"---", "--", "-", "—", "——", "–"}:
+        return True
+    return any(k in s for k in ("不收取", "不收费", "免收", "不收赎回", "不收申购"))
+
+
 def _parse_amount(text: str) -> float | None:
     s = text.replace(",", "").replace(" ", "")
     m = re.search(r"([0-9]+(?:\.[0-9]+)?)(亿元|万元|亿|万|元)", s)
@@ -199,6 +207,18 @@ def parse_f10_jjfl_tiers(html: str, share_code: str) -> dict[str, Any]:
                 parts = [p.strip() for p in re.split(r"\|", rate_text) if p.strip()]
                 rate = _parse_percent(parts[0]) if parts else None
                 platform = _parse_percent(parts[1]) if len(parts) > 1 else None
+                if rate == 0.0 and _is_explicit_zero_text(range_text):
+                    purchase_rows.append({
+                        "share_code": share_code, "fee_type": "purchase",
+                        "tier_order": order,
+                        "lower_bound": 0.0, "upper_bound": None,
+                        "rate": 0.0, "rate_platform": platform,
+                        "detail_text": f"{range_text} | {rate_text}",
+                        "zero_fee_evidence": (
+                            f"F10费率页申购费率表显示「{range_text}」/「{rate_text}」"),
+                    })
+                    order += 1
+                    continue
                 if bounds is None or rate is None:
                     skipped.append({"fee_type": "purchase", "detail": range_text,
                                     "reason": "区间或费率无法解析"})
@@ -229,6 +249,19 @@ def parse_f10_jjfl_tiers(html: str, share_code: str) -> dict[str, Any]:
                 holding_text, rate_text = cells[0], cells[1]
                 bounds = _parse_holding_range(holding_text)
                 rate = _parse_percent(rate_text)
+                if rate == 0.0 and _is_explicit_zero_text(holding_text):
+                    redemption_rows.append({
+                        "share_code": share_code, "fee_type": "redemption",
+                        "tier_order": order,
+                        "holding_days_min": 0, "holding_days_max": None,
+                        "holding_days_max_inclusive": 0,
+                        "rate": 0.0,
+                        "detail_text": f"{holding_text} | {rate_text}",
+                        "zero_fee_evidence": (
+                            f"F10费率页赎回费率表显示「{holding_text[:160]}」/「{rate_text}」"),
+                    })
+                    order += 1
+                    continue
                 if bounds is None or rate is None:
                     skipped.append({"fee_type": "redemption", "detail": holding_text,
                                     "reason": "期限或费率无法解析/特殊条款"})
@@ -321,7 +354,8 @@ def collect_f10_tier_evidence(share_codes: Iterable[str], *,
                     "fetched_at": page["fetched_at"],
                     "page_sha256": page["page_sha256"],
                     "zero_fee_evidence": (
-                        "F10费率页显示 0.00%" if float(row["rate"]) == 0 else ""),
+                        row.get("zero_fee_evidence")
+                        or ("F10费率页显示 0.00%" if float(row["rate"]) == 0 else "")),
                     "note": (
                         f"F10第三方费率页快照 fetched_at={page['fetched_at']} "
                         f"sha256={page['page_sha256'][:16]}…；未回源官方公告"),

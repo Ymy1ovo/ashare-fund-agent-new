@@ -1,0 +1,279 @@
+{
+  "phase": "3B-47",
+  "policy_version": "3B-47.v1",
+  "status": "blocked",
+  "ready_for_formal_investment": false,
+  "generated_at": "2026-12-25T14:54:32+08:00",
+  "as_of_date": "2026-12-25",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "研究沙盒正式决策就绪度审计：仅检查门禁、数据新鲜度、多窗口后续验证样本、快照稳定性、同类组可靠性与数据完整性；不打开门禁、不修改正式库，不构成正式投资建议或交易指令。",
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "check_count": 7,
+  "checks": [
+    {
+      "key": "gates_open",
+      "title": "三项业务门禁全部开启",
+      "passed": false,
+      "blocking": true,
+      "requirement": "ready_for_backtest / ready_for_formal_ranking / benchmark_fully_reproducible 全部为 true",
+      "value": {
+        "ready_for_backtest": false,
+        "ready_for_formal_ranking": false,
+        "benchmark_fully_reproducible": false
+      },
+      "detail": "当前静态门禁保持关闭；本审计不修改 app/gates.py"
+    },
+    {
+      "key": "nav_freshness",
+      "title": "正式库净值数据新鲜度",
+      "passed": true,
+      "blocking": true,
+      "requirement": "as_of_date 与最新净值日滞后 ≤ 5 天",
+      "value": {
+        "latest_nav_date": "2026-12-24",
+        "as_of_date": "2026-12-25",
+        "lag_days": 1,
+        "max_nav_lag_days": 5
+      },
+      "detail": "最新净值 2026-12-24，as_of_date 2026-12-25，滞后 1 天"
+    },
+    {
+      "key": "validation_samples",
+      "title": "多窗口后续净值验证样本",
+      "passed": false,
+      "blocking": true,
+      "requirement": "至少 1 个判断序列最新快照在 20/60/120 条窗口中至少有 1 个 descriptive_available",
+      "value": {
+        "series_count": 3,
+        "validated_series_count": 0,
+        "descriptive_window_pairs": 0,
+        "min_validated_series": 1,
+        "details": [
+          {
+            "series_key": "peer_group:active_equity|中证800",
+            "snapshot_id": "decision_snapshot_2026-12-25_peer_group_46b0fb3ca4c9",
+            "status": "insufficient_evidence",
+            "descriptive_window_pairs": 0
+          },
+          {
+            "series_key": "single:000509",
+            "snapshot_id": "decision_snapshot_2026-12-25_single_8e4511af8e55",
+            "status": "insufficient_evidence",
+            "descriptive_window_pairs": 0
+          },
+          {
+            "series_key": "single:001938",
+            "snapshot_id": "decision_snapshot_2026-12-25_single_001ff1da459c",
+            "status": "insufficient_evidence",
+            "descriptive_window_pairs": 0
+          }
+        ]
+      },
+      "detail": "已验证序列 0/3，可用窗口对 0 个"
+    },
+    {
+      "key": "stability_samples",
+      "title": "跨日判断快照稳定性样本",
+      "passed": true,
+      "blocking": true,
+      "requirement": "至少 1 个序列具有 ≥2 个快照日且状态为 stable 或 changed_explained",
+      "value": {
+        "series_count": 3,
+        "stable_ready_series_count": 3,
+        "stability_status_counts": {
+          "stable": 3
+        },
+        "min_stability_series": 1
+      },
+      "detail": "可用稳定序列 3/3；状态分布 {'stable': 3}"
+    },
+    {
+      "key": "peer_reliability",
+      "title": "同类组高可靠性覆盖",
+      "passed": false,
+      "blocking": true,
+      "requirement": "至少 1 个 high 可靠性同类组",
+      "value": {
+        "reliability_counts": {
+          "blocked": 7,
+          "low": 9,
+          "medium": 12,
+          "high": 0
+        },
+        "high_reliability_groups": 0,
+        "group_count": 28,
+        "min_high_reliability_groups": 1
+      },
+      "detail": "high 可靠性同类组 0/28"
+    },
+    {
+      "key": "data_completeness_p1",
+      "title": "数据完整性 P1 项清零",
+      "passed": false,
+      "blocking": true,
+      "requirement": "数据完整性优先级 P1 项 = 0",
+      "value": {
+        "p1_item_count": 3,
+        "p1_item_ids": [
+          "fee:purchase_redeem_coverage",
+          "audit:holding_period_structured_data",
+          "peer:reliability_blocked_low"
+        ]
+      },
+      "detail": "P1 项 3 个：['fee:purchase_redeem_coverage', 'audit:holding_period_structured_data', 'peer:reliability_blocked_low']"
+    },
+    {
+      "key": "data_quality_non_ok",
+      "title": "数据质量非 ok 记录清零",
+      "passed": false,
+      "blocking": true,
+      "requirement": "fund_data_quality 非 ok 记录 = 0",
+      "value": {
+        "data_quality_non_ok_count": 16
+      },
+      "detail": "非 ok 记录 16 条"
+    }
+  ],
+  "blocking_reason_count": 5,
+  "blocking_reasons": [
+    "gates_open: 当前静态门禁保持关闭；本审计不修改 app/gates.py",
+    "validation_samples: 已验证序列 0/3，可用窗口对 0 个",
+    "peer_reliability: high 可靠性同类组 0/28",
+    "data_completeness_p1: P1 项 3 个：['fee:purchase_redeem_coverage', 'audit:holding_period_structured_data', 'peer:reliability_blocked_low']",
+    "data_quality_non_ok: 非 ok 记录 16 条"
+  ],
+  "summary": {
+    "latest_nav_date": "2026-12-24",
+    "lag_days": 1,
+    "series_count": 3,
+    "validated_series_count": 0,
+    "descriptive_window_pairs": 0,
+    "stable_ready_series_count": 3,
+    "stability_status_counts": {
+      "stable": 3
+    },
+    "high_reliability_groups": 0,
+    "peer_reliability_counts": {
+      "blocked": 7,
+      "low": 9,
+      "medium": 12,
+      "high": 0
+    },
+    "p1_item_count": 3,
+    "data_quality_non_ok_count": 16
+  },
+  "next_priority_ids": [
+    "fee:purchase_redeem_coverage",
+    "audit:holding_period_structured_data",
+    "peer:reliability_blocked_low"
+  ],
+  "next_p1_items": [
+    {
+      "item_id": "fee:purchase_redeem_coverage",
+      "priority": "P1",
+      "category": "fee_coverage",
+      "title": "申购/赎回费率双覆盖不足",
+      "count": 24,
+      "detail": "purchase+redemption 双覆盖 125/149，缺 24 个份额",
+      "why_it_matters": "费率缺失时成本对照与回测 fail-closed 或显示 N/A",
+      "next_action": "按官方公告/费率页补录 fund_fee_rules 并按需补生效日；不填 0",
+      "can_auto_fix": false,
+      "evidence_required": true
+    },
+    {
+      "item_id": "audit:holding_period_structured_data",
+      "priority": "P1",
+      "category": "holding_period",
+      "title": "持有期天数缺少结构化数据",
+      "count": null,
+      "detail": "名称含持有期/定开特征份额 12 个；结构化表 available=False，规则数=None；min_holding 非空=0",
+      "why_it_matters": "影响持有期锁定/滚动持有规则与条件性回测完整性",
+      "next_action": "补充 fund_holding_period_rules 结构化规则或显式手工配置；禁止从名称推断天数",
+      "can_auto_fix": false,
+      "evidence_required": true
+    },
+    {
+      "item_id": "peer:reliability_blocked_low",
+      "priority": "P1",
+      "category": "peer_group_reliability",
+      "title": "同类组可靠性为 blocked/low",
+      "count": 16,
+      "detail": "同类组 28 组：blocked=7 / low=9 / medium=12 / high=0",
+      "examples": [
+        {
+          "peer_key": "active_equity|unknown",
+          "reliability_level": "blocked",
+          "member_count": 4,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "verifiable_group=False",
+            "分组来源未知（'unknown'）"
+          ]
+        },
+        {
+          "peer_key": "bond_mixed|unknown",
+          "reliability_level": "blocked",
+          "member_count": 2,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "分组来源未知（'unknown'）",
+            "基准置信度不足（'none'）"
+          ]
+        },
+        {
+          "peer_key": "bond_pure|unknown",
+          "reliability_level": "blocked",
+          "member_count": 12,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "分组来源未知（'unknown'）",
+            "基准置信度不足（'none'）"
+          ]
+        },
+        {
+          "peer_key": "etf_linked|broad|unknown",
+          "reliability_level": "blocked",
+          "member_count": 1,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "verifiable_group=False",
+            "分组来源未知（'unknown'）"
+          ]
+        },
+        {
+          "peer_key": "etf_linked|unknown|unknown",
+          "reliability_level": "blocked",
+          "member_count": 2,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "verifiable_group=False",
+            "分组来源未知（'unknown'）"
+          ]
+        }
+      ],
+      "why_it_matters": "影响同类组批量判断与组内对照的可验证性",
+      "next_action": "补全基金基准映射/指数族或来源证据并等待成员扩展；禁止通过改数据抬升等级",
+      "can_auto_fix": false,
+      "evidence_required": true
+    }
+  ],
+  "limitations": [
+    "本审计只判断证据是否满足预设就绪条件，不修改门禁静态策略；门禁开启必须另行审计与授权",
+    "不自动补数据、不写正式库、不伪造数据；P1 项需官方来源与授权后补录",
+    "即使全部检查通过，仍需人工复核并单独评审门禁放行，不构成正式投资建议或交易指令"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "size_bytes": 414052352,
+  "integrity_check": "ok",
+  "file_sha256": "3770f007b5748262714a62fe09b04e867e1c128f06cae33611943efcbc9e4d00",
+  "nav_rows": 312935,
+  "latest_nav_date": "2026-12-24",
+  "fee_coverage": {
+    "custody": {
+      "shares": 149,
+      "rows": 149
+    },
+    "management": {
+      "shares": 149,
+      "rows": 149
+    },
+    "purchase": {
+      "shares": 125,
+      "rows": 267
+    },
+    "redemption": {
+      "shares": 125,
+      "rows": 397
+    },
+    "sales_service": {
+      "shares": 126,
+      "rows": 126
+    }
+  },
+  "quality_counts": {
+    "missing": 13,
+    "ok": 18,
+    "warning": 3
+  },
+  "non_ok": 16,
+  "gates": {}
+}

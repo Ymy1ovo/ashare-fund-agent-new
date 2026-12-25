@@ -919,7 +919,7 @@ def business_fingerprint() -> dict:
 
 
 EXPECTED_BUSINESS = {
-    "fund_master": 120, "fund_nav_daily": 245656,
+    "fund_master": 120, "fund_nav_daily": 312935,
     "index_master": 10, "index_daily": 50603,
     "index_daily_suspect": 11,
 }

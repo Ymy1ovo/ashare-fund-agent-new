@@ -178,6 +178,45 @@ def test_apply_tier_backfill_backup_and_idempotent(tmp_path):
     assert conflict["summary"]["conflict"] == 1
 
 
+def test_parse_explicit_zero_fee_flat_rows():
+    html = """
+    <html><body>
+    <div><h4><label>申购费率</label></h4>
+    <table><tr><th>适用金额</th><th>费率</th></tr>
+      <tr><td>---</td><td>0.00%</td></tr>
+    </table></div>
+    <div><h4><label>赎回费率</label></h4>
+    <table><tr><th>适用期限</th><th>赎回费率</th></tr>
+      <tr><td>本基金不收取赎回费用。</td><td>0.00%</td></tr>
+      <tr><td>强制赎回条款（特殊情形）</td><td>1.00%</td></tr>
+    </table></div>
+    </body></html>
+    """
+    p = parse_f10_jjfl_tiers(html, "000009")
+    assert len(p["purchase"]) == 1
+    row = p["purchase"][0]
+    assert row["rate"] == 0.0 and row["lower_bound"] == 0.0
+    assert row["upper_bound"] is None and "0.00%" in row["zero_fee_evidence"]
+    assert len(p["redemption"]) == 1
+    rrow = p["redemption"][0]
+    assert rrow["rate"] == 0.0 and rrow["holding_days_min"] == 0
+    assert rrow["holding_days_max"] is None
+    assert "不收取赎回费用" in rrow["zero_fee_evidence"]
+    assert any(s["fee_type"] == "redemption" and "强制赎回" in s["detail"]
+               for s in p["skipped"])
+
+    # 赎回费表 --- / 0.00% 同样视为显式零费
+    p2 = parse_f10_jjfl_tiers(
+        html.replace("本基金不收取赎回费用。", "---"), "010006")
+    assert len(p2["redemption"]) == 1
+    assert p2["redemption"][0]["rate"] == 0.0
+    ev = collect_f10_tier_evidence(
+        ["000009"], transport=lambda u, t: (html.encode("utf-8"), 200))
+    assert len(ev["items"]) == 2 and not ev["errors"]
+    v = validate_tier_manifest(ev)
+    assert v["valid"] is True, v["errors"]
+
+
 def test_list_tier_gap_codes_excludes_terminated(tmp_path):
     db = _create_db(tmp_path / "fund.db")
     codes = list_tier_gap_codes(db)

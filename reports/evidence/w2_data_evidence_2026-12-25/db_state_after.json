@@ -1,0 +1,23 @@
+{
+  "db_path": "data/fund_agent.db",
+  "size_bytes": 414052352,
+  "file_sha256": "3770f007b5748262714a62fe09b04e867e1c128f06cae33611943efcbc9e4d00",
+  "integrity_check": "ok",
+  "content_fingerprint_sha256": "b1c66e073511f66065c80cec54f6c30dde5401ef2488f9c26079a0ceb2bb6de0",
+  "row_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 312935,
+    "fund_dividends": 376,
+    "fund_manager_history": 21,
+    "fund_aum_history": 683,
+    "fund_fee_rules": 1088,
+    "fund_subscription_status": 12,
+    "fund_lifecycle_events": 49,
+    "fund_data_quality": 34
+  },
+  "backups": [
+    "data/backups/fund_agent.backup_w2_fee_tiers_20261225_144338.db",
+    "data/backups/fund_agent.backup_w2_quality_20261225_144630.db"
+  ]
+}

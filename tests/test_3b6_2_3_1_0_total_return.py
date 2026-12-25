@@ -424,7 +424,7 @@ union all select 'index_daily_fp',
 
 EXPECTED_BUSINESS_FINGERPRINT = {
     "fund_master": 120,
-    "fund_nav_daily": 245656,
+    "fund_nav_daily": 312935,
     "index_master": 10,
     "index_daily": 50603,
     "index_daily_suspect": 11,

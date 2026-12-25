@@ -1,5 +1,15 @@
 # 变更日志
 
+## 2026-12-25 — 维护/W2：F10 交易费率阶梯补全、质量记录复核与同类组证据审计（授权）
+- 授权与边界：延续用户授权，在备份与历史值保护下做证据补录；不伪造/不填 0；未改 `app/gates.py`；不宣称可正式投资。
+- `f10_tier_backfill.py` 新增显式零费平档解析（`---`/不收取 + `0.00%` 生成显式零费 purchase/redemption 规则并保留 `zero_fee_evidence` 原文）；固定费用、后端表与特殊条款仍跳过；新增测试（3B-35 专项 5 passed）。
+- F10 阶梯补录：采集 80 个缺失份额（17 活跃 + 63 终止），56 份额解析、248 items（purchase 93 / redemption 155，其中零费 88）、24 终止份额 F10 无阶梯表记 error；dry-run 224 插入/24 跳过/0 冲突；备份 `fund_agent.backup_w2_fee_tiers_20261225_144338.db`（SHA `10654dcb…`，413,810,688 字节，integrity ok）后事务插入 224 条；purchase 69→125 份额（267 行）、redemption 79→125（397 行）、双覆盖 69→125/149（活跃 86/86 全覆盖，缺 24 全为终止份额）；应用后 SHA `86e43b03…`、414,052,352 字节、integrity ok。
+- 新增 `scripts/reconcile_quality_records.py` + `tests/test_w2_quality_reconciliation.py`：仅对已有直接数据的旧缺口记录复核收敛（12 条 `redemption_fee_missing` + 1 条全局 `redemption_fee_tier_missing` 更新为 ok，保留原明细并追加证据）；备份 `fund_agent.backup_w2_quality_20261225_144630.db`（SHA `86e43b03…`，integrity ok）后更新 13 条；非 ok 29→16（余 11 经理任职、1 清盘名录、1 支付宝状态、3 历史 NAV 缺口）；最终库 SHA `3770f007…`、414,052,352 字节、integrity ok，内容指纹 `b1c66e07…`（更新 4 个指纹测试与 10 个旧 NAV 行数基线测试 245656→312935）。
+- 同类组证据（只读未写库）：F10 jbgk 采集 41 个指数类份额“跟踪标的”，41/41 成功、37 个识别为 high 族（4 个科创50未识别）；0/28 high 未变；两个 n=5 组仅缺 tracking_index，系统性回填方案与证据留档待确认（涉及历史 `has_tracking_index==0` 断言，不通过改数据抬等级）。
+- 审计复检（as_of 2026-12-25）：readiness 仍 `blocked` 5 项（nav freshness、stability 通过；validation 0/3；peer high 0/28；gates closed）；优先级 P1=3/P2=3/P3=1：fee 缺口 80→24、quality 非 ok 29→16；其余（holding、sales_service 23、peer）未变。
+- 测试：3B-35 专项 `5 passed`、质量复核专项 `1 passed`；20 个相关测试文件 **596 passed, 1 warning in 172.47s**；`compileall` 退出码 0；本步为数据治理维护，未跑完整 pytest。
+- 报告：`reports/w2_fee_tiers_quality_reconciliation.md`；证据：`reports/evidence/w2_fee_tiers_2026-12-25/`、`w2_quality_reconciliation_2026-12-25/`、`w2_peer_tracking_index_2026-12-25/`、`w2_data_evidence_2026-12-25/`。
+
 ## 2026-12-25 — 维护/W1：正式库初始增量刷新与每日收盘流水线定时任务（授权）
 - 授权与边界：按用户 2026-12-25 明确授权，在备份与历史值保护下执行正式库增量刷新；不修改 `app/gates.py`、不重建/覆盖库、不伪造数据/不填 0；所有输出保持 `research_only=True`、`is_formal_advice=False`。
 - 新增 `scripts/daily_formal_pipeline.py`（交易日判断→备份→研究池净值增量刷新→前瞻观察（21:00 后未采集时）→默认快照归档→只读就绪度复检→summary/日志→可选自动提交推送）与 `scripts/register_daily_task.ps1`；新增 Windows 计划任务 `JjAgentDailyPipeline`（每天 23:00，Interactive only，`StartWhenAvailable`、3 小时上限、`MultipleInstances=IgnoreNew`，动作 `.venv\Scripts\python.exe scripts\daily_formal_pipeline.py`）。
