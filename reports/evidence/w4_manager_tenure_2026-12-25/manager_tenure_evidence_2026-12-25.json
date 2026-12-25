@@ -1,0 +1,621 @@
+{
+  "phase": "W4",
+  "generated_at": "2026-12-25T09:15:10+00:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "source": "fundf10.eastmoney.com/jjjl",
+  "source_name": "天天基金F10基金经理变动页",
+  "evidence_level": "C",
+  "disclaimer": "基金经理任职区间取自天天基金 F10 基金经理变动一览页（第三方平台，非基金管理人公告原件）；证据等级 C（third_party_platform），不代表官方证据；同一经理连续出现的相邻区间合并为一段，任职期间/任职回报仅供核对。",
+  "requested_codes": [
+    "000015",
+    "000051",
+    "000478",
+    "007300",
+    "110020",
+    "110022",
+    "161005",
+    "161725"
+  ],
+  "items": [
+    {
+      "fund_code": "000015",
+      "manager_name": "韩会永",
+      "start_date": "2013-03-08",
+      "end_date": "2017-09-07",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2013-03-08",
+          "end_date": "2017-09-07",
+          "period_text": "4年又184天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_000015.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "43db9848a31b4d919be09e28f8696c2a68be06a786866c9d06ea19b3b3f08dd6"
+    },
+    {
+      "fund_code": "000015",
+      "manager_name": "柳万军",
+      "start_date": "2017-09-08",
+      "end_date": null,
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2017-09-08",
+          "end_date": null,
+          "period_text": "9年又110天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_000015.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "43db9848a31b4d919be09e28f8696c2a68be06a786866c9d06ea19b3b3f08dd6"
+    },
+    {
+      "fund_code": "000051",
+      "manager_name": "张弘弢",
+      "start_date": "2009-07-10",
+      "end_date": "2024-11-24",
+      "period_count": 3,
+      "periods": [
+        {
+          "start_date": "2009-07-10",
+          "end_date": "2017-03-23",
+          "period_text": "7年又258天"
+        },
+        {
+          "start_date": "2017-03-24",
+          "end_date": "2017-04-16",
+          "period_text": "23天"
+        },
+        {
+          "start_date": "2017-04-17",
+          "end_date": "2024-11-24",
+          "period_text": "7年又223天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_000051.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "f31d0a515c849b39682a5c4ac802d12444a9f410be35b139769dd85df096977c"
+    },
+    {
+      "fund_code": "000051",
+      "manager_name": "方军",
+      "start_date": "2009-07-10",
+      "end_date": "2017-03-23",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2009-07-10",
+          "end_date": "2017-03-23",
+          "period_text": "7年又258天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_000051.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "f31d0a515c849b39682a5c4ac802d12444a9f410be35b139769dd85df096977c"
+    },
+    {
+      "fund_code": "000051",
+      "manager_name": "赵宗庭",
+      "start_date": "2017-04-17",
+      "end_date": null,
+      "period_count": 2,
+      "periods": [
+        {
+          "start_date": "2017-04-17",
+          "end_date": "2024-11-24",
+          "period_text": "7年又223天"
+        },
+        {
+          "start_date": "2024-11-25",
+          "end_date": null,
+          "period_text": "2年又30天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_000051.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "f31d0a515c849b39682a5c4ac802d12444a9f410be35b139769dd85df096977c"
+    },
+    {
+      "fund_code": "000478",
+      "manager_name": "叶乐天",
+      "start_date": "2014-01-27",
+      "end_date": null,
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2014-01-27",
+          "end_date": null,
+          "period_text": "12年又335天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_000478.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "6ff22196028c9c6cf3a6217126255e1a3dc4425c7b2c27b14701e88bc8188885"
+    },
+    {
+      "fund_code": "007300",
+      "manager_name": "黄欣",
+      "start_date": "2019-06-26",
+      "end_date": null,
+      "period_count": 2,
+      "periods": [
+        {
+          "start_date": "2019-06-26",
+          "end_date": "2020-08-12",
+          "period_text": "1年又48天"
+        },
+        {
+          "start_date": "2020-08-13",
+          "end_date": null,
+          "period_text": "6年又135天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_007300.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "aac097eb7f548b96002e8240683f4823a5e9423b5ed122802493c28e72331fb9"
+    },
+    {
+      "fund_code": "007300",
+      "manager_name": "章椹元",
+      "start_date": "2020-08-13",
+      "end_date": null,
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2020-08-13",
+          "end_date": null,
+          "period_text": "6年又135天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_007300.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "aac097eb7f548b96002e8240683f4823a5e9423b5ed122802493c28e72331fb9"
+    },
+    {
+      "fund_code": "110020",
+      "manager_name": "林飞",
+      "start_date": "2009-08-26",
+      "end_date": "2010-12-31",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2009-08-26",
+          "end_date": "2010-12-31",
+          "period_text": "1年又127天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "fund_code": "110020",
+      "manager_name": "张胜记",
+      "start_date": "2011-01-01",
+      "end_date": "2013-11-13",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2011-01-01",
+          "end_date": "2013-11-13",
+          "period_text": "2年又317天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "fund_code": "110020",
+      "manager_name": "林伟斌",
+      "start_date": "2013-11-14",
+      "end_date": "2017-06-22",
+      "period_count": 2,
+      "periods": [
+        {
+          "start_date": "2013-11-14",
+          "end_date": "2016-04-15",
+          "period_text": "2年又153天"
+        },
+        {
+          "start_date": "2016-04-16",
+          "end_date": "2017-06-22",
+          "period_text": "1年又67天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "fund_code": "110020",
+      "manager_name": "余海燕",
+      "start_date": "2016-04-16",
+      "end_date": null,
+      "period_count": 4,
+      "periods": [
+        {
+          "start_date": "2016-04-16",
+          "end_date": "2017-06-22",
+          "period_text": "1年又67天"
+        },
+        {
+          "start_date": "2017-06-23",
+          "end_date": "2020-03-17",
+          "period_text": "2年又268天"
+        },
+        {
+          "start_date": "2020-03-18",
+          "end_date": "2022-12-14",
+          "period_text": "2年又271天"
+        },
+        {
+          "start_date": "2022-12-15",
+          "end_date": null,
+          "period_text": "4年又11天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "fund_code": "110020",
+      "manager_name": "杨俊",
+      "start_date": "2017-06-23",
+      "end_date": "2020-03-17",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2017-06-23",
+          "end_date": "2020-03-17",
+          "period_text": "2年又268天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "fund_code": "110020",
+      "manager_name": "庞亚平",
+      "start_date": "2022-12-15",
+      "end_date": null,
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2022-12-15",
+          "end_date": null,
+          "period_text": "4年又11天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "fund_code": "110022",
+      "manager_name": "刘芳洁",
+      "start_date": "2010-08-20",
+      "end_date": "2012-11-23",
+      "period_count": 2,
+      "periods": [
+        {
+          "start_date": "2010-08-20",
+          "end_date": "2012-09-27",
+          "period_text": "2年又39天"
+        },
+        {
+          "start_date": "2012-09-28",
+          "end_date": "2012-11-23",
+          "period_text": "56天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110022.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "9e9aae153d026cf4ac861b511bb5a3d344aacbd5bfb5486963e106e29c973c57"
+    },
+    {
+      "fund_code": "110022",
+      "manager_name": "萧楠",
+      "start_date": "2012-09-28",
+      "end_date": null,
+      "period_count": 6,
+      "periods": [
+        {
+          "start_date": "2012-09-28",
+          "end_date": "2012-11-23",
+          "period_text": "56天"
+        },
+        {
+          "start_date": "2012-11-24",
+          "end_date": "2013-04-26",
+          "period_text": "153天"
+        },
+        {
+          "start_date": "2013-04-27",
+          "end_date": "2015-01-09",
+          "period_text": "1年又257天"
+        },
+        {
+          "start_date": "2015-01-10",
+          "end_date": "2021-01-15",
+          "period_text": "6年又7天"
+        },
+        {
+          "start_date": "2021-01-16",
+          "end_date": "2025-04-11",
+          "period_text": "4年又86天"
+        },
+        {
+          "start_date": "2025-04-12",
+          "end_date": null,
+          "period_text": "1年又257天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110022.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "9e9aae153d026cf4ac861b511bb5a3d344aacbd5bfb5486963e106e29c973c57"
+    },
+    {
+      "fund_code": "110022",
+      "manager_name": "蔡海洪",
+      "start_date": "2013-04-27",
+      "end_date": "2015-01-09",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2013-04-27",
+          "end_date": "2015-01-09",
+          "period_text": "1年又257天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110022.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "9e9aae153d026cf4ac861b511bb5a3d344aacbd5bfb5486963e106e29c973c57"
+    },
+    {
+      "fund_code": "110022",
+      "manager_name": "王元春",
+      "start_date": "2021-01-16",
+      "end_date": "2025-04-11",
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2021-01-16",
+          "end_date": "2025-04-11",
+          "period_text": "4年又86天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_110022.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "9e9aae153d026cf4ac861b511bb5a3d344aacbd5bfb5486963e106e29c973c57"
+    },
+    {
+      "fund_code": "161005",
+      "manager_name": "朱少醒",
+      "start_date": "2005-11-16",
+      "end_date": null,
+      "period_count": 1,
+      "periods": [
+        {
+          "start_date": "2005-11-16",
+          "end_date": null,
+          "period_text": "21年又44天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_161005.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "8c43442458debabba56a65e35e06862c6b3663001de88faeb8927ea69d730a3c"
+    },
+    {
+      "fund_code": "161725",
+      "manager_name": "王平",
+      "start_date": "2015-05-27",
+      "end_date": "2016-12-02",
+      "period_count": 3,
+      "periods": [
+        {
+          "start_date": "2015-05-27",
+          "end_date": "2016-04-18",
+          "period_text": "327天"
+        },
+        {
+          "start_date": "2016-04-19",
+          "end_date": "2016-05-18",
+          "period_text": "29天"
+        },
+        {
+          "start_date": "2016-05-19",
+          "end_date": "2016-12-02",
+          "period_text": "197天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_161725.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "addcaf06f4480b710ff3fdfbbc5cb8b7f26fd23525859fdb2a6ec24f4d2c4cd0"
+    },
+    {
+      "fund_code": "161725",
+      "manager_name": "王立立",
+      "start_date": "2015-05-27",
+      "end_date": "2016-05-18",
+      "period_count": 2,
+      "periods": [
+        {
+          "start_date": "2015-05-27",
+          "end_date": "2016-04-18",
+          "period_text": "327天"
+        },
+        {
+          "start_date": "2016-04-19",
+          "end_date": "2016-05-18",
+          "period_text": "29天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_161725.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "addcaf06f4480b710ff3fdfbbc5cb8b7f26fd23525859fdb2a6ec24f4d2c4cd0"
+    },
+    {
+      "fund_code": "161725",
+      "manager_name": "陈剑波",
+      "start_date": "2016-04-19",
+      "end_date": "2017-09-04",
+      "period_count": 4,
+      "periods": [
+        {
+          "start_date": "2016-04-19",
+          "end_date": "2016-05-18",
+          "period_text": "29天"
+        },
+        {
+          "start_date": "2016-05-19",
+          "end_date": "2016-12-02",
+          "period_text": "197天"
+        },
+        {
+          "start_date": "2016-12-03",
+          "end_date": "2017-08-21",
+          "period_text": "261天"
+        },
+        {
+          "start_date": "2017-08-22",
+          "end_date": "2017-09-04",
+          "period_text": "13天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_161725.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "addcaf06f4480b710ff3fdfbbc5cb8b7f26fd23525859fdb2a6ec24f4d2c4cd0"
+    },
+    {
+      "fund_code": "161725",
+      "manager_name": "侯昊",
+      "start_date": "2017-08-22",
+      "end_date": null,
+      "period_count": 2,
+      "periods": [
+        {
+          "start_date": "2017-08-22",
+          "end_date": "2017-09-04",
+          "period_text": "13天"
+        },
+        {
+          "start_date": "2017-09-05",
+          "end_date": null,
+          "period_text": "9年又113天"
+        }
+      ],
+      "source_name": "天天基金F10基金经理变动页",
+      "source_url": "http://fundf10.eastmoney.com/jjjl_161725.html",
+      "evidence_level": "C",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "addcaf06f4480b710ff3fdfbbc5cb8b7f26fd23525859fdb2a6ec24f4d2c4cd0"
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "pages": [
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_000015.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "43db9848a31b4d919be09e28f8696c2a68be06a786866c9d06ea19b3b3f08dd6"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_000051.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "f31d0a515c849b39682a5c4ac802d12444a9f410be35b139769dd85df096977c"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_000478.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "6ff22196028c9c6cf3a6217126255e1a3dc4425c7b2c27b14701e88bc8188885"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_007300.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "aac097eb7f548b96002e8240683f4823a5e9423b5ed122802493c28e72331fb9"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_110020.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "c34dc4457ce38ab2239ec98307c86c3dce7da418047711faf075307aa66060d0"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_110022.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "9e9aae153d026cf4ac861b511bb5a3d344aacbd5bfb5486963e106e29c973c57"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_161005.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "8c43442458debabba56a65e35e06862c6b3663001de88faeb8927ea69d730a3c"
+    },
+    {
+      "ok": true,
+      "url": "http://fundf10.eastmoney.com/jjjl_161725.html",
+      "fetched_at": "2026-12-25T09:15:10+00:00",
+      "page_sha256": "addcaf06f4480b710ff3fdfbbc5cb8b7f26fd23525859fdb2a6ec24f4d2c4cd0"
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "error_count": 0,
+    "errors": []
+  }
+}

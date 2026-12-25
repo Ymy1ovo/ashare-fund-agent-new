@@ -364,7 +364,7 @@ def test_no_database_write():
 def test_database_fingerprint_unchanged():
     from app.fund.ingest_user_funds import db_fingerprint
     assert db_fingerprint()["sha256"] == (
-        "8fe04aa80e9739ca9bdb822976dc7f5bff9444663f495aa65ad0d958d6bc731e")
+        "32ca693f6d402bd6e097086135d1743a282258a3bd3fd6c750744a04b79418e1")
 
 
 def test_test_file_has_no_vacuous_assertions():

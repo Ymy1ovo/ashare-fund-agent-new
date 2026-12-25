@@ -91,6 +91,37 @@ def plan_reconciliation(db_path: Path | str) -> dict[str, Any]:
                                      "tier_rows": int(fr["rows"]),
                                      "levels": fr["levels"]},
                     }
+            elif cn == "manager_tenure_unknown":
+                code = rk.split(":", 1)[0]
+                fr_row = con.execute(
+                    "SELECT fund_id FROM fund_share_classes WHERE share_class_code=?",
+                    (code,)).fetchone()
+                if fr_row is not None:
+                    fid = int(fr_row["fund_id"])
+                    fr = con.execute(
+                        "SELECT COUNT(*) AS total, "
+                        "SUM(CASE WHEN end_date IS NULL THEN 1 ELSE 0 END) AS current, "
+                        "GROUP_CONCAT(DISTINCT source) AS sources, "
+                        "GROUP_CONCAT(DISTINCT evidence_level) AS levels "
+                        "FROM fund_manager_history WHERE fund_id=? "
+                        "AND start_date IS NOT NULL AND TRIM(start_date)<>''",
+                        (fid,)).fetchone()
+                    total = int(fr["total"] or 0)
+                    current = int(fr["current"] or 0)
+                    if total > 0 and current > 0:
+                        resolved = {
+                            "new_status": "ok", "new_severity": "info",
+                            "new_detail": (
+                                f"{r['detail']}；复核({now})：fund_manager_history 已有 "
+                                f"{total} 条带任职起始日记录（现任 {current} 条），"
+                                f"source={fr['sources']}，evidence_level={fr['levels']}，"
+                                "经理任职起止日期缺口已补齐。"),
+                            "evidence": {"fund_id": fid,
+                                         "dated_rows": total,
+                                         "current_dated_rows": current,
+                                         "sources": fr["sources"],
+                                         "levels": fr["levels"]},
+                        }
             if resolved:
                 items.append({
                     "quality_id": int(r["quality_id"]),

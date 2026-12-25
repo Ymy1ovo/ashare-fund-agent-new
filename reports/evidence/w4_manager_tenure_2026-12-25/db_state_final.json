@@ -1,0 +1,58 @@
+{
+  "size_bytes": 414076928,
+  "integrity_check": "ok",
+  "manager_history_rows": 35,
+  "manager_history_by_source": {
+    "akshare.fund_individual_basic_info_xq": 8,
+    "eastmoney.announcement.official_text": 13,
+    "fundf10.eastmoney.com/jjjl": 14
+  },
+  "manager_history_dated_rows": 26,
+  "nav_rows": 312935,
+  "latest_nav_date": "2026-12-24",
+  "quality_counts": {
+    "missing": 2,
+    "ok": 29,
+    "warning": 3
+  },
+  "non_ok": 5,
+  "remaining_non_ok": [
+    {
+      "quality_id": 61,
+      "check_name": "liquidated_fund_list_missing",
+      "record_key": "global:liquidated_names",
+      "status": "missing",
+      "severity": "warning"
+    },
+    {
+      "quality_id": 63,
+      "check_name": "alipay_purchasable_unknown",
+      "record_key": "global:alipay",
+      "status": "missing",
+      "severity": "info"
+    },
+    {
+      "quality_id": 64,
+      "check_name": "nav_gap_over_15d",
+      "record_key": "050002:gap",
+      "status": "warning",
+      "severity": "warning"
+    },
+    {
+      "quality_id": 65,
+      "check_name": "nav_gap_over_15d",
+      "record_key": "000001:gap",
+      "status": "warning",
+      "severity": "warning"
+    },
+    {
+      "quality_id": 66,
+      "check_name": "nav_gap_over_15d",
+      "record_key": "000037:gap",
+      "status": "warning",
+      "severity": "warning"
+    }
+  ],
+  "file_sha256": "1678f86abbfe238e5ffe2713a29589251dcc679026f28df2de9fe92182116f9b",
+  "content_fingerprint_sha256": "32ca693f6d402bd6e097086135d1743a282258a3bd3fd6c750744a04b79418e1"
+}

@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-25 — 维护/W4：按 F10 经理变动页补录任职区间并收敛 11 条经理任职质量记录（授权）
+- 新增 `app/fund_research_workbench/f10_manager_backfill.py`、`scripts/backfill_manager_tenure.py`、`tests/test_w2_manager_tenure.py`：解析 F10 `jjjl` 经理变动一览，同一经理连续区间合并为一段任职（“至今”→end NULL），按自然键 `(fund_id, manager_name, start_date)` 跳过已有 A-/xueqiu 记录、仅新增缺失区间；备份后事务写入。
+- 采集：`--from-quality` 推导 8 个唯一基金（11 个质量记录份额代码中 3 对为同一基金不同份额）；8/8 页面成功、23 条合并任职区间、errors=0、validation valid。
+- 正式库：dry-run `planned_insert=14 / skip_existing=9 / conflict=0`；备份 `fund_agent.backup_w4_manager_tenure_20261225_171532.db`（SHA `23b77fbd…`，integrity ok）后插入 14 行；`fund_manager_history` 21→35 行；幂等 skip 23；应用后 SHA `76c04843…`、414,072,832 字节、integrity ok。
+- 质量复核扩展 `manager_tenure_unknown` 分支（仅当对应基金已有带 start_date 记录时收敛）；备份 `fund_agent.backup_w4_quality_20261225_171615.db`（SHA `76c04843…`，integrity ok）后更新 11 条为 ok（保留原明细 + 追加复核证据）；非 ok **16→5**（ok 29 / missing 2 / warning 3）；余 1 清盘名录、1 支付宝状态、3 历史 NAV 缺口。最终库 414,076,928 字节、SHA `1678f86a…`、integrity ok；内容指纹 `32ca693f…`（4 个指纹测试同步）。
+- 复检：readiness 仍 `blocked` 4 项（gates_open、validation_samples 0/3、data_completeness_p1 3 项、data_quality_non_ok 5 条）；P1=3 / P2=2（quality 5、sales_service 23）/ P3=1；peer high 2/28、nav freshness/stability 通过；三门禁保持 False，不宣称可正式投资。
+- 测试：经理任职 + 质量复核专项 `3 passed in 26.98s`；相关回归 23 文件 **603 passed, 1 warning in 214.61s**；`compileall` 退出码 0；本步为数据治理维护，未跑完整 pytest。
+- 报告：`reports/w4_manager_tenure_backfill.md`；证据：`reports/evidence/w4_manager_tenure_2026-12-25/`。
+
 ## 2026-12-25 — 维护/W3：按 F10 证据系统性回填 tracking_index 与同类组高可靠性达标（授权）
 - 用户 2026-12-25 回复“授权，你继续做吧”，授权系统性回填指数类跟踪标的；备份 `fund_agent.backup_w3_tracking_index_20261225_150211.db`（SHA `3770f007…`，integrity ok）后事务更新 38 个基金（覆盖 41 个份额）的 `fund_master.tracking_index`，仅填空值、冲突/未知族 fail-closed；幂等复跑 skip 38；DB 414,060,544 字节、SHA `23b77fbd…`、integrity ok，内容指纹 `8fe04aa8…`。
 - `classification.py` 增加科创50官方全称别名（`上证科创板50成份指数`/`上证科创板50成份指数收益率`/`科创50指数` → `科创50`）；新增 `scripts/backfill_tracking_index.py`（dry-run/备份/事务/幂等）与 `tests/test_w2_tracking_index_backfill.py`（2 passed）。
