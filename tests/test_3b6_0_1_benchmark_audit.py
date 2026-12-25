@@ -240,7 +240,8 @@ def test_summary_live_numbers():
     扩容后必然失效。改为与正式库实时比对：断言审计汇总必须
     与直接查库结果**完全一致**（这比写死数字更强，不依赖具体数量）。
 
-    同时保留「tracking_index 恒为 0」这一结构性结论。
+    3B-6.0.3 时 live tracking_index 恒为 0；W3 授权按 F10 证据回填后
+    改为与库内当前非空 tracking_index 的存续基金数实时一致。
     """
     from app.database.db import get_connection
 
@@ -254,11 +255,15 @@ def test_summary_live_numbers():
             "SELECT COUNT(*) FROM fund_share_classes sc "
             "JOIN fund_master fm ON fm.fund_id=sc.fund_id "
             "WHERE fm.lifecycle_status!='terminated'").fetchone()[0]
+        live_ti = conn.execute(
+            "SELECT COUNT(*) FROM fund_master WHERE lifecycle_status!='terminated' "
+            "AND tracking_index IS NOT NULL AND TRIM(tracking_index)<>''").fetchone()[0]
 
     assert s["live"]["fund_count"] == len(live_ids)
     assert s["live"]["share_count"] == live_shares
-    # 结构性结论：全库从未有 tracking_index
-    assert s["live"]["has_tracking_index"] == 0
+    # 与库内实际回填结果一致（W3 授权回填后 >0；不写死数量）
+    assert s["live"]["has_tracking_index"] == live_ti
+    assert s["live"]["has_tracking_index"] > 0
     # 有基准 + 无基准 = 存续本体总数
     assert (s["live"]["has_benchmark"] + s["live"]["no_benchmark"]
             == s["live"]["fund_count"])

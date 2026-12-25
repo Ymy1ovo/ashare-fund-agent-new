@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-25 — 维护/W3：按 F10 证据系统性回填 tracking_index 与同类组高可靠性达标（授权）
+- 用户 2026-12-25 回复“授权，你继续做吧”，授权系统性回填指数类跟踪标的；备份 `fund_agent.backup_w3_tracking_index_20261225_150211.db`（SHA `3770f007…`，integrity ok）后事务更新 38 个基金（覆盖 41 个份额）的 `fund_master.tracking_index`，仅填空值、冲突/未知族 fail-closed；幂等复跑 skip 38；DB 414,060,544 字节、SHA `23b77fbd…`、integrity ok，内容指纹 `8fe04aa8…`。
+- `classification.py` 增加科创50官方全称别名（`上证科创板50成份指数`/`上证科创板50成份指数收益率`/`科创50指数` → `科创50`）；新增 `scripts/backfill_tracking_index.py`（dry-run/备份/事务/幂等）与 `tests/test_w2_tracking_index_backfill.py`（2 passed）。
+- 同类组复检：28 组 high **0→2**（`etf_linked|broad|沪深300` 5 只、`ordinary_index|broad|中证500` 5 只，均 `tracking_index + high`），medium 12→11、low 9→11、blocked 7→4；`audit_formal_readiness` 阻塞 **5→4**，`peer_reliability` 首次通过（high 2/28）；P2 `peer:no_high_reliability_group` 消失；P1 仍 3（fee 24、holding、peer blocked/low 15），quality 非 ok 16 不变；三门禁保持 False，不宣称可正式投资。
+- 基线同步：4 个内容指纹测试 → `8fe04aa8…`；`test_3b6_0_1_benchmark_audit.py` 的 live `has_tracking_index` 由“恒为 0”改为与库内实时一致且 >0。
+- 测试：tracking 专项 `2 passed in 13.93s`；相关回归 22 文件 **601 passed, 1 warning in 188.65s**；`compileall` 退出码 0；本步为数据治理维护，未跑完整 pytest。
+- 报告：`reports/w3_tracking_index_backfill.md`；证据：`reports/evidence/w3_tracking_index_2026-12-25/`。
+
 ## 2026-12-25 — 维护/W2：F10 交易费率阶梯补全、质量记录复核与同类组证据审计（授权）
 - 授权与边界：延续用户授权，在备份与历史值保护下做证据补录；不伪造/不填 0；未改 `app/gates.py`；不宣称可正式投资。
 - `f10_tier_backfill.py` 新增显式零费平档解析（`---`/不收取 + `0.00%` 生成显式零费 purchase/redemption 规则并保留 `zero_fee_evidence` 原文）；固定费用、后端表与特殊条款仍跳过；新增测试（3B-35 专项 5 passed）。

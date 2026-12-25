@@ -1,0 +1,235 @@
+{
+  "group_count": 28,
+  "reliability_counts": {
+    "blocked": 4,
+    "medium": 11,
+    "low": 11,
+    "high": 2
+  },
+  "high_groups": [
+    {
+      "peer_key": "etf_linked|broad|沪深300",
+      "member_count": 5,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "members": [
+        "000051",
+        "000613",
+        "000961",
+        "002987",
+        "110020"
+      ]
+    },
+    {
+      "peer_key": "ordinary_index|broad|中证500",
+      "member_count": 5,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "members": [
+        "000478",
+        "000962",
+        "001050",
+        "001351",
+        "001556"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "peer_key": "active_equity|unknown",
+      "reliability_level": "blocked",
+      "member_count": 4,
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none"
+    },
+    {
+      "peer_key": "active_equity|中证500",
+      "reliability_level": "medium",
+      "member_count": 2,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium"
+    },
+    {
+      "peer_key": "active_equity|中证800",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium"
+    },
+    {
+      "peer_key": "active_equity|中证A500",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium"
+    },
+    {
+      "peer_key": "active_equity|沪深300",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium"
+    },
+    {
+      "peer_key": "bond_mixed|unknown",
+      "reliability_level": "blocked",
+      "member_count": 2,
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none"
+    },
+    {
+      "peer_key": "bond_pure|unknown",
+      "reliability_level": "blocked",
+      "member_count": 12,
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none"
+    },
+    {
+      "peer_key": "etf_linked|broad|上证50",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|broad|中证500",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|broad|中证A500",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|broad|创业板指",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|broad|沪深300",
+      "reliability_level": "high",
+      "member_count": 5,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|broad|科创50",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|sector|中证全指半导体",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "etf_linked|unknown|科创50",
+      "reliability_level": "medium",
+      "member_count": 2,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "lof|active|unknown",
+      "reliability_level": "blocked",
+      "member_count": 3,
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none"
+    },
+    {
+      "peer_key": "lof|active|中债综合",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "lof|active|中证800",
+      "reliability_level": "medium",
+      "member_count": 2,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium"
+    },
+    {
+      "peer_key": "lof|active|沪深300",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium"
+    },
+    {
+      "peer_key": "lof|index|sector|中证白酒",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "money_market",
+      "reliability_level": "low",
+      "member_count": 7,
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none"
+    },
+    {
+      "peer_key": "ordinary_index|broad|上证50",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "ordinary_index|broad|中证500",
+      "reliability_level": "high",
+      "member_count": 5,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "ordinary_index|broad|中证A500",
+      "reliability_level": "medium",
+      "member_count": 3,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "ordinary_index|broad|创业板指",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "ordinary_index|broad|沪深300",
+      "reliability_level": "medium",
+      "member_count": 4,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "ordinary_index|unknown|上证50",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    },
+    {
+      "peer_key": "ordinary_index|unknown|科创50",
+      "reliability_level": "low",
+      "member_count": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high"
+    }
+  ]
+}
