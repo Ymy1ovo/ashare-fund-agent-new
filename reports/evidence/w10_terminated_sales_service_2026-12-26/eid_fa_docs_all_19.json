@@ -1,0 +1,3089 @@
+{
+  "phase": "W10_eid_fa_docs",
+  "research_only": true,
+  "is_formal_advice": false,
+  "fund_count": 19,
+  "funds": {
+    "000007": [
+      {
+        "instance_id": 203994,
+        "report_code": "FA030020",
+        "report_name": "鹏华国有企业债债券型证券投资基金托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2018-03-23",
+        "upload_date": "2020-04-29",
+        "report_year": "2018",
+        "fund_code": "000007"
+      },
+      {
+        "instance_id": 203778,
+        "report_code": "FA020020",
+        "report_name": "鹏华国有企业债债券型证券投资基金基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2018-03-23",
+        "upload_date": "2020-04-29",
+        "report_year": "2018",
+        "fund_code": "000007"
+      }
+    ],
+    "000060": [],
+    "000062": [],
+    "000091": [
+      {
+        "instance_id": 265818,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金更新招募说明书摘要（2020年5月）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-05-28",
+        "upload_date": "2020-05-27",
+        "report_year": "2020",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 265817,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金更新招募说明书（2020年5月）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-05-28",
+        "upload_date": "2020-05-27",
+        "report_year": "2020",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 60312,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-02-07",
+        "upload_date": "2020-02-06",
+        "report_year": "2020",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 60269,
+        "report_code": "FA030020",
+        "report_name": "信诚新双盈分级债券托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-02-07",
+        "upload_date": "2020-02-06",
+        "report_year": "2020",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 60256,
+        "report_code": "FA020020",
+        "report_name": "信诚新双盈分级债券基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-02-07",
+        "upload_date": "2020-02-06",
+        "report_year": "2020",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 182344,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2019年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-06-21",
+        "upload_date": "2020-04-24",
+        "report_year": "2019",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 182343,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2019年第1次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-06-21",
+        "upload_date": "2020-04-24",
+        "report_year": "2019",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 182026,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2018年第2次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-12-24",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 182025,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2018年第2次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-12-24",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 181608,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2018年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-06-21",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 181607,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2018年第1次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-06-21",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 179762,
+        "report_code": "FA030020",
+        "report_name": "信诚新双盈债券型证券投资基金托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2018-03-24",
+        "upload_date": "2020-04-23",
+        "report_year": "2018",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 179761,
+        "report_code": "FA020020",
+        "report_name": "信诚新双盈债券型证券投资基金基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2018-03-24",
+        "upload_date": "2020-04-23",
+        "report_year": "2018",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 277938,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2017年第2次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-12-23",
+        "upload_date": "2020-06-01",
+        "report_year": "2017",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 277937,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2017年第2次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-12-23",
+        "upload_date": "2020-06-01",
+        "report_year": "2017",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 277589,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2017年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-06-21",
+        "upload_date": "2020-06-01",
+        "report_year": "2017",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 277588,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2017年第1次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-06-21",
+        "upload_date": "2020-06-01",
+        "report_year": "2017",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 284207,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2016年第2次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2016-12-23",
+        "upload_date": "2020-06-03",
+        "report_year": "2016",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 284206,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2016年第2次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2016-12-23",
+        "upload_date": "2020-06-03",
+        "report_year": "2016",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 283823,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2016年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2016-06-21",
+        "upload_date": "2020-06-03",
+        "report_year": "2016",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 283822,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2016年第1次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2016-06-21",
+        "upload_date": "2020-06-03",
+        "report_year": "2016",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 290955,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2015年第2次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2015-12-23",
+        "upload_date": "2020-06-04",
+        "report_year": "2015",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 290954,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2015年第2次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2015-12-23",
+        "upload_date": "2020-06-04",
+        "report_year": "2015",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 290536,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2015年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2015-06-20",
+        "upload_date": "2020-06-04",
+        "report_year": "2015",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 290535,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2015年第1次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2015-06-20",
+        "upload_date": "2020-06-04",
+        "report_year": "2015",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300365,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2014年第2次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2014-12-23",
+        "upload_date": "2020-06-10",
+        "report_year": "2014",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300364,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2014年第2次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2014-12-23",
+        "upload_date": "2020-06-10",
+        "report_year": "2014",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300163,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2014年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2014-06-21",
+        "upload_date": "2020-06-10",
+        "report_year": "2014",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300162,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要（2014年第1次更新）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2014-06-21",
+        "upload_date": "2020-06-10",
+        "report_year": "2014",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300639,
+        "report_code": "FA010030",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书（2013年第1次更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2013-12-24",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300638,
+        "report_code": "FA010040",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书摘要(2013年第1次更新)",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2013-12-24",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300445,
+        "report_code": "FA010010",
+        "report_name": "信诚新双盈分级债券型证券投资基金招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2013-04-19",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300444,
+        "report_code": "FA030010",
+        "report_name": "信诚新双盈分级债券型证券投资基金托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2013-04-19",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300443,
+        "report_code": "FA020030",
+        "report_name": "信诚新双盈分级债券型证券投资基金基金合同摘要",
+        "report_desp": "基金合同摘要",
+        "send_date": "2013-04-19",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300442,
+        "report_code": "FA020010",
+        "report_name": "信诚新双盈分级债券型证券投资基金基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2013-04-19",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      },
+      {
+        "instance_id": 300441,
+        "report_code": "FA040010",
+        "report_name": "信诚新双盈分级债券型证券投资基金基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2013-04-19",
+        "upload_date": "2020-06-10",
+        "report_year": "2013",
+        "fund_code": "000091"
+      }
+    ],
+    "010059": [
+      {
+        "instance_id": 1095489,
+        "report_code": "FA010080",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2024-06-14",
+        "upload_date": "2024-06-13",
+        "report_year": "2024",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 1095488,
+        "report_code": "FA010030",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书（2024年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2024-06-14",
+        "upload_date": "2024-06-13",
+        "report_year": "2024",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 949044,
+        "report_code": "FA010080",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-08-21",
+        "upload_date": "2023-08-18",
+        "report_year": "2023",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 949043,
+        "report_code": "FA010030",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书（2023年第2号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-08-21",
+        "upload_date": "2023-08-18",
+        "report_year": "2023",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 906636,
+        "report_code": "FA010030",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书更新（2023年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-06-16",
+        "upload_date": "2023-06-15",
+        "report_year": "2023",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 906633,
+        "report_code": "FA010080",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-06-16",
+        "upload_date": "2023-06-15",
+        "report_year": "2023",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 746258,
+        "report_code": "FA010080",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-06-16",
+        "upload_date": "2022-06-15",
+        "report_year": "2022",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 746257,
+        "report_code": "FA010030",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书（更新）（2022年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-06-16",
+        "upload_date": "2022-06-15",
+        "report_year": "2022",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 593531,
+        "report_code": "FA010030",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书（2021年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-06-16",
+        "upload_date": "2021-06-15",
+        "report_year": "2021",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 593530,
+        "report_code": "FA020020",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-06-16",
+        "upload_date": "2021-06-15",
+        "report_year": "2021",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 593529,
+        "report_code": "FA030020",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2021-06-16",
+        "upload_date": "2021-06-15",
+        "report_year": "2021",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 593360,
+        "report_code": "FA010080",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-06-16",
+        "upload_date": "2021-06-15",
+        "report_year": "2021",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 494533,
+        "report_code": "FA010080",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-10-29",
+        "upload_date": "2020-10-28",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 494532,
+        "report_code": "FA010030",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-10-29",
+        "upload_date": "2020-10-28",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 486678,
+        "report_code": "FA020020",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-10-26",
+        "upload_date": "2020-10-24",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 486677,
+        "report_code": "FA030020",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-10-26",
+        "upload_date": "2020-10-24",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 475144,
+        "report_code": "FA050010",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金合同生效公告",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2020-09-22",
+        "upload_date": "2020-09-21",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 470014,
+        "report_code": "FA040010",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2020-09-02",
+        "upload_date": "2020-09-01",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 470013,
+        "report_code": "FA030010",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2020-09-02",
+        "upload_date": "2020-09-01",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 470012,
+        "report_code": "FA020010",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2020-09-02",
+        "upload_date": "2020-09-01",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 470010,
+        "report_code": "FA010070",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要",
+        "report_desp": "基金产品资料概要",
+        "send_date": "2020-09-02",
+        "upload_date": "2020-09-01",
+        "report_year": "2020",
+        "fund_code": "010059"
+      },
+      {
+        "instance_id": 470009,
+        "report_code": "FA010010",
+        "report_name": "东方红鼎元3个月定期开放混合型发起式证券投资基金招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2020-09-02",
+        "upload_date": "2020-09-01",
+        "report_year": "2020",
+        "fund_code": "010059"
+      }
+    ],
+    "010080": [
+      {
+        "instance_id": 1311263,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金更新招募说明书（2025年7月）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2025-07-08",
+        "upload_date": "2025-07-07",
+        "report_year": "2025",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 1292557,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2025-06-03",
+        "upload_date": "2025-05-30",
+        "report_year": "2025",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 1103723,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2024-06-25",
+        "upload_date": "2024-06-24",
+        "report_year": "2024",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 1096823,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2024-06-15",
+        "upload_date": "2024-06-14",
+        "report_year": "2024",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 1011273,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-12-20",
+        "upload_date": "2023-12-19",
+        "report_year": "2023",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 910694,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-06-29",
+        "upload_date": "2023-06-28",
+        "report_year": "2023",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 894727,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-05-16",
+        "upload_date": "2023-05-15",
+        "report_year": "2023",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 894726,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-05-16",
+        "upload_date": "2023-05-15",
+        "report_year": "2023",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 892256,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-05-04",
+        "upload_date": "2023-04-28",
+        "report_year": "2023",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 892255,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-05-04",
+        "upload_date": "2023-04-28",
+        "report_year": "2023",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 825326,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-12-08",
+        "upload_date": "2022-12-07",
+        "report_year": "2022",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 748332,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-06-21",
+        "upload_date": "2022-06-20",
+        "report_year": "2022",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 739687,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-05-27",
+        "upload_date": "2022-05-26",
+        "report_year": "2022",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 734376,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-05-10",
+        "upload_date": "2022-05-09",
+        "report_year": "2022",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 734375,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-05-10",
+        "upload_date": "2022-05-09",
+        "report_year": "2022",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 649769,
+        "report_code": "FA010030",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金更新招募说明书（2021年10月）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-10-22",
+        "upload_date": "2021-10-21",
+        "report_year": "2021",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 645076,
+        "report_code": "FA010080",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-09-30",
+        "upload_date": "2021-09-29",
+        "report_year": "2021",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 474848,
+        "report_code": "FA050010",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金合同生效公告",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2020-09-19",
+        "upload_date": "2020-09-18",
+        "report_year": "2020",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 462990,
+        "report_code": "FA040010",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2020-08-31",
+        "upload_date": "2020-08-28",
+        "report_year": "2020",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 462985,
+        "report_code": "FA030010",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2020-08-31",
+        "upload_date": "2020-08-28",
+        "report_year": "2020",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 462977,
+        "report_code": "FA020010",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2020-08-31",
+        "upload_date": "2020-08-28",
+        "report_year": "2020",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 462958,
+        "report_code": "FA010070",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要",
+        "report_desp": "基金产品资料概要",
+        "send_date": "2020-08-31",
+        "upload_date": "2020-08-28",
+        "report_year": "2020",
+        "fund_code": "010080"
+      },
+      {
+        "instance_id": 462951,
+        "report_code": "FA010010",
+        "report_name": "中欧优势成长三个月定期开放混合型发起式证券投资基金招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2020-08-31",
+        "upload_date": "2020-08-28",
+        "report_year": "2020",
+        "fund_code": "010080"
+      }
+    ],
+    "020025": [],
+    "020029": [],
+    "501000": [
+      {
+        "instance_id": 1036162,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书（更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2024-02-06",
+        "upload_date": "2024-02-05",
+        "report_year": "2024",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 1036117,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2024-02-06",
+        "upload_date": "2024-02-05",
+        "report_year": "2024",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 854429,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-02-24",
+        "upload_date": "2023-02-23",
+        "report_year": "2023",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 854383,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-02-24",
+        "upload_date": "2023-02-23",
+        "report_year": "2023",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 844325,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-01-20",
+        "upload_date": "2023-01-19",
+        "report_year": "2023",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 844168,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-01-20",
+        "upload_date": "2023-01-19",
+        "report_year": "2023",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 835851,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-01-13",
+        "upload_date": "2023-01-12",
+        "report_year": "2023",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 835740,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-01-13",
+        "upload_date": "2023-01-12",
+        "report_year": "2023",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 705016,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-03-23",
+        "upload_date": "2022-03-21",
+        "report_year": "2022",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 704923,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-03-23",
+        "upload_date": "2022-03-21",
+        "report_year": "2022",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 567981,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-04-20",
+        "upload_date": "2021-04-19",
+        "report_year": "2021",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 567969,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-04-20",
+        "upload_date": "2021-04-19",
+        "report_year": "2021",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 567940,
+        "report_code": "FA030020",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2021-04-20",
+        "upload_date": "2021-04-19",
+        "report_year": "2021",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 567878,
+        "report_code": "FA020020",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-04-20",
+        "upload_date": "2021-04-19",
+        "report_year": "2021",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 453411,
+        "report_code": "FA010080",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 453038,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 10821,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-10-23",
+        "upload_date": "2019-10-22",
+        "report_year": "2019",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 10735,
+        "report_code": "FA020020",
+        "report_name": "国金鑫新灵活配置（LOF）基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2019-10-23",
+        "upload_date": "2019-10-22",
+        "report_year": "2019",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 10611,
+        "report_code": "FA030020",
+        "report_name": "国金鑫新灵活配置（LOF）托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2019-10-23",
+        "upload_date": "2019-10-22",
+        "report_year": "2019",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 68438,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书（更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-08-16",
+        "upload_date": "2020-02-17",
+        "report_year": "2019",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 68437,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书（更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-02-16",
+        "upload_date": "2020-02-17",
+        "report_year": "2019",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 68436,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书（更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-08-17",
+        "upload_date": "2020-02-17",
+        "report_year": "2018",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 68435,
+        "report_code": "FA030010",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2018-03-30",
+        "upload_date": "2020-02-17",
+        "report_year": "2018",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 68434,
+        "report_code": "FA020010",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2018-03-30",
+        "upload_date": "2020-02-17",
+        "report_year": "2018",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 68433,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书（更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-02-14",
+        "upload_date": "2020-02-17",
+        "report_year": "2018",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263980,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书(更新)",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-08-17",
+        "upload_date": "2020-05-27",
+        "report_year": "2017",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263979,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书（更新）更正公告",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-03-09",
+        "upload_date": "2020-05-27",
+        "report_year": "2017",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263978,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书(更新)",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-02-17",
+        "upload_date": "2020-05-27",
+        "report_year": "2017",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263977,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书(更新)",
+        "report_desp": "招募说明书更新",
+        "send_date": "2016-08-17",
+        "upload_date": "2020-05-27",
+        "report_year": "2016",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263976,
+        "report_code": "FA010030",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）招募说明书(更新)",
+        "report_desp": "招募说明书更新",
+        "send_date": "2016-02-16",
+        "upload_date": "2020-05-27",
+        "report_year": "2016",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263975,
+        "report_code": "FA030020",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）托管协议（2015年9月修订）",
+        "report_desp": "托管协议更新",
+        "send_date": "2015-09-23",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263974,
+        "report_code": "FA020020",
+        "report_name": "国金鑫新灵活配置混合型证券投资基金（LOF）基金合同（2015年9月修订）",
+        "report_desp": "基金合同更新",
+        "send_date": "2015-09-23",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263973,
+        "report_code": "FA050010",
+        "report_name": "国金通用鑫新灵活配置（LOF）基金合同生效公告",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2015-07-04",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263971,
+        "report_code": "FA030010",
+        "report_name": "国金通用鑫新灵活配置混合型证券投资基金（LOF）托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2015-06-04",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263970,
+        "report_code": "FA020010",
+        "report_name": "国金通用鑫新灵活配置混合型证券投资基金（LOF）基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2015-06-04",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263969,
+        "report_code": "FA010010",
+        "report_name": "国金通用鑫新灵活配置招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2015-06-04",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      },
+      {
+        "instance_id": 263968,
+        "report_code": "FA040010",
+        "report_name": "国金通用鑫新灵活配置份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2015-06-04",
+        "upload_date": "2020-05-27",
+        "report_year": "2015",
+        "fund_code": "501000"
+      }
+    ],
+    "501002": [
+      {
+        "instance_id": 1111137,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2024-06-28",
+        "upload_date": "2024-06-27",
+        "report_year": "2024",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 953824,
+        "report_code": "FA030020",
+        "report_name": "长信价值优选混合型证券投资基金托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2023-08-28",
+        "upload_date": "2023-08-25",
+        "report_year": "2023",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 953823,
+        "report_code": "FA020020",
+        "report_name": "长信价值优选混合型证券投资基金基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2023-08-28",
+        "upload_date": "2023-08-25",
+        "report_year": "2023",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 953822,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-08-28",
+        "upload_date": "2023-08-25",
+        "report_year": "2023",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 953821,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金更新的招募说明书",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-08-28",
+        "upload_date": "2023-08-25",
+        "report_year": "2023",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 938512,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2023-07-28",
+        "upload_date": "2023-07-27",
+        "report_year": "2023",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 938511,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金更新的招募说明书（2023年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2023-07-28",
+        "upload_date": "2023-07-27",
+        "report_year": "2023",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 768996,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-07-28",
+        "upload_date": "2022-07-27",
+        "report_year": "2022",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 768995,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金更新的招募说明书（2022年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-07-28",
+        "upload_date": "2022-07-27",
+        "report_year": "2022",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 644995,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-09-30",
+        "upload_date": "2021-09-29",
+        "report_year": "2021",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 644994,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金更新的招募说明书（2021年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-09-30",
+        "upload_date": "2021-09-29",
+        "report_year": "2021",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 598779,
+        "report_code": "FA030020",
+        "report_name": "长信价值优选混合型证券投资基金托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2021-06-29",
+        "upload_date": "2021-06-28",
+        "report_year": "2021",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 598778,
+        "report_code": "FA020020",
+        "report_name": "长信价值优选混合型证券投资基金基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-06-29",
+        "upload_date": "2021-06-28",
+        "report_year": "2021",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 598777,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-06-29",
+        "upload_date": "2021-06-28",
+        "report_year": "2021",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 598776,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金更新的招募说明书",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-06-29",
+        "upload_date": "2021-06-28",
+        "report_year": "2021",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 506571,
+        "report_code": "FA030020",
+        "report_name": "长信价值优选混合型证券投资基金托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-11-30",
+        "upload_date": "2020-11-27",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 506563,
+        "report_code": "FA020020",
+        "report_name": "长信价值优选混合型证券投资基金基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-11-30",
+        "upload_date": "2020-11-27",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 506556,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-11-30",
+        "upload_date": "2020-11-27",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 506435,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-11-30",
+        "upload_date": "2020-11-27",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 478226,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-09-30",
+        "upload_date": "2020-09-29",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 478225,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合型证券投资基金更新的招募说明书（2020年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-09-30",
+        "upload_date": "2020-09-29",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 461746,
+        "report_code": "FA010080",
+        "report_name": "长信价值优选混合型证券投资基金基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-08-31",
+        "upload_date": "2020-08-28",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 143092,
+        "report_code": "FA010040",
+        "report_name": "长信价值优选混合招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-04-03",
+        "upload_date": "2020-04-02",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 143091,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-04-03",
+        "upload_date": "2020-04-02",
+        "report_year": "2020",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 37592,
+        "report_code": "FA030020",
+        "report_name": "长信价值优选混合托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 37591,
+        "report_code": "FA020020",
+        "report_name": "长信价值优选混合基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 37590,
+        "report_code": "FA010040",
+        "report_name": "长信价值优选混合招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 37589,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 6031,
+        "report_code": "FA010040",
+        "report_name": "长信价值优选混合招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-10-09",
+        "upload_date": "2019-10-08",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 6030,
+        "report_code": "FA010030",
+        "report_name": "长信价值优选混合招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-10-09",
+        "upload_date": "2019-10-08",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 138097,
+        "report_code": "FA030010",
+        "report_name": "长信价值优选混合型证券投资基金托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2019-01-22",
+        "upload_date": "2020-03-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 138080,
+        "report_code": "FA020030",
+        "report_name": "长信价值优选混合型证券投资基金基金合同摘要",
+        "report_desp": "基金合同摘要",
+        "send_date": "2019-01-22",
+        "upload_date": "2020-03-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 137998,
+        "report_code": "FA020010",
+        "report_name": "长信价值优选混合型证券投资基金基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2019-01-22",
+        "upload_date": "2020-03-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 137604,
+        "report_code": "FA010010",
+        "report_name": "长信价值优选混合型证券投资基金招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2019-01-22",
+        "upload_date": "2020-03-30",
+        "report_year": "2019",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 137865,
+        "report_code": "FA010040",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书摘要（2018年第【2】号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-09-03",
+        "upload_date": "2020-03-30",
+        "report_year": "2018",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 137661,
+        "report_code": "FA010030",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书（2018年第【2】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-09-03",
+        "upload_date": "2020-03-30",
+        "report_year": "2018",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 138134,
+        "report_code": "FA030020",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2018-03-24",
+        "upload_date": "2020-03-30",
+        "report_year": "2018",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 138050,
+        "report_code": "FA020020",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2018-03-24",
+        "upload_date": "2020-03-30",
+        "report_year": "2018",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 137807,
+        "report_code": "FA010040",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书摘要（2018年第【1】号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-03-06",
+        "upload_date": "2020-03-30",
+        "report_year": "2018",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 136787,
+        "report_code": "FA010030",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书（2018年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-03-06",
+        "upload_date": "2020-03-30",
+        "report_year": "2018",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155829,
+        "report_code": "FA010040",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书摘要（2017年第【2】号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-09-02",
+        "upload_date": "2020-04-13",
+        "report_year": "2017",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155540,
+        "report_code": "FA010030",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书（2017年第【2】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-09-02",
+        "upload_date": "2020-04-13",
+        "report_year": "2017",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155783,
+        "report_code": "FA010040",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书摘要（2017年第【1】号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-03-06",
+        "upload_date": "2020-04-13",
+        "report_year": "2017",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155494,
+        "report_code": "FA010030",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书（2017年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-03-06",
+        "upload_date": "2020-04-13",
+        "report_year": "2017",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155747,
+        "report_code": "FA010040",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书摘要（2016年第【1】号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2016-09-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2016",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155455,
+        "report_code": "FA010030",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）更新的招募说明书（2016年第【1】号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2016-09-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2016",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 156369,
+        "report_code": "FA050010",
+        "report_name": "长信基金管理有限责任公司关于长信中证能源互联网主题指数型证券投资基金（LOF）基金合同生效公告",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2016-01-22",
+        "upload_date": "2020-04-13",
+        "report_year": "2016",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 156249,
+        "report_code": "FA020030",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）基金基金合同摘要",
+        "report_desp": "基金合同摘要",
+        "send_date": "2015-12-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2015",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 156212,
+        "report_code": "FA030010",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2015-12-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2015",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 156186,
+        "report_code": "FA040010",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2015-12-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2015",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155877,
+        "report_code": "FA020010",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2015-12-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2015",
+        "fund_code": "501002"
+      },
+      {
+        "instance_id": 155241,
+        "report_code": "FA010010",
+        "report_name": "长信中证能源互联网主题指数型证券投资基金（LOF）招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2015-12-03",
+        "upload_date": "2020-04-13",
+        "report_year": "2015",
+        "fund_code": "501002"
+      }
+    ],
+    "501003": [],
+    "501020": [],
+    "501023": [
+      {
+        "instance_id": 642188,
+        "report_code": "FA010080",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-09-23",
+        "upload_date": "2021-09-17",
+        "report_year": "2021",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 639870,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-09-14",
+        "upload_date": "2021-09-10",
+        "report_year": "2021",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 581540,
+        "report_code": "FA010080",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-05-14",
+        "upload_date": "2021-05-12",
+        "report_year": "2021",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 557702,
+        "report_code": "FA010080",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-30",
+        "report_year": "2021",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 553529,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-29",
+        "report_year": "2021",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 550203,
+        "report_code": "FA020020",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金（LOF）基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-03-26",
+        "upload_date": "2021-03-25",
+        "report_year": "2021",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 472950,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-09-15",
+        "upload_date": "2020-09-11",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 452322,
+        "report_code": "FA010080",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 156632,
+        "report_code": "FA010040",
+        "report_name": "鹏华香港中小企业指数(LOF)招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-04-15",
+        "upload_date": "2020-04-13",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 155052,
+        "report_code": "FA010030",
+        "report_name": "鹏华香港中小企业指数(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-04-15",
+        "upload_date": "2020-04-13",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 109931,
+        "report_code": "FA010040",
+        "report_name": "鹏华香港中小企业指数(LOF)招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-03-16",
+        "upload_date": "2020-03-13",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 109930,
+        "report_code": "FA010030",
+        "report_name": "鹏华香港中小企业指数(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-03-16",
+        "upload_date": "2020-03-13",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 98568,
+        "report_code": "FA030020",
+        "report_name": "鹏华香港中小企业指数(LOF)托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-03-11",
+        "upload_date": "2020-03-09",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 98567,
+        "report_code": "FA020020",
+        "report_name": "鹏华香港中小企业指数(LOF)基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-03-11",
+        "upload_date": "2020-03-09",
+        "report_year": "2020",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 101898,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-05-11",
+        "upload_date": "2020-03-10",
+        "report_year": "2019",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 101616,
+        "report_code": "FA010040",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书摘要",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-05-11",
+        "upload_date": "2020-03-10",
+        "report_year": "2019",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 181093,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-11-12",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 180806,
+        "report_code": "FA010040",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书摘要",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-11-12",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 181100,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新招募说明书(2018年5月)",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-05-11",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 180821,
+        "report_code": "FA010040",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新招募说明书摘要(2018年5月)",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-05-11",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 264016,
+        "report_code": "FA030020",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2018-03-23",
+        "upload_date": "2020-05-27",
+        "report_year": "2018",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 264014,
+        "report_code": "FA020020",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2018-03-23",
+        "upload_date": "2020-05-27",
+        "report_year": "2018",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 211587,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-11-11",
+        "upload_date": "2020-04-30",
+        "report_year": "2017",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 211321,
+        "report_code": "FA010040",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书摘要",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-11-11",
+        "upload_date": "2020-04-30",
+        "report_year": "2017",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 204308,
+        "report_code": "FA020020",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2017-07-13",
+        "upload_date": "2020-04-29",
+        "report_year": "2017",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 211610,
+        "report_code": "FA010030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-05-06",
+        "upload_date": "2020-04-30",
+        "report_year": "2017",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 211354,
+        "report_code": "FA010040",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)更新的招募说明书摘要",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-05-06",
+        "upload_date": "2020-04-30",
+        "report_year": "2017",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 301651,
+        "report_code": "FA040010",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2016-08-25",
+        "upload_date": "2020-06-11",
+        "report_year": "2016",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 299738,
+        "report_code": "FA020030",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金合同内容摘要",
+        "report_desp": "基金合同摘要",
+        "send_date": "2016-08-25",
+        "upload_date": "2020-06-10",
+        "report_year": "2016",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 298960,
+        "report_code": "FA030010",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2016-08-25",
+        "upload_date": "2020-06-10",
+        "report_year": "2016",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 298722,
+        "report_code": "FA020010",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2016-08-25",
+        "upload_date": "2020-06-10",
+        "report_year": "2016",
+        "fund_code": "501023"
+      },
+      {
+        "instance_id": 298578,
+        "report_code": "FA010010",
+        "report_name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2016-08-25",
+        "upload_date": "2020-06-10",
+        "report_year": "2016",
+        "fund_code": "501023"
+      }
+    ],
+    "501027": [
+      {
+        "instance_id": 800811,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2022年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-10-25",
+        "upload_date": "2022-10-21",
+        "report_year": "2022",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 800688,
+        "report_code": "FA010080",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-10-25",
+        "upload_date": "2022-10-21",
+        "report_year": "2022",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 653641,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2021年第二号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-10-27",
+        "upload_date": "2021-10-26",
+        "report_year": "2021",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 653599,
+        "report_code": "FA010080",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-10-27",
+        "upload_date": "2021-10-26",
+        "report_year": "2021",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 619034,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2021年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-07-30",
+        "upload_date": "2021-07-29",
+        "report_year": "2021",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 617698,
+        "report_code": "FA030020",
+        "report_name": "国泰融信灵活配置混合型证券投资基金(LOF)托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2021-07-28",
+        "upload_date": "2021-07-27",
+        "report_year": "2021",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 617569,
+        "report_code": "FA020020",
+        "report_name": "国泰融信灵活配置混合型证券投资基金(LOF)基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-07-28",
+        "upload_date": "2021-07-27",
+        "report_year": "2021",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 502199,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2020年第三号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-11-19",
+        "upload_date": "2020-11-18",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 481773,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2020年第二号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-10-16",
+        "upload_date": "2020-10-15",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 481696,
+        "report_code": "FA010080",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）产品资料概要2020年重大事项更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-10-16",
+        "upload_date": "2020-10-15",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 480809,
+        "report_code": "FA030020",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金托管协议",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-10-14",
+        "upload_date": "2020-10-14",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 480808,
+        "report_code": "FA020020",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金基金合同",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-10-14",
+        "upload_date": "2020-10-14",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 453440,
+        "report_code": "FA010080",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）产品资料概要2020年年度更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 445992,
+        "report_code": "FA010040",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书摘要（2020年第一号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-08-22",
+        "upload_date": "2020-08-21",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 445991,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2020年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-08-22",
+        "upload_date": "2020-08-21",
+        "report_year": "2020",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 39964,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-31",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 39845,
+        "report_code": "FA010040",
+        "report_name": "国泰融信灵活配置混合（LOF）招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-31",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 39617,
+        "report_code": "FA030020",
+        "report_name": "国泰融信灵活配置混合（LOF）托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 39347,
+        "report_code": "FA020020",
+        "report_name": "国泰融信灵活配置混合（LOF）基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 24481,
+        "report_code": "FA010040",
+        "report_name": "国泰融信灵活配置混合（LOF）招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-11-29",
+        "upload_date": "2019-11-28",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 24479,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合（LOF）招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-11-29",
+        "upload_date": "2019-11-28",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 92774,
+        "report_code": "FA010040",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书摘要（2019年第一号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-04-15",
+        "upload_date": "2020-03-03",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 92652,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2019年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-04-15",
+        "upload_date": "2020-03-03",
+        "report_year": "2019",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 182752,
+        "report_code": "FA010040",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书摘要（2018年第一号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-10-16",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 182559,
+        "report_code": "FA010030",
+        "report_name": "国泰融信灵活配置混合型证券投资基金（LOF）更新招募说明书（2018年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-10-16",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 182665,
+        "report_code": "FA010040",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金更新招募说明书摘要（2018年第一号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-04-14",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 182304,
+        "report_code": "FA010030",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金更新招募说明书（2018年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-04-14",
+        "upload_date": "2020-04-24",
+        "report_year": "2018",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 215517,
+        "report_code": "FA010040",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金更新招募说明书摘要（2017年第一号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2017-10-16",
+        "upload_date": "2020-05-07",
+        "report_year": "2017",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 215386,
+        "report_code": "FA010030",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金更新招募说明书（2017年第一号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2017-10-16",
+        "upload_date": "2020-05-07",
+        "report_year": "2017",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 218383,
+        "report_code": "FA050010",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金基金合同生效公告",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2017-03-03",
+        "upload_date": "2020-05-11",
+        "report_year": "2017",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 255210,
+        "report_code": "FA010010",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2016-11-28",
+        "upload_date": "2020-05-22",
+        "report_year": "2016",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 255209,
+        "report_code": "FA030010",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2016-11-28",
+        "upload_date": "2020-05-22",
+        "report_year": "2016",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 255208,
+        "report_code": "FA020030",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金基金合同摘要",
+        "report_desp": "基金合同摘要",
+        "send_date": "2016-11-28",
+        "upload_date": "2020-05-22",
+        "report_year": "2016",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 255207,
+        "report_code": "FA020010",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2016-11-28",
+        "upload_date": "2020-05-22",
+        "report_year": "2016",
+        "fund_code": "501027"
+      },
+      {
+        "instance_id": 255206,
+        "report_code": "FA040010",
+        "report_name": "国泰融信定增灵活配置混合型证券投资基金基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2016-11-28",
+        "upload_date": "2020-05-22",
+        "report_year": "2016",
+        "fund_code": "501027"
+      }
+    ],
+    "501033": [
+      {
+        "instance_id": 131371,
+        "report_code": "FA010040",
+        "report_name": "银华惠安定期开放混合型证券投资基金更新招募说明书摘要（2019年第1号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-04-26",
+        "upload_date": "2020-03-27",
+        "report_year": "2019",
+        "fund_code": "501033"
+      },
+      {
+        "instance_id": 131356,
+        "report_code": "FA010030",
+        "report_name": "银华惠安定期开放混合型证券投资基金更新招募说明书（2019年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-04-26",
+        "upload_date": "2020-03-27",
+        "report_year": "2019",
+        "fund_code": "501033"
+      }
+    ],
+    "501035": [],
+    "501055": [
+      {
+        "instance_id": 597905,
+        "report_code": "FA010030",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金更新招募说明书（2021年6月26日公告）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-06-26",
+        "upload_date": "2021-06-25",
+        "report_year": "2021",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 597789,
+        "report_code": "FA010080",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金产品资料概要更新（2021年6月26日公告）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-06-26",
+        "upload_date": "2021-06-25",
+        "report_year": "2021",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 513947,
+        "report_code": "FA030020",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-12-17",
+        "upload_date": "2020-12-16",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 513946,
+        "report_code": "FA020020",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-12-17",
+        "upload_date": "2020-12-16",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 513944,
+        "report_code": "FA010080",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-12-17",
+        "upload_date": "2020-12-16",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 513942,
+        "report_code": "FA010030",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-12-17",
+        "upload_date": "2020-12-16",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 456952,
+        "report_code": "FA010080",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金2020年资料概要",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 306921,
+        "report_code": "FA010040",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金更新招募说明书摘要（2020年6月13日公告）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-06-13",
+        "upload_date": "2020-06-12",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 306919,
+        "report_code": "FA010030",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金更新招募说明书（2020年6月13日公告）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-06-13",
+        "upload_date": "2020-06-12",
+        "report_year": "2020",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 17534,
+        "report_code": "FA010040",
+        "report_name": "财通福佑定开混合发起招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-11-01",
+        "upload_date": "2019-10-31",
+        "report_year": "2019",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 17495,
+        "report_code": "FA010030",
+        "report_name": "财通福佑定开混合发起招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-11-01",
+        "upload_date": "2019-10-31",
+        "report_year": "2019",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 17458,
+        "report_code": "FA020020",
+        "report_name": "财通福佑定开混合发起基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2019-11-01",
+        "upload_date": "2019-10-31",
+        "report_year": "2019",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 17421,
+        "report_code": "FA030020",
+        "report_name": "财通福佑定开混合发起托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2019-11-01",
+        "upload_date": "2019-10-31",
+        "report_year": "2019",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 59994,
+        "report_code": "FA010040",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金更新招募说明书摘要（2019年第1号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-05-18",
+        "upload_date": "2020-02-06",
+        "report_year": "2019",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 59823,
+        "report_code": "FA010030",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金更新招募说明书（2019年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-05-18",
+        "upload_date": "2020-02-06",
+        "report_year": "2019",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 59861,
+        "report_code": "FA010040",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书摘要（2018年第1号）",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2018-11-17",
+        "upload_date": "2020-02-06",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 59804,
+        "report_code": "FA010030",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书（2018年第1号）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2018-11-17",
+        "upload_date": "2020-02-06",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 264091,
+        "report_code": "FA040010",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2018-02-13",
+        "upload_date": "2020-05-27",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 69522,
+        "report_code": "FA020030",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金合同摘要",
+        "report_desp": "基金合同摘要",
+        "send_date": "2018-02-13",
+        "upload_date": "2020-02-19",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 58215,
+        "report_code": "FA040010",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2018-02-13",
+        "upload_date": "2020-01-23",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 58185,
+        "report_code": "FA030010",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2018-02-13",
+        "upload_date": "2020-01-23",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 57213,
+        "report_code": "FA020010",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2018-02-13",
+        "upload_date": "2020-01-22",
+        "report_year": "2018",
+        "fund_code": "501055"
+      },
+      {
+        "instance_id": 57199,
+        "report_code": "FA010010",
+        "report_name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2018-02-13",
+        "upload_date": "2020-01-22",
+        "report_year": "2018",
+        "fund_code": "501055"
+      }
+    ],
+    "501069": [
+      {
+        "instance_id": 795338,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-09-28",
+        "upload_date": "2022-09-27",
+        "report_year": "2022",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 795331,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-09-28",
+        "upload_date": "2022-09-27",
+        "report_year": "2022",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 752018,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2022-06-30",
+        "upload_date": "2022-06-29",
+        "report_year": "2022",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 751998,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2022-06-30",
+        "upload_date": "2022-06-29",
+        "report_year": "2022",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 562638,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-04-02",
+        "upload_date": "2021-04-01",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 562637,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-04-02",
+        "upload_date": "2021-04-01",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 559312,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-30",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 558553,
+        "report_code": "FA020020",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-30",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 558551,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-30",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 545389,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要（更新）",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-03-10",
+        "upload_date": "2021-03-09",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 545385,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金（LOF）招募说明书（更新）",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-03-10",
+        "upload_date": "2021-03-09",
+        "report_year": "2021",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 500773,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-11-16",
+        "upload_date": "2020-11-13",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 500539,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-11-16",
+        "upload_date": "2020-11-13",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 500004,
+        "report_code": "FA030020",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2020-11-13",
+        "upload_date": "2020-11-12",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 500003,
+        "report_code": "FA020020",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2020-11-13",
+        "upload_date": "2020-11-12",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 471511,
+        "report_code": "FA010080",
+        "report_name": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-09-07",
+        "upload_date": "2020-09-04",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 82167,
+        "report_code": "FA010040",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2020-02-27",
+        "upload_date": "2020-02-26",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 82164,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-02-27",
+        "upload_date": "2020-02-26",
+        "report_year": "2020",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 38252,
+        "report_code": "FA010040",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 38223,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 38118,
+        "report_code": "FA030020",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 38104,
+        "report_code": "FA020020",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2019-12-31",
+        "upload_date": "2019-12-30",
+        "report_year": "2019",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 1543,
+        "report_code": "FA010040",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)招募说明书摘要更新",
+        "report_desp": "招募说明书摘要更新",
+        "send_date": "2019-09-10",
+        "upload_date": "2019-09-09",
+        "report_year": "2019",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 1541,
+        "report_code": "FA010030",
+        "report_name": "华宝标普中国A股质量价值指数(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-09-10",
+        "upload_date": "2019-09-09",
+        "report_year": "2019",
+        "fund_code": "501069"
+      },
+      {
+        "instance_id": 231964,
+        "report_code": "FA050010",
+        "report_name": "20190125华宝标普中国A股质量价值指数证券投资基金（LOF）基金合同生效公告501069",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2019-01-25",
+        "upload_date": "2020-05-14",
+        "report_year": "2019",
+        "fund_code": "501069"
+      }
+    ],
+    "501072": [
+      {
+        "instance_id": 558926,
+        "report_code": "FA010080",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-30",
+        "report_year": "2021",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 558889,
+        "report_code": "FA010030",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2021-03-31",
+        "upload_date": "2021-03-30",
+        "report_year": "2021",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 552275,
+        "report_code": "FA030020",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2021-03-30",
+        "upload_date": "2021-03-29",
+        "report_year": "2021",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 552270,
+        "report_code": "FA020020",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2021-03-30",
+        "upload_date": "2021-03-29",
+        "report_year": "2021",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 507888,
+        "report_code": "FA010080",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-12-02",
+        "upload_date": "2020-12-01",
+        "report_year": "2020",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 507884,
+        "report_code": "FA010030",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-12-02",
+        "upload_date": "2020-12-01",
+        "report_year": "2020",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 453429,
+        "report_code": "FA010080",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)基金产品资料概要更新",
+        "report_desp": "基金产品资料概要更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 453043,
+        "report_code": "FA010030",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金(LOF)招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2020-08-28",
+        "upload_date": "2020-08-27",
+        "report_year": "2020",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 10803,
+        "report_code": "FA010030",
+        "report_name": "国金红利增强招募说明书更新",
+        "report_desp": "招募说明书更新",
+        "send_date": "2019-10-23",
+        "upload_date": "2019-10-22",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 10713,
+        "report_code": "FA020020",
+        "report_name": "国金红利增强基金合同更新",
+        "report_desp": "基金合同更新",
+        "send_date": "2019-10-23",
+        "upload_date": "2019-10-22",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 10600,
+        "report_code": "FA030020",
+        "report_name": "国金红利增强托管协议更新",
+        "report_desp": "托管协议更新",
+        "send_date": "2019-10-23",
+        "upload_date": "2019-10-22",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 91266,
+        "report_code": "FA050010",
+        "report_name": "国金标普A股低波红利指数增强证券投资基金（LOF）基金合同生效公告",
+        "report_desp": "基金合同生效公告",
+        "send_date": "2019-06-06",
+        "upload_date": "2020-02-28",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 67608,
+        "report_code": "FA010010",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金（LOF）招募说明书",
+        "report_desp": "招募说明书",
+        "send_date": "2019-04-04",
+        "upload_date": "2020-02-17",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 67607,
+        "report_code": "FA030010",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金（LOF）托管协议",
+        "report_desp": "托管协议",
+        "send_date": "2019-04-04",
+        "upload_date": "2020-02-17",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 67606,
+        "report_code": "FA020010",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金（LOF）基金合同",
+        "report_desp": "基金合同",
+        "send_date": "2019-04-04",
+        "upload_date": "2020-02-17",
+        "report_year": "2019",
+        "fund_code": "501072"
+      },
+      {
+        "instance_id": 67605,
+        "report_code": "FA040010",
+        "report_name": "国金标普中国A股低波红利指数增强证券投资基金（LOF）基金份额发售公告",
+        "report_desp": "基金份额发售公告",
+        "send_date": "2019-04-04",
+        "upload_date": "2020-02-17",
+        "report_year": "2019",
+        "fund_code": "501072"
+      }
+    ]
+  }
+}

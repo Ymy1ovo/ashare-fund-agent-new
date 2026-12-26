@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-26 — 维护/W10：11 个终止份额销售服务费 CSRC EID 官方证据补录（缺口 19→8）
+- 证据：`reports/evidence/w10_terminated_sales_service_2026-12-26/terminated_sales_service_evidence_2026-12-26.json` + `texts/`（20 份 CSRC EID 官方 PDF 提取全文；11 份主证据为招募说明书/基金合同，9 份同期产品资料概要交叉印证，记录 instance、日期、页数、字节、PDF/文本 SHA256、逐页条款摘录）；000007 用 EID 基金合同费用种类排除；010059/010080/501000/501002/501023/501027/501033/501055/501069/501072 用招募说明书费用种类排除（010080 p80、501000 p98 侧袋模板提及已披露）+ 概要费用表交叉印证（501000/501023/501055/501072 概要明示无/0/0.00%）；501055 采用终止前 2020-12-17 版本并核对 2021-06-26 清算期更新；501033 招募书披露晚于终止决议但内容截止日在决议前，限制已披露。
+- 新增 `app/fund/terminated_sales_service_backfill.py`、`scripts/backfill_terminated_sales_service.py`、`tests/test_w10_terminated_sales_service.py`（**6 passed in 17.51s**）：强校验 EID 官方 PDF/文本 SHA/逐页条款/来源与 instance 一致/单一份额且 terminated；幂等跳过、冲突/缺份额/非终止/多份额 fail-closed 不覆盖历史值；独立备份校验后事务插入 `fund_fee_rules`。
+- 正式库：备份 `data/backups/fund_agent.backup_w10_terminated_sales_service_20261226_170820.db`（SHA `252a0a5c…`、414,224,384 字节、integrity ok、FK 0）后事务插入 11 行 sales_service（rate=0.0、evidence_level=A、source=csrc.eid.official_pdf、announcement_id=CSRC-EID-*）；`fund_fee_rules` 1,092→**1,103**，sales_service 行/覆盖份额 130→**141**，终止份额覆盖 44/63→**55/63**（缺 19→**8**）；库 414,281,728 字节、SHA `af178ff0…`、integrity ok、FK 0；11 表指纹 `76ad50b2…`（仅 `fund_fee_rules` 变化）；幂等 `skip_existing=11 / planned_insert=0`。
+- 未覆盖 8 份额保持缺口：000091（信诚新双盈母代码，招募书明确 A 000092 为 0.4%、B 000093 不收取，母代码未单列费率 fail-closed）、000060/000062/020025/020029/501003/501020/501035（EID 分年 FA/FB/FC 无基金层面文件）。
+- 审计/就绪度（as_of 2026-12-26）：gaps 保持 1（仅 `portfolio_holdings_empty`）；3B-46 P1=2 不变（24、15），P2 `fee:sales_service_coverage` **19→8**、quality 5 不变，P3=1；3B-47 仍 `blocked` 4 项（gates_open、validation_samples 0/3、data_completeness_p1 2 项、data_quality_non_ok 5 条）；三门禁保持关闭，不宣称可正式投资。
+- 测试：W10 专项 6 passed；应用后相关回归 26 文件 **491 passed, 1 warning in 160.27s (0:02:40)**；`compileall` rc 0；未跑约 24 分钟完整 pytest。报告 `reports/w10_terminated_sales_service_official_backfill.md`。
+
 ## 2026-12-26 — 维护/W9：持有期结构化规则 12 份额证据回源至 CSRC 官方招募说明书（全部 A 级）
 - 证据：`reports/evidence/w9_holding_period_eid_2026-12-26/holding_period_eid_evidence_2026-12-26.json` + `texts/` 6 份 CSRC 资本市场统一信息披露平台（`eid.csrc.gov.cn`）官方招募说明书 PDF 提取全文（EID instance 1574448/1364659/978020/836908/797017/1045333；PDF SHA256、页数、条款页逐页校验）；6 份文档日期与 W7 公告日期一致，结构规则无变化。
 - 新增 `app/fund/holding_period_upgrade.py`、`scripts/upgrade_holding_period_evidence.py`、`tests/test_w9_holding_period_upgrade.py`（**5 passed in 16.48s**）：仅允许 W7 旧证据（A- 5 + C 7）升级为 A 目标来源；结构字段不符/规则缺失/未知来源/目标冲突 fail-closed；旧证据完整保存 `detail.previous_evidence`；独立备份校验后事务更新。

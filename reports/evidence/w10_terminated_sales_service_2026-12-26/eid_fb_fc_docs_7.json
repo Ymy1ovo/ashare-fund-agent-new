@@ -1,0 +1,23 @@
+{
+  "phase": "W10_eid_fb_fc_probe",
+  "research_only": true,
+  "is_formal_advice": false,
+  "funds": {
+    "000060": [],
+    "000062": [
+      {
+        "instance_id": 131603,
+        "report_code": "FC900090",
+        "report_name": "银华量化智慧动力灵活配置混合型证券投资基金剩余财产分配公告",
+        "report_desp": "临时公告（历史文件）",
+        "send_date": "2019-07-06",
+        "source_rt": "FC"
+      }
+    ],
+    "020025": [],
+    "020029": [],
+    "501003": [],
+    "501020": [],
+    "501035": []
+  }
+}

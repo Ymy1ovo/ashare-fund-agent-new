@@ -1,0 +1,528 @@
+{
+  "phase": "W10_probe",
+  "research_only": true,
+  "is_formal_advice": false,
+  "fund_count": 25,
+  "with_latest_prospectus": 12,
+  "results": [
+    {
+      "fund_code": "000007",
+      "probe_code": "000007",
+      "name": "鹏华国有企业债债券型证券投资基金",
+      "codes": "000007",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 3336,
+      "doc_count": 11,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": {
+        "title": "鹏华国企债债券 ：2018基金合同更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2018-03-23",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=203778"
+      },
+      "contract_count": 2
+    },
+    {
+      "fund_code": "000022",
+      "probe_code": "000022",
+      "name": "南方中债中期票据指数债券型发起式证券投资基金",
+      "codes": "000022,000023",
+      "gaps": [
+        "pr"
+      ],
+      "ok": true,
+      "fund_id": 3392,
+      "doc_count": 20,
+      "latest_prospectus": {
+        "title": "南方中债中期票据指数债权发起式 ：2017招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2017-12-08",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=260395"
+      },
+      "prospectus_count": 4,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "000026",
+      "probe_code": "000026",
+      "name": "泰达宏利信用合利定期开放债券型证券投资基金",
+      "codes": "000026,000027",
+      "gaps": [
+        "pr"
+      ],
+      "ok": true,
+      "fund_id": 3345,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": {
+        "title": "宏利基金管理有限公司关于旗下部分基金增加T类基金份额并修改基金合同及托管协议的公告",
+        "date": "2026-11-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1628830"
+      },
+      "contract_count": 1
+    },
+    {
+      "fund_code": "000050",
+      "probe_code": "000050",
+      "name": "长盛纯债债券型证券投资基金",
+      "codes": "000050,000052",
+      "gaps": [
+        "pr"
+      ],
+      "ok": true,
+      "fund_id": 3339,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": {
+        "title": "长盛基金管理有限公司关于旗下部分基金调整业绩比较基准并修订基金合同等法律文件的公告",
+        "date": "2026-10-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1614584"
+      },
+      "contract_count": 2
+    },
+    {
+      "fund_code": "000060",
+      "probe_code": "000060",
+      "name": "国联安中证股债动态策略指数证券投资基金",
+      "codes": "000060",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 2130,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": {
+        "title": "国联安基金管理有限公司关于旗下部分基金增设T类基金份额并修订基金合同及托管协议的公告",
+        "date": "2026-11-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1629759"
+      },
+      "contract_count": 1
+    },
+    {
+      "fund_code": "000062",
+      "probe_code": "000062",
+      "name": "银华量化智慧动力灵活配置混合型证券投资基金",
+      "codes": "000062",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 3405,
+      "doc_count": 6,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "000091",
+      "probe_code": "000091",
+      "name": "信诚新双盈分级债券型证券投资基金",
+      "codes": "000091,000092,000093",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 3398,
+      "doc_count": 25,
+      "latest_prospectus": {
+        "title": "信诚新双盈分级债券 ：2020招募说明书摘要更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2020-05-28",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=265818"
+      },
+      "prospectus_count": 3,
+      "latest_contract": {
+        "title": "关于《信诚新双盈分级债券型证券投资基金基金合同》终止的公告 &nbsp;&nbsp;&nbsp;",
+        "date": "2020-07-23",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=371754"
+      },
+      "contract_count": 4
+    },
+    {
+      "fund_code": "010059",
+      "probe_code": "010059",
+      "name": "东方红鼎元3个月定期开放混合型发起式证券投资基金",
+      "codes": "010059",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 8148,
+      "doc_count": 30,
+      "latest_prospectus": {
+        "title": "东方红鼎元3个月定开混合 ：2024招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2024-06-14",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1095488"
+      },
+      "prospectus_count": 2,
+      "latest_contract": {
+        "title": "关于东方红鼎元3个月定期开放混合型发起式证券投资基金基金合同终止及基金财产清算的公告 &nbsp;&nbsp;&nbsp;",
+        "date": "2025-03-05",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1235334"
+      },
+      "contract_count": 1
+    },
+    {
+      "fund_code": "010080",
+      "probe_code": "010080",
+      "name": "中欧优势成长三个月定期开放混合型发起式证券投资基金",
+      "codes": "010080",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 8135,
+      "doc_count": 31,
+      "latest_prospectus": {
+        "title": "中欧优势成长混合 ：2025招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2025-07-08",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1311263"
+      },
+      "prospectus_count": 2,
+      "latest_contract": {
+        "title": "中欧基金管理有限公司关于中欧优势成长三个月定期开放混合型发起式证券投资基金基金合同终止及基金财产清算的公告 &nbsp;&nbsp;&nbsp;",
+        "date": "2026-01-21",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1417773"
+      },
+      "contract_count": 1
+    },
+    {
+      "fund_code": "020025",
+      "probe_code": "020025",
+      "name": "国泰中小板300成长交易型开放式指数证券投资基金联接基金",
+      "codes": "020025",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 1998,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "020027",
+      "probe_code": "020027",
+      "name": "国泰信用债券型证券投资基金",
+      "codes": "020027,020028",
+      "gaps": [
+        "pr"
+      ],
+      "ok": true,
+      "fund_id": 2042,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "020029",
+      "probe_code": "020029",
+      "name": "国泰创利债券型证券投资基金",
+      "codes": "020029",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 3261,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "020035",
+      "probe_code": "020035",
+      "name": "国泰上证5年期国债交易型开放式指数证券投资基金联接基金",
+      "codes": "020035,020036",
+      "gaps": [
+        "pr"
+      ],
+      "ok": true,
+      "fund_id": 3334,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "240021",
+      "probe_code": "240021",
+      "name": "华宝兴业活期通货币市场基金",
+      "codes": "240021",
+      "gaps": [
+        "pr"
+      ],
+      "ok": true,
+      "fund_id": 3196,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "501000",
+      "probe_code": "501000",
+      "name": "国金鑫新灵活配置混合型证券投资基金",
+      "codes": "501000",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 4164,
+      "doc_count": 30,
+      "latest_prospectus": {
+        "title": "国金鑫新灵活配置（LOF） ：2024招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2024-02-06",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1036162"
+      },
+      "prospectus_count": 2,
+      "latest_contract": {
+        "title": "国金基金管理有限公司关于旗下部分基金增设T类基金份额并修改基金合同和托管协议的公告",
+        "date": "2026-11-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1633334"
+      },
+      "contract_count": 2
+    },
+    {
+      "fund_code": "501002",
+      "probe_code": "501002",
+      "name": "长信价值优选混合型证券投资基金",
+      "codes": "501002",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 4408,
+      "doc_count": 30,
+      "latest_prospectus": {
+        "title": "长信价值优选混合 ：2023招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2023-08-28",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=953821"
+      },
+      "prospectus_count": 1,
+      "latest_contract": {
+        "title": "长信价值优选混合 ：2023基金合同更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2023-08-28",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=953823"
+      },
+      "contract_count": 2
+    },
+    {
+      "fund_code": "501003",
+      "probe_code": "501003",
+      "name": "长信量化优选混合型证券投资基金",
+      "codes": "501003",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 1653,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": {
+        "title": "长信基金管理有限责任公司关于旗下部分基金的基金合同提示性公告",
+        "date": "2026-10-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1614516"
+      },
+      "contract_count": 1
+    },
+    {
+      "fund_code": "501020",
+      "probe_code": "501020",
+      "name": "国泰中证国有企业改革指数证券投资基金",
+      "codes": "501020",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 1620,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "501023",
+      "probe_code": "501023",
+      "name": "鹏华港股通中证香港中小企业投资主题指数证券投资基金",
+      "codes": "501023",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 833,
+      "doc_count": 29,
+      "latest_prospectus": {
+        "title": "鹏华香港中小企业指数(LOF) ：2021招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2021-09-14",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=639870"
+      },
+      "prospectus_count": 1,
+      "latest_contract": {
+        "title": "鹏华基金管理有限公司关于旗下部分基金规范业绩比较基准表述、调整销售费用并修订基金合同等法律文件的公告",
+        "date": "2026-12-25",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1652994"
+      },
+      "contract_count": 1
+    },
+    {
+      "fund_code": "501027",
+      "probe_code": "501027",
+      "name": "国泰融信灵活配置混合型证券投资基金",
+      "codes": "501027",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 1471,
+      "doc_count": 30,
+      "latest_prospectus": {
+        "title": "国泰融信灵活配置混合（LOF） ：2022招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2022-10-25",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=800811"
+      },
+      "prospectus_count": 2,
+      "latest_contract": {
+        "title": "关于国泰融信灵活配置混合型证券投资基金（LOF）基金合同终止及基金财产清算的提示性公告 &nbsp;&nbsp;&nbsp;",
+        "date": "2023-07-25",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=937552"
+      },
+      "contract_count": 6
+    },
+    {
+      "fund_code": "501033",
+      "probe_code": "501033",
+      "name": "银华惠安定期开放混合型证券投资基金",
+      "codes": "501033",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 1573,
+      "doc_count": 14,
+      "latest_prospectus": {
+        "title": "银华惠安定期开放混合 ：2019招募说明书摘要更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2019-04-26",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=131371"
+      },
+      "prospectus_count": 2,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "501035",
+      "probe_code": "501035",
+      "name": "创金合信鼎鑫睿选定期开放混合型证券投资基金",
+      "codes": "501035",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 1864,
+      "doc_count": 5,
+      "latest_prospectus": null,
+      "prospectus_count": 0,
+      "latest_contract": {
+        "title": "创金合信基金管理有限公司关于旗下部分基金增加T类基金份额并修订基金合同等法律文件的公告",
+        "date": "2026-11-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=1631613"
+      },
+      "contract_count": 2
+    },
+    {
+      "fund_code": "501055",
+      "probe_code": "501055",
+      "name": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金",
+      "codes": "501055",
+      "gaps": [
+        "pr",
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 5236,
+      "doc_count": 28,
+      "latest_prospectus": {
+        "title": "财通福佑定开混合发起 ：2021招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2021-06-26",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=597905"
+      },
+      "prospectus_count": 1,
+      "latest_contract": {
+        "title": "财通福佑定开混合发起 ：2020基金合同更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2020-12-17",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=513946"
+      },
+      "contract_count": 7
+    },
+    {
+      "fund_code": "501069",
+      "probe_code": "501069",
+      "name": "华宝标普中国A股质量价值指数证券投资基金",
+      "codes": "501069",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 5891,
+      "doc_count": 30,
+      "latest_prospectus": {
+        "title": "华宝标普中国A股质量价值指数 ：2022招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2022-09-28",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=795338"
+      },
+      "prospectus_count": 2,
+      "latest_contract": null,
+      "contract_count": 0
+    },
+    {
+      "fund_code": "501072",
+      "probe_code": "501072",
+      "name": "国金标普中国A股低波红利指数增强证券投资基金",
+      "codes": "501072",
+      "gaps": [
+        "ss"
+      ],
+      "ok": true,
+      "fund_id": 6265,
+      "doc_count": 29,
+      "latest_prospectus": {
+        "title": "国金红利增强 ：2021招募说明书更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2021-03-31",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=558889"
+      },
+      "prospectus_count": 1,
+      "latest_contract": {
+        "title": "国金红利增强 ：2021基金合同更新 &nbsp;&nbsp;&nbsp;",
+        "date": "2021-03-30",
+        "href": "../disclose/instance_show_pdf_id.do?instanceid=552270"
+      },
+      "contract_count": 3
+    }
+  ]
+}

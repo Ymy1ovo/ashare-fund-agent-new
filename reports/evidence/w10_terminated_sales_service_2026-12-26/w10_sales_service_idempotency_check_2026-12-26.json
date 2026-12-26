@@ -1,0 +1,86 @@
+{
+  "phase": "W10",
+  "research_only": true,
+  "is_formal_advice": false,
+  "valid": true,
+  "errors": [],
+  "status": "ok",
+  "summary": {
+    "planned_insert": 0,
+    "skip_existing": 11,
+    "conflict": 0
+  },
+  "actions": [
+    {
+      "share_class_code": "000007",
+      "action": "skip_existing",
+      "share_class_id": 26,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "010059",
+      "action": "skip_existing",
+      "share_class_id": 47,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "010080",
+      "action": "skip_existing",
+      "share_class_id": 58,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501000",
+      "action": "skip_existing",
+      "share_class_id": 71,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501002",
+      "action": "skip_existing",
+      "share_class_id": 72,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501023",
+      "action": "skip_existing",
+      "share_class_id": 75,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501027",
+      "action": "skip_existing",
+      "share_class_id": 76,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501033",
+      "action": "skip_existing",
+      "share_class_id": 77,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501055",
+      "action": "skip_existing",
+      "share_class_id": 83,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501069",
+      "action": "skip_existing",
+      "share_class_id": 86,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "501072",
+      "action": "skip_existing",
+      "share_class_id": 87,
+      "reason": "identical_rule_exists"
+    }
+  ],
+  "applied": false,
+  "inserted_count": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}

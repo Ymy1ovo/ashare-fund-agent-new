@@ -1,0 +1,229 @@
+{
+  "phase": "W10_eid_corroborating_docs_probe",
+  "research_only": true,
+  "is_formal_advice": false,
+  "docs": [
+    {
+      "label": "010059_FA010080_eid_1095489",
+      "fund_code": "010059",
+      "eid_instance_id": 1095489,
+      "report_code": "FA010080",
+      "title": "东方红鼎元3个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+      "send_date": "2024-06-14",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1095489",
+      "pdf_bytes": 195583,
+      "page_count": 4,
+      "pdf_sha256": "05224d308cdff07366a4be5c2f70af86a3ba5c80fff8dd3d31af20200b4609bf",
+      "text_file": "texts/010059_FA010080_eid_1095489.txt",
+      "text_sha256": "2d5e200bc99c14be71c10bd14c9f0c11b39d1be07668e22565558aae6d610b8e",
+      "sales_service_hit_pages": [],
+      "fee_hit_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "010080_FA010080_eid_1292557",
+      "fund_code": "010080",
+      "eid_instance_id": 1292557,
+      "report_code": "FA010080",
+      "title": "中欧优势成长三个月定期开放混合型发起式证券投资基金基金产品资料概要更新",
+      "send_date": "2025-06-03",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1292557",
+      "pdf_bytes": 224572,
+      "page_count": 7,
+      "pdf_sha256": "9002250352bc6df202391cb83b5b76f3cc378822d3aeafd149ebd17ca61b083e",
+      "text_file": "texts/010080_FA010080_eid_1292557.txt",
+      "text_sha256": "84cc500cea53fb94cf80085322e262b0820e16859adbec4a5c99bbe7fa5b1954",
+      "sales_service_hit_pages": [
+        4
+      ],
+      "fee_hit_pages": [
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "501000_FA010080_eid_1036117",
+      "fund_code": "501000",
+      "eid_instance_id": 1036117,
+      "report_code": "FA010080",
+      "title": "国金鑫新灵活配置混合型证券投资基金（LOF）基金产品资料概要更新",
+      "send_date": "2024-02-06",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1036117",
+      "pdf_bytes": 233918,
+      "page_count": 4,
+      "pdf_sha256": "c24ffeb95f6b229c7d99cfc7bc9e318a35f9d0d334f8e527fb839b1c1ca39496",
+      "text_file": "texts/501000_FA010080_eid_1036117.txt",
+      "text_sha256": "45bd1feeb2a1679150aa7c2a6f1c5b75d462c3eb047fa1b4ef1149c49b6534dd",
+      "sales_service_hit_pages": [
+        3
+      ],
+      "fee_hit_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "501002_FA010080_eid_953822",
+      "fund_code": "501002",
+      "eid_instance_id": 953822,
+      "report_code": "FA010080",
+      "title": "长信价值优选混合型证券投资基金基金产品资料概要更新",
+      "send_date": "2023-08-28",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=953822",
+      "pdf_bytes": 249938,
+      "page_count": 4,
+      "pdf_sha256": "66a4ecee51cc3b2408984b398ad23b8b2fa98c1890a527bd39ee30aa3b47624e",
+      "text_file": "texts/501002_FA010080_eid_953822.txt",
+      "text_sha256": "3f491724bf3df69bd1541a7202ace1448bef97e667bcd78bbf6866d83a3eb6c1",
+      "sales_service_hit_pages": [],
+      "fee_hit_pages": [
+        3
+      ]
+    },
+    {
+      "label": "501023_FA010080_eid_642188",
+      "fund_code": "501023",
+      "eid_instance_id": 642188,
+      "report_code": "FA010080",
+      "title": "鹏华港股通中证香港中小企业投资主题指数证券投资基金(LOF)基金产品资料概要更新",
+      "send_date": "2021-09-23",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=642188",
+      "pdf_bytes": 182041,
+      "page_count": 5,
+      "pdf_sha256": "f723c6d4bb7529c10ff4816aa5cb7dbe57ab26d3995d6acaafe136f5f32c1760",
+      "text_file": "texts/501023_FA010080_eid_642188.txt",
+      "text_sha256": "78924546c6632fce9ea4563ebe2cfd7343bb156b773fecf9e35f2bec8d7ee73d",
+      "sales_service_hit_pages": [
+        4
+      ],
+      "fee_hit_pages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "501027_FA010080_eid_800688",
+      "fund_code": "501027",
+      "eid_instance_id": 800688,
+      "report_code": "FA010080",
+      "title": "国泰融信灵活配置混合型证券投资基金（LOF）产品资料概要更新",
+      "send_date": "2022-10-25",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=800688",
+      "pdf_bytes": 471345,
+      "page_count": 5,
+      "pdf_sha256": "3dc1b84bc25c689d704310181868d40dcf43eef2bead98874ab66f736c60f102",
+      "text_file": "texts/501027_FA010080_eid_800688.txt",
+      "text_sha256": "c956ffe8f00edd1e362589bee0dd1ab682383bd58ca2de50726ffda3339d1661",
+      "sales_service_hit_pages": [],
+      "fee_hit_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "label": "501055_FA010030_eid_513942",
+      "fund_code": "501055",
+      "eid_instance_id": 513942,
+      "report_code": "FA010030",
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书更新",
+      "send_date": "2020-12-17",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=513942",
+      "pdf_bytes": 1869043,
+      "page_count": 167,
+      "pdf_sha256": "c30b8c9fd64cfd80ab40176b7b48596635e7e5b187fa1f46c15b53febf1f80d8",
+      "text_file": "texts/501055_FA010030_eid_513942.txt",
+      "text_sha256": "b0a837e81ebf55f2e38fb98f34e16ffc61c39d9a82a6e5ca7e2a9aa1fe93cf02",
+      "sales_service_hit_pages": [],
+      "fee_hit_pages": [
+        4,
+        10,
+        63,
+        69,
+        70,
+        71,
+        72,
+        94,
+        100,
+        103,
+        104,
+        105,
+        106,
+        112,
+        114,
+        125,
+        128,
+        129,
+        131,
+        134,
+        143,
+        151
+      ]
+    },
+    {
+      "label": "501055_FA010080_eid_513944",
+      "fund_code": "501055",
+      "eid_instance_id": 513944,
+      "report_code": "FA010080",
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金产品资料概要更新",
+      "send_date": "2020-12-17",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=513944",
+      "pdf_bytes": 184839,
+      "page_count": 6,
+      "pdf_sha256": "b36bd21d15e62133b4221ddca70f2d3eb59198535ef9ca43e561a2fae4dad2ac",
+      "text_file": "texts/501055_FA010080_eid_513944.txt",
+      "text_sha256": "839d8b0105fa9f8db8b9c76008f72eeb90731bb1ce94e60a9a0dbff291c77e5a",
+      "sales_service_hit_pages": [
+        4
+      ],
+      "fee_hit_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "label": "501069_FA010080_eid_795331",
+      "fund_code": "501069",
+      "eid_instance_id": 795331,
+      "report_code": "FA010080",
+      "title": "华宝标普中国A股质量价值指数证券投资基金(LOF)基金产品资料概要更新",
+      "send_date": "2022-09-28",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=795331",
+      "pdf_bytes": 231460,
+      "page_count": 4,
+      "pdf_sha256": "b023464a3ef1a671bc083919d0245e38e43730abe06e717458e2f74fc18bc531",
+      "text_file": "texts/501069_FA010080_eid_795331.txt",
+      "text_sha256": "d844af9b245f4c3277761a6d70a17bcc06d64865726a251617fb9a91d1da8e1c",
+      "sales_service_hit_pages": [],
+      "fee_hit_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "501072_FA010080_eid_558926",
+      "fund_code": "501072",
+      "eid_instance_id": 558926,
+      "report_code": "FA010080",
+      "title": "国金标普中国A股低波红利指数增强证券投资基金(LOF)基金产品资料概要更新",
+      "send_date": "2021-03-31",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=558926",
+      "pdf_bytes": 282248,
+      "page_count": 5,
+      "pdf_sha256": "6732756c3b12cc0a582fa1ab436a3691b99de8d1ad6859b7c6557a23e36e102b",
+      "text_file": "texts/501072_FA010080_eid_558926.txt",
+      "text_sha256": "11b5308be45e63eef303a1b9afc46adb46b9f7d99669a240d07a6c8f14356753",
+      "sales_service_hit_pages": [
+        4
+      ],
+      "fee_hit_pages": [
+        3,
+        4
+      ]
+    }
+  ]
+}
