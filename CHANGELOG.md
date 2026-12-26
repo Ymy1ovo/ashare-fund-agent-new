@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-26 — 维护/W8：4 个活跃份额销售服务费官方 PDF 证据补录（活跃侧 86/86 全覆盖）
+- 证据：`reports/evidence/w8_sales_service_2026-12-26/sales_service_evidence_2026-12-26.json` + `texts/` 6 份基金管理人官网原始 PDF 提取全文（记录 PDF SHA256、页数、条款页与逐页摘录）；000001（华夏成长 2024 年报+产品概要）、000005（嘉实增强信用 2023-11-09 更新招募说明书费用种类排除）、000021（华夏优势增长 2026-09-21 产品概要+招募说明书更新）、001883（中欧新动力 LOF E 类 2026-11 招募说明书明确 A/E 不收取；C 类 0.80%、T 类 0.40%）四条 sales_service=0.0 全部证据等级 A；无官方证据不填 0，不推断生效区间。
+- 新增 `app/fund/sales_service_backfill.py`、`scripts/backfill_sales_service_fees.py`、`tests/test_w8_sales_service_fees.py`（**6 passed in 14.94s**）：清单/文本 SHA/逐页条款校验，独立备份校验后事务写入 `fund_fee_rules`，幂等跳过、冲突/缺份额/主代码不符 fail-closed 不覆盖历史值；不改 schema/表清单。
+- 正式库：备份 `data/backups/fund_agent.backup_w8_sales_service_20261226_144808.db`（SHA `cbd9f252…`、414,150,656 字节、integrity ok）后事务插入 4 行；`fund_fee_rules` 1,088→**1,092**，sales_service 行/覆盖份额 126→**130**；活跃/非终止销售服务费覆盖 82/86→**86/86 全覆盖**（剩余 19 全为终止份额）；库 414,150,656→414,171,136 字节、SHA `8f2d80ce…`、integrity ok、`foreign_key_check` 空；11 表内容指纹 `f2a48fba…`；应用后幂等 `skip_existing=4 / planned_insert=0`。
+- 审计/就绪度（as_of 2026-12-26）：覆盖审计 gaps 保持 1（仅用户 `portfolio_holdings_empty`）；3B-46 P1=2 不变（`fee:purchase_redeem_coverage` 24、`peer:reliability_blocked_low` 15），P2 `fee:sales_service_coverage` **23→19**、`data:quality_non_ok` 5 不变，P3=1；3B-47 仍 `blocked` 4 项（gates_open、validation_samples 0/3、data_completeness_p1 2 项、data_quality_non_ok 5 条）；三门禁保持关闭，不宣称可正式投资。
+- 测试：W8 专项 6 passed；应用后相关回归 24 文件 **527 passed, 1 warning in 207.19s (0:03:27)**；`compileall` rc 0；未跑约 24 分钟完整 pytest。报告 `reports/w8_sales_service_fees.md`。
+
 ## 2026-12-26 — 维护/W7：持有期/定期开放结构化规则补证与审计口径修正（授权）
 - 证据：`reports/evidence/w7_holding_period_2026-12-26/holding_period_evidence_2026-12-26.json`，6 个基金/12 个持有期特征份额；3 只 A- 公告全文（`texts/` 全文 SHA256 + 条款原文校验 000053 2/2、010006 2/2、010046 3/3）与 3 只 C 级联网检索摘要（010074/010078 一年、010096 三个月，公告全文接口 `RemoteDisconnected`，未取得全文并如实标注 `full_text_verified=false`）。
 - 新增 `migrations/phasew7_holding_period_rules.sql`、`app/fund/migration_w7.py`（`ensure_fund_schema` 幂等建表、`FUND_TABLES` 核心 10 表口径不变）、`app/fund/holding_period_backfill.py`、`scripts/backfill_holding_period_rules.py`；`db_fingerprint` 纳入 `fund_holding_period_rules`（覆盖 11 张 `fund_*` 表）。

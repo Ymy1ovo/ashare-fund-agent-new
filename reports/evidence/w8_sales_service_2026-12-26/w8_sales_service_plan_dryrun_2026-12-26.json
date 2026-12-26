@@ -1,0 +1,104 @@
+{
+  "phase": "W8",
+  "research_only": true,
+  "is_formal_advice": false,
+  "valid": true,
+  "errors": [],
+  "status": "ok",
+  "summary": {
+    "planned_insert": 4,
+    "skip_existing": 0,
+    "conflict": 0
+  },
+  "actions": [
+    {
+      "share_class_code": "000001",
+      "action": "insert",
+      "share_class_id": 105,
+      "rule": {
+        "share_class_code": "000001",
+        "fund_code": "000001",
+        "fund_name": "华夏成长混合",
+        "fee_type": "sales_service",
+        "is_annual": 1,
+        "tier_order": 0,
+        "rate": 0.0,
+        "rate_original": 0.0,
+        "source": "chinaamc.com.official_pdf",
+        "source_name": "华夏基金管理有限公司官网披露 PDF",
+        "source_url": "https://www.chinaamc.com/front/ui/contentcore/resource/download?ID=10000440781",
+        "evidence_level": "A",
+        "fetched_at": "2026-12-26T14:44:46+08:00",
+        "detail": "{\"clause_quote\": \"减：二、营业总支出33,326,660.7945,374,648.821.管理人报酬28,359,697.6638,662,784.752.托管费4,726,616.326,443,797.473.销售服务费--4.投资顾问费--5.利息支出--其中：卖出回购金融资产支出--6.信用减值损失7.4.7.20--7.税金及附加24,805.3828,367.258.其他费用7.4.7.21215,541.43239,699.35\", \"disclaimer\": \"官方基金管理人官网披露 PDF（已保存提取文本并记录 PDF SHA256）；历史年度实际销售服务费为0且现行费率表未列示销售服务费。仅用于研究沙盒，不构成正式投资建议。\", \"documents\": [{\"doc_date\": \"2025-03-31\", \"kind\": \"manager_annual_report\", \"label\": \"000001_annual_2024\", \"page_count\": 61, \"pdf_bytes\": 2123867, \"pdf_sha256\": \"73df44b0dd14f7c89591128acf8ce947159ed5c88cceb41da10ea2ce995225c4\", \"quotes\": [{\"page\": 19, \"quote_flat\": \"减：二、营业总支出33,326,660.7945,374,648.821.管理人报酬28,359,697.6638,662,784.752.托管费4,726,616.326,443,797.473.销售服务费--4.投资顾问费--5.利息支出--其中：卖出回购金融资产支出--6.信用减值损失7.4.7.20--7.税金及附加24,805.3828,367.258.其他费用7.4.7.21215,541.43239,699.35\"}, {\"page\": 36, \"quote_flat\": \"7.4.10.2.3销售服务费无。\"}], \"source_url\": \"https://www.chinaamc.com/front/ui/contentcore/resource/download?ID=10000440781\", \"text_file\": \"texts/000001_annual_2024.txt\", \"text_sha256\": \"0e3f422eb00c83bd0b115e27d0e8425ea72381adcbc9297dee03834d9c331516\", \"title\": \"华夏成长证券投资基金2024年年度报告\"}, {\"doc_date\": \"2024-12-30\", \"kind\": \"manager_product_brief\", \"label\": \"000001_brief_2024-12-30\", \"page_count\": 6, \"pdf_bytes\": 439040, \"pdf_sha256\": \"1c5ea2cd9dcbdb91864337ce8a0e31a15a6367f65b95d42f66536f8dc1b5c5a4\", \"quotes\": [{\"page\": 4, \"quote_flat\": \"费用类别收费方式/年费率或金额收费方管理费固定费率1.20%基金管理人、销售机构托管费固定费率0.20%基金托管人审计费用年费用金额（元）80,000.00会计师事务所信息披露费年费用金额（元）120,000.00规定披露报刊其他费用基金合同生效后与本基金相关的律师费、基金份额持有人大会费用等可以在基金财产中列支的其他费用按照国家有关规定和《基金合同》约定在基金财产中列支。费用类别详见本基金基金合同及招募说明书或其更新。相关服务机构\"}], \"source_url\": \"https://accountquery.chinaamc.com/front/ui/contentcore/resource/download?ID=431308\", \"text_file\": \"texts/000001_brief_2024-12-30.txt\", \"text_sha256\": \"56f861618f925cc5e6bba23f6bebe9c6ed39341d956c71df5473869ad204b045\", \"title\": \"华夏成长证券投资基金（华夏成长混合B）基金产品资料概要更新(2024-12-30)\"}], \"effective_from\": null, \"effective_to\": null, \"evidence_basis\": \"annual_report_zero_actual_plus_brief_fee_table_exclusion\", \"fee_type\": \"sales_service\", \"inference_note\": \"华夏成长 2024 年报利润表“3.销售服务费 - -”、资产负债表“应付销售服务费 - -”、关联方交易“7.4.10.2.3 销售服务费 无。”；官方产品资料概要更新(2024-12-30)基金运作费用表仅列管理费1.20%、托管费0.20%、审计费、信息披露费、其他费用，未列销售服务费；F10 亦为 ---；按现行销售服务费率 0.0 登记（不填造非零、不推断历史生效区间）。\", \"pdf_sha256\": \"73df44b0dd14f7c89591128acf8ce947159ed5c88cceb41da10ea2ce995225c4\", \"phase\": \"W8\", \"share_class_label\": \"A/前端主份额（000001）\", \"text_sha256\": \"0e3f422eb00c83bd0b115e27d0e8425ea72381adcbc9297dee03834d9c331516\"}"
+      }
+    },
+    {
+      "share_class_code": "000005",
+      "action": "insert",
+      "share_class_id": 119,
+      "rule": {
+        "share_class_code": "000005",
+        "fund_code": "000005",
+        "fund_name": "嘉实增强信用债券",
+        "fee_type": "sales_service",
+        "is_annual": 1,
+        "tier_order": 0,
+        "rate": 0.0,
+        "rate_original": 0.0,
+        "source": "jsfund.cn.official_pdf",
+        "source_name": "嘉实基金管理有限公司官网披露 PDF",
+        "source_url": "http://www.jsfund.cn/plat_files/upload/product_ann/20231108/202311081699438094672/%E5%98%89%E5%AE%9E%E5%A2%9E%E5%BC%BA%E4%BF%A1%E7%94%A8%E5%AE%9A%E6%9C%9F%E5%BC%80%E6%94%BE%E5%80%BA%E5%88%B8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E6%9B%B4%E6%96%B0%E6%8B%9B%E5%8B%9F%E8%AF%B4%E6%98%8E%E4%B9%A6%EF%BC%882023%E5%B9%B411%E6%9C%8809%E6%97%A5%E6%9B%B4%E6%96%B0%EF%BC%89.pdf",
+        "evidence_level": "A",
+        "fetched_at": "2026-12-26T14:44:46+08:00",
+        "detail": "{\"api_url\": \"http://www.jsfund.cn/servlet/json?funcNo=741021&ad_id=499325\", \"clause_quote\": \"十九、基金的费用与税收（一）基金费用的种类1、基金管理人的管理费；2、基金托管人的托管费；3、《基金合同》生效后与基金相关的信息披露费用；4、《基金合同》生效后与基金相关的会计师费、律师费和诉讼费；5、基金份额持有人大会费用；6、基金的证券交易费用；7、基金的银行汇划费用；8、基金的开户费用、账户维护费用；9、按照国家有关规定和《基金合同》约定，可以在基金财产中列支的其他费用。\", \"disclaimer\": \"官方基金管理人官网披露 PDF（经嘉实基金官网公开公告接口 funcNo=741021 取得，已保存提取文本并记录 PDF SHA256）。仅用于研究沙盒，不构成正式投资建议。\", \"documents\": [{\"doc_date\": \"2023-11-09\", \"kind\": \"manager_prospectus_update\", \"label\": \"000005_prospectus_2023-11-09\", \"page_count\": 126, \"pdf_bytes\": 1871493, \"pdf_sha256\": \"97b6a4dedc1ace865a8b7917eb95c42a8d98f28ceb660b2f8937dfad19408061\", \"quotes\": [{\"page\": 77, \"quote_flat\": \"十九、基金的费用与税收（一）基金费用的种类1、基金管理人的管理费；2、基金托管人的托管费；3、《基金合同》生效后与基金相关的信息披露费用；4、《基金合同》生效后与基金相关的会计师费、律师费和诉讼费；5、基金份额持有人大会费用；6、基金的证券交易费用；7、基金的银行汇划费用；8、基金的开户费用、账户维护费用；9、按照国家有关规定和《基金合同》约定，可以在基金财产中列支的其他费用。\"}], \"source_url\": \"http://www.jsfund.cn/plat_files/upload/product_ann/20231108/202311081699438094672/%E5%98%89%E5%AE%9E%E5%A2%9E%E5%BC%BA%E4%BF%A1%E7%94%A8%E5%AE%9A%E6%9C%9F%E5%BC%80%E6%94%BE%E5%80%BA%E5%88%B8%E5%9E%8B%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E6%9B%B4%E6%96%B0%E6%8B%9B%E5%8B%9F%E8%AF%B4%E6%98%8E%E4%B9%A6%EF%BC%882023%E5%B9%B411%E6%9C%8809%E6%97%A5%E6%9B%B4%E6%96%B0%EF%BC%89.pdf\", \"text_file\": \"texts/000005_prospectus_2023-11-09.txt\", \"text_sha256\": \"a15a4b1d480bbfa9ad093cef7b015aa309e8f137d37f08defc8a232dbcbe73c0\", \"title\": \"嘉实增强信用定期开放债券型证券投资基金更新招募说明书（2023年11月09日更新）\"}], \"effective_from\": null, \"effective_to\": null, \"evidence_basis\": \"prospectus_fee_categories_exclusion\", \"fee_type\": \"sales_service\", \"inference_note\": \"嘉实增强信用定期开放债券型证券投资基金更新招募说明书（2023-11-09 更新）第十九章“基金的费用与税收”基金费用种类仅列管理费、托管费、信息披露费、会计师/律师/诉讼费、持有人大会费、证券交易费、银行汇划费、开户/账户维护费及其他；未列销售服务费且全文无销售服务费计提条款；F10 亦为 ---；按现行销售服务费率 0.0 登记。\", \"pdf_sha256\": \"97b6a4dedc1ace865a8b7917eb95c42a8d98f28ceb660b2f8937dfad19408061\", \"phase\": \"W8\", \"share_class_label\": \"单一份额（000005）\", \"source_page_url\": \"http://www.jsfund.cn/main/fund/noticedetails/499325/index.shtml\", \"text_sha256\": \"a15a4b1d480bbfa9ad093cef7b015aa309e8f137d37f08defc8a232dbcbe73c0\"}"
+      }
+    },
+    {
+      "share_class_code": "000021",
+      "action": "insert",
+      "share_class_id": 110,
+      "rule": {
+        "share_class_code": "000021",
+        "fund_code": "000021",
+        "fund_name": "华夏优势增长混合",
+        "fee_type": "sales_service",
+        "is_annual": 1,
+        "tier_order": 0,
+        "rate": 0.0,
+        "rate_original": 0.0,
+        "source": "chinaamc.com.official_pdf",
+        "source_name": "华夏基金管理有限公司官网披露 PDF",
+        "source_url": "https://fund.chinaamc.com/upload/resources/file/2026/09/21/abfa7822912b46b08ab8d4da15c56735.pdf",
+        "evidence_level": "A",
+        "fetched_at": "2026-12-26T14:44:46+08:00",
+        "detail": "{\"clause_quote\": \"基金运作相关费用以下费用将从基金资产中扣除：费用类别收费方式/年费率或金额收费方管理费固定费率1.20%基金管理人、销售机构托管费固定费率0.20%基金托管人审计费用年费用金额（元）64,800.00会计师事务所信息披露费年费用金额（元）120,000.00规定披露报刊其他费用基金合同生效后与本基金相关的律师费、基金份额持有人大会费用等可以在基金财产中列支的其他费用按照国家有关规定和《基金合同》约定在基金财产中列支。费用类别详见本基金基金合同及招募说明书或其更新。\", \"disclaimer\": \"官方基金管理人官网披露 PDF（已保存提取文本并记录 PDF SHA256）。仅用于研究沙盒，不构成正式投资建议。\", \"documents\": [{\"doc_date\": \"2026-09-21\", \"kind\": \"manager_product_brief\", \"label\": \"000021_brief_2026-09-21\", \"page_count\": 5, \"pdf_bytes\": 178213, \"pdf_sha256\": \"7804b85b5b7982849fcf90b7f5d18a47696cd69a23d2f6e7764e58607b6515df\", \"quotes\": [{\"page\": 3, \"quote_flat\": \"基金运作相关费用以下费用将从基金资产中扣除：费用类别收费方式/年费率或金额收费方管理费固定费率1.20%基金管理人、销售机构托管费固定费率0.20%基金托管人审计费用年费用金额（元）64,800.00会计师事务所信息披露费年费用金额（元）120,000.00规定披露报刊其他费用基金合同生效后与本基金相关的律师费、基金份额持有人大会费用等可以在基金财产中列支的其他费用按照国家有关规定和《基金合同》约定在基金财产中列支。费用类别详见本基金基金合同及招募说明书或其更新。\"}], \"source_url\": \"https://fund.chinaamc.com/upload/resources/file/2026/09/21/abfa7822912b46b08ab8d4da15c56735.pdf\", \"text_file\": \"texts/000021_brief_2026-09-21.txt\", \"text_sha256\": \"a121df73573451e2e6bf9db5cb158fc7043bbc8e96c346babafbce76fb231159\", \"title\": \"华夏优势增长混合型证券投资基金基金产品资料概要更新\"}, {\"doc_date\": \"2026-09-21\", \"kind\": \"manager_prospectus_update\", \"label\": \"000021_prospectus_2026-09-21\", \"page_count\": 165, \"pdf_bytes\": 1921430, \"pdf_sha256\": \"1ebc3ccc4cfdd4b2c18e336d799197b490f38f618082e63ec1311222d365ed8d\", \"quotes\": [{\"page\": 128, \"quote_flat\": \"十五、基金的费用与税收（一）基金运作费用1、基金费用的种类基金运作过程中，从基金财产中支付的费用包括：（1）基金管理人的管理费。（2）基金托管人的托管费。（3）基金财产拨划支付的银行费用。（4）除法律法规、中国证监会另有规定外，基金合同生效后与基金相关的信息披露费用。\"}, {\"page\": 129, \"quote_flat\": \"在中国证监会允许的前提下，本基金可以从基金财产中计提销售服务费，具体计提方法、计提标准在招募说明书或相关公告中载明。\"}], \"source_url\": \"https://fund.chinaamc.com/upload/resources/file/2026/09/21/f670701a43a4442497a8dc14ebc2c922.pdf\", \"text_file\": \"texts/000021_prospectus_2026-09-21.txt\", \"text_sha256\": \"86a6bc2a3931e964e35ff8ffa2918f67715373f20b6288bd61cca77332d6373c\", \"title\": \"华夏优势增长混合型证券投资基金招募说明书（更新）\"}], \"effective_from\": null, \"effective_to\": null, \"evidence_basis\": \"brief_fee_table_exclusion_plus_prospectus_fee_categories_exclusion\", \"fee_type\": \"sales_service\", \"inference_note\": \"华夏优势增长基金产品资料概要更新(2026-09-21)基金运作费用表仅列管理费1.20%、托管费0.20%、审计费、信息披露费、其他费用，无销售服务费；招募说明书（更新）第十五章基金费用种类同样未列销售服务费，仅载明“在中国证监会允许的前提下，本基金可以从基金财产中计提销售服务费，具体计提方法、计提标准在招募说明书或相关公告中载明”（当前未约定费率/标准）；F10 亦为 ---；按现行销售服务费率 0.0 登记，并披露未来若经公告增设销售服务费需单独迁移更新。\", \"pdf_sha256\": \"7804b85b5b7982849fcf90b7f5d18a47696cd69a23d2f6e7764e58607b6515df\", \"phase\": \"W8\", \"share_class_label\": \"A/前端主份额（000021）\", \"text_sha256\": \"a121df73573451e2e6bf9db5cb158fc7043bbc8e96c346babafbce76fb231159\"}"
+      }
+    },
+    {
+      "share_class_code": "001883",
+      "action": "insert",
+      "share_class_id": 142,
+      "rule": {
+        "share_class_code": "001883",
+        "fund_code": "001883",
+        "fund_name": "中欧新动力混合",
+        "fee_type": "sales_service",
+        "is_annual": 1,
+        "tier_order": 0,
+        "rate": 0.0,
+        "rate_original": 0.0,
+        "source": "zofund.com.official_pdf",
+        "source_name": "中欧基金管理有限公司官网披露 PDF",
+        "source_url": "https://www.zofund.com/2026/wsnotice/20261130/e663b761f31a48f3b2944c2775abfc18.pdf",
+        "evidence_level": "A",
+        "fetched_at": "2026-12-26T14:44:46+08:00",
+        "detail": "{\"class_scope_note\": \"C类0.80%；T类0.40%；A/E类不收取。\", \"clause_quote\": \"3、基金的销售服务费本基金A类、E类基金份额不收取销售服务费，C类基金份额的销售服务费年费率为0.80%，销售服务费按照前一日C类基金份额的基金资产净值的0.80%年费率计提。计算方法如下：H＝E×0.80%÷当年天数H为C类基金份额每日应计提的基金销售服务费E为C类基金份额前一日的基金资产净值基金销售服务费每日计算，逐日累计至每月月末，按月支付，由基金管理人向基金托管人发送销售服务费划款指令，基金托管人复核后于次月前3个工作日内从基金财产中支付到指定账户。基金销售服务费由基金管理人代收，基金管理人收到后按相关合同规定支付给销售机构。若遇法定节假日、休息日或不可抗力致使无法按时支付的，顺延至最近可支付日支付。\", \"disclaimer\": \"官方基金管理人官网披露 PDF（已保存提取文本并记录 PDF SHA256）。仅用于研究沙盒，不构成正式投资建议。\", \"documents\": [{\"doc_date\": \"2026-11-30\", \"kind\": \"manager_prospectus_update\", \"label\": \"001883_prospectus_2026-11\", \"page_count\": 131, \"pdf_bytes\": 596792, \"pdf_sha256\": \"fef76bffc59046128d122218bc5adc43ba53d38119e1718841909a303ca4c417\", \"quotes\": [{\"page\": 80, \"quote_flat\": \"3、基金的销售服务费本基金A类、E类基金份额不收取销售服务费，C类基金份额的销售服务费年费率为0.80%，销售服务费按照前一日C类基金份额的基金资产净值的0.80%年费率计提。计算方法如下：H＝E×0.80%÷当年天数H为C类基金份额每日应计提的基金销售服务费E为C类基金份额前一日的基金资产净值基金销售服务费每日计算，逐日累计至每月月末，按月支付，由基金管理人向基金托管人发送销售服务费划款指令，基金托管人复核后于次月前3个工作日内从基金财产中支付到指定账户。基金销售服务费由基金管理人代收，基金管理人收到后按相关合同规定支付给销售机构。若遇法定节假日、休息日或不可抗力致使无法按时支付的，顺延至最近可支付日支付。\"}, {\"page\": 88, \"quote_flat\": \"5、T类基金份额的年销售服务费率为0.40%，以前一日T类基金资产净值为基数，按相应年费率逐日计提。\"}], \"source_url\": \"https://www.zofund.com/2026/wsnotice/20261130/e663b761f31a48f3b2944c2775abfc18.pdf\", \"text_file\": \"texts/001883_prospectus_2026-11.txt\", \"text_sha256\": \"7a726d5c15a094a52c054656441de7a1d5c8f2532dbf0aadc444dcca952b7a5f\", \"title\": \"中欧新动力混合型证券投资基金（LOF）更新招募说明书（2026年11月）\"}], \"effective_from\": null, \"effective_to\": null, \"evidence_basis\": \"prospectus_explicit_class_sales_service_exemption\", \"fee_type\": \"sales_service\", \"inference_note\": \"中欧新动力混合型证券投资基金（LOF）更新招募说明书（2026年11月）第80页明确：A类、E类基金份额不收取销售服务费，C类0.80%；第88页 T类0.40%。001883 经官网基金详情页标题确认为 E 类份额；故 E 类销售服务费率登记 0.0（不可套用到C/T类）。\", \"pdf_sha256\": \"fef76bffc59046128d122218bc5adc43ba53d38119e1718841909a303ca4c417\", \"phase\": \"W8\", \"share_class_label\": \"E类（官网基金详情页：中欧新动力混合（LOF）E(001883)）\", \"share_class_mapping_title\": \"中欧新动力混合（LOF）E(001883)基金净值-王健基金经理-混合型型基金-中欧基金官网\", \"share_class_mapping_url\": \"https://www.zofund.com/fundDetail/001883/index.html\", \"text_sha256\": \"7a726d5c15a094a52c054656441de7a1d5c8f2532dbf0aadc444dcca952b7a5f\"}"
+      }
+    }
+  ],
+  "applied": false,
+  "inserted_count": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}

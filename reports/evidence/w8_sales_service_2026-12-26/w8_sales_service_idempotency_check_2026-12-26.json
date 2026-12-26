@@ -1,0 +1,44 @@
+{
+  "phase": "W8",
+  "research_only": true,
+  "is_formal_advice": false,
+  "valid": true,
+  "errors": [],
+  "status": "ok",
+  "summary": {
+    "planned_insert": 0,
+    "skip_existing": 4,
+    "conflict": 0
+  },
+  "actions": [
+    {
+      "share_class_code": "000001",
+      "action": "skip_existing",
+      "share_class_id": 105,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "000005",
+      "action": "skip_existing",
+      "share_class_id": 119,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "000021",
+      "action": "skip_existing",
+      "share_class_id": 110,
+      "reason": "identical_rule_exists"
+    },
+    {
+      "share_class_code": "001883",
+      "action": "skip_existing",
+      "share_class_id": 142,
+      "reason": "identical_rule_exists"
+    }
+  ],
+  "applied": false,
+  "inserted_count": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}
