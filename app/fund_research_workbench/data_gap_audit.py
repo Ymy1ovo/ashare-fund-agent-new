@@ -31,6 +31,8 @@ _LIMITATIONS = (
     "本审计只读检查，不写入正式库、不自动补录数据。",
     "年度费率覆盖缺口需从官方公告/费率页补录并保留来源证据；持有期天数需结构化数据源。",
     "组合持仓表为 0 行时属于用户数据缺口，不伪造示例持仓。",
+    "min_holding 字段是「最低持有份额」而非持有期天数；持有期覆盖以 "
+    "fund_holding_period_rules 按 share_class_id 登记的结构化规则为准。",
 )
 
 
@@ -141,20 +143,44 @@ def audit_data_coverage(db_path: Path | str, *,
         # 持有期结构化数据
         hint_rows = query(
             conn,
-            "SELECT sc.share_class_code, sc.share_class_name, m.fund_name "
+            "SELECT sc.share_class_id, sc.share_class_code, sc.share_class_name, "
+            "m.fund_name "
             "FROM fund_share_classes sc JOIN fund_master m ON m.fund_id=sc.fund_id "
             "ORDER BY sc.share_class_code", what="持有期名称提示扫描")
         hint_codes: list[str] = []
+        hint_id_by_code: dict[str, int] = {}
         for r in hint_rows:
             names = f"{r['share_class_name'] or ''} {r['fund_name'] or ''}"
             if any(k in names for k in _HINT_KEYWORDS):
-                hint_codes.append(str(r["share_class_code"]))
+                code = str(r["share_class_code"])
+                hint_codes.append(code)
+                hint_id_by_code[code] = int(r["share_class_id"])
         structured_table = table_exists(conn, "fund_holding_period_rules")
         structured_count: int | None = None
+        structured_valid_count: int | None = None
+        covered_hint_codes: list[str] = []
         if structured_table:
             structured_count = _count(
                 conn, "SELECT COUNT(*) FROM fund_holding_period_rules",
                 what="结构化持有期计数")
+            valid_rule_share_ids: set[int] = set()
+            rule_rows = query(
+                conn,
+                "SELECT share_class_id, holding_period_mode, holding_period_days "
+                "FROM fund_holding_period_rules", what="结构化持有期规则扫描")
+            for r in rule_rows:
+                mode = r["holding_period_mode"]
+                days = r["holding_period_days"]
+                if mode in ("none", "lock", "rolling") \
+                        and isinstance(days, int) and not isinstance(days, bool) \
+                        and days >= 0 \
+                        and ((mode == "none" and days == 0)
+                             or (mode in ("lock", "rolling") and days > 0)):
+                    valid_rule_share_ids.add(int(r["share_class_id"]))
+            structured_valid_count = len(valid_rule_share_ids)
+            covered_hint_codes = sorted(
+                code for code, sid in hint_id_by_code.items()
+                if sid in valid_rule_share_ids)
         sc_cols = {r[1] for r in query(conn, "PRAGMA table_info(fund_share_classes)",
                                        what="份额表列检查")}
         min_holding_nonnull = None
@@ -194,11 +220,18 @@ def audit_data_coverage(db_path: Path | str, *,
                          if s.lower() not in ("ok", "pass", "passed"))
             quality = {"available": True, "status_counts": counts,
                        "non_ok_count": non_ok}
+    uncovered_hint_codes = sorted(
+        code for code in hint_codes if code not in set(covered_hint_codes))
     holding_period = {
         "structured_table_available": structured_table,
         "structured_rule_count": structured_count,
+        "structured_valid_rule_count": structured_valid_count,
         "name_hint_classes": len(hint_codes),
         "name_hint_codes": hint_codes,
+        "structured_covered_hint_classes": len(covered_hint_codes),
+        "structured_covered_hint_codes": covered_hint_codes,
+        "uncovered_hint_classes": len(uncovered_hint_codes),
+        "uncovered_hint_codes": uncovered_hint_codes,
         "min_holding_nonnull_count": min_holding_nonnull,
     }
     gaps: list[dict[str, Any]] = []
@@ -248,17 +281,23 @@ def audit_data_coverage(db_path: Path | str, *,
                     "补录正式库前需备份与明确迁移授权；缺失项页面 fail-closed 显示 N/A"),
             })
     if (not structured_table) or (structured_count == 0) \
-            or hint_codes or (min_holding_nonnull == 0):
+            or (structured_valid_count == 0) or uncovered_hint_codes:
         gaps.append({
             "gap_id": "holding_period_structured_data",
             "severity": "warning",
-            "title": "持有期天数缺少结构化数据",
+            "title": "持有期结构化规则未覆盖名称提示份额",
             "detail": (
                 f"名称含持有期/定开特征份额 {len(hint_codes)} 个；"
-                f"结构化表 available={structured_table}，规则数={structured_count}；"
-                f"min_holding 非空={min_holding_nonnull}"),
+                f"结构化表 available={structured_table}，规则数={structured_count}，"
+                f"有效规则数={structured_valid_count}；"
+                f"已覆盖提示份额 {len(covered_hint_codes)} 个，"
+                f"未覆盖 {len(uncovered_hint_codes)} 个"
+                + (f"（{'、'.join(uncovered_hint_codes)}）"
+                   if uncovered_hint_codes else "")
+                + f"；min_holding 非空={min_holding_nonnull}"
+                "（该列为最低持有份额，不是持有期天数）"),
             "recommendation": (
-                "补充 fund_holding_period_rules 结构化规则或显式手工配置；"
+                "按份额补录 fund_holding_period_rules 并附官方证据；"
                 "禁止从名称推断天数"),
         })
     if portfolio["available"] and (portfolio["holding_count"] == 0):
@@ -409,7 +448,13 @@ def render_data_gap_audit_markdown(payload: Mapping[str, Any]) -> str:
         _md_table(["项目", "值"], [
             ("结构化持有期表可用", _fmt(hp.get("structured_table_available"))),
             ("结构化持有期规则数", _fmt(hp.get("structured_rule_count"))),
+            ("结构化有效规则数", _fmt(hp.get("structured_valid_rule_count"))),
             ("名称提示份额数", _fmt(hp.get("name_hint_classes"))),
+            ("结构化规则已覆盖名称提示份额数",
+             _fmt(hp.get("structured_covered_hint_classes"))),
+            ("未覆盖名称提示份额数", _fmt(hp.get("uncovered_hint_classes"))),
+            ("未覆盖名称提示份额代码",
+             "、".join(hp.get("uncovered_hint_codes") or []) or "无"),
             ("min_holding 非空份额数", _fmt(hp.get("min_holding_nonnull_count"))),
             ("组合表可用", _fmt((payload.get("portfolio") or {}).get("available"))),
             ("组合数", _fmt((payload.get("portfolio") or {}).get("portfolio_count"))),

@@ -11,6 +11,7 @@ import sqlite3
 from pathlib import Path
 
 from app.database.db import get_connection
+from app.fund.migration_w7 import ensure_w7_schema
 
 MIGRATION_FILE = Path(__file__).resolve().parents[2] / "migrations" / "phase3b4_fund_data_layer.sql"
 
@@ -44,6 +45,8 @@ def ensure_fund_schema(db_path: Path | None = None) -> dict:
                 (table,)).fetchone() is not None
             rows = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] if exists else None
             out[table] = {"exists": exists, "rows": rows}
+    # W7：同步创建结构化持有期规则表（幂等；不改变 FUND_TABLES 核心 10 表口径）
+    ensure_w7_schema(db_path)
     return out
 
 

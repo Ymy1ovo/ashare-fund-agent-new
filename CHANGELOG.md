@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-26 — 维护/W7：持有期/定期开放结构化规则补证与审计口径修正（授权）
+- 证据：`reports/evidence/w7_holding_period_2026-12-26/holding_period_evidence_2026-12-26.json`，6 个基金/12 个持有期特征份额；3 只 A- 公告全文（`texts/` 全文 SHA256 + 条款原文校验 000053 2/2、010006 2/2、010046 3/3）与 3 只 C 级联网检索摘要（010074/010078 一年、010096 三个月，公告全文接口 `RemoteDisconnected`，未取得全文并如实标注 `full_text_verified=false`）。
+- 新增 `migrations/phasew7_holding_period_rules.sql`、`app/fund/migration_w7.py`（`ensure_fund_schema` 幂等建表、`FUND_TABLES` 核心 10 表口径不变）、`app/fund/holding_period_backfill.py`、`scripts/backfill_holding_period_rules.py`；`db_fingerprint` 纳入 `fund_holding_period_rules`（覆盖 11 张 `fund_*` 表）。
+- 规则口径：000053 `regular_open` / `none` / 0 天（封闭期 12 个月 + 开放期 5~20 工作日，不伪造 `lock/rolling`）；010006/7、010046/7、010074/5、010078/9 `lock/365`；010096/7/8 `lock/90`（3 个自然月按 90 天近似）；一年=365 天近似与闰年/非工作日顺延误差写入 `detail`。
+- 正式库：独立备份 `data/backups/fund_agent.backup_w7_holding_period_20261226_141423.db`（SHA `ef29349e…`、414,101,504 字节、integrity ok）后事务插入 12 行；DB 414,101,504→414,150,656 字节、SHA `cbd9f252…`、integrity ok、`foreign_key_check` 空；核心 10 表内容指纹重算仍为 `08f1336e…`（未改既有表），11 表指纹 `43e1a1a3…`；应用后幂等 `skip_existing=12 / planned_insert=0`。
+- 审计口径修正 `app/fund_research_workbench/data_gap_audit.py`：持有期缺口改为按名称提示份额是否被 `fund_holding_period_rules` 有效规则覆盖判定，不再把 `min_holding`（最低持有份额）误当持有期天数；`holding_period_structured_data` 缺口消失（gaps 2→1，仅剩用户 `portfolio_holdings_empty`）；3B-46 优先级 P1 **3→2**（余 `fee:purchase_redeem_coverage` 24、`peer:reliability_blocked_low` 15），P2=2（`data:quality_non_ok` 5、`fee:sales_service_coverage` 23），P3=1，item_count 6→5；3B-47 就绪度仍 `blocked` 4 项（gates_open、validation_samples 0/3、data_completeness_p1 2 项、data_quality_non_ok 5 条）。
+- 测试：W7 专项 `tests/test_w7_holding_period_rules.py` 11 passed；预检相关 9 文件 109 passed；应用后相关回归 25 文件 **662 passed, 1 warning in 362.22s**；`compileall` rc 0；未跑约 24 分钟完整 pytest。三门禁保持关闭，不宣称可正式投资。报告 `reports/w7_holding_period_rules.md`，证据 `reports/evidence/w7_holding_period_2026-12-26/`。
+
 ## 2026-12-26 — 维护/W6：历史数据库基线测试改为追加式不变量（兼容每日授权增量）
 - 背景：09:00 每日流水线上线后 `fund_nav_daily` 每交易日自然增长（昨晚 +62、000509 补跑 +1 → 312,998），12 个历史测试的精确行数/内容指纹基线持续失效。
 - 新增 `tests/_db_baseline_invariants.py`（`MIN_NAV_ROWS=312998`、`CORE_FUND_TABLES` 10 表、`assert_fingerprint_append_only`）与 `tests/test_w6_baseline_invariants.py`：校验指纹算法/64 位摘要、`fund_master=120`、`fund_share_classes=149`、`fund_nav_daily >= 312998`、核心表摘要行数一致，接受增长并拒绝缩减/摘要不一致。
