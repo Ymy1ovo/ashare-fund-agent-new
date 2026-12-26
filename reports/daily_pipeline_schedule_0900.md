@@ -26,13 +26,12 @@
 
 - 任务名：`JjAgentDailyPipeline`；State `Ready`；
 - 动作：`D:\ymy\jj-agent\.venv\Scripts\python.exe D:\ymy\jj-agent\scripts\daily_formal_pipeline.py --previous-day`；
-- 触发：daily，StartBoundary `2026-12-26T09:00:00`；查询时 `NextRunTime=2026-12-27 09:00:00`（今天 09:00 已过）；
+- 触发：daily，StartBoundary `2026-12-27T09:00:00`（注册时若已过当日 09:00，脚本自动把起始设为下一个 09:00，避免产生“错过运行”记录）；查询时 `NextRunTime=2026-12-27 09:00:00`、`NumberOfMissedRuns=0`；
 - 历史：`LastRunTime=2026-12-25 23:00:00`、`LastTaskResult=0`（昨晚旧 23:00 任务成功，已处理 12-25 收盘并提交推送 `d4a78d2`）；
 - 后续执行节奏：
   - 2026-12-27（周日）09:00：逻辑日 12-26（周六，非交易日）→ 自动跳过并退出 0；
   - 2026-12-28（周一）09:00：逻辑日 12-27（周日）→ 自动跳过；
-  - 2026-12-29（周二）09:00：逻辑日 12-28（周一，交易日）→ 首次实际处理周一收盘数据；
-  - 忽略 `NumberOfMissedRuns=1`（新触发器起始时间 12-26 09:00 已过，非执行失败）。
+  - 2026-12-29（周二）09:00：逻辑日 12-28（周一，交易日）→ 首次实际处理周一收盘数据。
 
 ## 3. 测试与证据
 

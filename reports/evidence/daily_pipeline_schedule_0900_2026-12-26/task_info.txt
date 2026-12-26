@@ -4,7 +4,7 @@ TaskName           : JjAgentDailyPipeline
 LastRunTime        : 2026-12-25 23:00:00
 LastTaskResult     : 0
 NextRunTime        : 2026-12-27 09:00:00
-NumberOfMissedRuns : 1
+NumberOfMissedRuns : 0
 
 
 
