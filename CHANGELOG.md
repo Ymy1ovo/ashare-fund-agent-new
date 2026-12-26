@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-26 — 维护：每日流水线定时任务改为每天 09:00 运行前一日收盘数据
+- `scripts/daily_formal_pipeline.py` 新增 `--previous-day` 与 `resolve_pipeline_day()`：逻辑日=执行日-1，`--date` 与 `--previous-day` 互斥；非交易日（含周末）自动跳过；快照/就绪度/summary 使用前一交易日日期；前瞻观察检查前一逻辑日 21:00 后是否已采。
+- `scripts/register_daily_task.ps1` 改为每天 09:00 + `--previous-day`；已重新注册 Windows 任务 `JjAgentDailyPipeline`（State Ready、NextRunTime 2026-12-27 09:00、LastResult 0、Interactive only、StartWhenAvailable/3h/IgnoreNew 保留）。
+- 用户指南路径 H 与数据安全说明同步为 09:00 前一日口径；明天（12-27 周日）与 12-28（周一）将跳过，首次实际运行 2026-12-29 09:00 处理 12-28 周一收盘。
+- 新增 `resolve_pipeline_day` 测试，`tests/test_daily_formal_pipeline.py` 5 passed in 16.91s；`compileall` rc 0；未跑完整 pytest；未写正式库。
+- 报告：`reports/daily_pipeline_schedule_0900.md`；证据：`reports/evidence/daily_pipeline_schedule_0900_2026-12-26/`。
+
 ## 2026-12-25 — 维护/W4：按 F10 经理变动页补录任职区间并收敛 11 条经理任职质量记录（授权）
 - 新增 `app/fund_research_workbench/f10_manager_backfill.py`、`scripts/backfill_manager_tenure.py`、`tests/test_w2_manager_tenure.py`：解析 F10 `jjjl` 经理变动一览，同一经理连续区间合并为一段任职（“至今”→end NULL），按自然键 `(fund_id, manager_name, start_date)` 跳过已有 A-/xueqiu 记录、仅新增缺失区间；备份后事务写入。
 - 采集：`--from-quality` 推导 8 个唯一基金（11 个质量记录份额代码中 3 对为同一基金不同份额）；8/8 页面成功、23 条合并任职区间、errors=0、validation valid。

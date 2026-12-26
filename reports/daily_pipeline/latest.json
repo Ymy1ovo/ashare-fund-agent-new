@@ -1053,5 +1053,18 @@
       "data_quality_non_ok_count": 5
     }
   },
-  "finished_at": "2026-12-25T23:04:17+08:00"
+  "finished_at": "2026-12-25T23:04:17+08:00",
+  "git": {
+    "committed": true,
+    "pushes": {
+      "origin": {
+        "ok": true,
+        "detail": "rmission denied\nremote: Powered by \u001b[01;33mGITEE.COM \u001b[0m[1.1.23]        \nremote: Set trace flag 164ec7af        \nTo https://gitee.com/y-mingyu/ashare-fund-agent.git\n   0917704..d4a78d2  main -> main\n"
+      },
+      "github": {
+        "ok": true,
+        "detail": "fatal: unable to get credential storage lock in 1000 ms: Permission denied\nTo https://github.com/Ymy1ovo/ashare-fund-agent-new.git\n   0917704..d4a78d2  main -> main\n"
+      }
+    }
+  }
 }

@@ -3,12 +3,14 @@
 步骤（交易日执行，非交易日跳过并退出 0）：
 1. 正式库增量刷新：备份 + 对研究池份额调用 UserFundIngestor（默认非终止份额，
    --include-terminated 可包含全部 149 份额），保留历史值；
-2. 前瞻观察采集：5 只样本基金（若今日 21:00 后已采集则跳过）；
+2. 前瞻观察采集：5 只样本基金（若该逻辑日 21:00 后已采集则跳过）；
 3. 历史判断快照归档：默认 001938 / 000509 + active_equity|中证800（只追加不覆盖）；
 4. 正式决策就绪度复检（只读）；
 5. 写日志与 summary JSON；默认仅对 data/forward_observation、reports/decision_snapshots、
    reports/daily_pipeline 自动提交并尽力推送（--no-git 可关闭）。
 
+定时任务建议传 `--previous-day`：09:00 运行时逻辑日为前一天；若前一天是交易日则
+处理其收盘数据（净值、前瞻、快照、就绪度），前一日为非交易日则自动跳过并退出 0。
 不修改 app/gates.py，不伪造数据、不填 0；失败按代码记录并在 summary 中显式统计。
 """
 from __future__ import annotations
@@ -19,7 +21,7 @@ import json
 import subprocess
 import sys
 import traceback
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +44,17 @@ SUMMARY_DIR = ROOT / "reports" / "daily_pipeline"
 KEEP_DAILY_BACKUPS = 3
 DEFAULT_SNAPSHOT_CODES = ("001938", "000509")
 DEFAULT_SNAPSHOT_PEERS = ("active_equity|中证800",)
+
+
+def resolve_pipeline_day(date_arg: str | None, previous_day: bool,
+                         today: date | None = None) -> str:
+    """解析流水线逻辑日：显式 --date 优先；--previous-day 取 today-1；默认 today。"""
+    if date_arg:
+        return date.fromisoformat(str(date_arg)).isoformat()
+    base = today or date.today()
+    if previous_day:
+        base = base - timedelta(days=1)
+    return base.isoformat()
 
 
 def _log(msg: str) -> None:
@@ -288,7 +301,11 @@ def _git_autocommit_push(day: str) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="每日收盘数据与判断快照流水线")
-    ap.add_argument("--date", default=date.today().isoformat())
+    day_group = ap.add_mutually_exclusive_group()
+    day_group.add_argument("--date", default=None,
+                           help="显式逻辑日 YYYY-MM-DD（默认今天）")
+    day_group.add_argument("--previous-day", action="store_true",
+                           help="逻辑日取今天-1（09:00 定时任务跑前一天收盘数据）")
     ap.add_argument("--db", default=str(ROOT / "data" / "fund_agent.db"))
     ap.add_argument("--snapshot-dir", default=str(ROOT / "reports" / "decision_snapshots"))
     ap.add_argument("--include-terminated", action="store_true")
@@ -303,7 +320,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--snapshot-code", action="append", default=None)
     ap.add_argument("--snapshot-peer", action="append", default=None)
     args = ap.parse_args(argv)
-    day = date.fromisoformat(args.date).isoformat()
+    day = resolve_pipeline_day(args.date, args.previous_day)
     db_path = Path(args.db)
     snap_dir = Path(args.snapshot_dir)
     only_codes = ([c.strip() for c in args.only_codes.split(",") if c.strip()]

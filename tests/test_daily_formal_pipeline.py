@@ -116,6 +116,14 @@ def test_ingestor_skip_fingerprint_switch(tmp_path):
     assert r2.fingerprint_before is not None and r2.fingerprint_after is not None
 
 
+def test_resolve_previous_pipeline_day():
+    from datetime import date
+    assert DP.resolve_pipeline_day("2026-12-25", False) == "2026-12-25"
+    assert DP.resolve_pipeline_day(None, False, date(2026, 12, 26)) == "2026-12-26"
+    assert DP.resolve_pipeline_day(None, True, date(2026, 12, 26)) == "2026-12-25"
+    assert DP.resolve_pipeline_day(None, True, date(2026, 3, 1)) == "2026-02-28"
+
+
 def test_finite_or_none_sanitizes_nan_and_inf():
     from app.fund.ingest_user_funds._impl import _finite_or_none
     assert _finite_or_none(None) is None
