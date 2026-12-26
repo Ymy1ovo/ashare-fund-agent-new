@@ -1,5 +1,13 @@
 # 变更日志
 
+## 2026-12-26 — 维护/W5：按上交所 2027 年休市安排补录交易日历
+- 证据：上交所《关于上海证券交易所2027年部分节假日休市安排的通知》（上证函〔2026〕4229号，2026-12-23）；联网搜索摘要两次一致，记录文号/标题/日期/休市区间（未保存直接原文 URL，后续可回源升级）。
+- 新增 `scripts/backfill_trade_calendar.py`（默认 dry-run；`--apply` 备份校验后事务 `INSERT OR IGNORE`，`expected_trading_days` 不符/区间非法 fail-closed；只补缺失日期不改既有日期）与 `tests/test_w5_trade_calendar_2027.py`（2 passed in 33.76s）。
+- 2027 推导规则：周一至周五排除休市区间，周末一律休市；共 243 个交易日（首日 2027-01-04，末日 2027-12-31）；备份 `fund_agent.backup_w5_trade_calendar_20261226_112927.db`（SHA `2443caaa…`，integrity ok）后插入 243 条；`trade_calendar` 8,797→9,040 行，范围 1990-12-19～2027-12-31；幂等 skip 243；DB SHA `ef29349e…`、414,101,504 字节、integrity ok；内容指纹（仅 fund_*）保持 `08f1336e…`。
+- 验证 `_trading_day_status`：2027-01-01 休市 false、01-04 true、02-05 false、02-15 true、10-08 true、10-09 false。
+- 历史基线同步：昨晚 +62 行与 000509 重试 +1 行后，10 个测试 `fund_nav_daily` 基线 312935→312998；4 个指纹测试 → `08f1336e…`。
+- 相关回归 25 个测试文件 **610 passed, 1 warning in 164.72s**；`compileall` rc 0；本步维护未跑完整 pytest；报告 `reports/w5_trade_calendar_2027.md`，证据 `reports/evidence/w5_trade_calendar_2027_2026-12-26/`。
+
 ## 2026-12-26 — 维护：每日流水线定时任务改为每天 09:00 运行前一日收盘数据
 - `scripts/daily_formal_pipeline.py` 新增 `--previous-day` 与 `resolve_pipeline_day()`：逻辑日=执行日-1，`--date` 与 `--previous-day` 互斥；非交易日（含周末）自动跳过；快照/就绪度/summary 使用前一交易日日期；前瞻观察检查前一逻辑日 21:00 后是否已采。
 - `scripts/register_daily_task.ps1` 改为每天 09:00 + `--previous-day`；已重新注册 Windows 任务 `JjAgentDailyPipeline`（State Ready、NextRunTime 2026-12-27 09:00、LastResult 0、Interactive only、StartWhenAvailable/3h/IgnoreNew 保留）。

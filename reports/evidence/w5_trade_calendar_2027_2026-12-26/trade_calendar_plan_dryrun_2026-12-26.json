@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "errors": [],
+  "year": 2027,
+  "summary": {
+    "planned_insert": 243,
+    "skip_existing": 0,
+    "derived_total": 243,
+    "existing_in_year": 0,
+    "extra_existing_in_year": 0
+  },
+  "missing_sample": [
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-12-29",
+    "2027-12-30",
+    "2027-12-31"
+  ],
+  "extra_existing": [],
+  "applied": false,
+  "inserted_count": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}

@@ -358,13 +358,13 @@ def test_no_database_write():
     from app.database.db import get_connection
     with get_connection() as c:
         assert c.execute("SELECT COUNT(*) FROM index_daily").fetchone()[0] == 50603
-        assert c.execute("SELECT COUNT(*) FROM fund_nav_daily").fetchone()[0] == 312935
+        assert c.execute("SELECT COUNT(*) FROM fund_nav_daily").fetchone()[0] == 312998
 
 
 def test_database_fingerprint_unchanged():
     from app.fund.ingest_user_funds import db_fingerprint
     assert db_fingerprint()["sha256"] == (
-        "32ca693f6d402bd6e097086135d1743a282258a3bd3fd6c750744a04b79418e1")
+        "08f1336ecddcf8596fbe0222ef12fa804d5c3834a08ce1be5ee98ae7fe769ced")
 
 
 def test_test_file_has_no_vacuous_assertions():

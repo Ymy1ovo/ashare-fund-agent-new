@@ -1,0 +1,12 @@
+{
+  "size_bytes": 414101504,
+  "integrity_check": "ok",
+  "trade_calendar_rows": 9040,
+  "trade_calendar_min": "1990-12-19",
+  "trade_calendar_max": "2027-12-31",
+  "trade_calendar_2027_rows": 243,
+  "nav_rows": 312998,
+  "latest_nav_date": "2026-12-25",
+  "content_fingerprint_sha256": "08f1336ecddcf8596fbe0222ef12fa804d5c3834a08ce1be5ee98ae7fe769ced",
+  "file_sha256": "ef29349eeb42348405124594dee3b25ea653d491368cab25c5fab603165f950d"
+}
