@@ -1,0 +1,332 @@
+{
+  "phase": "W9",
+  "generated_at": "2026-12-26T16:12:27+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W9 持有期结构化规则官方证据升级清单：6 只基金/12 个份额全部回源至中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，证据等级 A（PDF SHA256 + 提取文本 SHA256 + 页码条款）；仅升级证据字段，结构规则不变；不构成正式投资建议。",
+  "evidence_level_convention": {
+    "A": "官方监管披露平台/基金管理人官网原始 PDF（PDF SHA256 + 提取文本 SHA256 + 页码摘录）",
+    "A-": "经第三方公告库转录的官方原文（W7 Eastmoney）",
+    "C": "第三方平台/联网检索摘要（W7 未取得全文）"
+  },
+  "source_notes": [
+    "通过 CSRC 资本市场统一信息披露平台 API（validate_fund.do -> fund_detail_search.do）定位 6 只基金最新招募说明书，经 instance_show_pdf_id.do?instanceid=... 下载官方 PDF 并提取全文；不含任何第三方摘要。",
+    "6 份官方 PDF 的文档日期与 W7 清单中的公告日期一致：000053 2026-09-04、010006 2025-10-10、010046 2023-09-28、010074 2023-01-17、010078 2022-09-30、010096 2024-03-19。",
+    "W7 原 A-（Eastmoney 转录 000053/010006/010046）与 C（检索摘要 010074/010078/010096）证据将保留在每条规则 detail.previous_evidence 中，便于历史追溯。"
+  ],
+  "limitations": [
+    "仅升级 fund_holding_period_rules 的证据字段（source/source_name/source_url/announcement_id/evidence_level/clause_quote/evidence_sha256/detail），不改 holding_period_mode/days/rule_kind/basis/closed/open window 等结构规则字段。",
+    "官方 PDF 仍为招募说明书文本：一年=365自然日、三个月=90自然日为引擎近似口径，不表达闰年/非工作日顺延/月度对日精度；000053 为基金层面定期开放（engine 无 regular_open 模式）。",
+    "未修改删除历史 W7 证据；previous_evidence 中保留旧 evidence_level/source/source_url/clause_quote/evidence_sha256/detail（旧 detail 以 JSON 字符串保留）。",
+    "本次仅升级持有期规则证据，不改变审计缺口/优先级项计数与正式投资就绪度（仍 blocked）。"
+  ],
+  "rules": [
+    {
+      "fund_code": "000053",
+      "fund_name": "鹏华永诚一年定开债券",
+      "share_class_codes": [
+        "000053"
+      ],
+      "rule_kind": "regular_open",
+      "holding_period_mode": "none",
+      "holding_period_days": 0,
+      "holding_period_basis": "fund_level_regular_open_cycle",
+      "closed_period_months": 12,
+      "open_window_min_business_days": 5,
+      "open_window_max_business_days": 20,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "csrc.eid.official_pdf",
+      "source_name": "中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1574448",
+      "announcement_id": "CSRC-EID-1574448",
+      "evidence_level": "A",
+      "documents": [
+        {
+          "label": "000053_prospectus_eid_1574448",
+          "title": "鹏华永诚一年定期开放债券型证券投资基金更新的招募说明书（2026年09月）",
+          "doc_date": "2026-09-04",
+          "kind": "csrc_eid_prospectus_update",
+          "eid_instance_id": 1574448,
+          "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1574448",
+          "pdf_bytes": 801188,
+          "page_count": 90,
+          "pdf_sha256": "8b5e661af0ae50dca74beb4ded0a0444c422da0a23b9c9ccaa02bd510be96213",
+          "text_file": "texts/000053_prospectus_eid_1574448.txt",
+          "text_sha256": "49235ed0ae973fdca99ff245cb50dad7074be255f2d7233cfc610cbe81342a44",
+          "quotes": [
+            {
+              "page": 7,
+              "quote_flat": "33、封闭期：本基金的封闭期为自每一开放期结束之日次日（含）起一年的期间。本基金封闭期内不办理申购与赎回业务，也不上市交易34、开放期：本基金自基金合同生效之日（含）起或封闭期结束之后第一个工作日（含）起进入开放期，开放期原则上不少于五个工作日、不超过二十个工作日，期间可以办理申购与赎回等业务"
+            },
+            {
+              "page": 23,
+              "quote_flat": "二、基金的封闭期本基金的封闭期为自每一开放期结束之日次日（含）起一年的期间。本基金的第一个封闭期为自首个开放期结束之日的次日（含）起一年。下一个封闭期为第二个开放期结束之日次日（含）起一年，以此类推。本基金封闭期内不办理申购与赎回业务，也不上市交易。"
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "disclaimer": "来自中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，已保存提取全文并记录 PDF SHA256 与页码摘录；仅用于研究沙盒，不构成正式投资建议。",
+        "model_note": "官方招募说明书（2026年09月）第八部分：基金层面定期开放（封闭期一年、开放期不少于5个工作日且不超过20个工作日）；不是按份额最短持有期。当前引擎无 regular_open 模式，规则记 none/0 + rule_kind=regular_open 并保留封闭/开放窗口字段，不得当作无约束普通开放基金。",
+        "approx_note": "封闭期为自每一开放期结束之日次日（含）起一年；开放期具体起止以管理人每期公告为准，不推算具体日期。"
+      }
+    },
+    {
+      "fund_code": "010006",
+      "fund_name": "南方誉鼎一年持有期混合",
+      "share_class_codes": [
+        "010006",
+        "010007"
+      ],
+      "rule_kind": "holding_period",
+      "holding_period_mode": "lock",
+      "holding_period_days": 365,
+      "holding_period_basis": "annual_corresponding_date_lock",
+      "closed_period_months": null,
+      "open_window_min_business_days": null,
+      "open_window_max_business_days": null,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "csrc.eid.official_pdf",
+      "source_name": "中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1364659",
+      "announcement_id": "CSRC-EID-1364659",
+      "evidence_level": "A",
+      "documents": [
+        {
+          "label": "010006_prospectus_eid_1364659",
+          "title": "南方誉鼎一年持有期混合型证券投资基金招募说明书（2025年10月更新）",
+          "doc_date": "2025-10-10",
+          "kind": "csrc_eid_prospectus_update",
+          "eid_instance_id": 1364659,
+          "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1364659",
+          "pdf_bytes": 630071,
+          "page_count": 124,
+          "pdf_sha256": "46cc876065fdf3def8a8acdb6f5b2c8cf4cc1c6aa58161bbc61284e2e872ed20",
+          "text_file": "texts/010006_prospectus_eid_1364659.txt",
+          "text_sha256": "496d3bbbd2f8208d8d1479b021c545a1da887bb02e9f3a5031b86689702cb42a",
+          "quotes": [
+            {
+              "page": 8,
+              "quote_flat": "37、锁定期：对于每份基金份额，锁定期从基金合同生效日（对认购份额而言，下同）或基金份额申购申请日（对申购份额而言，下同）起，至基金合同生效日或基金份额申购申请日次年的年度对日的前一日38、年度对日：指某一日期在后续日历年中的对应日期，若该对应日为非工作日或该日历年实际不存在对应日期的，则顺延至下一工作日39、开放日：指为投资人办理基金份额申购、赎回或其他业务的工作日。通常情况下，本基金在开放日接受投资人的申购申请，但对于每份基金份额，可在该份额锁定期届满后的下一个工作日起赎回"
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "disclaimer": "来自中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，已保存提取全文并记录 PDF SHA256 与页码摘录；仅用于研究沙盒，不构成正式投资建议。",
+        "model_note": "官方招募说明书（2025年10月更新）释义第37-39条：每份份额锁定期至生效日/申购申请日次年的年度对日的前一日，锁定期届满后的下一个工作日起可申请赎回。",
+        "approx_note": "引擎按确认日 + 365 自然日锁定近似；闰年年度对日（366 天）或非工作日顺延存在约 1~2 日误差。"
+      }
+    },
+    {
+      "fund_code": "010046",
+      "fund_name": "博时金福安一年持有期混合",
+      "share_class_codes": [
+        "010046",
+        "010047"
+      ],
+      "rule_kind": "holding_period",
+      "holding_period_mode": "lock",
+      "holding_period_days": 365,
+      "holding_period_basis": "annual_corresponding_date_lock",
+      "closed_period_months": null,
+      "open_window_min_business_days": null,
+      "open_window_max_business_days": null,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "csrc.eid.official_pdf",
+      "source_name": "中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=978020",
+      "announcement_id": "CSRC-EID-978020",
+      "evidence_level": "A",
+      "documents": [
+        {
+          "label": "010046_prospectus_eid_978020",
+          "title": "博时金福安一年持有期混合型发起式基金中基金（FOF）更新招募说明书",
+          "doc_date": "2023-09-28",
+          "kind": "csrc_eid_prospectus_update",
+          "eid_instance_id": 978020,
+          "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=978020",
+          "pdf_bytes": 1119040,
+          "page_count": 141,
+          "pdf_sha256": "f04e4ea3890e2c2840d745e5d2ef7a25265f9ecc68e963a1ea5d114918d85c5a",
+          "text_file": "texts/010046_prospectus_eid_978020.txt",
+          "text_sha256": "30e02f799235d0885c1641304ed6b561e02946b7cfb9dda0ef1dcb36a2a1fcc3",
+          "quotes": [
+            {
+              "page": 9,
+              "quote_flat": "37、最短持有期：指本基金对每份基金份额设置一年的最短持有期。在基金份额的最短持有期到期日之前（不含当日），投资者不能提出赎回申请，期满后（含最短持有期到期日当日）投资者可以申请赎回38、最短持有期起始日：每份认购份额的最短持有期起始日指基金合同生效日，每份申购份额的最短持有期起始日指该基金份额申购申请的确认日39、最短持有期到期日：每份基金份额的最短持有期到期日指该基金份额最短持有期起始日一年后的年度对应日，如无对应日或该日为非工作日，则顺延至下一工作日。因不可抗力或基金合同约定的其他情形致使基金管理人无法在基金份额的最短持有期到期日按时开放办理该基金份额的赎回业务的，该基金份额的最短持有期到期日顺延至不可抗力或基金合同约定的其他情形的影响因素消除之日起的下一个工作日"
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "disclaimer": "来自中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，已保存提取全文并记录 PDF SHA256 与页码摘录；仅用于研究沙盒，不构成正式投资建议。",
+        "model_note": "官方更新招募说明书释义第37-39条：每份份额最短持有期一年，起始日为合同生效日/申购确认日，到期日为起始日一年后的年度对应日（无对应日或非工作日顺延）；到期日之前（不含当日）不能赎回，期满后（含到期日当日）可赎回。",
+        "approx_note": "引擎按确认日 + 365 自然日锁定近似，闰年/顺延存在约 1~2 日误差。"
+      }
+    },
+    {
+      "fund_code": "010074",
+      "fund_name": "南方誉隆一年持有期混合",
+      "share_class_codes": [
+        "010074",
+        "010075"
+      ],
+      "rule_kind": "holding_period",
+      "holding_period_mode": "lock",
+      "holding_period_days": 365,
+      "holding_period_basis": "annual_corresponding_date_lock",
+      "closed_period_months": null,
+      "open_window_min_business_days": null,
+      "open_window_max_business_days": null,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "csrc.eid.official_pdf",
+      "source_name": "中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=836908",
+      "announcement_id": "CSRC-EID-836908",
+      "evidence_level": "A",
+      "documents": [
+        {
+          "label": "010074_prospectus_eid_836908",
+          "title": "南方誉隆一年持有期混合型证券投资基金招募说明书（更新）",
+          "doc_date": "2023-01-17",
+          "kind": "csrc_eid_prospectus_update",
+          "eid_instance_id": 836908,
+          "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=836908",
+          "pdf_bytes": 777143,
+          "page_count": 168,
+          "pdf_sha256": "809839596adb697f4d935542c3d3c7aad87cd05f1ace111ae0c19127566ff83c",
+          "text_file": "texts/010074_prospectus_eid_836908.txt",
+          "text_sha256": "7e3c1e5d1275cf79f76bf41af21e8d78a2c3e0033fb27b4e39c811e36e75dc78",
+          "quotes": [
+            {
+              "page": 8,
+              "quote_flat": "38、锁定期：对于每份基金份额，锁定期从基金合同生效日（对认购份额而言，下同）或基金份额申购申请日（对申购份额而言，下同）起，至基金合同生效日或基金份额申购申请日次年的年度对日的前一日39、年度对日：指某一日期在后续日历年中的对应日期，若该对应日为非工作日或该日历年实际不存在对应日期的，则顺延至下一工作日40、开放日：指为投资人办理基金份额申购、赎回或其他业务的工作日。通常情况下，本基金在开放日接受投资人的申购申请，但对于每份基金份额，可在该份额锁定期届满后的下一个工作日起赎回"
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "disclaimer": "来自中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，已保存提取全文并记录 PDF SHA256 与页码摘录；仅用于研究沙盒，不构成正式投资建议。",
+        "model_note": "官方招募说明书（更新，截止日2022-12-19）释义第38-40条：每份份额锁定期从合同生效日/申购申请日至次年年度对日的前一日；锁定期届满后的下一个工作日起可申请赎回。",
+        "approx_note": "引擎按确认日 + 365 自然日锁定近似；闰年年度对日或非工作日顺延存在约 1~2 日误差。"
+      }
+    },
+    {
+      "fund_code": "010078",
+      "fund_name": "博时恒荣一年持有期混合",
+      "share_class_codes": [
+        "010078",
+        "010079"
+      ],
+      "rule_kind": "holding_period",
+      "holding_period_mode": "lock",
+      "holding_period_days": 365,
+      "holding_period_basis": "annual_corresponding_date_lock",
+      "closed_period_months": null,
+      "open_window_min_business_days": null,
+      "open_window_max_business_days": null,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "csrc.eid.official_pdf",
+      "source_name": "中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=797017",
+      "announcement_id": "CSRC-EID-797017",
+      "evidence_level": "A",
+      "documents": [
+        {
+          "label": "010078_prospectus_eid_797017",
+          "title": "博时恒荣一年持有期混合型证券投资基金更新招募说明书",
+          "doc_date": "2022-09-30",
+          "kind": "csrc_eid_prospectus_update",
+          "eid_instance_id": 797017,
+          "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=797017",
+          "pdf_bytes": 1246685,
+          "page_count": 150,
+          "pdf_sha256": "e25c575bd57b9da3e2e0953851917d1347e7d543105ea105a7699607c5759e95",
+          "text_file": "texts/010078_prospectus_eid_797017.txt",
+          "text_sha256": "5ce1487f60e1e75a4965b7686e1d1608816eb7d33a1a6356804b2eb13919ba9f",
+          "quotes": [
+            {
+              "page": 9,
+              "quote_flat": "41、最短持有期：指本基金对每份基金份额设置一年的最短持有期。在最短持有期到期日之前（不含当日），投资者不能提出赎回申请；最短持有期期满后（含最短持有期到期日当日）投资者可以申请赎回42、最短持有期起始日：每份认购份额的最短持有期起始日指基金合同生效日，每份申购份额的最短持有期起始日指该基金份额申购申请的确认日43、最短持有期到期日：指最短持有期起始日起一年后的对应日，如无对应日或该对应日为非工作日，则顺延至下一工作日。"
+            },
+            {
+              "page": 10,
+              "quote_flat": "额的最短持有期到期日顺延至不可抗力或基金合同约定的其他情形的影响因素消除之日起的下一个工作日"
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "disclaimer": "来自中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，已保存提取全文并记录 PDF SHA256 与页码摘录；仅用于研究沙盒，不构成正式投资建议。",
+        "model_note": "官方更新招募说明书释义第41-43条：每份份额最短持有期一年，到期日之前（不含当日）不能赎回，期满后（含到期日当日）可赎回；到期日为起始日起一年后的对应日（无对应日或非工作日顺延至下一工作日）。",
+        "approx_note": "引擎按确认日 + 365 自然日锁定近似，闰年/顺延存在约 1~2 日误差。"
+      }
+    },
+    {
+      "fund_code": "010096",
+      "fund_name": "博远鑫享三个月持有期债券",
+      "share_class_codes": [
+        "010096",
+        "010097",
+        "010098"
+      ],
+      "rule_kind": "holding_period",
+      "holding_period_mode": "lock",
+      "holding_period_days": 90,
+      "holding_period_basis": "three_calendar_months_approx_90d",
+      "closed_period_months": null,
+      "open_window_min_business_days": null,
+      "open_window_max_business_days": null,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "csrc.eid.official_pdf",
+      "source_name": "中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1045333",
+      "announcement_id": "CSRC-EID-1045333",
+      "evidence_level": "A",
+      "documents": [
+        {
+          "label": "010096_prospectus_eid_1045333",
+          "title": "博远鑫享三个月持有期债券型证券投资基金招募说明书（更新）2024年第1号",
+          "doc_date": "2024-03-19",
+          "kind": "csrc_eid_prospectus_update",
+          "eid_instance_id": 1045333,
+          "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=1045333",
+          "pdf_bytes": 1218586,
+          "page_count": 132,
+          "pdf_sha256": "bb237450351296f0e7ed2d644b38818ac7ab3275e0cd1fbc82955c524e457cad",
+          "text_file": "texts/010096_prospectus_eid_1045333.txt",
+          "text_sha256": "fb9ef343fd505131ef82cd8e0bcbd0202a9fe27452c1114a240bdfef308a1bb2",
+          "quotes": [
+            {
+              "page": 9,
+              "quote_flat": "34、最短持有期：本基金对每份基金份额设置三个月的最短持有期。对于每份基金份额，最短持有期指基金合同生效日（对认购份额而言，下同）、基金份额申购确认日（对申购份额而言，下同）或基金份额转换转入确认日（对转换转入份额而言，下同）起，至基金合同生效日、基金份额申购确认日或基金份额转换转入确认日次3个月的月度对日的前一日（即最短持有期到期日）止的期间"
+            },
+            {
+              "page": 33,
+              "quote_flat": "对于每份基金份额，从最短持有期到期日的下一个工作日起，基金份额持有人可以提出赎回申请。"
+            }
+          ]
+        }
+      ],
+      "detail": {
+        "disclaimer": "来自中国证监会资本市场统一信息披露平台（eid.csrc.gov.cn）官方招募说明书 PDF，已保存提取全文并记录 PDF SHA256 与页码摘录；仅用于研究沙盒，不构成正式投资建议。",
+        "model_note": "官方招募说明书（更新）2024年第1号释义第34条：每份份额最短持有期为三个月，至起始日次3个月的月度对日的前一日（最短持有期到期日）止；到期日下一个工作日起可提出赎回申请。",
+        "approx_note": "合同口径为3个自然月对应日，引擎无按月规则，按固定90自然日近似；不同月份实际天数89~92天，存在约±2日误差。"
+      }
+    }
+  ],
+  "validation": {
+    "rule_count": 6,
+    "share_count": 12,
+    "expected_upgrade_rows": 12,
+    "quotes_verified": true,
+    "text_sha256_verified": true
+  }
+}

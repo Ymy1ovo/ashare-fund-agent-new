@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-26 — 维护/W9：持有期结构化规则 12 份额证据回源至 CSRC 官方招募说明书（全部 A 级）
+- 证据：`reports/evidence/w9_holding_period_eid_2026-12-26/holding_period_eid_evidence_2026-12-26.json` + `texts/` 6 份 CSRC 资本市场统一信息披露平台（`eid.csrc.gov.cn`）官方招募说明书 PDF 提取全文（EID instance 1574448/1364659/978020/836908/797017/1045333；PDF SHA256、页数、条款页逐页校验）；6 份文档日期与 W7 公告日期一致，结构规则无变化。
+- 新增 `app/fund/holding_period_upgrade.py`、`scripts/upgrade_holding_period_evidence.py`、`tests/test_w9_holding_period_upgrade.py`（**5 passed in 16.48s**）：仅允许 W7 旧证据（A- 5 + C 7）升级为 A 目标来源；结构字段不符/规则缺失/未知来源/目标冲突 fail-closed；旧证据完整保存 `detail.previous_evidence`；独立备份校验后事务更新。
+- 正式库：备份 `data/backups/fund_agent.backup_w9_holding_period_upgrade_20261226_161430.db`（SHA `8f2d80ce…`、414,171,136 字节、integrity ok）后事务升级 12 条 `fund_holding_period_rules` 证据字段；证据分布统一为 **A / csrc.eid.official_pdf = 12**；库 414,224,384 字节、SHA `252a0a5c…`、integrity ok、FK 0；11 表指纹 `12e0f35f…`；结构规则与核心表行数未变（holding_period_rules=12）；幂等 `skip_existing=12 / planned_upgrade=0`。
+- 审计/就绪度（as_of 2026-12-26）：覆盖审计 gaps 仍 1（仅用户 `portfolio_holdings_empty`），holding_period 结构化 12/12 覆盖不变；3B-46 P1=2/P2=2/P3=1、3B-47 blocked 4 项、quality 5 条均不变；三门禁保持关闭，不宣称可正式投资。
+- 测试：W9 专项 5 passed；应用后相关回归 21 文件 **537 passed, 1 warning in 192.10s (0:03:12)**；`compileall` rc 0；未跑约 24 分钟完整 pytest。报告 `reports/w9_holding_period_official_upgrade.md`。
+
 ## 2026-12-26 — 维护/W8：4 个活跃份额销售服务费官方 PDF 证据补录（活跃侧 86/86 全覆盖）
 - 证据：`reports/evidence/w8_sales_service_2026-12-26/sales_service_evidence_2026-12-26.json` + `texts/` 6 份基金管理人官网原始 PDF 提取全文（记录 PDF SHA256、页数、条款页与逐页摘录）；000001（华夏成长 2024 年报+产品概要）、000005（嘉实增强信用 2023-11-09 更新招募说明书费用种类排除）、000021（华夏优势增长 2026-09-21 产品概要+招募说明书更新）、001883（中欧新动力 LOF E 类 2026-11 招募说明书明确 A/E 不收取；C 类 0.80%、T 类 0.40%）四条 sales_service=0.0 全部证据等级 A；无官方证据不填 0，不推断生效区间。
 - 新增 `app/fund/sales_service_backfill.py`、`scripts/backfill_sales_service_fees.py`、`tests/test_w8_sales_service_fees.py`（**6 passed in 14.94s**）：清单/文本 SHA/逐页条款校验，独立备份校验后事务写入 `fund_fee_rules`，幂等跳过、冲突/缺份额/主代码不符 fail-closed 不覆盖历史值；不改 schema/表清单。

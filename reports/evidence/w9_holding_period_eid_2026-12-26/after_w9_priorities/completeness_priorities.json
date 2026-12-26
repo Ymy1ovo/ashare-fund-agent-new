@@ -1,0 +1,237 @@
+{
+  "phase": "3B-46",
+  "status": "ok",
+  "generated_at": "2026-12-26T16:15:17+08:00",
+  "as_of_date": "2026-12-26",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "数据完整性与验证样本优先级只读审计：所有缺口显式列出，不自动写入正式库、不伪造数据、不填 0；补录需来源可追溯与明确授权；不构成正式投资建议。",
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "audit_summary": {
+    "fund_master_count": 120,
+    "share_class_count": 149,
+    "nav_rows_count": 312998,
+    "latest_nav_date": "2026-12-25",
+    "dividend_count": 376
+  },
+  "peer_reliability_summary": {
+    "group_count": 28,
+    "reliability_counts": {
+      "blocked": 4,
+      "low": 11,
+      "medium": 11,
+      "high": 2
+    },
+    "valid_for_batch_decision_count": 14,
+    "blocked_low_examples": [
+      {
+        "peer_key": "active_equity|unknown",
+        "reliability_level": "blocked",
+        "member_count": 4,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "verifiable_group=False",
+          "分组来源未知（'unknown'）"
+        ]
+      },
+      {
+        "peer_key": "bond_mixed|unknown",
+        "reliability_level": "blocked",
+        "member_count": 2,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "分组来源未知（'unknown'）",
+          "基准置信度不足（'none'）"
+        ]
+      },
+      {
+        "peer_key": "bond_pure|unknown",
+        "reliability_level": "blocked",
+        "member_count": 12,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "分组来源未知（'unknown'）",
+          "基准置信度不足（'none'）"
+        ]
+      },
+      {
+        "peer_key": "lof|active|unknown",
+        "reliability_level": "blocked",
+        "member_count": 3,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "peer_key 缺失或基准/指数族为 unknown",
+          "verifiable_group=False",
+          "分组来源未知（'unknown'）"
+        ]
+      },
+      {
+        "peer_key": "active_equity|中证A500",
+        "reliability_level": "low",
+        "member_count": 1,
+        "valid_for_batch_decision": false,
+        "reasons": [
+          "成员仅 1 只"
+        ]
+      }
+    ]
+  },
+  "snapshot_stability_summary": {
+    "series_count": 3,
+    "snapshot_count": 6,
+    "invalid_snapshot_count": 0,
+    "insufficient_history_series_count": 0,
+    "stable_series_count": 3,
+    "changed_explained_series_count": 0,
+    "changed_unexplained_series_count": 0,
+    "posture_changed_count": 0,
+    "confidence_changed_count": 0,
+    "evidence_changed_count": 0,
+    "explanation_required_count": 0,
+    "unexplained_change_count": 0
+  },
+  "item_count": 5,
+  "priority_counts": {
+    "P1": 2,
+    "P2": 2,
+    "P3": 1
+  },
+  "next_priority_ids": [
+    "fee:purchase_redeem_coverage",
+    "peer:reliability_blocked_low"
+  ],
+  "items": [
+    {
+      "item_id": "fee:purchase_redeem_coverage",
+      "priority": "P1",
+      "category": "fee_coverage",
+      "title": "申购/赎回费率双覆盖不足",
+      "count": 24,
+      "detail": "purchase+redemption 双覆盖 125/149，缺 24 个份额",
+      "why_it_matters": "费率缺失时成本对照与回测 fail-closed 或显示 N/A",
+      "next_action": "按官方公告/费率页补录 fund_fee_rules 并按需补生效日；不填 0",
+      "can_auto_fix": false,
+      "evidence_required": true
+    },
+    {
+      "item_id": "peer:reliability_blocked_low",
+      "priority": "P1",
+      "category": "peer_group_reliability",
+      "title": "同类组可靠性为 blocked/low",
+      "count": 15,
+      "detail": "同类组 28 组：blocked=4 / low=11 / medium=11 / high=2",
+      "examples": [
+        {
+          "peer_key": "active_equity|unknown",
+          "reliability_level": "blocked",
+          "member_count": 4,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "verifiable_group=False",
+            "分组来源未知（'unknown'）"
+          ]
+        },
+        {
+          "peer_key": "bond_mixed|unknown",
+          "reliability_level": "blocked",
+          "member_count": 2,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "分组来源未知（'unknown'）",
+            "基准置信度不足（'none'）"
+          ]
+        },
+        {
+          "peer_key": "bond_pure|unknown",
+          "reliability_level": "blocked",
+          "member_count": 12,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "分组来源未知（'unknown'）",
+            "基准置信度不足（'none'）"
+          ]
+        },
+        {
+          "peer_key": "lof|active|unknown",
+          "reliability_level": "blocked",
+          "member_count": 3,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "peer_key 缺失或基准/指数族为 unknown",
+            "verifiable_group=False",
+            "分组来源未知（'unknown'）"
+          ]
+        },
+        {
+          "peer_key": "active_equity|中证A500",
+          "reliability_level": "low",
+          "member_count": 1,
+          "valid_for_batch_decision": false,
+          "reasons": [
+            "成员仅 1 只"
+          ]
+        }
+      ],
+      "why_it_matters": "影响同类组批量判断与组内对照的可验证性",
+      "next_action": "补全基金基准映射/指数族或来源证据并等待成员扩展；禁止通过改数据抬升等级",
+      "can_auto_fix": false,
+      "evidence_required": true
+    },
+    {
+      "item_id": "data:quality_non_ok",
+      "priority": "P2",
+      "category": "data_quality",
+      "title": "基金数据质量存在非 ok 记录",
+      "count": 5,
+      "detail": "status_counts={'missing': 2, 'ok': 29, 'warning': 3}",
+      "why_it_matters": "数据质量异常可能限制判断置信度与回测可用性",
+      "next_action": "核对质量记录原因；不直接改写质量状态或伪造数据",
+      "can_auto_fix": false,
+      "evidence_required": true
+    },
+    {
+      "item_id": "fee:sales_service_coverage",
+      "priority": "P2",
+      "category": "fee_coverage",
+      "title": "销售服务费覆盖不足",
+      "count": 19,
+      "detail": "sales_service 覆盖 130/149，缺 19 个份额",
+      "why_it_matters": "C 类份额销售服务费口径不完整会影响持有成本对照",
+      "next_action": "按官方费率页/公告补录销售服务费；不填 0",
+      "can_auto_fix": false,
+      "evidence_required": true
+    },
+    {
+      "item_id": "audit:portfolio_holdings_empty",
+      "priority": "P3",
+      "category": "portfolio",
+      "title": "组合持仓表为空",
+      "count": null,
+      "detail": "portfolio=0 行，portfolio_holding=0 行",
+      "why_it_matters": "组合持仓属于用户数据缺口，不影响单基金研究判断",
+      "next_action": "组合持仓为用户数据，不伪造；由用户维护组合表或在页面 11 手工输入持仓 JSON",
+      "can_auto_fix": false,
+      "evidence_required": false
+    }
+  ],
+  "limitations": [
+    "优先级仅基于只读数据覆盖审计、同类组可靠性与快照稳定性，不构成正式投资建议或收益预测",
+    "所有缺口保持显式，不自动写入正式库、不伪造数据、不填 0",
+    "数据补录必须来源可追溯并有明确授权；本模块只输出只读优先级",
+    "as_of_date 与净值滞后天数仅用于提示数据新鲜度"
+  ]
+}

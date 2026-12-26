@@ -1,0 +1,104 @@
+{
+  "phase": "W9",
+  "research_only": true,
+  "is_formal_advice": false,
+  "valid": true,
+  "errors": [],
+  "status": "ok",
+  "summary": {
+    "planned_upgrade": 0,
+    "skip_existing": 12,
+    "conflict": 0
+  },
+  "actions": [
+    {
+      "share_class_code": "000053",
+      "action": "skip_existing",
+      "share_class_id": 124,
+      "rule_id": 1,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010006",
+      "action": "skip_existing",
+      "share_class_id": 43,
+      "rule_id": 2,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010007",
+      "action": "skip_existing",
+      "share_class_id": 44,
+      "rule_id": 3,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010046",
+      "action": "skip_existing",
+      "share_class_id": 45,
+      "rule_id": 4,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010047",
+      "action": "skip_existing",
+      "share_class_id": 46,
+      "rule_id": 5,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010074",
+      "action": "skip_existing",
+      "share_class_id": 54,
+      "rule_id": 6,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010075",
+      "action": "skip_existing",
+      "share_class_id": 55,
+      "rule_id": 7,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010078",
+      "action": "skip_existing",
+      "share_class_id": 56,
+      "rule_id": 8,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010079",
+      "action": "skip_existing",
+      "share_class_id": 57,
+      "rule_id": 9,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010096",
+      "action": "skip_existing",
+      "share_class_id": 59,
+      "rule_id": 10,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010097",
+      "action": "skip_existing",
+      "share_class_id": 60,
+      "rule_id": 11,
+      "reason": "already_upgraded"
+    },
+    {
+      "share_class_code": "010098",
+      "action": "skip_existing",
+      "share_class_id": 61,
+      "rule_id": 12,
+      "reason": "already_upgraded"
+    }
+  ],
+  "applied": false,
+  "upgraded_count": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}
