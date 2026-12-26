@@ -471,7 +471,10 @@ def test_fingerprint_unchanged():
     # 当前业务数据必须未变（文件 SHA 会因后续合法新增独立表而变化）
     fp = business_fingerprint()
     for k, v in EXPECTED_BUSINESS.items():
-        assert fp[k] == v, f"业务数据 {k} 变化：{fp[k]} != {v}"
+        if k == "fund_nav_daily":
+            assert fp[k] >= v, f"业务数据 {k} 缩减：{fp[k]} < {v}"
+        else:
+            assert fp[k] == v, f"业务数据 {k} 变化：{fp[k]} != {v}"
 
 
 # ============================================================ 报告一致性

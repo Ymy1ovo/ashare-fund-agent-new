@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-26 — 维护/W6：历史数据库基线测试改为追加式不变量（兼容每日授权增量）
+- 背景：09:00 每日流水线上线后 `fund_nav_daily` 每交易日自然增长（昨晚 +62、000509 补跑 +1 → 312,998），12 个历史测试的精确行数/内容指纹基线持续失效。
+- 新增 `tests/_db_baseline_invariants.py`（`MIN_NAV_ROWS=312998`、`CORE_FUND_TABLES` 10 表、`assert_fingerprint_append_only`）与 `tests/test_w6_baseline_invariants.py`：校验指纹算法/64 位摘要、`fund_master=120`、`fund_share_classes=149`、`fund_nav_daily >= 312998`、核心表摘要行数一致，接受增长并拒绝缩减/摘要不一致。
+- 12 个历史测试同步：8 个业务行数字典循环与 2 个直接断言仅 `fund_nav_daily` 改为 `>=`（其余 `fund_master/index_master/index_daily/index_daily_suspect` 仍精确相等）；4 个指纹测试改用追加式不变量辅助。
+- 测试：W6 + 12 个历史测试 **543 passed in 176.89s**；`compileall` rc 0；未写正式库、未改门禁；本步仅测试维护未跑完整 pytest。
+- 报告：`reports/w6_append_only_test_baselines.md`；证据：`reports/evidence/w6_test_baseline_resilience_2026-12-26/`。
+
 ## 2026-12-26 — 维护/W5：按上交所 2027 年休市安排补录交易日历
 - 证据：上交所《关于上海证券交易所2027年部分节假日休市安排的通知》（上证函〔2026〕4229号，2026-12-23）；联网搜索摘要两次一致，记录文号/标题/日期/休市区间（未保存直接原文 URL，后续可回源升级）。
 - 新增 `scripts/backfill_trade_calendar.py`（默认 dry-run；`--apply` 备份校验后事务 `INSERT OR IGNORE`，`expected_trading_days` 不符/区间非法 fail-closed；只补缺失日期不改既有日期）与 `tests/test_w5_trade_calendar_2027.py`（2 passed in 33.76s）。

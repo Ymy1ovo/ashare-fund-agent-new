@@ -701,4 +701,7 @@ def assert_business_data_unchanged() -> None:
     """断言业务数据未变（替代文件级 SHA 断言）。"""
     fp = business_fingerprint()
     for k, v in EXPECTED_BUSINESS_FINGERPRINT.items():
-        assert fp[k] == v, f"业务数据 {k} 变化：{fp[k]} != {v}"
+        if k == "fund_nav_daily":
+            assert fp[k] >= v, f"业务数据 {k} 缩减：{fp[k]} < {v}"
+        else:
+            assert fp[k] == v, f"业务数据 {k} 变化：{fp[k]} != {v}"

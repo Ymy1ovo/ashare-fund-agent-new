@@ -239,5 +239,5 @@ def test_gate_unchanged(r01):
 
 def test_database_fingerprint_untouched():
     from app.fund.ingest_user_funds import db_fingerprint
-    assert db_fingerprint()["sha256"] == (
-        "08f1336ecddcf8596fbe0222ef12fa804d5c3834a08ce1be5ee98ae7fe769ced")
+    from tests._db_baseline_invariants import assert_fingerprint_append_only
+    assert_fingerprint_append_only(db_fingerprint())

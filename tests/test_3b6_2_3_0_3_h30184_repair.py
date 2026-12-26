@@ -425,7 +425,10 @@ def test_db_sha256_unchanged_by_doc_fix():
     """
     fp = business_fingerprint()
     for k, v in EXPECTED_BUSINESS.items():
-        assert fp[k] == v, f"业务数据 {k} 变化：{fp[k]} != {v}"
+        if k == "fund_nav_daily":
+            assert fp[k] >= v, f"业务数据 {k} 缩减：{fp[k]} < {v}"
+        else:
+            assert fp[k] == v, f"业务数据 {k} 变化：{fp[k]} != {v}"
 
 
 # 阶段3B-6.2.3.1.1 起，数据库文件 SHA 会因合法新增独立表而变化。
