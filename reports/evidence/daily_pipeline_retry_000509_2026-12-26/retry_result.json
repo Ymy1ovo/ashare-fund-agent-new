@@ -1,0 +1,46 @@
+{
+  "retried_at": "2026-12-26T11:16:53+08:00",
+  "code": "000509",
+  "backup_path": "data\\backups\\fund_agent.backup_retry_000509_20261226_111604.db",
+  "backup_sha256": "a79835eab606f996d510421f7bd6e0c21f5c78ee50da8e33e2db58efc45cb7c5",
+  "backup_size": 414093312,
+  "backup_integrity": "ok",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "refreshed",
+      "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4708",
+      "refresh": {
+        "outcome": "inserted",
+        "inserted": 1,
+        "unchanged": 4708,
+        "updated": 0,
+        "rejected": 0,
+        "failed": 0,
+        "reasons": []
+      },
+      "date_max": "2026-12-25"
+    }
+  ],
+  "final_status": "refreshed",
+  "db_before": {
+    "sha256": "a79835eab606f996d510421f7bd6e0c21f5c78ee50da8e33e2db58efc45cb7c5",
+    "size": 414093312
+  },
+  "db_after": {
+    "sha256": "2443caaa27d92e0c04a124d6e8157d6600a6502ba8d0ba9ab2e79eefbbb8b749",
+    "size": 414093312,
+    "integrity": "ok"
+  },
+  "nav_000509_after": [
+    4709,
+    "2014-01-15",
+    "2026-12-25"
+  ],
+  "nav_rows_after": 312998,
+  "latest_nav_date": "2026-12-25",
+  "nav_2026_12_25": [
+    63,
+    63
+  ]
+}
