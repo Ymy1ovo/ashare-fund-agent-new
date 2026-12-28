@@ -87,7 +87,7 @@ ONSHORE_ETF_CODES = ("511000", "511050")
 
 # 宽基 vs 行业主题：按名称关键词判定；判定不了就 unknown，不猜
 BROAD_KEYWORDS = ("沪深300", "中证500", "中证1000", "上证50", "创业板",
-                  "科创板", "中证800", "全指", "MSCI", "A500", "中证A")
+                  "科创板", "科创50", "中证800", "全指", "MSCI", "A500", "中证A")
 SECTOR_KEYWORDS = ("白酒", "半导体", "消费", "医药", "军工", "新能源",
                    "银行", "证券", "地产", "科技", "芯片", "food", "酿酒")
 
@@ -146,11 +146,13 @@ def classify_fund(row) -> dict:
         return {"product_class": "qdii", "investment_subtype": "qdii",
                 "in_default_pool": False, "basis": "fund_type_l1 含 QDII",
                 "confidence": "high"}
-    if "ETF联接" in name or "ETF联接" in name.replace(" ", ""):
-        return {"product_class": "etf_linked", "investment_subtype": "index",
-                "in_default_pool": True,
-                "basis": "基金名称含「ETF联接」→ 产品结构=ETF联接",
-                "confidence": "high"}
+    compact_name = name.replace(" ", "")
+    for etf_linked_token in ("ETF联接", "ETF发起联接", "ETF发起式联接"):
+        if etf_linked_token in compact_name:
+            return {"product_class": "etf_linked", "investment_subtype": "index",
+                    "in_default_pool": True,
+                    "basis": f"基金名称含「{etf_linked_token}」→ 产品结构=ETF联接",
+                    "confidence": "high"}
 
     # LOF 是产品结构，优先于「是否跟踪指数」。
     # 3B-6.0.4.1：简称常被截断，必须同时看全称，否则会漏识别。

@@ -1,0 +1,947 @@
+{
+  "phase": "W13",
+  "captured_at": "2026-12-28T11:13:11+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W13 同类组可靠性只读盘点：4 blocked + 11 low（15 组）逐组列出基准/跟踪标的/成员输入与根因；仅 3 个 low 组由分类名称匹配缺口（ETF发起联接简称、科创50宽基关键词）导致，已通过代码规则修复；其余 12 组为分类政策/结构上限/成员数量约束，保持 fail-closed，不修改阈值或数据。",
+  "scope": "研究池非终止场外基金（load_universe_ro 默认口径，active shares / 79 funds / 25 groups after fix）",
+  "group_counts_before": {
+    "group_count": 28,
+    "reliability_counts": {
+      "blocked": 4,
+      "low": 11,
+      "medium": 11,
+      "high": 2
+    },
+    "blocked_low": 15
+  },
+  "group_counts_after": {
+    "group_count": 25,
+    "reliability_counts": {
+      "blocked": 4,
+      "low": 8,
+      "medium": 11,
+      "high": 2
+    },
+    "blocked_low": 12
+  },
+  "root_cause_group_counts": {
+    "composite_or_unrecognized_benchmark_refusal": 2,
+    "singleton_member_count": 7,
+    "bond_bucket_schema_unavailable": 2,
+    "classification_name_keyword_gap": 3,
+    "money_market_deposit_benchmark_not_index_family": 1
+  },
+  "blocked_low_groups_before": [
+    {
+      "peer_key_before": "active_equity|unknown",
+      "reliability_level_before": "blocked",
+      "member_count_before": 4,
+      "grouping_source": "unknown",
+      "benchmark_family": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": false,
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "verifiable_group=False",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "root_cause": "composite_or_unrecognized_benchmark_refusal",
+      "root_cause_note": "fund_master.benchmark 已存在；normalize_benchmark 对多指数族复合基准/未收录指数族按规则返回 unknown，不强行归组",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "active_equity|unknown",
+      "reliability_level_after": "blocked",
+      "member_count_after": 4,
+      "members": [
+        {
+          "fund_code": "000006",
+          "fund_name": "西部利得量化成长混合",
+          "fund_full_name": "西部利得量化成长混合型发起式证券投资基金",
+          "fund_type_l1": "混合型-偏股",
+          "fund_type_l2": "混合型-偏股",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中证全指指数收益率*85%+中债-综合全价（总值）指数收益率*15%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中证全指指数收益率*85%+中债-综合全价（总值）指数收益率*15%",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000029",
+          "fund_name": "富国宏观策略灵活配置混合",
+          "fund_full_name": "富国宏观策略灵活配置混合型证券投资基金",
+          "fund_type_l1": "混合型-宏观策略",
+          "fund_type_l2": "混合型-宏观策略",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "沪深300指数收益率×65%+中债综合指数收益率×35%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "基准文本含多个指数族 ['沪深300', '中债综合']，无法确定单一主基准，标 unknown 不强行归组",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "012344",
+          "fund_name": "嘉实领先优势混合",
+          "fund_full_name": "嘉实领先优势混合型证券投资基金",
+          "fund_type_l1": "混合型-偏股",
+          "fund_type_l2": "混合型-偏股",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "沪深300指数收益率×60%+恒生指数收益率（人民币计价）×30%+中债综合财富指数收益率×10%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "基准文本含多个指数族 ['沪深300', '中债综合']，无法确定单一主基准，标 unknown 不强行归组",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "110022",
+          "fund_name": "易方达消费行业股票",
+          "fund_full_name": "易方达消费行业股票型证券投资基金",
+          "fund_type_l1": "股票型",
+          "fund_type_l2": null,
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中证内地消费主题指数收益率×85%+中债总指数收益率×15%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "基准文本含多个指数族 ['中证内地消费主题', '中债总']，无法确定单一主基准，标 unknown 不强行归组",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "active_equity|中证A500",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "benchmark",
+      "benchmark_family": "中证A500",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "active_equity|中证A500",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "000011",
+          "fund_name": "华夏大盘精选混合",
+          "fund_full_name": "华夏大盘精选证券投资基金",
+          "fund_type_l1": "混合型-偏股",
+          "fund_type_l2": "混合型-偏股",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中证A500指数收益率*85%+上证国债指数收益率*15%",
+          "benchmark_family": "中证A500",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「中证A500」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "bond_mixed|unknown",
+      "reliability_level_before": "blocked",
+      "member_count_before": 2,
+      "grouping_source": "unknown",
+      "benchmark_family": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "root_cause": "bond_bucket_schema_unavailable",
+      "root_cause_note": "peer_group_key 对 bond_pure/bond_mixed 固定写 |unknown（久期/信用/转债桶无结构化数据，不猜）",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "bond_mixed|unknown",
+      "reliability_level_after": "blocked",
+      "member_count_after": 2,
+      "members": [
+        {
+          "fund_code": "000003",
+          "fund_name": "中海可转换债券",
+          "fund_full_name": "中海可转换债券债券型证券投资基金",
+          "fund_type_l1": "债券型-可转债",
+          "fund_type_l2": "债券型-可转债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中证可转换债券指数收益率*80%+中证综合债指数收益率*15%+活期存款基准利率*5%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中证可转换债券指数收益率*80%+中证综合债指数收益率*15%+活期存款基准利率",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000067",
+          "fund_name": "民生加银可转债",
+          "fund_full_name": "民生加银转债优选债券型证券投资基金",
+          "fund_type_l1": "债券型-可转债",
+          "fund_type_l2": "债券型-可转债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中证可转换债券指数收益率×90%+沪深300指数收益率×5%+一年期定期存款基准利率×5%",
+          "benchmark_family": "沪深300",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「沪深300」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "bond_pure|unknown",
+      "reliability_level_before": "blocked",
+      "member_count_before": 12,
+      "grouping_source": "unknown",
+      "benchmark_family": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "root_cause": "bond_bucket_schema_unavailable",
+      "root_cause_note": "peer_group_key 对 bond_pure/bond_mixed 固定写 |unknown（久期/信用/转债桶无结构化数据，不猜）",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "bond_pure|unknown",
+      "reliability_level_after": "blocked",
+      "member_count_after": 12,
+      "members": [
+        {
+          "fund_code": "000005",
+          "fund_name": "嘉实增强信用债券",
+          "fund_full_name": "嘉实增强信用定期开放债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "一年期银行定期存款税后收益率+1.2%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：一年期银行定期存款税后收益率+1.2%",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000014",
+          "fund_name": "华夏聚利债券",
+          "fund_full_name": "华夏聚利债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "一年期定期存款税后利率+1.2%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：一年期定期存款税后利率+1.2%",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000015",
+          "fund_name": "华夏纯债债券",
+          "fund_full_name": "华夏纯债债券型证券投资基金",
+          "fund_type_l1": "债券型-长债",
+          "fund_type_l2": "债券型-长期纯债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债综合指数",
+          "benchmark_family": "中债综合",
+          "benchmark_confidence": "high",
+          "benchmark_reason": "基准文本与已知写法完全一致：中债综合指数",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000024",
+          "fund_name": "大摩双利增强债券",
+          "fund_full_name": "摩根士丹利双利增强债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-企业债总全价（总值）指数收益率*70%+中债-国债总全价（总值）指数收益率*20%+中证可转换债券指数收益率*10%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中债-企业债总全价（总值）指数收益率*70%+中债-国债总全价（总值）指数收益率",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000028",
+          "fund_name": "华富安鑫债券",
+          "fund_full_name": "华富安鑫债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中证A500指数收益率×15%+中债-新综合财富（1-3年）指数收益率×70%+中证可转换债券指数收益率×10%+活期存款基准利率×5%",
+          "benchmark_family": "中证A500",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「中证A500」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000032",
+          "fund_name": "易方达信用债",
+          "fund_full_name": "易方达信用债债券型证券投资基金",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-优选投资级信用债财富指数",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中债-优选投资级信用债财富指数",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000037",
+          "fund_name": "广发景宁纯债",
+          "fund_full_name": "广发景宁纯债债券型证券投资基金",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-优选投资级信用债财富（总值）指数收益率×95%+活期存款基准利率×5%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中债-优选投资级信用债财富（总值）指数收益率×95%+活期存款基准利率×5%",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000045",
+          "fund_name": "工银产业债券",
+          "fund_full_name": "工银瑞信产业债债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-优选投资级信用债全价（总值）指数收益率×85%+沪深300指数收益率×15%",
+          "benchmark_family": "沪深300",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「沪深300」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000047",
+          "fund_name": "华夏双债债券",
+          "fund_full_name": "华夏双债增强债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-综合全价（1-3年）指数收益率*75%+中证可转换债券（全价）指数收益率*25%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中债-综合全价（1-3年）指数收益率*75%+中证可转换债券（全价）指数收益率*",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000053",
+          "fund_name": "鹏华永诚一年定开债券",
+          "fund_full_name": "鹏华永诚一年定期开放债券型证券投资基金",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债总指数收益率",
+          "benchmark_family": "中债总",
+          "benchmark_confidence": "high",
+          "benchmark_reason": "从基准文本提取到唯一指数族「中债总」",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000054",
+          "fund_name": "鹏华双债增利债券",
+          "fund_full_name": "鹏华双债增利债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "三年期银行定期存款利率(税后)+1.5%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：三年期银行定期存款利率(税后)+1.5%",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000107",
+          "fund_name": "富国稳健增强债券",
+          "fund_full_name": "富国稳健增强债券型证券投资基金",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债综合全价指数收益率*90%+沪深300指数收益率*10%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "基准文本含多个指数族 ['中债综合全价', '沪深300']，无法确定单一主基准，标 unknown 不强行归组",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "etf_linked|broad|科创50",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "科创50",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "classification_name_keyword_gap",
+      "root_cause_note": "宽基关键词仅有科创板缺科创50，同指数被拆成 broad/unknown 两组",
+      "fixed_by_w13_classification_fix": true,
+      "peer_key_after": "etf_linked|broad|科创50",
+      "reliability_level_after": "medium",
+      "member_count_after": 4,
+      "members": [
+        {
+          "fund_code": "011610",
+          "fund_name": "华泰柏瑞科创板50ETF联接",
+          "fund_full_name": "华泰柏瑞上证科创板50成份交易型开放式指数证券投资基金联接基金",
+          "fund_type_l1": "股票型-标准指数",
+          "fund_type_l2": "股票型-标准指数",
+          "is_index_fund": 1,
+          "tracking_index": "上证科创板50成份指数",
+          "benchmark": "上证科创板50成份指数收益率×95%＋银行活期存款利率（税后）×5%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：上证科创板50成份指数收益率×95%＋银行活期存款利率（税后）×5%",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_011610.html",
+            "page_sha256": "eeb25e3ce91729dbeea457bf88ff8491079d89781f0cd674e7f1d54547c5ea8b",
+            "fetched_at": "2026-12-25T06:48:03+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "peer_key_before": "etf_linked|sector|中证全指半导体",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "中证全指半导体",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "etf_linked|sector|中证全指半导体",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "007300",
+          "fund_name": "国联安中证半导体ETF联接",
+          "fund_full_name": "国联安中证全指半导体产品与设备交易型开放式指数证券投资基金联接基金",
+          "fund_type_l1": "指数型-股票",
+          "fund_type_l2": "股票型-标准指数",
+          "is_index_fund": 1,
+          "tracking_index": "中证全指半导体产品与设备指数",
+          "benchmark": "中证全指半导体产品与设备指数收益率×95%＋银行活期存款利率（税后）×5%",
+          "benchmark_family": "中证全指半导体",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「中证全指半导体」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_007300.html",
+            "page_sha256": "1a752cb7ce7c5491a18111c2510dd77164dbeb9ec88dabd109e99365f29bd69c",
+            "fetched_at": "2026-12-25T06:48:03+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "peer_key_before": "lof|active|unknown",
+      "reliability_level_before": "blocked",
+      "member_count_before": 3,
+      "grouping_source": "unknown",
+      "benchmark_family": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": false,
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "verifiable_group=False",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "root_cause": "composite_or_unrecognized_benchmark_refusal",
+      "root_cause_note": "fund_master.benchmark 已存在；normalize_benchmark 对多指数族复合基准/未收录指数族按规则返回 unknown，不强行归组",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "lof|active|unknown",
+      "reliability_level_after": "blocked",
+      "member_count_after": 3,
+      "members": [
+        {
+          "fund_code": "001889",
+          "fund_name": "中欧增强回报债券",
+          "fund_full_name": "中欧增强回报债券型证券投资基金(LOF)",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-1-5年债券综合全价（总值）指数收益率*90%+中证可转换债券指数收益率*10%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中债-1-5年债券综合全价（总值）指数收益率*90%+中证可转换债券指数收益率*",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "002592",
+          "fund_name": "中欧纯债",
+          "fund_full_name": "中欧纯债债券型证券投资基金(LOF)",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债-优选投资级信用债全价(总值)指数收益率",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：中债-优选投资级信用债全价(总值)指数收益率",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "161005",
+          "fund_name": "富国天惠成长混合(LOF)",
+          "fund_full_name": "富国天惠精选成长混合型证券投资基金(LOF)",
+          "fund_type_l1": "混合型-偏股",
+          "fund_type_l2": null,
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "沪深300指数收益率×70%+中债综合全价指数收益率×25%+同业存款利率×5%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "基准文本含多个指数族 ['中债综合全价', '沪深300']，无法确定单一主基准，标 unknown 不强行归组",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "lof|active|中债综合",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "benchmark",
+      "benchmark_family": "中债综合",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "lof|active|中债综合",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "000673",
+          "fund_name": "融通四季添利债(LOF)",
+          "fund_full_name": "融通四季添利债券型证券投资基金(LOF)",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "中债综合指数收益率",
+          "benchmark_family": "中债综合",
+          "benchmark_confidence": "high",
+          "benchmark_reason": "从基准文本提取到唯一指数族「中债综合」",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "lof|active|沪深300",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "benchmark",
+      "benchmark_family": "沪深300",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "lof|active|沪深300",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "001888",
+          "fund_name": "中欧盛世成长",
+          "fund_full_name": "中欧盛世成长混合型证券投资基金(LOF)",
+          "fund_type_l1": "混合型-偏股",
+          "fund_type_l2": "混合型-偏股",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "沪深300指数收益率×75%＋中证全债指数收益率×25%",
+          "benchmark_family": "沪深300",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「沪深300」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "lof|index|sector|中证白酒",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "中证白酒",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "lof|index|sector|中证白酒",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "161725",
+          "fund_name": "招商中证白酒指数(LOF)",
+          "fund_full_name": "招商中证白酒指数证券投资基金",
+          "fund_type_l1": "指数型-股票",
+          "fund_type_l2": "股票型-标准指数",
+          "is_index_fund": 1,
+          "tracking_index": "中证白酒指数",
+          "benchmark": "中证白酒指数收益率×95%＋金融机构人民币活期存款基准利率（税后）×5%",
+          "benchmark_family": "中证白酒",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「中证白酒」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_161725.html",
+            "page_sha256": "386012598d760e417974e177ea9ef883821ba62a4962e431cb8bc33b762da2ec",
+            "fetched_at": "2026-12-25T06:48:04+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "peer_key_before": "money_market",
+      "reliability_level_before": "low",
+      "member_count_before": 7,
+      "grouping_source": "unknown",
+      "benchmark_family": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "root_cause": "money_market_deposit_benchmark_not_index_family",
+      "root_cause_note": "peer_key 有效且 7 只成员齐；基准为存款利率表述非指数族、grouping_source=unknown/conf=none → low（000198 benchmark 为空）",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "money_market",
+      "reliability_level_after": "low",
+      "member_count_after": 7,
+      "members": [
+        {
+          "fund_code": "000009",
+          "fund_name": "易方达天天理财货币",
+          "fund_full_name": "易方达天天理财货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "活期存款基准利率×(1－利息税税率)",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：活期存款基准利率×(1－利息税税率)",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000198",
+          "fund_name": "天弘余额宝货币",
+          "fund_full_name": null,
+          "fund_type_l1": "货币型-普通货币",
+          "fund_type_l2": null,
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": null,
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "benchmark 为空，无法建立可比组",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000203",
+          "fund_name": "国富日日收益货币",
+          "fund_full_name": "富兰克林国海日日收益货币市场证券投资基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "同期7天通知存款利率（税后）",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：同期7天通知存款利率（税后）",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000210",
+          "fund_name": "光大现金宝货币",
+          "fund_full_name": "光大保德信现金宝货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "人民币活期存款利率(税后)",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：人民币活期存款利率(税后)",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000300",
+          "fund_name": "德邦德利货币",
+          "fund_full_name": "德邦德利货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "七天通知存款利率(税后)",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：七天通知存款利率(税后)",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000324",
+          "fund_name": "华润元大现金收益货币",
+          "fund_full_name": "华润元大现金收益货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "七天通知存款利率（税后）",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：七天通知存款利率（税后）",
+          "w2_f10_evidence": null
+        },
+        {
+          "fund_code": "000509",
+          "fund_name": "广发钱袋子货币",
+          "fund_full_name": "广发钱袋子货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "is_index_fund": null,
+          "tracking_index": null,
+          "benchmark": "活期存款利率（税后）",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：活期存款利率（税后）",
+          "w2_f10_evidence": null
+        }
+      ]
+    },
+    {
+      "peer_key_before": "ordinary_index|broad|上证50",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "上证50",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "classification_name_keyword_gap",
+      "root_cause_note": "ETF发起联接简称未识别为 etf_linked",
+      "fixed_by_w13_classification_fix": true,
+      "peer_key_after": "etf_linked|broad|上证50",
+      "reliability_level_after": "medium",
+      "member_count_after": 4,
+      "members": [
+        {
+          "fund_code": "005880",
+          "fund_name": "建信上证50ETF发起联接",
+          "fund_full_name": "建信上证50交易型开放式指数证券投资基金发起式联接基金",
+          "fund_type_l1": "股票型-标准指数",
+          "fund_type_l2": "股票型-标准指数",
+          "is_index_fund": 1,
+          "tracking_index": "上证50指数",
+          "benchmark": "上证50指数收益率×95%+银行活期存款税后利率×5%",
+          "benchmark_family": "上证50",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「上证50」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_005880.html",
+            "page_sha256": "342406ebc4fc24beef256a65d933a7bdde2064f2518c792a3f3d9721e335d948",
+            "fetched_at": "2026-12-25T06:48:03+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "peer_key_before": "ordinary_index|broad|创业板指",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "创业板指",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "ordinary_index|broad|创业板指",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "001879",
+          "fund_name": "长城创业板指数增强",
+          "fund_full_name": "长城创业板指数增强型发起式证券投资基金",
+          "fund_type_l1": "股票型-增强指数",
+          "fund_type_l2": "股票型-增强指数",
+          "is_index_fund": 1,
+          "tracking_index": "创业板指数(价格)",
+          "benchmark": "创业板指数收益率×95%+银行活期存款利率(税后)×5%",
+          "benchmark_family": "创业板指",
+          "benchmark_confidence": "medium",
+          "benchmark_reason": "从基准文本提取到唯一指数族「创业板指」；该基准为加权复合表述，按主基准归组",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_001879.html",
+            "page_sha256": "0ff2410f67a808de7ba3fa435f4cf00bec1a0e15dad00d264af00c17ca0c8d3e",
+            "fetched_at": "2026-12-25T06:48:02+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "peer_key_before": "ordinary_index|unknown|上证50",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "上证50",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "singleton_member_count",
+      "root_cause_note": "成员仅 1 只，研究池无同指数/同基准其他成员；等待成员扩展，不伪造成员",
+      "fixed_by_w13_classification_fix": false,
+      "peer_key_after": "ordinary_index|unknown|上证50",
+      "reliability_level_after": "low",
+      "member_count_after": 1,
+      "members": [
+        {
+          "fund_code": "004746",
+          "fund_name": "易方达50指数",
+          "fund_full_name": "易方达上证50指数增强型证券投资基金",
+          "fund_type_l1": "股票型-增强指数",
+          "fund_type_l2": "股票型-增强指数",
+          "is_index_fund": 1,
+          "tracking_index": "上证50指数",
+          "benchmark": "上证50指数",
+          "benchmark_family": "上证50",
+          "benchmark_confidence": "high",
+          "benchmark_reason": "从基准文本提取到唯一指数族「上证50」",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_004746.html",
+            "page_sha256": "e0fc9ef38cca12c62da38ce30975e49397978ca4c8bd44a2d223ae1bbe5d1854",
+            "fetched_at": "2026-12-25T06:48:02+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "peer_key_before": "ordinary_index|unknown|科创50",
+      "reliability_level_before": "low",
+      "member_count_before": 1,
+      "grouping_source": "tracking_index",
+      "benchmark_family": "科创50",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "root_cause": "classification_name_keyword_gap",
+      "root_cause_note": "ETF发起式联接简称未识别为 etf_linked 且宽基关键词缺科创50",
+      "fixed_by_w13_classification_fix": true,
+      "peer_key_after": "etf_linked|broad|科创50",
+      "reliability_level_after": "medium",
+      "member_count_after": 4,
+      "members": [
+        {
+          "fund_code": "013810",
+          "fund_name": "广发科创50ETF发起式联接",
+          "fund_full_name": "广发上证科创板50成份交易型开放式指数证券投资基金发起式联接基金",
+          "fund_type_l1": "股票型-标准指数",
+          "fund_type_l2": "股票型-标准指数",
+          "is_index_fund": 1,
+          "tracking_index": "上证科创板50成份指数",
+          "benchmark": "上证科创板50成份指数收益率×95%+活期存款利率（税后）×5%",
+          "benchmark_family": "unknown",
+          "benchmark_confidence": "none",
+          "benchmark_reason": "无法从基准文本识别出已知指数族：上证科创板50成份指数收益率×95%+活期存款利率（税后）×5%",
+          "w2_f10_evidence": {
+            "source_url": "http://fundf10.eastmoney.com/jbgk_013810.html",
+            "page_sha256": "cab2e13dec392295a5e17f018bfea54a4c9c08ea9b40424ea0f4286d01e1c9aa",
+            "fetched_at": "2026-12-25T06:48:03+00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "remediated_groups": [
+    {
+      "peer_key_before": "ordinary_index|broad|上证50",
+      "peer_key_after": "etf_linked|broad|上证50",
+      "member_added": "005880",
+      "member_count_after": 4,
+      "level_after": "medium"
+    },
+    {
+      "peer_key_before": "ordinary_index|unknown|科创50",
+      "peer_key_after": "etf_linked|broad|科创50",
+      "member_added": "013810",
+      "member_count_after": 4,
+      "level_after": "medium"
+    },
+    {
+      "peer_key_before": "etf_linked|broad|科创50",
+      "peer_key_after": "etf_linked|broad|科创50",
+      "members_merged_from": [
+        "011608",
+        "011610",
+        "011612",
+        "013810"
+      ],
+      "member_count_after": 4,
+      "level_after": "medium"
+    }
+  ],
+  "remaining_policy_options_not_executed": [
+    "主动权益/L_OF 复合基准若改为按最高权重主基准归组：需修改 normalize_benchmark 规则并评估全池回归影响，本轮未授权未执行（当前仍 unknown）",
+    "债券基金久期/信用/转债桶：需新增结构化数据与 schema，本轮无证据未执行（bond_pure|unknown / bond_mixed|unknown 仍 blocked）",
+    "货币基金按 product_type 分组：需修改 peer_group_key/可靠性来源口径，本轮未授权未执行（money_market 仍 low）",
+    "单成员组：需研究池成员扩展，不伪造成员（8 个 low 单成员组保持）",
+    "000198 天弘余额宝 fund_master.benchmark 为空：属基准字段缺口，但不改变 money_market 分组/可靠性（仍 low），本轮未写库"
+  ],
+  "limitations": [
+    "本审计只读，不写正式库、不改 app/gates.py；所有类别判定基于库内字段与官方/第三方已有证据。",
+    "禁止通过修改数据抬升可靠性等级；分类修复仅修正两处字符串匹配缺口（官方全称/跟踪指数明确）。"
+  ]
+}

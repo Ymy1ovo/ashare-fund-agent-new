@@ -1,0 +1,1255 @@
+{
+  "phase": "3B-41",
+  "status": "ok",
+  "generated_at": "2026-12-28T11:13:11",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "研究沙盒同类组发现与整组研究判断：只读展示可验证同类组及成员，按 fund_code 升序生成批量判断摘要；不按收益/评分排序，不生成正式排名，不构成任何正式投资建议或交易指令；不依赖用户持仓。",
+  "gates": {
+    "ready_for_backtest": false,
+    "ready_for_formal_ranking": false,
+    "benchmark_fully_reproducible": false,
+    "status": "ok",
+    "source": "static_closed",
+    "gate_version": "3B-9.23.v1",
+    "incomplete_keys": []
+  },
+  "ranking_generated": false,
+  "ordering_note": "同类组按 peer_key 字典序展示，成员按 fund_code 升序展示；不按收益/评分排序",
+  "group_count": 28,
+  "groups": [
+    {
+      "peer_key": "active_equity|unknown",
+      "member_count": 4,
+      "share_count": 5,
+      "product_class": "active_equity",
+      "investment_subtype": "active",
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": false,
+      "index_scope": null,
+      "benchmark_family": "unknown",
+      "members": [
+        {
+          "fund_id": 77,
+          "fund_code": "000006",
+          "fund_name": "西部利得量化成长混合",
+          "share_code": "000006",
+          "share_name": "西部利得量化成长混合A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 82,
+          "fund_code": "000029",
+          "fund_name": "富国宏观策略灵活配置混合",
+          "share_code": "000029",
+          "share_name": "富国宏观策略灵活配置混合A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 68,
+          "fund_code": "012344",
+          "fund_name": "嘉实领先优势混合",
+          "share_code": "012344",
+          "share_name": "嘉实领先优势混合A",
+          "share_count": 2
+        },
+        {
+          "fund_id": 18,
+          "fund_code": "110022",
+          "fund_name": "易方达消费行业股票",
+          "share_code": "110022",
+          "share_name": "易方达消费行业股票",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "blocked",
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "verifiable_group=False",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "valid_peer_key": false,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组键缺失或基准/指数族未知，不可验证"
+    },
+    {
+      "peer_key": "active_equity|中证500",
+      "member_count": 2,
+      "share_count": 3,
+      "product_class": "active_equity",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "中证500",
+      "members": [
+        {
+          "fund_id": 71,
+          "fund_code": "001938",
+          "fund_name": "中欧时代先锋",
+          "share_code": "001938",
+          "share_name": "中欧时代先锋",
+          "share_count": 1
+        },
+        {
+          "fund_id": 67,
+          "fund_code": "012346",
+          "fund_name": "易方达港股通成长混合",
+          "share_code": "012346",
+          "share_name": "易方达港股通成长混合A",
+          "share_count": 2
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "基准置信度 'medium' 未达 high",
+        "成员数 2 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "active_equity|中证800",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "active_equity",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "中证800",
+      "members": [
+        {
+          "fund_id": 76,
+          "fund_code": "000001",
+          "fund_name": "华夏成长混合",
+          "share_code": "000001",
+          "share_name": "华夏成长混合",
+          "share_count": 1
+        },
+        {
+          "fund_id": 81,
+          "fund_code": "000021",
+          "fund_name": "华夏优势增长混合",
+          "share_code": "000021",
+          "share_name": "华夏优势增长混合",
+          "share_count": 1
+        },
+        {
+          "fund_id": 72,
+          "fund_code": "519066",
+          "fund_name": "汇添富蓝筹稳健混合",
+          "share_code": "519066",
+          "share_name": "汇添富蓝筹稳健混合",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "基准置信度 'medium' 未达 high",
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "active_equity|中证A500",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "active_equity",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "中证A500",
+      "members": [
+        {
+          "fund_id": 78,
+          "fund_code": "000011",
+          "fund_name": "华夏大盘精选混合",
+          "share_code": "000011",
+          "share_name": "华夏大盘精选混合",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "active_equity|沪深300",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "active_equity",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "沪深300",
+      "members": [
+        {
+          "fund_id": 79,
+          "fund_code": "000017",
+          "fund_name": "财通可持续混合",
+          "share_code": "000017",
+          "share_name": "财通可持续混合A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 80,
+          "fund_code": "000020",
+          "fund_name": "景顺长城品质投资",
+          "share_code": "000020",
+          "share_name": "景顺长城品质投资",
+          "share_count": 1
+        },
+        {
+          "fund_id": 83,
+          "fund_code": "000030",
+          "fund_name": "长城核心优选混合",
+          "share_code": "000030",
+          "share_name": "长城核心优选混合A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "基准置信度 'medium' 未达 high",
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "bond_mixed|unknown",
+      "member_count": 2,
+      "share_count": 2,
+      "product_class": "bond_mixed",
+      "investment_subtype": "bond_mixed",
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "unknown",
+      "members": [
+        {
+          "fund_id": 84,
+          "fund_code": "000003",
+          "fund_name": "中海可转换债券",
+          "share_code": "000003",
+          "share_name": "中海可转换债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 88,
+          "fund_code": "000067",
+          "fund_name": "民生加银可转债",
+          "share_code": "000067",
+          "share_name": "民生加银可转债A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "blocked",
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "valid_peer_key": false,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组键缺失或基准/指数族未知，不可验证"
+    },
+    {
+      "peer_key": "bond_pure|unknown",
+      "member_count": 12,
+      "share_count": 14,
+      "product_class": "bond_pure",
+      "investment_subtype": "bond_pure",
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "unknown",
+      "members": [
+        {
+          "fund_id": 90,
+          "fund_code": "000005",
+          "fund_name": "嘉实增强信用债券",
+          "share_code": "000005",
+          "share_name": "嘉实增强信用债券",
+          "share_count": 1
+        },
+        {
+          "fund_id": 91,
+          "fund_code": "000014",
+          "fund_name": "华夏聚利债券",
+          "share_code": "000014",
+          "share_name": "华夏聚利债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 21,
+          "fund_code": "000015",
+          "fund_name": "华夏纯债债券",
+          "share_code": "000015",
+          "share_name": "华夏纯债债券A",
+          "share_count": 2
+        },
+        {
+          "fund_id": 92,
+          "fund_code": "000024",
+          "fund_name": "大摩双利增强债券",
+          "share_code": "000024",
+          "share_name": "大摩双利增强债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 85,
+          "fund_code": "000028",
+          "fund_name": "华富安鑫债券",
+          "share_code": "000028",
+          "share_name": "华富安鑫债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 73,
+          "fund_code": "000032",
+          "fund_name": "易方达信用债",
+          "share_code": "000032",
+          "share_name": "易方达信用债A",
+          "share_count": 2
+        },
+        {
+          "fund_id": 93,
+          "fund_code": "000037",
+          "fund_name": "广发景宁纯债",
+          "share_code": "000037",
+          "share_name": "广发景宁纯债A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 86,
+          "fund_code": "000045",
+          "fund_name": "工银产业债券",
+          "share_code": "000045",
+          "share_name": "工银产业债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 94,
+          "fund_code": "000047",
+          "fund_name": "华夏双债债券",
+          "share_code": "000047",
+          "share_name": "华夏双债债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 95,
+          "fund_code": "000053",
+          "fund_name": "鹏华永诚一年定开债券",
+          "share_code": "000053",
+          "share_name": "鹏华永诚一年定开债券A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 87,
+          "fund_code": "000054",
+          "fund_name": "鹏华双债增利债券",
+          "share_code": "000054",
+          "share_name": "鹏华双债增利债券",
+          "share_count": 1
+        },
+        {
+          "fund_id": 89,
+          "fund_code": "000107",
+          "fund_name": "富国稳健增强债券",
+          "share_code": "000107",
+          "share_name": "富国稳健增强债券A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "blocked",
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "valid_peer_key": false,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组键缺失或基准/指数族未知，不可验证"
+    },
+    {
+      "peer_key": "etf_linked|broad|上证50",
+      "member_count": 3,
+      "share_count": 4,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "上证50",
+      "members": [
+        {
+          "fund_id": 118,
+          "fund_code": "001051",
+          "fund_name": "华夏上证50ETF联接",
+          "share_code": "001051",
+          "share_name": "华夏上证50ETF联接",
+          "share_count": 1
+        },
+        {
+          "fund_id": 119,
+          "fund_code": "001237",
+          "fund_name": "博时上证50ETF联接",
+          "share_code": "001237",
+          "share_name": "博时上证50ETF联接",
+          "share_count": 1
+        },
+        {
+          "fund_id": 75,
+          "fund_code": "001548",
+          "fund_name": "天弘上证50ETF联接",
+          "share_code": "001548",
+          "share_name": "天弘上证50ETF联接A",
+          "share_count": 2
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "etf_linked|broad|中证500",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "中证500",
+      "members": [
+        {
+          "fund_id": 96,
+          "fund_code": "000008",
+          "fund_name": "嘉实中证500ETF联接",
+          "share_code": "000008",
+          "share_name": "嘉实中证500ETF联接",
+          "share_count": 1
+        },
+        {
+          "fund_id": 70,
+          "fund_code": "001052",
+          "fund_name": "华夏中证500ETF联接",
+          "share_code": "001052",
+          "share_name": "华夏中证500ETF联接",
+          "share_count": 1
+        },
+        {
+          "fund_id": 98,
+          "fund_code": "001214",
+          "fund_name": "华泰柏瑞中证500ETF联接",
+          "share_code": "001214",
+          "share_name": "华泰柏瑞中证500ETF联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "etf_linked|broad|中证A500",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "中证A500",
+      "members": [
+        {
+          "fund_id": 130,
+          "fund_code": "019510",
+          "fund_name": "华宝中证A500ETF联接",
+          "share_code": "019510",
+          "share_name": "华宝中证A500ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 131,
+          "fund_code": "022424",
+          "fund_name": "广发中证A500ETF联接",
+          "share_code": "022424",
+          "share_name": "广发中证A500ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 132,
+          "fund_code": "022426",
+          "fund_name": "泰康中证A500ETF联接",
+          "share_code": "022426",
+          "share_name": "泰康中证A500ETF联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "etf_linked|broad|创业板指",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "创业板指",
+      "members": [
+        {
+          "fund_id": 120,
+          "fund_code": "001592",
+          "fund_name": "天弘创业板ETF联接",
+          "share_code": "001592",
+          "share_name": "天弘创业板ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 121,
+          "fund_code": "002656",
+          "fund_name": "南方创业板ETF联接",
+          "share_code": "002656",
+          "share_name": "南方创业板ETF联接",
+          "share_count": 1
+        },
+        {
+          "fund_id": 123,
+          "fund_code": "003765",
+          "fund_name": "广发创业板ETF联接",
+          "share_code": "003765",
+          "share_name": "广发创业板ETF联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "etf_linked|broad|沪深300",
+      "member_count": 5,
+      "share_count": 5,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "沪深300",
+      "members": [
+        {
+          "fund_id": 14,
+          "fund_code": "000051",
+          "fund_name": "华夏沪深300ETF联接",
+          "share_code": "000051",
+          "share_name": "华夏沪深300ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 104,
+          "fund_code": "000613",
+          "fund_name": "国寿安保沪深300ETF联接",
+          "share_code": "000613",
+          "share_name": "国寿安保沪深300ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 66,
+          "fund_code": "000961",
+          "fund_name": "天弘沪深300ETF联接",
+          "share_code": "000961",
+          "share_name": "天弘沪深300ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 105,
+          "fund_code": "002987",
+          "fund_name": "广发沪深300ETF联接",
+          "share_code": "002987",
+          "share_name": "广发沪深300ETF联接C",
+          "share_count": 1
+        },
+        {
+          "fund_id": 15,
+          "fund_code": "110020",
+          "fund_name": "易方达沪深300ETF联接",
+          "share_code": "110020",
+          "share_name": "易方达沪深300ETF联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "high",
+      "reliability_reasons": [],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "etf_linked|broad|科创50",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "科创50",
+      "members": [
+        {
+          "fund_id": 128,
+          "fund_code": "011610",
+          "fund_name": "华泰柏瑞科创板50ETF联接",
+          "share_code": "011610",
+          "share_name": "华泰柏瑞科创板50ETF联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "etf_linked|sector|中证全指半导体",
+      "member_count": 1,
+      "share_count": 2,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "sector",
+      "benchmark_family": "中证全指半导体",
+      "members": [
+        {
+          "fund_id": 17,
+          "fund_code": "007300",
+          "fund_name": "国联安中证半导体ETF联接",
+          "share_code": "007300",
+          "share_name": "国联安中证半导体ETF联接A",
+          "share_count": 2
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "etf_linked|unknown|科创50",
+      "member_count": 2,
+      "share_count": 2,
+      "product_class": "etf_linked",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "unknown",
+      "benchmark_family": "科创50",
+      "members": [
+        {
+          "fund_id": 126,
+          "fund_code": "011608",
+          "fund_name": "易方达上证科创50ETF联接",
+          "share_code": "011608",
+          "share_name": "易方达上证科创50ETF联接A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 129,
+          "fund_code": "011612",
+          "fund_name": "华夏科创50ETF联接",
+          "share_code": "011612",
+          "share_name": "华夏科创50ETF联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 2 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "lof|active|unknown",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "lof",
+      "investment_subtype": "active",
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": false,
+      "index_scope": "unknown",
+      "benchmark_family": "unknown",
+      "members": [
+        {
+          "fund_id": 116,
+          "fund_code": "001889",
+          "fund_name": "中欧增强回报债券",
+          "share_code": "001889",
+          "share_name": "中欧增强回报债券E",
+          "share_count": 1
+        },
+        {
+          "fund_id": 117,
+          "fund_code": "002592",
+          "fund_name": "中欧纯债",
+          "share_code": "002592",
+          "share_name": "中欧纯债E",
+          "share_count": 1
+        },
+        {
+          "fund_id": 19,
+          "fund_code": "161005",
+          "fund_name": "富国天惠成长混合(LOF)",
+          "share_code": "161005",
+          "share_name": "富国天惠成长混合(LOF)A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "blocked",
+      "reliability_reasons": [
+        "peer_key 缺失或基准/指数族为 unknown",
+        "verifiable_group=False",
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "valid_peer_key": false,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组键缺失或基准/指数族未知，不可验证"
+    },
+    {
+      "peer_key": "lof|active|中债综合",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "lof",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "unknown",
+      "benchmark_family": "中债综合",
+      "members": [
+        {
+          "fund_id": 112,
+          "fund_code": "000673",
+          "fund_name": "融通四季添利债(LOF)",
+          "share_code": "000673",
+          "share_name": "融通四季添利债(LOF)C",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "lof|active|中证800",
+      "member_count": 2,
+      "share_count": 2,
+      "product_class": "lof",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "index_scope": "unknown",
+      "benchmark_family": "中证800",
+      "members": [
+        {
+          "fund_id": 113,
+          "fund_code": "001883",
+          "fund_name": "中欧新动力混合",
+          "share_code": "001883",
+          "share_name": "中欧新动力混合",
+          "share_count": 1
+        },
+        {
+          "fund_id": 114,
+          "fund_code": "001886",
+          "fund_name": "中欧成长",
+          "share_code": "001886",
+          "share_name": "中欧成长E",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "基准置信度 'medium' 未达 high",
+        "成员数 2 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "lof|active|沪深300",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "lof",
+      "investment_subtype": "active",
+      "grouping_source": "benchmark",
+      "benchmark_confidence": "medium",
+      "verifiable_group": true,
+      "index_scope": "unknown",
+      "benchmark_family": "沪深300",
+      "members": [
+        {
+          "fund_id": 115,
+          "fund_code": "001888",
+          "fund_name": "中欧盛世成长",
+          "share_code": "001888",
+          "share_name": "中欧盛世成长",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "lof|index|sector|中证白酒",
+      "member_count": 1,
+      "share_count": 2,
+      "product_class": "lof",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "sector",
+      "benchmark_family": "中证白酒",
+      "members": [
+        {
+          "fund_id": 16,
+          "fund_code": "161725",
+          "fund_name": "招商中证白酒指数(LOF)",
+          "share_code": "161725",
+          "share_name": "招商中证白酒指数(LOF)A",
+          "share_count": 2
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "money_market",
+      "member_count": 7,
+      "share_count": 7,
+      "product_class": "money_market",
+      "investment_subtype": "money_market",
+      "grouping_source": "unknown",
+      "benchmark_confidence": "none",
+      "verifiable_group": true,
+      "index_scope": null,
+      "benchmark_family": "unknown",
+      "members": [
+        {
+          "fund_id": 99,
+          "fund_code": "000009",
+          "fund_name": "易方达天天理财货币",
+          "share_code": "000009",
+          "share_name": "易方达天天理财货币A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 22,
+          "fund_code": "000198",
+          "fund_name": "天弘余额宝货币",
+          "share_code": "000198",
+          "share_name": "天弘余额宝货币",
+          "share_count": 1
+        },
+        {
+          "fund_id": 100,
+          "fund_code": "000203",
+          "fund_name": "国富日日收益货币",
+          "share_code": "000203",
+          "share_name": "国富日日收益货币A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 101,
+          "fund_code": "000210",
+          "fund_name": "光大现金宝货币",
+          "share_code": "000210",
+          "share_name": "光大现金宝货币A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 102,
+          "fund_code": "000300",
+          "fund_name": "德邦德利货币",
+          "share_code": "000300",
+          "share_name": "德邦德利货币A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 103,
+          "fund_code": "000324",
+          "fund_name": "华润元大现金收益货币",
+          "share_code": "000324",
+          "share_name": "华润元大现金收益货币A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 74,
+          "fund_code": "000509",
+          "fund_name": "广发钱袋子货币",
+          "share_code": "000509",
+          "share_name": "广发钱袋子货币",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "分组来源未知（'unknown'）",
+        "基准置信度不足（'none'）"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "ordinary_index|broad|上证50",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "上证50",
+      "members": [
+        {
+          "fund_id": 125,
+          "fund_code": "005880",
+          "fund_name": "建信上证50ETF发起联接",
+          "share_code": "005880",
+          "share_name": "建信上证50ETF发起联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "ordinary_index|broad|中证500",
+      "member_count": 5,
+      "share_count": 5,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "中证500",
+      "members": [
+        {
+          "fund_id": 20,
+          "fund_code": "000478",
+          "fund_name": "建信中证500指数增强",
+          "share_code": "000478",
+          "share_name": "建信中证500指数增强A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 97,
+          "fund_code": "000962",
+          "fund_name": "天弘中证500指数",
+          "share_code": "000962",
+          "share_name": "天弘中证500指数A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 109,
+          "fund_code": "001050",
+          "fund_name": "汇添富中证500指数增强",
+          "share_code": "001050",
+          "share_name": "汇添富中证500指数增强A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 110,
+          "fund_code": "001351",
+          "fund_name": "诺安中证500增强",
+          "share_code": "001351",
+          "share_name": "诺安中证500增强A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 111,
+          "fund_code": "001556",
+          "fund_name": "天弘中证500指数增强",
+          "share_code": "001556",
+          "share_name": "天弘中证500指数增强A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "high",
+      "reliability_reasons": [],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "ordinary_index|broad|中证A500",
+      "member_count": 3,
+      "share_count": 3,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "中证A500",
+      "members": [
+        {
+          "fund_id": 133,
+          "fund_code": "020073",
+          "fund_name": "财通中证A500指数",
+          "share_code": "020073",
+          "share_name": "财通中证A500指数A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 134,
+          "fund_code": "022421",
+          "fund_name": "大成中证A500指数发起式",
+          "share_code": "022421",
+          "share_name": "大成中证A500指数发起式A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 135,
+          "fund_code": "022432",
+          "fund_name": "中欧中证A500指数发起",
+          "share_code": "022432",
+          "share_name": "中欧中证A500指数发起A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 3 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "ordinary_index|broad|创业板指",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "创业板指",
+      "members": [
+        {
+          "fund_id": 122,
+          "fund_code": "001879",
+          "fund_name": "长城创业板指数增强",
+          "share_code": "001879",
+          "share_name": "长城创业板指数增强A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "ordinary_index|broad|沪深300",
+      "member_count": 4,
+      "share_count": 4,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "broad",
+      "benchmark_family": "沪深300",
+      "members": [
+        {
+          "fund_id": 106,
+          "fund_code": "000176",
+          "fund_name": "嘉实沪深300指数研究增强",
+          "share_code": "000176",
+          "share_name": "嘉实沪深300指数研究增强",
+          "share_count": 1
+        },
+        {
+          "fund_id": 107,
+          "fund_code": "000311",
+          "fund_name": "景顺长城沪深300指数增强",
+          "share_code": "000311",
+          "share_name": "景顺长城沪深300指数增强A",
+          "share_count": 1
+        },
+        {
+          "fund_id": 108,
+          "fund_code": "000312",
+          "fund_name": "华安沪深300增强",
+          "share_code": "000312",
+          "share_name": "华安沪深300增强",
+          "share_count": 1
+        },
+        {
+          "fund_id": 69,
+          "fund_code": "050002",
+          "fund_name": "博时裕富沪深300指数",
+          "share_code": "050002",
+          "share_name": "博时裕富沪深300指数A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "medium",
+      "reliability_reasons": [
+        "成员数 4 < 5，仅适合描述性对照"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": true,
+      "batch_block_reason": null
+    },
+    {
+      "peer_key": "ordinary_index|unknown|上证50",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "unknown",
+      "benchmark_family": "上证50",
+      "members": [
+        {
+          "fund_id": 124,
+          "fund_code": "004746",
+          "fund_name": "易方达50指数",
+          "share_code": "004746",
+          "share_name": "易方达50指数C",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    },
+    {
+      "peer_key": "ordinary_index|unknown|科创50",
+      "member_count": 1,
+      "share_count": 1,
+      "product_class": "ordinary_index",
+      "investment_subtype": "index",
+      "grouping_source": "tracking_index",
+      "benchmark_confidence": "high",
+      "verifiable_group": true,
+      "index_scope": "unknown",
+      "benchmark_family": "科创50",
+      "members": [
+        {
+          "fund_id": 127,
+          "fund_code": "013810",
+          "fund_name": "广发科创50ETF发起式联接",
+          "share_code": "013810",
+          "share_name": "广发科创50ETF发起式联接A",
+          "share_count": 1
+        }
+      ],
+      "reliability_level": "low",
+      "reliability_reasons": [
+        "成员仅 1 只"
+      ],
+      "valid_peer_key": true,
+      "valid_for_batch_decision": false,
+      "batch_block_reason": "同类组不足 2 只基金，无法生成批量摘要"
+    }
+  ],
+  "snapshot_tag": "before_w13",
+  "captured_at": "2026-12-28T11:13:11+08:00"
+}

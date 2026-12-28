@@ -1,0 +1,274 @@
+{
+  "phase": "W13",
+  "generated_at": "2026-12-28T11:13:11+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W13 分类名称匹配缺口修复证据：ETF发起联接/ETF发起式联接简称 + 科创50宽基关键词；研究沙盒只读，不写正式库。",
+  "rule_changes": [
+    {
+      "file": "app/fund/research/classification.py",
+      "change": "classify_fund 的 ETF 联接名称识别由仅「ETF联接」扩展为「ETF联接 / ETF发起联接 / ETF发起式联接」",
+      "evidence_funds": [
+        "005880",
+        "013810"
+      ],
+      "official_full_name_evidence": {
+        "005880": "建信上证50交易型开放式指数证券投资基金发起式联接基金",
+        "013810": "广发上证科创板50成份交易型开放式指数证券投资基金发起式联接基金"
+      }
+    },
+    {
+      "file": "app/fund/research/classification.py",
+      "change": "BROAD_KEYWORDS 增加「科创50」别名（原仅有「科创板」），避免同一跟踪指数名被拆为 broad/unknown 两组",
+      "evidence_funds": [
+        "011608",
+        "011610",
+        "011612",
+        "013810"
+      ],
+      "tracking_index": "上证科创板50成份指数（W3 已归一为科创50族，confidence=high）"
+    }
+  ],
+  "unchanged_guards": [
+    "未修改可靠性等级阈值或 _group_reliability 逻辑",
+    "未修改 normalize_benchmark 对多指数族复合基准的 unknown 拒绝规则",
+    "未修改 bond_pure/bond_mixed 的 |unknown 固定口径",
+    "未修改 money_market 分组来源/置信度口径",
+    "未写正式库（DB SHA/大小/指纹不变）"
+  ],
+  "affected_funds": [
+    {
+      "fund_code": "005880",
+      "fund_name": "建信上证50ETF发起联接",
+      "fund_full_name": "建信上证50交易型开放式指数证券投资基金发起式联接基金",
+      "fund_type_l1": "股票型-标准指数",
+      "tracking_index": "上证50指数",
+      "benchmark": "上证50指数收益率×95%+银行活期存款税后利率×5%",
+      "product_class_before": "ordinary_index",
+      "product_class_after": "etf_linked",
+      "index_scope_before": "broad",
+      "index_scope_after": "broad",
+      "peer_key_before": "ordinary_index|broad|上证50",
+      "peer_key_after": "etf_linked|broad|上证50",
+      "grouping_source_after": "tracking_index",
+      "benchmark_confidence_after": "high",
+      "evidence": {
+        "fund_master_full_name": "建信上证50交易型开放式指数证券投资基金发起式联接基金",
+        "fund_master_tracking_index": "上证50指数",
+        "fund_master_benchmark": "上证50指数收益率×95%+银行活期存款税后利率×5%",
+        "w2_f10_jbgk": {
+          "fund_code": "005880",
+          "share_code": "005880",
+          "fund_name": "建信上证50ETF发起联接",
+          "current_tracking_index": null,
+          "f10_tracking_index": "上证50指数",
+          "f10_tracking_family": "上证50",
+          "f10_tracking_confidence": "high",
+          "current_benchmark_family": "上证50",
+          "current_benchmark_confidence": "medium",
+          "source_url": "http://fundf10.eastmoney.com/jbgk_005880.html",
+          "page_sha256": "342406ebc4fc24beef256a65d933a7bdde2064f2518c792a3f3d9721e335d948",
+          "fetched_at": "2026-12-25T06:48:03+00:00"
+        }
+      },
+      "note": "名称/跟踪指数证据明确；仅修正分类字符串匹配缺口，不改可靠性阈值、不改库内数据。"
+    },
+    {
+      "fund_code": "013810",
+      "fund_name": "广发科创50ETF发起式联接",
+      "fund_full_name": "广发上证科创板50成份交易型开放式指数证券投资基金发起式联接基金",
+      "fund_type_l1": "股票型-标准指数",
+      "tracking_index": "上证科创板50成份指数",
+      "benchmark": "上证科创板50成份指数收益率×95%+活期存款利率（税后）×5%",
+      "product_class_before": "ordinary_index",
+      "product_class_after": "etf_linked",
+      "index_scope_before": "unknown",
+      "index_scope_after": "broad",
+      "peer_key_before": "ordinary_index|unknown|科创50",
+      "peer_key_after": "etf_linked|broad|科创50",
+      "grouping_source_after": "tracking_index",
+      "benchmark_confidence_after": "high",
+      "evidence": {
+        "fund_master_full_name": "广发上证科创板50成份交易型开放式指数证券投资基金发起式联接基金",
+        "fund_master_tracking_index": "上证科创板50成份指数",
+        "fund_master_benchmark": "上证科创板50成份指数收益率×95%+活期存款利率（税后）×5%",
+        "w2_f10_jbgk": {
+          "fund_code": "013810",
+          "share_code": "013810",
+          "fund_name": "广发科创50ETF发起式联接",
+          "current_tracking_index": null,
+          "f10_tracking_index": "上证科创板50成份指数",
+          "f10_tracking_family": "unknown",
+          "f10_tracking_confidence": "none",
+          "current_benchmark_family": "unknown",
+          "current_benchmark_confidence": "none",
+          "source_url": "http://fundf10.eastmoney.com/jbgk_013810.html",
+          "page_sha256": "cab2e13dec392295a5e17f018bfea54a4c9c08ea9b40424ea0f4286d01e1c9aa",
+          "fetched_at": "2026-12-25T06:48:03+00:00"
+        }
+      },
+      "note": "名称/跟踪指数证据明确；仅修正分类字符串匹配缺口，不改可靠性阈值、不改库内数据。"
+    },
+    {
+      "fund_code": "011608",
+      "fund_name": "易方达上证科创50ETF联接",
+      "fund_full_name": "易方达上证科创板50成份交易型开放式指数证券投资基金联接基金",
+      "fund_type_l1": "股票型-标准指数",
+      "tracking_index": "上证科创板50成份指数",
+      "benchmark": "上证科创板50成份指数收益率×95%＋活期存款利率（税后）×5%",
+      "product_class_before": "etf_linked",
+      "product_class_after": "etf_linked",
+      "index_scope_before": "unknown",
+      "index_scope_after": "broad",
+      "peer_key_before": "etf_linked|unknown|科创50",
+      "peer_key_after": "etf_linked|broad|科创50",
+      "grouping_source_after": "tracking_index",
+      "benchmark_confidence_after": "high",
+      "evidence": {
+        "fund_master_full_name": "易方达上证科创板50成份交易型开放式指数证券投资基金联接基金",
+        "fund_master_tracking_index": "上证科创板50成份指数",
+        "fund_master_benchmark": "上证科创板50成份指数收益率×95%＋活期存款利率（税后）×5%",
+        "w2_f10_jbgk": {
+          "fund_code": "011608",
+          "share_code": "011608",
+          "fund_name": "易方达上证科创50ETF联接",
+          "current_tracking_index": null,
+          "f10_tracking_index": "上证科创板50成份指数",
+          "f10_tracking_family": "unknown",
+          "f10_tracking_confidence": "none",
+          "current_benchmark_family": "unknown",
+          "current_benchmark_confidence": "none",
+          "source_url": "http://fundf10.eastmoney.com/jbgk_011608.html",
+          "page_sha256": "38320e1a953928c72dc8edfcc864c34222ba3f237aaf421f5756283219e28c7c",
+          "fetched_at": "2026-12-25T06:48:03+00:00"
+        }
+      },
+      "note": "名称/跟踪指数证据明确；仅修正分类字符串匹配缺口，不改可靠性阈值、不改库内数据。"
+    },
+    {
+      "fund_code": "011610",
+      "fund_name": "华泰柏瑞科创板50ETF联接",
+      "fund_full_name": "华泰柏瑞上证科创板50成份交易型开放式指数证券投资基金联接基金",
+      "fund_type_l1": "股票型-标准指数",
+      "tracking_index": "上证科创板50成份指数",
+      "benchmark": "上证科创板50成份指数收益率×95%＋银行活期存款利率（税后）×5%",
+      "product_class_before": "etf_linked",
+      "product_class_after": "etf_linked",
+      "index_scope_before": "broad",
+      "index_scope_after": "broad",
+      "peer_key_before": "etf_linked|broad|科创50",
+      "peer_key_after": "etf_linked|broad|科创50",
+      "grouping_source_after": "tracking_index",
+      "benchmark_confidence_after": "high",
+      "evidence": {
+        "fund_master_full_name": "华泰柏瑞上证科创板50成份交易型开放式指数证券投资基金联接基金",
+        "fund_master_tracking_index": "上证科创板50成份指数",
+        "fund_master_benchmark": "上证科创板50成份指数收益率×95%＋银行活期存款利率（税后）×5%",
+        "w2_f10_jbgk": {
+          "fund_code": "011610",
+          "share_code": "011610",
+          "fund_name": "华泰柏瑞科创板50ETF联接",
+          "current_tracking_index": null,
+          "f10_tracking_index": "上证科创板50成份指数",
+          "f10_tracking_family": "unknown",
+          "f10_tracking_confidence": "none",
+          "current_benchmark_family": "unknown",
+          "current_benchmark_confidence": "none",
+          "source_url": "http://fundf10.eastmoney.com/jbgk_011610.html",
+          "page_sha256": "eeb25e3ce91729dbeea457bf88ff8491079d89781f0cd674e7f1d54547c5ea8b",
+          "fetched_at": "2026-12-25T06:48:03+00:00"
+        }
+      },
+      "note": "名称/跟踪指数证据明确；仅修正分类字符串匹配缺口，不改可靠性阈值、不改库内数据。"
+    },
+    {
+      "fund_code": "011612",
+      "fund_name": "华夏科创50ETF联接",
+      "fund_full_name": "华夏上证科创板50成份交易型开放式指数证券投资基金发起式联接基金",
+      "fund_type_l1": "股票型-标准指数",
+      "tracking_index": "上证科创板50成份指数",
+      "benchmark": "上证科创板50成份指数收益率×95%＋人民币活期存款税后利率×5%",
+      "product_class_before": "etf_linked",
+      "product_class_after": "etf_linked",
+      "index_scope_before": "unknown",
+      "index_scope_after": "broad",
+      "peer_key_before": "etf_linked|unknown|科创50",
+      "peer_key_after": "etf_linked|broad|科创50",
+      "grouping_source_after": "tracking_index",
+      "benchmark_confidence_after": "high",
+      "evidence": {
+        "fund_master_full_name": "华夏上证科创板50成份交易型开放式指数证券投资基金发起式联接基金",
+        "fund_master_tracking_index": "上证科创板50成份指数",
+        "fund_master_benchmark": "上证科创板50成份指数收益率×95%＋人民币活期存款税后利率×5%",
+        "w2_f10_jbgk": {
+          "fund_code": "011612",
+          "share_code": "011612",
+          "fund_name": "华夏科创50ETF联接",
+          "current_tracking_index": null,
+          "f10_tracking_index": "上证科创板50成份指数",
+          "f10_tracking_family": "unknown",
+          "f10_tracking_confidence": "none",
+          "current_benchmark_family": "unknown",
+          "current_benchmark_confidence": "none",
+          "source_url": "http://fundf10.eastmoney.com/jbgk_011612.html",
+          "page_sha256": "91e976ff2ea22bc4929771f7a614910c1d87f2bd12ac531f1010729116804218",
+          "fetched_at": "2026-12-25T06:48:03+00:00"
+        }
+      },
+      "note": "名称/跟踪指数证据明确；仅修正分类字符串匹配缺口，不改可靠性阈值、不改库内数据。"
+    }
+  ],
+  "affected_groups_summary": {
+    "removed_peer_keys": [
+      "etf_linked|unknown|科创50",
+      "ordinary_index|broad|上证50",
+      "ordinary_index|unknown|科创50"
+    ],
+    "added_peer_keys": [],
+    "changed_groups": [
+      {
+        "peer_key": "etf_linked|broad|上证50",
+        "before": {
+          "level": "medium",
+          "member_count": 3
+        },
+        "after": {
+          "level": "medium",
+          "member_count": 4
+        },
+        "added": [
+          "005880"
+        ]
+      },
+      {
+        "peer_key": "etf_linked|broad|科创50",
+        "before": {
+          "level": "low",
+          "member_count": 1
+        },
+        "after": {
+          "level": "medium",
+          "member_count": 4
+        },
+        "merged": [
+          "011608",
+          "011610",
+          "011612",
+          "013810"
+        ]
+      }
+    ],
+    "blocked_low_count": {
+      "before": 15,
+      "after": 12
+    },
+    "high_group_count": {
+      "before": 2,
+      "after": 2
+    }
+  },
+  "limitations": [
+    "分类规则变更仅影响名称识别/宽基范围标签，不改变费率、净值、基准字段或门槛。",
+    "不宣称可正式投资；门禁保持关闭。"
+  ]
+}
