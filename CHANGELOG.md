@@ -1,5 +1,10 @@
 # 变更日志
 
+## 2026-12-28 — 维护/W14：完整 pytest 全量回归收口（5219 passed，正式库未变）
+- 按 W13 报告与复核建议执行正式收口前完整回归：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q` → **5219 passed, 1 warning in 1812.14s (0:30:12)**，退出码 0（0 failed / 0 skipped；唯一 warning 为第三方 `StarletteDeprecationWarning`）；较上次完整 3B-47（5159 passed in 1474.30s）新增 60 项全部通过，无历史基线漂移。
+- 只读复检（as_of 2026-12-28）：正式库前后快照 9 项字段完全一致（414,912,512 字节、SHA `1f181323…`、mtime_ns 不变、integrity ok、FK 0、60 表、最新净值 2026-12-25、11 表指纹 `ac081593…`），测试未写正式库；覆盖审计 `audit_w14.*`、3B-46 优先级 `priorities_w14/`（P1 `peer:reliability_blocked_low` 12、P2 3 项、P3 1 项）、3B-47 就绪度 `readiness_w14/`（blocked 4：gates_open、validation_samples 0/3、data_completeness_p1 1 项、data_quality_non_ok 5；通过 nav_freshness 3 天/stability 3/3/peer high 2/25）均与 W13 一致；三门禁 false / static_closed；Windows 任务 `JjAgentDailyPipeline` 状态 Ready，下次 2026-12-29 09:00 处理 12-28 收盘。
+- 本次为只读回归收口，未改代码/测试/DB、无新备份；未提交晨间流水线未跟踪文件与 `_raw/`。`compileall` rc 0；违禁词扫描 0 命中。报告 `reports/w14_full_pytest_closeout.md`。
+
 ## 2026-12-28 — 维护/W13：同类组可靠性只读盘点与两处分类名称匹配缺口修复（blocked+low 15→12、P1 15→12，不写库）
 - 只读盘点：3B-46 唯一 P1 `peer:reliability_blocked_low` 15 组（4 blocked + 11 low，38 成员）逐组根因落盘 `reports/evidence/w13_peer_reliability_2026-12-28/peer_inputs_audit_2026-12-28.json`：分类名称匹配缺口 3 low（`etf_linked|broad|科创50` 011610、`ordinary_index|broad|上证50` 005880、`ordinary_index|unknown|科创50` 013810）；复合基准/未收录指数族拒绝归组 2 blocked（`active_equity|unknown` 4、`lof|active|unknown` 3）；债券久期桶缺失 2 blocked（`bond_mixed|unknown` 2、`bond_pure|unknown` 12）；货币基金存款利率基准非指数族 1 low（`money_market` 7，其中 000198 benchmark 为空）；单成员组 7 low。15 组 38 成员中仅 000198 benchmark 为空，其余 benchmark 已存在、指数类 tracking_index 已由 W3 回填，故无可通过数据回填改变分组的缺口。
 - 修复（`app/fund/research/classification.py`）：1) `classify_fund` ETF 联接名称识别由「ETF联接」扩展为「ETF联接 / ETF发起联接 / ETF发起式联接」（005880/013810 官方全称「…发起式联接基金」）；2) `BROAD_KEYWORDS` 增加「科创50」别名（011608/011610/011612/013810 跟踪 `上证科创板50成份指数`，W3 归一为科创50）。未改可靠性阈值/`_group_reliability`、`normalize_benchmark` 复合基准拒绝规则、`peer_group_key` 债券 |unknown 口径、money_market 口径、DB 数据、`app/gates.py`。
