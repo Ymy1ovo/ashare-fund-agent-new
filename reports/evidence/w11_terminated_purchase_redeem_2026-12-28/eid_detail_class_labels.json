@@ -1,0 +1,36 @@
+{
+  "phase": "W11_class_mapping_probe",
+  "research_only": true,
+  "is_formal_advice": false,
+  "families": {
+    "000022_family": {
+      "fund_id": 3392,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3392&rnd=0.2",
+      "labels": {
+        "000022": [
+          "净值日报南方中债中期票据指数债券发起A(000022) <td width=\"70\" cl",
+          "基金代码 000022"
+        ],
+        "000023": [
+          "净值日报南方中债中期票据指数债券发起C(000023) <td width=\"70\" cl",
+          "净值日报南方中债中期票据指数债券发起式C(000023) <td width=\"70\" cl"
+        ]
+      }
+    },
+    "000091_family": {
+      "fund_id": 3398,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3398&rnd=0.2",
+      "labels": {
+        "000091": [
+          "基金代码 000091"
+        ],
+        "000092": [
+          "净值日报信诚新双盈分级债券A(000092) <td width=\"70\" cl"
+        ],
+        "000093": [
+          "净值日报信诚新双盈分级债券B(000093) <td width=\"70\" cl"
+        ]
+      }
+    }
+  }
+}

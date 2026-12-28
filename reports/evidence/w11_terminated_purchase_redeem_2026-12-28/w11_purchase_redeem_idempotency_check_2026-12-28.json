@@ -1,0 +1,85 @@
+{
+  "phase": "W11",
+  "research_only": true,
+  "is_formal_advice": false,
+  "valid": true,
+  "errors": [],
+  "status": "ok",
+  "summary": {
+    "planned_insert_shares": 0,
+    "planned_insert_rows": 0,
+    "skip_existing_shares": 5,
+    "skip_existing_rows": 22,
+    "conflict": 0
+  },
+  "actions": [
+    {
+      "share_class_code": "000022",
+      "action": "skip_existing",
+      "share_class_id": 27,
+      "reason": "identical_rules_exist",
+      "existing_row_ids": [
+        1104,
+        1105,
+        1106,
+        1107,
+        1108
+      ]
+    },
+    {
+      "share_class_code": "000023",
+      "action": "skip_existing",
+      "share_class_id": 28,
+      "reason": "identical_rules_exist",
+      "existing_row_ids": [
+        1109,
+        1110,
+        1111
+      ]
+    },
+    {
+      "share_class_code": "000092",
+      "action": "skip_existing",
+      "share_class_id": 39,
+      "reason": "identical_rules_exist",
+      "existing_row_ids": [
+        1112,
+        1113
+      ]
+    },
+    {
+      "share_class_code": "000093",
+      "action": "skip_existing",
+      "share_class_id": 40,
+      "reason": "identical_rules_exist",
+      "existing_row_ids": [
+        1114,
+        1115,
+        1116,
+        1117
+      ]
+    },
+    {
+      "share_class_code": "501033",
+      "action": "skip_existing",
+      "share_class_id": 77,
+      "reason": "identical_rules_exist",
+      "existing_row_ids": [
+        1118,
+        1119,
+        1120,
+        1121,
+        1122,
+        1123,
+        1124,
+        1125
+      ]
+    }
+  ],
+  "applied": false,
+  "inserted_shares": 0,
+  "inserted_rows": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}
