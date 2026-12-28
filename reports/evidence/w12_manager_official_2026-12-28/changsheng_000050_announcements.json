@@ -1,0 +1,556 @@
+{
+  "phase": "W12_probe",
+  "research_only": true,
+  "is_formal_advice": false,
+  "query": "长盛纯债",
+  "source_api": "https://www.csfunds.com.cn/front/front/information/loadDt",
+  "catalog_id": "995",
+  "total_reported": 88,
+  "unique_count": 68,
+  "items": [
+    {
+      "ID": 127680,
+      "title": "长盛纯债债券型证券投资基金2017年半年度报告 摘要",
+      "publishDate": "2017.08.24",
+      "Link": "https://www.csfunds.com.cn/c/2017-08-24/127680.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127679,
+      "title": "长盛纯债债券型证券投资基金2017年半年度报告",
+      "publishDate": "2017.08.24",
+      "Link": "https://www.csfunds.com.cn/c/2017-08-24/127679.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127710,
+      "title": "长盛纯债债券型证券投资基金2017年第2季度报告",
+      "publishDate": "2017.07.19",
+      "Link": "https://www.csfunds.com.cn/c/2017-07-19/127710.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121965,
+      "title": "长盛纯债债券型证券投资基金招募说明书更新",
+      "publishDate": "2017.04.26",
+      "Link": "https://www.csfunds.com.cn/c/2017-04-26/121965.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121964,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）-摘要",
+      "publishDate": "2017.04.26",
+      "Link": "https://www.csfunds.com.cn/c/2017-04-26/121964.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127688,
+      "title": "长盛纯债债券型证券投资基金2017年第1季度报告",
+      "publishDate": "2017.04.22",
+      "Link": "https://www.csfunds.com.cn/c/2017-04-22/127688.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127707,
+      "title": "长盛纯债债券型证券投资基金2016年度报告 摘要",
+      "publishDate": "2017.03.27",
+      "Link": "https://www.csfunds.com.cn/c/2017-03-27/127707.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127705,
+      "title": "长盛纯债债券型证券投资基金2016年度报告",
+      "publishDate": "2017.03.27",
+      "Link": "https://www.csfunds.com.cn/c/2017-03-27/127705.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127712,
+      "title": "长盛纯债债券型证券投资基金2016年第4季度报告",
+      "publishDate": "2017.01.21",
+      "Link": "https://www.csfunds.com.cn/c/2017-01-21/127712.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127694,
+      "title": "长盛纯债债券型证券投资基金2016年第3季度报告",
+      "publishDate": "2016.10.24",
+      "Link": "https://www.csfunds.com.cn/c/2016-10-24/127694.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121969,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）",
+      "publishDate": "2016.10.20",
+      "Link": "https://www.csfunds.com.cn/c/2016-10-20/121969.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121968,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）摘要",
+      "publishDate": "2016.10.20",
+      "Link": "https://www.csfunds.com.cn/c/2016-10-20/121968.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127669,
+      "title": "长盛纯债债券型证券投资基金2016年半年度报告 摘要",
+      "publishDate": "2016.08.25",
+      "Link": "https://www.csfunds.com.cn/c/2016-08-25/127669.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127668,
+      "title": "长盛纯债债券型证券投资基金2016年半年度报告",
+      "publishDate": "2016.08.25",
+      "Link": "https://www.csfunds.com.cn/c/2016-08-25/127668.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127702,
+      "title": "长盛纯债债券型证券投资基金2016年第2季度报告",
+      "publishDate": "2016.07.20",
+      "Link": "https://www.csfunds.com.cn/c/2016-07-20/127702.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127663,
+      "title": "长盛纯债债券型证券投资基金收益分配公告",
+      "publishDate": "2016.06.06",
+      "Link": "https://www.csfunds.com.cn/c/2016-06-06/127663.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127660,
+      "title": "长盛纯债债券型证券投资基金2016年第1季度报告",
+      "publishDate": "2016.04.22",
+      "Link": "https://www.csfunds.com.cn/c/2016-04-22/127660.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121963,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）摘要",
+      "publishDate": "2016.04.20",
+      "Link": "https://www.csfunds.com.cn/c/2016-04-20/121963.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121962,
+      "title": "长盛纯债债券型证券投资基金招募说明书",
+      "publishDate": "2016.04.20",
+      "Link": "https://www.csfunds.com.cn/c/2016-04-20/121962.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127645,
+      "title": "长盛纯债债券型证券投资基金2015年度报告摘要",
+      "publishDate": "2016.03.26",
+      "Link": "https://www.csfunds.com.cn/c/2016-03-26/127645.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127677,
+      "title": "长盛纯债债券型证券投资基金2015年度报告",
+      "publishDate": "2016.03.26",
+      "Link": "https://www.csfunds.com.cn/c/2016-03-26/127677.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127617,
+      "title": "长盛纯债债券型证券投资基金2015年第4季度报告",
+      "publishDate": "2016.01.20",
+      "Link": "https://www.csfunds.com.cn/c/2016-01-20/127617.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127596,
+      "title": "长盛纯债债券型证券投资基金2015年第3季度报告",
+      "publishDate": "2015.10.23",
+      "Link": "https://www.csfunds.com.cn/c/2015-10-23/127596.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121960,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）-摘要",
+      "publishDate": "2015.10.14",
+      "Link": "https://www.csfunds.com.cn/c/2015-10-14/121960.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121961,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）",
+      "publishDate": "2015.10.14",
+      "Link": "https://www.csfunds.com.cn/c/2015-10-14/121961.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 130908,
+      "title": "关于长盛纯债基金和长盛新兴成长基金增加代销机构的公告",
+      "publishDate": "2015.10.13",
+      "Link": "https://www.csfunds.com.cn/c/2015-10-13/130908.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127616,
+      "title": "关于长盛纯债基金和长盛新兴成长基金增加代销机构的公告",
+      "publishDate": "2015.10.13",
+      "Link": "https://www.csfunds.com.cn/c/2015-10-13/127616.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127595,
+      "title": "长盛纯债债券型证券投资基金2015年半年度报告摘要",
+      "publishDate": "2015.08.27",
+      "Link": "https://www.csfunds.com.cn/c/2015-08-27/127595.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127594,
+      "title": "长盛纯债债券型证券投资基金2015年半年度报告",
+      "publishDate": "2015.08.27",
+      "Link": "https://www.csfunds.com.cn/c/2015-08-27/127594.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127628,
+      "title": "关于长盛纯债债券基金参加代销机构费率优惠活动的公告",
+      "publishDate": "2015.08.26",
+      "Link": "https://www.csfunds.com.cn/c/2015-08-26/127628.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127602,
+      "title": "长盛纯债债券型证券投资基金2015年第2季度报告",
+      "publishDate": "2015.07.21",
+      "Link": "https://www.csfunds.com.cn/c/2015-07-21/127602.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127564,
+      "title": "长盛纯债债券型证券投资基金2015年第1季度报告",
+      "publishDate": "2015.04.20",
+      "Link": "https://www.csfunds.com.cn/c/2015-04-20/127564.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121959,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）摘要",
+      "publishDate": "2015.04.16",
+      "Link": "https://www.csfunds.com.cn/c/2015-04-16/121959.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121958,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）",
+      "publishDate": "2015.04.16",
+      "Link": "https://www.csfunds.com.cn/c/2015-04-16/121958.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127556,
+      "title": "长盛纯债债券型证券投资基金2014年度报告",
+      "publishDate": "2015.03.28",
+      "Link": "https://www.csfunds.com.cn/c/2015-03-28/127556.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127534,
+      "title": "长盛纯债债券型证券投资基金2014年度报告",
+      "publishDate": "2015.03.28",
+      "Link": "https://www.csfunds.com.cn/c/2015-03-28/127534.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127536,
+      "title": "长盛纯债债券型证券投资基金2014年第4季度报告",
+      "publishDate": "2015.01.22",
+      "Link": "https://www.csfunds.com.cn/c/2015-01-22/127536.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127543,
+      "title": "长盛纯债债券型证券投资基金2014年第3季度报告",
+      "publishDate": "2014.10.27",
+      "Link": "https://www.csfunds.com.cn/c/2014-10-27/127543.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121955,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）摘要",
+      "publishDate": "2014.10.17",
+      "Link": "https://www.csfunds.com.cn/c/2014-10-17/121955.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121954,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）",
+      "publishDate": "2014.10.17",
+      "Link": "https://www.csfunds.com.cn/c/2014-10-17/121954.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127573,
+      "title": "增加中国工商银行为长盛纯债债券型基金代销机构并参与个人电子银行基金申购费率优惠活动的公告",
+      "publishDate": "2014.09.29",
+      "Link": "https://www.csfunds.com.cn/c/2014-09-29/127573.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127565,
+      "title": "长盛纯债债券型证券投资基金2014年半年度报告",
+      "publishDate": "2014.08.28",
+      "Link": "https://www.csfunds.com.cn/c/2014-08-28/127565.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127558,
+      "title": "长盛纯债债券型证券投资基金2014年半年度报告摘要",
+      "publishDate": "2014.08.28",
+      "Link": "https://www.csfunds.com.cn/c/2014-08-28/127558.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127576,
+      "title": "长盛纯债债券型证券投资基金2014年第2季度报告",
+      "publishDate": "2014.07.18",
+      "Link": "https://www.csfunds.com.cn/c/2014-07-18/127576.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121957,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）摘要",
+      "publishDate": "2014.04.22",
+      "Link": "https://www.csfunds.com.cn/c/2014-04-22/121957.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121956,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）",
+      "publishDate": "2014.04.22",
+      "Link": "https://www.csfunds.com.cn/c/2014-04-22/121956.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127570,
+      "title": "长盛纯债债券型证券投资基金2014年第1季度报告",
+      "publishDate": "2014.04.21",
+      "Link": "https://www.csfunds.com.cn/c/2014-04-21/127570.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127544,
+      "title": "关于调整长盛纯债债券型证券投资基金基金经理的公告",
+      "publishDate": "2014.04.12",
+      "Link": "https://www.csfunds.com.cn/c/2014-04-12/127544.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127546,
+      "title": "长盛纯债债券型证券投资基金2013年度报告 摘要",
+      "publishDate": "2014.03.29",
+      "Link": "https://www.csfunds.com.cn/c/2014-03-29/127546.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127545,
+      "title": "长盛纯债债券型证券投资基金2013年度报告",
+      "publishDate": "2014.03.29",
+      "Link": "https://www.csfunds.com.cn/c/2014-03-29/127545.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127562,
+      "title": "长盛纯债债券型证券投资基金2013年第4季度报告",
+      "publishDate": "2014.01.22",
+      "Link": "https://www.csfunds.com.cn/c/2014-01-22/127562.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121949,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）摘要",
+      "publishDate": "2013.10.24",
+      "Link": "https://www.csfunds.com.cn/c/2013-10-24/121949.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121948,
+      "title": "长盛纯债债券型证券投资基金招募说明书（更新）",
+      "publishDate": "2013.10.24",
+      "Link": "https://www.csfunds.com.cn/c/2013-10-24/121948.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 127561,
+      "title": "长盛纯债债券型证券投资基金2013年第3季度报告",
+      "publishDate": "2013.10.23",
+      "Link": "https://www.csfunds.com.cn/c/2013-10-23/127561.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127563,
+      "title": "关于调整长盛纯债债券型基金基金经理的公告",
+      "publishDate": "2013.09.24",
+      "Link": "https://www.csfunds.com.cn/c/2013-09-24/127563.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127586,
+      "title": "长盛纯债债券型证券投资基金2013年半年度报告摘要",
+      "publishDate": "2013.08.29",
+      "Link": "https://www.csfunds.com.cn/c/2013-08-29/127586.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127591,
+      "title": "长盛纯债债券型证券投资基金2013年半年度报告",
+      "publishDate": "2013.08.29",
+      "Link": "https://www.csfunds.com.cn/c/2013-08-29/127591.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127578,
+      "title": "长盛纯债债券型证券投资基金2013年第2季度报告",
+      "publishDate": "2013.07.18",
+      "Link": "https://www.csfunds.com.cn/c/2013-07-18/127578.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127583,
+      "title": "关于增加浦发银行为长盛纯债债券型证券投资基金代销机构并开通基金定投及转换业务的公告",
+      "publishDate": "2013.05.24",
+      "Link": "https://www.csfunds.com.cn/c/2013-05-24/127583.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127559,
+      "title": "关于长盛纯债债券型证券投资基金开通银行定投业务及参与银行网上交易申购费率优惠活动的公告",
+      "publishDate": "2013.05.10",
+      "Link": "https://www.csfunds.com.cn/c/2013-05-10/127559.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127533,
+      "title": "关于增加交通银行为长盛纯债债券型证券投资基金代销机构并开通基金定投及转换业务的公告",
+      "publishDate": "2013.05.09",
+      "Link": "https://www.csfunds.com.cn/c/2013-05-09/127533.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127580,
+      "title": "关于长盛纯债债券型证券投资基金开放日常申购赎回转换及定期定额投资业务的公告",
+      "publishDate": "2013.05.07",
+      "Link": "https://www.csfunds.com.cn/c/2013-05-07/127580.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127541,
+      "title": "长盛纯债债券型基金基金合同生效公告",
+      "publishDate": "2013.03.14",
+      "Link": "https://www.csfunds.com.cn/c/2013-03-14/127541.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 127538,
+      "title": "长盛纯债债券型证券投资基金基金份额发售公告",
+      "publishDate": "2013.02.22",
+      "Link": "https://www.csfunds.com.cn/c/2013-02-22/127538.shtml",
+      "contentTypeID": "Article",
+      "summary": null
+    },
+    {
+      "ID": 121953,
+      "title": "长盛纯债债券型证券投资基金招募说明书",
+      "publishDate": "2013.02.22",
+      "Link": "https://www.csfunds.com.cn/c/2013-02-22/121953.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121952,
+      "title": "长盛纯债债券型证券投资基金托管协议",
+      "publishDate": "2013.02.22",
+      "Link": "https://www.csfunds.com.cn/c/2013-02-22/121952.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121951,
+      "title": "长盛纯债债券型证券投资基金基金合同摘要",
+      "publishDate": "2013.02.22",
+      "Link": "https://www.csfunds.com.cn/c/2013-02-22/121951.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    },
+    {
+      "ID": 121950,
+      "title": "长盛纯债债券型证券投资基金基金合同",
+      "publishDate": "2013.02.22",
+      "Link": "https://www.csfunds.com.cn/c/2013-02-22/121950.shtml",
+      "contentTypeID": "File",
+      "summary": null
+    }
+  ]
+}

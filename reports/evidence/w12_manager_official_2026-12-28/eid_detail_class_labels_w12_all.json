@@ -1,0 +1,101 @@
+{
+  "phase": "W12_class_mapping_probe",
+  "research_only": true,
+  "is_formal_advice": false,
+  "families": {
+    "000050": {
+      "fund_id": 3339,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3339&rnd=0.2",
+      "labels": {
+        "000050": [
+          "净值日报长盛纯债债券A(000050) <td width=\"70\" cl",
+          "基金代码 000050"
+        ],
+        "000052": [
+          "净值日报长盛纯债债券C(000052) <td width=\"70\" cl"
+        ]
+      }
+    },
+    "000007": {
+      "fund_id": 3336,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3336&rnd=0.2",
+      "labels": {
+        "000007": [
+          "基金代码 000007"
+        ]
+      }
+    },
+    "000060": {
+      "fund_id": 2130,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=2130&rnd=0.2",
+      "labels": {
+        "000060": [
+          "基金代码 000060"
+        ]
+      }
+    },
+    "240021": {
+      "fund_id": 3196,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3196&rnd=0.2",
+      "labels": {
+        "240021": [
+          "基金代码 240021"
+        ]
+      }
+    },
+    "020027": {
+      "fund_id": 2042,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=2042&rnd=0.2",
+      "labels": {
+        "020027": [
+          "净值日报国泰信用债券A类(020027) <td width=\"70\" cl",
+          "基金代码 020027"
+        ],
+        "020028": [
+          "净值日报国泰信用债券C类(020028) <td width=\"70\" cl"
+        ]
+      }
+    },
+    "020029": {
+      "fund_id": 3261,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3261&rnd=0.2",
+      "labels": {
+        "020029": [
+          "净值日报国泰6个月短期理财债券A(020029) <td width=\"70\" cl",
+          "基金代码 020029"
+        ]
+      }
+    },
+    "020035": {
+      "fund_id": 3334,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=3334&rnd=0.2",
+      "labels": {
+        "020035": [
+          "净值日报国泰上证5年期国债ETF联接A(020035) <td width=\"70\" cl",
+          "基金代码 020035"
+        ],
+        "020036": [
+          "净值日报国泰上证5年期国债ETF联接C(020036) <td width=\"70\" cl"
+        ]
+      }
+    },
+    "501020": {
+      "fund_id": 1620,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=1620&rnd=0.2",
+      "labels": {
+        "501020": [
+          "基金代码 501020"
+        ]
+      }
+    },
+    "501003": {
+      "fund_id": 1653,
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/fund_detail_search.do?cFundCode=1653&rnd=0.2",
+      "labels": {
+        "501003": [
+          "基金代码 501003"
+        ]
+      }
+    }
+  }
+}
