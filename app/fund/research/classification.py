@@ -350,8 +350,18 @@ def peer_group_key(classification: dict, fund_name: str | None,
         bm_norm = normalize_benchmark(benchmark)
         norm = bm_norm
         base["tracking_family"] = None
-        base["grouping_source"] = (
-            "benchmark" if bm_norm["family"] != "unknown" else "unknown")
+        if pc == "money_market":
+            # W15 政策：货币基金按产品类型分组（PRODUCT_TAXONOMY: peer_group_key=product_class），
+            # 独立收益口径，不依赖指数基准；benchmark_family/benchmark_confidence 仍如实记录原始基准识别结果。
+            base["grouping_source"] = "product_type"
+            base["grouping_confidence"] = (
+                "high" if classification.get("confidence") == "high" else "medium")
+            base["grouping_note"] = (
+                "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，"
+                "不与净值型基金混组；原始 benchmark 识别结果单独保留")
+        else:
+            base["grouping_source"] = (
+                "benchmark" if bm_norm["family"] != "unknown" else "unknown")
 
     base["benchmark_family"] = norm["family"]
     base["benchmark_confidence"] = norm["confidence"]

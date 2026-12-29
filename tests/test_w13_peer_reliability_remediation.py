@@ -92,7 +92,8 @@ def test_live_w13_peer_groups_remediated_and_fail_closed_read_only():
     assert res["group_count"] == 25
     counts = {lvl: sum(1 for g in res["groups"] if g["reliability_level"] == lvl)
               for lvl in ("blocked", "low", "medium", "high")}
-    assert counts == {"blocked": 4, "low": 8, "medium": 11, "high": 2}
+    # W15 政策后：money_market 由 low 升为 high（product_type 分组），其余 W13 结果不变
+    assert counts == {"blocked": 4, "low": 7, "medium": 11, "high": 3}
     by_key = {g["peer_key"]: g for g in res["groups"]}
 
     g_kj = by_key["etf_linked|broad|科创50"]
@@ -114,12 +115,12 @@ def test_live_w13_peer_groups_remediated_and_fail_closed_read_only():
     assert "ordinary_index|broad|上证50" not in by_key
     assert "ordinary_index|unknown|科创50" not in by_key
 
-    # 政策/结构上限导致的 blocked/low 保持不动
+    # 政策/结构上限导致的 blocked/low 保持不动（money_market 按 W15 授权政策单独升为 high）
     assert {g["peer_key"] for g in res["groups"]
             if g["reliability_level"] == "blocked"} == {
         "active_equity|unknown", "bond_mixed|unknown",
         "bond_pure|unknown", "lof|active|unknown"}
-    assert by_key["money_market"]["reliability_level"] == "low"
+    assert by_key["money_market"]["reliability_level"] == "high"
     assert by_key["money_market"]["member_count"] == 7
     assert by_key["etf_linked|broad|沪深300"]["reliability_level"] == "high"
     assert by_key["ordinary_index|broad|中证500"]["reliability_level"] == "high"
@@ -147,17 +148,21 @@ def test_policy_limits_remain_fail_closed_no_grade_inflation():
     pg_bond = peer_group_key(bond, "华夏纯债债券", "中债综合指数")
     assert pg_bond["peer_key"] == "bond_pure|unknown"
 
-    # 货币基金：存款利率基准不是指数族，grouping_source 仍 unknown（low）
+    # 货币基金：W15 授权政策按 product_type 分组（独立收益口径）；原始基准仍如实标 unknown，
+    # 分组置信度与基准置信度分开记录，不把存款利率基准冒称指数基准
     mm = classify_fund({"fund_name": "易方达天天理财货币",
                         "fund_type_l1": "货币型", "is_index_fund": None})
     pg_mm = peer_group_key(mm, "易方达天天理财货币",
                            "活期存款基准利率×(1－利息税税率)")
     assert pg_mm["peer_key"] == "money_market"
-    assert pg_mm["grouping_source"] == "unknown"
+    assert pg_mm["grouping_source"] == "product_type"
+    assert pg_mm["grouping_confidence"] == "high"
+    assert pg_mm["benchmark_family"] == "unknown"
     assert pg_mm["benchmark_confidence"] == "none"
+    assert pg_mm["verifiable_group"] is True
 
 
-def test_live_priorities_peer_count_12_and_db_unchanged():
+def test_live_priorities_peer_count_11_and_db_unchanged():
     before_sha = _sha(LIVE_DB)
     payload = build_data_completeness_priorities(
         LIVE_DB, history_dir=None, as_of_date="2026-12-28")
@@ -170,10 +175,10 @@ def test_live_priorities_peer_count_12_and_db_unchanged():
     pr = payload["peer_reliability_summary"]
     assert pr["group_count"] == 25
     assert pr["reliability_counts"] == {
-        "blocked": 4, "low": 8, "medium": 11, "high": 2}
+        "blocked": 4, "low": 7, "medium": 11, "high": 3}
     by_id = {x["item_id"]: x for x in payload["items"]}
     peer = by_id["peer:reliability_blocked_low"]
-    assert peer["priority"] == "P1" and peer["count"] == 12
+    assert peer["priority"] == "P1" and peer["count"] == 11
     p1_ids = [x["item_id"] for x in payload["items"] if x["priority"] == "P1"]
     assert p1_ids == ["peer:reliability_blocked_low"]
     assert _sha(LIVE_DB) == before_sha

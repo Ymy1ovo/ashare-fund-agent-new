@@ -1,0 +1,76 @@
+{
+  "phase": "W15",
+  "tag": "before",
+  "captured_at": "2026-12-29T09:10:44+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_size_bytes": 414928896,
+  "db_sha256": "a0b245e39b64bd9557c64198b2e6f9988acf64301ec7470431581d3c524ff743",
+  "mtime_ns": 1798506222178695200,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "table_count": 60,
+  "latest_nav_date": "2026-12-28",
+  "nav_rows": 313118,
+  "fingerprint_sha256": "17ece9a568021af8dc9d2971adec1f993199b32218e14d947a38869ceb1207dc",
+  "fingerprint_row_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 313118,
+    "fund_dividends": 376,
+    "fund_manager_history": 35,
+    "fund_aum_history": 683,
+    "fund_fee_rules": 1183,
+    "fund_subscription_status": 12,
+    "fund_lifecycle_events": 49,
+    "fund_data_quality": 34,
+    "fund_holding_period_rules": 12
+  },
+  "fingerprint_table_digests": {
+    "fund_master": {
+      "rows": 120,
+      "sha256": "7b289f07fa8e77ff4e05e45e6c84e7ee9211a23c784017087314b54d2c148d74"
+    },
+    "fund_share_classes": {
+      "rows": 149,
+      "sha256": "f92381a3c3990985bc5ecfa8c7f94dbfbfc14a53efe3dc7b9aabb9d216d33549"
+    },
+    "fund_nav_daily": {
+      "rows": 313118,
+      "sha256": "ca9947351296d584f3a853ed4bfdc17726471dfd3a1f0f2adbd6c6f51dfa4cad"
+    },
+    "fund_dividends": {
+      "rows": 376,
+      "sha256": "83829d7745f2c67bd78e430cb30efbb1453491fd4b8a011c538fb65a62c56b4a"
+    },
+    "fund_manager_history": {
+      "rows": 35,
+      "sha256": "341d029faed5ba5d88503db528fb46769a92051165721c65b1426b40f52bd15f"
+    },
+    "fund_aum_history": {
+      "rows": 683,
+      "sha256": "8006cd1f04c2fd1df153c04566f70e9c8308d014d596f165812a3c7b8851a726"
+    },
+    "fund_fee_rules": {
+      "rows": 1183,
+      "sha256": "5fdd798f61b3c319a3c07ab6cce90f4cf01625223efa687240ed9e9dab4bdf04"
+    },
+    "fund_subscription_status": {
+      "rows": 12,
+      "sha256": "efec06b2ad7b074f1efe2ddd314f7e5aeb6bc6eda3e550c24233463851cbc172"
+    },
+    "fund_lifecycle_events": {
+      "rows": 49,
+      "sha256": "ee6a1d7657824f9ef17e9edde839888dac72b438014ab5b2b81eb4bb453a7493"
+    },
+    "fund_data_quality": {
+      "rows": 34,
+      "sha256": "c4b29262fafb3738efd70e2efe14f0954f2d3020086adfc1ef5e8745e798bfb9"
+    },
+    "fund_holding_period_rules": {
+      "rows": 12,
+      "sha256": "0208db46aee851bfe772c39d98e90bf7161a63fce6f11c608828295599bb3cb4"
+    }
+  }
+}

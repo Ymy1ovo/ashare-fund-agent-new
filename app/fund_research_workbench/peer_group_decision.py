@@ -73,7 +73,7 @@ def _group_reliability(
     if verifiable is False:
         reasons.append("verifiable_group=False")
     src = pg.get("grouping_source")
-    conf = pg.get("benchmark_confidence")
+    conf = pg.get("grouping_confidence") or pg.get("benchmark_confidence")
     n = int(meta.get("member_count") or 0)
     if src in (None, "", "unknown"):
         reasons.append(f"分组来源未知（{src!r}）")
@@ -108,6 +108,8 @@ def _group_meta(peer_key: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
         "product_class": head.get("product_class"),
         "investment_subtype": head.get("investment_subtype"),
         "grouping_source": pg.get("grouping_source"),
+        "grouping_confidence": pg.get("grouping_confidence"),
+        "grouping_note": pg.get("grouping_note"),
         "benchmark_confidence": pg.get("benchmark_confidence"),
         "verifiable_group": pg.get("verifiable_group"),
         "index_scope": pg.get("index_scope"),

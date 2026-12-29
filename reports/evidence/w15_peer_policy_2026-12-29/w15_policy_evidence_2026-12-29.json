@@ -1,0 +1,1049 @@
+{
+  "phase": "W15",
+  "generated_at": "2026-12-29T09:12:28+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "user_authorization": "用户 2026-12-29 09:06 回复「授权，你来做吧」，授权分类政策变更（复合基准主权重/债券久期桶/货币基金 product_type）与残余费用口径评估。",
+  "notice": "W15 同类组政策落地：仅实施货币基金按 product_type 分组（PRODUCT_TAXONOMY 规定 peer_group_key=product_class，3B-44 已有 product_type 可靠性来源分支）；原始 benchmark 仍如实记录 unknown/none。复合基准主权重归组与债券久期桶经只读量化评估不采用（前者不降低 blocked+low 且新增单成员 low 组，后者缺少久期/信用/转债暴露数据，不伪造）；残余费用口径评估结论见后。未写正式库。",
+  "policy_changes_adopted": [
+    {
+      "policy": "money_market_product_type_grouping",
+      "files": [
+        "app/fund/research/classification.py",
+        "app/fund_research_workbench/peer_group_decision.py"
+      ],
+      "rule": "peer_group_key: 对 product_class=money_market 设 grouping_source=product_type、grouping_confidence=high（来源 classify_fund fund_type_l1 含「货币型」confidence=high），benchmark_family/benchmark_confidence 仍保留原始基准识别结果（unknown/none）；_group_reliability 的置信度优先读 grouping_confidence，缺省回落 benchmark_confidence",
+      "taxonomy_basis": "PRODUCT_TAXONOMY.money_market: peer_group_key='product_class'; comparison_rule='独立收益口径（每万份收益/7日年化），不得与净值型基金计算同类收益/回撤'",
+      "reliability_rule_basis": "3B-44: high 要求 confidence=high 且成员≥5 且来源为 benchmark/tracking_index/product_type",
+      "members": [
+        {
+          "fund_code": "000009",
+          "fund_name": "易方达天天理财货币",
+          "fund_full_name": "易方达天天理财货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "benchmark": "活期存款基准利率×(1－利息税税率)",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：活期存款基准利率×(1－利息税税率)"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "无法从基准文本识别出已知指数族：活期存款基准利率×(1－利息税税率)",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        },
+        {
+          "fund_code": "000198",
+          "fund_name": "天弘余额宝货币",
+          "fund_full_name": null,
+          "fund_type_l1": "货币型-普通货币",
+          "fund_type_l2": null,
+          "benchmark": null,
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "benchmark 为空，无法建立可比组"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "benchmark 为空，无法建立可比组",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        },
+        {
+          "fund_code": "000203",
+          "fund_name": "国富日日收益货币",
+          "fund_full_name": "富兰克林国海日日收益货币市场证券投资基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "benchmark": "同期7天通知存款利率（税后）",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：同期7天通知存款利率（税后）"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "无法从基准文本识别出已知指数族：同期7天通知存款利率（税后）",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        },
+        {
+          "fund_code": "000210",
+          "fund_name": "光大现金宝货币",
+          "fund_full_name": "光大保德信现金宝货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "benchmark": "人民币活期存款利率(税后)",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：人民币活期存款利率(税后)"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "无法从基准文本识别出已知指数族：人民币活期存款利率(税后)",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        },
+        {
+          "fund_code": "000300",
+          "fund_name": "德邦德利货币",
+          "fund_full_name": "德邦德利货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "benchmark": "七天通知存款利率(税后)",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：七天通知存款利率(税后)"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "无法从基准文本识别出已知指数族：七天通知存款利率(税后)",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        },
+        {
+          "fund_code": "000324",
+          "fund_name": "华润元大现金收益货币",
+          "fund_full_name": "华润元大现金收益货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "benchmark": "七天通知存款利率（税后）",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：七天通知存款利率（税后）"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "无法从基准文本识别出已知指数族：七天通知存款利率（税后）",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        },
+        {
+          "fund_code": "000509",
+          "fund_name": "广发钱袋子货币",
+          "fund_full_name": "广发钱袋子货币市场基金",
+          "fund_type_l1": "货币型",
+          "fund_type_l2": "货币型",
+          "benchmark": "活期存款利率（税后）",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：活期存款利率（税后）"
+          },
+          "product_class": "money_market",
+          "classification_basis": "fund_type_l1 含「货币型」",
+          "classification_confidence": "high",
+          "peer_group_after": {
+            "product_class": "money_market",
+            "investment_subtype": "money_market",
+            "tracking_family": null,
+            "grouping_source": "product_type",
+            "grouping_confidence": "high",
+            "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+            "benchmark_family": "unknown",
+            "benchmark_confidence": "none",
+            "benchmark_reason": "无法从基准文本识别出已知指数族：活期存款利率（税后）",
+            "peer_key": "money_market",
+            "verifiable_group": true
+          },
+          "reliability_level_before": "low",
+          "reliability_level_after": "high"
+        }
+      ],
+      "group_before": {
+        "peer_key": "money_market",
+        "member_count": 7,
+        "share_count": 7,
+        "product_class": "money_market",
+        "investment_subtype": "money_market",
+        "grouping_source": "unknown",
+        "benchmark_confidence": "none",
+        "verifiable_group": true,
+        "index_scope": null,
+        "benchmark_family": "unknown",
+        "members": [
+          {
+            "fund_id": 99,
+            "fund_code": "000009",
+            "fund_name": "易方达天天理财货币",
+            "share_code": "000009",
+            "share_name": "易方达天天理财货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 22,
+            "fund_code": "000198",
+            "fund_name": "天弘余额宝货币",
+            "share_code": "000198",
+            "share_name": "天弘余额宝货币",
+            "share_count": 1
+          },
+          {
+            "fund_id": 100,
+            "fund_code": "000203",
+            "fund_name": "国富日日收益货币",
+            "share_code": "000203",
+            "share_name": "国富日日收益货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 101,
+            "fund_code": "000210",
+            "fund_name": "光大现金宝货币",
+            "share_code": "000210",
+            "share_name": "光大现金宝货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 102,
+            "fund_code": "000300",
+            "fund_name": "德邦德利货币",
+            "share_code": "000300",
+            "share_name": "德邦德利货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 103,
+            "fund_code": "000324",
+            "fund_name": "华润元大现金收益货币",
+            "share_code": "000324",
+            "share_name": "华润元大现金收益货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 74,
+            "fund_code": "000509",
+            "fund_name": "广发钱袋子货币",
+            "share_code": "000509",
+            "share_name": "广发钱袋子货币",
+            "share_count": 1
+          }
+        ],
+        "reliability_level": "low",
+        "reliability_reasons": [
+          "分组来源未知（'unknown'）",
+          "基准置信度不足（'none'）"
+        ],
+        "valid_peer_key": true,
+        "valid_for_batch_decision": true,
+        "batch_block_reason": null
+      },
+      "group_after": {
+        "peer_key": "money_market",
+        "member_count": 7,
+        "share_count": 7,
+        "product_class": "money_market",
+        "investment_subtype": "money_market",
+        "grouping_source": "product_type",
+        "grouping_confidence": "high",
+        "grouping_note": "货币基金按产品类型（fund_type_l1 含「货币型」）分组；独立收益口径，不与净值型基金混组；原始 benchmark 识别结果单独保留",
+        "benchmark_confidence": "none",
+        "verifiable_group": true,
+        "index_scope": null,
+        "benchmark_family": "unknown",
+        "members": [
+          {
+            "fund_id": 99,
+            "fund_code": "000009",
+            "fund_name": "易方达天天理财货币",
+            "share_code": "000009",
+            "share_name": "易方达天天理财货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 22,
+            "fund_code": "000198",
+            "fund_name": "天弘余额宝货币",
+            "share_code": "000198",
+            "share_name": "天弘余额宝货币",
+            "share_count": 1
+          },
+          {
+            "fund_id": 100,
+            "fund_code": "000203",
+            "fund_name": "国富日日收益货币",
+            "share_code": "000203",
+            "share_name": "国富日日收益货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 101,
+            "fund_code": "000210",
+            "fund_name": "光大现金宝货币",
+            "share_code": "000210",
+            "share_name": "光大现金宝货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 102,
+            "fund_code": "000300",
+            "fund_name": "德邦德利货币",
+            "share_code": "000300",
+            "share_name": "德邦德利货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 103,
+            "fund_code": "000324",
+            "fund_name": "华润元大现金收益货币",
+            "share_code": "000324",
+            "share_name": "华润元大现金收益货币A",
+            "share_count": 1
+          },
+          {
+            "fund_id": 74,
+            "fund_code": "000509",
+            "fund_name": "广发钱袋子货币",
+            "share_code": "000509",
+            "share_name": "广发钱袋子货币",
+            "share_count": 1
+          }
+        ],
+        "reliability_level": "high",
+        "reliability_reasons": [],
+        "valid_peer_key": true,
+        "valid_for_batch_decision": true,
+        "batch_block_reason": null
+      },
+      "effects": {
+        "money_market_level": {
+          "before": "low",
+          "after": "high"
+        },
+        "peer_groups": {
+          "before": {
+            "group_count": 25,
+            "reliability_counts": {
+              "blocked": 4,
+              "low": 8,
+              "medium": 11,
+              "high": 2
+            },
+            "blocked_low": 12
+          },
+          "after": {
+            "group_count": 25,
+            "reliability_counts": {
+              "blocked": 4,
+              "low": 7,
+              "medium": 11,
+              "high": 3
+            },
+            "blocked_low": 11
+          }
+        }
+      },
+      "limits": [
+        "仅对 peer_key='money_market' 的分组可靠性生效；不改变货币基金独立收益口径（per_10k_yield/seven_day_annual），不与净值型基金混排。",
+        "不改变 grade_peer_comparison / group_quality_grade 的评级函数；实测相关评级测试保持通过。",
+        "原始 benchmark 仍为 unknown/none，分组置信度与基准置信度分字段保存，不冒称存款利率为指数基准。"
+      ]
+    }
+  ],
+  "policy_evaluations_not_adopted": [
+    {
+      "policy": "composite_benchmark_primary_weight_grouping",
+      "adopted": false,
+      "scope": "active_equity|unknown (4) + lof|active|unknown (3)",
+      "rule_simulated": "对含明确百分比权重的复合基准，取最高权重且被 normalize_benchmark 识别的单一成分（权重≥50% 且严格高于次高）作为主基准族，confidence=medium",
+      "items": [
+        {
+          "fund_code": "000006",
+          "fund_name": "西部利得量化成长混合",
+          "fund_type_l1": "混合型-偏股",
+          "benchmark": "中证全指指数收益率*85%+中债-综合全价（总值）指数收益率*15%",
+          "parse_is_composite": true,
+          "parse_components": [],
+          "parse_unresolved_parts": [
+            "中证全指指数收益率*85%",
+            "中债-综合全价（总值）指数收益率*15%"
+          ],
+          "parse_reason": "未识别出任何可归类成分",
+          "primary_choice": null,
+          "old_peer_key": "active_equity|unknown",
+          "hypothetical_peer_key": null,
+          "note": "最高权重可识别成分不存在或权重不足 50% / 未识别指数族 → 仍保持 unknown"
+        },
+        {
+          "fund_code": "000029",
+          "fund_name": "富国宏观策略灵活配置混合",
+          "fund_type_l1": "混合型-宏观策略",
+          "benchmark": "沪深300指数收益率×65%+中债综合指数收益率×35%",
+          "parse_is_composite": true,
+          "parse_components": [
+            {
+              "family": "沪深300",
+              "kind": "index",
+              "raw": "沪深300",
+              "weight": 0.65,
+              "term": "沪深300指数收益率×65%"
+            },
+            {
+              "family": "中债综合",
+              "kind": "bond_index",
+              "raw": "中债综合",
+              "weight": 0.35,
+              "term": "中债综合指数收益率×35%"
+            }
+          ],
+          "parse_unresolved_parts": [],
+          "parse_reason": "复合基准，2 个加号项，成分 ['沪深300', '中债综合']；**不得只用其中一个指数冒充完整基准**",
+          "primary_choice": {
+            "component_label": null,
+            "kind": "index",
+            "weight": 0.65,
+            "recognized_family": "沪深300",
+            "recognized_confidence": "high"
+          },
+          "old_peer_key": "active_equity|unknown",
+          "hypothetical_peer_key": "active_equity|沪深300",
+          "note": "复合基准按最高权重可识别成分归组（仅模拟评估，未采用），confidence=medium"
+        },
+        {
+          "fund_code": "012344",
+          "fund_name": "嘉实领先优势混合",
+          "fund_type_l1": "混合型-偏股",
+          "benchmark": "沪深300指数收益率×60%+恒生指数收益率（人民币计价）×30%+中债综合财富指数收益率×10%",
+          "parse_is_composite": true,
+          "parse_components": [
+            {
+              "family": "沪深300",
+              "kind": "index",
+              "raw": "沪深300",
+              "weight": 0.6,
+              "term": "沪深300指数收益率×60%"
+            },
+            {
+              "family": "恒生指数",
+              "kind": "index",
+              "raw": "恒生指数",
+              "weight": 0.3,
+              "term": "恒生指数收益率（人民币计价）×30%"
+            },
+            {
+              "family": "中债综合财富",
+              "kind": "bond_index",
+              "raw": "中债综合财富",
+              "weight": 0.1,
+              "term": "中债综合财富指数收益率×10%"
+            }
+          ],
+          "parse_unresolved_parts": [],
+          "parse_reason": "复合基准，3 个加号项，成分 ['沪深300', '恒生指数', '中债综合财富']；**不得只用其中一个指数冒充完整基准**",
+          "primary_choice": {
+            "component_label": null,
+            "kind": "index",
+            "weight": 0.6,
+            "recognized_family": "沪深300",
+            "recognized_confidence": "high"
+          },
+          "old_peer_key": "active_equity|unknown",
+          "hypothetical_peer_key": "active_equity|沪深300",
+          "note": "复合基准按最高权重可识别成分归组（仅模拟评估，未采用），confidence=medium"
+        },
+        {
+          "fund_code": "110022",
+          "fund_name": "易方达消费行业股票",
+          "fund_type_l1": "股票型",
+          "benchmark": "中证内地消费主题指数收益率×85%+中债总指数收益率×15%",
+          "parse_is_composite": true,
+          "parse_components": [
+            {
+              "family": "中证内地消费主题",
+              "kind": "index",
+              "raw": "中证内地消费主题",
+              "weight": 0.85,
+              "term": "中证内地消费主题指数收益率×85%"
+            },
+            {
+              "family": "中债总",
+              "kind": "bond_index",
+              "raw": "中债总",
+              "weight": 0.15,
+              "term": "中债总指数收益率×15%"
+            }
+          ],
+          "parse_unresolved_parts": [],
+          "parse_reason": "复合基准，2 个加号项，成分 ['中证内地消费主题', '中债总']；**不得只用其中一个指数冒充完整基准**",
+          "primary_choice": {
+            "component_label": null,
+            "kind": "index",
+            "weight": 0.85,
+            "recognized_family": "中证内地消费主题",
+            "recognized_confidence": "high"
+          },
+          "old_peer_key": "active_equity|unknown",
+          "hypothetical_peer_key": "active_equity|中证内地消费主题",
+          "note": "复合基准按最高权重可识别成分归组（仅模拟评估，未采用），confidence=medium"
+        },
+        {
+          "fund_code": "001889",
+          "fund_name": "中欧增强回报债券",
+          "fund_type_l1": "债券型-普通债券",
+          "benchmark": "中债-1-5年债券综合全价（总值）指数收益率*90%+中证可转换债券指数收益率*10%",
+          "parse_is_composite": true,
+          "parse_components": [],
+          "parse_unresolved_parts": [
+            "中债-1-5年债券综合全价（总值）指数收益率*90%",
+            "中证可转换债券指数收益率*10%"
+          ],
+          "parse_reason": "未识别出任何可归类成分",
+          "primary_choice": null,
+          "old_peer_key": "lof|active|unknown",
+          "hypothetical_peer_key": null,
+          "note": "最高权重可识别成分不存在或权重不足 50% / 未识别指数族 → 仍保持 unknown"
+        },
+        {
+          "fund_code": "002592",
+          "fund_name": "中欧纯债",
+          "fund_type_l1": "债券型-长期纯债",
+          "benchmark": "中债-优选投资级信用债全价(总值)指数收益率",
+          "parse_is_composite": true,
+          "parse_components": [],
+          "parse_unresolved_parts": [
+            "中债-优选投资级信用债全价(总值)指数收益率"
+          ],
+          "parse_reason": "未识别出任何可归类成分",
+          "primary_choice": null,
+          "old_peer_key": "lof|active|unknown",
+          "hypothetical_peer_key": null,
+          "note": "最高权重可识别成分不存在或权重不足 50% / 未识别指数族 → 仍保持 unknown"
+        },
+        {
+          "fund_code": "161005",
+          "fund_name": "富国天惠成长混合(LOF)",
+          "fund_type_l1": "混合型-偏股",
+          "benchmark": "沪深300指数收益率×70%+中债综合全价指数收益率×25%+同业存款利率×5%",
+          "parse_is_composite": true,
+          "parse_components": [
+            {
+              "family": "沪深300",
+              "kind": "index",
+              "raw": "沪深300",
+              "weight": 0.7,
+              "term": "沪深300指数收益率×70%"
+            },
+            {
+              "family": "中债综合全价",
+              "kind": "bond_index",
+              "raw": "中债综合全价",
+              "weight": 0.25,
+              "term": "中债综合全价指数收益率×25%"
+            },
+            {
+              "family": "cash",
+              "kind": "cash",
+              "raw": "同业存款利率",
+              "weight": 0.05,
+              "term": "同业存款利率×5%"
+            }
+          ],
+          "parse_unresolved_parts": [],
+          "parse_reason": "复合基准，3 个加号项，成分 ['沪深300', '中债综合全价', 'cash']；**不得只用其中一个指数冒充完整基准**",
+          "primary_choice": {
+            "component_label": null,
+            "kind": "index",
+            "weight": 0.7,
+            "recognized_family": "沪深300",
+            "recognized_confidence": "high"
+          },
+          "old_peer_key": "lof|active|unknown",
+          "hypothetical_peer_key": "lof|active|沪深300",
+          "note": "复合基准按最高权重可识别成分归组（仅模拟评估，未采用），confidence=medium"
+        }
+      ],
+      "simulated_with_money_policy": {
+        "group_count": 26,
+        "reliability_counts": {
+          "blocked": 4,
+          "low": 7,
+          "medium": 12,
+          "high": 3
+        },
+        "blocked_low": 11,
+        "group_changes": [
+          {
+            "peer_key": "active_equity|unknown",
+            "level": "blocked",
+            "member_count": 1,
+            "members": [
+              "000006"
+            ]
+          },
+          {
+            "peer_key": "active_equity|中证A500",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "000011"
+            ]
+          },
+          {
+            "peer_key": "active_equity|中证内地消费主题",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "110022"
+            ]
+          },
+          {
+            "peer_key": "bond_mixed|unknown",
+            "level": "blocked",
+            "member_count": 2,
+            "members": [
+              "000003",
+              "000067"
+            ]
+          },
+          {
+            "peer_key": "bond_pure|unknown",
+            "level": "blocked",
+            "member_count": 12,
+            "members": [
+              "000005",
+              "000014",
+              "000015",
+              "000024",
+              "000028",
+              "000032",
+              "000037",
+              "000045",
+              "000047",
+              "000053",
+              "000054",
+              "000107"
+            ]
+          },
+          {
+            "peer_key": "etf_linked|broad|沪深300",
+            "level": "high",
+            "member_count": 5,
+            "members": [
+              "000051",
+              "000613",
+              "000961",
+              "002987",
+              "110020"
+            ]
+          },
+          {
+            "peer_key": "etf_linked|sector|中证全指半导体",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "007300"
+            ]
+          },
+          {
+            "peer_key": "lof|active|unknown",
+            "level": "blocked",
+            "member_count": 2,
+            "members": [
+              "001889",
+              "002592"
+            ]
+          },
+          {
+            "peer_key": "lof|active|中债综合",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "000673"
+            ]
+          },
+          {
+            "peer_key": "lof|index|sector|中证白酒",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "161725"
+            ]
+          },
+          {
+            "peer_key": "money_market",
+            "level": "high",
+            "member_count": 7,
+            "members": [
+              "000009",
+              "000198",
+              "000203",
+              "000210",
+              "000300",
+              "000324",
+              "000509"
+            ]
+          },
+          {
+            "peer_key": "ordinary_index|broad|中证500",
+            "level": "high",
+            "member_count": 5,
+            "members": [
+              "000478",
+              "000962",
+              "001050",
+              "001351",
+              "001556"
+            ]
+          },
+          {
+            "peer_key": "ordinary_index|broad|创业板指",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "001879"
+            ]
+          },
+          {
+            "peer_key": "ordinary_index|unknown|上证50",
+            "level": "low",
+            "member_count": 1,
+            "members": [
+              "004746"
+            ]
+          }
+        ]
+      },
+      "reason_not_adopted": "模拟结果：仅 000029/012344 可并入 active_equity|沪深300（n=5 medium）、161005 并入 lof|active|沪深300（n=2 medium），但 110022 形成新单成员 low 组 active_equity|中证内地消费主题，000006/001889/002592 仍因未收录指数族保持 blocked；blocked+low 维持 11 不下降、同类组 25→26 反增；且 benchmark_audit 明确「不得只用其中一个指数冒充完整基准」，将单成分当主基准用于分组存在口径风险。本轮不采用，保留为需单独强授权的政策选项。"
+    },
+    {
+      "policy": "bond_duration_credit_convertible_bucket_grouping",
+      "adopted": false,
+      "scope": "bond_mixed|unknown (2) + bond_pure|unknown (12)",
+      "data_available": {
+        "fund_master_columns": [
+          "fund_id",
+          "fund_code_primary",
+          "fund_name",
+          "fund_full_name",
+          "fund_company",
+          "custodian",
+          "fund_type_l1",
+          "fund_type_l2",
+          "invest_scope",
+          "benchmark",
+          "established_date",
+          "terminated_date",
+          "lifecycle_status",
+          "is_index_fund",
+          "tracking_index",
+          "needs_review",
+          "source",
+          "source_updated_at",
+          "ingested_at",
+          "data_version"
+        ],
+        "has_duration_field": false,
+        "has_credit_exposure_field": false,
+        "has_convertible_exposure_field": false,
+        "fund_type_l2_distribution": {
+          "普通债券": 10,
+          "长期纯债": 4,
+          "可转债": 2
+        }
+      },
+      "items": [
+        {
+          "fund_code_primary": "000003",
+          "fund_name": "中海可转换债券",
+          "fund_type_l1": "债券型-可转债",
+          "fund_type_l2": "债券型-可转债",
+          "benchmark": "中证可转换债券指数收益率*80%+中证综合债指数收益率*15%+活期存款基准利率*5%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：中证可转换债券指数收益率*80%+中证综合债指数收益率*15%+活期存款基准利率"
+          }
+        },
+        {
+          "fund_code_primary": "000067",
+          "fund_name": "民生加银可转债",
+          "fund_type_l1": "债券型-可转债",
+          "fund_type_l2": "债券型-可转债",
+          "benchmark": "中证可转换债券指数收益率×90%+沪深300指数收益率×5%+一年期定期存款基准利率×5%",
+          "benchmark_normalized": {
+            "family": "沪深300",
+            "confidence": "medium",
+            "reason": "从基准文本提取到唯一指数族「沪深300」；该基准为加权复合表述，按主基准归组"
+          }
+        },
+        {
+          "fund_code_primary": "000005",
+          "fund_name": "嘉实增强信用债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "一年期银行定期存款税后收益率+1.2%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：一年期银行定期存款税后收益率+1.2%"
+          }
+        },
+        {
+          "fund_code_primary": "000014",
+          "fund_name": "华夏聚利债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "一年期定期存款税后利率+1.2%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：一年期定期存款税后利率+1.2%"
+          }
+        },
+        {
+          "fund_code_primary": "000015",
+          "fund_name": "华夏纯债债券",
+          "fund_type_l1": "债券型-长债",
+          "fund_type_l2": "债券型-长期纯债",
+          "benchmark": "中债综合指数",
+          "benchmark_normalized": {
+            "family": "中债综合",
+            "confidence": "high",
+            "reason": "基准文本与已知写法完全一致：中债综合指数"
+          }
+        },
+        {
+          "fund_code_primary": "000024",
+          "fund_name": "大摩双利增强债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "中债-企业债总全价（总值）指数收益率*70%+中债-国债总全价（总值）指数收益率*20%+中证可转换债券指数收益率*10%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：中债-企业债总全价（总值）指数收益率*70%+中债-国债总全价（总值）指数收益率"
+          }
+        },
+        {
+          "fund_code_primary": "000028",
+          "fund_name": "华富安鑫债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "中证A500指数收益率×15%+中债-新综合财富（1-3年）指数收益率×70%+中证可转换债券指数收益率×10%+活期存款基准利率×5%",
+          "benchmark_normalized": {
+            "family": "中证A500",
+            "confidence": "medium",
+            "reason": "从基准文本提取到唯一指数族「中证A500」；该基准为加权复合表述，按主基准归组"
+          }
+        },
+        {
+          "fund_code_primary": "000032",
+          "fund_name": "易方达信用债",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "benchmark": "中债-优选投资级信用债财富指数",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：中债-优选投资级信用债财富指数"
+          }
+        },
+        {
+          "fund_code_primary": "000037",
+          "fund_name": "广发景宁纯债",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "benchmark": "中债-优选投资级信用债财富（总值）指数收益率×95%+活期存款基准利率×5%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：中债-优选投资级信用债财富（总值）指数收益率×95%+活期存款基准利率×5%"
+          }
+        },
+        {
+          "fund_code_primary": "000045",
+          "fund_name": "工银产业债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "中债-优选投资级信用债全价（总值）指数收益率×85%+沪深300指数收益率×15%",
+          "benchmark_normalized": {
+            "family": "沪深300",
+            "confidence": "medium",
+            "reason": "从基准文本提取到唯一指数族「沪深300」；该基准为加权复合表述，按主基准归组"
+          }
+        },
+        {
+          "fund_code_primary": "000047",
+          "fund_name": "华夏双债债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "中债-综合全价（1-3年）指数收益率*75%+中证可转换债券（全价）指数收益率*25%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：中债-综合全价（1-3年）指数收益率*75%+中证可转换债券（全价）指数收益率*"
+          }
+        },
+        {
+          "fund_code_primary": "000053",
+          "fund_name": "鹏华永诚一年定开债券",
+          "fund_type_l1": "债券型-长期纯债",
+          "fund_type_l2": "债券型-长期纯债",
+          "benchmark": "中债总指数收益率",
+          "benchmark_normalized": {
+            "family": "中债总",
+            "confidence": "high",
+            "reason": "从基准文本提取到唯一指数族「中债总」"
+          }
+        },
+        {
+          "fund_code_primary": "000054",
+          "fund_name": "鹏华双债增利债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "三年期银行定期存款利率(税后)+1.5%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "无法从基准文本识别出已知指数族：三年期银行定期存款利率(税后)+1.5%"
+          }
+        },
+        {
+          "fund_code_primary": "000107",
+          "fund_name": "富国稳健增强债券",
+          "fund_type_l1": "债券型-普通债券",
+          "fund_type_l2": "债券型-普通债券",
+          "benchmark": "中债综合全价指数收益率*90%+沪深300指数收益率*10%",
+          "benchmark_normalized": {
+            "family": "unknown",
+            "confidence": "none",
+            "reason": "基准文本含多个指数族 ['中债综合全价', '沪深300']，无法确定单一主基准，标 unknown 不强行归组"
+          }
+        }
+      ],
+      "reason_not_adopted": "PRODUCT_TAXONOMY 明确规定债券基金「按久期分组；久期字段缺失则标 unknown」、混合债券「转债暴露未知时标 unknown」；库内无久期/信用/转债暴露结构化数据，fund_type_l2 仅为第三方分类标签（普通债券/长期纯债/可转债），不能替代久期/信用暴露证据；不伪造桶位，保持 blocked。"
+    }
+  ],
+  "fee_residual_evaluation": {
+    "residual_pr_missing": 9,
+    "residual_sales_service_missing": 5,
+    "items": [
+      {
+        "code": "501035",
+        "status": "manager_docs_not_pdf",
+        "evaluation": "创金合信官网历史法律文件仅 .doc/.docx，非 PDF；需新增官方 doc/docx 解析与证据校验口径（含文件 SHA/摘录校验），本轮未实施，费用缺口保持显式。"
+      },
+      {
+        "code": "501055",
+        "status": "redemption_depends_on_closed_period_calendar",
+        "evaluation": "赎回费按持有不满/满一个封闭期，封闭期+开放期=18个月且开放期 5-20 工作日，非固定天数；需新增封闭期口径与官方开放/封闭期日历证据，本轮未实施，缺口保持显式。"
+      },
+      {
+        "code": "000026/000027",
+        "status": "manager_site_blocked_waf",
+        "evaluation": "宏利官网 412/WAF，未绕反爬，保持缺口。"
+      },
+      {
+        "code": "000062",
+        "status": "manager_site_blocked_521",
+        "evaluation": "银华官网 521，未绕反爬，保持缺口。"
+      },
+      {
+        "code": "501003",
+        "status": "manager_pdf_download_blocked_403",
+        "evaluation": "长信官网 PDF 403/406，保持缺口。"
+      },
+      {
+        "code": "020025",
+        "status": "manager_site_not_found",
+        "evaluation": "国泰官网未找到联接基金历史法律文件，保持缺口。"
+      },
+      {
+        "code": "240021",
+        "status": "t_class_not_open_for_subscription",
+        "evaluation": "T 类不开放申购（仅赎回），不记 0 费率，保持缺口。"
+      },
+      {
+        "code": "000091",
+        "status": "parent_share_code_not_separately_specified",
+        "evaluation": "分级母代码未单列费率，子份额已补录，保持缺口。"
+      }
+    ]
+  },
+  "db_write": false,
+  "gates_note": "三门禁保持 false / static_closed，不宣称可正式投资。"
+}
