@@ -1,5 +1,10 @@
 # 变更日志
 
+## 2026-12-29 — 维护/W17：W16 后完整 pytest 全量回归收口（5227 passed，正式库未变）
+- 按 W16 报告与复核建议执行完整回归：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q` → **5227 passed, 1 warning in 1683.82s (0:28:03)**，退出码 0（0 failed / 0 skipped；唯一 warning 为第三方 `StarletteDeprecationWarning`）；较 W15 完整（5223 passed）新增 W16 4 项全部通过，W16 OOXML 模块扩展 + 501035 新增 9 行费用与今日 12-28 净值增量（313,118 行）后无历史基线漂移。
+- 只读复检（as_of 2026-12-29）：正式库前后快照一致（415,010,816 字节、SHA `6a59f505…`、mtime_ns `1798510348256207500` 不变、integrity ok、FK 0、60 表、最新净值 2026-12-28、`fund_nav_daily=313,118`、11 表指纹 `bf7ae4d9…`）；覆盖审计 `audit_w17.*`（PR 141/149、SS 145/149、gaps 仅 portfolio_holdings_empty）、3B-46 优先级 `priorities_w17/`（P1 peer 11、P2 3：quality 5 / PR 8 / SS 4、P3 1）、3B-47 就绪度 `readiness_w17/`（blocked 4：gates_open、validation_samples 0/3、data_completeness_p1 1 项、data_quality_non_ok 5；通过 nav 滞后 1 天、stability 3/3、peer high 3/25）均与 W16 一致；三门禁 false / static_closed；`JjAgentDailyPipeline` State Ready，下次 2026-12-30 09:00 处理 12-29 收盘。
+- 本次为只读回归收口，未改代码/测试/DB、无新备份；未提交晨间流水线未跟踪文件与 `_raw/`；`compileall` rc 0；违禁词扫描 0 命中。完整日志 `reports/evidence/w17_full_pytest_2026-12-29/full_pytest_w17.log`；报告 `reports/w17_full_pytest_closeout.md`。
+
 ## 2026-12-29 — 维护/W16：创金合信官网 501035 历史 OOXML(.doc/.docx) 费用证据补录（PR 8 行 + SS 1 行；缺口 9→8 与 5→4）
 - 用户 2026-12-29“继续后面的步骤吧”；接续 W15 建议：推进 501035 官方 .doc/.docx 证据口径并顺带修正 W15 非阻塞文案瑕疵。严格未绕验证码/WAF/反爬；未改 `app/gates.py`/schema。
 - 官方证据（`reports/evidence/w16_cjhx_501035_2026-12-29/`）：创金合信官网（www.cjhxfund.com）产品公告页关键词「鼎鑫睿选」6 页 55 条；501035 历史法律文件仅 .doc/.docx 无 PDF，文件头魔数均 `504b0304`（OOXML ZIP 容器），用标准库 zipfile+XML 提取文本（一块一行，按块号引文校验）；主证据 2019-02-20 更新招募说明书（2019年第1号，截止日 2019-01-07，140,312 B，file SHA `c466bcbbdf26…`，text SHA `09233b1d9554…`，1,824 块），交叉核对 2018-08-20 更新招募说明书（档位一致）、2018-03-28 基金合同（费用种类排除一致）、2019-02-19 终止公告（最后运作日 2019-02-25，2019-02-26 起清算）；原始二进制不入库。
