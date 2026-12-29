@@ -1,0 +1,10 @@
+{
+  "pipeline": "daily_formal_pipeline",
+  "date": "2026-12-27",
+  "started_at": "2026-12-28T09:00:02+08:00",
+  "status": "skipped_non_trading_day",
+  "db": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "trading_day": false,
+  "trading_day_basis": "trade_calendar_not_trading",
+  "finished_at": "2026-12-28T09:00:02+08:00"
+}
