@@ -1,5 +1,10 @@
 # 变更日志
 
+## 2026-12-29 — 维护/W20：W19 后完整 pytest 全量回归收口（5232 passed，正式库未变）
+- 按 W19 报告与复核建议执行完整回归：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q` → **5232 passed, 1 warning in 1662.35s (0:27:42)**，退出码 0（0 failed / 0 skipped；唯一 warning 为第三方 `StarletteDeprecationWarning`）；较 W17 完整（5227 passed）新增 W18 流水线测试 1 项 + W19 501003 专项 4 项全部通过，W18 流水线修复与 W19 官方 PDF 费用补录（`fund_fee_rules` 1,200 行）后无历史基线漂移。
+- 只读复检（as_of 2026-12-29）：正式库前后快照一致（415,084,544 字节、SHA `a02a173a…`、mtime_ns `1798541362499316500` 不变、integrity ok、FK 0、60 表、最新净值 2026-12-28、`fund_nav_daily=313,118`、11 表指纹 `defa55f9…`）；覆盖审计 `audit_w20.*`（PR 142/149、SS 146/149、终止 SS 60/63、gaps 仅 portfolio_holdings_empty）、3B-46 优先级 `priorities_w20/`（P1 peer 11、P2 3：quality 5 / PR 7 / SS 3、P3 1）、3B-47 就绪度 `readiness_w20/`（blocked 4：gates_open、validation_samples 0/3、data_completeness_p1 1 项、data_quality_non_ok 5；通过 nav 滞后 1 天、stability 3/3、peer high 3/25）均与 W19 一致；三门禁 `false / static_closed`；`JjAgentDailyPipeline` State Ready，上次 2026-12-29 09:00 成功，下次 2026-12-30 09:00 处理 12-29 收盘。
+- 本次为只读回归收口，未改代码/测试/DB、无新备份；未提交未跟踪 `_raw/` 与晨间流水线文件；`compileall` rc 0；违禁词扫描 0 命中。完整日志 `reports/evidence/w20_full_pytest_2026-12-29/full_pytest_w20.log`；报告 `reports/w20_full_pytest_closeout.md`。
+
 ## 2026-12-29 — 维护/W19：长信基金官网 501003 历史招募说明书（官方 PDF）费用证据补录（PR 7 行 + SS 1 行；缺口 8→7 与 4→3）
 - 用户“继续吧”；基线 `7a2d255`（W18）。通过普通浏览器正常界面访问长信官网产品页/法律文件列表/详情页加载 2018-05-11 更新招募说明书（2018年第1号，142 页，963,315 B，`%PDF-1.5`，PDF SHA `87f59633…`，提取文本 SHA `2ceae4ec…`，HTTP 200 `application/pdf`；未绕过验证码/WAF/登录，此前脚本直连 403）；原始 PDF 二进制不入库。
 - 补录：`501003`（单一份额，fund_id=51/share_class_id=73，terminated，基金合同生效日 2017-09-28）新增 7 行 PR（2 申购档 `[0,100万) 1.5%`、`[100万,500万) 1.0%`；5 赎回档 `[0,7日) 1.5%`、`[7,30) 0.75%`、`[30,180) 0.5%`、`[180,365) 0.25%`、`[365,∞) 0`；6 个月=180 天、1 年=365 天近似逐条披露；`M≥500万 1000元/笔` 与养老金客户 `0.075%/0.05%/1000元` 仅存 detail）+ 1 行 SS `0.0`（p66 费用种类 10 项不含销售服务费，全文出现 0 次）；既有管理费 1.2%/托管费 0.15% F10 C 级行未改；全部 `source=cxfund.com.cn.official_pdf`、`evidence_level=A`、`effective_from/to=NULL`。扩展 `manager_fee_backfill.py` 与 `sales_service_backfill.py` 的 `VALID_PHASES` 与来源白名单 `cxfund.com.cn.official_pdf`（`www.cxfund.com.cn`）；新增 `tests/test_w19_cxfund_501003_pdf.py`（4 项）。
