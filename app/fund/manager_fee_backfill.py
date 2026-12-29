@@ -25,7 +25,7 @@ from app.fund.terminated_purchase_redeem_backfill import (
 )
 
 PHASE = "W12"
-VALID_PHASES = ("W12", "W16")
+VALID_PHASES = ("W12", "W16", "W19")
 VALID_LEVELS = ("A",)
 _ALLOWED_KINDS = (
     "manager_prospectus_update",
@@ -59,6 +59,10 @@ KNOWN_OFFICIAL_SOURCES: dict[str, dict[str, object]] = {
     "cjhxfund.com.official_docx": {
         "domains": ("www.cjhxfund.com",),
         "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+    },
+    "cxfund.com.cn.official_pdf": {
+        "domains": ("www.cxfund.com.cn",),
+        "source_name": "长信基金管理有限责任公司官网披露 PDF",
     },
 }
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")

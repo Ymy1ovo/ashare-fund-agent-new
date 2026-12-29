@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 PHASE = "W8"
-VALID_PHASES = ("W8", "W16")
+VALID_PHASES = ("W8", "W16", "W19")
 FEE_TYPE = "sales_service"
 VALID_LEVELS = ("A", "A-", "B", "C")
 DISCLAIMER = (

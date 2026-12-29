@@ -1,0 +1,296 @@
+{
+  "phase": "W19",
+  "captured_at": "2026-12-29T18:50:01+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W19 长信基金官网 501003 官方 PDF 费用证据补录：两步独立备份后事务写入 7+1 行；仅 fund_fee_rules 变化；不构成正式投资建议。",
+  "db_before": {
+    "db_sha256": "6a59f505aab269c87ab3bf534a614ed13ddcd9c8c9d76b098b629336bd19782c",
+    "db_size_bytes": 415010816,
+    "mtime_ns": 1798510348256207500,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 60,
+    "latest_nav_date": "2026-12-28",
+    "nav_rows": 313118,
+    "fingerprint_sha256": "bf7ae4d914b087b3cec33d63097f06cee68ba31454536c77e268187c6ece37e6"
+  },
+  "db_after": {
+    "db_sha256": "a02a173ac55235c2b9fb7df23df294bb819666f4b4fc8411b5d2c84dc965c20d",
+    "db_size_bytes": 415084544,
+    "mtime_ns": 1798541362499316500,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 60,
+    "latest_nav_date": "2026-12-28",
+    "nav_rows": 313118,
+    "fingerprint_sha256": "defa55f9af0b9214c42de175983a492d1a58b4d972fdf45616342f5cafcfd0b2"
+  },
+  "backups": {
+    "pr": {
+      "path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w19_cxfund_501003_pr_20261229_184855.db",
+      "sha256": "6a59f505aab269c87ab3bf534a614ed13ddcd9c8c9d76b098b629336bd19782c",
+      "db_after": {
+        "sha256": "7cdf7c2146a646c57b4b4dc4895c9d78ba30c76841e41ff5a05f738dc31fb1d5",
+        "size": 415080448,
+        "integrity_check": "ok",
+        "foreign_key_violations": 0
+      }
+    },
+    "sales_service": {
+      "path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w19_cxfund_501003_ss_20261229_184913.db",
+      "sha256": "7cdf7c2146a646c57b4b4dc4895c9d78ba30c76841e41ff5a05f738dc31fb1d5",
+      "db_after": {
+        "sha256": "a02a173ac55235c2b9fb7df23df294bb819666f4b4fc8411b5d2c84dc965c20d",
+        "size": 415084544,
+        "integrity_check": "ok",
+        "foreign_key_violations": 0
+      }
+    }
+  },
+  "row_counts_changed": {
+    "fund_fee_rules": [
+      1192,
+      1200
+    ]
+  },
+  "fingerprint_changed_tables": [
+    {
+      "table": "fund_fee_rules",
+      "before": {
+        "rows": 1192,
+        "sha256": "9208df7d608ba3cdd99c2d989fc4d5093714d669ab85fb6bbfff6da76d4a5cfa"
+      },
+      "after": {
+        "rows": 1200,
+        "sha256": "28653ed404398bd900902836f86561da886804c5df17e9c77eaf9e1e8db2fa84"
+      }
+    }
+  ],
+  "fee_types_after": [
+    {
+      "fee_type": "custody",
+      "rows": 149,
+      "classes": 149
+    },
+    {
+      "fee_type": "management",
+      "rows": 149,
+      "classes": 149
+    },
+    {
+      "fee_type": "purchase",
+      "rows": 306,
+      "classes": 142
+    },
+    {
+      "fee_type": "redemption",
+      "rows": 450,
+      "classes": 142
+    },
+    {
+      "fee_type": "sales_service",
+      "rows": 146,
+      "classes": 146
+    }
+  ],
+  "cxfund_source_distribution": [
+    {
+      "fee_type": "purchase",
+      "source": "cxfund.com.cn.official_pdf",
+      "evidence_level": "A",
+      "rows": 2,
+      "classes": 1
+    },
+    {
+      "fee_type": "redemption",
+      "source": "cxfund.com.cn.official_pdf",
+      "evidence_level": "A",
+      "rows": 5,
+      "classes": 1
+    },
+    {
+      "fee_type": "sales_service",
+      "source": "cxfund.com.cn.official_pdf",
+      "evidence_level": "A",
+      "rows": 1,
+      "classes": 1
+    }
+  ],
+  "target_rows_501003": [
+    {
+      "fee_rule_id": 1193,
+      "fee_type": "purchase",
+      "tier_order": 0,
+      "lower_bound": 0.0,
+      "upper_bound": 1000000.0,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.015,
+      "rate_original": 0.015,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1194,
+      "fee_type": "purchase",
+      "tier_order": 1,
+      "lower_bound": 1000000.0,
+      "upper_bound": 5000000.0,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.01,
+      "rate_original": 0.01,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1195,
+      "fee_type": "redemption",
+      "tier_order": 0,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 0,
+      "holding_days_max": 7,
+      "rate": 0.015,
+      "rate_original": 0.015,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1196,
+      "fee_type": "redemption",
+      "tier_order": 1,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 7,
+      "holding_days_max": 30,
+      "rate": 0.0075,
+      "rate_original": 0.0075,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1197,
+      "fee_type": "redemption",
+      "tier_order": 2,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 30,
+      "holding_days_max": 180,
+      "rate": 0.005,
+      "rate_original": 0.005,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1198,
+      "fee_type": "redemption",
+      "tier_order": 3,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 180,
+      "holding_days_max": 365,
+      "rate": 0.0025,
+      "rate_original": 0.0025,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1199,
+      "fee_type": "redemption",
+      "tier_order": 4,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 365,
+      "holding_days_max": null,
+      "rate": 0.0,
+      "rate_original": 0.0,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": "CXFUND-1525999747393",
+      "ingested_at": "2026-12-29T18:49:01+08:00"
+    },
+    {
+      "fee_rule_id": 1200,
+      "fee_type": "sales_service",
+      "tier_order": 0,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.0,
+      "rate_original": 0.0,
+      "is_annual": 1,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "announcement_id": null,
+      "ingested_at": "2026-12-29T18:49:22+08:00"
+    }
+  ],
+  "row_counts_after": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 313118,
+    "fund_dividends": 376,
+    "fund_manager_history": 35,
+    "fund_aum_history": 683,
+    "fund_fee_rules": 1200,
+    "fund_subscription_status": 12,
+    "fund_lifecycle_events": 49,
+    "fund_data_quality": 34,
+    "fund_holding_period_rules": 12,
+    "trade_calendar": 9040
+  }
+}

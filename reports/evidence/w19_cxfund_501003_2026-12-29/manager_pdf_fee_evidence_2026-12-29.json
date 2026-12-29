@@ -1,0 +1,158 @@
+{
+  "phase": "W19",
+  "generated_at": "2026-12-29T18:45:26+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W19 长信基金官网 501003 历史招募说明书（官方 PDF）申购/赎回费补录：单一份额终止基金，PDF/文本 SHA256 与逐页条款校验；不推断历史生效区间；研究沙盒用途，不构成正式投资建议。",
+  "allowed_sources": {
+    "cxfund.com.cn.official_pdf": {
+      "domains": [
+        "www.cxfund.com.cn"
+      ],
+      "source_name": "长信基金管理有限责任公司官网披露 PDF"
+    }
+  },
+  "limitations": [
+    "2018-05-11 更新招募说明书为终止前最新一期（基金合同 2017-09-28 生效，2018-09-28 清算报告/2018-10-23 终止上市）；不设 effective_from/to。",
+    "招募书未明示月/年日折算：6个月按180天、1年按365天近似并逐条 note/detail 披露。",
+    "固定金额档位（M≥500万 1000元/笔）与养老金客户优惠费率仅存 detail；M≥500万回测匹配 fail-closed 不外推比例档位。",
+    "该 PDF 由正常浏览器界面访问官网产品详情页文件链接加载（HTTP 200 application/pdf），未绕过验证码/WAF/登录；原始 PDF 二进制不入库，保留文件/文本 SHA256 与逐页引文。"
+  ],
+  "rules": [
+    {
+      "share_class_code": "501003",
+      "fund_code": "501003",
+      "fund_name": "长信量化优选混合型证券投资基金（LOF）",
+      "share_class_label": "单一份额（未分级；LOF）",
+      "source": "cxfund.com.cn.official_pdf",
+      "source_name": "长信基金管理有限责任公司官网披露 PDF",
+      "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+      "evidence_level": "A",
+      "evidence_basis": "manager_prospectus_fee_schedule",
+      "announcement_id": "CXFUND-1525999747393",
+      "documents": [
+        {
+          "label": "501003_prospectus_2018-05-11_cxfund",
+          "title": "长信量化优选混合型证券投资基金（LOF）更新的招募说明书（2018年第【1】号）",
+          "doc_date": "2018-05-11",
+          "kind": "manager_prospectus_update",
+          "source_url": "https://www.cxfund.com.cn/upload/fck/userfiles/file/1525999747393-20180511zxlhyxhhxzqtzjj(LOF)gxdzmsms(2018nd[1]h).pdf",
+          "article_url": "https://www.cxfund.com.cn/contents/2018/5/11-4d312d8913244114b62d01c8815ce18f.html",
+          "pdf_bytes": 963315,
+          "page_count": 142,
+          "pdf_sha256": "87f59633ff31ba45a13899bcb149e26c74c26fb5678c3603d91d584012af4fc7",
+          "text_file": "texts/501003_prospectus_2018-05-11_cxfund.txt",
+          "text_sha256": "2ceae4ec67f963b5634212dfe40a20ebd5b63be0c5b080498516d225c3c69266",
+          "fund_code": "501003",
+          "note": "长信基金官网 2018-05-11 更新招募说明书（2018年第1号，基金终止前最新一期）；正常浏览器界面加载/下载 PDF（HTTP 200 application/pdf），本地提取文本校验。",
+          "quotes": [
+            {
+              "page": 37,
+              "quote_flat": "长信量化优选混合型证券投资基金（LOF）更新的招募说明书监会备案。通过基金管理人的直销中心申购基金份额的养老金客户申购费率如下：申购金额（M，含申购费）养老金客户申购费率M＜100万0.075%100万≤M＜500万0.05%M≥500万1000元/笔除养老金客户之外的其他投资者申购本基金的申购费率见下表（场内外申购费率相同）：申购金额（M，含申购费）申购费率M＜100万1.5%100万≤M＜500万1.0%M≥500万1000元/笔注：M为申购金额投资本基金的养老金客户，在本公司直销中心办理账户认证手续后，即可享受上述特定费率。未在本公司直销中心办理账户认证手续的养老金客户，不享受上述特定费率。投资者选择红利自动再投资所转成的份额不收取申购费用。2、赎回费率：本基金赎回费用在投资者赎回本基金份额时收取，赎回费率随持有时间的增加而递减，场内外赎回费率相同，具体费率如下：持有期限（Y）赎回费率Y＜7天1.5%7天≤Y＜30天0.75%30天≤Y＜6个月0.5%6个月≤Y＜1年0.25%Y≥1年0注：Y为持有期限3、赎回费用由赎回基金份额的基金份额持有人承担。对于持有期少于30日的基金份额所收取的赎回费，全额计入基金财产；对于持有期不少于30日但少于3个月的基金份额所收取的赎回费，其75%计入基金财产；对于持有期不少于3个月但少于6个月的基金份额所收取的赎回费，其50%计入基金财产；对于持有期长于6个月的基金份额所收取的赎回费，其25%计入基金财产。未计入基33"
+            },
+            {
+              "page": 66,
+              "quote_flat": "长信量化优选混合型证券投资基金（LOF）更新的招募说明书十四、基金费用与税收（一）基金费用的种类1、基金管理人的管理费；2、基金托管人的托管费；3、《基金合同》生效后与基金相关的信息披露费用；4、《基金合同》生效后与基金相关的会计师费、律师费、诉讼费和仲裁费；5、基金份额持有人大会费用；6、基金的证券、期货交易费用；7、基金的银行汇划费用；8、账户开户费用、账户维护费用；9、基金上市费用；10、按照国家有关规定和《基金合同》约定，可以在基金财产中列支的其他费用。（二）基金费用计提方法、计提标准和支付方式1、基金管理人的管理费本基金的管理费按前一日基金资产净值的1.2%年费率计提。管理费的计算方法如下：H＝E×1.2%÷当年天数H为每日应计提的基金管理费E为前一日的基金资产净值基金管理费每日计提，按月支付，由基金管理人向基金托管人发送基金管理费划款指令，经基金托管人复核后于次月首日起2个工作日内从基金财产中一次性支付给基金管理人。若遇法定节假日、休息日或不可抗力致使无法按时支付的，顺延至法定节假日、休息日结束之日起2个工作日内或不可抗力情形消除之日起2个工作日内支付。2、基金托管人的托管费本基金的托管费按前一日基金资产净值的0.15%的年费率计提。托管费的计算方法如下：62"
+            }
+          ]
+        }
+      ],
+      "purchase_tiers": [
+        {
+          "tier_order": 0,
+          "lower_bound": 0.0,
+          "upper_bound": 1000000.0,
+          "rate": 0.015,
+          "note": "M＜100万 1.5%（非养老金其他投资者，场内外申购费率相同）"
+        },
+        {
+          "tier_order": 1,
+          "lower_bound": 1000000.0,
+          "upper_bound": 5000000.0,
+          "rate": 0.01,
+          "note": "100万≤M＜500万 1.0%（场内外申购费率相同）"
+        }
+      ],
+      "redemption_tiers": [
+        {
+          "tier_order": 0,
+          "holding_days_min": 0,
+          "holding_days_max": 7,
+          "rate": 0.015,
+          "note": "Y＜7天 1.5%"
+        },
+        {
+          "tier_order": 1,
+          "holding_days_min": 7,
+          "holding_days_max": 30,
+          "rate": 0.0075,
+          "note": "7天≤Y＜30天 0.75%"
+        },
+        {
+          "tier_order": 2,
+          "holding_days_min": 30,
+          "holding_days_max": 180,
+          "rate": 0.005,
+          "note": "30天≤Y＜6个月 0.5%（6个月=180天近似）"
+        },
+        {
+          "tier_order": 3,
+          "holding_days_min": 180,
+          "holding_days_max": 365,
+          "rate": 0.0025,
+          "note": "6个月≤Y＜1年 0.25%（6个月=180天/1年=365天近似）"
+        },
+        {
+          "tier_order": 4,
+          "holding_days_min": 365,
+          "holding_days_max": null,
+          "rate": 0.0,
+          "note": "Y≥1年 0（1年=365天近似）"
+        }
+      ],
+      "detail": {
+        "disclaimer": "官方证据取自长信基金管理有限责任公司官网公开披露 PDF（保存 PDF SHA256、提取全文 SHA256 并逐页校验条款）；仅用于研究沙盒数据覆盖与回测费用口径，不推断历史生效区间，不构成正式投资建议。",
+        "basis": "manager_prospectus_fee_schedule",
+        "basis_note": "长信基金官网 2018-05-11 更新招募说明书（2018年第1号）p37：非养老金其他投资者申购（场内外相同）M＜100万1.5%、100万≤M＜500万1.0%、M≥500万1000元/笔；养老金客户（直销中心认证）0.075%/0.05%/1000元每笔仅存 detail；赎回（场内外相同）Y＜7天1.5%、7-30天0.75%、30天-6个月0.5%、6个月-1年0.25%、Y≥1年0；p66 管理费1.2%、托管费0.15%与库内既有 F10 规则一致。",
+        "class_scope_note": "单一份额基金（未分级；LOF）501003；不将费率泛化至其他份额类别。",
+        "tier_semantics_note": "金额档位下限含、上限不含（rate 为小数，0.015=1.50%）；持有期档位按招募说明书「天/月/年」口径，下限含、上限不含，末档 max=None 表示无上限；招募书未明示月/年日折算，6个月按180天、1年按365天近似并逐条披露；固定金额档位（M≥500万 1000元/笔）因 schema 无固定金额字段未写入 fund_fee_rules 行，仅记录于 detail.fixed_fee_tiers；不推断历史生效区间。",
+        "fixed_fee_tiers": [
+          {
+            "fee_type": "purchase",
+            "lower_bound": 5000000.0,
+            "upper_bound": null,
+            "amount_yuan": 1000.0,
+            "unit": "每笔",
+            "note": "M≥500万 1000元/笔（p37 原表）"
+          }
+        ],
+        "pension_rates": {
+          "population": "通过直销中心申购并办理账户认证手续的养老金客户（专属优惠，未重复写入重叠主档位）",
+          "purchase_tiers": [
+            {
+              "lower_bound": 0.0,
+              "upper_bound": 1000000.0,
+              "rate": 0.00075
+            },
+            {
+              "lower_bound": 1000000.0,
+              "upper_bound": 5000000.0,
+              "rate": 0.0005
+            }
+          ],
+          "fixed_fee": {
+            "lower_bound": 5000000.0,
+            "amount_yuan": 1000.0,
+            "unit": "每笔"
+          },
+          "note": "主档位写入非养老金其他投资者标准费率；养老金/未认证不享受特定费率，详见 p37。"
+        },
+        "venue_note": "p37：除养老金客户之外的其他投资者场内外申购费率相同；赎回场内外费率相同。主档位同时适用于场内外。",
+        "management_custody_cross_check": "p66：管理费1.2%、托管费0.15%，与库内既有 F10 C级 规则数值一致（未修改既有行）。",
+        "effective_from": null,
+        "effective_to": null,
+        "access_note": "该 PDF 通过正常浏览器界面打开官网产品详情页文件链接加载/下载（HTTP 200 application/pdf），未绕过验证码/WAF/登录；此前脚本直连 403，改由浏览器正常访问后本地校验 PDF SHA/文本。"
+      }
+    }
+  ]
+}
