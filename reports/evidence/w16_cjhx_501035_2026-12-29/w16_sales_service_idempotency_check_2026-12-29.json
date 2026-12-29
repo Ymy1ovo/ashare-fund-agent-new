@@ -1,0 +1,26 @@
+{
+  "phase": "W16",
+  "research_only": true,
+  "is_formal_advice": false,
+  "valid": true,
+  "errors": [],
+  "status": "ok",
+  "summary": {
+    "planned_insert": 0,
+    "skip_existing": 1,
+    "conflict": 0
+  },
+  "actions": [
+    {
+      "share_class_code": "501035",
+      "action": "skip_existing",
+      "share_class_id": 78,
+      "reason": "identical_rule_exists"
+    }
+  ],
+  "applied": false,
+  "inserted_count": 0,
+  "backup_path": null,
+  "backup_sha256": null,
+  "backup_integrity_check": null
+}

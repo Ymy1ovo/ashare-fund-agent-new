@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 PHASE = "W8"
+VALID_PHASES = ("W8", "W16")
 FEE_TYPE = "sales_service"
 VALID_LEVELS = ("A", "A-", "B", "C")
 DISCLAIMER = (
@@ -134,17 +135,32 @@ def validate_sales_service_manifest(manifest: Any, *,
                 url = str(doc.get("source_url") or "").strip()
                 if not url.startswith(("http://", "https://")):
                     errors.append(f"{dp}: source_url 非法")
+                file_format = str(doc.get("file_format") or "pdf").strip()
+                if file_format not in ("pdf", "docx_ooxml"):
+                    errors.append(f"{dp}: file_format 非法: {file_format!r}")
                 pdf_bytes = doc.get("pdf_bytes")
-                if isinstance(pdf_bytes, bool) or not isinstance(pdf_bytes, int) \
-                        or pdf_bytes <= 0:
-                    errors.append(f"{dp}: pdf_bytes 非法")
                 pages = doc.get("page_count")
-                if isinstance(pages, bool) or not isinstance(pages, int) \
-                        or pages <= 0:
-                    errors.append(f"{dp}: page_count 非法")
                 pdf_sha = str(doc.get("pdf_sha256") or "").strip().lower()
-                if not _HEX64.match(pdf_sha):
-                    errors.append(f"{dp}: pdf_sha256 非法")
+                file_extension = str(doc.get("file_extension") or "").strip().lower()
+                file_bytes = doc.get("file_bytes")
+                file_sha = str(doc.get("file_sha256") or "").strip().lower()
+                if file_format == "pdf":
+                    if isinstance(pdf_bytes, bool) or not isinstance(pdf_bytes, int) \
+                            or pdf_bytes <= 0:
+                        errors.append(f"{dp}: pdf_bytes 非法")
+                    if isinstance(pages, bool) or not isinstance(pages, int) \
+                            or pages <= 0:
+                        errors.append(f"{dp}: page_count 非法")
+                    if not _HEX64.match(pdf_sha):
+                        errors.append(f"{dp}: pdf_sha256 非法")
+                else:
+                    if isinstance(file_bytes, bool) or not isinstance(file_bytes, int) \
+                            or file_bytes <= 0:
+                        errors.append(f"{dp}: file_bytes 非法")
+                    if not _HEX64.match(file_sha):
+                        errors.append(f"{dp}: file_sha256 非法")
+                    if file_extension not in ("doc", "docx"):
+                        errors.append(f"{dp}: file_extension 非法: {file_extension!r}")
                 text_file = str(doc.get("text_file") or "").strip()
                 text_sha = str(doc.get("text_sha256") or "").strip().lower()
                 if not _HEX64.match(text_sha):
@@ -153,77 +169,114 @@ def validate_sales_service_manifest(manifest: Any, *,
                 if not isinstance(quotes_raw, list) or not quotes_raw:
                     errors.append(f"{dp}: quotes 必须是非空列表")
                     quotes_raw = []
+                text_content = None
                 if not text_file:
                     errors.append(f"{dp}: text_file 为空")
                 else:
                     if bdir is None:
                         errors.append(f"{dp}: 缺少证据基准目录")
-                        text_content = None
                     else:
                         tf_path = (bdir / text_file).resolve()
                         try:
                             tf_path.relative_to(bdir.resolve())
                         except ValueError:
                             errors.append(f"{dp}: text_file 越界")
-                            text_content = None
                         else:
                             if not tf_path.is_file():
                                 errors.append(f"{dp}: text_file 不存在: {text_file}")
-                                text_content = None
                             else:
                                 raw_text = tf_path.read_bytes()
                                 got_sha = hashlib.sha256(raw_text).hexdigest()
                                 if got_sha != text_sha:
                                     errors.append(f"{dp}: text_sha256 与文件不一致")
-                                text_content = raw_text.decode("utf-8")
+                                try:
+                                    text_content = raw_text.decode("utf-8")
+                                except UnicodeDecodeError:
+                                    errors.append(f"{dp}: text_file 非 UTF-8")
+                blocks = (text_content.splitlines()
+                          if file_format == "docx_ooxml" and text_content is not None
+                          else None)
                 quotes: list[dict[str, Any]] = []
                 for k, q in enumerate(quotes_raw):
                     qp = f"{dp}.quotes[{k}]"
                     if not isinstance(q, Mapping):
                         errors.append(f"{qp}: 必须是对象")
                         continue
-                    page_no = q.get("page")
                     qf = str(q.get("quote_flat") or "").strip()
-                    if isinstance(page_no, bool) or not isinstance(page_no, int) \
-                            or page_no <= 0:
-                        errors.append(f"{qp}: page 非法")
-                        valid_page = False
-                    else:
-                        valid_page = not isinstance(pages, int) or page_no <= pages
-                        if not valid_page:
-                            errors.append(f"{qp}: page 超出 page_count")
                     if not qf:
                         errors.append(f"{qp}: quote_flat 为空")
-                    if valid_page and isinstance(pages, int) and text_content is not None:
-                        marker = re.search(
-                            r"=== PAGE " + str(page_no) + r" ===\n?(.*?)(?=\n=== PAGE |\Z)",
-                            text_content, re.S)
-                        section = marker.group(1) if marker else text_content
-                        if qf not in _flat(section):
-                            errors.append(f"{qp}: quote_flat 未出现在第 {page_no} 页提取文本")
-                    quotes.append({"page": page_no, "quote_flat": qf})
-                norm_docs.append({
+                    if file_format == "docx_ooxml":
+                        bs = q.get("block_start")
+                        be = q.get("block_end")
+                        valid_range = (isinstance(bs, int) and not isinstance(bs, bool)
+                                       and isinstance(be, int) and not isinstance(be, bool)
+                                       and bs >= 0 and be >= bs)
+                        if not valid_range:
+                            errors.append(f"{qp}: block_start/block_end 非法")
+                        elif blocks is not None:
+                            if be >= len(blocks):
+                                errors.append(f"{qp}: block_end 超出提取文本块范围")
+                            elif qf and qf not in _flat("".join(blocks[bs:be + 1])):
+                                errors.append(f"{qp}: quote_flat 未出现在 blocks[{bs}..{be}] 提取文本")
+                        quotes.append({"block_start": bs, "block_end": be, "quote_flat": qf})
+                    else:
+                        page_no = q.get("page")
+                        if isinstance(page_no, bool) or not isinstance(page_no, int) \
+                                or page_no <= 0:
+                            errors.append(f"{qp}: page 非法")
+                            valid_page = False
+                        else:
+                            valid_page = not isinstance(pages, int) or page_no <= pages
+                            if not valid_page:
+                                errors.append(f"{qp}: page 超出 page_count")
+                        if valid_page and isinstance(pages, int) and text_content is not None:
+                            marker = re.search(
+                                r"=== PAGE " + str(page_no) + r" ===\n?(.*?)(?=\n=== PAGE |\Z)",
+                                text_content, re.S)
+                            section = marker.group(1) if marker else text_content
+                            if qf not in _flat(section):
+                                errors.append(f"{qp}: quote_flat 未出现在第 {page_no} 页提取文本")
+                        quotes.append({"page": page_no, "quote_flat": qf})
+                nd = {
                     "label": label, "title": title,
                     "doc_date": str(doc.get("doc_date") or ""),
                     "kind": str(doc.get("kind") or ""),
-                    "source_url": url, "pdf_bytes": pdf_bytes,
-                    "page_count": pages, "pdf_sha256": pdf_sha,
+                    "source_url": url, "file_format": file_format,
                     "text_file": text_file, "text_sha256": text_sha,
                     "quotes": quotes,
-                })
+                }
+                if file_format == "docx_ooxml":
+                    nd.update({"file_extension": file_extension,
+                               "file_bytes": file_bytes, "file_sha256": file_sha})
+                else:
+                    nd.update({"pdf_bytes": pdf_bytes, "page_count": pages,
+                               "pdf_sha256": pdf_sha})
+                norm_docs.append(nd)
+        phase_val = str(manifest.get("phase") or PHASE).strip()
+        if phase_val not in VALID_PHASES:
+            phase_val = PHASE
         detail_obj = dict(rule.get("detail") or {}) if isinstance(
             rule.get("detail"), Mapping) else {}
         detail_obj.update({
-            "phase": PHASE,
+            "phase": phase_val,
             "fee_type": FEE_TYPE,
             "disclaimer": str(detail_obj.get("disclaimer") or DISCLAIMER),
             "share_class_label": str(rule.get("share_class_label") or ""),
             "evidence_basis": str(rule.get("evidence_basis") or ""),
             "documents": norm_docs,
             "clause_quote": norm_docs[0]["quotes"][0]["quote_flat"] if norm_docs and norm_docs[0]["quotes"] else "",
-            "pdf_sha256": norm_docs[0]["pdf_sha256"] if norm_docs else "",
             "text_sha256": norm_docs[0]["text_sha256"] if norm_docs else "",
         })
+        if norm_docs and norm_docs[0].get("file_format") == "docx_ooxml":
+            detail_obj.update({
+                "source_type": "official_manager_docx_ooxml",
+                "file_format": "docx_ooxml",
+                "file_extension": norm_docs[0]["file_extension"],
+                "file_bytes": norm_docs[0]["file_bytes"],
+                "file_sha256": norm_docs[0]["file_sha256"],
+            })
+        else:
+            detail_obj["pdf_sha256"] = norm_docs[0]["pdf_sha256"] if norm_docs else ""
         items.append({
             "share_class_code": share_code,
             "fund_code": fund_code,
@@ -263,7 +316,11 @@ def plan_sales_service_backfill(db_path: Path | str, manifest: Any, *,
                                 ) -> dict[str, Any]:
     db = Path(db_path)
     validated = validate_sales_service_manifest(manifest, base_dir=evidence_base_dir)
-    base = {"phase": PHASE, "research_only": True, "is_formal_advice": False,
+    phase_val = (str(manifest.get("phase") or PHASE).strip()
+                 if isinstance(manifest, Mapping) else PHASE)
+    if phase_val not in VALID_PHASES:
+        phase_val = PHASE
+    base = {"phase": phase_val, "research_only": True, "is_formal_advice": False,
             "valid": validated["valid"], "errors": validated["errors"]}
     if not validated["valid"]:
         return {**base, "status": "invalid",

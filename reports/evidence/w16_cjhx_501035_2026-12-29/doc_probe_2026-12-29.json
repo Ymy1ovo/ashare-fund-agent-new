@@ -1,0 +1,55 @@
+{
+  "phase": "W16",
+  "captured_at": "2026-12-29T10:00:00+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "source_domain": "www.cjhxfund.com",
+  "source_listing_url": "https://www.cjhxfund.com/main/home/productAnn/index.shtml",
+  "search_note": "官网产品公告页关键词「鼎鑫睿选」返回 6 页 55 条记录（product_code=501035）；按基金代码 501035 搜索返回 0 条（接口按标题关键词匹配）。",
+  "files": {
+    "2019_prospectus.doc": {
+      "source_file": "2019_prospectus.doc",
+      "file_bytes": 140312,
+      "file_sha256": "c466bcbbdf2695c31020e64406f37d97329f201a0f9aae574f867913983ba9c7",
+      "magic_prefix_hex": "504b030414000600",
+      "text_file": "texts/2019_prospectus_2019-02-20_cjhxfund.txt",
+      "text_sha256": "09233b1d95543df9a5995ebaac3b5e89d2340d0762aaa0919e247367cf0fc0ce",
+      "block_count": 1824
+    },
+    "2018_prospectus.doc": {
+      "source_file": "2018_prospectus.doc",
+      "file_bytes": 163467,
+      "file_sha256": "53f93a7729d1057bfc13a56f920b7513c5686d0db9cfbfe988019785858caebf",
+      "magic_prefix_hex": "504b030414000600",
+      "text_file": "texts/2018_prospectus_2018-08-20_cjhxfund.txt",
+      "text_sha256": "1e3ef81355b7cb8bfd6bba7e5c5057fe14a7b0caefcbc7b8d86a9ef9b9b1f671",
+      "block_count": 1825
+    },
+    "2018_contract.docx": {
+      "source_file": "2018_contract.docx",
+      "file_bytes": 110384,
+      "file_sha256": "ddfa5215035857213c3d8b747af0d66aef06fd586f53332d653259732ab47169",
+      "magic_prefix_hex": "504b030414000600",
+      "text_file": "texts/2018_contract_2018-03-28_cjhxfund.txt",
+      "text_sha256": "b6cdc556a08d61e50b60e6a1593c3af8bbc59083a715dd33ca0ac18c592bf2c0",
+      "block_count": 1303
+    },
+    "2019_termination_notice.docx": {
+      "source_file": "2019_termination_notice.docx",
+      "file_bytes": 22707,
+      "file_sha256": "bdda31036dd516d20e54be04a85ac0f383643ad2fdef889e67f62dcf08d06dfd",
+      "magic_prefix_hex": "504b030414000600",
+      "text_file": "texts/2019_termination_notice_2019-02-19_cjhxfund.txt",
+      "text_sha256": "303f4a798201bbdd02c2a7024ee4211f9456c52faa3be1ceff629196aa2c0a9b",
+      "block_count": 47
+    }
+  },
+  "selected_urls": {
+    "2019_prospectus.doc": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+    "2018_prospectus.doc": "https://www.cjhxfund.com/upload/20180817/20180817131910841.doc",
+    "2018_contract.docx": "https://www.cjhxfund.com/upload/20180328/20180328090007835.docx",
+    "2019_termination_notice.docx": "https://www.cjhxfund.com/upload/20190219/20190219095755352.docx"
+  },
+  "format_note": "官网文件扩展名为 .doc/.docx；全部经魔数验证为 OOXML(ZIP, 504b0304) 容器，可使用 zipfile+XML 只读提取文本；未使用 PDF。",
+  "termination_note": "2019-02-19 终止公告：最后运作日 2019-02-25，2019-02-26 起清算；2019-02-20 更新招募说明书截止日 2019-01-07（终止前），披露日晚于终止公告日，按终止前规则登记并在 detail/报告披露。"
+}

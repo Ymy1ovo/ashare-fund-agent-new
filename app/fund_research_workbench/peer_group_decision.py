@@ -78,7 +78,7 @@ def _group_reliability(
     if src in (None, "", "unknown"):
         reasons.append(f"分组来源未知（{src!r}）")
     if conf in (None, "", "none", "low"):
-        reasons.append(f"基准置信度不足（{conf!r}）")
+        reasons.append(f"分组/基准置信度不足（{conf!r}）")
     if n < 2:
         reasons.append(f"成员仅 {n} 只")
     if not key_ok or verifiable is False:
@@ -89,7 +89,7 @@ def _group_reliability(
             and src in ("benchmark", "tracking_index", "product_type")):
         return "high", reasons
     if conf != "high":
-        reasons.append(f"基准置信度 {conf!r} 未达 high")
+        reasons.append(f"分组/基准置信度 {conf!r} 未达 high")
     if n < 5:
         reasons.append(f"成员数 {n} < 5，仅适合描述性对照")
     if src not in ("benchmark", "tracking_index", "product_type"):

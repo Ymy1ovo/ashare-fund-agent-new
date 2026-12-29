@@ -1,0 +1,316 @@
+{
+  "phase": "W16",
+  "captured_at": "2026-12-29T10:15:08+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W16 创金合信官网 501035 OOXML(.doc/.docx) 费用证据补录：两步独立备份后事务写入 8+1 行；仅 fund_fee_rules 变化；不构成正式投资建议。",
+  "db_before": {
+    "db_sha256": "a0b245e39b64bd9557c64198b2e6f9988acf64301ec7470431581d3c524ff743",
+    "db_size_bytes": 414928896,
+    "mtime_ns": 1798506222178695200,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 60,
+    "latest_nav_date": "2026-12-28",
+    "nav_rows": 313118,
+    "fingerprint_sha256": "17ece9a568021af8dc9d2971adec1f993199b32218e14d947a38869ceb1207dc"
+  },
+  "db_after": {
+    "db_sha256": "6a59f505aab269c87ab3bf534a614ed13ddcd9c8c9d76b098b629336bd19782c",
+    "db_size_bytes": 415010816,
+    "mtime_ns": 1798510348256207500,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 60,
+    "latest_nav_date": "2026-12-28",
+    "nav_rows": 313118,
+    "fingerprint_sha256": "bf7ae4d914b087b3cec33d63097f06cee68ba31454536c77e268187c6ece37e6"
+  },
+  "backups": {
+    "pr": {
+      "path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w16_cjhx_501035_pr_20261229_101202.db",
+      "sha256": "a0b245e39b64bd9557c64198b2e6f9988acf64301ec7470431581d3c524ff743",
+      "db_after": {
+        "sha256": "59333f186001e0ba1fcae7f3ba34f5bb9c23956f4ca79a6ad017bb86374a407f",
+        "size": 415002624,
+        "integrity_check": "ok",
+        "foreign_key_violations": 0
+      }
+    },
+    "sales_service": {
+      "path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w16_cjhx_501035_ss_20261229_101221.db",
+      "sha256": "59333f186001e0ba1fcae7f3ba34f5bb9c23956f4ca79a6ad017bb86374a407f",
+      "db_after": {
+        "sha256": "6a59f505aab269c87ab3bf534a614ed13ddcd9c8c9d76b098b629336bd19782c",
+        "size": 415010816,
+        "integrity_check": "ok",
+        "foreign_key_violations": 0
+      }
+    }
+  },
+  "row_counts_changed": {
+    "fund_fee_rules": [
+      1183,
+      1192
+    ]
+  },
+  "fingerprint_changed_tables": [
+    {
+      "table": "fund_fee_rules",
+      "before": {
+        "rows": 1183,
+        "sha256": "5fdd798f61b3c319a3c07ab6cce90f4cf01625223efa687240ed9e9dab4bdf04"
+      },
+      "after": {
+        "rows": 1192,
+        "sha256": "9208df7d608ba3cdd99c2d989fc4d5093714d669ab85fb6bbfff6da76d4a5cfa"
+      }
+    }
+  ],
+  "fee_types_after": [
+    {
+      "fee_type": "custody",
+      "rows": 149,
+      "classes": 149
+    },
+    {
+      "fee_type": "management",
+      "rows": 149,
+      "classes": 149
+    },
+    {
+      "fee_type": "purchase",
+      "rows": 304,
+      "classes": 141
+    },
+    {
+      "fee_type": "redemption",
+      "rows": 445,
+      "classes": 141
+    },
+    {
+      "fee_type": "sales_service",
+      "rows": 145,
+      "classes": 145
+    }
+  ],
+  "cjhx_source_distribution": [
+    {
+      "fee_type": "purchase",
+      "source": "cjhxfund.com.official_docx",
+      "evidence_level": "A",
+      "rows": 3,
+      "classes": 1
+    },
+    {
+      "fee_type": "redemption",
+      "source": "cjhxfund.com.official_docx",
+      "evidence_level": "A",
+      "rows": 5,
+      "classes": 1
+    },
+    {
+      "fee_type": "sales_service",
+      "source": "cjhxfund.com.official_docx",
+      "evidence_level": "A",
+      "rows": 1,
+      "classes": 1
+    }
+  ],
+  "target_rows_501035": [
+    {
+      "fee_rule_id": 1184,
+      "fee_type": "purchase",
+      "tier_order": 0,
+      "lower_bound": 0.0,
+      "upper_bound": 1000000.0,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.015,
+      "rate_original": 0.015,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1185,
+      "fee_type": "purchase",
+      "tier_order": 1,
+      "lower_bound": 1000000.0,
+      "upper_bound": 2000000.0,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.01,
+      "rate_original": 0.01,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1186,
+      "fee_type": "purchase",
+      "tier_order": 2,
+      "lower_bound": 2000000.0,
+      "upper_bound": 5000000.0,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.006,
+      "rate_original": 0.006,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1187,
+      "fee_type": "redemption",
+      "tier_order": 0,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 0,
+      "holding_days_max": 7,
+      "rate": 0.015,
+      "rate_original": 0.015,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1188,
+      "fee_type": "redemption",
+      "tier_order": 1,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 7,
+      "holding_days_max": 30,
+      "rate": 0.0075,
+      "rate_original": 0.0075,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1189,
+      "fee_type": "redemption",
+      "tier_order": 2,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 30,
+      "holding_days_max": 180,
+      "rate": 0.005,
+      "rate_original": 0.005,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1190,
+      "fee_type": "redemption",
+      "tier_order": 3,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 180,
+      "holding_days_max": 365,
+      "rate": 0.0025,
+      "rate_original": 0.0025,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1191,
+      "fee_type": "redemption",
+      "tier_order": 4,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": 365,
+      "holding_days_max": null,
+      "rate": 0.0,
+      "rate_original": 0.0,
+      "is_annual": 0,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": "CJHXFUND-20190219110238968",
+      "ingested_at": "2026-12-29T10:12:09+08:00"
+    },
+    {
+      "fee_rule_id": 1192,
+      "fee_type": "sales_service",
+      "tier_order": 0,
+      "lower_bound": null,
+      "upper_bound": null,
+      "holding_days_min": null,
+      "holding_days_max": null,
+      "rate": 0.0,
+      "rate_original": 0.0,
+      "is_annual": 1,
+      "effective_from": null,
+      "effective_to": null,
+      "source": "cjhxfund.com.official_docx",
+      "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
+      "source_url": "https://www.cjhxfund.com/upload/20190219/20190219110238968.doc",
+      "evidence_level": "A",
+      "announcement_id": null,
+      "ingested_at": "2026-12-29T10:12:28+08:00"
+    }
+  ],
+  "row_counts_after": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 313118,
+    "fund_dividends": 376,
+    "fund_manager_history": 35,
+    "fund_aum_history": 683,
+    "fund_fee_rules": 1192,
+    "fund_subscription_status": 12,
+    "fund_lifecycle_events": 49,
+    "fund_data_quality": 34,
+    "fund_holding_period_rules": 12,
+    "trade_calendar": 9040
+  }
+}

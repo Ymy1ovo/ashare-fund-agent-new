@@ -25,6 +25,7 @@ from app.fund.terminated_purchase_redeem_backfill import (
 )
 
 PHASE = "W12"
+VALID_PHASES = ("W12", "W16")
 VALID_LEVELS = ("A",)
 _ALLOWED_KINDS = (
     "manager_prospectus_update",
@@ -54,6 +55,10 @@ KNOWN_OFFICIAL_SOURCES: dict[str, dict[str, object]] = {
     "fsfund.com.official_pdf": {
         "domains": ("www.fsfund.com",),
         "source_name": "华宝基金管理有限公司官网披露 PDF",
+    },
+    "cjhxfund.com.official_docx": {
+        "domains": ("www.cjhxfund.com",),
+        "source_name": "创金合信基金管理有限公司官网披露 DOC/DOCX",
     },
 }
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -101,7 +106,7 @@ def _normalize_docs(rule: Mapping[str, Any], idx: int, fund_code: str,
             errors.append(f"{dp}: kind 非法: {kind!r}")
         url = str(doc.get("source_url") or "").strip()
         if not _host_ok_any(url, domains):
-            errors.append(f"{dp}: source_url 非官方域名 {domains} PDF")
+            errors.append(f"{dp}: source_url 非官方域名 {domains}")
         article_url = str(doc.get("article_url") or "").strip()
         if article_url and not _host_ok_any(article_url, domains):
             errors.append(f"{dp}: article_url 非官方域名 {domains}")
@@ -111,15 +116,29 @@ def _normalize_docs(rule: Mapping[str, Any], idx: int, fund_code: str,
                 errors.append(f"{dp}: fund_code 非法")
             elif doc_fund_code != fund_code:
                 errors.append(f"{dp}: 文档 fund_code 与规则不一致")
+        file_format = str(doc.get("file_format") or "pdf").strip()
+        if file_format not in ("pdf", "docx_ooxml"):
+            errors.append(f"{dp}: file_format 非法: {file_format!r}")
         pdf_bytes = doc.get("pdf_bytes")
-        if not _is_int(pdf_bytes) or pdf_bytes <= 0:
-            errors.append(f"{dp}: pdf_bytes 非法")
         pages = doc.get("page_count")
-        if not _is_int(pages) or pages <= 0:
-            errors.append(f"{dp}: page_count 非法")
         pdf_sha = str(doc.get("pdf_sha256") or "").strip().lower()
-        if not _HEX64.match(pdf_sha):
-            errors.append(f"{dp}: pdf_sha256 非法")
+        file_extension = str(doc.get("file_extension") or "").strip().lower()
+        file_bytes = doc.get("file_bytes")
+        file_sha = str(doc.get("file_sha256") or "").strip().lower()
+        if file_format == "pdf":
+            if not _is_int(pdf_bytes) or pdf_bytes <= 0:
+                errors.append(f"{dp}: pdf_bytes 非法")
+            if not _is_int(pages) or pages <= 0:
+                errors.append(f"{dp}: page_count 非法")
+            if not _HEX64.match(pdf_sha):
+                errors.append(f"{dp}: pdf_sha256 非法")
+        else:
+            if not _is_int(file_bytes) or file_bytes <= 0:
+                errors.append(f"{dp}: file_bytes 非法")
+            if not _HEX64.match(file_sha):
+                errors.append(f"{dp}: file_sha256 非法")
+            if file_extension not in ("doc", "docx"):
+                errors.append(f"{dp}: file_extension 非法: {file_extension!r}")
         text_file = str(doc.get("text_file") or "").strip()
         text_sha = str(doc.get("text_sha256") or "").strip().lower()
         if not _HEX64.match(text_sha):
@@ -129,6 +148,7 @@ def _normalize_docs(rule: Mapping[str, Any], idx: int, fund_code: str,
             errors.append(f"{dp}: quotes 必须是非空列表")
             quotes_raw = []
         sections: dict[int, str] | None = None
+        blocks: list[str] | None = None
         if not text_file:
             errors.append(f"{dp}: text_file 为空")
         elif base_dir is None:
@@ -147,7 +167,11 @@ def _normalize_docs(rule: Mapping[str, Any], idx: int, fund_code: str,
                     if _sha256_file(tf_path) != text_sha:
                         errors.append(f"{dp}: text_sha256 与文件不一致")
                     try:
-                        sections = _page_sections(raw_text.decode("utf-8"))
+                        decoded = raw_text.decode("utf-8")
+                        if file_format == "docx_ooxml":
+                            blocks = decoded.splitlines()
+                        else:
+                            sections = _page_sections(decoded)
                     except UnicodeDecodeError:
                         errors.append(f"{dp}: text_file 非 UTF-8")
         quotes: list[dict[str, Any]] = []
@@ -156,31 +180,50 @@ def _normalize_docs(rule: Mapping[str, Any], idx: int, fund_code: str,
             if not isinstance(q, Mapping):
                 errors.append(f"{qp}: 必须是对象")
                 continue
-            page_no = q.get("page")
             qf = str(q.get("quote_flat") or "").strip()
-            if not _is_int(page_no) or page_no <= 0:
-                errors.append(f"{qp}: page 非法")
-                valid_page = False
-            else:
-                valid_page = not _is_int(pages) or page_no <= pages
-                if not valid_page:
-                    errors.append(f"{qp}: page 超出 page_count")
             if not qf:
                 errors.append(f"{qp}: quote_flat 为空")
-            if valid_page and _is_int(page_no) and sections is not None:
-                if page_no not in sections:
-                    errors.append(f"{qp}: 提取文本缺少第 {page_no} 页标记")
-                elif qf not in _flat(sections[page_no]):
-                    errors.append(f"{qp}: quote_flat 未出现在第 {page_no} 页提取文本")
-            quotes.append({"page": page_no, "quote_flat": qf})
+            if file_format == "docx_ooxml":
+                bs = q.get("block_start")
+                be = q.get("block_end")
+                valid_range = (_is_int(bs) and _is_int(be)
+                               and bs >= 0 and be >= bs)
+                if not valid_range:
+                    errors.append(f"{qp}: block_start/block_end 非法")
+                elif blocks is not None:
+                    if be >= len(blocks):
+                        errors.append(f"{qp}: block_end 超出提取文本块范围")
+                    elif qf and qf not in _flat("".join(blocks[bs:be + 1])):
+                        errors.append(f"{qp}: quote_flat 未出现在 blocks[{bs}..{be}] 提取文本")
+                quotes.append({"block_start": bs, "block_end": be, "quote_flat": qf})
+            else:
+                page_no = q.get("page")
+                if not _is_int(page_no) or page_no <= 0:
+                    errors.append(f"{qp}: page 非法")
+                    valid_page = False
+                else:
+                    valid_page = not _is_int(pages) or page_no <= pages
+                    if not valid_page:
+                        errors.append(f"{qp}: page 超出 page_count")
+                if valid_page and _is_int(page_no) and sections is not None:
+                    if page_no not in sections:
+                        errors.append(f"{qp}: 提取文本缺少第 {page_no} 页标记")
+                    elif qf not in _flat(sections[page_no]):
+                        errors.append(f"{qp}: quote_flat 未出现在第 {page_no} 页提取文本")
+                quotes.append({"page": page_no, "quote_flat": qf})
         note = str(doc.get("note") or "").strip()
         nd = {
             "label": label, "title": title, "doc_date": doc_date, "kind": kind,
-            "source_url": url, "pdf_bytes": pdf_bytes, "page_count": pages,
-            "pdf_sha256": pdf_sha, "text_file": text_file,
+            "source_url": url, "file_format": file_format, "text_file": text_file,
             "text_sha256": text_sha, "fund_code": doc_fund_code or fund_code,
             "quotes": quotes,
         }
+        if file_format == "docx_ooxml":
+            nd.update({"file_extension": file_extension, "file_bytes": file_bytes,
+                       "file_sha256": file_sha})
+        else:
+            nd.update({"pdf_bytes": pdf_bytes, "page_count": pages,
+                       "pdf_sha256": pdf_sha})
         if article_url:
             nd["article_url"] = article_url
         if note:
@@ -200,8 +243,9 @@ def validate_manager_fee_manifest(manifest: Any, *,
     if manifest.get("research_only") is not True \
             or manifest.get("is_formal_advice") is not False:
         errors.append("manifest 研究沙盒标识非法（research_only/is_formal_advice）")
-    if str(manifest.get("phase") or "").strip() != PHASE:
-        errors.append(f"manifest phase 必须为 {PHASE}")
+    phase_val = str(manifest.get("phase") or "").strip()
+    if phase_val not in VALID_PHASES:
+        errors.append(f"manifest phase 必须为 {VALID_PHASES}")
     generated_at = str(manifest.get("generated_at") or "").strip()
     if not generated_at:
         errors.append("manifest generated_at 为空")
@@ -306,14 +350,12 @@ def validate_manager_fee_manifest(manifest: Any, *,
         cm_errors, cm = _validate_class_mapping(rule, idx, docs, bdir)
         errors.extend(cm_errors)
         detail_obj.update({
-            "phase": PHASE,
-            "source_type": "official_manager_pdf",
+            "phase": phase_val or PHASE,
             "disclaimer": str(detail_obj.get("disclaimer") or "").strip(),
             "share_class_label": str(rule.get("share_class_label") or ""),
             "evidence_basis": str(rule.get("evidence_basis") or ""),
             "documents": docs,
             "clause_quote": docs[0]["quotes"][0]["quote_flat"] if docs and docs[0]["quotes"] else "",
-            "pdf_sha256": docs[0]["pdf_sha256"] if docs else "",
             "text_sha256": docs[0]["text_sha256"] if docs else "",
             "fixed_fee_tiers": fixed_fees,
             "purchase_tier_count": len(purchase),
@@ -321,6 +363,19 @@ def validate_manager_fee_manifest(manifest: Any, *,
             "effective_from": None,
             "effective_to": None,
         })
+        if docs and docs[0].get("file_format") == "docx_ooxml":
+            detail_obj.update({
+                "source_type": "official_manager_docx_ooxml",
+                "file_format": "docx_ooxml",
+                "file_extension": docs[0]["file_extension"],
+                "file_bytes": docs[0]["file_bytes"],
+                "file_sha256": docs[0]["file_sha256"],
+            })
+        else:
+            detail_obj.update({
+                "source_type": "official_manager_pdf",
+                "pdf_sha256": docs[0]["pdf_sha256"] if docs else "",
+            })
         if cm is not None:
             detail_obj["class_mapping"] = cm
         rows: list[dict[str, Any]] = []
@@ -389,7 +444,11 @@ def plan_manager_fee_backfill(db_path: Path | str, manifest: Any, *,
                               ) -> dict[str, Any]:
     db = Path(db_path)
     validated = validate_manager_fee_manifest(manifest, base_dir=evidence_base_dir)
-    base = {"phase": PHASE, "research_only": True, "is_formal_advice": False,
+    phase_val = (str(manifest.get("phase") or PHASE).strip()
+                 if isinstance(manifest, Mapping) else PHASE)
+    if phase_val not in VALID_PHASES:
+        phase_val = PHASE
+    base = {"phase": phase_val, "research_only": True, "is_formal_advice": False,
             "valid": validated["valid"], "errors": validated["errors"]}
     empty_summary = {"planned_insert_shares": 0, "planned_insert_rows": 0,
                      "skip_existing_shares": 0, "skip_existing_rows": 0,
