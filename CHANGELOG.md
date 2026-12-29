@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-29 — 维护/W18：修复每日流水线自动提交后 summary 回写导致工作区脏 + 残余质量记录只读核验
+- 用户“你先做你能做的部分吧”；基线 `1cb6ce6`（W17）。只读 DB、未写库/无新备份、未改 `app/gates.py`/schema。
+- 问题与修复：`scripts/daily_formal_pipeline.py` 原在 `_git_autocommit_push` 后把 `summary["git"]` 再次 `_write_summary`，导致每轮 09:00 流水线成功后 `reports/daily_pipeline/latest.json` 与 `daily_pipeline_{date}.json` 立即出现未提交修改（今日 0336819 后残留 2 文件，仅新增 git 字段）。已移除提交后回写，git 结果仅写 `logs/daily_pipeline.log`（gitignored）与 `_log` 输出；`--no-git` 行为不变；两文件已恢复到 `0336819` 提交版本（无业务数据丢失）；定时任务注册未改。
+- 测试：新增 `tests/test_daily_formal_pipeline.py::test_git_result_logged_not_rewritten_into_tracked_summary`（断言 git 调用时及调用后 summary/latest 均不含 git 字段、日志含 `git: committed=True` 与 origin 推送）；流水线专项 **6 passed in 14.56s**；`compileall` rc 0；违禁词扫描 0。
+- 残余质量记录只读核验：`fund_data_quality` 非 ok 5 条（2 missing + 3 warning）仍与库内现状一致——61 清盘名录无数据源、63 支付宝状态无可靠证据、64 050002 缺口 2003-08-26→2003-09-26（31 日）、65 000001 缺口 2002-02-08→2002-02-25（17 日）、66 000037 缺口 2013-06-20→2020-04-22（2,498 日）；按规则不填充行情/不伪造，状态保持。证据 `reports/evidence/w18_pipeline_clean_2026-12-29/`（`residual_quality_audit_2026-12-29.json`、`db_state_w18.json`）。
+- 正式库未写入：415,010,816 字节、SHA `6a59f505…`、integrity ok、FK 0、60 表、最新净值 2026-12-28、`fund_nav_daily=313,118`、11 表指纹 `bf7ae4d9…`；最近完整回归 W17 5227 passed（本次仅脚本/测试小修未重跑全量）。报告 `reports/w18_daily_pipeline_clean_autocommit.md`。
+
 ## 2026-12-29 — 维护/W17：W16 后完整 pytest 全量回归收口（5227 passed，正式库未变）
 - 按 W16 报告与复核建议执行完整回归：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q` → **5227 passed, 1 warning in 1683.82s (0:28:03)**，退出码 0（0 failed / 0 skipped；唯一 warning 为第三方 `StarletteDeprecationWarning`）；较 W15 完整（5223 passed）新增 W16 4 项全部通过，W16 OOXML 模块扩展 + 501035 新增 9 行费用与今日 12-28 净值增量（313,118 行）后无历史基线漂移。
 - 只读复检（as_of 2026-12-29）：正式库前后快照一致（415,010,816 字节、SHA `6a59f505…`、mtime_ns `1798510348256207500` 不变、integrity ok、FK 0、60 表、最新净值 2026-12-28、`fund_nav_daily=313,118`、11 表指纹 `bf7ae4d9…`）；覆盖审计 `audit_w17.*`（PR 141/149、SS 145/149、gaps 仅 portfolio_holdings_empty）、3B-46 优先级 `priorities_w17/`（P1 peer 11、P2 3：quality 5 / PR 8 / SS 4、P3 1）、3B-47 就绪度 `readiness_w17/`（blocked 4：gates_open、validation_samples 0/3、data_completeness_p1 1 项、data_quality_non_ok 5；通过 nav 滞后 1 天、stability 3/3、peer high 3/25）均与 W16 一致；三门禁 false / static_closed；`JjAgentDailyPipeline` State Ready，下次 2026-12-30 09:00 处理 12-29 收盘。

@@ -427,13 +427,12 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_git:
             try:
                 git_res = _git_autocommit_push(day)
-                summary["git"] = git_res
                 _log(f"git: committed={git_res.get('committed')} "
                      f"pushes={git_res.get('pushes')}")
             except Exception as exc:  # noqa: BLE001
-                summary["git"] = {"error": f"{type(exc).__name__}: {exc}"}
-                _log(f"git error: {summary['git']['error']}")
-            _write_summary(summary)
+                _log(f"git error: {type(exc).__name__}: {exc}")
+            # 不在自动提交后回写受版本控制的 summary 文件，避免工作区永久处于已修改状态；
+            # git 推送结果记录在 logs/daily_pipeline.log（gitignored）。
         return 0
     except Exception as exc:  # noqa: BLE001
         summary["status"] = "failed"

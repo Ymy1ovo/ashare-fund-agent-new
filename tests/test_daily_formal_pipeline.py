@@ -133,3 +133,64 @@ def test_finite_or_none_sanitizes_nan_and_inf():
     assert _finite_or_none("not-a-number") is None
     assert _finite_or_none("1.25") == 1.25
     assert _finite_or_none(2) == 2.0
+
+
+def test_git_result_logged_not_rewritten_into_tracked_summary(tmp_path, monkeypatch):
+    """W18：自动提交后不再回写 summary，避免工作区出现永久未提交修改。"""
+    db = tmp_path / "pipeline.db"
+    c = sqlite3.connect(db)
+    c.execute("CREATE TABLE fund_nav_daily (nav_date TEXT)")
+    c.execute("INSERT INTO fund_nav_daily VALUES ('2026-12-24')")
+    c.commit()
+    c.close()
+    monkeypatch.setattr(DP, "SUMMARY_DIR", tmp_path / "summary")
+    monkeypatch.setattr(DP, "LOG_PATH", tmp_path / "logs" / "pipeline.log")
+    monkeypatch.setattr(DP, "_trading_day_status", lambda *a: (True, "mock"))
+    monkeypatch.setattr(DP, "_file_sha", lambda p: "sha-mock")
+    monkeypatch.setattr(DP, "backup_database",
+                        lambda *a, **k: tmp_path / "backup.db")
+    monkeypatch.setattr(DP, "_prune_daily_backups", lambda *a: [])
+    monkeypatch.setattr(DP, "_share_codes",
+                        lambda *a, **k: ["000001", "000002"])
+    monkeypatch.setattr(
+        DP, "_refresh_formal_nav",
+        lambda db_path, codes: {
+            "requested": len(codes), "status_counts": {"refreshed": len(codes)},
+            "rows_inserted_or_updated": 1, "results": []})
+    monkeypatch.setattr(DP, "_run_forward",
+                        lambda day, skip: {"skipped": True, "reason": "mock"})
+    monkeypatch.setattr(
+        DP, "_archive_snapshots",
+        lambda *a, **k: {"results": [], "archived": 0, "skipped": 0, "errors": 0})
+    monkeypatch.setattr(
+        DP, "build_formal_readiness",
+        lambda *a, **k: {
+            "status": "blocked", "ready_for_formal_investment": False,
+            "blocking_reason_count": 1,
+            "checks": [{"key": "gates_open", "passed": False}],
+            "summary": {"lag_days": 1}})
+    git_calls = []
+
+    def fake_git(day):
+        git_calls.append(day)
+        # git 被调用时 summary 已写入且不含 git 字段（提交后不再回写）
+        out = json.loads((tmp_path / "summary" / "daily_pipeline_2026-12-25.json")
+                         .read_text(encoding="utf-8"))
+        assert out["status"] == "ok"
+        assert "git" not in out
+        return {"committed": True, "pushes": {"origin": {"ok": True}}}
+
+    monkeypatch.setattr(DP, "_git_autocommit_push", fake_git)
+    rc = DP.main(["--date", "2026-12-25", "--db", str(db)])
+    assert rc == 0
+    assert git_calls == ["2026-12-25"]
+    out = json.loads((tmp_path / "summary" / "daily_pipeline_2026-12-25.json")
+                     .read_text(encoding="utf-8"))
+    assert out["status"] == "ok"
+    assert "git" not in out
+    latest = json.loads((tmp_path / "summary" / "latest.json")
+                        .read_text(encoding="utf-8"))
+    assert "git" not in latest
+    log_text = (tmp_path / "logs" / "pipeline.log").read_text(encoding="utf-8")
+    assert "git: committed=True" in log_text
+    assert "origin" in log_text

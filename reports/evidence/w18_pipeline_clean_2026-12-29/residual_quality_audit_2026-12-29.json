@@ -1,0 +1,111 @@
+{
+  "phase": "W18",
+  "captured_at": "2026-12-29T18:34:41+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "non_ok_count": 5,
+  "status_counts": {
+    "missing": 2,
+    "warning": 3
+  },
+  "conclusion": "W18 只读复核 5 条非 ok 质量记录：2 条缺数据源、3 条历史 NAV >15 日缺口仍存在；按规则不填充行情/不伪造，质量状态保持 5 条非 ok（2 missing + 3 warning）。",
+  "records": [
+    {
+      "quality_id": 61,
+      "table_name": "fund_lifecycle_events",
+      "record_key": "global:liquidated_names",
+      "check_name": "liquidated_fund_list_missing",
+      "status": "missing",
+      "detail": "当前无清盘基金名录数据源，survivorship_bias_unresolved 未解决",
+      "severity": "warning",
+      "checked_at": "2026-11-19T13:42:20",
+      "w18_audit_conclusion": "清盘基金名录仍无完整官方名录数据源（fund_lifecycle_events 仅公告事件、非全量名录；survivorship_bias_unresolved 保持），不改状态。"
+    },
+    {
+      "quality_id": 63,
+      "table_name": "fund_subscription_status",
+      "record_key": "global:alipay",
+      "check_name": "alipay_purchasable_unknown",
+      "status": "missing",
+      "detail": "支付宝可购买状态无可靠证据，全部保持 unknown",
+      "severity": "info",
+      "checked_at": "2026-11-19T13:42:20",
+      "w18_audit_conclusion": "支付宝可购买状态仍无可靠证据，全部保持 unknown，不改状态。"
+    },
+    {
+      "quality_id": 64,
+      "table_name": "fund_nav_daily",
+      "record_key": "050002:gap",
+      "check_name": "nav_gap_over_15d",
+      "status": "warning",
+      "detail": "接入时发现 1 处 >15 天缺口",
+      "severity": "warning",
+      "checked_at": "2026-11-23T13:23:47",
+      "gap_verification": {
+        "share_class_code": "050002",
+        "share_class_id": 96,
+        "rows": 5670,
+        "first_date": "2003-08-26",
+        "last_date": "2026-12-28",
+        "gaps_over_15d": [
+          {
+            "from": "2003-08-26",
+            "to": "2003-09-26",
+            "calendar_days": 31
+          }
+        ]
+      },
+      "w18_audit_conclusion": "050002 历史 NAV 仍存在 2003-08-26→2003-09-26（31 自然日）缺口；按规则不填充缺失行情，warning 保持。"
+    },
+    {
+      "quality_id": 65,
+      "table_name": "fund_nav_daily",
+      "record_key": "000001:gap",
+      "check_name": "nav_gap_over_15d",
+      "status": "warning",
+      "detail": "接入时发现 1 处 >15 天缺口",
+      "severity": "warning",
+      "checked_at": "2026-11-24T10:29:22",
+      "gap_verification": {
+        "share_class_code": "000001",
+        "share_class_id": 105,
+        "rows": 6075,
+        "first_date": "2001-12-18",
+        "last_date": "2026-12-28",
+        "gaps_over_15d": [
+          {
+            "from": "2002-02-08",
+            "to": "2002-02-25",
+            "calendar_days": 17
+          }
+        ]
+      },
+      "w18_audit_conclusion": "000001 历史 NAV 仍存在 2002-02-08→2002-02-25（17 自然日，春节区间）缺口；按规则不填充缺失行情，warning 保持。"
+    },
+    {
+      "quality_id": 66,
+      "table_name": "fund_nav_daily",
+      "record_key": "000037:gap",
+      "check_name": "nav_gap_over_15d",
+      "status": "warning",
+      "detail": "接入时发现 1 处 >15 天缺口",
+      "severity": "warning",
+      "checked_at": "2026-11-24T10:31:23",
+      "gap_verification": {
+        "share_class_code": "000037",
+        "share_class_id": 122,
+        "rows": 1626,
+        "first_date": "2013-06-20",
+        "last_date": "2026-12-28",
+        "gaps_over_15d": [
+          {
+            "from": "2013-06-20",
+            "to": "2020-04-22",
+            "calendar_days": 2498
+          }
+        ]
+      },
+      "w18_audit_conclusion": "000037 历史 NAV 仍存在 2013-06-20→2020-04-22（2,498 自然日）缺口；按规则不填充缺失行情，warning 保持。"
+    }
+  ]
+}

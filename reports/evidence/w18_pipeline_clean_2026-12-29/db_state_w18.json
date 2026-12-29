@@ -1,0 +1,26 @@
+{
+  "phase": "W18",
+  "captured_at": "2026-12-29T18:34:41+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_size_bytes": 415010816,
+  "db_sha256": "6a59f505aab269c87ab3bf534a614ed13ddcd9c8c9d76b098b629336bd19782c",
+  "mtime_ns": 1798510348256207500,
+  "latest_nav_date": "2026-12-28",
+  "nav_rows": 313118,
+  "fingerprint_sha256": "bf7ae4d914b087b3cec33d63097f06cee68ba31454536c77e268187c6ece37e6",
+  "fingerprint_row_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 313118,
+    "fund_dividends": 376,
+    "fund_manager_history": 35,
+    "fund_aum_history": 683,
+    "fund_fee_rules": 1192,
+    "fund_subscription_status": 12,
+    "fund_lifecycle_events": 49,
+    "fund_data_quality": 34,
+    "fund_holding_period_rules": 12
+  }
+}
