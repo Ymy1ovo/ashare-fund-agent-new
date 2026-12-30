@@ -1,0 +1,14 @@
+{
+  "run_id": 1,
+  "total_codes": 31927,
+  "processed_codes": 31927,
+  "ok_codes": 30127,
+  "empty_codes": 1794,
+  "failed_codes": 6,
+  "rows_written": 35631729,
+  "elapsed_seconds": 3250.1,
+  "status": "completed_with_errors",
+  "market_db_path": "D:\\ymy\\jj-agent\\data\\market_agent.db",
+  "research_only": true,
+  "is_formal_advice": false
+}

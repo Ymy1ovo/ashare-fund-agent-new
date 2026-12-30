@@ -36,6 +36,7 @@ from app.database.indicators import (
 from app.logging_config import setup_logging
 from app.api.portfolio import router as portfolio_router
 from app.api.fund_research import router as fund_research_router
+from app.api.market_agent import router as market_agent_router
 from app import gates as gate_module
 
 
@@ -82,6 +83,7 @@ app = FastAPI(
 
 app.include_router(portfolio_router)
 app.include_router(fund_research_router)
+app.include_router(market_agent_router)
 
 
 @app.get("/health")

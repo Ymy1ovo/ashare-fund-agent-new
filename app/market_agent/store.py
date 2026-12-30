@@ -221,7 +221,7 @@ def ensure_market_schema(db_path: Path | str | None = None, *,
                          formal_db_path: Path | str | None = None) -> Path:
     conn = connect_market_db(db_path, read_only=False, formal_db_path=formal_db_path)
     try:
-        conn.executescript(SCHEMA_SQL)
+        _ensure_schema_on_conn(conn)
         conn.commit()
     finally:
         conn.close()
@@ -230,6 +230,18 @@ def ensure_market_schema(db_path: Path | str | None = None, *,
 
 def _ensure_schema_on_conn(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_SQL)
+    from app.market_agent.schema_w26 import W26_SCHEMA_SQL
+    conn.executescript(W26_SCHEMA_SQL)
+    # 幂等补列（已有市场库升级）
+    try:
+        cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(market_fund_metrics)")}
+        if cols:
+            if "outlier_days" not in cols:
+                conn.execute("ALTER TABLE market_fund_metrics ADD COLUMN outlier_days INTEGER NOT NULL DEFAULT 0")
+            if "quality_flag" not in cols:
+                conn.execute("ALTER TABLE market_fund_metrics ADD COLUMN quality_flag TEXT")
+    except sqlite3.Error:
+        pass
 
 
 # ---------------------------------------------------------------------------
@@ -1364,6 +1376,92 @@ def seed_strategy_history(
         **save_result,
         "codes": summary_codes,
         "errors": errors,
+        "research_only": RESEARCH_ONLY,
+        "is_formal_advice": IS_FORMAL_ADVICE,
+    }
+
+
+def rebuild_strategy_history_from_market(
+    market_db_path: Path | str | None = None,
+    *,
+    formal_db_path: Path | str | None = None,
+    now: str | None = None,
+) -> dict[str, Any]:
+    """用独立市场库的全市场历史净值（含分红再投日增长率）重建 6 只策略候选历史。
+
+    统一口径，避免正式库个别历史分红记录与公开净值序列不一致；不写正式库。
+    """
+    from app.market_agent.strategy import CANDIDATES
+
+    db_path = _resolve_path(market_db_path, default_market_db_path())
+    ts = now or now_iso()
+    if not db_path.exists():
+        raise MarketAgentError(f"市场库不存在: {db_path}")
+    conn = connect_market_db(db_path, read_only=True)
+    histories: dict[str, list[dict[str, Any]]] = {}
+    meta_rows: list[dict[str, Any]] = []
+    summary_codes: dict[str, Any] = {}
+    try:
+        if not _table_exists(conn, "market_fund_nav_history"):
+            raise MarketAgentError("market_fund_nav_history 表不存在，请先运行 ingest-history")
+        for cand in CANDIDATES:
+            code = cand["fund_code"]
+            rows = conn.execute(
+                """
+                SELECT n.nav_date, n.unit_nav, n.acc_nav, n.daily_return
+                FROM market_fund_nav_history n
+                WHERE n.fund_code=? AND n.unit_nav IS NOT NULL
+                ORDER BY n.nav_date
+                """,
+                (code,),
+            ).fetchall()
+            if len(rows) < 200:
+                raise MarketAgentError(f"候选 {code} 在全市场历史中不足 200 条（{len(rows)}）")
+            tri = 1.0
+            prev_unit = None
+            out_rows = []
+            for i, r in enumerate(rows):
+                day, unit, acc, dr = r["nav_date"], r["unit_nav"], r["acc_nav"], r["daily_return"]
+                ret = dr
+                if ret is None and i > 0 and unit is not None and prev_unit and prev_unit > 0:
+                    ret = float(unit) / prev_unit - 1.0
+                if i > 0:
+                    tri *= (1.0 + (float(ret) if ret is not None else 0.0))
+                if unit is not None:
+                    prev_unit = float(unit)
+                out_rows.append({
+                    "trade_date": day,
+                    "unit_nav": float(unit),
+                    "acc_nav": float(acc) if acc is not None else None,
+                    "dividend_per_share": 0.0,
+                    "total_return_index": round(tri, 10),
+                    "source": "market_fund_nav_history",
+                })
+            histories[code] = out_rows
+            meta_rows.append({
+                "fund_code": code,
+                "fund_name": cand.get("fund_name") or code,
+                "asset_class": cand.get("asset_class"),
+                "role": cand.get("role"),
+                "base_weight": cand.get("base_weight"),
+                "source": "market_fund_nav_history",
+                "note": "由独立市场库全市场历史净值与分红再投日增长率统一重建",
+            })
+            summary_codes[code] = {
+                "rows": len(out_rows),
+                "start_date": out_rows[0]["trade_date"],
+                "end_date": out_rows[-1]["trade_date"],
+                "source": "market_fund_nav_history",
+            }
+    finally:
+        conn.close()
+    save_result = save_strategy_history(
+        db_path, histories, meta_rows, formal_db_path=formal_db_path, fetched_at=ts,
+    )
+    return {
+        **save_result,
+        "codes": summary_codes,
+        "errors": [],
         "research_only": RESEARCH_ONLY,
         "is_formal_advice": IS_FORMAL_ADVICE,
     }

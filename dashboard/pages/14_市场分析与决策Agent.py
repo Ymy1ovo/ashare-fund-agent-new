@@ -25,6 +25,12 @@ from app.market_agent.agent import (  # noqa: E402
     diagnose_holdings,
     render_holdings_markdown,
 )
+from app.market_agent.analytics import (  # noqa: E402
+    compute_all_market_metrics,
+    get_metrics_status,
+)
+from app.market_agent.decision import build_decision, render_decision_markdown  # noqa: E402
+from app.market_agent.history_ingest import update_history_from_snapshot  # noqa: E402
 from app.market_agent.market_analysis import (  # noqa: E402
     analyze_market,
     build_daily_brief,
@@ -90,6 +96,14 @@ def build_page_context(
         strategy_result.get("target_portfolio") if strategy_result else
         build_target_portfolio(market_db, histories=histories or None, formal_db_path=formal_db)
     )
+    metrics_status = get_metrics_status(market_db)
+    decision: dict[str, Any] | None = None
+    decision_error: str | None = None
+    if metrics_status.get("metrics_rows"):
+        try:
+            decision = build_decision(market_db, reference_strategy_result=strategy_result)
+        except Exception as exc:  # pragma: no cover - 页面容错
+            decision_error = f"{type(exc).__name__}: {exc}"
     brief = None
     brief_error = None
     try:
@@ -111,6 +125,9 @@ def build_page_context(
         "strategy_result": strategy_result,
         "strategy_error": strategy_error,
         "target_portfolio": target_portfolio,
+        "metrics_status": metrics_status,
+        "decision": decision,
+        "decision_error": decision_error,
         "brief": brief,
         "brief_error": brief_error,
     }
@@ -160,6 +177,51 @@ def _target_table(target: dict[str, Any] | None) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _decision_target_table(decision: dict[str, Any] | None) -> pd.DataFrame:
+    if not decision:
+        return pd.DataFrame()
+    target = decision.get("target_portfolio") or {}
+    rows = []
+    for c in target.get("constituents") or []:
+        m = c.get("metrics") or {}
+        rows.append({
+            "代码": c.get("fund_code"),
+            "名称": c.get("fund_name"),
+            "资产桶": c.get("sleeve_name"),
+            "趋势信号": c.get("signal_text"),
+            "目标权重(%)": round(float(c.get("target_weight") or 0.0) * 100, 2),
+            "近1个月(%)": round(float(m["return_1m"]) * 100, 2) if m.get("return_1m") is not None else None,
+            "近1年(%)": round(float(m["return_1y"]) * 100, 2) if m.get("return_1y") is not None else None,
+            "近3年(%)": round(float(m["return_3y"]) * 100, 2) if m.get("return_3y") is not None else None,
+            "最大回撤3年(%)": round(float(m["max_drawdown_3y"]) * 100, 2) if m.get("max_drawdown_3y") is not None else None,
+            "夏普3年": m.get("sharpe_3y"),
+            "综合评分": m.get("score_composite"),
+            "申购状态": c.get("purchase_status") or "unknown",
+        })
+    return pd.DataFrame(rows)
+
+
+def _type_rotation_table(decision: dict[str, Any] | None) -> pd.DataFrame:
+    if not decision:
+        return pd.DataFrame()
+    mv = decision.get("market_view") or {}
+    rotation = mv.get("type_rotation") or {}
+    rows = []
+    for item in rotation.get("rows") or []:
+        rows.append({
+            "类型": item.get("fund_type"),
+            "基金数": item.get("fund_count"),
+            "有1年数据": item.get("with_1y_count"),
+            "近1月中位(%)": round(float(item.get("median_return_1m") or 0) * 100, 2) if item.get("median_return_1m") is not None else None,
+            "近3月中位(%)": round(float(item.get("median_return_3m") or 0) * 100, 2) if item.get("median_return_3m") is not None else None,
+            "近6月中位(%)": round(float(item.get("median_return_6m") or 0) * 100, 2) if item.get("median_return_6m") is not None else None,
+            "近1年中位(%)": round(float(item.get("median_return_1y") or 0) * 100, 2) if item.get("median_return_1y") is not None else None,
+            "近3年中位(%)": round(float(item.get("median_return_3y") or 0) * 100, 2) if item.get("median_return_3y") is not None else None,
+            "近3年最大回撤中位(%)": round(float(item.get("median_max_drawdown_3y") or 0) * 100, 2) if item.get("median_max_drawdown_3y") is not None else None,
+        })
+    return pd.DataFrame(rows[:25])
+
+
 def _curve_df(strategy_result: dict[str, Any] | None) -> pd.DataFrame:
     if not strategy_result:
         return pd.DataFrame()
@@ -182,19 +244,29 @@ def main() -> None:
     st.warning(gate_banner_text(gates))
     st.caption(
         "数据来源：全市场基金清单与最新净值/申赎快照来自公开数据接口 AKShare（写入独立 "
-        "`data/market_agent.db`，不修改正式库 `data/fund_agent.db`）；策略候选历史来自正式深度库"
-        "（只读）与公开基金历史接口。"
+        "`data/market_agent.db`，不修改正式库 `data/fund_agent.db`）；全市场历史净值/指标、"
+        "策略候选历史与正式深度库（只读）分层存储。"
     )
 
-    col_btn1, col_btn2, _sp = st.columns([1.2, 1.2, 4.6])
+    col_btn1, col_btn2, col_btn3, _sp = st.columns([1.2, 1.2, 1.4, 4.0])
     with col_btn1:
         if st.button("刷新全市场快照", key="ma_refresh_universe", type="primary"):
             with st.spinner("正在抓取全市场基金清单与最新净值快照（约 3-5 秒）..."):
                 try:
                     res = refresh_market_universe(market_db_path, formal_db_path=formal_db_path)
+                    appended = None
+                    try:
+                        appended = update_history_from_snapshot(
+                            market_db_path, snapshot_date=res["snapshot_date"],
+                            formal_db_path=formal_db_path,
+                        )
+                    except Exception:
+                        appended = None
                     st.success(
                         f"已刷新：快照日期 {res['snapshot_date']}，基金清单 {res['universe_total']:,} 只，"
                         f"净值快照 {res['snapshot_total']:,} 只。"
+                        + (f" 已追加历史 {appended.get('new_rows', 0):,} 行。"
+                           if isinstance(appended, dict) else "")
                     )
                     st.rerun()
                 except Exception as exc:
@@ -210,6 +282,18 @@ def main() -> None:
                     st.rerun()
                 except Exception as exc:
                     st.error(f"策略候选历史刷新失败：{type(exc).__name__}: {exc}")
+    with col_btn3:
+        if st.button("重算全市场历史指标", key="ma_compute_metrics"):
+            with st.spinner("正在计算全市场历史指标、市场宽度与类型轮动（数万只基金，可能需要数分钟）..."):
+                try:
+                    res = compute_all_market_metrics(market_db_path, print_progress=False)
+                    st.success(
+                        f"已完成：{res['funds_processed']:,} 只基金，历史宽度 {res['breadth_days']:,} 个交易日，"
+                        f"类型指标 {res['type_count']:,} 类。"
+                    )
+                    st.rerun()
+                except Exception as exc:
+                    st.error(f"全市场指标计算失败：{type(exc).__name__}: {exc}")
 
     context = build_page_context(market_db_path, formal_db_path)
     snapshot = context["snapshot"]
@@ -217,6 +301,8 @@ def main() -> None:
     strategy_result = context["strategy_result"]
     target = context["target_portfolio"]
     brief = context["brief"]
+    metrics_status = context["metrics_status"]
+    decision = context["decision"]
 
     st.header("一、全市场基金快照")
     if not snapshot:
@@ -240,6 +326,14 @@ def main() -> None:
         c8.metric("申购可办理占比",
                   format_pct((analysis.get("trade_status") or {}).get("purchase_allowed_ratio"), 1))
         st.caption(f"抓取时间：{snapshot.get('fetched_at')}；数据来源：{snapshot.get('source')}")
+        if metrics_status.get("metrics_rows") or metrics_status.get("history_rows"):
+            h1, h2, h3, h4 = st.columns(4)
+            h1.metric("全市场历史基金", f"{int(metrics_status.get('history_funds') or 0):,} 只")
+            h2.metric("历史净值记录", f"{int(metrics_status.get('history_rows') or 0):,} 条")
+            h3.metric("历史区间",
+                      f"{metrics_status.get('history_min_date') or 'unknown'} ~ "
+                      f"{metrics_status.get('history_max_date') or 'unknown'}")
+            h4.metric("已计算指标基金", f"{int(metrics_status.get('metrics_rows') or 0):,} 只")
         st.subheader("各类型基金表现（按数量前 20）")
         type_df = _type_table(snapshot)
         if not type_df.empty:
@@ -272,6 +366,20 @@ def main() -> None:
             st.caption(f"注意：{w}")
     else:
         st.info(analysis.get("message") or "暂无市场分析数据。")
+
+    if decision:
+        reg = (decision.get("market_view") or {}).get("regime") or {}
+        st.subheader("全市场中长期状态与类型轮动（全市场历史指标）")
+        if reg.get("available"):
+            st.info(f"{reg.get('regime_label')}（评分 {reg.get('regime_score')}）：{reg.get('explanation')}")
+        rot_df = _type_rotation_table(decision)
+        if not rot_df.empty:
+            st.dataframe(rot_df, width="stretch", hide_index=True)
+        else:
+            st.caption("类型轮动表为空（等待全市场历史指标计算完成）。")
+    elif metrics_status.get("history_rows") and not metrics_status.get("metrics_rows"):
+        st.info("已抓取全市场历史净值，但尚未计算指标；可点击上方“重算全市场历史指标”或运行 "
+                "`python scripts/run_market_agent.py compute-metrics`。")
 
     st.header(f"三、{STRATEGY_NAME}")
     if strategy_result:
@@ -365,10 +473,43 @@ def main() -> None:
             "`python scripts/run_market_agent.py refresh-strategy`。"
         )
 
+    st.subheader("全市场决策选基（研究沙盒）")
+    if decision:
+        dec_target = decision.get("target_portfolio") or {}
+        if dec_target.get("available"):
+            dec_df = _decision_target_table(decision)
+            if not dec_df.empty:
+                st.dataframe(dec_df, width="stretch", hide_index=True)
+            risk = decision.get("portfolio_risk") or {}
+            if risk.get("available"):
+                st.caption(
+                    f"目标组合历史风险（{risk.get('start_date')} ~ {risk.get('end_date')}）：年化 "
+                    f"{format_pct(risk.get('cagr'))}；最大回撤 {format_pct(risk.get('max_drawdown'))}；"
+                    f"年化波动 {format_pct(risk.get('annualized_volatility'))}；夏普 {risk.get('sharpe_ratio')}；"
+                    f"情景压力估算 {format_pct((risk.get('stress_test') or {}).get('portfolio_impact'))}")
+            goal = decision.get("goal_assessment") or {}
+            if goal:
+                st.caption(
+                    f"目标评估：目标 {format_pct(goal.get('target_annual_return'))}，历史参考回测 "
+                    f"{format_pct(goal.get('reference_backtest_cagr'))}（{goal.get('status')}）。")
+            for w in decision.get("warnings") or []:
+                st.caption(f"提示：{w}")
+            with st.expander("查看全市场决策研究报告 Markdown"):
+                st.markdown(render_decision_markdown(decision))
+        else:
+            st.info(dec_target.get("message") or "全市场决策目标组合不可用。")
+    else:
+        st.info(
+            "尚无全市场历史指标，无法生成全市场选基决策。请先运行全量历史抓取（"
+            "`python scripts/run_market_agent.py ingest-history`）并计算指标（compute-metrics），"
+            "或等待页面顶部“重算全市场历史指标”。"
+        )
+
     st.header("四、Agent 问答与持仓诊断")
     st.caption(
         "示例问题：“今天市场什么状态？哪些类型涨得好？”、“8% 策略怎么配置？回测和回撤如何？”、"
-        "“查一下 000216”；或在下方粘贴持仓 JSON（如 {\"110020\": 0.5, \"000015\": 0.5}）做偏离诊断。"
+        "“现在全市场决策方案是什么？”、“近3年收益最高的股票基金前10”、"
+        "“对比 110020 和 000051”、“查一下 000216”；或在下方粘贴持仓 JSON 做偏离诊断。"
     )
     question = st.text_input(
         "向 Agent 提问",

@@ -279,6 +279,17 @@ def build_daily_brief(
         "is_formal_advice": IS_FORMAL_ADVICE,
         "disclaimer": RESEARCH_DISCLAIMER,
     }
+    decision_payload = None
+    try:
+        from app.market_agent.analytics import get_metrics_status
+        if get_metrics_status(market_db_path).get("metrics_rows"):
+            from app.market_agent.decision import build_decision
+            decision_payload = build_decision(
+                market_db_path, reference_strategy_result=strategy_result,
+            )
+    except (MarketAgentError, OSError, ValueError, sqlite3.Error):
+        decision_payload = None
+    payload["decision"] = decision_payload
     markdown = render_brief_markdown(payload)
     payload["markdown_length"] = len(markdown)
     saved = False
@@ -447,16 +458,69 @@ def render_brief_markdown(payload: Mapping[str, Any]) -> str:
             for w in target["warnings"]:
                 lines.append(f"- {w}")
         lines.append("")
+    dec = payload.get("decision") or {}
+    if dec:
+        mv = dec.get("market_view") or {}
+        reg = mv.get("regime") or {}
+        target_dec = dec.get("target_portfolio") or {}
+        risk = dec.get("portfolio_risk") or {}
+        goal = dec.get("goal_assessment") or {}
+        lines.extend([
+            "## 六、全市场历史状态与决策选基（全市场历史指标）",
+            f"- 中期状态：{reg.get('regime_label', 'unknown')}（评分 {reg.get('regime_score')}）；"
+            f"{reg.get('explanation', '')}",
+        ])
+        if mv.get("type_rotation_leaders_1y"):
+            lines.append("- 近1年类型中位收益领先：" + "；".join(
+                f"{x['fund_type']} {format_pct(x.get('median_return_1y'))}"
+                for x in mv["type_rotation_leaders_1y"][:5]))
+        if mv.get("type_rotation_laggards_1y"):
+            lines.append("- 近1年类型中位收益落后：" + "；".join(
+                f"{x['fund_type']} {format_pct(x.get('median_return_1y'))}"
+                for x in mv["type_rotation_laggards_1y"][:5]))
+        dec_const = target_dec.get("constituents") or []
+        if dec_const:
+            lines.append("")
+            lines.append(f"全市场决策目标组合（截至 {target_dec.get('as_of')}）：")
+            dec_rows = []
+            for c in dec_const:
+                m = c.get("metrics") or {}
+                dec_rows.append([
+                    c.get("fund_code"), c.get("fund_name"), c.get("sleeve_name"),
+                    c.get("signal_text"), format_pct(c.get("target_weight"), 1),
+                    format_pct(m.get("return_1y")), format_pct(m.get("return_3y")),
+                    format_pct(m.get("max_drawdown_3y")),
+                    c.get("purchase_status") or "unknown",
+                ])
+            lines.append(_md_table(
+                ["代码", "名称", "资产桶", "趋势信号", "目标权重", "近1年", "近3年", "最大回撤3年", "申购状态"],
+                dec_rows,
+            ))
+        if risk.get("available"):
+            lines.append(
+                f"- 目标组合历史风险：年化 {format_pct(risk.get('cagr'))}，最大回撤 "
+                f"{format_pct(risk.get('max_drawdown'))}，年化波动 "
+                f"{format_pct(risk.get('annualized_volatility'))}，夏普 {risk.get('sharpe_ratio')}；"
+                f"压力情景估算 {format_pct((risk.get('stress_test') or {}).get('portfolio_impact'))}")
+        if goal:
+            lines.append(
+                f"- 目标评估：目标 {format_pct(goal.get('target_annual_return'))}，历史参考回测 "
+                f"{format_pct(goal.get('reference_backtest_cagr'))}（{goal.get('status')}）。"
+                f"{goal.get('note')}")
+        lines.append("")
     lines.extend([
-        "## 六、局限与声明",
-        "- 全市场快照为单日截面；深度历史与费率核对仅覆盖正式研究库及策略候选池，未对全市场逐只做长历史深灌。",
+        "## 七、局限与声明",
+        "- 全市场快照为单日截面；全市场历史净值与指标覆盖以历史抓取状态表为准，费率/持仓穿透仍仅覆盖正式研究库样本。",
+        "- 全市场筛选基于当前存续基金历史（存在幸存者偏差）；策略历史参考回测仅基于 6 只代表基金固定样本，当前选基与回测样本不完全相同。",
         "- 策略历史回测受数据起点、费用假设、T+1 执行简化与历史风格影响；8% 是目标值而非收益保证，未来可能显著低于历史结果。",
         "- QDII 等基金存在额度限制与净值披露延迟；目标配置表会标注最新申赎状态，仅供研究参考。",
         "",
-        "## 七、可以继续向 Agent 提问",
+        "## 八、可以继续向 Agent 提问",
         "- “今天市场什么状态？哪些类型涨得好？”",
         "- “8% 策略怎么配置？历史回撤多大？成本敏感吗？”",
-        "- “查一下 000216” 或 “查 110020 的净值和申赎状态”",
+        "- “现在全市场决策 / 全市场选基方案是什么？”",
+        "- “近3年收益最高的股票基金前10 / 最大回撤小于20%的指数基金”",
+        "- “对比 110020 和 000051” / “查一下 000216”",
         "- 粘贴持仓 JSON（代码→权重）询问“我的持仓偏离目标多少？”",
         "",
         "---",

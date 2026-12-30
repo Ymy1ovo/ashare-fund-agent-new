@@ -1,0 +1,1496 @@
+{
+  "strategy_id": "w26_full_universe_walkforward_v1",
+  "strategy_name": "8%目标·全市场历史选基回测（研究沙盒·月度动态选基）",
+  "target_annual_return": 0.08,
+  "start_date": "2017-01-03",
+  "end_date": "2026-12-29",
+  "run_date": "2026-12-29",
+  "universe_candidates": 473,
+  "universe_by_sleeve": {
+    "a_share_core": 96,
+    "a_share_dividend": 29,
+    "us_broad": 2,
+    "us_tech": 8,
+    "gold": 6,
+    "bond": 332
+  },
+  "metrics": {
+    "start_date": "2017-01-03",
+    "end_date": "2026-12-29",
+    "years": 9.9849,
+    "total_return": 1.415001,
+    "cagr": 0.092319,
+    "max_drawdown": -0.158829,
+    "annualized_volatility": 0.087097,
+    "sharpe_ratio": 0.7049,
+    "calmar_ratio": 0.5812,
+    "positive_years": 7,
+    "total_years": 10,
+    "yearly_returns": {
+      "2017": 0.122027,
+      "2018": -0.018241,
+      "2019": 0.153999,
+      "2020": 0.242428,
+      "2021": 0.129371,
+      "2022": -0.15462,
+      "2023": 0.081117,
+      "2024": 0.189598,
+      "2025": 0.271506,
+      "2026": -0.020617
+    },
+    "risk_free_rate": 0.02,
+    "turnover_total": 50.2352,
+    "turnover_per_year": 5.0311,
+    "rebalance_count": 119,
+    "cost_assumption_one_way": 0.002,
+    "target_annual_return": 0.08,
+    "excess_vs_target": 0.012319
+  },
+  "fixed_strategy_reference": {
+    "strategy_id": "w25_target8_global_multasset_trend_v1",
+    "start_date": "2017-01-03",
+    "end_date": "2026-12-29",
+    "cagr": 0.085627,
+    "max_drawdown": -0.125801,
+    "annualized_volatility": 0.074446,
+    "sharpe_ratio": 0.9106,
+    "benchmarks": {
+      "static_60_40": {
+        "label": "60%沪深300(110020)+40%纯债(000015) 月度再平衡",
+        "cagr": 0.041431,
+        "max_drawdown": -0.222567,
+        "annualized_volatility": 0.103866,
+        "sharpe_ratio": 0.2638,
+        "total_return": 0.499822
+      },
+      "csi300_100": {
+        "label": "100%沪深300(110020)",
+        "cagr": 0.038981,
+        "max_drawdown": -0.39455,
+        "annualized_volatility": 0.17397,
+        "sharpe_ratio": 0.1995,
+        "total_return": 0.46496
+      }
+    }
+  },
+  "rules": {
+    "signal_rule": "每月末：风险桶内先过滤价格>200日均线且200日均线上行，再按过去252日收益、252日夏普、126日动量截面分位综合评分选最高者；无效桶权重转入债券桶选前2只（60/40）",
+    "rebalance_rule": "月末信号，下一交易日（T+1）收盘执行；单边成本 0.20%",
+    "lookback_days": 252,
+    "slope_days": 20,
+    "sleeves": [
+      {
+        "key": "a_share_core",
+        "name": "A股核心宽基",
+        "base_weight": 0.15
+      },
+      {
+        "key": "a_share_dividend",
+        "name": "A股红利",
+        "base_weight": 0.1
+      },
+      {
+        "key": "us_broad",
+        "name": "美股宽基(标普500)",
+        "base_weight": 0.1
+      },
+      {
+        "key": "us_tech",
+        "name": "美股科技(纳指100)",
+        "base_weight": 0.25
+      },
+      {
+        "key": "gold",
+        "name": "黄金",
+        "base_weight": 0.25
+      },
+      {
+        "key": "bond",
+        "name": "债券防御",
+        "base_weight": 0.15
+      }
+    ],
+    "target_note": "8%为研究目标而非保证；历史回测不代表未来，存在幸存者偏差。"
+  },
+  "selected_history": [
+    {
+      "signal_date": "2024-12-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.96383,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001255"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000929"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000931",
+            "519675"
+          ],
+          "scores": [
+            0.919637,
+            0.919033
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-01-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.982418,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001255"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000929"
+          ],
+          "score": 0.92,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "510080",
+            "519669"
+          ],
+          "scores": [
+            0.932931,
+            0.922054
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-02-28",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160625"
+          ],
+          "score": 0.93913,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001188"
+          ],
+          "score": 0.96,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 0.885714,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000929"
+          ],
+          "score": 0.92,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "020002",
+            "261001"
+          ],
+          "scores": [
+            0.957704,
+            0.950453
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-03-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161211"
+          ],
+          "score": 0.91828,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001188"
+          ],
+          "score": 0.980952,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "us_tech": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.92,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.981269,
+            0.978248
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.5,
+      "bond_weight": 0.5
+    },
+    {
+      "signal_date": "2025-04-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161211"
+          ],
+          "score": 0.96,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001188"
+          ],
+          "score": 0.957143,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "us_tech": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.88,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000668",
+            "000931"
+          ],
+          "scores": [
+            0.967976,
+            0.960725
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.5,
+      "bond_weight": 0.5
+    },
+    {
+      "signal_date": "2025-05-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161211"
+          ],
+          "score": 0.964912,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001188"
+          ],
+          "score": 0.9375,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 0.914286,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000929"
+          ],
+          "score": 0.76,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "519669"
+          ],
+          "scores": [
+            0.974622,
+            0.972205
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-06-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161211"
+          ],
+          "score": 0.988506,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "210002"
+          ],
+          "score": 0.978947,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 0.914286,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.88,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.987915,
+            0.981873
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-07-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "001556"
+          ],
+          "score": 0.946237,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.933333,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.92,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.98852,
+            0.985498
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-08-29",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.96129,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 0.914286,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.84,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "000047"
+          ],
+          "scores": [
+            0.987915,
+            0.986707
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-09-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.978723,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 0.857143,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000216"
+          ],
+          "score": 0.76,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.985498,
+            0.981269
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-10-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.957895,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "000055"
+          ],
+          "score": 0.942857,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.72,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.985498,
+            0.982477
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-11-28",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.987234,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "000055"
+          ],
+          "score": 0.942857,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000216"
+          ],
+          "score": 0.72,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000014",
+            "261001"
+          ],
+          "scores": [
+            0.993958,
+            0.986707
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2025-12-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161613"
+          ],
+          "score": 0.937634,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "000055"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000216"
+          ],
+          "score": 0.72,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000014",
+            "000047"
+          ],
+          "scores": [
+            0.997583,
+            0.989728
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2026-01-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "001556"
+          ],
+          "score": 0.939785,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "539001"
+          ],
+          "score": 0.914286,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "000930"
+          ],
+          "score": 0.8,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000014",
+            "200013"
+          ],
+          "scores": [
+            0.99577,
+            0.992749
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2026-02-27",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "001556"
+          ],
+          "score": 0.969231,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.992,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 0.8,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "000055"
+          ],
+          "score": 0.942857,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "161116"
+          ],
+          "score": 0.92,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.983686,
+            0.98006
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2026-03-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161613"
+          ],
+          "score": 0.866667,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.96,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "us_tech": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "161116"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "261001",
+            "261101"
+          ],
+          "scores": [
+            0.991541,
+            0.985498
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.5,
+      "bond_weight": 0.5
+    },
+    {
+      "signal_date": "2026-04-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "161613"
+          ],
+          "score": 0.986364,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.981818,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 0.8,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 0.971429,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": true,
+          "selected": [
+            "161116"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000014",
+            "261001"
+          ],
+          "scores": [
+            0.990332,
+            0.983686
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.85,
+      "bond_weight": 0.15
+    },
+    {
+      "signal_date": "2026-05-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.997531,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.984615,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000014",
+            "000047"
+          ],
+          "scores": [
+            0.987915,
+            0.975831
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.6,
+      "bond_weight": 0.4
+    },
+    {
+      "signal_date": "2026-06-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "160420"
+          ],
+          "score": 0.995238,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.977778,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000047",
+            "000048"
+          ],
+          "scores": [
+            0.998792,
+            0.994562
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.6,
+      "bond_weight": 0.4
+    },
+    {
+      "signal_date": "2026-07-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "000368"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.95,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "161713",
+            "000898"
+          ],
+          "scores": [
+            0.966163,
+            0.961934
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.6,
+      "bond_weight": 0.4
+    },
+    {
+      "signal_date": "2026-08-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "166802"
+          ],
+          "score": 0.911628,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.977778,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "096001"
+          ],
+          "score": 0.8,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000898",
+            "161713"
+          ],
+          "scores": [
+            0.958912,
+            0.957704
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.6,
+      "bond_weight": 0.4
+    },
+    {
+      "signal_date": "2026-09-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "110003"
+          ],
+          "score": 0.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "001076"
+          ],
+          "score": 0.95,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "050025"
+          ],
+          "score": 0.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "000898",
+            "400030"
+          ],
+          "scores": [
+            0.972205,
+            0.970997
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.6,
+      "bond_weight": 0.4
+    },
+    {
+      "signal_date": "2026-10-31",
+      "sleeves": {
+        "a_share_core": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "162212"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "096001"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": true,
+          "selected": [
+            "040048"
+          ],
+          "score": 1.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "460008",
+            "400030"
+          ],
+          "scores": [
+            0.989728,
+            0.984894
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.45,
+      "bond_weight": 0.55
+    },
+    {
+      "signal_date": "2026-11-30",
+      "sleeves": {
+        "a_share_core": {
+          "active": true,
+          "selected": [
+            "519671"
+          ],
+          "score": 0.9,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "a_share_dividend": {
+          "active": true,
+          "selected": [
+            "162212"
+          ],
+          "score": 0.9,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_broad": {
+          "active": true,
+          "selected": [
+            "096001"
+          ],
+          "score": 0.0,
+          "reason": "趋势有效且截面综合评分居前"
+        },
+        "us_tech": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "gold": {
+          "active": false,
+          "selected": [],
+          "reason": "无趋势有效候选"
+        },
+        "bond": {
+          "active": true,
+          "selected": [
+            "460008",
+            "000561"
+          ],
+          "scores": [
+            0.992749,
+            0.98429
+          ],
+          "reason": "债券防御桶按历史风险调整评分选取"
+        }
+      },
+      "active_risk_weight": 0.35,
+      "bond_weight": 0.65
+    }
+  ],
+  "warnings": [
+    "全市场选基回测使用当前存续基金列表（幸存者偏差），且历史份额分类基于当前名称/类型，结果可能偏乐观。",
+    "每月末仅用当时可得历史数据选基（252日收益/夏普/126日动量分位综合评分 + 200日均线趋势过滤），下一交易日 T+1 收盘执行，单边成本 0.20%。",
+    "选基结果与固定 6 只代表基金策略不同；历史回测不代表未来收益，8% 为目标非保证。"
+  ],
+  "elapsed_seconds": 9.16,
+  "research_only": true,
+  "is_formal_advice": false
+}

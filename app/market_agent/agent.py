@@ -13,6 +13,19 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 from urllib.parse import quote
 
+from app.market_agent.analytics import (
+    compare_funds,
+    get_fund_full_profile,
+    get_market_regime,
+    get_metrics_status,
+    get_type_rotation,
+    screen_funds,
+)
+from app.market_agent.decision import (
+    build_decision,
+    build_full_universe_target,
+    render_decision_markdown,
+)
 from app.market_agent.market_analysis import (
     analyze_market,
     build_daily_brief,
@@ -204,6 +217,7 @@ def lookup_fund(
     code = normalize_code(raw)
     snap = get_fund_by_code(market_db_path, code) if code else None
     formal = _query_formal_fund_detail(code, formal_db_path) if code else None
+    profile = get_fund_full_profile(market_db_path, code) if code else None
     if code is None:
         # 支持按名称模糊查询
         from app.market_agent.store import search_funds
@@ -218,20 +232,21 @@ def lookup_fund(
             "disclaimer": RESEARCH_DISCLAIMER,
             "message": f"匹配到 {len(matches)} 只基金" if matches else "未找到匹配基金",
         }
-    name = (snap or {}).get("fund_name") or (formal or {}).get("fund_name") or CANDIDATE_BY_CODE.get(code, {}).get("fund_name")
-    fund_type = (snap or {}).get("fund_type") or (formal or {}).get("fund_type")
+    name = (snap or {}).get("fund_name") or (profile or {}).get("fund_name") or (formal or {}).get("fund_name") or CANDIDATE_BY_CODE.get(code, {}).get("fund_name")
+    fund_type = (snap or {}).get("fund_type") or (profile or {}).get("fund_type") or (formal or {}).get("fund_type")
     candidate = CANDIDATE_BY_CODE.get(code)
     signal = _candidate_signal_inline(code, histories) if candidate else None
     target_weight = None
     if target_portfolio and target_portfolio.get("available"):
         target_weight = (target_portfolio.get("target_weights") or {}).get(code)
-    found = bool(snap or formal or candidate)
+    found = bool(snap or formal or candidate or profile)
     data = {
         "found": found,
         "fund_code": code,
         "fund_name": name,
         "fund_type": fund_type,
         "market_snapshot": snap,
+        "full_profile": profile,
         "formal_research": formal,
         "strategy_candidate": (
             {
@@ -274,6 +289,27 @@ def lookup_fund(
             f"已入库费用规则 {formal.get('fee_rule_rows')} 行")
     else:
         lines.append("- 正式深度研究库（只读）：不在 120 只深度样本内（未入库长期历史/费率规则）")
+    if profile:
+        lines.append(
+            f"- 全市场历史分析（{profile.get('history_start')} ~ {profile.get('history_end')}，"
+            f"{profile.get('history_rows')} 条）：近1月 {format_pct(profile.get('return_1m'))}，"
+            f"近3月 {format_pct(profile.get('return_3m'))}，近6月 {format_pct(profile.get('return_6m'))}，"
+            f"近1年 {format_pct(profile.get('return_1y'))}，近3年 {format_pct(profile.get('return_3y'))}，"
+            f"近5年 {format_pct(profile.get('return_5y'))}")
+        lines.append(
+            f"- 风险指标：最大回撤1年/3年 {format_pct(profile.get('max_drawdown_1y'))}/"
+            f"{format_pct(profile.get('max_drawdown_3y'))}；年化波动1年/3年 "
+            f"{format_pct(profile.get('vol_1y'))}/{format_pct(profile.get('vol_3y'))}；"
+            f"夏普1年/3年 {profile.get('sharpe_1y')}/{profile.get('sharpe_3y')}；"
+            f"趋势状态 {profile.get('trend_state')}；综合评分 {profile.get('score_composite')}")
+        if profile.get("type_return_3y_rank"):
+            lines.append(
+                f"- 同类型近3年收益排名：{profile['type_return_3y_rank']}/{profile['type_return_3y_total']}"
+                f"（分位 {format_pct(profile.get('type_return_3y_percentile'), 1)}；仅历史统计，不代表未来）")
+        if profile.get("quality_flag") and profile.get("quality_flag") != "ok":
+            lines.append(
+                f"- 数据质量提示：检测到 {profile.get('outlier_days', 0)} 个异常单日收益（|日涨跌|>25%），"
+                "历史收益/回撤/评分可能失真，已默认从全市场筛选与决策选基中排除；请核查原始净值。")
     if candidate and histories and histories.get(code):
         hist_rows = histories[code]
         lines.append(
@@ -401,8 +437,10 @@ def diagnose_holdings(
         warnings.append(f"前三大持仓合计 {top3 * 100:.1f}%，集中度较高。")
     max_dev = max((r["abs_deviation"] for r in rows), default=0.0)
     tolerance_pct = deviation_tolerance * 100
+    target_strategy_name = (target_portfolio or {}).get("strategy_name") or "研究目标配置"
+    target_strategy_id = (target_portfolio or {}).get("strategy_id")
     summary = (
-        f"已分析 {len(weights)} 只持仓（归一化权重合计 100%），对比策略当前目标配置 "
+        f"已分析 {len(weights)} 只持仓（归一化权重合计 100%），对比目标策略「{target_strategy_name}」当前目标配置 "
         f"{(target_portfolio or {}).get('as_of') or 'unknown'}：最大单项偏离 {max_dev * 100:.2f} 个百分点"
         f"（容差 {tolerance_pct:.1f} 个百分点）；单一基金最高权重 {top1 * 100:.1f}%，"
         f"前三大合计 {top3 * 100:.1f}%，有效持仓数 {concentration['effective_n']}。"
@@ -411,6 +449,8 @@ def diagnose_holdings(
         "available": True,
         "holdings": {k: round(v, 6) for k, v in weights.items()},
         "target_as_of": (target_portfolio or {}).get("as_of"),
+        "target_strategy_id": target_strategy_id,
+        "target_strategy_name": target_strategy_name,
         "target_weights": {k: round(float(v), 6) for k, v in target_weights.items()},
         "deviation_rows": rows,
         "asset_mix": asset_mix,
@@ -447,8 +487,8 @@ def render_holdings_markdown(diag: Mapping[str, Any]) -> str:
             lines.append(f"- {w}")
     lines.extend([
         "",
-        "说明：目标权重来自 8% 目标多资产趋势策略的当前信号（研究沙盒）；偏离阈值默认 5 个百分点，"
-        "仅作研究观察，不构成交易指令。",
+        f"说明：目标权重来自「{diag.get('target_strategy_name') or '研究目标配置'}」的当前信号（研究沙盒）；"
+        "偏离阈值默认 5 个百分点，仅作研究观察，不构成交易指令。",
         "",
         f"> {RESEARCH_DISCLAIMER}",
     ])
@@ -459,6 +499,262 @@ def _strip_curve(result: Mapping[str, Any]) -> dict[str, Any]:
     cleaned = dict(result)
     cleaned.pop("equity_curve", None)
     return cleaned
+
+
+def compare_funds_answer(
+    codes: Sequence[str],
+    *,
+    market_db_path: Path | str | None = None,
+    formal_db_path: Path | str | None = None,
+) -> dict[str, Any]:
+    unique: list[str] = []
+    for raw in codes:
+        c = normalize_code(raw)
+        if c and c not in unique:
+            unique.append(c)
+    unique = unique[:5]
+    profiles = compare_funds(market_db_path, unique)
+    if not profiles:
+        msg = "未找到可对比的基金历史指标；请确认代码或先完成全市场历史抓取与指标计算。"
+        return {"answer": msg + f"\n\n> {RESEARCH_DISCLAIMER}",
+                "data": {"codes": unique, "funds": []}}
+    labels = [f"{p['fund_code']} {p.get('fund_name') or ''}".strip() for p in profiles]
+    headers = ["指标"] + labels
+    metrics_spec = [
+        ("类型", lambda p: p.get("fund_type") or "unknown"),
+        ("历史区间", lambda p: f"{p.get('history_start')} ~ {p.get('history_end')}（{p.get('history_rows')}条）"),
+        ("最新净值", lambda p: p.get("latest_unit_nav") if p.get("latest_unit_nav") is not None else "unknown"),
+        ("近1月", lambda p: format_pct(p.get("return_1m"))),
+        ("近3月", lambda p: format_pct(p.get("return_3m"))),
+        ("近6月", lambda p: format_pct(p.get("return_6m"))),
+        ("近1年", lambda p: format_pct(p.get("return_1y"))),
+        ("近3年", lambda p: format_pct(p.get("return_3y"))),
+        ("近5年", lambda p: format_pct(p.get("return_5y"))),
+        ("最大回撤1年", lambda p: format_pct(p.get("max_drawdown_1y"))),
+        ("最大回撤3年", lambda p: format_pct(p.get("max_drawdown_3y"))),
+        ("年化波动1年", lambda p: format_pct(p.get("vol_1y"))),
+        ("夏普1年", lambda p: p.get("sharpe_1y")),
+        ("夏普3年", lambda p: p.get("sharpe_3y")),
+        ("趋势状态", lambda p: p.get("trend_state") or "unknown"),
+        ("综合评分", lambda p: p.get("score_composite")),
+        ("申购状态", lambda p: p.get("snapshot_purchase_status") or "unknown"),
+        ("手续费", lambda p: p.get("snapshot_fee") or "unknown"),
+    ]
+    rows = [[name] + [fn(p) for p in profiles] for name, fn in metrics_spec]
+    lines = [
+        "### 基金对比（研究沙盒·全市场历史指标）",
+        "",
+        _md_table(headers, rows),
+        "",
+        "说明：指标基于历史净值总收益（含分红再投）计算；不同基金成立时间与风险水平不同，历史指标不代表未来。",
+        "",
+        f"> {RESEARCH_DISCLAIMER}",
+    ]
+    return {"answer": "\n".join(lines), "data": {"codes": unique, "funds": profiles}}
+
+
+def _parse_period_from_question(q: str) -> str:
+    pairs = (
+        ("5年", "return_5y"), ("五年", "return_5y"),
+        ("3年", "return_3y"), ("三年", "return_3y"),
+        ("半年", "return_6m"), ("6个月", "return_6m"), ("六个月", "return_6m"),
+        ("3个月", "return_3m"), ("三个月", "return_3m"),
+        ("1个月", "return_1m"), ("一个月", "return_1m"), ("近1月", "return_1m"),
+        ("1年", "return_1y"), ("一年", "return_1y"),
+    )
+    for key, col in pairs:
+        if key in q:
+            return col
+    return "return_1y"
+
+
+def screen_funds_answer(
+    question: str,
+    *,
+    market_db_path: Path | str | None = None,
+) -> dict[str, Any] | None:
+    status = get_metrics_status(market_db_path)
+    if not status.get("metrics_rows"):
+        return None
+    q = question or ""
+    period = _parse_period_from_question(q)
+    fund_type_keyword = None
+    name_keyword = None
+    exclude_money = True
+    upper = q.upper()
+    if "黄金" in q or "金ETF" in q:
+        name_keyword = "黄金"
+    elif "红利" in q or "股息" in q:
+        name_keyword = "红利"
+    elif "QDII" in upper:
+        fund_type_keyword = "QDII"
+    elif "海外" in q:
+        fund_type_keyword = "海外"
+    elif "股票" in q:
+        fund_type_keyword = "股票"
+    elif "指数" in q:
+        fund_type_keyword = "指数型"
+    elif "混合" in q:
+        fund_type_keyword = "混合型"
+    elif "债券" in q or "纯债" in q:
+        fund_type_keyword = "债券型"
+    elif "FOF" in upper:
+        fund_type_keyword = "FOF"
+    elif "货币" in q:
+        fund_type_keyword = "货币型"
+        exclude_money = False
+    order_by = period
+    descending = True
+    md_period = "max_drawdown_3y"
+    if "回撤" in q and any(k in q for k in ("最小", "最低", "最小回撤", "回撤最小")):
+        order_by = "max_drawdown_1y" if ("1年" in q or "一年" in q) else "max_drawdown_3y"
+    elif "夏普" in q:
+        order_by = "sharpe_3y" if ("3年" in q or "三年" in q) else "sharpe_1y"
+    elif "波动" in q and any(k in q for k in ("最小", "最低")):
+        order_by = "vol_1y"
+        descending = False
+    elif any(k in q for k in ("跌得最多", "表现最差", "最差", "垫底", "亏最多", "跌幅最大")):
+        descending = False
+    max_drawdown_limit = None
+    m_dd = re.search(r"回撤[^0-9%]{0,10}(?:不超过|小于等于|小于|低于|<=|<|≤)?\s*(\d+(?:\.\d+)?)\s*%", q)
+    if m_dd:
+        max_drawdown_limit = -abs(float(m_dd.group(1)) / 100.0)
+        if "1年" in q or "一年" in q:
+            md_period = "max_drawdown_1y"
+        elif "3年" in q or "三年" in q:
+            md_period = "max_drawdown_3y"
+        else:
+            md_period = "max_drawdown_3y"
+    min_sharpe = None
+    m_sh = re.search(r"夏普[^0-9\-]{0,8}(?:大于等于|大于|超过|高于|>=|>|≥)?\s*(-?\d+(?:\.\d+)?)", q)
+    if m_sh:
+        try:
+            min_sharpe = float(m_sh.group(1))
+        except ValueError:
+            min_sharpe = None
+    m_limit = re.search(r"前\s*(\d+)", q)
+    limit = int(m_limit.group(1)) if m_limit else 10
+    limit = max(1, min(limit, 30))
+    rows = screen_funds(
+        market_db_path,
+        fund_type_keyword=fund_type_keyword,
+        name_keyword=name_keyword,
+        period=period,
+        order_by=order_by,
+        descending=descending,
+        limit=limit,
+        min_history_rows=250,
+        max_drawdown_limit=max_drawdown_limit,
+        max_drawdown_period=md_period,
+        min_sharpe=min_sharpe,
+        sharpe_period="sharpe_3y" if ("3年" in q or "三年" in q) else "sharpe_1y",
+        exclude_money=exclude_money,
+        dedupe=True,
+    )
+    cond_parts = [f"排序字段 {order_by} {'降序' if descending else '升序'}"]
+    if fund_type_keyword:
+        cond_parts.append(f"类型含「{fund_type_keyword}」")
+    if name_keyword:
+        cond_parts.append(f"名称含「{name_keyword}」")
+    if max_drawdown_limit is not None:
+        cond_parts.append(f"{md_period} ≥ {format_pct(max_drawdown_limit)}")
+    if min_sharpe is not None:
+        cond_parts.append(f"夏普 ≥ {min_sharpe}")
+    if not rows:
+        msg = ("### 全市场基金筛选（研究沙盒）\n\n"
+               f"条件：{'；'.join(cond_parts)}。\n\n没有符合条件的基金；可放宽回撤、夏普或历史长度条件。\n\n"
+               f"> {RESEARCH_DISCLAIMER}")
+        return {"answer": msg, "data": {"conditions": cond_parts, "rows": []}}
+    table_rows = []
+    for i, r in enumerate(rows, 1):
+        table_rows.append([
+            i, r["fund_code"], r.get("fund_name"), r.get("fund_type"),
+            format_pct(r.get(f"return_1y")), format_pct(r.get("return_3y")),
+            format_pct(r.get("max_drawdown_3y")), r.get("sharpe_3y"),
+            format_pct(r.get("score_composite")), r.get("purchase_status") or "unknown",
+        ])
+    lines = [
+        "### 全市场基金筛选（研究沙盒）",
+        "",
+        f"条件：{'；'.join(cond_parts)}；覆盖 {status.get('metrics_rows', 0):,} 只已计算历史指标的基金。",
+        "",
+        _md_table(
+            ["#", "代码", "名称", "类型", "近1年", "近3年", "最大回撤3年", "夏普3年", "综合评分", "申购状态"],
+            table_rows,
+        ),
+        "",
+        "说明：筛选按当前存续基金历史指标排序，存在幸存者偏差；排序分数只是历史统计，不代表未来表现。",
+        "",
+        f"> {RESEARCH_DISCLAIMER}",
+    ]
+    return {"answer": "\n".join(lines),
+            "data": {"conditions": cond_parts, "order_by": order_by, "rows": rows}}
+
+
+def type_rotation_answer(
+    question: str,
+    *,
+    market_db_path: Path | str | None = None,
+) -> dict[str, Any] | None:
+    rotation = get_type_rotation(market_db_path)
+    if not rotation.get("available"):
+        return None
+    q = question or ""
+    horizon = "1y"
+    if "1个月" in q or "近1月" in q:
+        horizon = "1m"
+    elif "3个月" in q or "近3月" in q:
+        horizon = "3m"
+    elif "半年" in q or "6个月" in q:
+        horizon = "6m"
+    elif "3年" in q or "三年" in q:
+        horizon = "3y"
+    field = f"median_return_{horizon}"
+    rows = [r for r in rotation.get("rows") or [] if r.get(field) is not None]
+    rows.sort(key=lambda r: float(r[field]), reverse=True)
+    if not rows:
+        return None
+    table_rows = [
+        [
+            i + 1, r.get("fund_type"), r.get("fund_count"),
+            format_pct(r.get("median_return_1m")), format_pct(r.get("median_return_3m")),
+            format_pct(r.get("median_return_6m")), format_pct(r.get("median_return_1y")),
+            format_pct(r.get("median_return_3y")),
+            format_pct(r.get("up_ratio_1m"), 1),
+        ]
+        for i, r in enumerate(rows[:15])
+    ]
+    lines = [
+        "### 全市场类型轮动（研究沙盒）",
+        "",
+        f"数据截至 {rotation.get('as_of_date')}；按近{horizon}中位收益排序（前 15 类）：",
+        "",
+        _md_table(
+            ["#", "类型", "基金数", "近1月", "近3月", "近6月", "近1年", "近3年", "近1月上涨占比"],
+            table_rows,
+        ),
+        "",
+        "说明：类型收益为组内基金中位数；组内基金规模、风格与回报差异较大，不代表未来表现。",
+        "",
+        f"> {RESEARCH_DISCLAIMER}",
+    ]
+    return {
+        "answer": "\n".join(lines),
+        "data": {"horizon": horizon, "as_of_date": rotation.get("as_of_date"),
+                 "rows": rows[:30], "rotation": rotation},
+    }
+
+
+def decision_answer(
+    *,
+    market_db_path: Path | str | None = None,
+    formal_db_path: Path | str | None = None,
+    reference_strategy_result: Mapping[str, Any] | None = None,
+) -> tuple[str, dict[str, Any]]:
+    decision = build_decision(
+        market_db_path, reference_strategy_result=reference_strategy_result,
+    )
+    return render_decision_markdown(decision), decision
 
 
 def _strategy_answer(
@@ -572,10 +868,20 @@ def answer_question(
         )
         return {**base, "intent": "help", "answer": msg, "data": {}}
 
-    # 1) 6 位基金代码优先查询
+    # 1) 6 位基金代码：多代码对比 / 单代码查询
     codes = CODE_RE.findall(q)
     if codes:
-        code = normalize_code(codes[0]) or codes[0]
+        unique_codes: list[str] = []
+        for raw_code in codes:
+            nc = normalize_code(raw_code) or raw_code
+            if nc not in unique_codes:
+                unique_codes.append(nc)
+        if len(unique_codes) >= 2:
+            cmp_res = compare_funds_answer(
+                unique_codes, market_db_path=market_db_path, formal_db_path=formal_db_path,
+            )
+            return {**base, "intent": "compare", **cmp_res}
+        code = unique_codes[0]
         _meta, histories = load_strategy_history(market_db_path)
         target = None
         try:
@@ -596,7 +902,10 @@ def answer_question(
     holdings_words = ("持仓", "仓位", "我的组合", "诊断", "偏离", "调仓", "再平衡")
     if holdings is not None or any(w in q for w in holdings_words):
         try:
-            target = build_target_portfolio(market_db_path, formal_db_path=formal_db_path)
+            if get_metrics_status(market_db_path).get("metrics_rows"):
+                target = build_full_universe_target(market_db_path)
+            else:
+                target = build_target_portfolio(market_db_path, formal_db_path=formal_db_path)
         except (MarketAgentError, OSError, ValueError, sqlite3.Error):
             target = None
         if holdings is None:
@@ -611,7 +920,7 @@ def answer_question(
                     for c in target.get("constituents", [])
                 ]
                 lines.append("")
-                lines.append(f"当前 8% 策略研究目标配置（截至 {target.get('as_of')}）：")
+                lines.append(f"当前研究目标配置（截至 {target.get('as_of')}）：")
                 lines.append(_md_table(["代码", "名称", "资产类别", "目标权重", "趋势信号", "申购状态"], rows))
             lines.extend(["", f"> {RESEARCH_DISCLAIMER}"])
             return {
@@ -630,6 +939,36 @@ def answer_question(
             **base, "intent": "holdings_diagnosis",
             "answer": render_holdings_markdown(diag), "data": diag,
         }
+
+    # 2.5) 全市场筛选 / 排行
+    screening_words = (
+        "排名", "排行", "筛选", "前10", "前5", "前20", "前十", "前五", "前二十",
+        "收益最高", "涨幅最高", "回撤最小", "回撤最低", "夏普最高", "最好", "最强", "最差",
+        "哪些基金", "哪只基金", "挑基金", "选基金", "收益最差", "跌得最多",
+    )
+    if any(w in q for w in screening_words):
+        sres = screen_funds_answer(q, market_db_path=market_db_path)
+        if sres is not None:
+            return {**base, "intent": "screening", **sres}
+
+    # 2.6) 全市场决策方案
+    decision_words = (
+        "决策", "全市场决策", "选基", "现在怎么配", "现在该配", "该配什么",
+        "目标组合", "配置方案", "调仓方案", "机会在哪", "风险评估", "投资方案", "买什么",
+    )
+    if any(w in q for w in decision_words):
+        text, dec = decision_answer(
+            market_db_path=market_db_path, formal_db_path=formal_db_path,
+            reference_strategy_result=strategy_result,
+        )
+        return {**base, "intent": "decision", "answer": text, "data": dec}
+
+    # 2.7) 全市场类型轮动
+    type_words = ("类型轮动", "板块轮动", "类型表现", "各类型", "风格轮动", "类型排名")
+    if any(w in q for w in type_words):
+        tres = type_rotation_answer(q, market_db_path=market_db_path)
+        if tres is not None:
+            return {**base, "intent": "type_rotation", **tres}
 
     # 3) 8% 策略 / 回测 / 配置
     strategy_words = ("8%", "8％", "年化", "目标收益", "回测", "策略", "夏普", "回撤",
@@ -683,6 +1022,19 @@ def answer_question(
             lines.append(
                 f"- 8% 策略当前风险资产目标仓位 {format_pct(link.get('risk_asset_weight'), 1)}，"
                 f"债券防御仓位 {format_pct(link.get('defensive_weight'), 1)}")
+        full_regime = get_market_regime(market_db_path)
+        if full_regime.get("available"):
+            lines.append(
+                f"- 中期市场状态（全市场历史宽度）：{full_regime.get('regime_label')}；"
+                f"{full_regime.get('explanation')}")
+        third = get_type_rotation(market_db_path)
+        if third.get("available") and third.get("leaders_1y"):
+            lines.append("- 近1年类型中位收益领先：" + "；".join(
+                f"{x['fund_type']} {format_pct(x.get('median_return_1y'))}"
+                for x in third["leaders_1y"][:5]))
+        analysis = dict(analysis)
+        analysis["full_regime"] = full_regime
+        analysis["type_rotation"] = third
         for w in analysis.get("warnings") or []:
             lines.append(f"- 注意：{w}")
         lines.extend(["", f"> {RESEARCH_DISCLAIMER}"])

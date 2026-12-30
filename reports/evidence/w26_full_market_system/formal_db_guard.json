@@ -1,0 +1,45 @@
+{
+  "before": {
+    "exists": true,
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "size_bytes": 415117312,
+    "sha256": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+    "mtime_ns": 1798595111629835600,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 61,
+    "fund_fee_rules": 1200,
+    "fund_open_closed_periods": 0,
+    "gates": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "incomplete_keys": []
+    }
+  },
+  "after": {
+    "exists": true,
+    "path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+    "size_bytes": 415117312,
+    "sha256": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+    "mtime_ns": 1798595111629835600,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 61,
+    "fund_fee_rules": 1200,
+    "fund_open_closed_periods": 0,
+    "gates": {
+      "ready_for_backtest": false,
+      "ready_for_formal_ranking": false,
+      "benchmark_fully_reproducible": false,
+      "status": "ok",
+      "source": "static_closed",
+      "gate_version": "3B-9.23.v1",
+      "incomplete_keys": []
+    }
+  },
+  "unchanged": true
+}

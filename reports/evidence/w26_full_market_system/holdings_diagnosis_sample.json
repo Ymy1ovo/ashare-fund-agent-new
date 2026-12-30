@@ -1,0 +1,186 @@
+{
+  "available": true,
+  "holdings": {
+    "110020": 0.5,
+    "000015": 0.5
+  },
+  "target_as_of": "2026-12-29",
+  "target_strategy_id": "w26_full_universe_target8_v1",
+  "target_strategy_name": "8%目标·全市场多资产趋势决策（研究沙盒）",
+  "target_weights": {
+    "006980": 0.39,
+    "006212": 0.26,
+    "519671": 0.09,
+    "310398": 0.06,
+    "008163": 0.1,
+    "096001": 0.1
+  },
+  "deviation_rows": [
+    {
+      "fund_code": "000015",
+      "fund_name": "华夏纯债债券A",
+      "asset_class": "债券",
+      "actual_weight": 0.5,
+      "target_weight": 0.0,
+      "deviation": 0.5,
+      "abs_deviation": 0.5,
+      "flag": "目标外持仓",
+      "latest_unit_nav": 1.2174,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": true
+    },
+    {
+      "fund_code": "006212",
+      "fund_name": "东方臻选纯债债券A",
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 0.26,
+      "deviation": -0.26,
+      "abs_deviation": 0.26,
+      "flag": "当前未持有（目标内）",
+      "latest_unit_nav": 1.0819,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "限大额",
+      "purchase_state": "limited",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": false
+    },
+    {
+      "fund_code": "006980",
+      "fund_name": "国寿安保泰恒纯债债券",
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 0.39,
+      "deviation": -0.39,
+      "abs_deviation": 0.39,
+      "flag": "当前未持有（目标内）",
+      "latest_unit_nav": 1.2288,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "限大额",
+      "purchase_state": "limited",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": false
+    },
+    {
+      "fund_code": "008163",
+      "fund_name": "南方标普红利低波50ETF联接A",
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 0.1,
+      "deviation": -0.1,
+      "abs_deviation": 0.1,
+      "flag": "当前未持有（目标内）",
+      "latest_unit_nav": 1.1431,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": false
+    },
+    {
+      "fund_code": "096001",
+      "fund_name": "大成标普500等权重指数(QDII)A人民币",
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 0.1,
+      "deviation": -0.1,
+      "abs_deviation": 0.1,
+      "flag": "当前未持有（目标内）",
+      "latest_unit_nav": null,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "限大额",
+      "purchase_state": "limited",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": false
+    },
+    {
+      "fund_code": "110020",
+      "fund_name": "易方达沪深300ETF联接A",
+      "asset_class": "A股宽基",
+      "actual_weight": 0.5,
+      "target_weight": 0.0,
+      "deviation": 0.5,
+      "abs_deviation": 0.5,
+      "flag": "目标外持仓",
+      "latest_unit_nav": 1.6269,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": true
+    },
+    {
+      "fund_code": "310398",
+      "fund_name": "申万菱信沪深300价值指数A",
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 0.06,
+      "deviation": -0.06,
+      "abs_deviation": 0.06,
+      "flag": "当前未持有（目标内）",
+      "latest_unit_nav": 1.2,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": false
+    },
+    {
+      "fund_code": "519671",
+      "fund_name": "银河沪深300价值指数A",
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 0.09,
+      "deviation": -0.09,
+      "abs_deviation": 0.09,
+      "flag": "当前未持有（目标内）",
+      "latest_unit_nav": 2.112,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": false
+    }
+  ],
+  "asset_mix": [
+    {
+      "asset_class": "A股宽基",
+      "actual_weight": 0.5,
+      "target_weight": 0.0,
+      "deviation": 0.5
+    },
+    {
+      "asset_class": "债券",
+      "actual_weight": 0.5,
+      "target_weight": 0.0,
+      "deviation": 0.5
+    },
+    {
+      "asset_class": "其他/非策略候选",
+      "actual_weight": 0.0,
+      "target_weight": 1.0,
+      "deviation": -1.0
+    }
+  ],
+  "concentration": {
+    "fund_count": 2,
+    "top1_weight": 0.5,
+    "top3_weight": 1.0,
+    "hhi": 0.5,
+    "effective_n": 2.0
+  },
+  "unknown_codes": [],
+  "warnings": [
+    "006212 东方臻选纯债债券A 最新快照申购状态为「限大额」，可能受单日申购额度限制。",
+    "006980 国寿安保泰恒纯债债券 最新快照申购状态为「限大额」，可能受单日申购额度限制。",
+    "096001 大成标普500等权重指数(QDII)A人民币 最新快照申购状态为「限大额」，可能受单日申购额度限制。",
+    "前三大持仓合计 100.0%，集中度较高。"
+  ],
+  "summary_text": "已分析 2 只持仓（归一化权重合计 100%），对比目标策略「8%目标·全市场多资产趋势决策（研究沙盒）」当前目标配置 2026-12-29：最大单项偏离 50.00 个百分点（容差 5.0 个百分点）；单一基金最高权重 50.0%，前三大合计 100.0%，有效持仓数 2.0。",
+  "research_only": true,
+  "is_formal_advice": false,
+  "disclaimer": "研究沙盒输出：仅用于历史数据研究与学习，不构成任何正式投资建议或收益承诺；不提供交易指令。research_only=True，is_formal_advice=False。"
+}

@@ -1,0 +1,333 @@
+{
+  "market_db_path": "D:\\ymy\\jj-agent\\data\\market_agent.db",
+  "market_db_size_bytes": 2082942976,
+  "history_rows": 35637407,
+  "history_funds": 30132,
+  "history_min_date": "2001-09-21",
+  "history_max_date": "2026-12-29",
+  "status_counts": [
+    {
+      "status": "empty",
+      "funds": 1795,
+      "rows": 0
+    },
+    {
+      "status": "ok",
+      "funds": 30132,
+      "rows": 35637407
+    }
+  ],
+  "failed_codes": [],
+  "empty_codes_sample": [
+    "000002",
+    "000012",
+    "000108",
+    "000140",
+    "000154",
+    "000155",
+    "000157",
+    "000158",
+    "000159",
+    "000160",
+    "000161",
+    "000162",
+    "000163",
+    "000164",
+    "000470",
+    "000472",
+    "000514",
+    "000565",
+    "000582",
+    "000635",
+    "000718",
+    "000731",
+    "000795",
+    "000842",
+    "000941",
+    "001002",
+    "001049",
+    "001151",
+    "001153",
+    "001187"
+  ],
+  "status_by_type": [
+    {
+      "fund_type": "指数型-股票",
+      "funds": 6742,
+      "ok_funds": 6439,
+      "money_funds": 0,
+      "history_rows": 5197352
+    },
+    {
+      "fund_type": "混合型-偏股",
+      "funds": 6432,
+      "ok_funds": 6191,
+      "money_funds": 0,
+      "history_rows": 6733786
+    },
+    {
+      "fund_type": "债券型-长债",
+      "funds": 2701,
+      "ok_funds": 2650,
+      "money_funds": 0,
+      "history_rows": 3170392
+    },
+    {
+      "fund_type": "混合型-灵活",
+      "funds": 2641,
+      "ok_funds": 2547,
+      "money_funds": 0,
+      "history_rows": 5073946
+    },
+    {
+      "fund_type": "债券型-混合二级",
+      "funds": 2226,
+      "ok_funds": 2141,
+      "money_funds": 0,
+      "history_rows": 2241091
+    },
+    {
+      "fund_type": "债券型-中短债",
+      "funds": 1597,
+      "ok_funds": 1558,
+      "money_funds": 0,
+      "history_rows": 1667510
+    },
+    {
+      "fund_type": "混合型-偏债",
+      "funds": 1554,
+      "ok_funds": 1509,
+      "money_funds": 0,
+      "history_rows": 1751562
+    },
+    {
+      "fund_type": "股票型",
+      "funds": 1362,
+      "ok_funds": 1301,
+      "money_funds": 0,
+      "history_rows": 1632209
+    },
+    {
+      "fund_type": "债券型-混合一级",
+      "funds": 1026,
+      "ok_funds": 997,
+      "money_funds": 0,
+      "history_rows": 1538403
+    },
+    {
+      "fund_type": "货币型-普通货币",
+      "funds": 975,
+      "ok_funds": 966,
+      "money_funds": 964,
+      "history_rows": 2894077
+    },
+    {
+      "fund_type": "FOF-稳健型",
+      "funds": 859,
+      "ok_funds": 859,
+      "money_funds": 0,
+      "history_rows": 473928
+    },
+    {
+      "fund_type": "指数型-固收",
+      "funds": 757,
+      "ok_funds": 748,
+      "money_funds": 0,
+      "history_rows": 689402
+    },
+    {
+      "fund_type": "unknown",
+      "funds": 727,
+      "ok_funds": 1,
+      "money_funds": 1,
+      "history_rows": 1
+    },
+    {
+      "fund_type": "指数型-海外股票",
+      "funds": 414,
+      "ok_funds": 410,
+      "money_funds": 0,
+      "history_rows": 466459
+    },
+    {
+      "fund_type": "FOF-均衡型",
+      "funds": 360,
+      "ok_funds": 312,
+      "money_funds": 0,
+      "history_rows": 289513
+    },
+    {
+      "fund_type": "债券型-利率债",
+      "funds": 355,
+      "ok_funds": 351,
+      "money_funds": 0,
+      "history_rows": 379972
+    },
+    {
+      "fund_type": "FOF-进取型",
+      "funds": 237,
+      "ok_funds": 237,
+      "money_funds": 0,
+      "history_rows": 217227
+    },
+    {
+      "fund_type": "债券型-信用债",
+      "funds": 200,
+      "ok_funds": 197,
+      "money_funds": 0,
+      "history_rows": 302115
+    },
+    {
+      "fund_type": "QDII-混合偏股",
+      "funds": 159,
+      "ok_funds": 154,
+      "money_funds": 0,
+      "history_rows": 162118
+    },
+    {
+      "fund_type": "QDII-普通股票",
+      "funds": 111,
+      "ok_funds": 104,
+      "money_funds": 0,
+      "history_rows": 136155
+    },
+    {
+      "fund_type": "Reits",
+      "funds": 103,
+      "ok_funds": 85,
+      "money_funds": 0,
+      "history_rows": 555
+    },
+    {
+      "fund_type": "指数型-其他",
+      "funds": 83,
+      "ok_funds": 81,
+      "money_funds": 0,
+      "history_rows": 102322
+    },
+    {
+      "fund_type": "混合型-平衡",
+      "funds": 77,
+      "ok_funds": 72,
+      "money_funds": 0,
+      "history_rows": 116388
+    },
+    {
+      "fund_type": "QDII-纯债",
+      "funds": 62,
+      "ok_funds": 62,
+      "money_funds": 0,
+      "history_rows": 122047
+    },
+    {
+      "fund_type": "混合型-绝对收益",
+      "funds": 42,
+      "ok_funds": 41,
+      "money_funds": 0,
+      "history_rows": 72171
+    },
+    {
+      "fund_type": "QDII-混合灵活",
+      "funds": 32,
+      "ok_funds": 29,
+      "money_funds": 0,
+      "history_rows": 42623
+    },
+    {
+      "fund_type": "QDII-混合债",
+      "funds": 28,
+      "ok_funds": 27,
+      "money_funds": 0,
+      "history_rows": 46620
+    },
+    {
+      "fund_type": "QDII-商品",
+      "funds": 27,
+      "ok_funds": 26,
+      "money_funds": 0,
+      "history_rows": 53748
+    },
+    {
+      "fund_type": "QDII-FOF",
+      "funds": 11,
+      "ok_funds": 11,
+      "money_funds": 0,
+      "history_rows": 11661
+    },
+    {
+      "fund_type": "QDII-混合平衡",
+      "funds": 8,
+      "ok_funds": 8,
+      "money_funds": 0,
+      "history_rows": 15533
+    },
+    {
+      "fund_type": "货币型-浮动净值",
+      "funds": 8,
+      "ok_funds": 8,
+      "money_funds": 0,
+      "history_rows": 14069
+    },
+    {
+      "fund_type": "QDII-REITs",
+      "funds": 5,
+      "ok_funds": 5,
+      "money_funds": 0,
+      "history_rows": 12738
+    },
+    {
+      "fund_type": "其他",
+      "funds": 3,
+      "ok_funds": 3,
+      "money_funds": 0,
+      "history_rows": 6155
+    },
+    {
+      "fund_type": "商品",
+      "funds": 2,
+      "ok_funds": 2,
+      "money_funds": 0,
+      "history_rows": 3559
+    },
+    {
+      "fund_type": "REITs",
+      "funds": 1,
+      "ok_funds": 0,
+      "money_funds": 0,
+      "history_rows": 0
+    }
+  ],
+  "metrics_status": {
+    "exists": true,
+    "history_rows": 35637407,
+    "history_funds": 30132,
+    "history_min_date": "2001-09-21",
+    "history_max_date": "2026-12-29",
+    "status_counts": {
+      "empty": 1795,
+      "ok": 30132
+    },
+    "status_rows": [
+      {
+        "status": "empty",
+        "cnt": 1795,
+        "rows": 0
+      },
+      {
+        "status": "ok",
+        "cnt": 30132,
+        "rows": 35637407
+      }
+    ],
+    "metrics_rows": 30132,
+    "metrics_updated_at": "2026-12-30T17:10:02+08:00",
+    "breadth_days": 6575,
+    "breadth_start": "2001-09-21",
+    "breadth_end": "2026-12-29",
+    "type_metrics_rows": 34,
+    "research_only": true,
+    "is_formal_advice": false
+  },
+  "research_only": true,
+  "is_formal_advice": false
+}
