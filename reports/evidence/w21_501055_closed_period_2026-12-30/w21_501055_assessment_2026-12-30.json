@@ -1,0 +1,437 @@
+{
+  "phase": "W21",
+  "captured_at": "2026-12-30T09:06:00+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "notice": "W21 501055 封闭期口径只读评估：只读取官方证据与正式库，不写入 fund_fee_rules/不修改 schema；不构成正式投资建议。",
+  "fund_code": "501055",
+  "write_decision": "not_written_keep_gap_pending_new_calendar_evidence_standard",
+  "official_docs": [
+    {
+      "label": "501055_FA010030_eid_513942",
+      "eid_instance_id": 513942,
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书更新",
+      "doc_date": "2020-12-17",
+      "reuse_from": "W10",
+      "text_path": "reports\\evidence\\w10_terminated_sales_service_2026-12-26\\texts\\501055_FA010030_eid_513942.txt",
+      "text_sha256": "b0a837e81ebf55f2e38fb98f34e16ffc61c39d9a82a6e5ca7e2a9aa1fe93cf02",
+      "pdf_bytes": 1869043,
+      "page_count": 167,
+      "pdf_sha256": "c30b8c9fd64cfd80ab40176b7b48596635e7e5b187fa1f46c15b53febf1f80d8",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=513942"
+    },
+    {
+      "label": "501055_FA010030_eid_597905",
+      "eid_instance_id": 597905,
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金更新招募说明书（2021年6月26日公告）",
+      "doc_date": "2021-06-26",
+      "reuse_from": "W10",
+      "text_path": "reports\\evidence\\w10_terminated_sales_service_2026-12-26\\texts\\501055_FA010030_eid_597905.txt",
+      "text_sha256": "8e485b7f1f07ffccd15e4cd741945e6d24ea75c45e0247965e94dca1a546ae73",
+      "pdf_bytes": 1846161,
+      "page_count": 167,
+      "pdf_sha256": "435372989662ab28570a2a7a2b3a3221d30a9338fc8f8feecec8f891aeb3e20a",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=597905"
+    },
+    {
+      "label": "501055_FA010080_eid_513944",
+      "eid_instance_id": 513944,
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金产品资料概要更新",
+      "doc_date": "2020-12-17",
+      "reuse_from": "W10",
+      "text_path": "reports\\evidence\\w10_terminated_sales_service_2026-12-26\\texts\\501055_FA010080_eid_513944.txt",
+      "text_sha256": "839d8b0105fa9f8db8b9c76008f72eeb90731bb1ce94e60a9a0dbff291c77e5a",
+      "pdf_bytes": 184839,
+      "page_count": 6,
+      "pdf_sha256": "b36bd21d15e62133b4221ddca70f2d3eb59198535ef9ca43e561a2fae4dad2ac",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=513944"
+    },
+    {
+      "label": "501055_eid_2164",
+      "eid_instance_id": 2164,
+      "title": "财通福佑定开混合发起基金开放日常申购（赎回、转换、定期定额投资）业务公告",
+      "doc_date": "2019-09-12",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_2164.txt",
+      "text_sha256": "54cdeb2761d8432e872c981599db3abf581bc69ce8c27c9aeb1ec1e80cd1068e",
+      "pdf_bytes": 429273,
+      "page_count": 10,
+      "pdf_sha256": "af02721bcaee19b8e5dcd6cacdaa677517fb06d938a15e9b10b40ab1387cd722",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=2164"
+    },
+    {
+      "label": "501055_eid_565189",
+      "eid_instance_id": 565189,
+      "title": "关于财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金合同终止及基金财产清算的公告",
+      "doc_date": "2021-04-12",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_565189.txt",
+      "text_sha256": "7612b89faee2abc4a5fb3038a14b63ee90c83be2bb01bc27e8b946fde3395aff",
+      "pdf_bytes": 121534,
+      "page_count": 4,
+      "pdf_sha256": "f4a80b5fe44715b9e623d56ebb86cec37411ce0e1b4d171a4a25626f9c51c7a1",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=565189"
+    },
+    {
+      "label": "501055_eid_562603",
+      "eid_instance_id": 562603,
+      "title": "关于财通多策略福佑定期开放灵活配置混合型发起式证券投资基金可能触发基金合同终止情形的第三次提示性公告",
+      "doc_date": "2021-04-02",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_562603.txt",
+      "text_sha256": "bfa7f45116ed670308ebfcb4d642b52df109396f222c33a22ed8f67472a0410a",
+      "pdf_bytes": 239074,
+      "page_count": 2,
+      "pdf_sha256": "2067524417f12d5712dc581a58da12c1672e6312b84d086f2e9ddac08fb101af",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=562603"
+    },
+    {
+      "label": "501055_eid_582408",
+      "eid_instance_id": 582408,
+      "title": "财通福佑定开混合发起：2021清算报告",
+      "doc_date": "2021-05-15",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_582408.txt",
+      "text_sha256": "6bc7f5bd14662c00dc7d1cbf35cb6c66c3c510024d91b2586d6288bfdfcdef99",
+      "pdf_bytes": 353182,
+      "page_count": 11,
+      "pdf_sha256": "98ececcfe01bcf20a04d4bfe0dd713628197f2a0a1189a52dbddd85ec2ec4b43",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=582408"
+    },
+    {
+      "label": "501055_eid_582409",
+      "eid_instance_id": 582409,
+      "title": "关于财通多策略福佑定期开放灵活配置混合型发起式证券投资基金剩余财产分配的公告",
+      "doc_date": "2021-05-15",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_582409.txt",
+      "text_sha256": "bdee85c47091ffcc4b5733bc2a079cec5c4ec424f65b5673f1bc2f12815fce9d",
+      "pdf_bytes": 163012,
+      "page_count": 1,
+      "pdf_sha256": "32c6ef3df4aad91df8f1b8a5ff1f16e1fe6a295c59af61294150bd1a44562638",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=582409"
+    },
+    {
+      "label": "501055_eid_659685",
+      "eid_instance_id": 659685,
+      "title": "财通福佑定开混合发起：2021清算报告（第二次）",
+      "doc_date": "2021-10-29",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_659685.txt",
+      "text_sha256": "35b6953a08b3996da58378b137ae251b47213526253a0c4533f45209dcd6cc53",
+      "pdf_bytes": 291306,
+      "page_count": 8,
+      "pdf_sha256": "882efc83958c30c1ee6b567dceb64d54ae7b493aa92faa952ba1b4c8934f7c4d",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=659685"
+    },
+    {
+      "label": "501055_eid_659686",
+      "eid_instance_id": 659686,
+      "title": "关于财通多策略福佑定期开放灵活配置混合型发起式证券投资基金剩余财产分配的公告（第二次）",
+      "doc_date": "2021-10-29",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_659686.txt",
+      "text_sha256": "2606f56ad1a001f32d31aa2a97a275561841723242220e24a4797d639599ebc1",
+      "pdf_bytes": 161837,
+      "page_count": 1,
+      "pdf_sha256": "f9a0faae68dbdd06d98cd7eabd78bd95f209254357459956cf2836415bd7834b",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=659686"
+    },
+    {
+      "label": "501055_eid_569013",
+      "eid_instance_id": 569013,
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金2021年第一季度报告",
+      "doc_date": "2021-04-21",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_569013.txt",
+      "text_sha256": "b4d872f3a29bbe5bc53eeab3ae1d8a5269b419d851d78032489959ce371a04bd",
+      "pdf_bytes": 627797,
+      "page_count": 15,
+      "pdf_sha256": "b5d0b11dd7076166c7775edf58c5ca1d5416a70bc33538a767f2ce576cf711b4",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=569013"
+    },
+    {
+      "label": "501055_eid_551029",
+      "eid_instance_id": 551029,
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金2020年年度报告",
+      "doc_date": "2021-03-27",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_551029.txt",
+      "text_sha256": "0f120c3b635f066ac75dbaf1b8536aa6f7e1d397a4b4ed9310d5bccebd199a7e",
+      "pdf_bytes": 1460007,
+      "page_count": 74,
+      "pdf_sha256": "d804d0b9c7bfe7d94e56031b47dfacb97020c2f951bbdfc9d07e8a69a9cc7b6b",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=551029"
+    },
+    {
+      "label": "501055_eid_528780",
+      "eid_instance_id": 528780,
+      "title": "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金2020年第四季度报告",
+      "doc_date": "2021-01-21",
+      "reuse_from": null,
+      "text_path": "reports/evidence/w21_501055_closed_period_2026-12-30/texts/501055_eid_528780.txt",
+      "text_sha256": "0a142a889259076bd9a02651377030177173f37241151cc4e3d1bcd065031ad1",
+      "pdf_bytes": 430605,
+      "page_count": 16,
+      "pdf_sha256": "57de4ad2964eb8cbaeb1c8dcd7fcc3e3d9d1884bdc81e845603a658ffeb3d21d",
+      "source_url": "http://eid.csrc.gov.cn/fund/disclose/instance_show_pdf_id.do?instanceid=528780"
+    }
+  ],
+  "quotes": [
+    {
+      "doc": "501055_FA010030_eid_513942",
+      "kind": "closed_open_definition",
+      "page": 11,
+      "quote_flat": "61、封闭期：本基金首个封闭期为自基金合同生效日起（包括基金合同生效日）至第一个开放期的首日（不含该日）之间的期间，之后的封闭期为每相邻两个开放期之间的期间。本基金在封闭期内不办理申购与赎回业务62、开放期：指本基金开放申购、赎回等业务的期间。本基金每个开放期时长为5至20个工作日，具体时间由基金管理人在每一开放期前依照《信息披露办法》的有关规定在指定媒介予以公告。每个开放期的结束之日为上一个封闭期开始之日的18个月对日。即本基金任一个封闭期加上其后一个开放期构成的周期总时长原则上为18个月63、18个月对日：指某一特定日期在18个月期满后的对应日期，若该日为非工作日，则为该日之后的第一个工作日，若18个月期满后不存在对应日期的，则顺延至该月最后一日的下一工作日64、不可抗力：指本合同当事人不能预见、不能避免且不能克服的客观事件"
+    },
+    {
+      "doc": "501055_FA010030_eid_513942",
+      "kind": "open_closed_section_example",
+      "page": 65,
+      "quote_flat": "九、基金份额的申购与赎回（一）基金份额的封闭期与开放期本基金首个封闭期为自基金合同生效日起（包括基金合同生效日）至第一个开放期的首日（不含该日）之间的期间，之后的封闭期为每相邻两个开放期之间的期间。在封闭期内，本基金不开放申购、赎回业务，但投资人可在本基金上市交易后通过上海证券交易所转让基金份额。本基金每个开放期时长为5至20个工作日，具体时间由基金管理人在每一开放期前依照《信息披露办法》的有关规定在指定媒介予以公告。每个开放期的结束之日为上一个封闭期开始之日的18个月对日（即上一个封闭期开始之日在18个月期满后的对应日期，若该日为非工作日，则为该日之后的第一个工作日，若18个月期满后不存在对应日期的，则顺延至该月最后一日的下一工作日）。即本基金任一个封闭期加上其后一个开放期构成的周期总时长原则上为18个月。开放期内，投资人可进行基金份额的申购、赎回，也可在本基金上市交易后通过证券交易所转让基金份额。举例：假设本基金合同生效日为2017年6月27日，那么本基金的首个开放期的结束之日为基金合同生效日的18个月对日，即2018年12月27日。假设本基金的首个开放期为10个工作日，往前推算10个工作日，即本基金的首个开放期为2018年12月14日至2018年12月27日。因此，本基金的首个封闭期为2017年6月27日至2018年12月13日。"
+    },
+    {
+      "doc": "501055_FA010030_eid_513942",
+      "kind": "fifo_principle",
+      "page": 67,
+      "quote_flat": "4、基金份额持有人在赎回基金份额时，除指定赎回外，遵循“先进先出”原则，即登记确认日期在先的基金份额先赎回，登记确认日期在后的基金份额后赎回，以确定所使用的赎回费率；"
+    },
+    {
+      "doc": "501055_FA010030_eid_513942",
+      "kind": "purchase_fee_table",
+      "page": 69,
+      "quote_flat": "3、申购费用本基金场外申购费率如下：单笔申购金额（M）申购费率M＜100万1.50%100万≤M＜300万1.00%300万≤M<500万0.50%M≥500万每笔1000元（注：M：申购金额；单位：元）场内申购费率由基金场内代销机构参照场外申购费率执行。"
+    },
+    {
+      "doc": "501055_FA010030_eid_513942",
+      "kind": "redemption_fee_table",
+      "page": 70,
+      "quote_flat": "持有时间赎回费率持有不满一个封闭期1.50%持有满一个封闭期0赎回费全额计入基金财产。"
+    },
+    {
+      "doc": "501055_FA010030_eid_597905",
+      "kind": "termination_note",
+      "page": 2,
+      "quote_flat": "本基金经2018年1月4日中国证券监督管理委员会证监许可[2018]57号文准予注册募集。本基金基金合同于2018年4月8日正式生效。截至2021年4月9日日终，本基金基金资产净值低于两亿元，满足基金合同约定的前述终止条件，本基金已基金合同约定进入基金财产清算程序。"
+    },
+    {
+      "doc": "501055_eid_2164",
+      "kind": "first_open_period_announcement",
+      "page": 1,
+      "quote_flat": "基金合同生效日2018年4月8日基金管理人名称财通基金管理有限公司基金托管人名称中国农业银行股份有限公司基金注册登记机构名称中国证券登记结算有限责任公司公告依据《财通多策略福佑定期开放灵活配置混合型发起式证券投资基金基金合同》、《财通多策略福佑定期开放灵活配置混合型发起式证券投资基金招募说明书》等申购起始日2019年9月16日赎回起始日2019年9月16日转换转入起始日2019年9月16日转换转出起始日2019年9月16日定期定额投资起始日-注：(1)本基金以定期开放方式运作，每个开放期的结束之日为上一个封闭期开始之日的18个月对日。第一个开放期的时间为2019年9月16日至2019年10月8日，开放期内本基金接受申购、赎回、转换业务申请;(2)本基金因募集规模不满足上市条件，无法依计划于基金合同生效后三个月内开始在上海证券交易所上市交易。本基金根据基金合同的约定以定期开放方式运作。特此提示，敬请投资者做好流动性安排；(3)为保障基金份额持有人利益，本次仅开放场外申购、赎回、转换业务，不开放场内申购、赎回、转换业务。"
+    },
+    {
+      "doc": "501055_eid_2164",
+      "kind": "first_open_period_fee_tables",
+      "page": 2,
+      "quote_flat": "本基金每个开放期时长为5至20个工作日，本基金第一个开放期的时间为2019年9月16日至2019年10月8日，本次仅开放场外申购、赎回、转换业务，不开放场内申购、赎回、转换业务。3日常申购业务3.1申购金额限制投资人办理场外申购时，单笔最低金额为1,000元人民币（含申购费）。通过直销中心首次申购的最低金额为5万元人民币（含申购费），追加申购最低金额为1,000元人民币（含申购费）。已有认购本基金记录的投资人不受首次申购最低金额的限制，但受追加申购最低金额的限制。通过本公司网上交易系统办理基金申购业务的不受直销网点单笔申购最低金额的限制,申购最低金额为单笔1,000元（含申购费）投资人可多次申购，对单个投资人累计持有份额不设上限限制。法律法规、中国证监会另有规定或基金合同另有约定的除外。3.2申购费率本基金场外申购费率如下：单笔申购金额（M）申购费率M＜100万1.50%100万≤M＜300万1.00%300万≤M<500万0.50%M≥500万每笔1000元（注：M：申购金额；单位：元）通过基金管理人微信服务号、APP、网上交易（下称“网上直销”）场外申购本基金，申购费率最低可享受4折优惠，但折扣后的实际执行费率不得低于0.6%，原申购费率为固定费用的或低于0.6%的，则按原申购费率执行。具体请以基金管理人官方网站相关公告为准。3.3其他与申购相关的事项基金管理人可在法律法规允许的情况下，调整上述规定申购金额限制。如发生调整，基金管理人将在调整前依照《信息披露办法》的有关规定在指定媒体上公告并报中国证"
+    },
+    {
+      "doc": "501055_eid_2164",
+      "kind": "first_open_redemption_table",
+      "page": 3,
+      "quote_flat": "4.2赎回费率本基金场外赎回费率如下：持有时间赎回费率持有不满一个封闭期1.50%持有满一个封闭期0赎回费全额计入基金财产。"
+    },
+    {
+      "doc": "501055_eid_565189",
+      "kind": "termination_clause",
+      "page": 1,
+      "quote_flat": "二、基金合同终止事由根据《基金合同》“第五部分基金备案”之“三、基金存续期内的基金份额持有人数量和资产规模”的约定：“本基金合同生效三年后的对应日所处开放期的最后一个工作日，若本基金资产净值低于两亿元，本基金合同自动终止，且无需召开基金份额持有人大会审"
+    },
+    {
+      "doc": "501055_eid_565189",
+      "kind": "termination_date_liquidation",
+      "page": 2,
+      "quote_flat": "本基金合同生效三年后的对应日所处开放期的最后一个工作日为2021年4月9日，截至2021年4月9日日终，本基金基金资产净值低于两亿元，满足基金合同约定的前述终止条件，本基金将根据基金合同约定进入基金财产清算程序，而不需召开基金份额持有人大会。三、基金财产清算1、自2021年4月10日起，本基金进入清算程序。本基金进入清算程序后，不再开放办理申购（定期定额申购）、赎回及转换（转入和转出）等业务，并停止收取基金管理费、基金托管费。2、基金管理人将自出现基金合同终止事由之日起30个工作日内成立清算小组。基金管理人组织基金财产清算小组并在中国证监会的监督下进行基金清算。基金财产清算小组成员由基金管理人、基金托管人、符合《中华人民共和国证券法》规定的注册会计师、律师以及中国证监会指定的人员组成。基金财产清算小组可以聘用必要的工作人员。3、基金财产清算小组负责基金财产的保管、清理、估价、变现和分配。基金财产清算小组可以依法进行必要的民事活动。"
+    },
+    {
+      "doc": "501055_eid_569013",
+      "kind": "q1_2021_share_change",
+      "page": 12,
+      "quote_flat": "报告期期初基金份额总额148,965,926.17报告期期间基金总申购份额49,661.86减：报告期期间基金总赎回份额125,836,893.66报告期期间基金拆分变动份额（份额减少以“-”填列）-报告期期末基金份额总额23,178,694.37注：(1)总申购份额含红利再投、转换入份额；总赎回份额含转换出份额；(2)本基金以定期开放方式运作，即本基金在一定期间内封闭运作，不接受基金的申购、赎回；在封闭期结束和下一封闭期开始之间设置开放期，受理本基金的申购、赎回等申请。(3)本基金合同生效日为2018年4月8日。§7基金管理人运用固有资金投资本基金情况"
+    },
+    {
+      "doc": "501055_eid_569013",
+      "kind": "q1_2021_single_investor_redeem",
+      "page": 13,
+      "quote_flat": "9.1报告期内单一投资者持有基金份额比例达到或超过20%的情况投资者类别报告期内持有基金份额变化情况报告期末持有基金情况序号持有基金份额比例达到或者超过20%的时间区间期初份额申购份额赎回份额持有份额份额占比机构12021-03-18至2021-03-3110,000,900.090.000.0010,000,900.0943.15%个人12019-09-18至2021-03-1754,299,522.150.0054,299,522.150.000.00%个人22019-09-18至2021-03-1754,299,522.150.0054,299,522.150.000.00%"
+    },
+    {
+      "doc": "501055_eid_569013",
+      "kind": "q1_2021_disclosure_list",
+      "page": 14,
+      "quote_flat": "9.2影响投资者决策的其他重要信息本报告期内，公司根据《公开募集证券投资基金信息披露管理办法》的有关规定，在《上海证券报》、上海证券交易所网站及管理人网站进行了如下信息披露：1、2021年1月4日披露了《财通基金管理有限公司关于旗下部分基金参与交通银行股份有限公司基金申购费率优惠活动的公告》；2、2021年1月21日披露了《财通多策略福佑定期开放灵活配置混合型发起式证券投资基金2020年第4季度报告》；3、2021年1月26日披露了《财通基金管理有限公司关于旗下部分基金参加蚂蚁（杭州）基金销售有限公司基金费率优惠活动的公告》；4、2021年2月6日披露了《财通基金管理有限公司关于旗下部分基金增加中国人寿保险股份有限公司为代销机构的公告》；5、2021年2月9日披露了《财通基金管理有限公司关于旗下部分基金参加中国人寿保险股份有限公司基金申购费率优惠活动的公告》；6、2021年3月13日披露了《财通多策略福佑定期开放灵活配置混合型发起式证券投资基金开放日常申购、赎回、转换业务的公告》；7、2021年3月20日披露了《关于财通多策略福佑定期开放灵活配置混合型发起式证券投资基金可能触发基金合同终止情形的第一次提示性公告》；8、2021年3月27日披露了《财通多策略福佑定期开放灵活配置混合型发起式证券投资基金2020年年度报告》；9、2021年3月27日披露了《关于财通多策略福佑定期开放灵活配置混合型发起式证券投资基金可能触发基金合同终止情形的第二次提示性公告》；10、本报告期内，公司按照《公开募集证券投资基金信息披露管理办法》的规定每日公布基金份额净值和基金份额累计净值。"
+    },
+    {
+      "doc": "501055_eid_582408",
+      "kind": "liquidation_period_and_cutoff",
+      "page": 2,
+      "quote_flat": "本基金清算期自2021年4月10日起至2021年4月23日止，由基金管理人财通基金管理有限公司、基金托管人中国农业银行股份有限公司、安永华明会计师事务所（特殊普通合伙）和上海源泰律师事务所组成基金财产清算小组履行基金财产清算程序，并由安永华明会计师事务所（特殊普通合伙）对清算报告进行审计，上海源泰律师事务所对清算报告出具法律意见。"
+    },
+    {
+      "doc": "501055_eid_582408",
+      "kind": "liquidation_final_day_nav",
+      "page": 4,
+      "quote_flat": "注：报告截止日2021年4月9日（基金最后运作日），基金份额净值1.5504元，基金份额总额20,514,185.69份。四、清盘事项说明1、基本情况财通多策略福佑定期开放灵活配置混合型发起式证券投资基金(下简称“本基金”)经中国证监会证监许可[2018]57号《关于准予财通多策略福佑定期开放灵活配置混合型发起式证券投资基金注册的批复》的核准，由财通基金管理有限公司依照《中华人民共和国证券投资基金"
+    },
+    {
+      "doc": "501055_eid_659685",
+      "kind": "second_liquidation_period",
+      "page": 3,
+      "quote_flat": "本基金首次清算期间为2021年4月10日起至2021年4月23日，本基金的基金管理人于2021年5月15日发布《财通多策略福佑定期开放灵活配置混合型发起式证券投资基金清算报告》，并于2021年5月17日将本基金首次清算款自本基金托管账户划出。本次清算为本基金第二次清算，清算期间为2021年4月24日至2021年10月26日。本清算报告已经基金托管人复核，在经安永华明会计师事务所（特殊普通合伙）审计、上海源泰律师事务所出具法律意见书后，已报中国证券监督管理委员会备案。"
+    }
+  ],
+  "timeline_official": {
+    "contract_effective_date": "2018-04-08",
+    "first_closed_period_derived": {
+      "start": "2018-04-08",
+      "end": "2019-09-15",
+      "calendar_days_inclusive": 526,
+      "diff_days": 525,
+      "trading_days": 353
+    },
+    "first_open_period_official": {
+      "start": "2019-09-16",
+      "end": "2019-10-08",
+      "calendar_days_inclusive": 23,
+      "diff_days": 22,
+      "trading_days": 12
+    },
+    "second_closed_period_derived_pending_open2_start": {
+      "start": "2019-10-09",
+      "end": "2021-03-14",
+      "calendar_days_inclusive": 523,
+      "diff_days": 522,
+      "trading_days": 348
+    },
+    "second_open_period_end_official": "2021-04-09",
+    "second_open_period_start_announcement_date_official_citation": "2021-03-13",
+    "second_open_period_start_candidate_derived": "2021-03-15",
+    "second_open_period_candidate_span": {
+      "start": "2021-03-15",
+      "end": "2021-04-09",
+      "calendar_days_inclusive": 26,
+      "diff_days": 25,
+      "trading_days": 19
+    },
+    "second_open_period_start_status": "pending_official_announcement_pdf_text; EID FB/FC list/detail does not contain 2021-03-13 announcement PDF",
+    "liquidation_start": "2021-04-10",
+    "first_liquidation_period": "2021-04-10 to 2021-04-23",
+    "second_liquidation_period": "2021-04-24 to 2021-10-26"
+  },
+  "redemption_fee_clause": {
+    "tiers_text": "持有不满一个封闭期 1.50%; 持有满一个封闭期 0",
+    "basis": "closed_period_membership_not_fixed_days",
+    "fifo_rule": "先进先出，登记确认日期在先的基金份额先赎回，以确定所使用的赎回费率",
+    "purchase_fee_tiers": [
+      {
+        "lower": 0.0,
+        "upper": 1000000.0,
+        "rate": 0.015
+      },
+      {
+        "lower": 1000000.0,
+        "upper": 3000000.0,
+        "rate": 0.01
+      },
+      {
+        "lower": 3000000.0,
+        "upper": 5000000.0,
+        "rate": 0.005
+      },
+      {
+        "lower": 5000000.0,
+        "upper": null,
+        "fixed_fee_yuan": 1000.0
+      }
+    ]
+  },
+  "schema_findings": {
+    "fund_fee_rules_supports": [
+      "amount tiers lower/upper_bound",
+      "holding_days_min/max (+inclusive/inferred flags)",
+      "holding_days_basis (all current rows NULL)"
+    ],
+    "fund_fee_rules_lacks": [
+      "closed/open period calendar",
+      "per-share closed-period membership semantics",
+      "trading-window restriction (purchase/redeem only during open period)"
+    ],
+    "fund_holding_period_rules_has_regular_open_fields": [
+      "rule_kind=regular_open",
+      "closed_period_months",
+      "open_window_min_business_days",
+      "open_window_max_business_days"
+    ],
+    "backtest_adapter_reads": "fund_holding_period_rules holding_period_mode/holding_period_days only; fund_fee_rules mapped to FeeTier(holding_days_min/max) with matches_holding(holding_days:int); no regular_open calendar logic",
+    "501055_holding_period_rules_registered": false
+  },
+  "db_snapshot": {
+    "fund_master": [
+      [
+        59,
+        "501055",
+        "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金",
+        "terminated"
+      ]
+    ],
+    "share_classes": [
+      [
+        83,
+        "501055",
+        "财通多策略福佑定期开放灵活配置混合型发起式证券投资基金",
+        null,
+        0.015,
+        0.0025,
+        null
+      ]
+    ],
+    "nav": [
+      [
+        728,
+        "2018-04-08",
+        "2021-04-09"
+      ]
+    ],
+    "fee_rules": [
+      [
+        477,
+        "management",
+        0,
+        0.015,
+        "fundf10.eastmoney.com",
+        "C",
+        null
+      ],
+      [
+        478,
+        "custody",
+        0,
+        0.0025,
+        "fundf10.eastmoney.com",
+        "C",
+        null
+      ],
+      [
+        1101,
+        "sales_service",
+        0,
+        0.0,
+        "csrc.eid.official_pdf",
+        "A",
+        "CSRC-EID-513942"
+      ]
+    ],
+    "holding_period_rules_501055": [],
+    "holding_period_rules_total": 12,
+    "lifecycle": [
+      [
+        "terminated",
+        null,
+        "2021-10-30",
+        "AN202110301525904812",
+        "B"
+      ]
+    ]
+  }
+}
