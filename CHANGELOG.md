@@ -1,5 +1,11 @@
 # 变更日志
 
+## 2026-12-30 — 维护/W23：W22 后完整 pytest 全量回归收口（5239 passed，正式库未变）
+- 按 W22 报告与 Muse 复核建议（W22 大改回测引擎核心，收口补跑全量）执行：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q` → **5239 passed, 1 warning in 2172.11s (0:36:12)**，退出码 0（0 failed / 0 skipped；唯一 warning 为第三方 `StarletteDeprecationWarning`）；较 W20 完整（5232 passed）新增 W22 专项 7 项全部通过，`models/fees/ledger/adapter`、日历迁移、回填模块与 CLI 无历史基线漂移。
+- 只读复检（as_of 2026-12-30）：正式库前后快照一致（415,117,312 字节、SHA `db20630b…`、mtime_ns `1798595111629835600` 不变、integrity ok、FK 0、61 表、最新净值 2026-12-29、`fund_nav_daily=313,203`、`fund_fee_rules=1,200`、`fund_open_closed_periods=0` 行、12 表指纹 `ba2d93b1…`）；覆盖审计 `audit_w23.*`（PR 142/149、SS 146/149、终止 SS 60/63、holding 12/12、gaps 仅 portfolio_holdings_empty）、3B-46 优先级 `priorities_w23/`（P1 peer 11、P2 3：quality 5 / PR 7 / SS 3、P3 1）、3B-47 就绪度 `readiness_w23/`（blocked 4：gates_open、validation_samples 0/3、data_completeness_p1 1 项、data_quality_non_ok 5；通过 nav 滞后 1 天、stability 3/3、peer high 3/25）均与 W22 一致；三门禁 `false / static_closed`；`JjAgentDailyPipeline` 状态 Ready，上次 2026-12-30 09:00 成功（`7ea5bcb`），下次 2026-12-31 09:00 处理 12-30 收盘；继续等待流水线累计验证样本（不提前开门禁）。
+- 注：全量 pytest 中既有 `tests/test_3b6_2_3_0_official_evidence.py::test_api_name_mismatch_fails` 会在线调用 `verify_index("000300")` 覆盖受版本控制的 `reports/evidence/phase3B6_2_3_0/index_methodology/000300_factsheet.pdf`（451,156→454,679 字节），属既有测试副作用、非 W22 回归；收口时已 `git checkout --` 恢复至 HEAD，工作区干净并建议下轮改测试为离线/临时目录。
+- 本次为只读回归收口，未改代码/测试/DB、无新备份；工作区仅既有未跟踪 `_raw/`；`compileall` rc 0；违禁词扫描 0 命中。完整日志 `reports/evidence/w23_full_pytest_2026-12-30/full_pytest_w23.log`；报告 `reports/w23_full_pytest_closeout.md`。
+
 ## 2026-12-30 — 维护/W22：定期开放基金开放/封闭期日历表与封闭期赎回费口径实现（E1–E4；501055 暂不写入；等流水线累计验证样本）
 - 用户“2，3两项吧”：授权按 E1–E4 实现日历表与回测引擎支持后再补录 501055，并等待每日 09:00 流水线累计 `validation_samples`、门禁保持关闭。基线 `a19c2da`（W21；12-30 09:00 流水线自动提交 `7ea5bcb` 已先行入库）。
 - 新增迁移 `migrations/phasew22_open_closed_periods.sql` + `app/fund/migration_w22.py`：`fund_open_closed_periods`（closed/open 闭区间、连续交替校验、外键到份额、公告/来源/证据等级/逐页引文/detail）+ `fund_fee_rules.closed_period_full INTEGER` 幂等补列；注册到 `ensure_fund_schema`；`ingest_user_funds/_impl.py` 指纹纳入新表（12 表）。

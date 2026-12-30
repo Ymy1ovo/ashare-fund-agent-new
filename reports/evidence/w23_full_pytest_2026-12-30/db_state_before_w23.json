@@ -1,0 +1,83 @@
+{
+  "phase": "W23",
+  "tag": "before",
+  "captured_at": "2026-12-30T09:55:17+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "db_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+  "db_size_bytes": 415117312,
+  "db_sha256": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+  "mtime_ns": 1798595111629835600,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "table_count": 61,
+  "latest_nav_date": "2026-12-29",
+  "nav_rows": 313203,
+  "fee_rules_rows": 1200,
+  "fund_open_closed_periods_rows": 0,
+  "fingerprint_sha256": "ba2d93b1d6effa581249069fbefb871c40110be275611d01322139e7c8e5bfbb",
+  "fingerprint_row_counts": {
+    "fund_master": 120,
+    "fund_share_classes": 149,
+    "fund_nav_daily": 313203,
+    "fund_dividends": 376,
+    "fund_manager_history": 35,
+    "fund_aum_history": 683,
+    "fund_fee_rules": 1200,
+    "fund_subscription_status": 12,
+    "fund_lifecycle_events": 49,
+    "fund_data_quality": 34,
+    "fund_holding_period_rules": 12,
+    "fund_open_closed_periods": 0
+  },
+  "fingerprint_table_digests": {
+    "fund_master": {
+      "rows": 120,
+      "sha256": "7b289f07fa8e77ff4e05e45e6c84e7ee9211a23c784017087314b54d2c148d74"
+    },
+    "fund_share_classes": {
+      "rows": 149,
+      "sha256": "f92381a3c3990985bc5ecfa8c7f94dbfbfc14a53efe3dc7b9aabb9d216d33549"
+    },
+    "fund_nav_daily": {
+      "rows": 313203,
+      "sha256": "ceb52fe17515d0250e58f3609797eb26640122e54acb5e6175dc20f9a39ae85b"
+    },
+    "fund_dividends": {
+      "rows": 376,
+      "sha256": "83829d7745f2c67bd78e430cb30efbb1453491fd4b8a011c538fb65a62c56b4a"
+    },
+    "fund_manager_history": {
+      "rows": 35,
+      "sha256": "341d029faed5ba5d88503db528fb46769a92051165721c65b1426b40f52bd15f"
+    },
+    "fund_aum_history": {
+      "rows": 683,
+      "sha256": "8006cd1f04c2fd1df153c04566f70e9c8308d014d596f165812a3c7b8851a726"
+    },
+    "fund_fee_rules": {
+      "rows": 1200,
+      "sha256": "99b2faf1d93e5c4e1620a3687db28af0ff31022bef003f8cd0290f2c634f447c"
+    },
+    "fund_subscription_status": {
+      "rows": 12,
+      "sha256": "efec06b2ad7b074f1efe2ddd314f7e5aeb6bc6eda3e550c24233463851cbc172"
+    },
+    "fund_lifecycle_events": {
+      "rows": 49,
+      "sha256": "ee6a1d7657824f9ef17e9edde839888dac72b438014ab5b2b81eb4bb453a7493"
+    },
+    "fund_data_quality": {
+      "rows": 34,
+      "sha256": "c4b29262fafb3738efd70e2efe14f0954f2d3020086adfc1ef5e8745e798bfb9"
+    },
+    "fund_holding_period_rules": {
+      "rows": 12,
+      "sha256": "0208db46aee851bfe772c39d98e90bf7161a63fce6f11c608828295599bb3cb4"
+    },
+    "fund_open_closed_periods": {
+      "rows": 0,
+      "sha256": "68ea188efd7a9514f79239a619d2c371ab9258bd8614287a2930997ef4b1c6b5"
+    }
+  }
+}
