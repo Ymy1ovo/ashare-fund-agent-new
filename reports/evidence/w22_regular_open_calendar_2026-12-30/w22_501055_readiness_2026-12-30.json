@@ -1,0 +1,60 @@
+{
+  "phase": "W22",
+  "captured_at": "2026-12-30T09:46:41+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "fund_code": "501055",
+  "share_class_id": 83,
+  "backfill_status": "not_written_blocked_pending_official_2021_03_13_open_announcement",
+  "schema_and_engine_ready": {
+    "fund_open_closed_periods_table_exists": true,
+    "fund_open_closed_periods_total_rows": 0,
+    "fund_fee_rules_has_closed_period_full": true,
+    "engine_closed_period_semantics_implemented": true,
+    "backfill_module": "app/fund/regular_open_backfill.py",
+    "backfill_cli": "scripts/backfill_regular_open_periods.py"
+  },
+  "501055_live_state": {
+    "calendar_rows": 0,
+    "purchase_redemption_rows": 0,
+    "holding_period_rule_rows": 0,
+    "existing_fee_rules_unchanged": [
+      {
+        "fee_rule_id": 477,
+        "fee_type": "management",
+        "rate": 0.015,
+        "source": "fundf10.eastmoney.com",
+        "evidence_level": "C",
+        "announcement_id": null
+      },
+      {
+        "fee_rule_id": 478,
+        "fee_type": "custody",
+        "rate": 0.0025,
+        "source": "fundf10.eastmoney.com",
+        "evidence_level": "C",
+        "announcement_id": null
+      },
+      {
+        "fee_rule_id": 1101,
+        "fee_type": "sales_service",
+        "rate": 0.0,
+        "source": "csrc.eid.official_pdf",
+        "evidence_level": "A",
+        "announcement_id": "CSRC-EID-513942"
+      }
+    ]
+  },
+  "e_standard_status": {
+    "E1_official_period_calendar_evidence": "pending: 2021-03-13 open announcement PDF not present in CSRC EID detail/FB/FC; candidate open2 start 2021-03-15 unverified; do not write candidate date",
+    "E2_calendar_table_and_engine": "implemented in W22 (migration_w22, regular_open_backfill, adapter/models/fees/ledger, tests)",
+    "E3_boundary_disclosure": "enforced in manifest validator: phase W22, research_only/formal flags, A-level official PDF quotes, effective_from/to null, disclaimer, single-class scope",
+    "E4_fail_closed_write_verification": "implemented in apply_regular_open_backfill: dry-run/conflict/idempotent, independent backup SHA256 + integrity_check + foreign_key_check, transaction rollback, after_summary"
+  },
+  "decision": "501055 PR fee rows and open/closed calendar rows remain NOT written in W22; keep PR gap 142/149 (missing 7) and SS 146/149 (missing 3). Wait for official 2021-03-13 announcement original text, then create a W22-format manifest, dry-run, apply with independent backup, and re-audit.",
+  "notes": [
+    "W22 implements generic open/closed calendar table + closed-period redemption fee basis (closed_period_full 0/1, holding_days_basis='closed_period') without approximating fixed days.",
+    "Existing 501055 fees (management 477 1.5% C, custody 478 0.25% C, sales_service 1101 0.0 A) are untouched.",
+    "Gates remain false/static_closed; validation_samples continues waiting for daily 09:00 pipeline accumulation."
+  ]
+}

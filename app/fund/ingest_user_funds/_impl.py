@@ -72,7 +72,7 @@ _FP_TABLES = (
     "fund_master", "fund_share_classes", "fund_nav_daily", "fund_dividends",
     "fund_manager_history", "fund_aum_history", "fund_fee_rules",
     "fund_subscription_status", "fund_lifecycle_events", "fund_data_quality",
-    "fund_holding_period_rules",
+    "fund_holding_period_rules", "fund_open_closed_periods",
 )
 
 _FP_ORDER = {
@@ -87,6 +87,7 @@ _FP_ORDER = {
     "fund_lifecycle_events": ("event_id",),
     "fund_data_quality": ("quality_id",),
     "fund_holding_period_rules": ("rule_id",),
+    "fund_open_closed_periods": ("period_id",),
 }
 
 # 采集时间类列不参与内容指纹：每次写入都会变，计入会误判「内容变了」

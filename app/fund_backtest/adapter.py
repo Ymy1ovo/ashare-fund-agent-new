@@ -23,7 +23,8 @@ from app.fund_backtest.holding import (
 )
 from app.fund_backtest.metrics import FundPerformanceSummary, summarize_fund_backtest
 from app.fund_backtest.models import (
-    DividendEvent, FeeTier, FundRuleError, FundRuleSpec, OrderRequest,
+    DividendEvent, FeeTier, FundRuleError, FundRuleSpec, OpenClosedPeriod,
+    OrderRequest, normalize_open_closed_periods,
 )
 from dataclasses import replace as _dc_replace
 
@@ -127,15 +128,27 @@ def load_fund_nav_map(db_path, fund_codes, start_date, end_date):
 
 
 def load_fund_fee_tiers(db_path, fund_code):
-    """只读加载申购/赎回费档位，返回 (purchase_tiers, redeem_tiers)。"""
+    """只读加载申购/赎回费档位，返回 (purchase_tiers, redeem_tiers)。
+
+    兼容旧库：若 fund_fee_rules 尚无 holding_days_basis/closed_period_full 列，
+    等价按 NULL 读取（holding_days 基准）；closed_period 档缺列时 fail-closed。
+    """
     conn = _ro_connect(db_path)
     try:
         share_id, _min = _resolve_share_class(conn, fund_code)
+        cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(fund_fee_rules)")}
+        select_cols = [
+            "fee_type", "tier_order", "lower_bound", "upper_bound", "rate",
+            "holding_days_min", "holding_days_max", "holding_days_max_inclusive",
+            "source", "evidence_level", "ingested_at",
+        ]
+        select_cols.append("holding_days_basis" if "holding_days_basis" in cols
+                           else "NULL AS holding_days_basis")
+        select_cols.append("closed_period_full" if "closed_period_full" in cols
+                           else "NULL AS closed_period_full")
         rows = _query(
             conn,
-            "SELECT fee_type, tier_order, lower_bound, upper_bound, rate, "
-            "holding_days_min, holding_days_max, holding_days_max_inclusive, "
-            "source, evidence_level, ingested_at FROM fund_fee_rules "
+            f"SELECT {', '.join(select_cols)} FROM fund_fee_rules "
             "WHERE share_class_id=? AND fee_type IN ('purchase', 'redemption') "
             "ORDER BY tier_order",
             (share_id,), what=f"{fund_code} 费率查询")
@@ -158,8 +171,46 @@ def load_fund_fee_tiers(db_path, fund_code):
         max_incl = row["holding_days_max_inclusive"]
         if max_incl is not None:
             tier = _dc_replace(tier, holding_days_max_inclusive=bool(max_incl))
+        basis_val = str(row["holding_days_basis"] or "").strip()
+        if basis_val not in ("", "closed_period"):
+            raise FundRuleError(
+                f"{fund_code} 不支持的 holding_days_basis: {basis_val!r}")
+        cpf = row["closed_period_full"]
+        if cpf is not None:
+            if cpf not in (0, 1):
+                raise FundRuleError(
+                    f"{fund_code} closed_period_full 非法（仅 0/1）: {cpf!r}")
+            if basis_val != "closed_period" or row["fee_type"] != "redemption":
+                raise FundRuleError(
+                    f"{fund_code} closed_period_full 仅允许用于 redemption/closed_period 基准")
+            tier = _dc_replace(tier, closed_period_full=bool(cpf))
+        elif basis_val == "closed_period":
+            raise FundRuleError(
+                f"{fund_code} holding_days_basis=closed_period 但 closed_period_full 为空")
         (purchase if row["fee_type"] == "purchase" else redeem).append(tier)
     return tuple(purchase), tuple(redeem)
+
+
+def load_open_closed_periods(db_path, fund_code) -> tuple[OpenClosedPeriod, ...]:
+    """只读加载份额的开放/封闭期日历；旧库无该表或未登记返回空元组。"""
+    conn = _ro_connect(db_path)
+    try:
+        share_id, _min = _resolve_share_class(conn, fund_code)
+        found = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' "
+            "AND name='fund_open_closed_periods'").fetchone()
+        if found is None:
+            return ()
+        rows = _query(
+            conn,
+            "SELECT period_kind, start_date, end_date FROM fund_open_closed_periods "
+            "WHERE share_class_id=? ORDER BY start_date, end_date",
+            (share_id,), what=f"{fund_code} 开放/封闭期日历查询")
+    finally:
+        conn.close()
+    return normalize_open_closed_periods([
+        {"period_kind": r["period_kind"], "start_date": r["start_date"],
+         "end_date": r["end_date"]} for r in rows])
 
 
 def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
@@ -182,6 +233,7 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
             f"redeem={len(redeem_tiers)}），拒绝构造规则（fail-closed）")
     min_purchase = 10.0
     hint = False
+    open_closed_periods: tuple[OpenClosedPeriod, ...] = ()
     conn = _ro_connect(db_path)
     try:
         share_id, raw_min = _resolve_share_class(conn, fund_code)
@@ -226,6 +278,21 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
             # 结构化持有期表结构不完整时 fail-closed
             raise FundRuleError(
                 f"{fund_code} fund_holding_period_rules 表查询失败（fail-closed）")
+        try:
+            ocp_table = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' "
+                "AND name='fund_open_closed_periods'").fetchone()
+            if ocp_table is not None:
+                ocp_rows = conn.execute(
+                    "SELECT period_kind, start_date, end_date "
+                    "FROM fund_open_closed_periods WHERE share_class_id=? "
+                    "ORDER BY start_date, end_date", (share_id,)).fetchall()
+                open_closed_periods = normalize_open_closed_periods([
+                    {"period_kind": r["period_kind"], "start_date": r["start_date"],
+                     "end_date": r["end_date"]} for r in ocp_rows])
+        except sqlite3.Error:
+            raise FundRuleError(
+                f"{fund_code} fund_open_closed_periods 表查询失败（fail-closed）")
     finally:
         conn.close()
     if (holding_period_mode is None) != (holding_period_days is None):
@@ -250,6 +317,14 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
             raise FundRuleError(
                 f"{fund_code} 名称含持有期/滚动持有特征，禁止显式按无持有期处理"
                 "（fail-closed）")
+    flags = [t.closed_period_full for t in redeem_tiers]
+    if any(f is not None for f in flags):
+        if not all(f is not None for f in flags):
+            raise FundRuleError(
+                f"{fund_code} 赎回档混用 closed_period_full 与持有天数档（fail-closed）")
+        redeem_fee_basis = "closed_period"
+    else:
+        redeem_fee_basis = "holding_days"
     return FundRuleSpec(
         fund_code=fund_code,
         purchase_confirm_days=purchase_confirm_days,
@@ -261,7 +336,9 @@ def build_rule_from_db(db_path, fund_code, *, purchase_confirm_days: int = 1,
         purchase_discount=purchase_discount,
         min_purchase_amount=min_purchase,
         holding_period_mode=hp_mode,
-        holding_period_days=hp_days)
+        holding_period_days=hp_days,
+        open_closed_periods=open_closed_periods,
+        redeem_fee_basis=redeem_fee_basis)
 
 
 def load_fund_dividends(db_path, fund_code, start_date, end_date) -> list[DividendEvent]:

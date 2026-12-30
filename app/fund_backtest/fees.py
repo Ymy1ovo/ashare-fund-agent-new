@@ -55,8 +55,9 @@ def resolve_purchase_fee(gross_amount, rule, nav=None) -> FeeBreakdown:
                         matched_tier=tier)
 
 
-def resolve_redeem_fee(holding_days, shares, nav, rule) -> FeeBreakdown:
-    """赎回费：按持有天数唯一匹配档位；不乘 purchase_discount。"""
+def resolve_redeem_fee(holding_days, shares, nav, rule, *,
+                       full_closed_period: bool | None = None) -> FeeBreakdown:
+    """赎回费：holding_days 基准按持有天数、closed_period 基准按满/不满封闭期选档。"""
     if isinstance(holding_days, bool) or not isinstance(holding_days, int) \
             or holding_days < 0:
         raise FundRuleError(f"holding_days 必须是非负整数: {holding_days!r}")
@@ -64,8 +65,20 @@ def resolve_redeem_fee(holding_days, shares, nav, rule) -> FeeBreakdown:
         raise FundRuleError(f"赎回份额必须为正: {shares!r}")
     if not _is_number(nav) or float(nav) <= 0:
         raise FundRuleError(f"净值必须为正: {nav!r}")
-    tier = _unique_tier(getattr(rule, "redeem_fee_tiers", ()),
-                        lambda t: t.matches_holding(holding_days), "赎回")
+    basis = getattr(rule, "redeem_fee_basis", "holding_days")
+    if basis == "closed_period":
+        if not isinstance(full_closed_period, bool):
+            raise FundRuleError(
+                f"closed_period 基准必须提供 bool full_closed_period: {full_closed_period!r}")
+        tier = _unique_tier(getattr(rule, "redeem_fee_tiers", ()),
+                            lambda t: t.matches_closed_period(full_closed_period),
+                            "赎回(封闭期)")
+    else:
+        if full_closed_period is not None:
+            raise FundRuleError(
+                "holding_days 基准不接受 full_closed_period 参数（fail-closed）")
+        tier = _unique_tier(getattr(rule, "redeem_fee_tiers", ()),
+                            lambda t: t.matches_holding(holding_days), "赎回")
     gross = float(shares) * float(nav)
     fee = gross * float(tier.rate)
     return FeeBreakdown(gross_amount=gross, fee_rate=float(tier.rate),

@@ -1,5 +1,15 @@
 # 变更日志
 
+## 2026-12-30 — 维护/W22：定期开放基金开放/封闭期日历表与封闭期赎回费口径实现（E1–E4；501055 暂不写入；等流水线累计验证样本）
+- 用户“2，3两项吧”：授权按 E1–E4 实现日历表与回测引擎支持后再补录 501055，并等待每日 09:00 流水线累计 `validation_samples`、门禁保持关闭。基线 `a19c2da`（W21；12-30 09:00 流水线自动提交 `7ea5bcb` 已先行入库）。
+- 新增迁移 `migrations/phasew22_open_closed_periods.sql` + `app/fund/migration_w22.py`：`fund_open_closed_periods`（closed/open 闭区间、连续交替校验、外键到份额、公告/来源/证据等级/逐页引文/detail）+ `fund_fee_rules.closed_period_full INTEGER` 幂等补列；注册到 `ensure_fund_schema`；`ingest_user_funds/_impl.py` 指纹纳入新表（12 表）。
+- 新增 `app/fund/regular_open_backfill.py` + CLI `scripts/backfill_regular_open_periods.py`：清单校验（phase W22、research/formal 标识、`csrc.eid.official_pdf` 白名单、PDF/文本 SHA256、页标记与逐页引文、open 期公告引文与 closed 期推导说明、purchase 档含固定费 detail、redemption 恰为 closed_period_full=false/true 两档、effective_from/to=null、disclaimer）；plan 幂等/冲突 fail-closed；apply 独立备份 SHA/integrity/FK + 事务写入 + after_summary。
+- 回测引擎扩展：`OpenClosedPeriod`、`normalize_open_closed_periods`、`ensure_open_period_for_trade`、`closed_period_full_held`；`FeeTier.closed_period_full` 与 `matches_closed_period`；`FundRuleSpec.open_closed_periods/redeem_fee_basis`；`resolve_redeem_fee(full_closed_period=...)`；ledger 仅开放期申赎 + FIFO 批次封闭期满/不满判定；adapter 兼容旧库动态读列、新增 `load_open_closed_periods` 与 basis 推断（混用/缺日历 fail-closed）。
+- 正式库幂等迁移（仅结构）：写前 415,096,832 B、SHA `9849a994…`（=W21 终态）、60 表；独立备份 `data/backups/fund_agent.backup_w22_open_closed_schema_20261230_094503.db`（SHA `9849a994…`、integrity ok、FK 0）→ 迁移后 415,117,312 B、SHA `db20630b…`、61 表、`fund_open_closed_periods` 0 行、`fund_fee_rules` 新增 `closed_period_full` 列；其余 11 核心表行数全不变（`fund_fee_rules` 仍 1,200 行）；第二次幂等返回 created=False/added=[]；新 12 表指纹 `daf59ea0…`→`ba2d93b1…`。
+- 501055 暂不写入：日历 0 行、PR 0 行、既有 management 477/custody 478/sales_service 1101 不变；E1 仍待 2021-03-13 第二开放期公告官方原文（候选 2021-03-15 不提前落库），证据 `w22_501055_readiness_2026-12-30.json`。
+- 复检（as_of 2026-12-30）：PR 142/149（缺 7）、SS 146/149（缺 3）、终止 SS 60/63、holding 12/12、quality 非 ok 5、gaps 仅 portfolio_holdings_empty；3B-46 优先级 P1 peer 11、P2 3（quality 5 / PR 7 / SS 3）、P3 1；3B-47 就绪度 blocked 4（gates_open、validation 0/3、P1 1 项、quality 5），通过 nav 滞后 1 天、stability 3/3、peer high 3/25；三门禁 `false / static_closed`。
+- 测试：W22 专项 **7 passed in 17.22s**（含正式库只读）；既有回测/持有期 9 文件 **132 passed in 31.88s**；相关回归 44 文件 **540 passed, 1 warning in 207.10s (0:03:27)**；`compileall` rc 0；违禁词扫描 0 命中；完整全量回归最近仍为 W20 5232 passed（本轮已跑相关回归，全量可在下轮收口补跑）。报告 `reports/w22_regular_open_calendar_engine.md`；证据 `reports/evidence/w22_regular_open_calendar_2026-12-30/`。
+
 ## 2026-12-30 — 维护/W21：501055 封闭期口径只读评估（不写库；提出新日历证据标准）+ 12-30 09:00 每日流水线只读核验（W18 修复首轮验证）
 - 用户“继续后面的任务”；基线 `60013f8`（W20；12-30 09:00 流水线自动提交 `7ea5bcb` 已先行入库推送）。只读评估：未改代码/测试/schema、未写正式库、无新备份；未改 `app/gates.py`；原始 PDF 不入库；不绕过验证码/WAF/登录/反爬。
 - 官方证据：沿用 W10/W11 的 CSRC EID 公开接口新取 501055 官方 PDF 10 份（开放公告 2164、终止及清算公告 565189、提示公告 562603、首次/第二次清算报告 582408/659685 及剩余财产分配 582409/659686、2021Q1 报告 569013、2020 年报 551029、2020Q4 报告 528780），复用 W10 的 513942/597905/513944；逐份保存 PDF/文本 SHA256、页数、字节数与 17 条逐页引文（`w21_501055_assessment_2026-12-30.json`）。

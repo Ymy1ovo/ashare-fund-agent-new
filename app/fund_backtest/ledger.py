@@ -17,9 +17,9 @@ from app.fund_backtest.fees import calc_holding_days, resolve_purchase_fee, reso
 from app.fund_backtest.holding import holding_period_state, summarize_redeemable
 from app.fund_backtest.models import (
     DividendEvent, DividendRecord, FeeBreakdown, FundBacktestError, FundRuleError,
-    FundRuleSpec,
-    InsufficientBalanceError, InsufficientSharesError, OrderRequest,
-    PendingOrder, ShareLot, TradeConfirmation,
+    FundRuleSpec, InsufficientBalanceError, InsufficientSharesError, OrderRequest,
+    PendingOrder, ShareLot, TradeConfirmation, closed_period_full_held,
+    ensure_open_period_for_trade,
 )
 
 
@@ -113,6 +113,7 @@ class FundLedger:
         self._check_rule(order, rule)
         if order.side != "purchase":
             raise FundBacktestError(f"submit_purchase 只接受 purchase: {order.side!r}")
+        ensure_open_period_for_trade(rule.open_closed_periods, order.trade_date, "申购")
         if order.order_id in self.pending_orders:
             raise FundBacktestError(f"订单已在途，禁止重复提交: {order.order_id}")
         if order.amount is None or not _is_number(order.amount) \
@@ -179,6 +180,7 @@ class FundLedger:
         self._check_rule(order, rule)
         if order.side != "redeem":
             raise FundBacktestError(f"submit_redeem 只接受 redeem: {order.side!r}")
+        ensure_open_period_for_trade(rule.open_closed_periods, order.trade_date, "赎回")
         if order.order_id in self.pending_orders:
             raise FundBacktestError(f"订单已在途，禁止重复提交: {order.order_id}")
         if order.shares is None or not _is_number(order.shares) \
@@ -255,7 +257,13 @@ class FundLedger:
                 raise FundBacktestError(f"预占批次不存在: {item['lot_id']}")
             shares = float(item["shares"])
             holding = calc_holding_days(lot.confirm_date, pending.confirm_date)
-            bd = resolve_redeem_fee(holding, shares, nav, rule)
+            basis = getattr(rule, "redeem_fee_basis", "holding_days")
+            full_closed = None
+            if basis == "closed_period":
+                full_closed = closed_period_full_held(
+                    rule.open_closed_periods, lot.trade_date, pending.trade_date)
+            bd = resolve_redeem_fee(holding, shares, nav, rule,
+                                    full_closed_period=full_closed)
             remaining_before = lot.remaining_shares
             net_cost_before = self._lot_net_cost.get(lot.lot_id, 0.0)
             cost_consumed = (net_cost_before * (shares / remaining_before)
@@ -267,12 +275,15 @@ class FundLedger:
             # realized 为毛口径（未扣赎回费）；赎回费经 total_fees_paid 单独扣除，
             # 与守恒式 initial + realized + unrealized - total_fees 一致。
             self.realized_pnl += bd.gross_amount - cost_consumed
-            consumptions.append({
+            consumption = {
                 "lot_id": lot.lot_id, "shares": shares,
                 "holding_days": holding, "fee_rate": bd.fee_rate,
                 "gross_amount": bd.gross_amount, "fee_amount": bd.fee_amount,
                 "net_amount": bd.net_amount, "cost_basis_net": cost_consumed,
-            })
+            }
+            if full_closed is not None:
+                consumption["closed_period_full"] = full_closed
+            consumptions.append(consumption)
             total_gross += bd.gross_amount
             total_fee += bd.fee_amount
             total_net += bd.net_amount

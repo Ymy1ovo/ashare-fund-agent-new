@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from datetime import date
-from typing import Any
+from datetime import date, timedelta
+from typing import Any, Iterable, Mapping
 
 
 class FundBacktestError(Exception):
@@ -41,6 +41,110 @@ def _parse_date(value: Any, field_name: str) -> date:
         raise FundRuleError(f"{field_name} 不是合法日期 YYYY-MM-DD: {value!r}") from exc
 
 
+VALID_PERIOD_KINDS = ("closed", "open")
+
+
+@dataclass(frozen=True)
+class OpenClosedPeriod:
+    """定期开放基金的一个封闭期或开放期（含首尾日期的闭区间）。"""
+
+    period_kind: str
+    start_date: str
+    end_date: str
+
+    def __post_init__(self) -> None:
+        if self.period_kind not in VALID_PERIOD_KINDS:
+            raise FundRuleError(
+                f"period_kind 仅支持 {VALID_PERIOD_KINDS}: {self.period_kind!r}")
+        start = _parse_date(self.start_date, "start_date")
+        end = _parse_date(self.end_date, "end_date")
+        if start > end:
+            raise FundRuleError(
+                f"开放/封闭期起日不能晚于止日: {self.start_date} > {self.end_date}")
+        object.__setattr__(self, "start_date", start.isoformat())
+        object.__setattr__(self, "end_date", end.isoformat())
+
+
+def normalize_open_closed_periods(
+        periods: Iterable[OpenClosedPeriod | Mapping[str, Any]] | None
+) -> tuple[OpenClosedPeriod, ...]:
+    """规范化开放/封闭期日历：合法日期、不重叠、连续无空档、开闭交替。"""
+    if periods is None:
+        return ()
+    if isinstance(periods, (str, bytes)) or not isinstance(periods, Iterable):
+        raise FundRuleError(f"open_closed_periods 必须是期间序列: {periods!r}")
+    items: list[OpenClosedPeriod] = []
+    for p in periods:
+        if isinstance(p, OpenClosedPeriod):
+            items.append(p)
+        elif isinstance(p, Mapping):
+            items.append(OpenClosedPeriod(
+                str(p.get("period_kind") or ""), p.get("start_date"), p.get("end_date")))
+        else:
+            raise FundRuleError(f"open_closed_periods 元素非法: {p!r}")
+    items.sort(key=lambda x: (x.start_date, x.end_date, x.period_kind))
+    prev: OpenClosedPeriod | None = None
+    for p in items:
+        if prev is not None:
+            if p.start_date <= prev.end_date:
+                raise FundRuleError(
+                    f"开放/封闭期日历区间重叠: {prev.start_date}~{prev.end_date} 与 "
+                    f"{p.start_date}~{p.end_date}")
+            expected = (date.fromisoformat(prev.end_date) + timedelta(days=1)).isoformat()
+            if p.start_date != expected:
+                raise FundRuleError(
+                    f"开放/封闭期日历不连续: {prev.end_date} 之后应为 {expected}，实际 {p.start_date}")
+            if p.period_kind == prev.period_kind:
+                raise FundRuleError(
+                    f"开放/封闭期日历未交替: 相邻两段同为 {p.period_kind}（{prev.start_date}~{p.end_date}）")
+        prev = p
+    return tuple(items)
+
+
+def open_closed_period_for_date(
+        periods: Iterable[OpenClosedPeriod], day: Any) -> OpenClosedPeriod | None:
+    """返回日期所属的开放/封闭期；不在已登记日历覆盖范围内返回 None。"""
+    d = _parse_date(day, "trade_date").isoformat()
+    for p in tuple(periods or ()):
+        if p.start_date <= d <= p.end_date:
+            return p
+    return None
+
+
+def ensure_open_period_for_trade(
+        periods: Iterable[OpenClosedPeriod], day: Any, action: str) -> OpenClosedPeriod | None:
+    """若登记了日历，要求交易日期必须落在开放期；否则 fail-closed。"""
+    seq = tuple(periods or ())
+    if not seq:
+        return None
+    d = _parse_date(day, "trade_date").isoformat()
+    p = open_closed_period_for_date(seq, d)
+    if p is None:
+        raise FundRuleError(
+            f"{action} 日期 {d} 不在已完成开放/封闭期日历覆盖范围内（fail-closed）")
+    if p.period_kind != "open":
+        raise FundRuleError(
+            f"{action} 日期 {d} 处于封闭期 [{p.start_date}, {p.end_date}]，非开放期不可办理")
+    return p
+
+
+def closed_period_full_held(
+        periods: Iterable[OpenClosedPeriod], buy_date: Any, redeem_date: Any) -> bool:
+    """是否跨越至少一个完整封闭期：存在 closed 期于买入日之后开始且于赎回日前结束。
+
+    以份额买入申请日（share lot trade_date）与赎回申请日为边界；同开放期
+    买入并赎回返回 False（不满一个封闭期），跨过完整封闭期返回 True。
+    """
+    buy = _parse_date(buy_date, "buy_date").isoformat()
+    sell = _parse_date(redeem_date, "redeem_date").isoformat()
+    if sell < buy:
+        raise FundRuleError(f"赎回日早于买入日: {buy} -> {sell}")
+    for p in tuple(periods or ()):
+        if p.period_kind == "closed" and p.start_date > buy and p.end_date < sell:
+            return True
+    return False
+
+
 @dataclass(frozen=True)
 class FeeTier:
     """单个费率档位。金额档位：下限含、上限不含；天数档位下限含、上限按 inclusivity。"""
@@ -54,6 +158,7 @@ class FeeTier:
     holding_days_max_inclusive: bool = False
     source: str = ""
     verified: bool = False
+    closed_period_full: bool | None = None
 
     def __post_init__(self) -> None:
         if isinstance(self.tier_order, bool) or not isinstance(self.tier_order, int) \
@@ -76,6 +181,13 @@ class FeeTier:
         if self.holding_days_min is not None and self.holding_days_max is not None \
                 and self.holding_days_min > self.holding_days_max:
             raise FundRuleError("holding_days_min 不能大于 holding_days_max")
+        if self.closed_period_full is not None:
+            if not isinstance(self.closed_period_full, bool):
+                raise FundRuleError(
+                    f"closed_period_full 必须是 bool 或 None: {self.closed_period_full!r}")
+            if self.holding_days_min is not None or self.holding_days_max is not None:
+                raise FundRuleError(
+                    "closed_period_full 档位不得同时设置 holding_days_min/holding_days_max")
 
     @classmethod
     def from_fee_rule_record(cls, record) -> "FeeTier":
@@ -115,6 +227,14 @@ class FeeTier:
                 return False
         return True
 
+    def matches_closed_period(self, completed_full_closed_period: bool) -> bool:
+        if self.closed_period_full is None:
+            raise FundRuleError("费率档位未设置 closed_period_full，无法按封闭期口径匹配")
+        if not isinstance(completed_full_closed_period, bool):
+            raise FundRuleError(
+                f"completed_full_closed_period 必须是 bool: {completed_full_closed_period!r}")
+        return self.closed_period_full == completed_full_closed_period
+
 
 @dataclass(frozen=True)
 class FundRuleSpec:
@@ -134,6 +254,8 @@ class FundRuleSpec:
     rule_verified: bool = False
     holding_period_mode: str = "none"
     holding_period_days: int = 0
+    open_closed_periods: tuple[OpenClosedPeriod, ...] = ()
+    redeem_fee_basis: str = "holding_days"
 
     def __post_init__(self) -> None:
         if not isinstance(self.fund_code, str) or not self.fund_code.strip():
@@ -184,6 +306,28 @@ class FundRuleSpec:
             for tier in tiers:
                 if not isinstance(tier, FeeTier):
                     raise FundRuleError(f"{label} 必须是 FeeTier: {tier!r}")
+        normalized_periods = normalize_open_closed_periods(self.open_closed_periods)
+        object.__setattr__(self, "open_closed_periods", normalized_periods)
+        if self.redeem_fee_basis not in ("holding_days", "closed_period"):
+            raise FundRuleError(
+                f"redeem_fee_basis 仅支持 holding_days/closed_period: {self.redeem_fee_basis!r}")
+        if self.redeem_fee_basis == "closed_period":
+            if not normalized_periods:
+                raise FundRuleError(
+                    "redeem_fee_basis=closed_period 必须提供开放/封闭期日历")
+            if self.redeem_fee_tiers:
+                flags = [t.closed_period_full for t in self.redeem_fee_tiers]
+                if any(f is None for f in flags):
+                    raise FundRuleError(
+                        "closed_period 基准的赎回档必须设置 closed_period_full")
+                if len(self.redeem_fee_tiers) != 2 or set(flags) != {False, True}:
+                    raise FundRuleError(
+                        "closed_period 基准赎回档必须恰为满/不满封闭期两档")
+        else:
+            for tier in self.redeem_fee_tiers:
+                if tier.closed_period_full is not None:
+                    raise FundRuleError(
+                        "holding_days 基准赎回档不得设置 closed_period_full")
 
 
 @dataclass

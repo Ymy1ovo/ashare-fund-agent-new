@@ -1,0 +1,143 @@
+{
+  "phase": "W22",
+  "captured_at": "2026-12-30T09:45:17+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "action": "formal_db_schema_migration_w22_open_closed_periods",
+  "backup": {
+    "path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent.backup_w22_open_closed_schema_20261230_094503.db",
+    "sha256": "9849a9943f7bdb50a8a7adf36101a0760ea38f1ddb34a626a321f437479a50b7",
+    "integrity_check": "ok",
+    "fk_violations": 0
+  },
+  "migration_first_result": {
+    "table": "fund_open_closed_periods",
+    "created": true,
+    "exists": true,
+    "rows": 0,
+    "fund_fee_rules_added_columns": [
+      "closed_period_full"
+    ]
+  },
+  "migration_second_result_idempotent": {
+    "table": "fund_open_closed_periods",
+    "created": false,
+    "exists": true,
+    "rows": 0,
+    "fund_fee_rules_added_columns": []
+  },
+  "db_before": {
+    "sha256": "9849a9943f7bdb50a8a7adf36101a0760ea38f1ddb34a626a321f437479a50b7",
+    "size": 415096832,
+    "integrity_check": "ok",
+    "fk_violations": 0,
+    "table_count": 60,
+    "fee_cols": [
+      "fee_rule_id",
+      "share_class_id",
+      "fee_type",
+      "tier_order",
+      "lower_bound",
+      "upper_bound",
+      "rate",
+      "holding_days_min",
+      "holding_days_max",
+      "effective_from",
+      "effective_to",
+      "source",
+      "evidence_level",
+      "ingested_at",
+      "lower_inclusive",
+      "upper_inclusive",
+      "lower_inferred",
+      "holding_days_min_inclusive",
+      "holding_days_max_inclusive",
+      "holding_days_min_inferred",
+      "rate_original",
+      "rate_platform",
+      "platform_name",
+      "is_annual",
+      "holding_days_basis",
+      "source_name",
+      "source_url",
+      "fetched_at",
+      "detail",
+      "announcement_id"
+    ],
+    "ocp_exists": false,
+    "row_counts": {
+      "fund_master": 120,
+      "fund_share_classes": 149,
+      "fund_nav_daily": 313203,
+      "fund_dividends": 376,
+      "fund_manager_history": 35,
+      "fund_aum_history": 683,
+      "fund_fee_rules": 1200,
+      "fund_subscription_status": 12,
+      "fund_lifecycle_events": 49,
+      "fund_data_quality": 34,
+      "fund_holding_period_rules": 12
+    }
+  },
+  "db_after": {
+    "sha256": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+    "size": 415117312,
+    "integrity_check": "ok",
+    "fk_violations": 0,
+    "table_count": 61,
+    "fee_cols": [
+      "fee_rule_id",
+      "share_class_id",
+      "fee_type",
+      "tier_order",
+      "lower_bound",
+      "upper_bound",
+      "rate",
+      "holding_days_min",
+      "holding_days_max",
+      "effective_from",
+      "effective_to",
+      "source",
+      "evidence_level",
+      "ingested_at",
+      "lower_inclusive",
+      "upper_inclusive",
+      "lower_inferred",
+      "holding_days_min_inclusive",
+      "holding_days_max_inclusive",
+      "holding_days_min_inferred",
+      "rate_original",
+      "rate_platform",
+      "platform_name",
+      "is_annual",
+      "holding_days_basis",
+      "source_name",
+      "source_url",
+      "fetched_at",
+      "detail",
+      "announcement_id",
+      "closed_period_full"
+    ],
+    "ocp_exists": true,
+    "row_counts": {
+      "fund_master": 120,
+      "fund_share_classes": 149,
+      "fund_nav_daily": 313203,
+      "fund_dividends": 376,
+      "fund_manager_history": 35,
+      "fund_aum_history": 683,
+      "fund_fee_rules": 1200,
+      "fund_subscription_status": 12,
+      "fund_lifecycle_events": 49,
+      "fund_data_quality": 34,
+      "fund_holding_period_rules": 12,
+      "fund_open_closed_periods": 0
+    }
+  },
+  "rows_changed": {
+    "fund_open_closed_periods": [
+      null,
+      0
+    ]
+  }
+}
