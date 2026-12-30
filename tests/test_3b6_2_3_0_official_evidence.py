@@ -448,13 +448,39 @@ def test_api_code_match_not_equal_db_match(idx):
         assert "close" not in api, "API 身份核验不得携带收盘价参与数值判定"
 
 
-def test_api_name_mismatch_fails():
-    """2. API 名称不匹配必须失败（不能只比代码）。"""
-    from scripts.audit_3b6_2_3_0_evidence import verify_index
-    conn = __import__("scripts.audit_3b6_2_3_0_evidence",
-                      fromlist=["_db_connect"])._db_connect()
+def test_api_name_mismatch_fails(monkeypatch):
+    """2. API 名称不匹配必须失败（不能只比代码）；离线夹具，不下载/不覆盖受控证据。"""
+    import scripts.audit_3b6_2_3_0_evidence as ev
+    official_name = "沪深300指数"
+    basic = {
+        "index_full_name": official_name, "index_short_name": "沪深300",
+        "publish_date": "2005-04-08", "basic_date": "2004-12-31",
+        "index_type": "规模指数", "description": "",
+        "publisher": "中证指数有限公司", "source_url": ev.CSI_BASIC + "000300",
+        "obtained": True,
+    }
+    doc = {
+        "document_type": "编制方案（Index Methodology）",
+        "source_org": "中证指数有限公司",
+        "url": ev.CSI_OSS + "000300_Index_Methodology_cn.pdf",
+        "obtained": True,
+        "file": ("reports/evidence/phase3B6_2_3_0/index_methodology/"
+                 "000300_Index_Methodology_cn.pdf"),
+        "evidence_grade": "L1",
+    }
+    monkeypatch.setattr(ev, "fetch_index_basic", lambda code: dict(basic))
+    monkeypatch.setattr(ev, "fetch_methodology", lambda code: dict(doc))
+    monkeypatch.setattr(ev, "numerical_verify", lambda code, conn, tolerance=0.01: {
+        "verified": None, "comparisons": [], "method": "offline_stub"})
+    probe_ok = {
+        "request_code": "000300", "obtained": True, "returned_code": "000300",
+        "returned_full_name": official_name, "returned_short_name": "沪深300",
+        "rows": 1, "source": "offline_stub",
+    }
+    monkeypatch.setattr(ev, "probe_series", lambda code, retries=3: dict(probe_ok))
+    conn = ev._db_connect()
     try:
-        r = verify_index("000300", conn)
+        r = ev.verify_index("000300", conn)
     finally:
         conn.close()
     # 该指数名称一致
@@ -462,11 +488,16 @@ def test_api_name_mismatch_fails():
     # 名称核验必须比对全称而不是代码
     assert r["official"]["index_full_name"] == \
         r["api_identity"]["returned_full_name"]
-    # 若把名称改坏，判定逻辑必须为 False
-    fake = dict(r["api_identity"])
-    fake["returned_full_name"] = "沪深300全收益指数"
-    assert (fake["returned_full_name"]
-            == r["official"]["index_full_name"]) is False
+    # 若 API 返回名称不同（仅代码相同），判定必须为 False
+    probe_bad = dict(probe_ok, returned_full_name="沪深300全收益指数")
+    monkeypatch.setattr(ev, "probe_series", lambda code, retries=3: dict(probe_bad))
+    conn = ev._db_connect()
+    try:
+        r_bad = ev.verify_index("000300", conn)
+    finally:
+        conn.close()
+    assert r_bad["api_code_identity_verified"] is True
+    assert r_bad["api_name_identity_verified"] is False
 
 
 def test_no_db_series_cannot_pass():

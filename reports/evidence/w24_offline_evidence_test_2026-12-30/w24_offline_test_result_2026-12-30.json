@@ -1,0 +1,49 @@
+{
+  "phase": "W24",
+  "captured_at": "2026-12-30T11:06:57+08:00",
+  "research_only": true,
+  "is_formal_advice": false,
+  "modification": {
+    "file": "tests/test_3b6_2_3_0_official_evidence.py",
+    "test": "test_api_name_mismatch_fails",
+    "change": "monkeypatch fetch_index_basic/fetch_methodology/probe_series/numerical_verify offline; no network downloads; no write to tracked evidence PDF; asserts matching name True and mismatched name with same code False"
+  },
+  "tracked_pdf_side_effect": {
+    "path": "reports/evidence/phase3B6_2_3_0/index_methodology/000300_factsheet.pdf",
+    "blob_hash_after_runs": "22e120c88b213c1ce00a3f8fc9e99c97114bfedc",
+    "head_blob_hash": "22e120c88b213c1ce00a3f8fc9e99c97114bfedc",
+    "unchanged": true
+  },
+  "tests": {
+    "official_evidence_file": "53 passed in 18.09s",
+    "related_4_files": "199 passed in 61.75s (0:01:01)",
+    "related_tests_log": "reports/evidence/w24_offline_evidence_test_2026-12-30/related_tests.log"
+  },
+  "db_before": {
+    "db_sha256": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+    "db_size_bytes": 415117312,
+    "mtime_ns": 1798595111629835600,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 61,
+    "latest_nav_date": "2026-12-29",
+    "nav_rows": 313203,
+    "fee_rules_rows": 1200,
+    "fund_open_closed_periods_rows": 0,
+    "fingerprint_sha256": "ba2d93b1d6effa581249069fbefb871c40110be275611d01322139e7c8e5bfbb"
+  },
+  "db_after": {
+    "db_sha256": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+    "db_size_bytes": 415117312,
+    "mtime_ns": 1798595111629835600,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_count": 61,
+    "latest_nav_date": "2026-12-29",
+    "nav_rows": 313203,
+    "fee_rules_rows": 1200,
+    "fund_open_closed_periods_rows": 0,
+    "fingerprint_sha256": "ba2d93b1d6effa581249069fbefb871c40110be275611d01322139e7c8e5bfbb"
+  },
+  "db_unchanged": true
+}

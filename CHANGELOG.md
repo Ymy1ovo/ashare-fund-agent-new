@@ -1,5 +1,11 @@
 # 变更日志
 
+## 2026-12-30 — 维护/W24：修复既有 3B-6.2.3.0 官方证据测试在线覆盖受控 PDF 的副作用（离线夹具；不写库）
+- 用户“进行后续工作吧”；基线 `2c8c50f`（W23）。落实 W22/W23 复核建议：`tests/test_3b6_2_3_0_official_evidence.py::test_api_name_mismatch_fails` 原直接调用在线 `verify_index("000300")`，其 `fetch_methodology` 会下载并覆盖受版本控制的 `reports/evidence/phase3B6_2_3_0/index_methodology/000300_factsheet.pdf`（W23 全量运行中 451,156→454,679 B），且 `probe_series` 依赖 akshare 外网。
+- 修复：仅改该测试用例为 `monkeypatch` 离线夹具（`fetch_index_basic`/`fetch_methodology`/`probe_series`/`numerical_verify` 本地固定返回，文档指向已入库只读 `000300_Index_Methodology_cn.pdf`；DB 审计保持 mode=ro 只读），并同时断言“名称一致→True”“仅代码相同但名称不符→False”；未改 `scripts/audit_3b6_2_3_0_evidence.py` 生产逻辑。
+- 验证：该文件 **53 passed in 18.09s**；相关 4 文件（3b6_2_3_0 official_evidence/continuity/h30184_repair/placeholder）**199 passed in 61.75s**；受控 PDF 运行前后 blob hash 均为 `22e120c8…`（= HEAD，未被覆盖）；正式库前后快照一致（415,117,312 B、SHA `db20630b…`、mtime_ns `1798595111629835600`、integrity ok、FK 0、61 表、`fund_open_closed_periods=0`、12 表指纹 `ba2d93b1…`）；`compileall` rc 0；违禁词扫描 0 命中。
+- 未改正式库/schema、无新备份；三门禁 `false / static_closed`；501055 仍待 2021-03-13 公告原文，validation_samples 等 12-31 09:00 流水线。报告 `reports/w24_offline_evidence_test_fix.md`；证据 `reports/evidence/w24_offline_evidence_test_2026-12-30/`。
+
 ## 2026-12-30 — 维护/W23：W22 后完整 pytest 全量回归收口（5239 passed，正式库未变）
 - 按 W22 报告与 Muse 复核建议（W22 大改回测引擎核心，收口补跑全量）执行：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q` → **5239 passed, 1 warning in 2172.11s (0:36:12)**，退出码 0（0 failed / 0 skipped；唯一 warning 为第三方 `StarletteDeprecationWarning`）；较 W20 完整（5232 passed）新增 W22 专项 7 项全部通过，`models/fees/ledger/adapter`、日历迁移、回填模块与 CLI 无历史基线漂移。
 - 只读复检（as_of 2026-12-30）：正式库前后快照一致（415,117,312 字节、SHA `db20630b…`、mtime_ns `1798595111629835600` 不变、integrity ok、FK 0、61 表、最新净值 2026-12-29、`fund_nav_daily=313,203`、`fund_fee_rules=1,200`、`fund_open_closed_periods=0` 行、12 表指纹 `ba2d93b1…`）；覆盖审计 `audit_w23.*`（PR 142/149、SS 146/149、终止 SS 60/63、holding 12/12、gaps 仅 portfolio_holdings_empty）、3B-46 优先级 `priorities_w23/`（P1 peer 11、P2 3：quality 5 / PR 7 / SS 3、P3 1）、3B-47 就绪度 `readiness_w23/`（blocked 4：gates_open、validation_samples 0/3、data_completeness_p1 1 项、data_quality_non_ok 5；通过 nav 滞后 1 天、stability 3/3、peer high 3/25）均与 W22 一致；三门禁 `false / static_closed`；`JjAgentDailyPipeline` 状态 Ready，上次 2026-12-30 09:00 成功（`7ea5bcb`），下次 2026-12-31 09:00 处理 12-30 收盘；继续等待流水线累计验证样本（不提前开门禁）。
