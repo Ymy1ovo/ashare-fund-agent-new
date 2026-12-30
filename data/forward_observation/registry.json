@@ -723127,6 +723127,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7812,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -723240,6 +723249,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.027,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -723350,6 +723368,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0294,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -723488,6 +723515,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.1999,
+          "extra": {
+            "seven_day_annual": 0.741
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -723620,6 +723658,17 @@
           },
           "observed_at_utc": "2026-12-29T01:03:52+00:00",
           "observation_id": "000198_2026-12-29T010352Z0000_07991c507f71",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2013,
+          "extra": {
+            "seven_day_annual": 0.751
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -723758,6 +723807,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2013,
+          "extra": {
+            "seven_day_annual": 0.755
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -723859,6 +723919,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7783,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -724174,6 +724243,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.042,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -724275,6 +724353,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0296,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -724402,6 +724489,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.1987,
+          "extra": {
+            "seven_day_annual": 0.738
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -724494,6 +724592,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7785,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -724687,6 +724794,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.042,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -724779,6 +724895,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0293,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -724895,6 +725020,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2085,
+          "extra": {
+            "seven_day_annual": 0.741
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -724978,6 +725114,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7801,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -725153,6 +725298,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.033,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -725236,6 +725390,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0291,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -725341,6 +725504,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2036,
+          "extra": {
+            "seven_day_annual": 0.74
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -725415,6 +725589,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7814,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -725572,6 +725755,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.031,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -725646,6 +725838,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0283,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -725740,6 +725941,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.1972,
+          "extra": {
+            "seven_day_annual": 0.739
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -725828,6 +726040,17 @@
           },
           "observed_at_utc": "2026-12-29T01:03:52+00:00",
           "observation_id": "000198_2026-12-29T010352Z0000_07991c507f71",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.1972,
+          "extra": {
+            "seven_day_annual": 0.741
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -725922,6 +726145,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2067,
+          "extra": {
+            "seven_day_annual": 0.743
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -725987,6 +726221,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7799,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726126,6 +726369,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.025,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726191,6 +726443,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0284,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726274,6 +726535,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2064,
+          "extra": {
+            "seven_day_annual": 0.742
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726330,6 +726602,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7641,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726451,6 +726732,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.996,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726507,6 +726797,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0287,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726579,6 +726878,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2011,
+          "extra": {
+            "seven_day_annual": 0.744
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726626,6 +726936,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7541,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726729,6 +727048,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.981,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726776,6 +727104,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0289,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726837,6 +727174,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2023,
+          "extra": {
+            "seven_day_annual": 0.74
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726875,6 +727223,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7523,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -726960,6 +727317,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.989,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -726998,6 +727364,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0292,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -727048,6 +727423,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2038,
+          "extra": {
+            "seven_day_annual": 0.74
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727080,6 +727466,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7432,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727109,6 +727504,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:48+00:00",
           "observation_id": "000001_2026-12-29T010348Z0000_2098689664e6",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.962,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -727148,6 +727552,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.207,
+          "extra": {
+            "seven_day_annual": 0.741
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727168,6 +727583,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:45+00:00",
           "observation_id": "050002_2026-12-29T010345Z0000_a2844050b80b",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.7451,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -727240,6 +727664,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.958,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727263,6 +727696,15 @@
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0288,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727283,6 +727725,15 @@
           "extra": {},
           "observed_at_utc": "2026-12-29T01:03:50+00:00",
           "observation_id": "000005_2026-12-29T010350Z0000_c4d38d7b3371",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 1.0293,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
           "source_name": "eastmoney_pingzhongdata",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
@@ -727311,6 +727762,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.2041,
+          "extra": {
+            "seven_day_annual": 0.742
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727336,6 +727798,17 @@
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.1999,
+          "extra": {
+            "seven_day_annual": 0.743
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
         }
       ]
     },
@@ -727358,6 +727831,111 @@
           },
           "observed_at_utc": "2026-12-29T01:03:52+00:00",
           "observation_id": "000198_2026-12-29T010352Z0000_07991c507f71",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        },
+        {
+          "nav_value": 0.1999,
+          "extra": {
+            "seven_day_annual": 0.742
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+          "source_name": "eastmoney_money_lsjz",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        }
+      ]
+    },
+    "050002|2026-12-29|net_value": {
+      "fund_code": "050002",
+      "nav_date": "2026-12-29",
+      "nav_type": "net_value",
+      "first_observed_at_utc": "2026-12-30T01:03:35+00:00",
+      "source_name": "eastmoney_pingzhongdata",
+      "evidence_level": "L4_third_party_structured",
+      "observation_class": "FORWARD",
+      "forward_observation_eligible": true,
+      "date_interpretation": "asia_shanghai_calendar_day",
+      "parser_version": "0.2.0",
+      "history": [
+        {
+          "nav_value": 1.7514,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:35+00:00",
+          "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        }
+      ]
+    },
+    "000001|2026-12-29|net_value": {
+      "fund_code": "000001",
+      "nav_date": "2026-12-29",
+      "nav_type": "net_value",
+      "first_observed_at_utc": "2026-12-30T01:03:38+00:00",
+      "source_name": "eastmoney_pingzhongdata",
+      "evidence_level": "L4_third_party_structured",
+      "observation_class": "FORWARD",
+      "forward_observation_eligible": true,
+      "date_interpretation": "asia_shanghai_calendar_day",
+      "parser_version": "0.2.0",
+      "history": [
+        {
+          "nav_value": 0.968,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:38+00:00",
+          "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        }
+      ]
+    },
+    "000005|2026-12-29|net_value": {
+      "fund_code": "000005",
+      "nav_date": "2026-12-29",
+      "nav_type": "net_value",
+      "first_observed_at_utc": "2026-12-30T01:03:40+00:00",
+      "source_name": "eastmoney_pingzhongdata",
+      "evidence_level": "L4_third_party_structured",
+      "observation_class": "FORWARD",
+      "forward_observation_eligible": true,
+      "date_interpretation": "asia_shanghai_calendar_day",
+      "parser_version": "0.2.0",
+      "history": [
+        {
+          "nav_value": 1.0296,
+          "extra": {},
+          "observed_at_utc": "2026-12-30T01:03:40+00:00",
+          "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
+          "source_name": "eastmoney_pingzhongdata",
+          "evidence_level": "L4_third_party_structured",
+          "parser_version": "0.2.0"
+        }
+      ]
+    },
+    "000198|2026-12-29|money_yield": {
+      "fund_code": "000198",
+      "nav_date": "2026-12-29",
+      "nav_type": "money_yield",
+      "first_observed_at_utc": "2026-12-30T01:03:42+00:00",
+      "source_name": "eastmoney_money_lsjz",
+      "evidence_level": "L4_third_party_structured",
+      "observation_class": "FORWARD",
+      "forward_observation_eligible": true,
+      "date_interpretation": "source_string_date",
+      "parser_version": "0.2.0",
+      "history": [
+        {
+          "nav_value": 0.2131,
+          "extra": {
+            "seven_day_annual": 0.748
+          },
+          "observed_at_utc": "2026-12-30T01:03:42+00:00",
+          "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
           "source_name": "eastmoney_money_lsjz",
           "evidence_level": "L4_third_party_structured",
           "parser_version": "0.2.0"
