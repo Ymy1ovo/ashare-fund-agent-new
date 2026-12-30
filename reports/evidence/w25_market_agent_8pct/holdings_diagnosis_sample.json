@@ -1,0 +1,79 @@
+{
+  "available": true,
+  "holdings": {
+    "110020": 0.5,
+    "000015": 0.5
+  },
+  "target_as_of": "2026-12-29",
+  "target_weights": {
+    "000015": 1.0,
+    "110020": 0.0,
+    "090010": 0.0,
+    "050025": 0.0,
+    "270042": 0.0,
+    "000216": 0.0
+  },
+  "deviation_rows": [
+    {
+      "fund_code": "000015",
+      "fund_name": "华夏纯债债券A",
+      "asset_class": "债券",
+      "actual_weight": 0.5,
+      "target_weight": 1.0,
+      "deviation": -0.5,
+      "abs_deviation": 0.5,
+      "flag": "低于目标",
+      "latest_unit_nav": 1.2174,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": true
+    },
+    {
+      "fund_code": "110020",
+      "fund_name": "易方达沪深300ETF联接A",
+      "asset_class": "A股宽基",
+      "actual_weight": 0.5,
+      "target_weight": 0.0,
+      "deviation": 0.5,
+      "abs_deviation": 0.5,
+      "flag": "目标外持仓",
+      "latest_unit_nav": 1.6269,
+      "snapshot_date": "2026-12-29",
+      "purchase_status": "开放申购",
+      "purchase_state": "open",
+      "redeem_status": "开放赎回",
+      "in_strategy_candidate": true
+    }
+  ],
+  "asset_mix": [
+    {
+      "asset_class": "A股宽基",
+      "actual_weight": 0.5,
+      "target_weight": 0.0,
+      "deviation": 0.5
+    },
+    {
+      "asset_class": "债券",
+      "actual_weight": 0.5,
+      "target_weight": 1.0,
+      "deviation": -0.5
+    }
+  ],
+  "concentration": {
+    "fund_count": 2,
+    "top1_weight": 0.5,
+    "top3_weight": 1.0,
+    "hhi": 0.5,
+    "effective_n": 2.0
+  },
+  "unknown_codes": [],
+  "warnings": [
+    "前三大持仓合计 100.0%，集中度较高。"
+  ],
+  "summary_text": "已分析 2 只持仓（归一化权重合计 100%），对比策略当前目标配置 2026-12-29：最大单项偏离 50.00 个百分点（容差 5.0 个百分点）；单一基金最高权重 50.0%，前三大合计 100.0%，有效持仓数 2.0。",
+  "research_only": true,
+  "is_formal_advice": false,
+  "disclaimer": "研究沙盒输出：仅用于历史数据研究与学习，不构成任何正式投资建议或收益承诺；不提供交易指令。research_only=True，is_formal_advice=False。"
+}

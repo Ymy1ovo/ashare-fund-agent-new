@@ -1,0 +1,2109 @@
+{
+  "brief_date": "2026-12-29",
+  "generated_at": "2026-12-30T14:13:25+08:00",
+  "market_analysis": {
+    "available": true,
+    "snapshot_date": "2026-12-29",
+    "fetched_at": "2026-12-30T14:06:09+08:00",
+    "source": "akshare.fund_name_em+fund_open_fund_daily_em",
+    "universe_total": 31924,
+    "snapshot_total": 26602,
+    "valid_nav_total": 24299,
+    "stats": {
+      "total": 26602,
+      "valid_nav_count": 24299,
+      "missing_nav_count": 2303,
+      "return_count": 24259,
+      "up_count": 20265,
+      "down_count": 3119,
+      "flat_count": 875,
+      "unknown_return_count": 2343,
+      "up_ratio": 0.83536,
+      "avg_return": 0.003239,
+      "median_return": 0.0014,
+      "purchase_state_counts": {
+        "open": 20454,
+        "limited": 2554,
+        "suspended": 3593,
+        "unknown": 1
+      },
+      "redeem_state_counts": {
+        "open": 23811,
+        "limited": 0,
+        "suspended": 2790,
+        "unknown": 1
+      },
+      "purchase_allowed_count": 23008,
+      "redeem_allowed_count": 23811,
+      "fee_known_count": 26536,
+      "fee_zero_count": 13300,
+      "type_summary": [
+        {
+          "fund_type": "混合型-偏股",
+          "fund_count": 6112,
+          "valid_nav_count": 5959,
+          "up_count": 5114,
+          "down_count": 785,
+          "flat_count": 57,
+          "return_count": 5956,
+          "median_return": 0.0053,
+          "avg_return": 0.00633141,
+          "purchase_state_counts": {
+            "open": 5379,
+            "limited": 193,
+            "suspended": 540,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 5654,
+            "limited": 0,
+            "suspended": 458,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 5572,
+          "redeem_allowed_count": 5654
+        },
+        {
+          "fund_type": "指数型-股票",
+          "fund_count": 4788,
+          "valid_nav_count": 4745,
+          "up_count": 3777,
+          "down_count": 930,
+          "flat_count": 26,
+          "return_count": 4733,
+          "median_return": 0.003,
+          "avg_return": 0.00316319,
+          "purchase_state_counts": {
+            "open": 4333,
+            "limited": 185,
+            "suspended": 270,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 4540,
+            "limited": 0,
+            "suspended": 248,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 4518,
+          "redeem_allowed_count": 4540
+        },
+        {
+          "fund_type": "债券型-长债",
+          "fund_count": 2646,
+          "valid_nav_count": 2352,
+          "up_count": 2023,
+          "down_count": 119,
+          "flat_count": 202,
+          "return_count": 2344,
+          "median_return": 0.0006,
+          "avg_return": 0.00063345,
+          "purchase_state_counts": {
+            "open": 998,
+            "limited": 482,
+            "suspended": 1166,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 1766,
+            "limited": 0,
+            "suspended": 880,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 1480,
+          "redeem_allowed_count": 1766
+        },
+        {
+          "fund_type": "混合型-灵活",
+          "fund_count": 2534,
+          "valid_nav_count": 2519,
+          "up_count": 2105,
+          "down_count": 354,
+          "flat_count": 57,
+          "return_count": 2516,
+          "median_return": 0.0034,
+          "avg_return": 0.00469054,
+          "purchase_state_counts": {
+            "open": 2173,
+            "limited": 210,
+            "suspended": 151,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 2402,
+            "limited": 0,
+            "suspended": 132,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 2383,
+          "redeem_allowed_count": 2402
+        },
+        {
+          "fund_type": "债券型-混合二级",
+          "fund_count": 2138,
+          "valid_nav_count": 2048,
+          "up_count": 1762,
+          "down_count": 205,
+          "flat_count": 80,
+          "return_count": 2047,
+          "median_return": 0.0007,
+          "avg_return": 0.00102428,
+          "purchase_state_counts": {
+            "open": 1794,
+            "limited": 152,
+            "suspended": 192,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 1967,
+            "limited": 0,
+            "suspended": 171,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 1946,
+          "redeem_allowed_count": 1967
+        },
+        {
+          "fund_type": "债券型-中短债",
+          "fund_count": 1556,
+          "valid_nav_count": 1525,
+          "up_count": 1124,
+          "down_count": 164,
+          "flat_count": 233,
+          "return_count": 1521,
+          "median_return": 0.0001,
+          "avg_return": 8.435e-05,
+          "purchase_state_counts": {
+            "open": 906,
+            "limited": 486,
+            "suspended": 164,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 1458,
+            "limited": 0,
+            "suspended": 98,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 1392,
+          "redeem_allowed_count": 1458
+        },
+        {
+          "fund_type": "混合型-偏债",
+          "fund_count": 1486,
+          "valid_nav_count": 1428,
+          "up_count": 1255,
+          "down_count": 137,
+          "flat_count": 35,
+          "return_count": 1427,
+          "median_return": 0.0008,
+          "avg_return": 0.00111941,
+          "purchase_state_counts": {
+            "open": 1282,
+            "limited": 70,
+            "suspended": 134,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 1349,
+            "limited": 0,
+            "suspended": 137,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 1352,
+          "redeem_allowed_count": 1349
+        },
+        {
+          "fund_type": "股票型",
+          "fund_count": 1286,
+          "valid_nav_count": 1275,
+          "up_count": 1072,
+          "down_count": 190,
+          "flat_count": 12,
+          "return_count": 1274,
+          "median_return": 0.0046,
+          "avg_return": 0.00508658,
+          "purchase_state_counts": {
+            "open": 1146,
+            "limited": 73,
+            "suspended": 67,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 1222,
+            "limited": 0,
+            "suspended": 64,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 1219,
+          "redeem_allowed_count": 1222
+        },
+        {
+          "fund_type": "债券型-混合一级",
+          "fund_count": 989,
+          "valid_nav_count": 882,
+          "up_count": 644,
+          "down_count": 153,
+          "flat_count": 83,
+          "return_count": 880,
+          "median_return": 0.0003,
+          "avg_return": 0.00030068,
+          "purchase_state_counts": {
+            "open": 583,
+            "limited": 156,
+            "suspended": 250,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 779,
+            "limited": 0,
+            "suspended": 210,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 739,
+          "redeem_allowed_count": 779
+        },
+        {
+          "fund_type": "指数型-固收",
+          "fund_count": 692,
+          "valid_nav_count": 689,
+          "up_count": 622,
+          "down_count": 17,
+          "flat_count": 50,
+          "return_count": 689,
+          "median_return": 0.0005,
+          "avg_return": 0.00055022,
+          "purchase_state_counts": {
+            "open": 446,
+            "limited": 125,
+            "suspended": 121,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 662,
+            "limited": 0,
+            "suspended": 30,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 571,
+          "redeem_allowed_count": 662
+        },
+        {
+          "fund_type": "FOF-稳健型",
+          "fund_count": 507,
+          "valid_nav_count": 24,
+          "up_count": 20,
+          "down_count": 3,
+          "flat_count": 1,
+          "return_count": 24,
+          "median_return": 0.0005,
+          "avg_return": 0.00057917,
+          "purchase_state_counts": {
+            "open": 461,
+            "limited": 13,
+            "suspended": 33,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 458,
+            "limited": 0,
+            "suspended": 49,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 474,
+          "redeem_allowed_count": 458
+        },
+        {
+          "fund_type": "债券型-利率债",
+          "fund_count": 351,
+          "valid_nav_count": 307,
+          "up_count": 294,
+          "down_count": 0,
+          "flat_count": 9,
+          "return_count": 303,
+          "median_return": 0.001,
+          "avg_return": 0.00109835,
+          "purchase_state_counts": {
+            "open": 165,
+            "limited": 43,
+            "suspended": 143,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 250,
+            "limited": 0,
+            "suspended": 101,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 208,
+          "redeem_allowed_count": 250
+        },
+        {
+          "fund_type": "指数型-海外股票",
+          "fund_count": 324,
+          "valid_nav_count": 134,
+          "up_count": 124,
+          "down_count": 10,
+          "flat_count": 0,
+          "return_count": 134,
+          "median_return": 0.0046,
+          "avg_return": 0.0057194,
+          "purchase_state_counts": {
+            "open": 108,
+            "limited": 103,
+            "suspended": 113,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 295,
+            "limited": 0,
+            "suspended": 29,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 211,
+          "redeem_allowed_count": 295
+        },
+        {
+          "fund_type": "FOF-进取型",
+          "fund_count": 198,
+          "valid_nav_count": 26,
+          "up_count": 26,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 26,
+          "median_return": 0.00335,
+          "avg_return": 0.00436154,
+          "purchase_state_counts": {
+            "open": 191,
+            "limited": 2,
+            "suspended": 5,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 175,
+            "limited": 0,
+            "suspended": 23,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 193,
+          "redeem_allowed_count": 175
+        },
+        {
+          "fund_type": "FOF-均衡型",
+          "fund_count": 194,
+          "valid_nav_count": 8,
+          "up_count": 8,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 8,
+          "median_return": 0.00135,
+          "avg_return": 0.0012,
+          "purchase_state_counts": {
+            "open": 183,
+            "limited": 2,
+            "suspended": 9,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 172,
+            "limited": 0,
+            "suspended": 22,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 185,
+          "redeem_allowed_count": 172
+        },
+        {
+          "fund_type": "债券型-信用债",
+          "fund_count": 194,
+          "valid_nav_count": 174,
+          "up_count": 138,
+          "down_count": 19,
+          "flat_count": 16,
+          "return_count": 173,
+          "median_return": 0.0003,
+          "avg_return": 0.00032023,
+          "purchase_state_counts": {
+            "open": 47,
+            "limited": 41,
+            "suspended": 106,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 113,
+            "limited": 0,
+            "suspended": 81,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 88,
+          "redeem_allowed_count": 113
+        },
+        {
+          "fund_type": "QDII-混合偏股",
+          "fund_count": 154,
+          "valid_nav_count": 16,
+          "up_count": 14,
+          "down_count": 2,
+          "flat_count": 0,
+          "return_count": 16,
+          "median_return": 0.004,
+          "avg_return": 0.004575,
+          "purchase_state_counts": {
+            "open": 81,
+            "limited": 43,
+            "suspended": 30,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 138,
+            "limited": 0,
+            "suspended": 16,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 124,
+          "redeem_allowed_count": 138
+        },
+        {
+          "fund_type": "QDII-普通股票",
+          "fund_count": 104,
+          "valid_nav_count": 7,
+          "up_count": 7,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 7,
+          "median_return": 0.0051,
+          "avg_return": 0.00581429,
+          "purchase_state_counts": {
+            "open": 28,
+            "limited": 52,
+            "suspended": 24,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 94,
+            "limited": 0,
+            "suspended": 10,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 80,
+          "redeem_allowed_count": 94
+        },
+        {
+          "fund_type": "混合型-平衡",
+          "fund_count": 65,
+          "valid_nav_count": 65,
+          "up_count": 56,
+          "down_count": 9,
+          "flat_count": 0,
+          "return_count": 65,
+          "median_return": 0.0024,
+          "avg_return": 0.00298923,
+          "purchase_state_counts": {
+            "open": 56,
+            "limited": 5,
+            "suspended": 4,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 63,
+            "limited": 0,
+            "suspended": 2,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 61,
+          "redeem_allowed_count": 63
+        },
+        {
+          "fund_type": "指数型-其他",
+          "fund_count": 64,
+          "valid_nav_count": 64,
+          "up_count": 59,
+          "down_count": 5,
+          "flat_count": 0,
+          "return_count": 64,
+          "median_return": 0.0013,
+          "avg_return": 0.00127969,
+          "purchase_state_counts": {
+            "open": 47,
+            "limited": 6,
+            "suspended": 11,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 59,
+            "limited": 0,
+            "suspended": 5,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 53,
+          "redeem_allowed_count": 59
+        },
+        {
+          "fund_type": "QDII-纯债",
+          "fund_count": 61,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 2,
+            "limited": 55,
+            "suspended": 4,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 61,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 57,
+          "redeem_allowed_count": 61
+        },
+        {
+          "fund_type": "混合型-绝对收益",
+          "fund_count": 41,
+          "valid_nav_count": 40,
+          "up_count": 15,
+          "down_count": 15,
+          "flat_count": 10,
+          "return_count": 40,
+          "median_return": 0.0,
+          "avg_return": -0.0001475,
+          "purchase_state_counts": {
+            "open": 21,
+            "limited": 0,
+            "suspended": 20,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 23,
+            "limited": 0,
+            "suspended": 18,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 21,
+          "redeem_allowed_count": 23
+        },
+        {
+          "fund_type": "QDII-混合灵活",
+          "fund_count": 29,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 9,
+            "limited": 12,
+            "suspended": 8,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 25,
+            "limited": 0,
+            "suspended": 4,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 21,
+          "redeem_allowed_count": 25
+        },
+        {
+          "fund_type": "QDII-混合债",
+          "fund_count": 27,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 3,
+            "limited": 21,
+            "suspended": 3,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 25,
+            "limited": 0,
+            "suspended": 2,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 24,
+          "redeem_allowed_count": 25
+        },
+        {
+          "fund_type": "QDII-商品",
+          "fund_count": 26,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 8,
+            "limited": 3,
+            "suspended": 15,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 26,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 11,
+          "redeem_allowed_count": 26
+        },
+        {
+          "fund_type": "QDII-FOF",
+          "fund_count": 11,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 0,
+            "limited": 9,
+            "suspended": 2,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 11,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 9,
+          "redeem_allowed_count": 11
+        },
+        {
+          "fund_type": "QDII-混合平衡",
+          "fund_count": 8,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 0,
+            "limited": 8,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 8,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 8,
+          "redeem_allowed_count": 8
+        },
+        {
+          "fund_type": "货币型-浮动净值",
+          "fund_count": 8,
+          "valid_nav_count": 8,
+          "up_count": 6,
+          "down_count": 0,
+          "flat_count": 2,
+          "return_count": 8,
+          "median_return": 0.0001,
+          "avg_return": 7.5e-05,
+          "purchase_state_counts": {
+            "open": 1,
+            "limited": 1,
+            "suspended": 6,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 8,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 2,
+          "redeem_allowed_count": 8
+        },
+        {
+          "fund_type": "QDII-REITs",
+          "fund_count": 5,
+          "valid_nav_count": 0,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 0,
+          "return_count": 0,
+          "median_return": null,
+          "avg_return": null,
+          "purchase_state_counts": {
+            "open": 2,
+            "limited": 3,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 5,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 5,
+          "redeem_allowed_count": 5
+        },
+        {
+          "fund_type": "商品",
+          "fund_count": 2,
+          "valid_nav_count": 2,
+          "up_count": 0,
+          "down_count": 2,
+          "flat_count": 0,
+          "return_count": 2,
+          "median_return": -0.0076,
+          "avg_return": -0.0076,
+          "purchase_state_counts": {
+            "open": 0,
+            "limited": 0,
+            "suspended": 2,
+            "unknown": 0
+          },
+          "redeem_state_counts": {
+            "open": 2,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 0
+          },
+          "purchase_allowed_count": 0,
+          "redeem_allowed_count": 2
+        },
+        {
+          "fund_type": "货币型-普通货币",
+          "fund_count": 2,
+          "valid_nav_count": 2,
+          "up_count": 0,
+          "down_count": 0,
+          "flat_count": 2,
+          "return_count": 2,
+          "median_return": 0.0,
+          "avg_return": 0.0,
+          "purchase_state_counts": {
+            "open": 1,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 1
+          },
+          "redeem_state_counts": {
+            "open": 1,
+            "limited": 0,
+            "suspended": 0,
+            "unknown": 1
+          },
+          "purchase_allowed_count": 1,
+          "redeem_allowed_count": 1
+        }
+      ],
+      "top_gainers": [
+        {
+          "fund_code": "027398",
+          "fund_name": "国泰成长启航混合C",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0472,
+          "unit_nav": 1.1758
+        },
+        {
+          "fund_code": "027397",
+          "fund_name": "国泰成长启航混合A",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0471,
+          "unit_nav": 1.1779
+        },
+        {
+          "fund_code": "014930",
+          "fund_name": "富国高端制造行业股票C",
+          "fund_type": "股票型",
+          "daily_return": 0.0469,
+          "unit_nav": 4.155
+        },
+        {
+          "fund_code": "000513",
+          "fund_name": "富国高端制造行业股票A",
+          "fund_type": "股票型",
+          "daily_return": 0.0468,
+          "unit_nav": 4.275
+        },
+        {
+          "fund_code": "008370",
+          "fund_name": "国泰研究精选两年持有混合",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0458,
+          "unit_nav": 2.6535
+        },
+        {
+          "fund_code": "016616",
+          "fund_name": "国泰估值优势混合(LOF)C",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0457,
+          "unit_nav": 3.929
+        },
+        {
+          "fund_code": "020001",
+          "fund_name": "国泰金鹰增长混合",
+          "fund_type": "混合型-灵活",
+          "daily_return": 0.0457,
+          "unit_nav": 1.4947
+        },
+        {
+          "fund_code": "030418",
+          "fund_name": "国泰估值优势混合(LOF)T",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0457,
+          "unit_nav": 4.02
+        },
+        {
+          "fund_code": "160212",
+          "fund_name": "国泰估值优势混合(LOF)A",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0457,
+          "unit_nav": 4.0196
+        },
+        {
+          "fund_code": "001888",
+          "fund_name": "中欧盛世成长混合(LOF)E",
+          "fund_type": "混合型-偏股",
+          "daily_return": 0.0437,
+          "unit_nav": 2.417
+        }
+      ],
+      "top_losers": [
+        {
+          "fund_code": "013511",
+          "fund_name": "汇丰晋信低碳先锋股票C",
+          "fund_type": "股票型",
+          "daily_return": -0.044,
+          "unit_nav": 1.6343
+        },
+        {
+          "fund_code": "540008",
+          "fund_name": "汇丰晋信低碳先锋股票A",
+          "fund_type": "股票型",
+          "daily_return": -0.0439,
+          "unit_nav": 1.6776
+        },
+        {
+          "fund_code": "007329",
+          "fund_name": "摩根瑞益纯债债券A",
+          "fund_type": "债券型-中短债",
+          "daily_return": -0.0396,
+          "unit_nav": 1.0959
+        },
+        {
+          "fund_code": "007330",
+          "fund_name": "摩根瑞益纯债债券C",
+          "fund_type": "债券型-中短债",
+          "daily_return": -0.0396,
+          "unit_nav": 1.086
+        },
+        {
+          "fund_code": "021473",
+          "fund_name": "摩根瑞益纯债债券D",
+          "fund_type": "债券型-中短债",
+          "daily_return": -0.0396,
+          "unit_nav": 1.0877
+        },
+        {
+          "fund_code": "001643",
+          "fund_name": "汇丰晋信智造先锋股票A",
+          "fund_type": "股票型",
+          "daily_return": -0.0356,
+          "unit_nav": 1.6385
+        },
+        {
+          "fund_code": "001644",
+          "fund_name": "汇丰晋信智造先锋股票C",
+          "fund_type": "股票型",
+          "daily_return": -0.0356,
+          "unit_nav": 1.5504
+        },
+        {
+          "fund_code": "015004",
+          "fund_name": "中邮能源革新混合型发起A",
+          "fund_type": "混合型-偏股",
+          "daily_return": -0.0334,
+          "unit_nav": 0.4892
+        },
+        {
+          "fund_code": "015005",
+          "fund_name": "中邮能源革新混合型发起C",
+          "fund_type": "混合型-偏股",
+          "daily_return": -0.0334,
+          "unit_nav": 0.4753
+        },
+        {
+          "fund_code": "540007",
+          "fund_name": "汇丰晋信中小盘股票",
+          "fund_type": "股票型",
+          "daily_return": -0.0288,
+          "unit_nav": 2.3221
+        }
+      ]
+    },
+    "regime": "risk_on",
+    "regime_label": "偏强 / 风险偏好较高（单日截面）",
+    "breadth": {
+      "return_count": 24259,
+      "up_count": 20265,
+      "down_count": 3119,
+      "flat_count": 875,
+      "up_ratio": 0.83536,
+      "median_return": 0.0014,
+      "avg_return": 0.003239
+    },
+    "trade_status": {
+      "purchase_state_counts": {
+        "open": 20454,
+        "limited": 2554,
+        "suspended": 3593,
+        "unknown": 1
+      },
+      "redeem_state_counts": {
+        "open": 23811,
+        "limited": 0,
+        "suspended": 2790,
+        "unknown": 1
+      },
+      "purchase_allowed_count": 23008,
+      "redeem_allowed_count": 23811,
+      "purchase_allowed_ratio": 0.864897,
+      "redeem_allowed_ratio": 0.895083
+    },
+    "top_types": [
+      {
+        "fund_type": "混合型-偏股",
+        "fund_count": 6112,
+        "valid_nav_count": 5959,
+        "up_count": 5114,
+        "down_count": 785,
+        "flat_count": 57,
+        "return_count": 5956,
+        "median_return": 0.0053,
+        "avg_return": 0.00633141,
+        "purchase_state_counts": {
+          "open": 5379,
+          "limited": 193,
+          "suspended": 540,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 5654,
+          "limited": 0,
+          "suspended": 458,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 5572,
+        "redeem_allowed_count": 5654
+      },
+      {
+        "fund_type": "指数型-股票",
+        "fund_count": 4788,
+        "valid_nav_count": 4745,
+        "up_count": 3777,
+        "down_count": 930,
+        "flat_count": 26,
+        "return_count": 4733,
+        "median_return": 0.003,
+        "avg_return": 0.00316319,
+        "purchase_state_counts": {
+          "open": 4333,
+          "limited": 185,
+          "suspended": 270,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 4540,
+          "limited": 0,
+          "suspended": 248,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 4518,
+        "redeem_allowed_count": 4540
+      },
+      {
+        "fund_type": "债券型-长债",
+        "fund_count": 2646,
+        "valid_nav_count": 2352,
+        "up_count": 2023,
+        "down_count": 119,
+        "flat_count": 202,
+        "return_count": 2344,
+        "median_return": 0.0006,
+        "avg_return": 0.00063345,
+        "purchase_state_counts": {
+          "open": 998,
+          "limited": 482,
+          "suspended": 1166,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1766,
+          "limited": 0,
+          "suspended": 880,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1480,
+        "redeem_allowed_count": 1766
+      },
+      {
+        "fund_type": "混合型-灵活",
+        "fund_count": 2534,
+        "valid_nav_count": 2519,
+        "up_count": 2105,
+        "down_count": 354,
+        "flat_count": 57,
+        "return_count": 2516,
+        "median_return": 0.0034,
+        "avg_return": 0.00469054,
+        "purchase_state_counts": {
+          "open": 2173,
+          "limited": 210,
+          "suspended": 151,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 2402,
+          "limited": 0,
+          "suspended": 132,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 2383,
+        "redeem_allowed_count": 2402
+      },
+      {
+        "fund_type": "债券型-混合二级",
+        "fund_count": 2138,
+        "valid_nav_count": 2048,
+        "up_count": 1762,
+        "down_count": 205,
+        "flat_count": 80,
+        "return_count": 2047,
+        "median_return": 0.0007,
+        "avg_return": 0.00102428,
+        "purchase_state_counts": {
+          "open": 1794,
+          "limited": 152,
+          "suspended": 192,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1967,
+          "limited": 0,
+          "suspended": 171,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1946,
+        "redeem_allowed_count": 1967
+      },
+      {
+        "fund_type": "债券型-中短债",
+        "fund_count": 1556,
+        "valid_nav_count": 1525,
+        "up_count": 1124,
+        "down_count": 164,
+        "flat_count": 233,
+        "return_count": 1521,
+        "median_return": 0.0001,
+        "avg_return": 8.435e-05,
+        "purchase_state_counts": {
+          "open": 906,
+          "limited": 486,
+          "suspended": 164,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1458,
+          "limited": 0,
+          "suspended": 98,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1392,
+        "redeem_allowed_count": 1458
+      },
+      {
+        "fund_type": "混合型-偏债",
+        "fund_count": 1486,
+        "valid_nav_count": 1428,
+        "up_count": 1255,
+        "down_count": 137,
+        "flat_count": 35,
+        "return_count": 1427,
+        "median_return": 0.0008,
+        "avg_return": 0.00111941,
+        "purchase_state_counts": {
+          "open": 1282,
+          "limited": 70,
+          "suspended": 134,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1349,
+          "limited": 0,
+          "suspended": 137,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1352,
+        "redeem_allowed_count": 1349
+      },
+      {
+        "fund_type": "股票型",
+        "fund_count": 1286,
+        "valid_nav_count": 1275,
+        "up_count": 1072,
+        "down_count": 190,
+        "flat_count": 12,
+        "return_count": 1274,
+        "median_return": 0.0046,
+        "avg_return": 0.00508658,
+        "purchase_state_counts": {
+          "open": 1146,
+          "limited": 73,
+          "suspended": 67,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1222,
+          "limited": 0,
+          "suspended": 64,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1219,
+        "redeem_allowed_count": 1222
+      },
+      {
+        "fund_type": "债券型-混合一级",
+        "fund_count": 989,
+        "valid_nav_count": 882,
+        "up_count": 644,
+        "down_count": 153,
+        "flat_count": 83,
+        "return_count": 880,
+        "median_return": 0.0003,
+        "avg_return": 0.00030068,
+        "purchase_state_counts": {
+          "open": 583,
+          "limited": 156,
+          "suspended": 250,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 779,
+          "limited": 0,
+          "suspended": 210,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 739,
+        "redeem_allowed_count": 779
+      },
+      {
+        "fund_type": "指数型-固收",
+        "fund_count": 692,
+        "valid_nav_count": 689,
+        "up_count": 622,
+        "down_count": 17,
+        "flat_count": 50,
+        "return_count": 689,
+        "median_return": 0.0005,
+        "avg_return": 0.00055022,
+        "purchase_state_counts": {
+          "open": 446,
+          "limited": 125,
+          "suspended": 121,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 662,
+          "limited": 0,
+          "suspended": 30,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 571,
+        "redeem_allowed_count": 662
+      }
+    ],
+    "leaders": [
+      {
+        "fund_type": "混合型-偏股",
+        "fund_count": 6112,
+        "valid_nav_count": 5959,
+        "up_count": 5114,
+        "down_count": 785,
+        "flat_count": 57,
+        "return_count": 5956,
+        "median_return": 0.0053,
+        "avg_return": 0.00633141,
+        "purchase_state_counts": {
+          "open": 5379,
+          "limited": 193,
+          "suspended": 540,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 5654,
+          "limited": 0,
+          "suspended": 458,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 5572,
+        "redeem_allowed_count": 5654
+      },
+      {
+        "fund_type": "股票型",
+        "fund_count": 1286,
+        "valid_nav_count": 1275,
+        "up_count": 1072,
+        "down_count": 190,
+        "flat_count": 12,
+        "return_count": 1274,
+        "median_return": 0.0046,
+        "avg_return": 0.00508658,
+        "purchase_state_counts": {
+          "open": 1146,
+          "limited": 73,
+          "suspended": 67,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1222,
+          "limited": 0,
+          "suspended": 64,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1219,
+        "redeem_allowed_count": 1222
+      },
+      {
+        "fund_type": "指数型-海外股票",
+        "fund_count": 324,
+        "valid_nav_count": 134,
+        "up_count": 124,
+        "down_count": 10,
+        "flat_count": 0,
+        "return_count": 134,
+        "median_return": 0.0046,
+        "avg_return": 0.0057194,
+        "purchase_state_counts": {
+          "open": 108,
+          "limited": 103,
+          "suspended": 113,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 295,
+          "limited": 0,
+          "suspended": 29,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 211,
+        "redeem_allowed_count": 295
+      },
+      {
+        "fund_type": "QDII-混合偏股",
+        "fund_count": 154,
+        "valid_nav_count": 16,
+        "up_count": 14,
+        "down_count": 2,
+        "flat_count": 0,
+        "return_count": 16,
+        "median_return": 0.004,
+        "avg_return": 0.004575,
+        "purchase_state_counts": {
+          "open": 81,
+          "limited": 43,
+          "suspended": 30,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 138,
+          "limited": 0,
+          "suspended": 16,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 124,
+        "redeem_allowed_count": 138
+      },
+      {
+        "fund_type": "混合型-灵活",
+        "fund_count": 2534,
+        "valid_nav_count": 2519,
+        "up_count": 2105,
+        "down_count": 354,
+        "flat_count": 57,
+        "return_count": 2516,
+        "median_return": 0.0034,
+        "avg_return": 0.00469054,
+        "purchase_state_counts": {
+          "open": 2173,
+          "limited": 210,
+          "suspended": 151,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 2402,
+          "limited": 0,
+          "suspended": 132,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 2383,
+        "redeem_allowed_count": 2402
+      }
+    ],
+    "laggards": [
+      {
+        "fund_type": "混合型-绝对收益",
+        "fund_count": 41,
+        "valid_nav_count": 40,
+        "up_count": 15,
+        "down_count": 15,
+        "flat_count": 10,
+        "return_count": 40,
+        "median_return": 0.0,
+        "avg_return": -0.0001475,
+        "purchase_state_counts": {
+          "open": 21,
+          "limited": 0,
+          "suspended": 20,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 23,
+          "limited": 0,
+          "suspended": 18,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 21,
+        "redeem_allowed_count": 23
+      },
+      {
+        "fund_type": "债券型-中短债",
+        "fund_count": 1556,
+        "valid_nav_count": 1525,
+        "up_count": 1124,
+        "down_count": 164,
+        "flat_count": 233,
+        "return_count": 1521,
+        "median_return": 0.0001,
+        "avg_return": 8.435e-05,
+        "purchase_state_counts": {
+          "open": 906,
+          "limited": 486,
+          "suspended": 164,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 1458,
+          "limited": 0,
+          "suspended": 98,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 1392,
+        "redeem_allowed_count": 1458
+      },
+      {
+        "fund_type": "债券型-混合一级",
+        "fund_count": 989,
+        "valid_nav_count": 882,
+        "up_count": 644,
+        "down_count": 153,
+        "flat_count": 83,
+        "return_count": 880,
+        "median_return": 0.0003,
+        "avg_return": 0.00030068,
+        "purchase_state_counts": {
+          "open": 583,
+          "limited": 156,
+          "suspended": 250,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 779,
+          "limited": 0,
+          "suspended": 210,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 739,
+        "redeem_allowed_count": 779
+      },
+      {
+        "fund_type": "债券型-信用债",
+        "fund_count": 194,
+        "valid_nav_count": 174,
+        "up_count": 138,
+        "down_count": 19,
+        "flat_count": 16,
+        "return_count": 173,
+        "median_return": 0.0003,
+        "avg_return": 0.00032023,
+        "purchase_state_counts": {
+          "open": 47,
+          "limited": 41,
+          "suspended": 106,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 113,
+          "limited": 0,
+          "suspended": 81,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 88,
+        "redeem_allowed_count": 113
+      },
+      {
+        "fund_type": "指数型-固收",
+        "fund_count": 692,
+        "valid_nav_count": 689,
+        "up_count": 622,
+        "down_count": 17,
+        "flat_count": 50,
+        "return_count": 689,
+        "median_return": 0.0005,
+        "avg_return": 0.00055022,
+        "purchase_state_counts": {
+          "open": 446,
+          "limited": 125,
+          "suspended": 121,
+          "unknown": 0
+        },
+        "redeem_state_counts": {
+          "open": 662,
+          "limited": 0,
+          "suspended": 30,
+          "unknown": 0
+        },
+        "purchase_allowed_count": 571,
+        "redeem_allowed_count": 662
+      }
+    ],
+    "top_gainers": [
+      {
+        "fund_code": "027398",
+        "fund_name": "国泰成长启航混合C",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0472,
+        "unit_nav": 1.1758
+      },
+      {
+        "fund_code": "027397",
+        "fund_name": "国泰成长启航混合A",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0471,
+        "unit_nav": 1.1779
+      },
+      {
+        "fund_code": "014930",
+        "fund_name": "富国高端制造行业股票C",
+        "fund_type": "股票型",
+        "daily_return": 0.0469,
+        "unit_nav": 4.155
+      },
+      {
+        "fund_code": "000513",
+        "fund_name": "富国高端制造行业股票A",
+        "fund_type": "股票型",
+        "daily_return": 0.0468,
+        "unit_nav": 4.275
+      },
+      {
+        "fund_code": "008370",
+        "fund_name": "国泰研究精选两年持有混合",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0458,
+        "unit_nav": 2.6535
+      },
+      {
+        "fund_code": "016616",
+        "fund_name": "国泰估值优势混合(LOF)C",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0457,
+        "unit_nav": 3.929
+      },
+      {
+        "fund_code": "020001",
+        "fund_name": "国泰金鹰增长混合",
+        "fund_type": "混合型-灵活",
+        "daily_return": 0.0457,
+        "unit_nav": 1.4947
+      },
+      {
+        "fund_code": "030418",
+        "fund_name": "国泰估值优势混合(LOF)T",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0457,
+        "unit_nav": 4.02
+      },
+      {
+        "fund_code": "160212",
+        "fund_name": "国泰估值优势混合(LOF)A",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0457,
+        "unit_nav": 4.0196
+      },
+      {
+        "fund_code": "001888",
+        "fund_name": "中欧盛世成长混合(LOF)E",
+        "fund_type": "混合型-偏股",
+        "daily_return": 0.0437,
+        "unit_nav": 2.417
+      }
+    ],
+    "top_losers": [
+      {
+        "fund_code": "013511",
+        "fund_name": "汇丰晋信低碳先锋股票C",
+        "fund_type": "股票型",
+        "daily_return": -0.044,
+        "unit_nav": 1.6343
+      },
+      {
+        "fund_code": "540008",
+        "fund_name": "汇丰晋信低碳先锋股票A",
+        "fund_type": "股票型",
+        "daily_return": -0.0439,
+        "unit_nav": 1.6776
+      },
+      {
+        "fund_code": "007329",
+        "fund_name": "摩根瑞益纯债债券A",
+        "fund_type": "债券型-中短债",
+        "daily_return": -0.0396,
+        "unit_nav": 1.0959
+      },
+      {
+        "fund_code": "007330",
+        "fund_name": "摩根瑞益纯债债券C",
+        "fund_type": "债券型-中短债",
+        "daily_return": -0.0396,
+        "unit_nav": 1.086
+      },
+      {
+        "fund_code": "021473",
+        "fund_name": "摩根瑞益纯债债券D",
+        "fund_type": "债券型-中短债",
+        "daily_return": -0.0396,
+        "unit_nav": 1.0877
+      },
+      {
+        "fund_code": "001643",
+        "fund_name": "汇丰晋信智造先锋股票A",
+        "fund_type": "股票型",
+        "daily_return": -0.0356,
+        "unit_nav": 1.6385
+      },
+      {
+        "fund_code": "001644",
+        "fund_name": "汇丰晋信智造先锋股票C",
+        "fund_type": "股票型",
+        "daily_return": -0.0356,
+        "unit_nav": 1.5504
+      },
+      {
+        "fund_code": "015004",
+        "fund_name": "中邮能源革新混合型发起A",
+        "fund_type": "混合型-偏股",
+        "daily_return": -0.0334,
+        "unit_nav": 0.4892
+      },
+      {
+        "fund_code": "015005",
+        "fund_name": "中邮能源革新混合型发起C",
+        "fund_type": "混合型-偏股",
+        "daily_return": -0.0334,
+        "unit_nav": 0.4753
+      },
+      {
+        "fund_code": "540007",
+        "fund_name": "汇丰晋信中小盘股票",
+        "fund_type": "股票型",
+        "daily_return": -0.0288,
+        "unit_nav": 2.3221
+      }
+    ],
+    "formal_context": {
+      "available": true,
+      "database_path": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
+      "latest_nav_date": "2026-12-29",
+      "nav_rows": 281765,
+      "fund_master_count": 120,
+      "share_class_count": 149,
+      "fee_rule_rows": 756,
+      "etf_daily_rows": 116609,
+      "etf_latest_trade_date": "2026-11-09",
+      "index_daily_rows": 50603,
+      "index_latest_trade_date": "2026-11-20"
+    },
+    "strategy_link": {
+      "as_of": "2026-12-29",
+      "strategy_id": "w25_target8_global_multasset_trend_v1",
+      "risk_asset_weight": 0.0,
+      "defensive_weight": 1.0,
+      "active_assets": [
+        "000015"
+      ]
+    },
+    "summary_text": "截至 2026-12-29，全市场基金清单 31,924 只，获取到净值快照 26,602 只（有效净值 24,299 只）。当日有涨跌数据的 24,259 只基金中，上涨 20,265 只、下跌 3,119 只、平盘 875 只；上涨占比 83.5%，中位日涨跌 0.14%，均值 0.32%。申购状态：开放 20,454 只、限大额 2,554 只、暂停 3,593 只、unknown 1 只；申购可办理（开放+限大额）23,008 只（占快照 86.5%）。赎回状态：开放 23,811 只、限大额 0 只、暂停 2,790 只；赎回可办理 23,811 只。单日截面市场状态：偏强 / 风险偏好较高（单日截面）。注意：单日涨跌宽度波动较大，不能单独作为中期趋势依据。深度研究库（正式库只读）覆盖 120 只基金 / 149 个份额，最新净值日期 2026-12-29；ETF 行情最新日期 2026-11-09，与全市场快照日期可能不同，未用于当日市场判断。",
+    "warnings": [
+      "全市场快照为单日截面数据，不能代表基金长期业绩或未来收益。",
+      "不同基金净值披露存在 T+0/T+1 差异，QDII/部分新基金可能缺少最新净值。"
+    ],
+    "research_only": true,
+    "is_formal_advice": false,
+    "disclaimer": "研究沙盒输出：仅用于历史数据研究与学习，不构成任何正式投资建议或收益承诺；不提供交易指令。research_only=True，is_formal_advice=False。"
+  },
+  "strategy_summary": {
+    "strategy_id": "w25_target8_global_multasset_trend_v1",
+    "strategy_name": "8%目标·全球多资产趋势策略（研究沙盒）",
+    "start_date": "2016-01-04",
+    "end_date": "2026-12-29",
+    "metrics": {
+      "start_date": "2016-01-04",
+      "end_date": "2026-12-29",
+      "years": 10.9843,
+      "total_return": 1.327877,
+      "cagr": 0.07996,
+      "max_drawdown": -0.125794,
+      "annualized_volatility": 0.074501,
+      "sharpe_ratio": 0.8367,
+      "calmar_ratio": 0.6356,
+      "positive_years": 8,
+      "total_years": 11,
+      "yearly_returns": {
+        "2016": -0.010688,
+        "2017": 0.126496,
+        "2018": 0.038089,
+        "2019": 0.128691,
+        "2020": 0.084203,
+        "2021": 0.112048,
+        "2022": -0.029026,
+        "2023": 0.139166,
+        "2024": 0.155862,
+        "2025": 0.186542,
+        "2026": -0.025303
+      },
+      "risk_free_rate": 0.02,
+      "turnover_total": 13.4051,
+      "turnover_per_year": 1.2204,
+      "rebalance_count": 131,
+      "cost_assumption_one_way": 0.002,
+      "target_annual_return": 0.08,
+      "excess_vs_target": -4e-05
+    },
+    "benchmarks": {
+      "static_60_40": {
+        "label": "60%沪深300(110020)+40%纯债(000015) 月度再平衡",
+        "cagr": 0.041762,
+        "max_drawdown": -0.218795,
+        "annualized_volatility": 0.10543,
+        "sharpe_ratio": 0.2643,
+        "total_return": 0.567372
+      },
+      "csi300_100": {
+        "label": "100%沪深300(110020)",
+        "cagr": 0.034734,
+        "max_drawdown": -0.394333,
+        "annualized_volatility": 0.176265,
+        "sharpe_ratio": 0.1751,
+        "total_return": 0.455058
+      }
+    },
+    "cost_sensitivity": {
+      "0.000": {
+        "cagr": 0.085248,
+        "max_drawdown": -0.121899,
+        "sharpe_ratio": 0.9041
+      },
+      "0.001": {
+        "cagr": 0.082602,
+        "max_drawdown": -0.123848,
+        "sharpe_ratio": 0.8705
+      },
+      "0.002": {
+        "cagr": 0.07996,
+        "max_drawdown": -0.125794,
+        "sharpe_ratio": 0.8367
+      },
+      "0.003": {
+        "cagr": 0.077324,
+        "max_drawdown": -0.127737,
+        "sharpe_ratio": 0.8026
+      },
+      "0.005": {
+        "cagr": 0.072066,
+        "max_drawdown": -0.131614,
+        "sharpe_ratio": 0.734
+      }
+    },
+    "rules": {
+      "strategy_id": "w25_target8_global_multasset_trend_v1",
+      "strategy_name": "8%目标·全球多资产趋势策略（研究沙盒）",
+      "target_annual_return": 0.08,
+      "candidates": [
+        {
+          "fund_code": "110020",
+          "fund_name": "易方达沪深300ETF联接A",
+          "asset_class": "A股宽基",
+          "role": "A股核心宽基",
+          "base_weight": 0.15,
+          "defensive": false
+        },
+        {
+          "fund_code": "090010",
+          "fund_name": "大成中证红利指数A",
+          "asset_class": "A股红利",
+          "role": "A股红利/价值",
+          "base_weight": 0.1,
+          "defensive": false
+        },
+        {
+          "fund_code": "050025",
+          "fund_name": "博时标普500ETF联接A",
+          "asset_class": "海外权益",
+          "role": "美股标普500",
+          "base_weight": 0.1,
+          "defensive": false
+        },
+        {
+          "fund_code": "270042",
+          "fund_name": "广发纳斯达克100ETF联接A",
+          "asset_class": "海外权益",
+          "role": "美股纳斯达克100",
+          "base_weight": 0.25,
+          "defensive": false
+        },
+        {
+          "fund_code": "000216",
+          "fund_name": "华安黄金ETF联接A",
+          "asset_class": "黄金",
+          "role": "黄金",
+          "base_weight": 0.25,
+          "defensive": false
+        },
+        {
+          "fund_code": "000015",
+          "fund_name": "华夏纯债A",
+          "asset_class": "债券",
+          "role": "防御/现金替代",
+          "base_weight": 0.15,
+          "defensive": true
+        }
+      ],
+      "signal_rule": "风险资产总收益指数收盘价高于200日均线，且200日均线高于20个交易日前的值；否则该资产基准仓位转入纯债防御",
+      "trend_lookback_days": 200,
+      "trend_slope_days": 20,
+      "rebalance_rule": "月末最后交易日生成信号，下一交易日收盘执行（T+1）",
+      "cost_assumption_one_way": 0.002,
+      "risk_free_rate": 0.02,
+      "return_basis": "单位净值 + 每份现金分红按除息日再投资构建总收益指数",
+      "target_note": "8%为研究目标而非保证；历史回测不预示未来收益。"
+    },
+    "target_weights": {
+      "000015": 1.0,
+      "110020": 0.0,
+      "090010": 0.0,
+      "050025": 0.0,
+      "270042": 0.0,
+      "000216": 0.0
+    }
+  },
+  "target_portfolio": {
+    "available": true,
+    "as_of": "2026-12-29",
+    "strategy_id": "w25_target8_global_multasset_trend_v1",
+    "strategy_name": "8%目标·全球多资产趋势策略（研究沙盒）",
+    "signals": [
+      {
+        "fund_code": "110020",
+        "fund_name": "易方达沪深300ETF联接A",
+        "asset_class": "A股宽基",
+        "role": "A股核心宽基",
+        "base_weight": 0.15,
+        "defensive": false,
+        "signal_date": "2026-12-29",
+        "history_days": 4215,
+        "latest_unit_nav": 1.6269,
+        "total_return_index": 1.6269,
+        "ma200": 1.837484,
+        "ma200_prev": 1.860334,
+        "ma200_rising": false,
+        "active": false,
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "above_ma200": false
+      },
+      {
+        "fund_code": "090010",
+        "fund_name": "大成中证红利指数A",
+        "asset_class": "A股红利",
+        "role": "A股红利/价值",
+        "base_weight": 0.1,
+        "defensive": false,
+        "signal_date": "2026-12-29",
+        "history_days": 4075,
+        "latest_unit_nav": 2.7635,
+        "total_return_index": 3.0279822086,
+        "ma200": 2.9633,
+        "ma200_prev": 2.964399,
+        "ma200_rising": false,
+        "active": false,
+        "signal_state": "ma200_not_rising",
+        "signal_text": "趋势失效：200日均线未高于20个交易日前值",
+        "above_ma200": true
+      },
+      {
+        "fund_code": "050025",
+        "fund_name": "博时标普500ETF联接A",
+        "asset_class": "海外权益",
+        "role": "美股标普500",
+        "base_weight": 0.1,
+        "defensive": false,
+        "signal_date": "2026-12-28",
+        "history_days": 3451,
+        "latest_unit_nav": 5.3679,
+        "total_return_index": 5.6356012118,
+        "ma200": 5.65966,
+        "ma200_prev": 5.648002,
+        "ma200_rising": true,
+        "active": false,
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "above_ma200": false
+      },
+      {
+        "fund_code": "270042",
+        "fund_name": "广发纳斯达克100ETF联接A",
+        "asset_class": "海外权益",
+        "role": "美股纳斯达克100",
+        "base_weight": 0.25,
+        "defensive": false,
+        "signal_date": "2026-12-28",
+        "history_days": 3462,
+        "latest_unit_nav": 7.6098,
+        "total_return_index": 9.2371336313,
+        "ma200": 9.50132,
+        "ma200_prev": 9.472675,
+        "ma200_rising": true,
+        "active": false,
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "above_ma200": false
+      },
+      {
+        "fund_code": "000216",
+        "fund_name": "华安黄金ETF联接A",
+        "asset_class": "黄金",
+        "role": "黄金",
+        "base_weight": 0.25,
+        "defensive": false,
+        "signal_date": "2026-12-29",
+        "history_days": 3246,
+        "latest_unit_nav": 2.688,
+        "total_return_index": 2.688,
+        "ma200": 3.210226,
+        "ma200_prev": 3.329013,
+        "ma200_rising": false,
+        "active": false,
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "above_ma200": false
+      },
+      {
+        "fund_code": "000015",
+        "fund_name": "华夏纯债A",
+        "asset_class": "债券",
+        "role": "防御/现金替代",
+        "base_weight": 0.15,
+        "defensive": true,
+        "signal_date": "2026-12-29",
+        "history_days": 3339,
+        "latest_unit_nav": 1.2174,
+        "total_return_index": 1.8550317164,
+        "ma200": null,
+        "ma200_prev": null,
+        "ma200_rising": null,
+        "active": true,
+        "signal_state": "defensive_always",
+        "signal_text": "防御资产，始终持有"
+      }
+    ],
+    "target_weights": {
+      "000015": 1.0,
+      "110020": 0.0,
+      "090010": 0.0,
+      "050025": 0.0,
+      "270042": 0.0,
+      "000216": 0.0
+    },
+    "constituents": [
+      {
+        "fund_code": "110020",
+        "fund_name": "易方达沪深300ETF联接A",
+        "asset_class": "A股宽基",
+        "role": "A股核心宽基",
+        "base_weight": 0.15,
+        "target_weight": 0.0,
+        "latest_unit_nav": 1.6269,
+        "latest_snapshot_date": "2026-12-29",
+        "signal_date": "2026-12-29",
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "ma200": 1.837484,
+        "ma200_prev": 1.860334,
+        "ma200_rising": false,
+        "active": false,
+        "purchase_status": "开放申购",
+        "purchase_state": "open",
+        "redeem_status": "开放赎回",
+        "redeem_state": "open",
+        "fee": "0.12%",
+        "trade_status_note": "开放申购（开放）"
+      },
+      {
+        "fund_code": "090010",
+        "fund_name": "大成中证红利指数A",
+        "asset_class": "A股红利",
+        "role": "A股红利/价值",
+        "base_weight": 0.1,
+        "target_weight": 0.0,
+        "latest_unit_nav": 2.7635,
+        "latest_snapshot_date": "2026-12-29",
+        "signal_date": "2026-12-29",
+        "signal_state": "ma200_not_rising",
+        "signal_text": "趋势失效：200日均线未高于20个交易日前值",
+        "ma200": 2.9633,
+        "ma200_prev": 2.964399,
+        "ma200_rising": false,
+        "active": false,
+        "purchase_status": "开放申购",
+        "purchase_state": "open",
+        "redeem_status": "开放赎回",
+        "redeem_state": "open",
+        "fee": "0.12%",
+        "trade_status_note": "开放申购（开放）"
+      },
+      {
+        "fund_code": "050025",
+        "fund_name": "博时标普500ETF联接A",
+        "asset_class": "海外权益",
+        "role": "美股标普500",
+        "base_weight": 0.1,
+        "target_weight": 0.0,
+        "latest_unit_nav": 5.3679,
+        "latest_snapshot_date": "2026-12-29",
+        "signal_date": "2026-12-28",
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "ma200": 5.65966,
+        "ma200_prev": 5.648002,
+        "ma200_rising": true,
+        "active": false,
+        "purchase_status": "暂停申购",
+        "purchase_state": "suspended",
+        "redeem_status": "开放赎回",
+        "redeem_state": "open",
+        "fee": "0.12%",
+        "trade_status_note": "暂停申购（暂停）"
+      },
+      {
+        "fund_code": "270042",
+        "fund_name": "广发纳指100ETF联接人民币(QDII)A",
+        "asset_class": "海外权益",
+        "role": "美股纳斯达克100",
+        "base_weight": 0.25,
+        "target_weight": 0.0,
+        "latest_unit_nav": 7.6098,
+        "latest_snapshot_date": "2026-12-29",
+        "signal_date": "2026-12-28",
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "ma200": 9.50132,
+        "ma200_prev": 9.472675,
+        "ma200_rising": true,
+        "active": false,
+        "purchase_status": "限大额",
+        "purchase_state": "limited",
+        "redeem_status": "开放赎回",
+        "redeem_state": "open",
+        "fee": "0.13%",
+        "trade_status_note": "限大额（限大额）"
+      },
+      {
+        "fund_code": "000216",
+        "fund_name": "华安黄金ETF联接A",
+        "asset_class": "黄金",
+        "role": "黄金",
+        "base_weight": 0.25,
+        "target_weight": 0.0,
+        "latest_unit_nav": 2.688,
+        "latest_snapshot_date": "2026-12-29",
+        "signal_date": "2026-12-29",
+        "signal_state": "below_ma200",
+        "signal_text": "趋势失效：价格低于200日均线",
+        "ma200": 3.210226,
+        "ma200_prev": 3.329013,
+        "ma200_rising": false,
+        "active": false,
+        "purchase_status": "开放申购",
+        "purchase_state": "open",
+        "redeem_status": "开放赎回",
+        "redeem_state": "open",
+        "fee": "0.06%",
+        "trade_status_note": "开放申购（开放）"
+      },
+      {
+        "fund_code": "000015",
+        "fund_name": "华夏纯债债券A",
+        "asset_class": "债券",
+        "role": "防御/现金替代",
+        "base_weight": 0.15,
+        "target_weight": 1.0,
+        "latest_unit_nav": 1.2174,
+        "latest_snapshot_date": "2026-12-29",
+        "signal_date": "2026-12-29",
+        "signal_state": "defensive_always",
+        "signal_text": "防御资产，始终持有",
+        "ma200": null,
+        "ma200_prev": null,
+        "ma200_rising": null,
+        "active": true,
+        "purchase_status": "开放申购",
+        "purchase_state": "open",
+        "redeem_status": "开放赎回",
+        "redeem_state": "open",
+        "fee": "0.08%",
+        "trade_status_note": "开放申购（开放）"
+      }
+    ],
+    "risk_asset_weight": 0.0,
+    "defensive_weight": 1.0,
+    "warnings": [
+      "050025 博时标普500ETF联接A 最新快照申购状态为「暂停申购」；当前研究目标权重 0.00%，若趋势转强需要配置时须关注可执行性。",
+      "270042 广发纳指100ETF联接人民币(QDII)A 最新快照申购状态为「限大额」；当前研究目标权重 0.00%，若进入目标配置可能受单日申购额度限制。"
+    ],
+    "research_only": true,
+    "is_formal_advice": false,
+    "disclaimer": "研究沙盒输出：仅用于历史数据研究与学习，不构成任何正式投资建议或收益承诺；不提供交易指令。research_only=True，is_formal_advice=False。"
+  },
+  "research_only": true,
+  "is_formal_advice": false,
+  "disclaimer": "研究沙盒输出：仅用于历史数据研究与学习，不构成任何正式投资建议或收益承诺；不提供交易指令。research_only=True，is_formal_advice=False。",
+  "markdown_length": 3775
+}

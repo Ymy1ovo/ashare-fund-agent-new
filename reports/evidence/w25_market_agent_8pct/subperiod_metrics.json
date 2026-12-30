@@ -1,0 +1,42 @@
+{
+  "2016-01-04": {
+    "start_date": "2016-01-04",
+    "end_date": "2026-12-29",
+    "years": 10.9843,
+    "cagr": 0.07996,
+    "max_drawdown": -0.125794,
+    "annualized_volatility": 0.074501,
+    "sharpe_ratio": 0.8367,
+    "turnover_per_year": 1.2204
+  },
+  "2019-01-01": {
+    "start_date": "2019-01-02",
+    "end_date": "2026-12-29",
+    "years": 7.989,
+    "cagr": 0.096034,
+    "max_drawdown": -0.125794,
+    "annualized_volatility": 0.07879,
+    "sharpe_ratio": 0.9924,
+    "turnover_per_year": 1.2398
+  },
+  "2021-01-01": {
+    "start_date": "2021-01-04",
+    "end_date": "2026-12-29",
+    "years": 5.9822,
+    "cagr": 0.085809,
+    "max_drawdown": -0.125794,
+    "annualized_volatility": 0.072003,
+    "sharpe_ratio": 0.9439,
+    "turnover_per_year": 1.1549
+  },
+  "2024-01-01": {
+    "start_date": "2024-01-02",
+    "end_date": "2026-12-29",
+    "years": 2.9897,
+    "cagr": 0.099756,
+    "max_drawdown": -0.125794,
+    "annualized_volatility": 0.085735,
+    "sharpe_ratio": 0.9624,
+    "turnover_per_year": 1.1731
+  }
+}

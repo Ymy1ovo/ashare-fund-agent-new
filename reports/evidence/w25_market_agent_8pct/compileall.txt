@@ -1,0 +1,1 @@
+﻿compileall app scripts dashboard tests: RC=0 (exit code 0)
