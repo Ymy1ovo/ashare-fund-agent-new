@@ -8,7 +8,8 @@
 > **样本预检批次**：`p0_1a_stage2b_sample_selection_20261231`（2026-12-31T14:22:56+08:00 ~ 14:23:14+08:00）  
 > **新增 50 只入证批次**：`p0_1a_stage2b_20261231_142508`（2026-12-31T14:25:08+08:00 ~ 14:28:09+08:00，约 3 分 01 秒）  
 > **Stage 2A 基准**：`p0_1a_stage2a_20261231_133507`（原始 50 只基准未重新采集、原样保留；35/35 证据文件 SHA256 校验通过）  
-> **性质声明**：本轮是受产品负责人批准的 **100 只存续 ETF 受限影子验证**，不是全市场采集、不是正式数据入库、不是回测许可，不修复数据源、不修改质量门禁。完成即停止。
+> **性质声明**：本轮是受产品负责人批准的 **100 只存续 ETF 受限影子验证**，不是全市场采集、不是正式数据入库、不是回测许可，不修复数据源、不修改质量门禁。完成即停止。  
+> **证据一致性修正记录（2026-12-31）**：针对提交 `c490e37` 的复核意见，已修正 `stage2b_analysis_summary.json` 的请求统计口径与字段结构：新增顶层规范 `request_summary`（126 次；旧 Stage 2A 基准 114 次改存 `baseline_stage2a.baseline_request_summary`），增加 `request_summary_validation` 与一致性回归测试；原始请求日志、原始响应、样本名单及质量规则未改动，详见 §十四。
 
 ## 一、结论摘要
 
@@ -40,7 +41,7 @@
 | 配置加载扩展 | `app/p0_1a/config.py` | 新增 `stage2b_active_etf_100` 白名单策略与 `load_stage2b_config()`；强制 100 只、前 50 只等于 Stage 2A 50 只；`quality.py`、阈值逻辑未修改 |
 | Stage 2B 分析模块 | `app/p0_1a/stage2b_analysis.py` | 新增已知/新增零量异常拆分、停牌状态统计、价格冲突字段统计、上市前/供应商覆盖不足/窗口中间缺失分类、总体聚合与基准保留校验；纯分析函数，不改质量规则 |
 | 实验脚本 | `scripts/prepare_p0_1a_stage2b_samples.py`、`scripts/run_p0_1a_stage2b_shadow.py`、`scripts/finalize_p0_1a_stage2b_evidence.py` | 样本预检/存续核验、复用 Stage 2A 基准 + 新增 50 只双源采集/重复校验/合并分析、证据归档与 SHA256 清单 |
-| 自动化测试 | `tests/test_p0_1a_stage2b.py`（+ 既有 P0-1A 测试） | 共 28 项通过（既有 23 项 + Stage 2B 新增 5 项），测试输出见 `test_results.txt` |
+| 自动化测试 | `tests/test_p0_1a_stage2b.py`（+ 既有 P0-1A 测试） | 共 30 项通过（既有 23 项 + Stage 2B 新增 7 项，含 2 项请求统计一致性回归测试），测试输出见 `test_results.txt` |
 | 证据目录 | `reports/evidence/p0_1a_stage2b_100_shadow/` | 样本清单、预检原始响应与哈希、Stage 2B 合并逐只/类别统计、隔离/合格数据、原始响应清单与压缩包、重复一致性、基准校验、测试结果、SHA256SUMS |
 | 本地实验目录 | `data/experiments/p0_1a_stage2b/p0_1a_stage2b_20261231_142508/` | 完整未压缩运行产物（已在 `.gitignore` 忽略、不入库） |
 
@@ -200,6 +201,7 @@
 ### 4.2 新增 50 只请求数量、成功率、限流与耗时
 
 - 新增 50 只入证批次共 **126 次请求**：Baostock 64 次（`login` 1 + `query_history_k_data_plus` 62 = 主采集 50 + 重复校验 12 + `logout` 1），新浪 62 次（`fund_etf_hist_sina` 主采集 50 + 重复校验 12）；按组别 `main=100`、`repeat_check=24`、`session=2`。
+- **请求统计一致性修正（2026-12-31）**：以 `request_log_new50.csv` 为直接核对依据，并用 `raw_manifest_new50.csv`、`new50_collection_dry_run_summary.json` 与 `repeat_consistency_new50.json` 交叉验证；`stage2b_analysis_summary.json` 顶层 `request_summary` 现固定为 `total_requests=126`（`baostock=64`、`sina=62`；`main=100`、`repeat_check=24`、`session=2`），旧 Stage 2A 基准 114 次请求改存 `baseline_stage2a.baseline_request_summary`，详见 §十四。
 - 请求状态：126/126 全部 `OK`；`rate_limit_events=0`、`skipped_after_rate_limit=0`、`retry_attempts=0`；`eastmoney_push2_calls=0`、`tushare_calls=0`。
 - 限速等待：`SerialRateLimiter` 共等待 124 次、累计等待 34.996 秒；本批次未出现上一阶段试运行中曾见过的 SSL EOF/限流错误，但规模扩大后的连接稳定性与断点续采风险仍存在（见 §十）。
 - 主采集 50 只平均耗时：Baostock 1.8244 秒/次（最大 7.063 秒），新浪 0.2512 秒/次（最大 1.734 秒）；重复校验 Baostock 平均 2.3633 秒/次（最大 8.875 秒）、新浪平均 0.2046 秒/次（最大 0.422 秒）。
@@ -523,7 +525,8 @@
 
 | 证据文件 | 大小(字节) | SHA256 |
 |---|---:|---|
-| `stage2b_analysis_summary.json` | 2647539 | `031287d544ee42d2e5cfe9f244ed3bea1dc4193ecfea23bbb449d07a8cc783e7` |
+| `stage2b_analysis_summary.json` | 2649521 | `6c087aec766d670e83505eb6c02d75c11d0678c379a8822e0e69c6eb73da2c41` |
+| `stage2b_run_manifest.json` | 4370 | `c25dfddaad7a88560af86401838a2c86c97a389da416a9dc197810c76be58b80` |
 | `per_etf_metrics_100.csv` | 49844 | `7d6f99e5c10d084af47d959e991763dcd8ff06f822b2ce40be76bf0ad7c3d8a8` |
 | `coverage_summary_100.csv` | 27382 | `ffa6f863346fec19daea7c79d18704957b1483bf6d007843d56fe90d26fb27c9` |
 | `category_summary_100.csv` | 3011 | `feba8703d212965a1f11265472aeff02902f1d632d8b89ff9fd691a5d7961312` |
@@ -532,9 +535,9 @@
 | `raw_responses_new50.tar.gz` | 5428866 | `e17c524a5ea3102e628d38945d25701008f727537bf9256963b3af39c5a59b4d` |
 | `qualified_daily_100.csv.gz` | 5657759 | `cd597f9c9e11c53aa6f7604fbb522133e42b8ce580fbf5c68365264c708766c5` |
 | `samples_100.csv` | 51637 | `bb685826a552c41267b1b9792eecad42c3584babf20044a839d9a56cac620f62` |
-| `test_results.txt` | 917 | `ffb4f365f55dc642cb4274b8a1a7c819f3057fe84c4d2d08702bccee22b9d64c` |
+| `test_results.txt` | 1555 | `e30178aeddcea379bf7c346f703ef44933221b0d7a691fef6e5d331715a431f9` |
 
-- 证据目录 `reports/evidence/p0_1a_stage2b_100_shadow/` 递归共 43 个文件（41 个可校验载荷文件 + 根目录与 `sample_selection/` 各 1 个 `SHA256SUMS.txt`，含预检子目录 6 个文件），总大小 17,051,310 字节；根目录 `SHA256SUMS.txt` 覆盖 41 个载荷文件（含 `sample_selection/` 预检文件，不包含两个 `SHA256SUMS.txt` 自身），逐条校验 41/41 通过；`stage2b_run_manifest.json` 记录运行时关键文件与新增批次的文件哈希。
+- 证据目录 `reports/evidence/p0_1a_stage2b_100_shadow/` 递归共 43 个文件（41 个可校验载荷文件 + 根目录与 `sample_selection/` 各 1 个 `SHA256SUMS.txt`，含预检子目录 6 个文件），总大小 17,053,930 字节；根目录 `SHA256SUMS.txt` 覆盖除自身外的 41 个载荷文件（含 `sample_selection/` 预检文件，不包含两个 `SHA256SUMS.txt` 自身），逐条校验 41/41 通过；`stage2b_run_manifest.json` 记录运行时关键文件与新增批次的文件哈希。
 
 ### 7.2 双源重复采集一致性（12 只 ≥ 要求 10 只）
 
@@ -561,13 +564,14 @@
 ## 八、自动化测试结果
 
 - 测试命令：`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q tests/test_p0_1a_quality.py tests/test_p0_1a_collectors.py tests/test_p0_1a_pipeline.py tests/test_p0_1a_stage2a.py tests/test_p0_1a_stage2b.py`
-- 结果：**28 passed，0 failed**（32.19 秒），测试输出见 `reports/evidence/p0_1a_stage2b_100_shadow/test_results.txt`；其中既有 Stage 1/2A 23 项全部通过，Stage 2B 新增 5 项全部通过。
+- 结果：**30 passed，0 failed**（18.85 秒），测试输出见 `reports/evidence/p0_1a_stage2b_100_shadow/test_results.txt`；其中既有 Stage 1/2A 23 项全部通过，Stage 2B 7 项全部通过（含 2 项请求统计一致性回归测试）。
 - Stage 2B 新增测试覆盖：
   - 100 只配置检查：前 50 只与 Stage 2A 50 只代码/顺序完全一致、Stage 1 12 只保留、新增 50 只互斥且全为存续样本、类别分布 `{A股宽基:19, 行业主题:38, 跨境/QDII:18, 黄金:7, 债券:15, 商品:3}`、所有阈值/质量规则/请求限速/cutoff/来源配置与 Stage 1/2A 逐项相等、REITs 排除；
   - 配置拒绝场景：99/101 只、替换/删除原 50 只、混入退市 ETF、重复代码、未知 policy、启用东财/Tushare、零阈值、全市场标志均正确抛 `ConfigError`；
   - 已知 vs 新增零量异常拆分（含 8 个已知日期限定与模式外新增统计）；
   - Baostock 状态冲突/停牌无交易、价格冲突字段、上市前/供应商覆盖不足/窗口中间缺失分类；
   - 合并总体聚合与 Stage 2A 50 只基准保留校验。
+  - 请求统计一致性回归测试（2 项新增）：`summarize_request_log` / `validate_request_consistency` 对请求日志、原始响应清单、采集汇总、复核汇总的交叉校验，并验证缺失 repeat 行、错误使用 `baseline_stage2a.request_summary` 会被拒绝；对已提交证据的回归断言 `request_log_new50.csv=126`、`raw_manifest_new50.csv=124`、`request_summary` `baostock=64/sina=62/main=100/repeat_check=24/session=2`、12 只重复样本 24 组原始/内容哈希一致、`stage2b_run_manifest.json` 哈希与文件一致。
 - 说明：本轮运行的是 P0-1A 相关测试子集（不是全仓库数千项历史测试）；未修改生产策略/数据库/质量模块，Stage 1/2A 既有 23 项全部通过。
 
 ## 九、与 Stage 2A 50 只基准的比较
@@ -637,7 +641,7 @@
 
 ## 十三、证据文件清单与复核索引
 
-- 证据目录：`reports/evidence/p0_1a_stage2b_100_shadow/`（43 个文件，含 41 个可校验载荷文件与 2 个 `SHA256SUMS.txt`，其中 `sample_selection/` 6 个预检文件；总大小 17,051,310 字节；根目录 `SHA256SUMS.txt` 覆盖 41 个载荷文件并已校验全部通过）。
+- 证据目录：`reports/evidence/p0_1a_stage2b_100_shadow/`（43 个文件，含 41 个可校验载荷文件与 2 个 `SHA256SUMS.txt`，其中 `sample_selection/` 6 个预检文件；总大小 17,053,930 字节；根目录 `SHA256SUMS.txt` 覆盖 41 个载荷文件并已校验全部通过）。
 - 逐只/类别：`samples_100.csv/json`、`sample_selection/samples_100_selection.csv/json`、`per_etf_metrics_100.csv`、`coverage_summary_100.csv`、`category_summary_100.csv/json`、`category_summary_stage2a_50.csv/json`、`category_summary_stage2b_new50.csv/json`。
 - 合格/隔离：`qualified_daily_100.csv.gz`、`quarantine_manifest_100.csv`、`quarantine_reason_summary_100.csv`、`quarantine_manifest_new50.csv`。
 - 原始响应与哈希：`raw_manifest_100.csv/json`、`raw_manifest_new50.csv/json`、`raw_responses_new50.tar.gz`、`sample_selection/raw/...query_stock_basic...json`、`new50_collection_dry_run_summary.json`、`new50_collection_batch_manifest.json`、`new50_coverage_summary.csv`。
@@ -645,8 +649,53 @@
 - 专项异常明细：`focus_zero_anomalies_100.csv`、`focus_zero_anomalies_100_with_raw_sha.csv`（含逐条原始响应 SHA256）、`focus_suspension_100.csv`、`focus_price_conflicts_100.csv`、`focus_date_gaps_100.csv`。
 - 汇总与测试：`stage2b_analysis_summary.json`、`stage2b_run_manifest.json`、`test_results.txt`、`SHA256SUMS.txt`。
 
-## 十四、停止状态
+## 十四、证据一致性修正记录（2026-12-31）
 
-- 本轮 100 只存续 ETF 受限影子验证已完成：完成新增 50 只双源历史采集、124 个原始响应归档与 SHA256 校验、12 只重复一致性检查、100 只合并质量门禁与基准比较、四类异常专项统计、28 项自动化测试及证据归档。
+针对产品负责人对提交 `c490e37ff2b560cc42800b004d7330cb0d6a2547` 的复核意见，本轮只做证据一致性与统计口径修正，不重新请求数据源、不重新采集。
+
+### 14.1 问题定位与修正口径
+
+- **直接核对依据**：`reports/evidence/p0_1a_stage2b_100_shadow/request_log_new50.csv` 实际 126 条：`baostock=64`、`sina=62`；`main=100`、`repeat_check=24`、`session=2`；全部 `OK`。`raw_manifest_new50.csv` 124 个原始响应对象（main 100 + repeat_check 24），与 126 条请求中 2 条 session 无原始响应对应。`new50_collection_dry_run_summary.json` 记录 `total_requests=126`，与请求日志一致。`repeat_consistency_new50.json` 12 只重复样本、24 组双源原始/内容哈希全部一致。
+- **根因定位**：`scripts/finalize_p0_1a_stage2b_evidence.py` 只负责复制文件和生成 SHA256，不重算或交叉校验请求统计；`scripts/run_p0_1a_stage2b_shadow.py` 原先把新 50 只请求汇总仅放在嵌套字段 `new50_collection.request_summary`，同时在嵌套字段 `baseline_stage2a.request_summary` 放了 Stage 2A 旧基准的 114 次请求，既没有顶层规范 `request_summary`，也没有对请求日志/原始响应清单/采集汇总做一致性断言。因此当复核读取顶层或第一个名为 `request_summary` 的字段时，会读到旧基准 114 次（main 100 + repeat_check 12 + session 2），误表现为“重复采集少 12 次”。收集日志、原始响应与 `new50_collection_dry_run_summary.json` 本身没有错误，本轮未改动它们。
+- **修正内容**：
+  1. `app/p0_1a/stage2b_analysis.py` 新增 `summarize_request_log()` 与 `validate_request_consistency()`：以请求日志为事实源，校验采集汇总、原始响应清单、重复哈希及最终分析汇总的一致性；
+  2. `scripts/run_p0_1a_stage2b_shadow.py`：新增/修改 `stage2b_analysis_summary.json` 时写入顶层规范 `request_summary`（由 `request_log_new50.csv` 重新汇总）与 `request_summary_validation`；将旧基准字段改名 `baseline_stage2a.baseline_request_summary`；不一致时直接抛错；
+  3. `scripts/finalize_p0_1a_stage2b_evidence.py`：落盘前调用 `validate_request_consistency()` 做 fail-closed 校验；
+  4. 新增 `scripts/fix_p0_1a_stage2b_request_summary.py`：仅修复既有 `stage2b_analysis_summary.json` 与 `stage2b_run_manifest.json`，不联网、不改原始请求日志/原始响应/原始数据/样本；
+  5. `tests/test_p0_1a_stage2b.py` 新增 2 项回归测试，检查统计一致性及异常场景拒绝。
+
+### 14.2 请求统计修正前后对比
+
+| 字段 | 修正前 | 修正后 |
+| --- | --- | --- |
+| `stage2b_analysis_summary.json` 顶层 `request_summary` | 字段缺失（无顶层 `request_summary`） | `total_requests=126`；`by_source.baostock=64`、`by_source.sina=62`；`by_group.main=100`、`by_group.repeat_check=24`、`by_group.session=2`；全部 `OK`，0 限流/0 重试/0 东方财富/0 Tushare |
+| `new50_collection.request_summary` | 126（原已正确，但为嵌套字段） | 126（由 `summarize_request_log` 重新校验并保持一致） |
+| `baseline_stage2a.request_summary` | 114（Baostock 58、新浪 56；main 100、repeat_check 12、session 2；旧 Stage 2A 基准） | 字段改名为 `baseline_stage2a.baseline_request_summary=114`，明确标注为 Stage 2A 基准，不再与新增 50 只 126 次混淆 |
+| `request_summary_validation` | 不存在 | `all_consistent=true`；`request_log_rows=126`、`raw_manifest_rows=124`、`collection_summary_total_requests=126`、`collection_summary_matches_request_log=true`、`raw_manifest_matches_history_requests=true`、`repeat_request_rows=24`、`repeat_raw_manifest_rows=24`、`repeat_codes_count=12`、`repeat_both_sources_complete=true`、`repeat_hash_consistency_ok=true`、`analysis_summary_checked=true`、`analysis_summary_matches_request_log=true` |
+| 报告 `P0_1A_STAGE2B_100_ETF_SHADOW.md` 描述 | 已经写 126 次（§1、§4.2、§7 等） | 保持 126 次描述，与修正后 JSON 顶层 `request_summary` 及 `new50_collection.request_summary` 完全一致；本 §十四 补充修正记录 |
+
+### 14.3 修改文件清单与未改动保护
+
+- **修改的代码/配置/报告/测试**：`app/p0_1a/stage2b_analysis.py`、`scripts/run_p0_1a_stage2b_shadow.py`、`scripts/finalize_p0_1a_stage2b_evidence.py`、新增 `scripts/fix_p0_1a_stage2b_request_summary.py`、`tests/test_p0_1a_stage2b.py`、`reports/P0_1A_STAGE2B_100_ETF_SHADOW.md`；未改动 `quality.py`、阈值、质量规则、正式数据库、生产采集、策略或决策模型；未重新请求 Baostock/新浪，未重新采集任何 ETF。
+- **修正的证据文件**：`stage2b_analysis_summary.json`（新旧哈希/大小见下）、`stage2b_run_manifest.json`、`test_results.txt`、根目录 `SHA256SUMS.txt`；运行目录对应 `stage2b_analysis_summary.json` 与 `stage2b_run_manifest.json` 同步更新但不入库。
+- **明确未改动的原始证据**：`request_log_new50.csv`（SHA256=`3fedcfbd1e1dd28fbd199495fa67ac0b74ff575cc84410342d43126fc6ae0b55`）、`raw_manifest_new50.csv`（`8c7505090b662c30d171c11d7971c87678277d242815c6b8eb90becff56623a2`）、`new50_collection_dry_run_summary.json`（`31f88b8e71d632a33c34321e9c096ac0ab00cdab815499a89e54d6c83581b554`）、`repeat_consistency_new50.json`（`ce11bc79ea0dc2f18f6d45c7cefb44c49aa53415ba3280ee4d880aef4582674b`）、`raw_responses_new50.tar.gz`（`e17c524a5ea3102e628d38945d25701008f727537bf9256963b3af39c5a59b4d`）、`qualified_daily_100.csv.gz`（`cd597f9c9e11c53aa6f7604fbb522133e42b8ce580fbf5c68365264c708766c5`）、`samples_100.csv`（`bb685826a552c41267b1b9792eecad42c3584babf20044a839d9a56cac620f62`）以及全部原始响应、隔离/合格数据、样本名单、质量规则均与修正前逐字节一致（修正前后哈希快照核对无变化）。
+
+### 14.4 修正后测试与证据哈希核验
+
+- **自动化测试**：`30 passed in 18.85s (0 failed)`（既有 Stage1/2A 23 项 + Stage 2B 7 项，其中新增 2 项请求统计一致性回归测试）；测试输出已更新 `test_results.txt`，SHA256=`e30178aeddcea379bf7c346f703ef44933221b0d7a691fef6e5d331715a431f9`。
+- **修正前后关键证据哈希**：
+
+| 文件 | 修正前大小 / SHA256 | 修正后大小 / SHA256 |
+| --- | --- | --- |
+| `stage2b_analysis_summary.json` | 2,647,539 / `031287d544ee42d2e5cfe9f244ed3bea1dc4193ecfea23bbb449d07a8cc783e7` | 2,649,521 / `6c087aec766d670e83505eb6c02d75c11d0678c379a8822e0e69c6eb73da2c41` |
+| `stage2b_run_manifest.json` | 4,370 / `b16b4198cb9ddbbfa39e12adca127253a6f88a7dc4553056ac295ad8ed578a94` | 4,370 / `c25dfddaad7a88560af86401838a2c86c97a389da416a9dc197810c76be58b80` |
+| `test_results.txt` | 917 / `ffb4f365f55dc642cb4274b8a1a7c819f3057fe84c4d2d08702bccee22b9d64c` | 1,555 / `e30178aeddcea379bf7c346f703ef44933221b0d7a691fef6e5d331715a431f9` |
+| `SHA256SUMS.txt` | 4,019 / `5ecfa3cce1c2bb9779b6fd41c257c107beea4c9016817268dddeb2cdac3b4f4e` | 4,019 / `1769019da4c16a8a616fdd62d7b5648b09057f7ada44e95188527289cad8c580`；41/41 条载荷文件校验通过，0 失败（整个证据目录 43 文件总大小 17,053,930 字节） |
+
+- **最终核验结论**：请求日志 126 条 = `new50_collection_dry_run_summary.json` 126 条 = `stage2b_analysis_summary.json` 顶层 `request_summary` 126 条（Baostock 64、新浪 62；main 100、repeat_check 24、session 2）；原始响应清单 124 个且与历史请求键/哈希一一对应；12 只重复样本 24 组双源原始/内容哈希一致；根目录 `SHA256SUMS.txt` 41/41 校验通过；未重新请求数据源、未改动原始采集记录、未放行任何隔离数据。
+
+## 十五、停止状态
+
+- 本轮 100 只存续 ETF 受限影子验证及后续证据一致性修正已完成：完成新增 50 只双源历史采集、124 个原始响应归档与 SHA256 校验、12 只重复一致性检查、100 只合并质量门禁与基准比较、四类异常专项统计、30 项自动化测试（含 2 项请求统计一致性回归测试）及证据哈希复核。
 - 已完成即停止：**不进入全市场采集，不进入正式数据入库，不开始策略回测，不修改现有质量门禁，不修改阈值/规则，不修复数据源，不修改正式数据库/生产采集/策略/决策模型**；不删除、不替换任何样本，不放行任何已知异常。
-- 等待产品负责人审查本报告、Stage 2B 证据和新增异常（特别是 `511020` 96 条状态冲突、新增新浪起点缺口、新增 close 冲突）后，决定下一步。 
+- 等待产品负责人审查修正后的报告与证据后决定下一步。 

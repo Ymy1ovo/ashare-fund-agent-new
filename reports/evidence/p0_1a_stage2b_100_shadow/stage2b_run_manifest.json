@@ -2,8 +2,8 @@
   "batch_id": "p0_1a_stage2b_20261231_142508",
   "files": {
     "stage2b_analysis_summary.json": {
-      "sha256": "031287d544ee42d2e5cfe9f244ed3bea1dc4193ecfea23bbb449d07a8cc783e7",
-      "bytes": 2647539
+      "sha256": "6c087aec766d670e83505eb6c02d75c11d0678c379a8822e0e69c6eb73da2c41",
+      "bytes": 2649521
     },
     "per_etf_metrics_100.csv": {
       "sha256": "7d6f99e5c10d084af47d959e991763dcd8ff06f822b2ce40be76bf0ad7c3d8a8",

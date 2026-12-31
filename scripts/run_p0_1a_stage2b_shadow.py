@@ -50,7 +50,9 @@ from app.p0_1a.stage2b_analysis import (  # noqa: E402
     split_zero_anomalies,
     summarize_date_gaps,
     summarize_price_conflicts,
+    summarize_request_log,
     summarize_suspension,
+    validate_request_consistency,
 )
 
 DEFAULT_STAGE2A_EVIDENCE = PROJECT_ROOT / "reports" / "evidence" / "p0_1a_stage2a_50_shadow"
@@ -242,6 +244,15 @@ def main() -> int:
     new_raw_manifest_rows = _read_csv(new_collection_dir / "raw_manifest.csv")
     new_coverage_rows = _read_csv(new_collection_dir / "coverage_summary.csv")
 
+    request_summary_new50 = summarize_request_log(new_request_rows)
+    request_validation = validate_request_consistency(
+        new_request_rows,
+        new_raw_manifest_rows,
+        new_summary,
+        repeat_consistency=new_summary.get("repeat_consistency"),
+    )
+    if not request_validation["all_consistent"]:
+        raise AssertionError(f"Stage 2B 请求统计不一致: {request_validation['errors']}")
     baseline_agg = aggregate_totals(baseline_per_etf)
     baseline_mismatches = {
         k: {"aggregated": baseline_agg.get(k), "pipeline_totals": baseline_summary["totals"].get(k)}
@@ -439,6 +450,8 @@ def main() -> int:
         "rule_version": config.rule_version,
         "started_at": new_summary["started_at"],
         "finished_at": new_summary["finished_at"],
+        "request_summary": request_summary_new50,
+        "request_summary_validation": request_validation,
         "cutoff": baseline_cutoff,
         "cutoff_resolution": cutoff_check,
         "calendar": {
@@ -452,7 +465,7 @@ def main() -> int:
             "cutoff": baseline_cutoff,
             "verification": baseline_verification,
             "totals": baseline_agg,
-            "request_summary": baseline_summary.get("request_summary"),
+            "baseline_request_summary": baseline_summary.get("request_summary"),
             "request_timing": request_timing_baseline,
             "repeat_consistency": baseline_summary.get("repeat_consistency"),
         },
@@ -460,7 +473,7 @@ def main() -> int:
             "output_dir": new_collection_dir.as_posix(),
             "batch_id": new_summary["batch_id"],
             "totals": new_agg,
-            "request_summary": new_summary.get("request_summary"),
+            "request_summary": request_summary_new50,
             "request_timing": request_timing_new,
             "repeat_consistency": new_summary.get("repeat_consistency"),
             "invariants": new_summary.get("invariants"),
@@ -523,6 +536,16 @@ def main() -> int:
             "new50_only_collected": True,
         },
     }
+    final_validation = validate_request_consistency(
+        new_request_rows,
+        new_raw_manifest_rows,
+        new_summary,
+        repeat_consistency=new_summary.get("repeat_consistency"),
+        analysis_summary=summary_json,
+    )
+    if not final_validation["all_consistent"]:
+        raise AssertionError(f"Stage 2B 最终请求统计不一致: {final_validation['errors']}")
+    summary_json["request_summary_validation"] = final_validation
     write_json(run_dir / "stage2b_analysis_summary.json", summary_json)
     key_files = [
         "stage2b_analysis_summary.json", "per_etf_metrics_100.csv", "coverage_summary_100.csv",
@@ -551,7 +574,8 @@ def main() -> int:
         "combined_qualified_days": combined_totals["total_qualified_days"],
         "combined_quarantined_scope_dates": combined_totals["total_quarantined_scope_dates"],
         "combined_quarantine_entries": combined_totals["total_quarantine_entries"],
-        "new50_request_summary": new_summary.get("request_summary"),
+        "new50_request_summary": request_summary_new50,
+        "request_summary_validation_all_consistent": final_validation["all_consistent"],
         "repeat_all_consistent": new_summary.get("repeat_consistency", {}).get("all_content_hash_consistent"),
         "new_raw_files_verified": new_raw_files_checked,
         "new_zero_known": zero_new["known_szse_supplier_pattern"]["code_date_count"],

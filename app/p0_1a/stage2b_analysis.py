@@ -404,3 +404,144 @@ def build_baseline_preservation(
         row["identical_core_metrics"] = bool(all_same and same_reasons)
         rows.append(row)
     return rows
+
+def summarize_request_log(request_rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """Derive the canonical request summary directly from request_log rows."""
+    rows = list(request_rows)
+    by_source = Counter(str(r.get("source") or "") for r in rows)
+    by_group = Counter(str(r.get("group") or "") for r in rows)
+    by_interface = Counter(f"{r.get('source')}:{r.get('interface')}" for r in rows)
+    by_source_status: dict[str, dict[str, int]] = {}
+    for source in sorted(by_source):
+        by_source_status[source] = dict(sorted(
+            Counter(str(r.get("status") or "") for r in rows if str(r.get("source") or "") == source).items()
+        ))
+    return {
+        "total_requests": len(rows),
+        "by_source": dict(sorted(by_source.items())),
+        "by_source_status": by_source_status,
+        "by_interface": dict(sorted(by_interface.items())),
+        "by_group": dict(sorted(by_group.items())),
+        "rate_limit_events": sum(1 for r in rows if str(r.get("status") or "") == "RATE_LIMITED"),
+        "skipped_after_rate_limit": sum(1 for r in rows if str(r.get("status") or "") == "SKIPPED_RATE_LIMITED"),
+        "retry_attempts": sum(max(0, int(float(r.get("attempt") or 0)) - 1) for r in rows),
+        "eastmoney_push2_calls": sum(1 for r in rows if "eastmoney" in str(r.get("source") or "").lower()),
+        "tushare_calls": sum(1 for r in rows if "tushare" in str(r.get("source") or "").lower()),
+    }
+
+
+def validate_request_consistency(
+    request_rows: Iterable[dict[str, Any]],
+    raw_manifest_rows: Iterable[dict[str, Any]],
+    collection_summary: dict[str, Any],
+    *,
+    repeat_consistency: dict[str, Any] | None = None,
+    analysis_summary: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Cross-check request log, raw manifest, collection summary and final summary.
+
+    Direct source of truth is request_log rows; collection_summary must agree,
+    raw_manifest must correspond 1:1 with main/repeat history requests (same
+    source/code/group/raw_path/raw_sha256), and repeat_check must contain both
+    sources for every repeated code with identical raw and content hashes.
+    """
+    requests = list(request_rows)
+    raw_rows = list(raw_manifest_rows)
+    errors: list[str] = []
+    derived = summarize_request_log(requests)
+    collection_req = collection_summary.get("request_summary") if isinstance(collection_summary, dict) else None
+    collection_matches = collection_req == derived
+    if not collection_matches:
+        errors.append("request_log summary != collection_summary.request_summary")
+    if sum(derived["by_group"].values()) != derived["total_requests"]:
+        errors.append("by_group sum != total_requests")
+    if sum(derived["by_source"].values()) != derived["total_requests"]:
+        errors.append("by_source sum != total_requests")
+
+    history_requests = [r for r in requests if str(r.get("group") or "") in {"main", "repeat_check"}]
+    session_requests = [r for r in requests if str(r.get("group") or "") == "session"]
+    if any(str(r.get("raw_path") or "") for r in session_requests):
+        errors.append("session request unexpectedly has raw_path")
+    if any(not str(r.get("raw_path") or "") for r in history_requests):
+        errors.append("history request missing raw_path")
+    request_key_map = {
+        (str(r.get("source") or ""), str(r.get("code") or ""), str(r.get("group") or ""), str(r.get("raw_path") or "")): str(r.get("raw_sha256") or "")
+        for r in history_requests
+    }
+    raw_key_map = {
+        (str(r.get("source") or ""), str(r.get("code") or ""), str(r.get("group") or ""), str(r.get("raw_path") or "")): str(r.get("raw_sha256") or "")
+        for r in raw_rows
+    }
+    raw_manifest_matches = len(history_requests) == len(raw_rows) and request_key_map == raw_key_map
+    if len(history_requests) != len(raw_rows):
+        errors.append(f"history request count {len(history_requests)} != raw manifest rows {len(raw_rows)}")
+    if request_key_map != raw_key_map:
+        errors.append("history request keys/hashes != raw_manifest keys/hashes")
+
+    repeat_rows = [r for r in history_requests if str(r.get("group") or "") == "repeat_check"]
+    repeat_codes = sorted({str(r.get("code") or "") for r in repeat_rows})
+    repeat_pairs = {(str(r.get("code") or ""), str(r.get("source") or "")) for r in repeat_rows}
+    repeat_both_sources = bool(repeat_codes) and all(
+        (code, source) in repeat_pairs for code in repeat_codes for source in ("baostock", "sina")
+    ) and len(repeat_rows) == len(repeat_codes) * 2
+    if not repeat_both_sources:
+        errors.append("repeat_check requests do not cover both sources for every repeated code")
+    repeat_raw_count = sum(1 for r in raw_rows if str(r.get("group") or "") == "repeat_check")
+    if repeat_raw_count != len(repeat_rows):
+        errors.append("repeat raw manifest rows != repeat requests")
+
+    repeat_hash_ok: bool | None = None
+    if repeat_consistency is not None:
+        rep_codes = [str(c) for c in (repeat_consistency.get("codes") or [])]
+        repeat_hash_ok = True
+        if sorted(rep_codes) != repeat_codes:
+            repeat_hash_ok = False
+            errors.append("repeat_consistency.codes != repeat_check request codes")
+        if repeat_consistency.get("all_content_hash_consistent") is not True:
+            repeat_hash_ok = False
+            errors.append("repeat_consistency.all_content_hash_consistent is not true")
+        for code in rep_codes:
+            result = (repeat_consistency.get("results") or {}).get(code) or {}
+            sources = result.get("sources") or {}
+            for source in ("baostock", "sina"):
+                item = sources.get(source) or {}
+                if item.get("same_raw_sha256") is not True or item.get("same_content_sha256") is not True:
+                    repeat_hash_ok = False
+                    errors.append(f"repeat hash mismatch: {code}/{source}")
+
+    analysis_checked = False
+    analysis_matches: bool | None = None
+    if analysis_summary is not None:
+        analysis_checked = True
+        analysis_matches = True
+        if analysis_summary.get("request_summary") != derived:
+            analysis_matches = False
+            errors.append("analysis_summary.request_summary != derived request summary")
+        new50_req = ((analysis_summary.get("new50_collection") or {}).get("request_summary"))
+        if new50_req != derived:
+            analysis_matches = False
+            errors.append("analysis_summary.new50_collection.request_summary != derived request summary")
+        baseline = analysis_summary.get("baseline_stage2a") or {}
+        if "request_summary" in baseline:
+            analysis_matches = False
+            errors.append("baseline_stage2a.request_summary must be renamed baseline_request_summary to avoid 114/126 confusion")
+
+    return {
+        "all_consistent": not errors,
+        "errors": errors,
+        "derived_request_summary": derived,
+        "request_log_rows": len(requests),
+        "raw_manifest_rows": len(raw_rows),
+        "collection_summary_total_requests": (collection_req or {}).get("total_requests") if isinstance(collection_req, dict) else None,
+        "collection_summary_matches_request_log": collection_matches,
+        "raw_manifest_matches_history_requests": raw_manifest_matches,
+        "session_request_rows": len(session_requests),
+        "history_request_rows": len(history_requests),
+        "repeat_request_rows": len(repeat_rows),
+        "repeat_raw_manifest_rows": repeat_raw_count,
+        "repeat_codes_count": len(repeat_codes),
+        "repeat_both_sources_complete": repeat_both_sources,
+        "repeat_hash_consistency_ok": repeat_hash_ok,
+        "analysis_summary_checked": analysis_checked,
+        "analysis_summary_matches_request_log": analysis_matches,
+    }

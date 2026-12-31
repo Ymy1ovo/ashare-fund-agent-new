@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import csv
 import json
 from pathlib import Path
 
@@ -24,7 +25,9 @@ from app.p0_1a.stage2b_analysis import (
     split_zero_anomalies,
     summarize_date_gaps,
     summarize_price_conflicts,
+    summarize_request_log,
     summarize_suspension,
+    validate_request_consistency,
 )
 
 
@@ -268,3 +271,88 @@ def test_stage2b_aggregate_and_baseline_preservation():
     changed = dict(a, qualified_days=7)
     rows2 = build_baseline_preservation([a], [changed, b])
     assert rows2[0]["identical_core_metrics"] is False
+
+def test_stage2b_request_summary_consistency_helpers():
+    requests = [
+        {"source": "baostock", "interface": "login", "code": "", "group": "session", "status": "OK", "attempt": "1", "raw_path": "", "raw_sha256": ""},
+        {"source": "baostock", "interface": "query_history_k_data_plus", "code": "510310", "group": "main", "status": "OK", "attempt": "1", "raw_path": "raw/main/bs.json", "raw_sha256": "a" * 64},
+        {"source": "sina", "interface": "fund_etf_hist_sina", "code": "510310", "group": "main", "status": "OK", "attempt": "1", "raw_path": "raw/main/sina.json", "raw_sha256": "b" * 64},
+        {"source": "baostock", "interface": "query_history_k_data_plus", "code": "510310", "group": "repeat_check", "status": "OK", "attempt": "1", "raw_path": "raw/repeat/bs.json", "raw_sha256": "c" * 64},
+        {"source": "sina", "interface": "fund_etf_hist_sina", "code": "510310", "group": "repeat_check", "status": "OK", "attempt": "1", "raw_path": "raw/repeat/sina.json", "raw_sha256": "d" * 64},
+        {"source": "baostock", "interface": "logout", "code": "", "group": "session", "status": "OK", "attempt": "1", "raw_path": "", "raw_sha256": ""},
+    ]
+    raw_manifest = [
+        {"source": "baostock", "code": "510310", "group": "main", "raw_path": "raw/main/bs.json", "raw_sha256": "a" * 64},
+        {"source": "sina", "code": "510310", "group": "main", "raw_path": "raw/main/sina.json", "raw_sha256": "b" * 64},
+        {"source": "baostock", "code": "510310", "group": "repeat_check", "raw_path": "raw/repeat/bs.json", "raw_sha256": "c" * 64},
+        {"source": "sina", "code": "510310", "group": "repeat_check", "raw_path": "raw/repeat/sina.json", "raw_sha256": "d" * 64},
+    ]
+    derived = summarize_request_log(requests)
+    assert derived["total_requests"] == 6
+    assert derived["by_source"] == {"baostock": 4, "sina": 2}
+    assert derived["by_group"] == {"main": 2, "repeat_check": 2, "session": 2}
+    collection_summary = {"request_summary": derived}
+    repeat_payload = {
+        "codes": ["510310"], "all_content_hash_consistent": True,
+        "results": {"510310": {"sources": {
+            "baostock": {"same_raw_sha256": True, "same_content_sha256": True},
+            "sina": {"same_raw_sha256": True, "same_content_sha256": True},
+        }}},
+    }
+    ok = validate_request_consistency(requests, raw_manifest, collection_summary, repeat_consistency=repeat_payload)
+    assert ok["all_consistent"] is True
+    assert ok["request_log_rows"] == 6 and ok["raw_manifest_rows"] == 4
+    assert ok["repeat_request_rows"] == 2 and ok["repeat_codes_count"] == 1
+    # Missing repeat request/raw row must be detected (prevents 12-repeat undercount)
+    bad_requests = [r for r in requests if not (r["source"] == "sina" and r["group"] == "repeat_check")]
+    bad = validate_request_consistency(bad_requests, raw_manifest, {"request_summary": summarize_request_log(bad_requests)}, repeat_consistency=repeat_payload)
+    assert bad["all_consistent"] is False
+    # Analysis summary must have canonical top-level request_summary and must not reuse request_summary under baseline
+    analysis_ok = {"request_summary": derived, "new50_collection": {"request_summary": derived}, "baseline_stage2a": {"baseline_request_summary": {"total_requests": 114}}}
+    assert validate_request_consistency(requests, raw_manifest, collection_summary, repeat_consistency=repeat_payload, analysis_summary=analysis_ok)["all_consistent"] is True
+    analysis_bad = {"request_summary": derived, "new50_collection": {"request_summary": derived}, "baseline_stage2a": {"request_summary": {"total_requests": 114}}}
+    bad2 = validate_request_consistency(requests, raw_manifest, collection_summary, repeat_consistency=repeat_payload, analysis_summary=analysis_bad)
+    assert bad2["all_consistent"] is False and "baseline_stage2a.request_summary" in " ".join(bad2["errors"])
+
+
+def test_stage2b_committed_evidence_request_consistency():
+    evidence = Path(__file__).resolve().parents[1] / "reports" / "evidence" / "p0_1a_stage2b_100_shadow"
+    with (evidence / "request_log_new50.csv").open(encoding="utf-8", newline="") as handle:
+        request_rows = list(csv.DictReader(handle))
+    with (evidence / "raw_manifest_new50.csv").open(encoding="utf-8", newline="") as handle:
+        raw_rows = list(csv.DictReader(handle))
+    collection = json.loads((evidence / "new50_collection_dry_run_summary.json").read_text(encoding="utf-8"))
+    analysis = json.loads((evidence / "stage2b_analysis_summary.json").read_text(encoding="utf-8"))
+    repeat_payload = json.loads((evidence / "repeat_consistency_new50.json").read_text(encoding="utf-8"))
+    run_manifest = json.loads((evidence / "stage2b_run_manifest.json").read_text(encoding="utf-8"))
+
+    assert len(request_rows) == 126
+    assert len(raw_rows) == 124
+    assert collection["request_summary"]["total_requests"] == 126
+    assert analysis["request_summary"]["total_requests"] == 126
+    assert analysis["request_summary"]["by_source"] == {"baostock": 64, "sina": 62}
+    assert analysis["request_summary"]["by_group"] == {"main": 100, "repeat_check": 24, "session": 2}
+    assert analysis["new50_collection"]["request_summary"] == analysis["request_summary"]
+    assert "request_summary" not in analysis["baseline_stage2a"]
+    assert analysis["baseline_stage2a"]["baseline_request_summary"]["total_requests"] == 114
+
+    result = validate_request_consistency(
+        request_rows, raw_rows, collection,
+        repeat_consistency=repeat_payload, analysis_summary=analysis,
+    )
+    assert result["all_consistent"] is True, result["errors"]
+    assert result["request_log_rows"] == 126
+    assert result["raw_manifest_rows"] == 124
+    assert result["repeat_request_rows"] == 24
+    assert result["repeat_raw_manifest_rows"] == 24
+    assert result["repeat_codes_count"] == 12
+    assert result["repeat_both_sources_complete"] is True
+    assert result["repeat_hash_consistency_ok"] is True
+    assert result["analysis_summary_matches_request_log"] is True
+
+    import hashlib
+    def sha(name: str) -> str:
+        return hashlib.sha256((evidence / name).read_bytes()).hexdigest()
+    for name in ("stage2b_analysis_summary.json", "request_log_new50.csv", "raw_manifest_new50.csv"):
+        assert run_manifest["files"][name]["sha256"] == sha(name)
+    assert run_manifest["new50_collection_files"]["dry_run_summary.json"]["sha256"] == sha("new50_collection_dry_run_summary.json")

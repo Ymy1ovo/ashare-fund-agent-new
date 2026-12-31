@@ -1,14 +1,16 @@
 Stage 2B automated test command:
 PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest -q tests/test_p0_1a_quality.py tests/test_p0_1a_collectors.py tests/test_p0_1a_pipeline.py tests/test_p0_1a_stage2a.py tests/test_p0_1a_stage2b.py
 
-Result:
-28 passed in 32.19s (0 failed)
+Result (post request-summary consistency correction):
+30 passed in 18.85s (0 failed)
 
 Coverage:
 - Existing Stage 1/2A tests: 23 passed (quality, collectors, pipeline, stage2a)
-- Stage 2B new tests (tests/test_p0_1a_stage2b.py): 5 passed
+- Stage 2B tests (tests/test_p0_1a_stage2b.py): 7 passed
   - 100-sample config retains all 50 Stage 2A samples in order, 50 new active samples, category distribution, rules/thresholds identical to Stage 1/2A
   - Rejects 99/101 samples, replaced/dropped retained sample, delisted replacement, duplicates, unknown policy, Eastmoney/Tushare enabled, zero threshold, full-market flag
   - Known vs new zero anomaly splitting
   - Suspension conflict, price conflict and date-gap semantic summaries
   - Aggregate totals and Stage 2A baseline preservation checks
+  - Request-summary consistency helper regression: missing repeat rows detected; canonical top-level request_summary required; baseline_stage2a must not use request_summary key
+  - Committed evidence regression: request_log_new50.csv 126 rows = collection summary 126 = stage2b_analysis_summary top-level request_summary 126 (baostock 64, sina 62; main 100, repeat_check 24, session 2); raw_manifest_new50.csv 124 rows matches history requests; repeat_check 24 rows / 12 codes / both sources / raw+content hashes consistent; stage2b_run_manifest hashes match summary/log/manifest/dry-run summary

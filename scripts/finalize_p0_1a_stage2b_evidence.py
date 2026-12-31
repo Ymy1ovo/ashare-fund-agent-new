@@ -13,8 +13,15 @@ import gzip
 import hashlib
 import json
 import shutil
+import sys
 import tarfile
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from app.p0_1a.stage2b_analysis import validate_request_consistency  # noqa: E402
 
 COPY_FILES = [
     "stage2b_analysis_summary.json", "stage2b_run_manifest.json",
@@ -44,6 +51,21 @@ def main() -> int:
     args = parser.parse_args()
     run_dir = Path(args.run_dir)
     ev = Path(args.evidence_dir)
+    new_dir = run_dir / "new50_collection"
+    # Fail-closed request consistency check before copying/archiving evidence.
+    with (new_dir / "request_log.csv").open(encoding="utf-8", newline="") as handle:
+        request_rows = list(csv.DictReader(handle))
+    with (new_dir / "raw_manifest.csv").open(encoding="utf-8", newline="") as handle:
+        raw_rows = list(csv.DictReader(handle))
+    collection_summary = json.loads((new_dir / "dry_run_summary.json").read_text(encoding="utf-8"))
+    analysis_summary = json.loads((run_dir / "stage2b_analysis_summary.json").read_text(encoding="utf-8"))
+    repeat_payload = json.loads((run_dir / "repeat_consistency_new50.json").read_text(encoding="utf-8"))
+    request_validation = validate_request_consistency(
+        request_rows, raw_rows, collection_summary,
+        repeat_consistency=repeat_payload, analysis_summary=analysis_summary,
+    )
+    if not request_validation["all_consistent"]:
+        raise RuntimeError(f"Stage 2B 请求统计一致性校验失败: {request_validation['errors']}")
     ev.mkdir(parents=True, exist_ok=True)
     for name in COPY_FILES:
         src = run_dir / name
@@ -79,7 +101,6 @@ def main() -> int:
         if src.exists():
             shutil.copy2(src, ev / dst_name)
     # New-50 collection summary copies
-    new_dir = run_dir / "new50_collection"
     for src_name, dst_name in (
         ("dry_run_summary.json", "new50_collection_dry_run_summary.json"),
         ("batch_manifest.json", "new50_collection_batch_manifest.json"),
