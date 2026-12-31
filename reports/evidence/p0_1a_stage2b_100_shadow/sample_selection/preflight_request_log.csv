@@ -1,0 +1,4 @@
+batch_id,source,interface,code,exchange,group,attempt,params,started_at,finished_at,elapsed_s,status,rows,columns,error,raw_sha256,raw_bytes,raw_path,rate_limited,seq
+p0_1a_stage2b_sample_selection_20261231,baostock,login,,,session,1,"{""anonymous_login"":true}",2026-12-31T14:22:57+08:00,2026-12-31T14:22:57+08:00,0.062,OK,,[],,,,,false,1
+p0_1a_stage2b_sample_selection_20261231,baostock,query_stock_basic,ALL,,sample_selection,1,"{""scope"":""all""}",2026-12-31T14:22:58+08:00,2026-12-31T14:23:14+08:00,16.719,OK,9093,"[""code"",""code_name"",""ipoDate"",""outDate"",""type"",""status""]",,fe4c41fd056b074e40806a516a1fed4fcce0f95a230d762cb67ab7858735e839,529965,raw/p0_1a_stage2b_sample_selection_20261231/baostock/ALL_query_stock_basic__sample_selection.json,false,2
+p0_1a_stage2b_sample_selection_20261231,baostock,logout,,,session,1,{},2026-12-31T14:23:14+08:00,2026-12-31T14:23:14+08:00,0.031,OK,,[],,,,,false,3

@@ -1,0 +1,379 @@
+{
+  "codes": [
+    "510310",
+    "159919",
+    "512500",
+    "512000",
+    "159865",
+    "515790",
+    "513330",
+    "159632",
+    "518850",
+    "511090",
+    "511180",
+    "159981"
+  ],
+  "results": {
+    "510310": {
+      "code": "510310",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "5cdb7246b14418329b52209a498960a6da87c3f796aad9cfe159bc19872490d6",
+          "repeat_content_sha256": "5cdb7246b14418329b52209a498960a6da87c3f796aad9cfe159bc19872490d6",
+          "same_content_sha256": true,
+          "main_raw_sha256": "6ed69075ff311393042dce4bcb732729c415ce5ba9e8052747308533eef017c3",
+          "repeat_raw_sha256": "6ed69075ff311393042dce4bcb732729c415ce5ba9e8052747308533eef017c3",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/510310_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "bc94c8d5635671cd7393a9ba2db1b59fbbc6e2edeeedf26f07a982c1fde3f2da",
+          "repeat_content_sha256": "bc94c8d5635671cd7393a9ba2db1b59fbbc6e2edeeedf26f07a982c1fde3f2da",
+          "same_content_sha256": true,
+          "main_raw_sha256": "b0a9839628b4603ae4e380f8a6f980dbf0027f0a6b620dec5af0a18585b9c9ca",
+          "repeat_raw_sha256": "b0a9839628b4603ae4e380f8a6f980dbf0027f0a6b620dec5af0a18585b9c9ca",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/510310_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "159919": {
+      "code": "159919",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "befd9f7175f1ef6535e215409790487605db5a6732a9794f84594810f6006112",
+          "repeat_content_sha256": "befd9f7175f1ef6535e215409790487605db5a6732a9794f84594810f6006112",
+          "same_content_sha256": true,
+          "main_raw_sha256": "58ebc45d23808f7e86911e47e8386151e2f0b39be7f57922bc84a4b9c15dd369",
+          "repeat_raw_sha256": "58ebc45d23808f7e86911e47e8386151e2f0b39be7f57922bc84a4b9c15dd369",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/159919_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "8fabcf0d03a34ba147b1f85a6f4d550b3acd82472ef4c5b90736a8ef6f127ed5",
+          "repeat_content_sha256": "8fabcf0d03a34ba147b1f85a6f4d550b3acd82472ef4c5b90736a8ef6f127ed5",
+          "same_content_sha256": true,
+          "main_raw_sha256": "cc587c7d2ca5c3e64bf99b1b1ab6fb73a6f88a15bc2cca349895975baa8cb73e",
+          "repeat_raw_sha256": "cc587c7d2ca5c3e64bf99b1b1ab6fb73a6f88a15bc2cca349895975baa8cb73e",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/159919_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "512500": {
+      "code": "512500",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "a986757d92f4098b8fcb2de23de13feeb7d9ca9ec3584c5149013ab0ca836c0c",
+          "repeat_content_sha256": "a986757d92f4098b8fcb2de23de13feeb7d9ca9ec3584c5149013ab0ca836c0c",
+          "same_content_sha256": true,
+          "main_raw_sha256": "fd855e316310865de92cebb7170ca07144eef5793b4ea6e9353052ba10966174",
+          "repeat_raw_sha256": "fd855e316310865de92cebb7170ca07144eef5793b4ea6e9353052ba10966174",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/512500_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "16c5f4644a014f6368e47ede8fb64cc0723dd9d7483e0f4dfd86c63d6f81d2d8",
+          "repeat_content_sha256": "16c5f4644a014f6368e47ede8fb64cc0723dd9d7483e0f4dfd86c63d6f81d2d8",
+          "same_content_sha256": true,
+          "main_raw_sha256": "58ae75cbd0833900232ef9af49342a08346ecd25a6966ae0303745dcf9056a96",
+          "repeat_raw_sha256": "58ae75cbd0833900232ef9af49342a08346ecd25a6966ae0303745dcf9056a96",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/512500_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "512000": {
+      "code": "512000",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "1b50d4812556f978b6a237efbb52dbb350f7346dc6fcb235032a150e1cce6f33",
+          "repeat_content_sha256": "1b50d4812556f978b6a237efbb52dbb350f7346dc6fcb235032a150e1cce6f33",
+          "same_content_sha256": true,
+          "main_raw_sha256": "77ed1b833aa5369f3bd8307d82ae3a0c4be427317291ed4ee20947623965bf10",
+          "repeat_raw_sha256": "77ed1b833aa5369f3bd8307d82ae3a0c4be427317291ed4ee20947623965bf10",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/512000_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "d920aee1b9cb66b6319be8f9c82862bce5ab2dfdc0adc842337521431ca3e316",
+          "repeat_content_sha256": "d920aee1b9cb66b6319be8f9c82862bce5ab2dfdc0adc842337521431ca3e316",
+          "same_content_sha256": true,
+          "main_raw_sha256": "c97cb9a0a7d0b0d922f93cfec477c61bc26eda509bbe6f239e70700a3a268716",
+          "repeat_raw_sha256": "c97cb9a0a7d0b0d922f93cfec477c61bc26eda509bbe6f239e70700a3a268716",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/512000_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "159865": {
+      "code": "159865",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "85e1fe9f72e91b1746249a6b64edb33d3135a565d361841d7899679d2be6f48e",
+          "repeat_content_sha256": "85e1fe9f72e91b1746249a6b64edb33d3135a565d361841d7899679d2be6f48e",
+          "same_content_sha256": true,
+          "main_raw_sha256": "87139771a492e26142f318753dbdff0af1bfff50dde83038549ec0b0c5c022e8",
+          "repeat_raw_sha256": "87139771a492e26142f318753dbdff0af1bfff50dde83038549ec0b0c5c022e8",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/159865_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "086d1ac33a2e8e503b5fc1049b6acb463eaaf1048c76f1ee45b049335c610161",
+          "repeat_content_sha256": "086d1ac33a2e8e503b5fc1049b6acb463eaaf1048c76f1ee45b049335c610161",
+          "same_content_sha256": true,
+          "main_raw_sha256": "84b87b11adc4ce80fb0b43443904d6b8613c1a4d04479c11d37fdb7ab72c7565",
+          "repeat_raw_sha256": "84b87b11adc4ce80fb0b43443904d6b8613c1a4d04479c11d37fdb7ab72c7565",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/159865_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "515790": {
+      "code": "515790",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "20797d5c8c05d17ec29fdf1592ed029bc67f0bdb0bc2a152a2e5d364fac1ac05",
+          "repeat_content_sha256": "20797d5c8c05d17ec29fdf1592ed029bc67f0bdb0bc2a152a2e5d364fac1ac05",
+          "same_content_sha256": true,
+          "main_raw_sha256": "b7a4599015cc9576fece03ebdcbc20d5667774bdf1b1dac9e3e58f54f08101fa",
+          "repeat_raw_sha256": "b7a4599015cc9576fece03ebdcbc20d5667774bdf1b1dac9e3e58f54f08101fa",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/515790_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "59227d0419dcf19eb5f9fb8234c8fad7f97e6a6ce5a0482fbbe0239fcf7cd083",
+          "repeat_content_sha256": "59227d0419dcf19eb5f9fb8234c8fad7f97e6a6ce5a0482fbbe0239fcf7cd083",
+          "same_content_sha256": true,
+          "main_raw_sha256": "989b50772718b7f024621a14cf0725ce2de5917d3627d74b37a31826989965f0",
+          "repeat_raw_sha256": "989b50772718b7f024621a14cf0725ce2de5917d3627d74b37a31826989965f0",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/515790_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "513330": {
+      "code": "513330",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "c9512bfb80b900e73486df44a53dac0ec2b993b3bc9d2f8c8b5c4681d8ff8103",
+          "repeat_content_sha256": "c9512bfb80b900e73486df44a53dac0ec2b993b3bc9d2f8c8b5c4681d8ff8103",
+          "same_content_sha256": true,
+          "main_raw_sha256": "44472981c3f3fc30714fe3c23bed61090ad7963bce79908b4efee9532c19d850",
+          "repeat_raw_sha256": "44472981c3f3fc30714fe3c23bed61090ad7963bce79908b4efee9532c19d850",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/513330_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "e52d15df2afd2e62c97ce79928e5694f0254764ec55c06d2dad9cfdc3c6aca80",
+          "repeat_content_sha256": "e52d15df2afd2e62c97ce79928e5694f0254764ec55c06d2dad9cfdc3c6aca80",
+          "same_content_sha256": true,
+          "main_raw_sha256": "fcca95bae4aa7f101a7e6be966c361746635a3d7a09b3c50f8e8f47f441a968e",
+          "repeat_raw_sha256": "fcca95bae4aa7f101a7e6be966c361746635a3d7a09b3c50f8e8f47f441a968e",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/513330_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "159632": {
+      "code": "159632",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "20c6157e5332e645829ddfc9edd98836820e9cfccaefd1f38e3c428b1c09a248",
+          "repeat_content_sha256": "20c6157e5332e645829ddfc9edd98836820e9cfccaefd1f38e3c428b1c09a248",
+          "same_content_sha256": true,
+          "main_raw_sha256": "d89fdaab793815fcff55c9f81ff739e87dc2dfa1d603b074c55b2f68d96be841",
+          "repeat_raw_sha256": "d89fdaab793815fcff55c9f81ff739e87dc2dfa1d603b074c55b2f68d96be841",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/159632_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "80477ed36c7ea41f79a9486c2824ae212b87edd3b19ceeca4d22fdb5a8886c99",
+          "repeat_content_sha256": "80477ed36c7ea41f79a9486c2824ae212b87edd3b19ceeca4d22fdb5a8886c99",
+          "same_content_sha256": true,
+          "main_raw_sha256": "dfb7be89894999b49d019488f7f0ff69b7d52fdba34855885fdc36e376c53668",
+          "repeat_raw_sha256": "dfb7be89894999b49d019488f7f0ff69b7d52fdba34855885fdc36e376c53668",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/159632_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "518850": {
+      "code": "518850",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "837d8ccdeb023e2ce46fe8a9cb93377fab4233e3f919462f74de1230512bdddb",
+          "repeat_content_sha256": "837d8ccdeb023e2ce46fe8a9cb93377fab4233e3f919462f74de1230512bdddb",
+          "same_content_sha256": true,
+          "main_raw_sha256": "2a4f91169c75f65bebd4ebad22687203d17e4d1d93bfa5fd0cf7e57ae1e322ba",
+          "repeat_raw_sha256": "2a4f91169c75f65bebd4ebad22687203d17e4d1d93bfa5fd0cf7e57ae1e322ba",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/518850_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "ec4c2f16717466646e1a307573ba7fccb064e0e172bcd7473a088ba4605c6a67",
+          "repeat_content_sha256": "ec4c2f16717466646e1a307573ba7fccb064e0e172bcd7473a088ba4605c6a67",
+          "same_content_sha256": true,
+          "main_raw_sha256": "b6348a2ef2f6932a7f5643e6ee81d20396d36c1910d9ba68604f58f52e2c9ff8",
+          "repeat_raw_sha256": "b6348a2ef2f6932a7f5643e6ee81d20396d36c1910d9ba68604f58f52e2c9ff8",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/518850_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "511090": {
+      "code": "511090",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "cba855d739468befc367543902108825eb603bbf90e199628d3c1231c318c350",
+          "repeat_content_sha256": "cba855d739468befc367543902108825eb603bbf90e199628d3c1231c318c350",
+          "same_content_sha256": true,
+          "main_raw_sha256": "10883e7a75120c81d5bacb28ed86cd92661867425c84c98aaeed6e7cadcdb04e",
+          "repeat_raw_sha256": "10883e7a75120c81d5bacb28ed86cd92661867425c84c98aaeed6e7cadcdb04e",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/511090_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "4a1a5a5bb4ba879be3ab6d3c7b502d313f8abdd0fa76352b722177ddaf355ffe",
+          "repeat_content_sha256": "4a1a5a5bb4ba879be3ab6d3c7b502d313f8abdd0fa76352b722177ddaf355ffe",
+          "same_content_sha256": true,
+          "main_raw_sha256": "b02c6227b9a8e601f26bacb2cae3acf2127d7bef2b0c5d0dcdc6f733673cf526",
+          "repeat_raw_sha256": "b02c6227b9a8e601f26bacb2cae3acf2127d7bef2b0c5d0dcdc6f733673cf526",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/511090_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "511180": {
+      "code": "511180",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "912c5425ef32191ab99a885b8263f938f8d2066b798ec9679180d0817640f3e6",
+          "repeat_content_sha256": "912c5425ef32191ab99a885b8263f938f8d2066b798ec9679180d0817640f3e6",
+          "same_content_sha256": true,
+          "main_raw_sha256": "aaff4e6c02fe35d406e9ef8eaa864a7be2bbc2d48b39ae915e730eb78ce9a835",
+          "repeat_raw_sha256": "aaff4e6c02fe35d406e9ef8eaa864a7be2bbc2d48b39ae915e730eb78ce9a835",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/511180_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "da56a687599b09b5265b528368ddfe0098fc1089d9d9b679efbc4f417c9cee4c",
+          "repeat_content_sha256": "da56a687599b09b5265b528368ddfe0098fc1089d9d9b679efbc4f417c9cee4c",
+          "same_content_sha256": true,
+          "main_raw_sha256": "4b458e3ce9435b9fba39db787566fd0527a408ba2ec9a0706c2018fbd1ce7674",
+          "repeat_raw_sha256": "4b458e3ce9435b9fba39db787566fd0527a408ba2ec9a0706c2018fbd1ce7674",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/511180_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    },
+    "159981": {
+      "code": "159981",
+      "sources": {
+        "baostock": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "8c09d5dca49d95d1083785f55a8299194dfb23f9b555602b712eb17efac5ac6e",
+          "repeat_content_sha256": "8c09d5dca49d95d1083785f55a8299194dfb23f9b555602b712eb17efac5ac6e",
+          "same_content_sha256": true,
+          "main_raw_sha256": "d90fa790ad460c0ae2441f3b463ff0ad2226496d9a881372203f02f6cf05ae0d",
+          "repeat_raw_sha256": "d90fa790ad460c0ae2441f3b463ff0ad2226496d9a881372203f02f6cf05ae0d",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/baostock/159981_query_history_k_data_plus__repeat_check.json"
+        },
+        "sina": {
+          "main_status": "OK",
+          "repeat_status": "OK",
+          "repeat_request_status": "OK",
+          "main_content_sha256": "3fb8abd949a9ada8c633974983f5114d7f54586e6718d165df8333d5021c6635",
+          "repeat_content_sha256": "3fb8abd949a9ada8c633974983f5114d7f54586e6718d165df8333d5021c6635",
+          "same_content_sha256": true,
+          "main_raw_sha256": "50630d29fe7a4a16ed78afeee0f0c7accb455f8036d132dcfab35a8aebdb39a6",
+          "repeat_raw_sha256": "50630d29fe7a4a16ed78afeee0f0c7accb455f8036d132dcfab35a8aebdb39a6",
+          "same_raw_sha256": true,
+          "repeat_raw_path": "raw/p0_1a_stage2b_20261231_142508/sina/159981_fund_etf_hist_sina__repeat_check.json"
+        }
+      },
+      "content_hash_consistent_both_sources": true
+    }
+  },
+  "all_content_hash_consistent": true
+}

@@ -1,0 +1,123 @@
+{
+  "batch_id": "p0_1a_stage2b_20261231_142508",
+  "files": {
+    "stage2b_analysis_summary.json": {
+      "sha256": "031287d544ee42d2e5cfe9f244ed3bea1dc4193ecfea23bbb449d07a8cc783e7",
+      "bytes": 2647539
+    },
+    "per_etf_metrics_100.csv": {
+      "sha256": "7d6f99e5c10d084af47d959e991763dcd8ff06f822b2ce40be76bf0ad7c3d8a8",
+      "bytes": 49844
+    },
+    "coverage_summary_100.csv": {
+      "sha256": "ffa6f863346fec19daea7c79d18704957b1483bf6d007843d56fe90d26fb27c9",
+      "bytes": 27382
+    },
+    "category_summary_100.csv": {
+      "sha256": "feba8703d212965a1f11265472aeff02902f1d632d8b89ff9fd691a5d7961312",
+      "bytes": 3011
+    },
+    "category_summary_100.json": {
+      "sha256": "283bd39c26167ab3788936f57b6a6e2c9e5eda4f61519c71d8c163229eca9b71",
+      "bytes": 10570
+    },
+    "category_summary_stage2a_50.csv": {
+      "sha256": "5c115ee4d96a969b3c7203e7cac0fff5e521f453cc1eed4a5d72c72e5f269396",
+      "bytes": 2633
+    },
+    "category_summary_stage2b_new50.csv": {
+      "sha256": "71722a289afe7858337fe667b2885b98f930c0eef6d36a1e6d16350bef2d0a87",
+      "bytes": 2615
+    },
+    "request_timing_summary_new50.csv": {
+      "sha256": "f45c5e3be6b10156b054ad27d079b2228e8678a987481e671d6bb78375e1979b",
+      "bytes": 629
+    },
+    "stage2a_baseline_preservation.csv": {
+      "sha256": "7f38d9b55fd96be3b148202f6b691d6e2fd262af7766bd68a2b909ae84dcad38",
+      "bytes": 10353
+    },
+    "qualified_daily_100.csv": {
+      "sha256": "74d3309a398b2f49619868f6708a532e941a25e2ee273ef182f54b56e147227b",
+      "bytes": 45791815
+    },
+    "quarantine_manifest_100.csv": {
+      "sha256": "9fe8badfb3590060b438b64780542874a9d81a38a6cc52a3c6031c5a6922b14c",
+      "bytes": 592456
+    },
+    "quarantine_reason_summary_100.csv": {
+      "sha256": "449e8d13577c87653a213693c54facb376ea5529599df5b6d154feff2c92dadb",
+      "bytes": 10950
+    },
+    "raw_manifest_100.csv": {
+      "sha256": "3494725a2b4f409981a39fa9c580592d2e5aa657f83bbbd18a11cb02a0dbc2c7",
+      "bytes": 117039
+    },
+    "raw_manifest_100.json": {
+      "sha256": "9c2e3a3362d8b385001e101d5b682744aec43e1f62b84d046b860a148ba9b4de",
+      "bytes": 187226
+    },
+    "focus_zero_anomalies_100.csv": {
+      "sha256": "43126bc39d7c3b7bb8af313c7e0dacb2fb9838e509d14c63594af5fb5423b615",
+      "bytes": 64644
+    },
+    "focus_suspension_100.csv": {
+      "sha256": "f63830bb6675008ca05e50b9d8f82109c0ddfb50a7322df2b2683cfa6327541e",
+      "bytes": 86015
+    },
+    "focus_price_conflicts_100.csv": {
+      "sha256": "69a96d7d45051c1d57351fe196ebcd8b33007f1744e5f552b979898f5ba38286",
+      "bytes": 18955
+    },
+    "focus_date_gaps_100.csv": {
+      "sha256": "133857f17fb251152e61b856d879183ca6f4b045add71c481e7c8d1c91a07c72",
+      "bytes": 484844
+    },
+    "repeat_consistency_new50.json": {
+      "sha256": "ce11bc79ea0dc2f18f6d45c7cefb44c49aa53415ba3280ee4d880aef4582674b",
+      "bytes": 19278
+    },
+    "stage2a_baseline_verification.json": {
+      "sha256": "532ceddf68da23a17114e270ebf9281b185a1e8bd3ca7af0d83ed445b696c05a",
+      "bytes": 180
+    },
+    "request_log_new50.csv": {
+      "sha256": "3fedcfbd1e1dd28fbd199495fa67ac0b74ff575cc84410342d43126fc6ae0b55",
+      "bytes": 67250
+    },
+    "raw_manifest_new50.csv": {
+      "sha256": "8c7505090b662c30d171c11d7971c87678277d242815c6b8eb90becff56623a2",
+      "bytes": 50681
+    },
+    "raw_manifest_new50.json": {
+      "sha256": "bf6da44ea6b1ecc0fdb8e01fb0afdc393aa4f35562acbd024705aa15b16b20e8",
+      "bytes": 81691
+    }
+  },
+  "new50_collection_files": {
+    "dry_run_summary.json": {
+      "sha256": "31f88b8e71d632a33c34321e9c096ac0ab00cdab815499a89e54d6c83581b554",
+      "bytes": 192632
+    },
+    "batch_manifest.json": {
+      "sha256": "c39536a990783024c83ad634c7ff40fe0d217cb423d6d28c47ab76629e61c284",
+      "bytes": 18054
+    },
+    "qualified_daily.csv": {
+      "sha256": "df9c21b4ddbaff242c979aadd4daba0eaa0d8215d62d4149dc256f5289d33227",
+      "bytes": 20103423
+    },
+    "quarantine_manifest.csv": {
+      "sha256": "156ab523f3a98671842c652499b024a467958946ec4be641769f59337afe53ab",
+      "bytes": 235897
+    },
+    "request_log.csv": {
+      "sha256": "3fedcfbd1e1dd28fbd199495fa67ac0b74ff575cc84410342d43126fc6ae0b55",
+      "bytes": 67250
+    },
+    "raw_manifest.csv": {
+      "sha256": "8c7505090b662c30d171c11d7971c87678277d242815c6b8eb90becff56623a2",
+      "bytes": 50681
+    }
+  }
+}

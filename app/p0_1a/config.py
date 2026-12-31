@@ -17,9 +17,11 @@ from app.p0_1a.models import Sample, Thresholds
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "p0_1a_stage1_rules.json"
 DEFAULT_STAGE2A_CONFIG_PATH = PROJECT_ROOT / "configs" / "p0_1a_stage2a_50_rules.json"
+DEFAULT_STAGE2B_CONFIG_PATH = PROJECT_ROOT / "configs" / "p0_1a_stage2b_100_rules.json"
 
 STAGE1_SAMPLE_POLICY = "stage1_active_etf_12"
 STAGE2A_SAMPLE_POLICY = "stage2a_active_etf_50"
+STAGE2B_SAMPLE_POLICY = "stage2b_active_etf_100"
 
 AUTHORIZED_STAGE1_CODES = (
     "510300", "510500", "159915", "512480", "512880", "515030",
@@ -33,6 +35,18 @@ AUTHORIZED_STAGE2A_CODES = (
     "511380", "512010", "512100", "512170", "512290", "512690", "512890", "513030", "513180", "513500",
     "513520", "515070", "515230", "515880", "516010", "518800", "588000", "588200", "159980", "159985",
 )
+
+AUTHORIZED_STAGE2B_NEW_CODES = (
+    "510310", "510330", "159919", "512500", "159922", "159845", "563300", "510180", "588080", "512050",
+    "512000", "512800", "512070", "512660", "512400", "515220", "515790", "516160", "159865", "159869",
+    "512720", "512980", "515050", "515000", "159938", "159996", "515170", "512200",
+    "513330", "513130", "513010", "513660", "510900", "513060", "513300", "159632", "513650", "159866",
+    "518850", "518660", "159812",
+    "511090", "511130", "511020", "511060", "511270", "511520", "511580", "511180",
+    "159981",
+)
+
+AUTHORIZED_STAGE2B_CODES = AUTHORIZED_STAGE2A_CODES + AUTHORIZED_STAGE2B_NEW_CODES
 
 
 class ConfigError(ValueError):
@@ -154,16 +168,26 @@ def load_rule_config(path: Path | str | None = None) -> RuleConfig:
             "P0-1A Stage 2A 仅允许已授权的 50 只存续 ETF 样本（必须保留 Stage 1 12 只）；"
             "禁止扩池/混入退市 ETF"
         )
+    elif sample_policy == STAGE2B_SAMPLE_POLICY:
+        expected_codes = AUTHORIZED_STAGE2B_CODES
+        policy_label = (
+            "P0-1A Stage 2B 仅允许已授权的 100 只存续 ETF 样本（前 50 只必须与 Stage 2A 50 只完全一致且顺序保留，"
+            "后 50 只为新增样本）；禁止替换/删除原样本、混入退市 ETF 或全市场采集"
+        )
     else:
         raise ConfigError(f"未知 sample_policy: {sample_policy!r}")
     if sample_policy == STAGE1_SAMPLE_POLICY:
         mismatch = tuple(codes) != expected_codes
-    else:
+    elif sample_policy == STAGE2A_SAMPLE_POLICY:
         mismatch = len(codes) != len(expected_codes) or set(codes) != set(expected_codes)
+    else:
+        mismatch = tuple(codes) != expected_codes
     if mismatch:
         raise ConfigError(f"{policy_label}: 实际={codes}")
     if sample_policy == STAGE2A_SAMPLE_POLICY and not set(AUTHORIZED_STAGE1_CODES).issubset(codes):
         raise ConfigError("Stage 2A 必须保留 Stage 1 的 12 只 ETF 样本")
+    if sample_policy == STAGE2B_SAMPLE_POLICY and tuple(codes[:50]) != AUTHORIZED_STAGE2A_CODES:
+        raise ConfigError("Stage 2B 必须完整保留 Stage 2A 的 50 只样本")
     for sample in samples:
         if sample.exchange not in {"SSE", "SZSE"}:
             raise ConfigError(f"未知交易所: {sample.exchange}")
@@ -272,4 +296,17 @@ def load_stage2a_config(path: Path | str | None = None) -> RuleConfig:
     cfg = load_rule_config(path or DEFAULT_STAGE2A_CONFIG_PATH)
     if cfg.scope.get("sample_policy") != STAGE2A_SAMPLE_POLICY:
         raise ConfigError("配置不是 Stage 2A 50-ETF 样本策略")
+    return cfg
+
+
+def load_stage2b_config(path: Path | str | None = None) -> RuleConfig:
+    cfg = load_rule_config(path or DEFAULT_STAGE2B_CONFIG_PATH)
+    if cfg.scope.get("sample_policy") != STAGE2B_SAMPLE_POLICY:
+        raise ConfigError("配置不是 Stage 2B 100-ETF 样本策略")
+    if len(cfg.samples) != 100:
+        raise ConfigError("Stage 2B 配置必须包含 100 只样本")
+    if tuple(s.code for s in cfg.samples[:50]) != AUTHORIZED_STAGE2A_CODES:
+        raise ConfigError("Stage 2B 必须保留 Stage 2A 全部 50 只样本且顺序一致")
+    if not set(AUTHORIZED_STAGE2A_CODES).isdisjoint(AUTHORIZED_STAGE2B_NEW_CODES):
+        raise ConfigError("Stage 2B 新增样本不得与 Stage 2A 样本重叠")
     return cfg

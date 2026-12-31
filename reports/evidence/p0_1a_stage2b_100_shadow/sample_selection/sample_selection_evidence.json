@@ -1,0 +1,113 @@
+{
+  "batch_id": "p0_1a_stage2b_sample_selection_20261231",
+  "started_at": "2026-12-31T14:22:56+08:00",
+  "finished_at": "2026-12-31T14:23:14+08:00",
+  "config_version": "p0_1a_stage2b_100_config_v1.0.0",
+  "rule_version": "p0_1a_stage1_rules_v1",
+  "sample_count": 100,
+  "stage1_retained_count": 12,
+  "stage2a_retained_count": 50,
+  "stage2b_new_count": 50,
+  "category_counts": {
+    "A股宽基": 19,
+    "债券": 15,
+    "商品": 3,
+    "行业主题": 38,
+    "跨境/QDII": 18,
+    "黄金": 7
+  },
+  "new_category_counts": {
+    "A股宽基": 10,
+    "债券": 8,
+    "商品": 1,
+    "行业主题": 18,
+    "跨境/QDII": 10,
+    "黄金": 3
+  },
+  "baostock_basic": {
+    "interface": "query_stock_basic",
+    "params": {
+      "scope": "all"
+    },
+    "fields": [
+      "code",
+      "code_name",
+      "ipoDate",
+      "outDate",
+      "type",
+      "status"
+    ],
+    "rows": 9093,
+    "active_etf_rows": 1773,
+    "raw_path": "raw/p0_1a_stage2b_sample_selection_20261231/baostock/ALL_query_stock_basic__sample_selection.json",
+    "raw_sha256": "fe4c41fd056b074e40806a516a1fed4fcce0f95a230d762cb67ab7858735e839",
+    "raw_bytes": 529965,
+    "active_check": "all 100 selected samples have type=5 and status=1",
+    "missing_or_inactive": [],
+    "raw_payload_sha256_recomputed": "fe4c41fd056b074e40806a516a1fed4fcce0f95a230d762cb67ab7858735e839"
+  },
+  "reit_support_reference": {
+    "source": "Stage 2A sample_selection/sample_selection_evidence.json",
+    "dual_source_supported": false,
+    "included_in_100": false,
+    "stage2a_probe": {
+      "probed_codes": [
+        "508000",
+        "180101"
+      ],
+      "baostock_history_status": {
+        "508000": "EMPTY",
+        "180101": "EMPTY"
+      },
+      "baostock_history_rows": {
+        "508000": 0,
+        "180101": 0
+      },
+      "sina_history_status": {
+        "508000": "OK",
+        "180101": "OK"
+      },
+      "sina_history_rows": {
+        "508000": 1342,
+        "180101": 1340
+      },
+      "dual_source_supported": false,
+      "included_in_50": false,
+      "conclusion": "REITs are not supported by Baostock (basic missing; history returns 0 rows), while Sina returns rows; dual-source requirement cannot be met. Disclosed and not included; no fabrication."
+    },
+    "conclusion": "REITs remain unsupported by Baostock (Stage 2A probe returned 0 rows while Sina had rows); excluded, not fabricated."
+  },
+  "production_database_readonly": {
+    "path": "D:/ymy/jj-agent/data/fund_agent.db",
+    "sqlite_mode": "ro",
+    "stat_before": {
+      "size": 415129600,
+      "mtime_ns": 1798679100646792000
+    },
+    "stat_after": {
+      "size": 415129600,
+      "mtime_ns": 1798679100646792000
+    },
+    "mtime_unchanged": true,
+    "etf_pool_rows": 46
+  },
+  "request_summary": {
+    "total_requests": 3,
+    "by_source": {
+      "baostock": 3
+    },
+    "statuses": {
+      "OK": 3
+    },
+    "min_interval_seconds": 0.35,
+    "eastmoney_push2_calls": 0,
+    "tushare_calls": 0
+  },
+  "constraints": {
+    "production_database_written": false,
+    "eastmoney_push2_called": false,
+    "tushare_called": false,
+    "delisted_etf_included": false,
+    "full_market_collected": false
+  }
+}

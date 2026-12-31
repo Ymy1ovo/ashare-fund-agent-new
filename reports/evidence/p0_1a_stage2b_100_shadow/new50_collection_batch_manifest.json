@@ -1,0 +1,687 @@
+{
+  "batch_id": "p0_1a_stage2b_20261231_142508",
+  "stage": "P0-1A Stage 2B 100-ETF shadow validation",
+  "started_at": "2026-12-31T14:25:08+08:00",
+  "finished_at": "2026-12-31T14:28:09+08:00",
+  "config_version": "p0_1a_stage2b_100_config_v1.0.0",
+  "rule_version": "p0_1a_stage1_rules_v1",
+  "cutoff": "2026-12-30",
+  "cutoff_resolution": {
+    "now_local": "2026-12-31T14:25:08+08:00",
+    "today": "2026-12-31",
+    "close_time": "15:00:00",
+    "timezone": "Asia/Shanghai",
+    "today_is_trading_day": true,
+    "today_complete": false,
+    "cutoff": "2026-12-30",
+    "resolution_rule": "latest trading day strictly before today, or today if today is trading day and now >= 15:00:00+08:00"
+  },
+  "calendar_source": "D:/ymy/jj-agent/data/fund_agent.db::trade_calendar (sqlite mode=ro)",
+  "samples": [
+    {
+      "code": "510310",
+      "exchange": "SSE",
+      "name": "易方达沪深300ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "510330",
+      "exchange": "SSE",
+      "name": "华夏沪深300ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "159919",
+      "exchange": "SZSE",
+      "name": "嘉实沪深300ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "512500",
+      "exchange": "SSE",
+      "name": "华夏中证500ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "159922",
+      "exchange": "SZSE",
+      "name": "嘉实中证500ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "159845",
+      "exchange": "SZSE",
+      "name": "华夏中证1000ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "563300",
+      "exchange": "SSE",
+      "name": "华泰柏瑞中证2000ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "510180",
+      "exchange": "SSE",
+      "name": "华安上证180ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "588080",
+      "exchange": "SSE",
+      "name": "易方达上证科创板50ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "512050",
+      "exchange": "SSE",
+      "name": "华夏中证A500ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "512000",
+      "exchange": "SSE",
+      "name": "华宝中证全指证券公司ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512800",
+      "exchange": "SSE",
+      "name": "华宝中证银行ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512070",
+      "exchange": "SSE",
+      "name": "易方达沪深300非银ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512660",
+      "exchange": "SSE",
+      "name": "国泰中证军工ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512400",
+      "exchange": "SSE",
+      "name": "南方中证申万有色金属ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "515220",
+      "exchange": "SSE",
+      "name": "国泰中证煤炭ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "515790",
+      "exchange": "SSE",
+      "name": "华泰柏瑞中证光伏产业ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "516160",
+      "exchange": "SSE",
+      "name": "南方中证新能源ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "159865",
+      "exchange": "SZSE",
+      "name": "国泰中证畜牧养殖ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "159869",
+      "exchange": "SZSE",
+      "name": "华夏中证动漫游戏ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512720",
+      "exchange": "SSE",
+      "name": "国泰中证计算机主题ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512980",
+      "exchange": "SSE",
+      "name": "广发中证传媒ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "515050",
+      "exchange": "SSE",
+      "name": "华夏中证5G通信主题ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "515000",
+      "exchange": "SSE",
+      "name": "华宝中证科技龙头ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "159938",
+      "exchange": "SZSE",
+      "name": "广发中证全指医药卫生ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "159996",
+      "exchange": "SZSE",
+      "name": "国泰中证全指家用电器ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "515170",
+      "exchange": "SSE",
+      "name": "华夏中证细分食品饮料产业主题ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512200",
+      "exchange": "SSE",
+      "name": "南方中证房地产ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "513330",
+      "exchange": "SSE",
+      "name": "华夏恒生互联网科技业ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "513130",
+      "exchange": "SSE",
+      "name": "华泰柏瑞南方东英恒生科技指数ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "513010",
+      "exchange": "SSE",
+      "name": "易方达恒生科技ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "513660",
+      "exchange": "SSE",
+      "name": "华夏沪港通恒生ETF",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "510900",
+      "exchange": "SSE",
+      "name": "易方达恒生国企(QDII-ETF)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "513060",
+      "exchange": "SSE",
+      "name": "博时恒生医疗保健(QDII-ETF)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "513300",
+      "exchange": "SSE",
+      "name": "华夏纳斯达克100ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "159632",
+      "exchange": "SZSE",
+      "name": "华安纳斯达克100ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "513650",
+      "exchange": "SSE",
+      "name": "南方标普500ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "159866",
+      "exchange": "SZSE",
+      "name": "工银瑞信大和日经225ETF(QDII)",
+      "category": "跨境/QDII"
+    },
+    {
+      "code": "518850",
+      "exchange": "SSE",
+      "name": "华夏黄金ETF",
+      "category": "黄金"
+    },
+    {
+      "code": "518660",
+      "exchange": "SSE",
+      "name": "工银瑞信黄金ETF",
+      "category": "黄金"
+    },
+    {
+      "code": "159812",
+      "exchange": "SZSE",
+      "name": "前海开源黄金ETF",
+      "category": "黄金"
+    },
+    {
+      "code": "511090",
+      "exchange": "SSE",
+      "name": "鹏扬中债-30年期国债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511130",
+      "exchange": "SSE",
+      "name": "博时上证30年期国债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511020",
+      "exchange": "SSE",
+      "name": "平安5-10年期国债活跃券ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511060",
+      "exchange": "SSE",
+      "name": "海富通上证5年期地方政府债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511270",
+      "exchange": "SSE",
+      "name": "海富通上证10年期地方政府债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511520",
+      "exchange": "SSE",
+      "name": "富国中债7-10年政策性金融债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511580",
+      "exchange": "SSE",
+      "name": "招商中证国债及政策性金融债0-3年ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511180",
+      "exchange": "SSE",
+      "name": "海富通上证投资级可转债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "159981",
+      "exchange": "SZSE",
+      "name": "建信能源化工期货ETF",
+      "category": "商品"
+    }
+  ],
+  "sources": {
+    "baostock": {
+      "role": "primary",
+      "interface": "query_history_k_data_plus",
+      "adjustflag_core": "3",
+      "aux_adjusted": false
+    },
+    "sina": {
+      "role": "secondary",
+      "interface": "fund_etf_hist_sina"
+    },
+    "eastmoney_push2": {
+      "enabled": false
+    },
+    "tushare": {
+      "enabled": false
+    }
+  },
+  "request_summary": {
+    "total_requests": 126,
+    "by_source": {
+      "baostock": 64,
+      "sina": 62
+    },
+    "by_source_status": {
+      "baostock": {
+        "OK": 64
+      },
+      "sina": {
+        "OK": 62
+      }
+    },
+    "by_interface": {
+      "baostock:login": 1,
+      "baostock:logout": 1,
+      "baostock:query_history_k_data_plus": 62,
+      "sina:fund_etf_hist_sina": 62
+    },
+    "by_group": {
+      "main": 100,
+      "repeat_check": 24,
+      "session": 2
+    },
+    "rate_limit_events": 0,
+    "skipped_after_rate_limit": 0,
+    "retry_attempts": 0,
+    "eastmoney_push2_calls": 0,
+    "tushare_calls": 0
+  },
+  "raw_summary": {
+    "raw_object_count": 124,
+    "raw_total_bytes": 22426886,
+    "raw_manifest_sha256": "8c7505090b662c30d171c11d7971c87678277d242815c6b8eb90becff56623a2",
+    "raw_manifest_json_sha256": "14984f84d9868a118909c50831f7d52808e2bd01057a08496f27cbf9fcae6953",
+    "raw_files_integrity_verified": 124,
+    "raw_files_sha256_all_match": true
+  },
+  "dataset_summary": {
+    "qualified_days": 94765,
+    "quarantined_scope_dates": 526,
+    "quarantine_entries": 735,
+    "quarantine_manifest_sha256": "156ab523f3a98671842c652499b024a467958946ec4be641769f59337afe53ab",
+    "qualified_dataset_sha256": "df9c21b4ddbaff242c979aadd4daba0eaa0d8215d62d4149dc256f5289d33227"
+  },
+  "invariants": {
+    "qualified_and_quarantine_disjoint": true,
+    "qualified_unique_code_date": true,
+    "qualified_rows_dual_source": true,
+    "qualified_rows_within_cutoff": true,
+    "qualified_rows_no_zero_volume_or_amount": true,
+    "date_accounting_equal": true,
+    "date_accounting_by_etf": {
+      "510310": {
+        "qualified_plus_quarantined": 3347,
+        "union_dates": 3347,
+        "equal": true
+      },
+      "510330": {
+        "qualified_plus_quarantined": 3390,
+        "union_dates": 3390,
+        "equal": true
+      },
+      "159919": {
+        "qualified_plus_quarantined": 3548,
+        "union_dates": 3548,
+        "equal": true
+      },
+      "512500": {
+        "qualified_plus_quarantined": 2818,
+        "union_dates": 2818,
+        "equal": true
+      },
+      "159922": {
+        "qualified_plus_quarantined": 3353,
+        "union_dates": 3353,
+        "equal": true
+      },
+      "159845": {
+        "qualified_plus_quarantined": 1396,
+        "union_dates": 1396,
+        "equal": true
+      },
+      "563300": {
+        "qualified_plus_quarantined": 797,
+        "union_dates": 797,
+        "equal": true
+      },
+      "510180": {
+        "qualified_plus_quarantined": 5016,
+        "union_dates": 5016,
+        "equal": true
+      },
+      "588080": {
+        "qualified_plus_quarantined": 1487,
+        "union_dates": 1487,
+        "equal": true
+      },
+      "512050": {
+        "qualified_plus_quarantined": 517,
+        "union_dates": 517,
+        "equal": true
+      },
+      "512000": {
+        "qualified_plus_quarantined": 2498,
+        "union_dates": 2498,
+        "equal": true
+      },
+      "512800": {
+        "qualified_plus_quarantined": 2285,
+        "union_dates": 2285,
+        "equal": true
+      },
+      "512070": {
+        "qualified_plus_quarantined": 3028,
+        "union_dates": 3028,
+        "equal": true
+      },
+      "512660": {
+        "qualified_plus_quarantined": 2525,
+        "union_dates": 2525,
+        "equal": true
+      },
+      "512400": {
+        "qualified_plus_quarantined": 2264,
+        "union_dates": 2264,
+        "equal": true
+      },
+      "515220": {
+        "qualified_plus_quarantined": 1660,
+        "union_dates": 1660,
+        "equal": true
+      },
+      "515790": {
+        "qualified_plus_quarantined": 1463,
+        "union_dates": 1463,
+        "equal": true
+      },
+      "516160": {
+        "qualified_plus_quarantined": 1430,
+        "union_dates": 1430,
+        "equal": true
+      },
+      "159865": {
+        "qualified_plus_quarantined": 1413,
+        "union_dates": 1413,
+        "equal": true
+      },
+      "159869": {
+        "qualified_plus_quarantined": 1414,
+        "union_dates": 1414,
+        "equal": true
+      },
+      "512720": {
+        "qualified_plus_quarantined": 1788,
+        "union_dates": 1788,
+        "equal": true
+      },
+      "512980": {
+        "qualified_plus_quarantined": 2170,
+        "union_dates": 2170,
+        "equal": true
+      },
+      "515050": {
+        "qualified_plus_quarantined": 1751,
+        "union_dates": 1751,
+        "equal": true
+      },
+      "515000": {
+        "qualified_plus_quarantined": 1788,
+        "union_dates": 1788,
+        "equal": true
+      },
+      "159938": {
+        "qualified_plus_quarantined": 2912,
+        "union_dates": 2912,
+        "equal": true
+      },
+      "159996": {
+        "qualified_plus_quarantined": 1650,
+        "union_dates": 1650,
+        "equal": true
+      },
+      "515170": {
+        "qualified_plus_quarantined": 1446,
+        "union_dates": 1446,
+        "equal": true
+      },
+      "512200": {
+        "qualified_plus_quarantined": 2248,
+        "union_dates": 2248,
+        "equal": true
+      },
+      "513330": {
+        "qualified_plus_quarantined": 1428,
+        "union_dates": 1428,
+        "equal": true
+      },
+      "513130": {
+        "qualified_plus_quarantined": 1356,
+        "union_dates": 1356,
+        "equal": true
+      },
+      "513010": {
+        "qualified_plus_quarantined": 1361,
+        "union_dates": 1361,
+        "equal": true
+      },
+      "513660": {
+        "qualified_plus_quarantined": 2900,
+        "union_dates": 2900,
+        "equal": true
+      },
+      "510900": {
+        "qualified_plus_quarantined": 3449,
+        "union_dates": 3449,
+        "equal": true
+      },
+      "513060": {
+        "qualified_plus_quarantined": 1398,
+        "union_dates": 1398,
+        "equal": true
+      },
+      "513300": {
+        "qualified_plus_quarantined": 1494,
+        "union_dates": 1494,
+        "equal": true
+      },
+      "159632": {
+        "qualified_plus_quarantined": 1070,
+        "union_dates": 1070,
+        "equal": true
+      },
+      "513650": {
+        "qualified_plus_quarantined": 908,
+        "union_dates": 908,
+        "equal": true
+      },
+      "159866": {
+        "qualified_plus_quarantined": 1391,
+        "union_dates": 1391,
+        "equal": true
+      },
+      "518850": {
+        "qualified_plus_quarantined": 1595,
+        "union_dates": 1595,
+        "equal": true
+      },
+      "518660": {
+        "qualified_plus_quarantined": 1600,
+        "union_dates": 1600,
+        "equal": true
+      },
+      "159812": {
+        "qualified_plus_quarantined": 1600,
+        "union_dates": 1600,
+        "equal": true
+      },
+      "511090": {
+        "qualified_plus_quarantined": 862,
+        "union_dates": 862,
+        "equal": true
+      },
+      "511130": {
+        "qualified_plus_quarantined": 670,
+        "union_dates": 670,
+        "equal": true
+      },
+      "511020": {
+        "qualified_plus_quarantined": 1908,
+        "union_dates": 1908,
+        "equal": true
+      },
+      "511060": {
+        "qualified_plus_quarantined": 1710,
+        "union_dates": 1710,
+        "equal": true
+      },
+      "511270": {
+        "qualified_plus_quarantined": 1967,
+        "union_dates": 1967,
+        "equal": true
+      },
+      "511520": {
+        "qualified_plus_quarantined": 1017,
+        "union_dates": 1017,
+        "equal": true
+      },
+      "511580": {
+        "qualified_plus_quarantined": 981,
+        "union_dates": 981,
+        "equal": true
+      },
+      "511180": {
+        "qualified_plus_quarantined": 1539,
+        "union_dates": 1539,
+        "equal": true
+      },
+      "159981": {
+        "qualified_plus_quarantined": 1685,
+        "union_dates": 1685,
+        "equal": true
+      }
+    },
+    "raw_files_sha256_verified_count": 124,
+    "raw_files_sha256_all_match": true,
+    "forward_filled_rows": 0,
+    "imputed_zero_rows": 0,
+    "silent_source_selected_rows": 0,
+    "invariants_passed": true
+  },
+  "files": {
+    "qualified_daily.csv": {
+      "sha256": "df9c21b4ddbaff242c979aadd4daba0eaa0d8215d62d4149dc256f5289d33227",
+      "bytes": 20103423
+    },
+    "quarantine_manifest.csv": {
+      "sha256": "156ab523f3a98671842c652499b024a467958946ec4be641769f59337afe53ab",
+      "bytes": 235897
+    },
+    "quarantine_reason_summary.csv": {
+      "sha256": "24d64f7da6924034eb7391992f927c60f72d8d3881eda1ba02af9155901d67c2",
+      "bytes": 4248
+    },
+    "coverage_summary.csv": {
+      "sha256": "efc7c574461b5f73ce3281227594f981741c53726f6fbe5fee434a2d642c0ef2",
+      "bytes": 12641
+    },
+    "request_log.csv": {
+      "sha256": "3fedcfbd1e1dd28fbd199495fa67ac0b74ff575cc84410342d43126fc6ae0b55",
+      "bytes": 67250
+    },
+    "raw_manifest.csv": {
+      "sha256": "8c7505090b662c30d171c11d7971c87678277d242815c6b8eb90becff56623a2",
+      "bytes": 50681
+    },
+    "raw_manifest.json": {
+      "sha256": "14984f84d9868a118909c50831f7d52808e2bd01057a08496f27cbf9fcae6953",
+      "bytes": 102897
+    },
+    "dry_run_summary.json": {
+      "sha256": "31f88b8e71d632a33c34321e9c096ac0ab00cdab815499a89e54d6c83581b554",
+      "bytes": 192632
+    }
+  },
+  "batch_manifest_note": "batch_manifest.json itself is excluded from files to avoid recursive self-hash"
+}
