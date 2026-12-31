@@ -1,0 +1,129 @@
+{
+  "g1_baseline_commit": "036a0430fc84cf880061fdacb113a5c089d10660",
+  "rule_version_draft": "p0_1a_g1_governance_rules_v0.1-draft",
+  "status": "DRAFT_NOT_PRODUCTION",
+  "inputs": {
+    "quarantine_manifest_100.csv": {
+      "sha256": "9fe8badfb3590060b438b64780542874a9d81a38a6cc52a3c6031c5a6922b14c",
+      "rows": 1853
+    },
+    "raw_manifest_100.csv": {
+      "sha256": "3494725a2b4f409981a39fa9c580592d2e5aa657f83bbbd18a11cb02a0dbc2c7",
+      "main_rows": 200
+    },
+    "stage2b_analysis_summary.json": {
+      "sha256": "6c087aec766d670e83505eb6c02d75c11d0678c379a8822e0e69c6eb73da2c41"
+    },
+    "stage2a_50_shadow_evidence": "reports/evidence/p0_1a_stage2a_50_shadow/"
+  },
+  "counts": {
+    "unique_code_date_cases": 1377,
+    "unique_code_dates": 1377,
+    "reason_records_total": 1853,
+    "case_reason_record_sum": 1853,
+    "cases_with_multiple_reason_records": 377,
+    "primary_category_cases": {
+      "A": 99,
+      "B": 278,
+      "C": 50,
+      "D_HISTORICAL_START_GAP": 939,
+      "D_WINDOW_MISSING": 11
+    },
+    "A_code_dates_cases": 99,
+    "A_reason_records": 297,
+    "B_status_conflict_cases": 248,
+    "B_no_trade_isolated_cases": 30,
+    "B_cases_total": 278,
+    "B_reason_records_status_conflict": 248,
+    "B_reason_records_no_trade_isolated": 30,
+    "B_related_single_source_missing_reason_records": 278,
+    "C_cases": 50,
+    "C_reason_records": 50,
+    "D_historical_start_gap_cases": 939,
+    "D_historical_start_gap_reason_records": 939,
+    "D_window_missing_reason_records_total": 289,
+    "D_window_missing_independent_cases": 11,
+    "D_window_missing_overlap_with_B_cases": 278,
+    "D_independent_cases": 950,
+    "D_unique_associated_code_dates_including_overlap": 1228,
+    "D_reason_records_total": 1228,
+    "B_D_overlap_cases": 278,
+    "cross_category_overlap_cases": 278,
+    "overlap_equation_check": "1377 = 99(A) + 248(B_status) + 30(B_no_trade) + 50(C) + 939(D_HSG) + 11(D_window_independent)",
+    "reason_equation_check": "1853 = 297(A) + 556(B=278x2: status/no-trade + D single_missing overlap) + 50(C) + 939(D_HSG) + 11(D_window_independent)",
+    "unreconciled_count": 0
+  },
+  "case_counts_by_g2_checklist": {
+    "G2-A-01": 99,
+    "G2-B-01": 96,
+    "G2-B-02": 152,
+    "G2-B-03": 30,
+    "G2-C-01": 2,
+    "G2-C-02": 27,
+    "G2-C-03": 21,
+    "G2-D-01": 939,
+    "G2-D-02": 11
+  },
+  "checklist_case_sum": 1377,
+  "evidence_grade_counts": {
+    "D": 1377
+  },
+  "isolation_status_counts": {
+    "QUARANTINED_OPEN": 1377
+  },
+  "raw_traceability": {
+    "main_raw_files_checked": 200,
+    "raw_hash_mismatches": [],
+    "cases_with_baostock_raw_sha": 1377,
+    "cases_with_sina_raw_sha": 1377,
+    "baostock_row_present_cases": 1377,
+    "sina_row_present_cases": 149,
+    "sina_row_missing_cases": 1228
+  },
+  "key_patterns": {
+    "A_dates": {
+      "2023-12-11": 8,
+      "2023-12-12": 12,
+      "2023-12-13": 10,
+      "2023-12-14": 17,
+      "2023-12-15": 13,
+      "2023-12-18": 14,
+      "2023-12-19": 10,
+      "2024-11-01": 15
+    },
+    "A_codes": 26,
+    "B_511020_cases": 96,
+    "C_year_counts": {
+      "2015": 3,
+      "2016": 2,
+      "2017": 17,
+      "2018": 28
+    },
+    "D_start_gap_by_code": {
+      "159937": 85,
+      "159938": 56,
+      "511010": 9,
+      "512010": 435,
+      "512070": 256,
+      "512500": 46,
+      "513100": 52
+    },
+    "D_window_missing_codes": {
+      "513050": 11
+    }
+  },
+  "files": {
+    "governance_cases.csv": {
+      "size": 2985768,
+      "sha256": "80d090af58d8d576279f556483c628e17227c4e6b32b49a7c2db4ed898ab1969"
+    },
+    "field_source_priority.csv": {
+      "size": 7316,
+      "sha256": "bde834fb80ae298f4395957d41b196ec2936eb8de399ad39ef506930472b0d77"
+    },
+    "g2_evidence_checklist.csv": {
+      "size": 7476,
+      "sha256": "1bbba621e59f3f6d62be4fdf178c4ab24da75a528cd516f779e20d7f57faf9ac"
+    }
+  }
+}
