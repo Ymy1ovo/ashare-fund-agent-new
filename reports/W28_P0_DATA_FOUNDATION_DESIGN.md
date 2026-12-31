@@ -1,10 +1,10 @@
-# W28：P0 数据底座实施方案设计（W28.1 技术复核修订版）
+# W28：P0 数据底座实施方案设计（W28.2 技术复核修订版）
 
-> **阶段**：W28.1（对 W28 设计报告的技术复核修订；仍为方案设计，不进入开发；不进入 W29）  
-> **修订记录**：W28.1 修订日期 2026-12-31；基于 W28 初版提交 `8d1904bddaf60e68af7b709b438c24e209415cb4`；本次只修改本报告，修订原因与章节清单见文末 **附录 D**。  
+> **阶段**：W28.2（对 W28.1 报告的技术复核修订：仅修正 PIT Tombstone 历史版本查询逻辑；仍为方案设计，不进入开发；不进入 W29）  
+> **修订记录**：W28.1 修订日期 2026-12-31（基于 W28 初版提交 `8d1904bddaf60e68af7b709b438c24e209415cb4`）；**W28.2 修订日期 2026-12-31（基于 W28.1 提交 `bea91e1265533925e05c63ae8acb0479d3f47c59`）**；本次仅修改本报告，修订原因与章节清单见文末 **附录 D**。  
 > **设计角色**：本项目数据架构工程师；本报告提交 ChatGPT（产品负责人/技术架构负责人）验收  
 > **基准分支/提交**：`main` 最新提交 `2f2fc3a`（`chore(daily_pipeline): 2026-12-30 daily refresh and snapshots`；其父提交 `768e950` 为 W27 审计报告；W28 初版提交为 `8d1904b`）。W28 只读复核时，既有 Windows 计划任务 `JjAgentDailyPipeline` 于 2026-12-31 09:00 正常完成了一次正式库日常刷新，因此正式库 `fund_nav_daily` 最新为 2026-12-30、313,288 行；市场库仍为 2026-12-29（W27 基线）。  
-> **本报告性质**：可执行、可验证的工程设计方案，不是代码交付；W28 及 W28.1 均没有修改任何业务代码、数据库结构/数据、策略参数和配置，没有启动新采集、安装依赖、部署服务或开始 W29；W28.1 仅修改本报告文件。  
+> **本报告性质**：可执行、可验证的工程设计方案，不是代码交付；W28、W28.1 及 W28.2 均没有修改任何业务代码、数据库结构/数据、策略参数和配置，没有启动新采集、安装依赖、部署服务或开始 W29；W28.2 仅修改本报告文件。  
 > **证据标注约定（W28.1 统一四级状态 S1～S4，见 §3.1）**：  
 > - **S1 官方已确认**：直接取得官方原文/官方页面/官方合同或官方接口实测结果并核验；本轮因浏览器配额 429 未逐页取得官方网页原文，故**本报告网页类来源没有 S1 项**；【代码/库】与【源码】仅为本地复核证据，不等同于官方网页 S1；  
 > - **S2 官方资料可查但尚未实测**：官方文档/官方站点/官方检索索引可查，但尚未通过真实 Token、账号或逐页原文实测；  
@@ -326,8 +326,8 @@
 | **B 重复采集内容无变化** | 同一键重新抓取后 `row_hash` 与当前规范行完全一致；**不修改当前表、不增加 revision_no、不写 `data_revision_log`、不改旧 `available_at`**；但必须写本次 `ingest_observation(outcome='unchanged')` 与批次运行记录（`fetched_at`、`raw_id/raw_sha256`、行数、结果），保留重复采集审计 | `ingest_observation(outcome='unchanged')` + `data_version_batch`；`raw_ingest_object` 同内容复用已有 `raw_id`（不重复存原始对象） | `raw_ingest_object(source_id,interface_name,sha256)` 唯一；`ingest_observation` 按批次+请求/观测幂等唯一；**严禁制造无意义新修订版本** |
 | **C 同一数据源修订历史记录** | 同源对同键给出新值/更正/重述（`row_hash` 变化）；保留旧版本整行到 `data_revision_log`（`record_state='superseded'`）；当前表更新新值 `revision_no=旧+1`；保存**新版本发布时间**（源提供则 `published_at/revised_at`，未知则 NULL）与**实际采集/写入时间**（`ingested_at`/`recorded_at`）；新 `available_at` 按新版本等级重算 | 旧版本归档 + 当前表新版本 + `ingest_observation(outcome='update')`；冲突/来源证据保留 | `UNIQUE(table_name,row_key_json,revision_no)` 保证每旧版本仅一条归档；当前表业务键唯一；修订链单调递增 |
 | **D 多数据源数据冲突** | 不得简单覆盖。所有来源候选写入 `fact_source_observation`（保留来源、质量/证据等级、可用时间、values_json、row_hash）；生成 `data_conflict_log`（digest 唯一）：① 有**已批准**的字段优先级规则且优先级唯一可判定 → `auto_resolved`，记录规则 ID/选定源/选定值，当前规范行升级修订并保留全部候选；② 无批准规则/同优先级仍不一致/差异超阈值 → `quarantined`（不覆盖当前规范行，该键排除于 strict/research 并计入 `excluded_data_count`，进入人工复核）；③ 人工解决 → `manual_resolved` 记录解决人/时间/依据，再生成新修订 | `fact_source_observation` + `data_conflict_log`（open→auto_resolved / quarantined / manual_resolved）；仅确定解决后写 canonical 新 revision | `data_conflict_log.conflict_digest` 唯一；每源每键每哈希观测唯一；字段优先级规则须 `approved_by/approved_at` 非空且唯一生效；未解决冲突不得覆盖/进入 strict/research |
-| **E 数据源删除历史记录（撤销/撤回）** | 不得物理删除历史事实。若上游删除某键/撤回历史版本：写 `ingest_observation(outcome='tombstone')`；旧规范行归档到 `data_revision_log`（`record_state='revoked'` 或 `superseded`）；当前行写为 `is_tombstone=1`、`revision_no=旧+1`，保留旧值在修订日志；tombstone 的 `availability_level/available_at` 按观测证据：系统在线观测到删除记 A_live（`available_at=观测时间`），历史未知/无可靠时间记 **D 且 `available_at=NULL`**；源恢复后写 `is_tombstone=0` 新 revision | 归档旧行 + 当前表 tombstone 行（`is_tombstone=1`）+ `ingest_observation(outcome='tombstone')`；无 DELETE | 当前表业务键仍唯一；修订号单调；旧版本可从日志回放；as-of 在 tombstone 可用时间前返回旧值、之后返回 tombstone/无有效数据并排除 |
-| **F 历史 as-of 查询** | 对任意 `(table,key,as_of_cutoff,mode)` 必须**唯一还原**当时可用版本：只考虑规范化当前行与修订日志归档；按 `availability_level` 模式允许集过滤（strict=A+经批准 B；research=A/B/C；descriptive_only=D 仅描述/人工）；校验 `available_at IS NOT NULL AND available_at <= cutoff`；排除 tombstone、open/quarantined 冲突；在候选版本中按 `revision_no DESC, available_at DESC, recorded_at DESC` 取唯一最高版本；无可用版本返回 UNAVAILABLE 并记排除原因/计数 | 只读查询；返回 `revision_no/source_id/availability_level/availability_basis/available_at/includes_c_level`；附 `availability_mix/excluded_data_count` | 由 `UNIQUE(table,key,revision_no)` + 当前表自然主键 + 唯一冲突摘要保证“每键每截点最多一个规范版本”；查询必须确定性可与 `pit_replay` 回放 |
+| **E 数据源删除历史记录（撤销/撤回）** | 不得物理删除历史事实。若上游删除某键/撤回历史版本：写 `ingest_observation(outcome='tombstone')`；旧规范行归档到 `data_revision_log`（`record_state='revoked'` 或 `record_state='superseded'`）；当前行写为 `is_tombstone=1`、`revision_no=旧+1`，保留旧值在修订日志；tombstone 的 `availability_level/available_at` 按观测证据：系统在线观测到删除记 A_live（`available_at=观测时间`），历史未知/无可靠时间记 **D 且 `available_at=NULL`**。**W28.2 as-of 语义**：tombstone 不得在版本排序前被过滤；若 `available_at` 已知且 `cutoff >= tombstone.available_at`，最新版本为 tombstone → 返回 UNAVAILABLE（原因 tombstone/revoked），**不得回退更旧 ACTIVE**；若 `tombstone.available_at > cutoff`，撤销在当时尚未发生，可返回旧 ACTIVE；若 tombstone 为 D 级且 `available_at=NULL`，不得假定在任何历史 cutoff 已生效，进入未知状态/质量隔离（`UNKNOWN_TOMBSTONE_TIME_QUARANTINED`），不能自动用旧版本生成 strict/research 结果；源恢复时必须创建**更高 revision_no 的新 ACTIVE**（`is_tombstone=0`）才允许重新返回有效数据 | 归档旧行 + 当前表 tombstone 行（`is_tombstone=1`）+ `ingest_observation(outcome='tombstone')`；无 DELETE | 当前表业务键仍唯一；修订号单调；旧版本可从日志回放；**W28.2**：tombstone 参与排序后若为最新则 UNAVAILABLE、禁止回退旧版本；D 级 NULL 时间 tombstone 隔离；恢复必须是更高 revision 的 ACTIVE |
+| **F 历史 as-of 查询** | 对任意 `(table,key,as_of_cutoff,mode)` 必须**唯一还原**当时可用版本（W28.2）：① 加载当前表与修订日志全部版本；② 先按 `cutoff`、`availability_level` 模式允许集（strict=A+经批准 B；research=A/B/C；descriptive_only=D 仅描述/人工）、B 级审批规则与冲突状态筛选**当时可用的所有版本**；**绝不在排序前按 `is_tombstone=0` 过滤**；③ 在筛选中包含 tombstone，并按 `revision_no DESC, available_at DESC, recorded_at DESC` 选出当时最新版本；④ 若选中的最新版本是 tombstone → 返回 UNAVAILABLE（明确原因 tombstone/revoked），**不允许退回更旧的正常版本**；⑤ 若 tombstone 的 `available_at > cutoff`，它在 cutoff 尚未生效，自然不进入筛选，查询可返回撤销发生前的正常旧版本；⑥ 若 tombstone 为 D 级且 `available_at=NULL`，不能假定其在任何历史 cutoff 生效，必须进入未知状态/质量隔离，不得自动用旧版本生成 strict/research 结果（若有更高 revision 且在该 cutoff 可用的 ACTIVE，才可由该更高版本返回）；⑦ 源恢复时必须创建更高 `revision_no` 的新 ACTIVE，才允许重新返回有效数据；无可用版本/最新为 tombstone 返回 UNAVAILABLE 并记排除原因/计数 | 只读查询；返回 `revision_no/source_id/availability_level/availability_basis/available_at/includes_c_level/asof_status`（或 `UNAVAILABLE_TOMBSTONE_REVOKED`/`UNKNOWN_TOMBSTONE_TIME_QUARANTINED`）；附 `availability_mix/excluded_data_count` 与排除原因 | 由 `UNIQUE(table,key,revision_no)` + 当前表自然主键 + 唯一冲突摘要保证每键每截点最多一个规范版本；“撤销后 UNAVAILABLE、不回退旧 ACTIVE、D NULL tombstone 隔离”作为查询必选不变量，必须可与 `pit_replay` 回放 |
 
 **字段优先级规则示例（须以 `field_priority_rule` 批准版本落库；未批准前仅作草案，不得自动选值）**：
 
@@ -352,54 +352,111 @@
 
 - 状态不变量：除 B 场景外，任何规范内容/生命周期变化必须使 `revision_no + 1` 并在 `data_revision_log` 留旧版本；每次转换写入新的 `ingest_observation` 与所属 `batch_id`；B 场景不得改 `revision_no`/不得写修订日志；tombstone 不得物理 DELETE；quarantined 未解决前不得进入 strict/research。
 
-#### 5.3.4 as-of 查询伪代码（统一入口）
+#### 5.3.4 as-of 查询伪代码（统一入口，W28.2 修正）
 
 ```text
 def resolve_asof_version(table, row_key, cutoff, mode):
     allowed_levels = {
-        'strict_pit': {'A','B'},          # B 还需规则已批准且单独披露
+        'strict_pit': {'A','B'},           # B 还需规则已批准且单独披露
         'research_backtest': {'A','B','C'}, # D 永不允许
         'descriptive_only': {'A','B','C','D'} # 仅统计/人工，不用于回测/决策
     }[mode]
 
     # 1) 取当前表最新行 + data_revision_log 归档，形成该业务键全部版本
     versions = load_current(table, row_key) + load_revision_log(table, row_key)
+    # 唯一性不变量：同一业务键同一 revision_no 最多一个版本
+    assert len({v.revision_no for v in versions}) == len(versions)
+
+    def eligible_with_known_time(v):
+        if v.availability_level not in allowed_levels:
+            return False
+        if v.availability_level == 'D':          # D 无可用时间，不能作为已知时间候选
+            return False
+        if v.available_at is None or v.available_at > cutoff:
+            return False
+        if v.availability_level == 'B' and mode == 'strict_pit':
+            rule = get_rule(v.availability_rule_id)
+            if rule is None or rule.approval_status != 'approved' \
+               or not rule.approved_by or not rule.approved_at:
+                return False
+        if mode in ('strict_pit','research_backtest') \
+           and has_unresolved_or_quarantined_conflict(table, row_key):
+            return False
+        return True
+
+    # 2) W28.2 特殊防护：D 级 tombstone 且 available_at=NULL（撤销时间未知）
+    #    不能假定它在任何历史 cutoff 已经生效，也不能静默回退旧 ACTIVE 生成严格结果。
+    unknown_d_tombstones = [
+        v for v in versions
+        if v.is_tombstone == 1
+        and v.availability_level == 'D'
+        and v.available_at is None
+    ]
+    if unknown_d_tombstones:
+        latest_unknown_rev = max(v.revision_no for v in unknown_d_tombstones)
+        # 只有更高 revision 且在该 cutoff 可用的 ACTIVE（源恢复新版本）才能继续返回
+        later_active = [
+            v for v in versions
+            if v.is_tombstone == 0
+            and v.revision_no > latest_unknown_rev
+            and eligible_with_known_time(v)
+        ]
+        if not later_active:
+            record_quarantine(table, row_key, 'unknown_tombstone_time')
+            if mode in ('strict_pit','research_backtest'):
+                return UNAVAILABLE(['unknown_tombstone_time_quarantined'])
+            return UNKNOWN_QUARANTINED(['unknown_tombstone_time_quarantined'])
+
+    # 3) 先按 cutoff、availability_level、B 审批规则、冲突状态筛选当时可用版本；
+    #    关键：不得在版本排序前排除 tombstone！
     candidates = []
     excluded = []
     for v in versions:
-        if v.is_tombstone:
-            excluded.append('tombstone'); continue
         if v.availability_level not in allowed_levels:
             excluded.append('level_' + v.availability_level); continue
         if v.availability_level == 'D':
-            if mode == 'strict_pit' or mode == 'research_backtest':
+            if mode in ('strict_pit','research_backtest'):
                 excluded.append('D_excluded'); continue
-            # descriptive_only: 允许 available_at=NULL，不做可用时间过滤
+            # descriptive_only 可读 D 级记录（含 NULL available_at）；未知 D tombstone 已在上方隔离
             candidates.append(v); continue
         if v.available_at is None:
             excluded.append('no_available_at'); continue
         if v.available_at > cutoff:
+            # tombstone 可用时间晚于 cutoff 时撤销尚未发生，旧 ACTIVE 仍在候选中
             excluded.append('available_after_cutoff'); continue
         if v.availability_level == 'B' and mode == 'strict_pit':
             rule = get_rule(v.availability_rule_id)
             if rule is None or rule.approval_status != 'approved' \
                or not rule.approved_by or not rule.approved_at:
                 excluded.append('B_unapproved_excluded'); continue
-        if mode in ('strict_pit','research_backtest') and has_unresolved_or_quarantined_conflict(table, row_key):
+        if mode in ('strict_pit','research_backtest') \
+           and has_unresolved_or_quarantined_conflict(table, row_key):
             excluded.append('quarantined_conflict'); continue
+        # 不检查 v.is_tombstone：tombstone 必须参与排序
         candidates.append(v)
+
     if not candidates:
         return UNAVAILABLE(excluded)
-    chosen = max(candidates, key=lambda x: (x.revision_no, x.available_at or '', x.recorded_at))
-    # 唯一性不变量：同一业务键同一 revision_no 只能有一个版本
+
+    # 4) 在“当时可用版本”中按 revision_no/available_at/recorded_at 降序选最新版本
+    chosen = max(candidates,
+                 key=lambda x: (x.revision_no, x.available_at or '', x.recorded_at))
     assert count_by_revision(versions, chosen.revision_no) == 1
+
+    # 5) 若最终最新版本是 tombstone → UNAVAILABLE(tombstone/revoked)，绝不回退更旧 ACTIVE
+    if chosen.is_tombstone == 1:
+        return UNAVAILABLE([f'tombstone_revoked_rev{chosen.revision_no}'])
+
+    # 6) 源恢复只有创建更高 revision_no 的新 ACTIVE（is_tombstone=0）才会成为 chosen 并返回
     return chosen
 ```
 
-对应 SQL 结构示意（只读服务层；`allowed_levels` 为参数化占位符）：
+> 关键规则：`is_tombstone` 只在**最终选出最新版本后**判断，绝不能加入候选筛选条件；因此 `ACTIVE rev=1 → TOMBSTONE rev=2` 在 `cutoff >= tombstone.available_at` 时必然返回 UNAVAILABLE，而不会重新命中 rev1。D 级且 `available_at=NULL` 的 tombstone 通过上方未知状态/质量隔离分支阻断旧版本自动回退；如果存在更高 revision 的已知时间 ACTIVE 且 `available_at <= cutoff`，才可返回该恢复版本。
+
+对应 SQL 结构示意（只读服务层；`allowed_levels` 为参数化占位符；W28.2 修正）：
 
 ```sql
-SELECT * FROM (
+WITH versions AS (
   SELECT 'current' AS row_source, table_name, row_key_json, revision_no,
          availability_level, available_at, published_at, recorded_at, source_id,
          is_tombstone, row_hash, availability_rule_id, values_json
@@ -409,21 +466,72 @@ SELECT * FROM (
          availability_level, available_at, published_at, recorded_at, source_id,
          is_tombstone, old_hash AS row_hash, availability_rule_id, old_values_json AS values_json
   FROM data_revision_log WHERE table_name = :t AND row_key_json = :key
-) v
-WHERE v.is_tombstone = 0
-  AND v.availability_level IN (:allowed_levels)
-  AND v.available_at IS NOT NULL
-  AND v.available_at <= :cutoff
-  AND NOT EXISTS (
-      SELECT 1 FROM data_conflict_log c
-      WHERE c.table_name = :t AND c.row_key_json = :key
-        AND c.status IN ('open','quarantined')
-  )
-ORDER BY v.revision_no DESC, v.available_at DESC, v.recorded_at DESC
-LIMIT 1;
+),
+filtered AS (
+  -- 先按 cutoff/availability_level/B 审批/冲突状态筛选；禁止加入 is_tombstone = 0 条件
+  SELECT v.*
+  FROM versions v
+  WHERE v.availability_level IN (:allowed_levels)
+    AND (:mode = 'descriptive_only' OR v.availability_level <> 'D')
+    AND (
+      v.availability_level = 'D'
+      OR (v.available_at IS NOT NULL AND v.available_at <= :cutoff)
+    )
+    AND (
+      v.availability_level <> 'B' OR :mode <> 'strict_pit'
+      OR EXISTS (
+        SELECT 1 FROM data_availability_rule r
+        WHERE r.rule_id = v.availability_rule_id
+          AND r.approval_status = 'approved'
+          AND r.approved_by IS NOT NULL AND r.approved_at IS NOT NULL
+      )
+    )
+    AND (
+      :mode NOT IN ('strict_pit','research_backtest')
+      OR NOT EXISTS (
+        SELECT 1 FROM data_conflict_log c
+        WHERE c.table_name = :t AND c.row_key_json = :key
+          AND c.status IN ('open','quarantined')
+      )
+    )
+),
+ranked AS (
+  SELECT f.*,
+         ROW_NUMBER() OVER (
+           ORDER BY f.revision_no DESC, f.available_at DESC, f.recorded_at DESC
+         ) AS rn
+  FROM filtered f
+),
+unknown_d_tombstone_guard AS (
+  -- D 级且 available_at IS NULL 的 tombstone 未撤销时间：若没有被更高 revision 的可用 ACTIVE 恢复，
+  -- 则隔离而不是回退旧 ACTIVE
+  SELECT CASE WHEN EXISTS (
+    SELECT 1 FROM versions t
+    WHERE t.is_tombstone = 1
+      AND t.availability_level = 'D'
+      AND t.available_at IS NULL
+      AND NOT EXISTS (
+        SELECT 1 FROM filtered f
+        WHERE f.revision_no > t.revision_no
+          AND f.is_tombstone = 0
+      )
+  ) THEN 1 ELSE 0 END AS blocked
+)
+SELECT g.blocked,
+       CASE
+         WHEN g.blocked = 1 THEN 'UNAVAILABLE_UNKNOWN_TOMBSTONE_TIME_QUARANTINED'
+         WHEN r.rn IS NULL THEN 'UNAVAILABLE_NO_AVAILABLE_VERSION'
+         WHEN r.is_tombstone = 1 THEN 'UNAVAILABLE_TOMBSTONE_REVOKED'
+         WHEN :mode = 'descriptive_only' AND r.availability_level = 'D' THEN 'DESCRIPTIVE_ONLY_D'
+         ELSE 'ACTIVE'
+       END AS asof_status,
+       r.row_source, r.revision_no, r.availability_level, r.available_at, r.recorded_at,
+       r.source_id, r.is_tombstone, r.row_hash, r.values_json
+FROM unknown_d_tombstone_guard g
+LEFT JOIN ranked r ON r.rn = 1;
 ```
 
-> 注：上式为结构示意，实际需按表字段展开 `values_json`；`descriptive_only` 模式单独走 D 级描述/人工统计入口，禁止被回测/决策 API 调用。
+> 说明：上式为结构示意，实际需按表字段展开 `values_json`；`SELECT` 不在排序前过滤 `is_tombstone`，而是由外层 `CASE` 把最新 tombstone 映射为 `UNAVAILABLE_TOMBSTONE_REVOKED`（查询调用方不得在无数据时回退旧版本）；`descriptive_only` 模式单独走描述性统计/人工复核入口，禁止被回测/决策 API 使用，也不能自动用旧版本生成严格 PIT 结果。
 
 #### 5.3.5 必要唯一性约束与审计不变量
 
@@ -431,7 +539,7 @@ LIMIT 1;
 - **版本归档/当前表**：`data_revision_log UNIQUE(table_name, row_key_json, revision_no)`；当前事实表由原主键/唯一约束（如 `etf_daily_prices(code,trade_date)`、`etf_share_daily(code,trade_date)`、`fund_nav_daily(share_class_id,nav_date,nav_kind)`）保证每键一个当前行；`fund_lifecycle_event UNIQUE(event_fingerprint)`、`fund_relation UNIQUE(relation_fingerprint)`；`fund_state_interval` 对 `subject_type, subject_code, dimension, COALESCE(effective_from,'__UNKNOWN__'), COALESCE(effective_to,'__OPEN__')` 建表达式唯一索引，且 confirmed 区间不得重叠（应用层/质量规则校验）；
 - **多源观测/冲突/优先级**：`fact_source_observation UNIQUE(batch_id, source_id, table_name, row_key_json, row_hash)`；`data_conflict_log UNIQUE(conflict_digest)`；`field_priority_rule` 对已批准规则按 `(data_domain, COALESCE(table_name,'*'), field_name, COALESCE(effective_from,'__UNKNOWN__')) WHERE approval_status='approved'` 建部分唯一索引，防止多个冲突优先级同时生效；
 - **规则/费用生效区间**：`trade_rule_effective` 与 `account_fee_schedule` 的唯一索引使用 `COALESCE(effective_from,'__UNKNOWN__')`，允许 D/未知生效日 NULL 而不伪造日期，但该行不能用于 strict/research 成本计算；
-- **查询唯一性**：同一 `(table,key,cutoff,mode)` 最多返回一个规范版本；任何重复/候选歧义应返回 UNAVAILABLE 或冲突隔离，不得随机取最新；`pit_replay` 输出使用的版本、哈希、排除计数与 `availability_mix`；
+- **查询唯一性与 tombstone 不变量（W28.2）**：同一 `(table,key,cutoff,mode)` 按 §5.3.4 顺序最多返回一个规范版本或明确 UNAVAILABLE（`tombstone_revoked`/`unknown_tombstone_time_quarantined`）；**任何查询实现禁止在版本排序前 `WHERE is_tombstone=0`**；版本集合按 `revision_no DESC, available_at DESC, recorded_at DESC` 确定当时最新版本，最新版本若为 tombstone 必须返回 UNAVAILABLE，不得回退旧 ACTIVE；`tombstone.available_at > cutoff` 时撤销尚未发生，按 cutoff 过滤自然排除 tombstone 后可返回撤销前 ACTIVE；D 级且 `available_at=NULL` 的 tombstone 必须标记未知状态/质量隔离，不得假定其在任何历史 cutoff 生效或用旧版本生成 strict/research 结果；源恢复必须创建更高 `revision_no` 的 ACTIVE 才允许重新返回有效数据；`pit_replay` 输出候选版本、排序结果、被选中的版本或 tombstone/隔离原因、哈希、排除计数与 `availability_mix`；任何重复/候选歧义应返回 UNAVAILABLE 或冲突隔离，不得随机取最新；
 - **审计不变量**：每次写入均关联 `batch_id`；每行 `row_hash` 使用规范化 JSON 稳定哈希；原始对象/旧版本/app端日志不可物理删除（仅按归档策略备份）；SQLite 无法对既有表 `ALTER ADD CHECK`，因此应用层写入 + 质量规则 PIT-01/03/05 与触发器双重执行。
 
 ### 5.4 历史查询接口设计
@@ -1321,10 +1429,10 @@ annual_holding_cost = management_fee + custody_fee + sales_service_fee(C类等) 
 | 规则 ID（建议） | 域 | 规则/检查 | 严重级别/门禁 | 说明（W27 对应问题） |
 | --- | --- | --- | --- | --- |
 | PIT-01 | H/全库 | **非 D 级行**必须有 `source_id`、`availability_level`（A/B/C）、`available_at`（非空）、`recorded_at`（系统真实写入时间）、`row_hash`；`published_at`/`revised_at`/`effective_from`/`ingested_at` 未获得时允许 NULL，不得伪造；`ingested_at` 不可早于实际批次时间（除历史迁移标记 backfill）；**D 级行允许 `source_id`/`available_at`/`published_at`/`effective_from`/`revised_at`/`ingested_at` 为 NULL，但必须 `availability_level='D'` 且 `available_at IS NULL`**；`recorded_at` 永不伪造；SQLite 既有表由应用层/触发器/质量规则强制 | 阻断（PIT 批次） | 修正 W28.1 约束冲突：D 级未知允许保存但不得伪造 available_at/source；防止今天回填伪装历史可用；保留系统真实写入时间 |
-| PIT-02 | H/全库 | 进入 `strict_pit` 仅允许 **A + 经产品负责人批准的 B 规则**（`data_availability_rule.approval_status='approved'` 且 `approved_by/approved_at/证据` 齐全，`available_at<=as_of_cutoff`）；进入 `research_backtest` 允许 A/B/C 且必须显示 C 级滞后警告；**D 级、未批准 B、open/quarantined 冲突、tombstone 均不得进入 strict 或 research**；strict 结果必须单独披露 B 级占比/规则；D 仅允许 `descriptive_only` 描述性统计/人工复核；查询 `as_of` 时均匀执行同一过滤并含 revision 解析 | 阻断 | 防止口径不一致/未来信息泄漏/把 C 或 D 包装为严格时点回测 |
+| PIT-02 | H/全库 | 进入 `strict_pit` 仅允许 **A + 经产品负责人批准的 B 规则**（`data_availability_rule.approval_status='approved'` 且 `approved_by/approved_at/证据` 齐全，`available_at<=as_of_cutoff`）；进入 `research_backtest` 允许 A/B/C 且必须显示 C 级滞后警告；**D 级、未批准 B、open/quarantined 冲突不得进入**；**tombstone 不得在版本排序前被过滤（W28.2）**：tombstone 参与当时可用版本排序，若最新版本为 tombstone 必须返回 UNAVAILABLE（tombstone/revoked）且不得回退旧 ACTIVE；`tombstone.available_at > cutoff` 时撤销未发生，可返回撤销前旧 ACTIVE；D 级且 `available_at=NULL` 的 tombstone 进入未知状态/质量隔离，不得自动用旧版本生成 strict/research 结果；源恢复需更高 revision 的 ACTIVE；strict 结果必须单独披露 B 级占比/规则；D 仅允许 `descriptive_only` 描述性统计/人工复核 | 阻断 | 防止口径不一致/未来信息泄漏/把 C 或 D 包装为严格时点回测；防止已撤销数据通过旧版本重新进入历史回测 |
 | PIT-03 | H/全库 | 修订必须留旧版本（`data_revision_log`）；任何 UPDATE 前后 row_hash 变化必须有 revision log 记录；禁止物理 DELETE 已发布事实；**源端删除历史必须写 tombstone/撤销事件（`is_tombstone=1`）并归档旧版**；同一数据源修订需同时保留新版本 `published_at/revised_at`（可得时）与实际 `recorded_at`/`ingested_at` | 阻断 | W27 发现全量重抓 DELETE+重插、覆盖写无版本；保证源删除不丢历史 |
-| PIT-04 | H/回测/决策 | **每次回测/策略/简报必须持久化并输出** `availability_mode`、`availability_mix`（A/B/C/D 行数/占比）、`as_of_cutoff`、`data_version_batch_id`、`excluded_data_count`、`excluded_reason_mix`、`includes_c_level`、`strict_pit_eligible`；缺任一项或 `strict_pit` 含 C/D 或含未批准 B → 阻断发布；含 C 级必须标 `research_backtest`、`includes_c_level=true`、`strict_pit_eligible=false` 并附前视警告 | 阻断（回测/策略/简报发布） | W28.1 新增：防止使用 C 级数据的回测被包装成严格历史时点回测；保证排除数量与等级占比可审计 |
-| PIT-05 | H/全库 | **版本管理不变量**：① 首次采集 `revision_no=1` 并保留原始对象 SHA/批次/来源/哈希；② 重复采集内容无变化必须写 `ingest_observation(outcome='unchanged')`+批次，但不得制造新 revision/修订日志；③ 同源修订保留旧版整行（旧 `available_at`等不变），新版本记录新发布时间与实际采集/写入时间；④ 多源冲突必须保留各源候选（`fact_source_observation`）与 `data_conflict_log`，按已批准 `field_priority_rule` 处理，同优先级/无规则不一致→quarantined 不覆盖；⑤ 源删除走 tombstone/撤销，不物理删除；⑥ 给定 `(table,key,cutoff,mode)` as-of 查询必须唯一返回一个版本或 UNAVAILABLE，并由唯一约束/质量规则验证无重复版本 | 阻断（批次/查询发布） | W28.1 新增：补齐 A-F 版本工作流、多源冲突隔离、tombstone 与唯一 as-of 可还原性 |
+| PIT-04 | H/回测/决策 | **每次回测/策略/简报必须持久化并输出** `availability_mode`、`availability_mix`（A/B/C/D 行数/占比）、`as_of_cutoff`、`data_version_batch_id`、`excluded_data_count`、`excluded_reason_mix`、`includes_c_level`、`strict_pit_eligible`；缺任一项或 `strict_pit` 含 C/D 或含未批准 B → 阻断发布；含 C 级必须标 `research_backtest`、`includes_c_level=true`、`strict_pit_eligible=false` 并附前视警告；因 tombstone 返回 UNAVAILABLE 的数据不得在未计排除原因时继续使用旧缓存/旧版本 | 阻断（回测/策略/简报发布） | W28.1 新增：防止使用 C 级数据的回测被包装成严格历史时点回测；保证排除数量与等级占比可审计；W28.2 防 tombstone 回退 |
+| PIT-05 | H/全库 | **版本管理不变量**：① 首次采集 `revision_no=1` 并保留原始对象 SHA/批次/来源/哈希；② 重复采集内容无变化必须写 `ingest_observation(outcome='unchanged')`+批次，但不得制造新 revision/修订日志；③ 同源修订保留旧版整行（旧 `available_at`等不变），新版本记录新发布时间与实际采集/写入时间；④ 多源冲突必须保留各源候选（`fact_source_observation`）与 `data_conflict_log`，按已批准 `field_priority_rule` 处理，同优先级/无规则不一致→quarantined 不覆盖；⑤ 源删除走 tombstone/撤销，不物理删除；tombstone 不参与排序前过滤，按 revision_no/available_at/recorded_at 降序后若为最新则 UNAVAILABLE、禁止回退旧 ACTIVE；D 级 NULL 时间 tombstone 隔离；源恢复必须更高 revision ACTIVE；⑥ 给定 `(table,key,cutoff,mode)` as-of 查询必须唯一返回一个版本或 UNAVAILABLE，并由唯一约束/质量规则验证无重复版本 | 阻断（批次/查询发布） | W28.1 新增：补齐 A-F 版本工作流、多源冲突隔离、tombstone 与唯一 as-of 可还原性；W28.2 修正 tombstone 排序与隔离语义 |
 | CAL-01 | D/E/C | 行情/净值/宽度日期必须属于官方交易日或明确标记的估值日期；非交易日不得进入收益率/均线/调仓信号主序列；交易日历需有官方证据与生效版本 | 阻断（进入回测/指标前） | W27：宽度含 485 个非交易日（380 周末），2024-06-30 18,821 只基金；回测日历被污染 |
 | CAL-02 | A/B/E | 上市/退市/成立/终止日期与历史行情起止一致；退市后不得出现交易行情（有公告/状态证据时）；停牌日 OHLC/量额特征符合规则（如量=0 等需标 tradestatus，不得当普通交易日收益） | 阻断/警告 | W27 `etf_pool.last_trade_date` 全为 2026-11-09（数据截止日语义错）；`market_universe` 无历史状态 |
 | ETF-01 | D | ETF 日线 OHLC 有效性：`low<=open/close<=high`、价格>0、价格符合最小变动单位、`volume>=0`、`amount>=0`、涨跌幅超产品限制需标记/调查（新股上市首日/复牌等规则例外需证据） | 阻断/警告 | W27 异常跳变 144 只（152 日）；ETF 149 行 adjusted_close NULL、193 warning |
@@ -1345,7 +1453,7 @@ annual_holding_cost = management_fee + custody_fee + sales_service_fee(C类等) 
 | OPS-01 | H/J | 新鲜度/SLA：核心 ETF 日线、份额、快照/生命周期每日更新检查（最新交易日、延迟、失败重试/告警）；无失败静默；原始对象留存与哈希校验 | 警告/阻断（可配置） | W27 ETF 止于 2026-11-09、市场 daily 未注册、正式前瞻有失败记录 |
 | OPS-02 | J | 修订审计与质量报告可复现：批次哈希与数据版本可回放；质量报告随决策输出；变更影响评估（如费率/复权修订会影响哪些回测/决策） | 警告 | W27 指标全删重建、策略结果无数据版本链路 |
 
-### 8.2 W27 已知问题及 W28.1 PIT/版本规则的强制回归用例（P0 验收必须覆盖）
+### 8.2 W27 已知问题及 W28.1/W28.2 PIT/版本规则的强制回归用例（P0 验收必须覆盖）
 
 1. **非交易日/期末估值日**：输入 `market_breadth_daily` 中的 `2024-06-30`（周日，18,821 只基金）或 `2026-10-01` 等，必须判定为非交易日/估值日期，不得进入日收益/200 日均线/调仓信号主日历；如保留估值记录，标记 `record_kind=valuation_only` 不参与交易收益。
 2. **000015 三笔冲突分红**：在 `fund_dividends` 与对应单位/累计净值/`equityReturn` 对照检测中必须被检出（或进入冲突队列），总收益计算不得默认可信；在未解决前影响该基金回测时阻断/标注。
@@ -1358,10 +1466,15 @@ annual_holding_cost = management_fee + custody_fee + sales_service_fee(C类等) 
 9. **重复采集内容无变化**：对同一业务键同内容再次抓取（新批次），必须写入 `ingest_observation(outcome='unchanged')` + 批次运行记录 + 复用相同 `raw_sha256/raw_id`（不重复存原始对象）；当前表 `revision_no` 不变、`data_revision_log` 无新增、旧 `available_at` 不变。
 10. **同源修订历史记录**：同一来源对同一键给出新值（row_hash 变化）时，旧版本整行归档 `data_revision_log(record_state='superseded')`，新版本 `revision_no+1`，同时保存新版本 `published_at/revised_at`（若源提供）与实际 `ingested_at/recorded_at`；用修订前/后 `as_of_cutoff` 分别查询返回旧值/新值。
 11. **多数据源冲突**：对同一 keys 写入两个来源不同数值的 `fact_source_observation`，必须生成 `data_conflict_log` 且保留两源候选/质量等级；存在已批准 `field_priority_rule` 且优先级唯一时 `auto_resolved` 并按规则选定来源/值；无批准规则或同优先级不一致时必须 `quarantined`、当前规范行不得被覆盖、查询 strict/research 排除该键并计排除数；人工解决后写 `manual_resolved` + 新 revision。
-12. **源删除/撤销 tombstone**：模拟上游删除/撤回某键：禁止物理 DELETE，旧版归档 `record_state='revoked'`，当前行标 `is_tombstone=1, revision_no+1`；在线观测到删除时按 A_live 记观测时间，历史无可靠时间时按 D 且 `available_at=NULL`；tombstone 前 `as_of` 返回旧值，tombstone 后返回无有效数据/排除并记 `tombstone` 原因。
+12. **源删除/撤销 tombstone**：模拟上游删除/撤回某键：禁止物理 DELETE，旧版归档 `record_state='revoked'`，当前行标 `is_tombstone=1, revision_no+1`；在线观测到删除时按 A_live 记观测时间，历史无可靠时间时按 D 且 `available_at=NULL`；按 W28.2 规则（见第 16～20 项）tombstone 不得在排序前排除：撤销前返回旧值，撤销后返回 UNAVAILABLE(tombstone/revoked) 且不回退旧版；D 级 NULL 时间进入未知隔离。
 13. **as-of 唯一版本还原**：构造同键多次修订/冲突/撤销后，对同一 `(table,key,cutoff,mode)` 重复查询/回放，必须确定性返回唯一规范版本（或 UNAVAILABLE）；`UNIQUE(table_name,row_key_json,revision_no)` 与当前表自然主键不得出现重复版本；不得泄漏 cutoff 后新版本或当前 `MAX()` 快照。
 14. **strict 拒 C/D 与未批准 B；research 含 C 披露**：C 级记录即使 `available_at<=cutoff` 也不得进入 `strict_pit`；D 级永不得进入 strict/research；B 规则 `draft` 或缺少 `approved_by/approved_at` 不得进入 strict，仅批准后可进并在结果单独披露 B 级占比与规则 ID；`research_backtest` 含 C 必须输出 `availability_mode='research_backtest'`、`includes_c_level=true`、`strict_pit_eligible=false`、C 占比与滞后假设警告，禁止标记为 strict。
 15. **回测记录强制字段完整性**：回测/策略记录缺失 `availability_mode`、`availability_mix`、`as_of_cutoff`、`data_version_batch_id`、`excluded_data_count`、`excluded_reason_mix`、`includes_c_level`/`strict_pit_eligible` 任一项，或 `strict_pit` 中 `availability_mix.C>0/D>0`、或排除计数与 `excluded_reason_mix` 不一致时，质量门禁阻断发布并给出缺失字段清单。
+16. **A. 撤销发生前（W28.2）**：同键 `ACTIVE rev=1`（available_at=2024-01-01T...）与 `TOMBSTONE rev=2`（is_tombstone=1，available_at=2024-01-06T...）；查询 `cutoff=2024-01-05T...`（`cutoff < tombstone.available_at`）必须返回 `ACTIVE rev=1`，不得因存在未来 tombstone 而提前删除旧版本；若 cutoff 早于 rev1.available_at，则返回 UNAVAILABLE(`no_available_version`)。
+17. **B. 撤销发生后（W28.2）**：同一 `ACTIVE rev=1 → TOMBSTONE rev=2`；查询 `cutoff >= tombstone.available_at`（如 2024-01-07）必须返回 `UNAVAILABLE_TOMBSTONE_REVOKED`（原因 tombstone/revoked），**不得返回 rev1**，`excluded_data_count` 与 `excluded_reason_mix` 计入 tombstone；任何缓存/重试也不得回退旧 ACTIVE。
+18. **C. 撤销后恢复（W28.2）**：`ACTIVE rev=1 → TOMBSTONE rev=2 → ACTIVE rev=3`（rev3.available_at 晚于 rev2）：在 `rev2.available_at <= cutoff < rev3.available_at` 必须返回 UNAVAILABLE(tombstone/revoked)；恢复后 `cutoff >= rev3.available_at` 必须返回 `ACTIVE rev=3`，不得返回 rev1；若 rev3 仍为 D/未批准/不可用，则不得解除 tombstone 隔离或回退旧版。
+19. **D. D级未知撤销（W28.2）**：`ACTIVE rev=1`（A，available_at<=cutoff）之后写入 `TOMBSTONE rev=2`（`availability_level='D'` 且 `available_at=NULL`）：对任意历史 cutoff 的 `strict_pit`/`research_backtest` 不得假定 rev2 在任何 cutoff 已生效，也不得自动返回 rev1 生成严格 PIT 结果；必须标记 `UNKNOWN_TOMBSTONE_TIME_QUARANTINED`/未知状态、写入质量隔离记录并计排除数，`descriptive_only` 也只能显示未知/隔离且不得用于回测/决策；仅当存在更高 revision 且在该 cutoff 可用的 ACTIVE（源恢复）时才允许返回新版本。
+20. **E. 多次连续修订（W28.2）**：`ACTIVE rev=1(av1) → ACTIVE rev=2(av2) → TOMBSTONE rev=3(av3)`（av1<av2<av3）；分别查询 `cutoff<av1` → UNAVAILABLE；`av1<=cutoff<av2` → rev1；`av2<=cutoff<av3` → rev2；`cutoff>=av3` → UNAVAILABLE(tombstone/revoked)，不得返回 rev2 或 rev1；若追加 `ACTIVE rev=4(av4>av3)`，`cutoff>=av4` 返回 rev4；所有边界重复回放结果必须确定且唯一。
 
 ### 8.3 质量表与工作流
 
@@ -1660,3 +1773,11 @@ annual_holding_cost = management_fee + custody_fee + sales_service_fee(C类等) 
 - **预算/工作量一致性**：全文各章工作量已统一为 **21～37 人日**（无互相矛盾的旧口径）；H0=0 元、H1=约 500～800 元/年（2000 档 200、缓冲上限约 1,000）、H2=SSEInfo 1 万～12 万元/年（S2）+商业终端询价（S4）；所有第三方价格均标 S3 非官方报价；所有官方网页信息标 S2/S4（本轮无网页 S1），Tushare 退市 ETF 历史覆盖均标 S4 未验证，无“齐全/已验证”能力断言。
 - **PIT/版本/边界一致性**：§1.1、§5、§6、§7、§8、§9、§12 与附录 A/C/D 对 A/B/C/D 边界、B 审批与单独披露、C 仅 research 且不得包装 strict、D NULL 与排除一致；版本 A-F 在 §5.3、§6.3 DDL、§8.2 回归用例、§9.5 验收中一一对应；无相互矛盾规则；无推荐买卖/收益承诺表述（本报告为研究/数据架构设计，所有建议仅研究参考、人工确认）。
 - **未修改声明复核**：本次提交的 Git diff 仅含 `reports/W28_P0_DATA_FOUNDATION_DESIGN.md`；未修改任何业务代码、数据库、策略参数、配置，未重新运行数据采集，未修改/删除历史报告与证据，未启动新任务，未进入 W29。完成 W28.1 提交后立即停止，等待产品负责人/ChatGPT 验收。
+
+### D.3 W28.2 技术复核修订记录（2026-12-31：PIT Tombstone 历史版本查询修正）
+
+- **修订基准**：W28.1 提交 `bea91e1265533925e05c63ae8acb0479d3f47c59`；基于 ChatGPT W28.2 复核意见，仅修正 tombstone 在 as-of 版本查询中的排序/回退逻辑并补充验收用例与修订记录；只修改 `reports/W28_P0_DATA_FOUNDATION_DESIGN.md` 一个文件；未修改任何业务代码、数据库、策略参数、配置或历史报告证据，未启动采集/迁移任务，未进入 P0 开发或 W29。
+- **原问题**：§5.3.4 旧伪代码 `if v.is_tombstone: excluded.append('tombstone'); continue` 与旧 SQL `WHERE v.is_tombstone = 0` 在版本排序前剔除 tombstone，会导致 `ACTIVE rev=1 → TOMBSTONE rev=2` 在撤销生效后重新选中 rev1，违背 §5.3.2 E/F 与“撤销后不得回退旧版本”的定义。
+- **修正内容**：① §5.3.2 E/F 重写 tombstone 与历史 as-of 查询规则；② §5.3.4 重写 `resolve_asof_version()` 伪代码与 SQL 结构示意：先按 cutoff、availability_level、B 级审批规则和冲突状态筛选当时可用版本，**不在排序前过滤 `is_tombstone`**；在候选中按 `revision_no DESC, available_at DESC, recorded_at DESC` 选最新版本；若最新为 tombstone 返回 `UNAVAILABLE_TOMBSTONE_REVOKED`（tombstone/revoked），**不得回退更旧正常版本**；tombstone 的 `available_at > cutoff` 时撤销尚未发生，可返回旧 ACTIVE；D 级且 `available_at=NULL` 的 tombstone 进入 `UNKNOWN_TOMBSTONE_TIME_QUARANTINED`/质量隔离，不得假定其任何历史生效时间、不得用旧版本自动生成 strict/research 结果；源恢复必须创建更高 revision_no 的 ACTIVE 才允许重新返回有效数据；③ §5.3.5 增补查询唯一性与 tombstone 审计不变量；④ §8.1 PIT-02/04/05 与 §8.2 第 12 项同步修正；⑤ 文首版本/修订记录更新为 W28.2。
+- **新增测试用例（§8.2 第 16～20 项）**：A. 撤销发生前 `cutoff < tombstone.available_at` 返回旧 ACTIVE；B. 撤销发生后 `cutoff >= tombstone.available_at` 返回 UNAVAILABLE(tombstone/revoked)，不得返回旧 ACTIVE；C. 撤销后恢复 `ACTIVE rev=1 → TOMBSTONE rev=2 → ACTIVE rev=3`，恢复前 UNAVAILABLE、恢复后返回 rev=3；D. D 级未知撤销（tombstone.available_at=NULL）标记未知状态并进入质量隔离，不能自动用旧版本生成严格 PIT 结果；E. 多次连续修订 `ACTIVE rev=1 → ACTIVE rev=2 → TOMBSTONE rev=3` 在不同 cutoff 返回正确版本。
+- **一致性检查**：已检索确认报告查询逻辑无排序前 `is_tombstone` 预过滤或 SQL `WHERE ... is_tombstone=0` 残留；§5.3.2 E/F、§5.3.4、§5.3.5、§8.1、§8.2 与附录 D 对“先筛选当时可用版本→含 tombstone 排序→最新为 tombstone 则 UNAVAILABLE→不回退旧版→D NULL tombstone 隔离→恢复需更高 revision ACTIVE”口径一致；W28.1 修订记录保持完整，仅追加本 W28.2 记录。本次提交的 Git diff 仅含本报告文件，完成后立即停止，等待产品负责人/ChatGPT 验收。
