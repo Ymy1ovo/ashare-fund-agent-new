@@ -1,0 +1,65 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512690",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-04-25",
+  "END_DATE": "2021-05-25",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2021-05-17",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "关于鹏华中证酒交易型开放式指数证券投资基金份额拆分结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "酒ETF鹏华",
+   "SECURITY_CODE": "512690",
+   "URL": "/disclosure/fund/announcement/c/new/2021-05-17/512690_20210517_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-05-11",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "关于鹏华中证酒交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "酒ETF鹏华",
+   "SECURITY_CODE": "512690",
+   "URL": "/disclosure/fund/announcement/c/new/2021-05-11/512690_20210511_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-05-07",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "关于鹏华中证酒交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "酒ETF鹏华",
+   "SECURITY_CODE": "512690",
+   "URL": "/disclosure/fund/announcement/c/new/2021-05-07/512690_20210507_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-04-30",
+   "ORG_BULLETIN_TYPE_DESC": "分红",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "4",
+   "TITLE": "关于鹏华中证酒交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "酒ETF鹏华",
+   "SECURITY_CODE": "512690",
+   "URL": "/disclosure/fund/announcement/c/new/2021-04-30/512690_20210430_1.pdf"
+  }
+ ]
+}

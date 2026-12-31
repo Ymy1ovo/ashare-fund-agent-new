@@ -1,0 +1,105 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "上市交易公告书",
+  "SECURITY_CODE": "",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2013-04-15",
+  "END_DATE": "2013-05-31",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2013-05-28",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "1",
+   "TITLE": "上证市值百强交易型开放式指数证券投资基金上市交易公告书暨开放日常申购赎回公告",
+   "FUND_EXPANSION_ABBR": "-",
+   "SECURITY_CODE": "510700",
+   "URL": "/disclosure/fund/announcement/c/2013-05-27/510700_20130528_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-21",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "2",
+   "TITLE": "广发中证500交易型开放式指数证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "中证500ETF广发",
+   "SECURITY_CODE": "510510",
+   "URL": "/disclosure/fund/announcement/c/2013-05-21/510510_20130521_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-03",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "3",
+   "TITLE": "上证能源交易型开放式指数发起式证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "-",
+   "SECURITY_CODE": "510610",
+   "URL": "/disclosure/fund/announcement/c/2013-05-03/510610_20130503_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-03",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "4",
+   "TITLE": "上证原材料交易型开放式指数发起式证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "-",
+   "SECURITY_CODE": "510620",
+   "URL": "/disclosure/fund/announcement/c/2013-05-03/510620_20130503_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-03",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "5",
+   "TITLE": "上证主要消费交易型开放式指数发起式证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "消费ETF华夏",
+   "SECURITY_CODE": "510630",
+   "URL": "/disclosure/fund/announcement/c/2013-05-03/510630_20130503_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-03",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "6",
+   "TITLE": "上证金融地产交易型开放式指数发起式证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "金融地产ETF华夏",
+   "SECURITY_CODE": "510650",
+   "URL": "/disclosure/fund/announcement/c/2013-05-03/510650_20130503_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-03",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "7",
+   "TITLE": "上证医药卫生交易型开放式指数发起式证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "医药ETF华夏",
+   "SECURITY_CODE": "510660",
+   "URL": "/disclosure/fund/announcement/c/2013-05-03/510660_20130503_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-04-15",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "8",
+   "TITLE": "银华交易型货币市场基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "银华日利ETF",
+   "SECURITY_CODE": "511880",
+   "URL": "/disclosure/fund/announcement/c/2013-04-14/511880_20130415_1.pdf"
+  }
+ ]
+}

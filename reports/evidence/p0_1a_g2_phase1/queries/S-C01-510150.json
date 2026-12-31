@@ -1,0 +1,65 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "510150",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2018-07-01",
+  "END_DATE": "2018-09-30",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2018-08-28",
+   "ORG_BULLETIN_TYPE_DESC": "半年报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "1",
+   "TITLE": "上证消费80交易型开放式指数证券投资基金2018年半年度报告",
+   "FUND_EXPANSION_ABBR": "消费ETF招商",
+   "SECURITY_CODE": "510150",
+   "URL": "/disclosure/fund/announcement/c/2018-08-27/510150_2018_z.pdf"
+  },
+  {
+   "SSEDATE": "2018-07-20",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "2",
+   "TITLE": "上证消费80交易型开放式指数证券投资基金更新的招募说明书（二零一八年第二号）",
+   "FUND_EXPANSION_ABBR": "消费ETF招商",
+   "SECURITY_CODE": "510150",
+   "URL": "/disclosure/fund/announcement/c/2018-07-19/510150_20180720_1.pdf"
+  },
+  {
+   "SSEDATE": "2018-07-20",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "3",
+   "TITLE": "上证消费80交易型开放式指数证券投资基金更新的招募说明书摘要（二零一八年第二号）",
+   "FUND_EXPANSION_ABBR": "消费ETF招商",
+   "SECURITY_CODE": "510150",
+   "URL": "/disclosure/fund/announcement/c/2018-07-19/510150_20180720_2.pdf"
+  },
+  {
+   "SSEDATE": "2018-07-19",
+   "ORG_BULLETIN_TYPE_DESC": "季报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "4",
+   "TITLE": "上证消费80交易型开放式指数证券投资基金2018年第2季度报告",
+   "FUND_EXPANSION_ABBR": "消费ETF招商",
+   "SECURITY_CODE": "510150",
+   "URL": "/disclosure/fund/announcement/c/2018-07-18/510150_20180719_1.pdf"
+  }
+ ]
+}

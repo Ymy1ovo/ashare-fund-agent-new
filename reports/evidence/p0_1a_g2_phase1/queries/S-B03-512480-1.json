@@ -1,0 +1,115 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512480",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-03-10",
+  "END_DATE": "2021-04-10",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2021-04-06",
+   "ORG_BULLETIN_TYPE_DESC": "更新的招募说明书",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "1",
+   "TITLE": "国联安中证全指半导体产品与设备交易型开放式指数证券投资基金招募说明书（更新）",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-04-06/512480_20210406_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-04-06",
+   "ORG_BULLETIN_TYPE_DESC": "更新的招募说明书",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "2",
+   "TITLE": "国联安中证全指半导体产品与设备交易型开放式指数证券投资基金基金产品资料概要更新",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-04-06/512480_20210406_2.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "国联安基金管理有限公司关于旗下指数基金根据《公开募集证券投资基金运作指引第3 号——指数基金指引》修改基金合同部分条款的公告",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/512480_20210331_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "国联安中证全指半导体产品与设备交易型开放式指数证券投资基金基金合同",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/512480_20210331_2.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "年报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "5",
+   "TITLE": "国联安中证全指半导体产品与设备交易型开放式指数证券投资基金2020年年度报告",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/512480_20210331_3.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-29",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "关于国联安中证全指半导体产品与设备交易型开放式指数证券投资基金基金份额拆分结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-29/512480_20210329_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-24",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "关于国联安中证全指半导体产品与设备交易型开放式指数证券投资基金实施基金份额拆分并调整最小申购、赎回单位的相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-24/512480_20210324_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-23",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "8",
+   "TITLE": "关于国联安中证全指半导体产品与设备交易型开放式指数证券投资基金实施基金份额拆分并调整最小申购、赎回单位的相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-23/512480_20210323_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-17",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "9",
+   "TITLE": "关于国联安中证全指半导体产品与设备交易型开放式指数证券投资基金实施基金份额拆分并调整最小申购、赎回单位的相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "半导体ETF国联安",
+   "SECURITY_CODE": "512480",
+   "URL": "/disclosure/fund/announcement/c/2021-03-17/512480_20210317_1.pdf"
+  }
+ ]
+}

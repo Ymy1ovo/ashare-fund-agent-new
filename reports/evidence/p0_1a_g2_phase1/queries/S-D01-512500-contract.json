@@ -1,0 +1,35 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "基金合同",
+  "SECURITY_CODE": "512500",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2014-09-01",
+  "END_DATE": "2015-06-30",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2015-05-06",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "华夏中证500交易型开放式指数证券投资基金基金合同生效公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-05-06/512500_20150506_1.pdf"
+  }
+ ]
+}

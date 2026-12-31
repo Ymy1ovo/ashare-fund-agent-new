@@ -1,0 +1,95 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512070",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-08-25",
+  "END_DATE": "2021-09-20",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2021-09-15",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "易方达基金管理有限公司旗下部分ETF增加东方财富证券为申购赎回代办证券公司的公告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-09-15/512070_20210915_1_HSiE3i9i.pdf"
+  },
+  {
+   "SSEDATE": "2021-09-13",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "易方达基金管理有限公司关于易方达沪深300非银行金融交易型开放式指数证券投资基金基金份额拆分结果及场内份额恢复交易和申购、赎回业务的公告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-09-13/512070_20210913_1_amxxQbFA.pdf"
+  },
+  {
+   "SSEDATE": "2021-09-09",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "易方达基金管理有限公司关于易方达沪深300非银行金融交易型开放式指数证券投资基金实施基金份额拆分业务及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-09-09/512070_20210909_1_TjrQk5xC.pdf"
+  },
+  {
+   "SSEDATE": "2021-09-07",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "易方达基金管理有限公司关于易方达沪深300非银行金融交易型开放式指数证券投资基金实施基金份额拆分业务及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-09-07/512070_20210907_1_lxvRtFA0.pdf"
+  },
+  {
+   "SSEDATE": "2021-09-01",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "易方达基金管理有限公司关于易方达沪深300非银行金融交易型开放式指数证券投资基金实施基金份额拆分业务及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-09-01/512070_20210901_1_u96lvGEP.pdf"
+  },
+  {
+   "SSEDATE": "2021-08-28",
+   "ORG_BULLETIN_TYPE_DESC": "半年报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "6",
+   "TITLE": "易方达沪深300非银行金融交易型开放式指数证券投资基金2021年中期报告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-08-28/512070_20210828_1_ABbFNXUt.pdf"
+  },
+  {
+   "SSEDATE": "2021-08-28",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "易方达基金管理有限公司旗下基金2021年中期报告提示性公告",
+   "FUND_EXPANSION_ABBR": "证券保险ETF易方达",
+   "SECURITY_CODE": "512070",
+   "URL": "/disclosure/fund/announcement/c/new/2021-08-28/512070_20210828_2_QkPMh4Ux.pdf"
+  }
+ ]
+}

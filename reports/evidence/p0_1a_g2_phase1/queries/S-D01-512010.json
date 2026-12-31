@@ -1,0 +1,205 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512010",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2013-04-01",
+  "END_DATE": "2013-11-30",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2013-11-28",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "易方达基金管理有限公司关于新增东北证券为易方达沪深300医药卫生交易型开放式指数证券投资基金申购赎回代办证券公司的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-11-28/512010_20131128_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-11-12",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "易方达基金管理有限公司关于新增银河证券为易方达沪深300医药卫生交易型开放式指数证券投资基金申购赎回代办证券公司的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-11-11/512010_20131112_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-10-28",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "易方达基金管理有限公司关于新增中投证券为易方达沪深300医药卫生交易型开放式指数证券投资基金申购赎回代办证券公司的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-10-27/512010_20131028_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-10-25",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "易方达基金管理有限公司关于易方达沪深300医药卫生交易型开放式指数证券投资基金场外日常申购、赎回业务的提示性公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-10-25/512010_20131025_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-10-23",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金开放日常申购、赎回业务的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-10-23/512010_20131023_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-10-23",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金上市交易公告书暨开放日常申购赎回公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-10-23/512010_20131023_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-09-24",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金合同生效公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-09-24/512010_20130924_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-09-11",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "8",
+   "TITLE": "易方达基金管理有限公司关于增加易方达沪深300医药卫生交易型开放式指数证券投资基金网下现金发售机构和网下股票发售机构的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-09-10/512010_20130911_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-09-11",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "9",
+   "TITLE": "易方达基金管理有限公司关于易方达沪深300医药卫生交易型开放式指数证券投资基金发售时间的提示性公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-09-10/512010_20130911_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-09-09",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "10",
+   "TITLE": "易方达基金管理有限公司关于增加易方达沪深300医药卫生交易型开放式指数证券投资基金网下现金发售机构和网下股票发售机构的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-09-08/512010_20130909_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-09-02",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "11",
+   "TITLE": "易方达基金管理有限公司关于增加易方达沪深300医药卫生交易型开放式指数证券投资基金网下现金发售代理机构和网下股票发售代理机构的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-09-01/512010_20130902_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-27",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "12",
+   "TITLE": "易方达基金管理有限公司关于增加易方达沪深300医药卫生交易型开放式指数证券投资基金网下现金发售代理机构和网下股票发售代理机构的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-26/512010_20130827_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-26",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "13",
+   "TITLE": "易方达基金管理有限公司关于增加易方达沪深300医药卫生交易型开放式指数证券投资基金网下现金发售代理机构和网下股票发售代理机构的公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-26/512010_20130826_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-21",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "14",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金基金份额发售公告",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-21/512010_20130821_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-21",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "15",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金基金合同摘要",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-21/512010_20130821_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-21",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "16",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金基金合同",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-21/512010_20130821_3.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-21",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "17",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金托管协议",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-21/512010_20130821_4.pdf"
+  },
+  {
+   "SSEDATE": "2013-08-21",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "18",
+   "TITLE": "易方达沪深300医药卫生交易型开放式指数证券投资基金招募说明书",
+   "FUND_EXPANSION_ABBR": "医药ETF易方达",
+   "SECURITY_CODE": "512010",
+   "URL": "/disclosure/fund/announcement/c/2013-08-21/512010_20130821_5.pdf"
+  }
+ ]
+}

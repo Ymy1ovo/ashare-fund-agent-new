@@ -1,0 +1,85 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "510180",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2009-05-01",
+  "END_DATE": "2009-06-05",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2009-05-21",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "华安基金管理有限公司关于180ETF恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2009-05-21/510180_20090521_1.pdf"
+  },
+  {
+   "SSEDATE": "2009-05-20",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "华安基金管理有限公司关于180ETF份额拆分结果的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2009-05-20/510180_20090520_1.pdf"
+  },
+  {
+   "SSEDATE": "2009-05-18",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "华安基金管理有限公司关于180ETF实施份额拆分和修改基金合同的提示性公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2009-05-18/510180_20090518_1.pdf"
+  },
+  {
+   "SSEDATE": "2009-05-13",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "华安基金管理有限公司关于新增中信金通有限责任公司代销180ETF的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2009-05-13/510180_20090513_1.pdf"
+  },
+  {
+   "SSEDATE": "2009-05-13",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "华安基金管理有限公司关于180ETF实施份额拆分和修改基金合同的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2009-05-13/510180_20090513_2.pdf"
+  },
+  {
+   "SSEDATE": "2009-05-07",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "华安基金管理有限公司关于新增江南证券有限责任公司代销180ETF的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2009-05-07/510180_20090507_1.pdf"
+  }
+ ]
+}

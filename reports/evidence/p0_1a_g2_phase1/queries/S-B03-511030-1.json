@@ -1,0 +1,55 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "511030",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-01-01",
+  "END_DATE": "2021-01-20",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2021-01-11",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "关于平安中债-中高等级公司债利差因子交易型开放式指数证券投资基金基金份额拆分结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "公司债ETF平安",
+   "SECURITY_CODE": "511030",
+   "URL": "/disclosure/fund/announcement/c/2021-01-11/511030_20210111_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-01-07",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "关于平安中债-中高等级公司债利差因子交易型开放式指数证券投资基金实施份额拆分及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "公司债ETF平安",
+   "SECURITY_CODE": "511030",
+   "URL": "/disclosure/fund/announcement/c/2021-01-06/511030_20210107_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-01-04",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "关于平安中债-中高等级公司债利差因子交易型开放式指数证券投资基金实施份额拆分及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "公司债ETF平安",
+   "SECURITY_CODE": "511030",
+   "URL": "/disclosure/fund/announcement/c/2021-01-04/511030_20210104_1.pdf"
+  }
+ ]
+}

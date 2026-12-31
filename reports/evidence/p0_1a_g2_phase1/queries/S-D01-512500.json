@@ -1,0 +1,115 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512500",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2015-01-01",
+  "END_DATE": "2015-06-30",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2015-05-26",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "华夏基金管理有限公司关于华夏中证500交易型开放式指数证券投资基金基金份额折算结果的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-05-26/512500_20150526_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-05-26",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "华夏中证500交易型开放式指数证券投资基金开放日常申购、赎回业务的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-05-26/512500_20150526_2.pdf"
+  },
+  {
+   "SSEDATE": "2015-05-26",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "3",
+   "TITLE": "华夏中证500交易型开放式指数证券投资基金上市交易公告书",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-05-26/512500_20150526_3.pdf"
+  },
+  {
+   "SSEDATE": "2015-05-20",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "华夏基金管理有限公司关于华夏中证500交易型开放式指数证券投资基金基金份额折算的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-05-19/512500_20150520_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-05-06",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "华夏中证500交易型开放式指数证券投资基金基金合同生效公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-05-06/512500_20150506_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-15",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "华夏基金管理有限公司关于华夏中证500交易型开放式指数证券投资基金新增发售代理机构的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-14/512500_20150415_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-08",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "华夏基金管理有限公司关于华夏中证500交易型开放式指数证券投资基金新增上海证券有限责任公司为发售代理机构的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-07/512500_20150408_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-03-30",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "8",
+   "TITLE": "华夏中证500交易型开放式指数证券投资基金招募说明书",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-03-31/512500_20150330_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-03-30",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "9",
+   "TITLE": "华夏中证500交易型开放式指数证券投资基金基金份额发售公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF华夏",
+   "SECURITY_CODE": "512500",
+   "URL": "/disclosure/fund/announcement/c/2015-03-31/512500_20150330_2.pdf"
+  }
+ ]
+}

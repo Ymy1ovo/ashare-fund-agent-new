@@ -1,0 +1,105 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512100",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2022-08-20",
+  "END_DATE": "2022-09-15",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2022-09-09",
+   "ORG_BULLETIN_TYPE_DESC": "重大关联交易事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "南方基金管理股份有限公司关于旗下基金投资关联方承销证券的关联交易公告",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-09-09/512100_20220909_1_FfE0uETM.pdf"
+  },
+  {
+   "SSEDATE": "2022-09-05",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "2",
+   "TITLE": "关于南方中证1000交易型开放式指数证券投资基金基金份额合并结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-09-05/512100_20220905_1_UJdHwEYe.pdf"
+  },
+  {
+   "SSEDATE": "2022-09-02",
+   "ORG_BULLETIN_TYPE_DESC": "更新招募类/产品资料概要公告及文件",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "3",
+   "TITLE": "南方中证1000交易型开放式指数证券投资基金基金产品资料概要更新",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-09-02/512100_20220902_1_n5AVwQIR.pdf"
+  },
+  {
+   "SSEDATE": "2022-09-02",
+   "ORG_BULLETIN_TYPE_DESC": "更新招募类/产品资料概要公告及文件",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "4",
+   "TITLE": "南方中证1000交易型开放式指数证券投资基金招募说明书（2022年9月更新）",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-09-02/512100_20220902_2_ii5p4ach.pdf"
+  },
+  {
+   "SSEDATE": "2022-09-01",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "关于南方中证1000交易型开放式指数证券投资基金实施基金份额合并及调整最小申购、赎回单位相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-09-01/512100_20220901_1_3EvmduvU.pdf"
+  },
+  {
+   "SSEDATE": "2022-08-31",
+   "ORG_BULLETIN_TYPE_DESC": "中期报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "6",
+   "TITLE": "南方中证1000交易型开放式指数证券投资基金2022年中期报告",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-08-31/512100_20220831_1_7tsgbhBL.pdf"
+  },
+  {
+   "SSEDATE": "2022-08-26",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "关于南方中证1000交易型开放式指数证券投资基金实施基金份额合并及调整最小申购、赎回单位相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-08-26/512100_20220826_1_DvbMgABI.pdf"
+  },
+  {
+   "SSEDATE": "2022-08-24",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "8",
+   "TITLE": "关于南方中证1000交易型开放式指数证券投资基金实施基金份额合并及调整最小申购、赎回单位相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "中证1000ETF南方",
+   "SECURITY_CODE": "512100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-08-24/512100_20220824_1_x5QccCZk.pdf"
+  }
+ ]
+}

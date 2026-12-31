@@ -1,0 +1,135 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "510500",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2015-04-01",
+  "END_DATE": "2015-04-30",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2015-04-21",
+   "ORG_BULLETIN_TYPE_DESC": "季报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "1",
+   "TITLE": "中证500交易型开放式指数证券投资基金2015年第1季度报告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-20/510500_2015_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-15",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金恢复交易的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-14/510500_20150415_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-15",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金份额折算结果及恢复交易和申购赎回公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-15/510500_20150415_2.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-13",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金实施基金份额折算及相关业务安排的第五次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-12/510500_20150413_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金实施基金份额折算及相关业务安排的第四次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-09/510500_20150410_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-09",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金实施基金份额折算及相关业务安排的第三次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-08/510500_20150409_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-08",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金实施基金份额折算及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-07/510500_20150408_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-07",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "8",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金实施基金份额折算及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-06/510500_20150407_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-03",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "9",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金实施基金份额折算及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-03/510500_20150403_1.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-03",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "10",
+   "TITLE": "关于中证500交易型开放式指数证券投资基金暂停交易的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-03/510500_20150403_2.pdf"
+  },
+  {
+   "SSEDATE": "2015-04-03",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "11",
+   "TITLE": "中证500交易型开放式指数证券投资基金因份额折算暂停申购赎回业务的公告",
+   "FUND_EXPANSION_ABBR": "中证500ETF南方",
+   "SECURITY_CODE": "510500",
+   "URL": "/disclosure/fund/announcement/c/2015-04-03/510500_20150403_3.pdf"
+  }
+ ]
+}

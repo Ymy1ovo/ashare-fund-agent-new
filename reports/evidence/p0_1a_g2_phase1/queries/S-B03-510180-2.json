@@ -1,0 +1,125 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "510180",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2013-12-01",
+  "END_DATE": "2014-01-10",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2013-12-23",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金恢复交易的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-22/510180_20131223_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-23",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金基金份额合并结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-22/510180_20131223_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-19",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金实施基金份额合并及相关业务安排的第五次提示性公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-18/510180_20131219_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-18",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金实施基金份额合并及相关业务安排的第四次提示性公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-17/510180_20131218_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-17",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金实施基金份额合并及相关业务安排的第三次提示性公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-17/510180_20131217_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-16",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金实施基金份额合并及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-15/510180_20131216_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-13",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金实施基金份额合并及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-12/510180_20131213_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-12",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "8",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金实施基金份额合并及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-11/510180_20131212_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-12",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "9",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金暂停申购和赎回的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-11/510180_20131212_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-12-12",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "10",
+   "TITLE": "华安基金管理有限公司关于上证180交易型开放式指数证券投资基金暂停交易的公告",
+   "FUND_EXPANSION_ABBR": "上证180ETF华安",
+   "SECURITY_CODE": "510180",
+   "URL": "/disclosure/fund/announcement/c/2013-12-11/510180_20131212_3.pdf"
+  }
+ ]
+}

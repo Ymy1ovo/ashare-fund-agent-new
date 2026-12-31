@@ -1,0 +1,95 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "513100",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2012-12-01",
+  "END_DATE": "2013-06-15",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2013-05-22",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金暂停申购、赎回业务的公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-05-21/513100_20130522_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-05-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金开放日常申购、赎回业务公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-05-09/513100_20130510_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-04-10",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "3",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金份额发售公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-04-10/513100_20130410_1.pdf"
+  },
+  {
+   "SSEDATE": "2013-04-10",
+   "ORG_BULLETIN_TYPE_DESC": "发行",
+   "BULLETIN_TYPE_DESC": "募集(基金)",
+   "NUM": "4",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金招募说明书",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-04-10/513100_20130410_2.pdf"
+  },
+  {
+   "SSEDATE": "2013-04-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金基金合同",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-04-10/513100_20130410_3.pdf"
+  },
+  {
+   "SSEDATE": "2013-04-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金基金合同摘要",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-04-10/513100_20130410_4.pdf"
+  },
+  {
+   "SSEDATE": "2013-04-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金托管协议",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/2013-04-10/513100_20130410_5.pdf"
+  }
+ ]
+}

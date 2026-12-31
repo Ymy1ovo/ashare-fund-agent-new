@@ -1,0 +1,185 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "511020",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-01-01",
+  "END_DATE": "2021-12-31",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2021-11-04",
+   "ORG_BULLETIN_TYPE_DESC": "收益分配",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "1",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金分红公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-11-04/511020_20211104_1_whxe31Yg.pdf"
+  },
+  {
+   "SSEDATE": "2021-10-27",
+   "ORG_BULLETIN_TYPE_DESC": "季报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "2",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2021年第3季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-10-27/511020_20211027_1_u2VO4nh0.pdf"
+  },
+  {
+   "SSEDATE": "2021-08-31",
+   "ORG_BULLETIN_TYPE_DESC": "半年报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "3",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2021年中期报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-08-31/511020_20210831_1_Qq80KEUJ.pdf"
+  },
+  {
+   "SSEDATE": "2021-07-21",
+   "ORG_BULLETIN_TYPE_DESC": "季报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "4",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2021年第2季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-07-21/511020_20210721_1_72cMVa1N.pdf"
+  },
+  {
+   "SSEDATE": "2021-06-01",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "平安基金管理有限公司关于设立北京分公司的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-06-01/511020_20210601_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-05-31",
+   "ORG_BULLETIN_TYPE_DESC": "更新的招募说明书",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "6",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金招募说明书（更新）",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-05-31/511020_20210531_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-05-31",
+   "ORG_BULLETIN_TYPE_DESC": "更新的招募说明书",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "7",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金基金产品资料概要更新",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-05-31/511020_20210531_2.pdf"
+  },
+  {
+   "SSEDATE": "2021-04-22",
+   "ORG_BULLETIN_TYPE_DESC": "季报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "8",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2021年第1季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-04-22/511020_20210422_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-04-14",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "9",
+   "TITLE": "平安基金管理有限公司关于直销账户名称变更的公告 ",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-04-14/511020_20210414_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "年报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "10",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2020年年度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/511020_20210331_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "11",
+   "TITLE": "平安基金管理有限公司关于公司旗下部分指数基金根据《公开募集证券投资基金运作指引第3号——指数基金指引》修改基金合同部分条款的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/511020_20210331_2.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "12",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金基金合同",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/511020_20210331_3.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "13",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金招募说明书（更新）",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/511020_20210331_4.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "14",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金基金产品资料概要（更新）",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2021-03-31/511020_20210331_5.pdf"
+  },
+  {
+   "SSEDATE": "2021-03-03",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "15",
+   "TITLE": "平安基金管理有限公司高级管理人员变更公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/2021-03-03/511020_20210303_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-01-22",
+   "ORG_BULLETIN_TYPE_DESC": "季报",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "16",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2020年第4季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/2021-01-21/511020_20210122_1.pdf"
+  }
+ ]
+}

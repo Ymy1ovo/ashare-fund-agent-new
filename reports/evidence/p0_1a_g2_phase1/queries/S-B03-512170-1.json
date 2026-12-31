@@ -1,0 +1,65 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "512170",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-02-01",
+  "END_DATE": "2021-03-05",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2021-02-25",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "关于华宝中证医疗交易型开放式指数证券投资基金基金份额拆分结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "医疗ETF华宝",
+   "SECURITY_CODE": "512170",
+   "URL": "/disclosure/fund/announcement/c/2021-02-25/512170_20210225_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-02-23",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "关于华宝中证医疗交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "医疗ETF华宝",
+   "SECURITY_CODE": "512170",
+   "URL": "/disclosure/fund/announcement/c/2021-02-22/512170_20210223_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-02-18",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "关于华宝中证医疗交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "医疗ETF华宝",
+   "SECURITY_CODE": "512170",
+   "URL": "/disclosure/fund/announcement/c/2021-02-10/512170_20210218_1.pdf"
+  },
+  {
+   "SSEDATE": "2021-02-08",
+   "ORG_BULLETIN_TYPE_DESC": "其他",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "关于华宝中证医疗交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "医疗ETF华宝",
+   "SECURITY_CODE": "512170",
+   "URL": "/disclosure/fund/announcement/c/2021-02-07/512170_20210208_1.pdf"
+  }
+ ]
+}

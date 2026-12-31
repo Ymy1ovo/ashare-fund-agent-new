@@ -1,0 +1,85 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "513100",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2021-12-25",
+  "END_DATE": "2022-01-25",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2022-01-24",
+   "ORG_BULLETIN_TYPE_DESC": "季度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "1",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金2021年第4季度报告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-24/513100_20220124_1_bo1IHEzu.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-14",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "2",
+   "TITLE": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金基金份额拆分结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-14/513100_20220114_1_3BhgkjWG.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-12",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-12/513100_20220112_1_TXJHo3tN.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-12",
+   "ORG_BULLETIN_TYPE_DESC": "ETF申购赎回",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "4",
+   "TITLE": "纳斯达克100交易型开放式指数证券投资基金暂停申购、赎回业务的公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-12/513100_20220112_2_rcVjGLLE.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-07",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-07/513100_20220107_1_WHozMqTz.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-04",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "国泰基金管理有限公司关于纳斯达克100交易型开放式指数证券投资基金实施基金份额拆分及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "纳指ETF国泰",
+   "SECURITY_CODE": "513100",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-04/513100_20220104_1_0U96WMU8.pdf"
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "513030",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2025-01-10",
+  "END_DATE": "2025-02-10",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2025-02-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-10/513030_20250210_KM3V.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-10",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "2",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-10/513030_20250210_MP4Z.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-07",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "3",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-07/513030_20250207_5HVM.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-07",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-07/513030_20250207_YHY3.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-06",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-06/513030_20250206_6UQM.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-06",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "6",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-06/513030_20250206_FEWM.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-05",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "7",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-05/513030_20250205_A6EG.pdf"
+  },
+  {
+   "SSEDATE": "2025-02-05",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "8",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-02-05/513030_20250205_ESG4.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-27",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "9",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-27/513030_20250127_1290.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-27",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "10",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-27/513030_20250127_T36H.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-24",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "11",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-24/513030_20250124_MBT3.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-23",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "12",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-23/513030_20250123_HU9P.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-22",
+   "ORG_BULLETIN_TYPE_DESC": "季度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "13",
+   "TITLE": "华安国际龙头（DAX）交易型开放式指数证券投资基金2024年第4季度报告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-22/513030_20250122_19YD.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-22",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "14",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-22/513030_20250122_MTBI.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-22",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "15",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-22/513030_20250122_SRL0.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-21",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "16",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-21/513030_20250121_5F8R.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-21",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "17",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-21/513030_20250121_DF91.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-20",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "18",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-20/513030_20250120_3FU9.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-20",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "19",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-20/513030_20250120_E3LZ.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-17",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "20",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-17/513030_20250117_E3TZ.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-17",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "21",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-17/513030_20250117_V2R5.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-16",
+   "ORG_BULLETIN_TYPE_DESC": "停复牌",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "22",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示及临时停牌公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-16/513030_20250116_75TP.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-16",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "23",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-16/513030_20250116_NUV6.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-15",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "24",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-15/513030_20250115_42MB.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-15",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "25",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-15/513030_20250115_RTF7.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-14",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "26",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-14/513030_20250114_VCXD.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-13",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "27",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-13/513030_20250113_4QIU.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-13",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "28",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-13/513030_20250113_R5IX.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-10",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "29",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-10/513030_20250110_05T7.pdf"
+  },
+  {
+   "SSEDATE": "2025-01-10",
+   "ORG_BULLETIN_TYPE_DESC": "提示性公告",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "30",
+   "TITLE": "华安基金管理有限公司关于华安国际龙头(DAX)交易型开放式指数证券投资基金二级市场交易价格溢价风险提示公告",
+   "FUND_EXPANSION_ABBR": "德国ETF华安",
+   "SECURITY_CODE": "513030",
+   "URL": "/disclosure/fund/announcement/c/new/2025-01-10/513030_20250110_WRBB.pdf"
+  }
+ ]
+}

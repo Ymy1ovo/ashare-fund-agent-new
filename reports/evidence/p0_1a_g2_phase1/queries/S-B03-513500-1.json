@@ -1,0 +1,95 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "513500",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2022-03-15",
+  "END_DATE": "2022-04-10",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2022-03-30",
+   "ORG_BULLETIN_TYPE_DESC": "年度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "1",
+   "TITLE": "博时标普500交易型开放式指数证券投资基金2021年年度报告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-30/513500_20220330_1_6Y8nAFck.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-30",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "2",
+   "TITLE": "博时基金管理有限公司关于博时标普500交易型开放式指数证券投资基金基金份额拆分结果及恢复交易和申购、赎回的公告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-30/513500_20220330_2_VODYJTry.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-28",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "3",
+   "TITLE": "博时基金管理有限公司关于博时标普500交易型开放式指数证券投资基金基金份额拆分及相关业务安排的第二次提示性公告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-28/513500_20220328_1_QkaaEKYm.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-25",
+   "ORG_BULLETIN_TYPE_DESC": "代办券商变更",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "4",
+   "TITLE": "关于博时基金管理有限公司旗下部分基金新增湘财证券股份有限公司为申购、赎回代办券商的公告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-25/513500_20220325_1_m6uOdct7.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-23",
+   "ORG_BULLETIN_TYPE_DESC": "代办券商变更",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "5",
+   "TITLE": "关于博时基金管理有限公司旗下部分基金新增长城证券股份有限公司为申购、赎回代办券商的公告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-23/513500_20220323_1_eDQXy8Yv.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-23",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "6",
+   "TITLE": "博时基金管理有限公司关于博时标普500交易型开放式指数证券投资基金基金份额拆分及相关业务安排的第一次提示性公告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-23/513500_20220323_2_7jMcFyyz.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-18",
+   "ORG_BULLETIN_TYPE_DESC": "基金折算/拆分",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "7",
+   "TITLE": "博时基金管理有限公司关于博时标普500交易型开放式指数证券投资基金基金份额拆分及相关业务安排的公告",
+   "FUND_EXPANSION_ABBR": "标普500ETF博时",
+   "SECURITY_CODE": "513500",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-18/513500_20220318_1_ZwC16pmA.pdf"
+  }
+ ]
+}

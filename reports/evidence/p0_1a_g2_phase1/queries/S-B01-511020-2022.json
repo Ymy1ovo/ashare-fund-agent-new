@@ -1,0 +1,215 @@
+{
+ "endpoint": "https://query.sse.com.cn/commonQuery.do",
+ "params": {
+  "isPagination": "true",
+  "pageHelp.pageSize": "50",
+  "pageHelp.pageNo": "1",
+  "pageHelp.beginPage": "1",
+  "pageHelp.cacheSize": "1",
+  "pageHelp.endPage": "1",
+  "type": "inParams",
+  "sqlId": "COMMON_PL_JJXX_JJGG_NEW_L",
+  "TITLE": "",
+  "SECURITY_CODE": "511020",
+  "BULLETIN_TYPE": "",
+  "START_DATE": "2022-01-01",
+  "END_DATE": "2022-12-31",
+  "DATE_DESC": "1",
+  "DATE_ASC": "",
+  "CODE_DESC": "",
+  "CODE_ASC": ""
+ },
+ "status": 200,
+ "data": [
+  {
+   "SSEDATE": "2022-11-17",
+   "ORG_BULLETIN_TYPE_DESC": "营销活动",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "1",
+   "TITLE": "平安基金管理有限公司关于旗下基金新增华金证券股份有限公司为申购赎回代办机构的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-11-17/511020_20221117_7TXH.pdf"
+  },
+  {
+   "SSEDATE": "2022-11-11",
+   "ORG_BULLETIN_TYPE_DESC": "基金管理人其它公告",
+   "BULLETIN_TYPE_DESC": "基金管理人公告(基金)",
+   "NUM": "2",
+   "TITLE": "平安基金管理有限公司关于终止与国开证券股份有限公司相关销售业务的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-11-11/511020_20221111_NY9I.pdf"
+  },
+  {
+   "SSEDATE": "2022-10-26",
+   "ORG_BULLETIN_TYPE_DESC": "季度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "3",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2022年第3季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-10-26/511020_20221026_1_vMYNEgG9.pdf"
+  },
+  {
+   "SSEDATE": "2022-10-25",
+   "ORG_BULLETIN_TYPE_DESC": "投资者服务",
+   "BULLETIN_TYPE_DESC": "基金管理人公告(基金)",
+   "NUM": "4",
+   "TITLE": "平安基金管理有限公司关于提醒投资者防范不法分子冒用“平安基金”名义进行诈骗的风险提示",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-10-25/511020_20221025_1_QgtrJ7oT.pdf"
+  },
+  {
+   "SSEDATE": "2022-08-31",
+   "ORG_BULLETIN_TYPE_DESC": "中期报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "5",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2022年中期报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-08-31/511020_20220831_1_SOIkV6Iy.pdf"
+  },
+  {
+   "SSEDATE": "2022-08-24",
+   "ORG_BULLETIN_TYPE_DESC": "基金管理人其它公告",
+   "BULLETIN_TYPE_DESC": "基金管理人公告(基金)",
+   "NUM": "6",
+   "TITLE": "平安基金管理有限公司关于设立上海分公司的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-08-24/511020_20220824_1_FBjjQZIE.pdf"
+  },
+  {
+   "SSEDATE": "2022-07-21",
+   "ORG_BULLETIN_TYPE_DESC": "季度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "7",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2022年第2季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-07-21/511020_20220721_1_UTGbjaim.pdf"
+  },
+  {
+   "SSEDATE": "2022-06-22",
+   "ORG_BULLETIN_TYPE_DESC": "更新招募类/产品资料概要公告及文件",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "8",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金基金产品资料概要更新",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-06-22/511020_20220622_1_T7cN5CWN.pdf"
+  },
+  {
+   "SSEDATE": "2022-06-18",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "9",
+   "TITLE": "平安基金管理有限公司关于旗下管理的上海证券交易所上市ETF实施申赎业务多码合一的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-06-18/511020_20220618_1_hM3o0iCs.pdf"
+  },
+  {
+   "SSEDATE": "2022-05-31",
+   "ORG_BULLETIN_TYPE_DESC": "更新招募类/产品资料概要公告及文件",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "10",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金招募说明书（更新）",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-05-31/511020_20220531_1_tncX8i5M.pdf"
+  },
+  {
+   "SSEDATE": "2022-05-31",
+   "ORG_BULLETIN_TYPE_DESC": "更新招募类/产品资料概要公告及文件",
+   "BULLETIN_TYPE_DESC": "基金运作(基金)",
+   "NUM": "11",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金基金产品资料概要更新",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-05-31/511020_20220531_2_8m4jZxsp.pdf"
+  },
+  {
+   "SSEDATE": "2022-04-22",
+   "ORG_BULLETIN_TYPE_DESC": "季度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "12",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2022年第1季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-04-22/511020_20220422_1_azhfaf4C.pdf"
+  },
+  {
+   "SSEDATE": "2022-04-07",
+   "ORG_BULLETIN_TYPE_DESC": "代办券商变更",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "13",
+   "TITLE": "平安基金管理有限公司关于旗下基金新增东吴证券股份有限公司为申购赎回代办机构的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-04-07/511020_20220407_1_TiT0J6lF.pdf"
+  },
+  {
+   "SSEDATE": "2022-04-02",
+   "ORG_BULLETIN_TYPE_DESC": "基金管理人其它公告",
+   "BULLETIN_TYPE_DESC": "基金管理人公告(基金)",
+   "NUM": "14",
+   "TITLE": "平安基金管理有限公司关于调整公司旗下公募基金产品风险评级相关事项的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-04-02/511020_20220402_1_JdV9oPIK.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-31",
+   "ORG_BULLETIN_TYPE_DESC": "年度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "15",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2021年年度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-31/511020_20220331_1_RaTN2ozr.pdf"
+  },
+  {
+   "SSEDATE": "2022-03-22",
+   "ORG_BULLETIN_TYPE_DESC": "营销活动",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "16",
+   "TITLE": "平安基金管理有限公司关于旗下基金新增华安证券股份有限公司为申购赎回代办机构的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-03-22/511020_20220322_1_bdECkkfC.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-24",
+   "ORG_BULLETIN_TYPE_DESC": "季度报告",
+   "BULLETIN_TYPE_DESC": "定期报告(基金)",
+   "NUM": "17",
+   "TITLE": "平安中证5-10年期国债活跃券交易型开放式指数证券投资基金2021年第4季度报告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-24/511020_20220124_1_vV5RxyI0.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-12",
+   "ORG_BULLETIN_TYPE_DESC": "其他事项",
+   "BULLETIN_TYPE_DESC": "临时报告(基金)",
+   "NUM": "18",
+   "TITLE": "平安基金管理有限公司关于提醒投资者警惕不法分子冒用“平安基金”名义进行诈骗的风险提示",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-12/511020_20220112_1_Jvbp0c4V.pdf"
+  },
+  {
+   "SSEDATE": "2022-01-01",
+   "ORG_BULLETIN_TYPE_DESC": "基金管理人其它公告",
+   "BULLETIN_TYPE_DESC": "基金管理人公告(基金)",
+   "NUM": "19",
+   "TITLE": "关于旗下证券投资基金实施新会计准则等相关事宜的公告",
+   "FUND_EXPANSION_ABBR": "国债ETF平安",
+   "SECURITY_CODE": "511020",
+   "URL": "/disclosure/fund/announcement/c/new/2022-01-01/511020_20220101_1_2UnzMy2T.pdf"
+  }
+ ]
+}
