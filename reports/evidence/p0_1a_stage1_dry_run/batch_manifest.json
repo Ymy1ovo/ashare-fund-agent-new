@@ -1,0 +1,269 @@
+{
+  "batch_id": "p0_1a_stage1_20261231_113309",
+  "stage": "P0-1A Stage 1 offline dry-run",
+  "started_at": "2026-12-31T11:33:09+08:00",
+  "finished_at": "2026-12-31T11:34:01+08:00",
+  "config_version": "p0_1a_stage1_config_v1.0.0",
+  "rule_version": "p0_1a_stage1_rules_v1",
+  "cutoff": "2026-12-30",
+  "cutoff_resolution": {
+    "now_local": "2026-12-31T11:33:09+08:00",
+    "today": "2026-12-31",
+    "close_time": "15:00:00",
+    "timezone": "Asia/Shanghai",
+    "today_is_trading_day": true,
+    "today_complete": false,
+    "cutoff": "2026-12-30",
+    "resolution_rule": "latest trading day strictly before today, or today if today is trading day and now >= 15:00:00+08:00"
+  },
+  "calendar_source": "D:/ymy/jj-agent/data/fund_agent.db::trade_calendar (sqlite mode=ro)",
+  "samples": [
+    {
+      "code": "510300",
+      "exchange": "SSE",
+      "name": "华泰柏瑞沪深300ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "510500",
+      "exchange": "SSE",
+      "name": "南方中证500ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "159915",
+      "exchange": "SZSE",
+      "name": "易方达创业板ETF",
+      "category": "A股宽基"
+    },
+    {
+      "code": "512480",
+      "exchange": "SSE",
+      "name": "国联安半导体ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "512880",
+      "exchange": "SSE",
+      "name": "国泰中证全指证券公司ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "515030",
+      "exchange": "SSE",
+      "name": "华夏中证新能源汽车ETF",
+      "category": "行业主题"
+    },
+    {
+      "code": "513100",
+      "exchange": "SSE",
+      "name": "国泰纳斯达克100(QDII-ETF)",
+      "category": "跨境"
+    },
+    {
+      "code": "513050",
+      "exchange": "SSE",
+      "name": "易方达中证海外中国互联网50(QDII-ETF)",
+      "category": "跨境"
+    },
+    {
+      "code": "518880",
+      "exchange": "SSE",
+      "name": "华安黄金ETF",
+      "category": "黄金"
+    },
+    {
+      "code": "159934",
+      "exchange": "SZSE",
+      "name": "易方达黄金ETF",
+      "category": "黄金"
+    },
+    {
+      "code": "511010",
+      "exchange": "SSE",
+      "name": "国泰上证5年期国债ETF",
+      "category": "债券"
+    },
+    {
+      "code": "511260",
+      "exchange": "SSE",
+      "name": "国泰上证10年期国债ETF",
+      "category": "债券"
+    }
+  ],
+  "sources": {
+    "baostock": {
+      "role": "primary",
+      "interface": "query_history_k_data_plus",
+      "adjustflag_core": "3",
+      "aux_adjusted": false
+    },
+    "sina": {
+      "role": "secondary",
+      "interface": "fund_etf_hist_sina"
+    },
+    "eastmoney_push2": {
+      "enabled": false
+    },
+    "tushare": {
+      "enabled": false
+    }
+  },
+  "request_summary": {
+    "total_requests": 28,
+    "by_source": {
+      "baostock": 15,
+      "sina": 13
+    },
+    "by_source_status": {
+      "baostock": {
+        "OK": 15
+      },
+      "sina": {
+        "OK": 13
+      }
+    },
+    "by_interface": {
+      "baostock:login": 1,
+      "baostock:logout": 1,
+      "baostock:query_history_k_data_plus": 13,
+      "sina:fund_etf_hist_sina": 13
+    },
+    "by_group": {
+      "main": 24,
+      "repeat_check": 2,
+      "session": 2
+    },
+    "rate_limit_events": 0,
+    "skipped_after_rate_limit": 0,
+    "retry_attempts": 0,
+    "eastmoney_push2_calls": 0,
+    "tushare_calls": 0
+  },
+  "raw_summary": {
+    "raw_object_count": 26,
+    "raw_total_bytes": 7287430,
+    "raw_manifest_sha256": "8aee76127b6eeabb5757ee87ea64c082b6fb803754b41b057694c295ed61a07d",
+    "raw_manifest_json_sha256": "05fb3fa060faffadfe3f9bbc08be5c51c0d0290252cd19bb34ecb86bd6177bdc",
+    "raw_files_integrity_verified": 26,
+    "raw_files_sha256_all_match": true
+  },
+  "dataset_summary": {
+    "qualified_days": 34237,
+    "quarantined_scope_dates": 124,
+    "quarantine_entries": 146,
+    "quarantine_manifest_sha256": "021961f36ae6ba4fcdbfa6a87c3ebc5533abc4fb342a19a1abd3eeca20491554",
+    "qualified_dataset_sha256": "c0d2a8f2c765183c56d1d7d93f33d6e9f6d1ae6e3e744d8f872100fe6ce521af"
+  },
+  "invariants": {
+    "qualified_and_quarantine_disjoint": true,
+    "qualified_unique_code_date": true,
+    "qualified_rows_dual_source": true,
+    "qualified_rows_within_cutoff": true,
+    "qualified_rows_no_zero_volume_or_amount": true,
+    "date_accounting_equal": true,
+    "date_accounting_by_etf": {
+      "510300": {
+        "qualified_plus_quarantined": 3548,
+        "union_dates": 3548,
+        "equal": true
+      },
+      "510500": {
+        "qualified_plus_quarantined": 3353,
+        "union_dates": 3353,
+        "equal": true
+      },
+      "159915": {
+        "qualified_plus_quarantined": 3657,
+        "union_dates": 3657,
+        "equal": true
+      },
+      "512480": {
+        "qualified_plus_quarantined": 1835,
+        "union_dates": 1835,
+        "equal": true
+      },
+      "512880": {
+        "qualified_plus_quarantined": 2525,
+        "union_dates": 2525,
+        "equal": true
+      },
+      "515030": {
+        "qualified_plus_quarantined": 1658,
+        "union_dates": 1658,
+        "equal": true
+      },
+      "513100": {
+        "qualified_plus_quarantined": 3315,
+        "union_dates": 3315,
+        "equal": true
+      },
+      "513050": {
+        "qualified_plus_quarantined": 2416,
+        "union_dates": 2416,
+        "equal": true
+      },
+      "518880": {
+        "qualified_plus_quarantined": 3265,
+        "union_dates": 3265,
+        "equal": true
+      },
+      "159934": {
+        "qualified_plus_quarantined": 3172,
+        "union_dates": 3172,
+        "equal": true
+      },
+      "511010": {
+        "qualified_plus_quarantined": 3347,
+        "union_dates": 3347,
+        "equal": true
+      },
+      "511260": {
+        "qualified_plus_quarantined": 2270,
+        "union_dates": 2270,
+        "equal": true
+      }
+    },
+    "raw_files_sha256_verified_count": 26,
+    "raw_files_sha256_all_match": true,
+    "forward_filled_rows": 0,
+    "imputed_zero_rows": 0,
+    "silent_source_selected_rows": 0,
+    "invariants_passed": true
+  },
+  "files": {
+    "qualified_daily.csv": {
+      "sha256": "c0d2a8f2c765183c56d1d7d93f33d6e9f6d1ae6e3e744d8f872100fe6ce521af",
+      "bytes": 7232973
+    },
+    "quarantine_manifest.csv": {
+      "sha256": "021961f36ae6ba4fcdbfa6a87c3ebc5533abc4fb342a19a1abd3eeca20491554",
+      "bytes": 50322
+    },
+    "quarantine_reason_summary.csv": {
+      "sha256": "0bec1e9e1db0b7f98ad5932d441f9883ad36d005984bb0ef29bc7da683f36784",
+      "bytes": 1812
+    },
+    "coverage_summary.csv": {
+      "sha256": "b71afe6cfc4284394103657f1bdd12fe3d254d9891929c9b528a77524c298fc8",
+      "bytes": 3943
+    },
+    "request_log.csv": {
+      "sha256": "313e0fbcf8c1c0381432146ffd7c2306e3b6852be267adcf1c475f4e92b32c1e",
+      "bytes": 14377
+    },
+    "raw_manifest.csv": {
+      "sha256": "8aee76127b6eeabb5757ee87ea64c082b6fb803754b41b057694c295ed61a07d",
+      "bytes": 10604
+    },
+    "raw_manifest.json": {
+      "sha256": "05fb3fa060faffadfe3f9bbc08be5c51c0d0290252cd19bb34ecb86bd6177bdc",
+      "bytes": 21464
+    },
+    "dry_run_summary.json": {
+      "sha256": "a929c73637f3b0bb85c530d7353f37346c8f2aeecb397698f06b41d13168cf2f",
+      "bytes": 51238
+    }
+  },
+  "batch_manifest_note": "batch_manifest.json itself is excluded from files to avoid recursive self-hash"
+}

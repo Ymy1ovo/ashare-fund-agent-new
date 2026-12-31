@@ -129,6 +129,11 @@ data/replay_3a3_2_2_2.json
 data/replay_3a3_2_2_3.json
 data/replay_manifest_*.json
 
+# ---- P0-1A dry-run experiment outputs (raw responses/full datasets not committed) ----
+data/experiments/
+_p0_1a_tmp/
+!reports/evidence/p0_1a_stage1_dry_run/raw_responses.tar.gz
+
 # 临时测试目录（防误提交）
 tmp*/
 

@@ -1,0 +1,535 @@
+[
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "159915",
+    "exchange": "SZSE",
+    "group": "main",
+    "params": {
+      "code": "sz.159915",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sz.159915\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:24+08:00",
+    "finished_at": "2026-12-31T11:33:29+08:00",
+    "rows": 3657,
+    "raw_sha256": "1cbaa9fd282e85619e7ce2f91afd8b9638743e62ddad1ada1337d0b2b5e60b0d",
+    "raw_bytes": 400096,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/159915_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "159934",
+    "exchange": "SZSE",
+    "group": "main",
+    "params": {
+      "code": "sz.159934",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sz.159934\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:46+08:00",
+    "finished_at": "2026-12-31T11:33:48+08:00",
+    "rows": 3172,
+    "raw_sha256": "bc4358022daf43c60ae4f66707f8f6365255570e6f2f7fc5061e81a96c6af7de",
+    "raw_bytes": 341329,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/159934_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "510300",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.510300",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.510300\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:10+08:00",
+    "finished_at": "2026-12-31T11:33:17+08:00",
+    "rows": 3548,
+    "raw_sha256": "39f037f0abd59c93e1990f30ccce6af7153335035b12605e8f206946d1956728",
+    "raw_bytes": 389856,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/510300_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "510300",
+    "exchange": "SSE",
+    "group": "repeat_check",
+    "params": {
+      "code": "sh.510300",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.510300\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:58+08:00",
+    "finished_at": "2026-12-31T11:34:00+08:00",
+    "rows": 3548,
+    "raw_sha256": "39f037f0abd59c93e1990f30ccce6af7153335035b12605e8f206946d1956728",
+    "raw_bytes": 389856,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/510300_query_history_k_data_plus__repeat_check.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "510500",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.510500",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.510500\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:19+08:00",
+    "finished_at": "2026-12-31T11:33:23+08:00",
+    "rows": 3353,
+    "raw_sha256": "c0e5c8f3365bb6dd30d96ddee4da481486ba869562b9f3fcbe33f3d38aed5c9b",
+    "raw_bytes": 365240,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/510500_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "511010",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.511010",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.511010\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:49+08:00",
+    "finished_at": "2026-12-31T11:33:50+08:00",
+    "rows": 3347,
+    "raw_sha256": "832329eb6192382b84eda4903a9a39adec99c7508429cb34c2e5fb1a58647b4b",
+    "raw_bytes": 389378,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/511010_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "511260",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.511260",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.511260\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:51+08:00",
+    "finished_at": "2026-12-31T11:33:57+08:00",
+    "rows": 2270,
+    "raw_sha256": "7b9625315a08cc3299f1951e9b15307e013ff6ea4275de1e4600e9566fef43b7",
+    "raw_bytes": 263111,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/511260_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "512480",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.512480",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.512480\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:30+08:00",
+    "finished_at": "2026-12-31T11:33:32+08:00",
+    "rows": 1835,
+    "raw_sha256": "d37b22e00100dd515a0fea6784d8fd20aeb1dc166d1c0548ad95f0e7ce1edfc4",
+    "raw_bytes": 201455,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/512480_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "512880",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.512880",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.512880\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:33+08:00",
+    "finished_at": "2026-12-31T11:33:34+08:00",
+    "rows": 2525,
+    "raw_sha256": "e14afcbbcef9bf1063feb0bdb06e11b5818a494e7909ba976f80b42acefba090",
+    "raw_bytes": 277022,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/512880_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "513050",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.513050",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.513050\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:39+08:00",
+    "finished_at": "2026-12-31T11:33:41+08:00",
+    "rows": 2416,
+    "raw_sha256": "04add946572fd0d4bcef0354f47cdf1655a7cf423ee78f7735e88963a92df590",
+    "raw_bytes": 263915,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/513050_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "513100",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.513100",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.513100\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:37+08:00",
+    "finished_at": "2026-12-31T11:33:38+08:00",
+    "rows": 3315,
+    "raw_sha256": "a80eba72c764a53a631af319df4cb2fdf78fa518a95e9c8c292c489e92ae567d",
+    "raw_bytes": 355265,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/513100_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "515030",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.515030",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.515030\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:35+08:00",
+    "finished_at": "2026-12-31T11:33:36+08:00",
+    "rows": 1658,
+    "raw_sha256": "6573cceecd60ff9d754dbbe9cd6c2bbfc58a6589fceaac3c0a4a97724dd3768b",
+    "raw_bytes": 180480,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/515030_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "baostock",
+    "interface": "query_history_k_data_plus",
+    "code": "518880",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "code": "sh.518880",
+      "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+      "start_date": "2010-01-01",
+      "end_date": "2026-12-30",
+      "frequency": "d",
+      "adjustflag": "3"
+    },
+    "params_json": "{\"adjustflag\":\"3\",\"code\":\"sh.518880\",\"end_date\":\"2026-12-30\",\"fields\":\"date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus\",\"frequency\":\"d\",\"start_date\":\"2010-01-01\"}",
+    "started_at": "2026-12-31T11:33:42+08:00",
+    "finished_at": "2026-12-31T11:33:45+08:00",
+    "rows": 3265,
+    "raw_sha256": "2ae2c93dbd35742e0c1abee13176dd6c9542b63765073f97f50e4e245e63c2a7",
+    "raw_bytes": 356251,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/baostock/518880_query_history_k_data_plus.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "159915",
+    "exchange": "SZSE",
+    "group": "main",
+    "params": {
+      "symbol": "sz159915"
+    },
+    "params_json": "{\"symbol\":\"sz159915\"}",
+    "started_at": "2026-12-31T11:33:29+08:00",
+    "finished_at": "2026-12-31T11:33:29+08:00",
+    "rows": 3656,
+    "raw_sha256": "0b81e7f7afe7c451deab1128663482f06ef95217e501cf91828c3b59247a008f",
+    "raw_bytes": 315204,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/159915_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "159934",
+    "exchange": "SZSE",
+    "group": "main",
+    "params": {
+      "symbol": "sz159934"
+    },
+    "params_json": "{\"symbol\":\"sz159934\"}",
+    "started_at": "2026-12-31T11:33:48+08:00",
+    "finished_at": "2026-12-31T11:33:48+08:00",
+    "rows": 3172,
+    "raw_sha256": "183cc7c00ee283c35913975fb57bf17e484405113fe8513222942e1feaac1a1d",
+    "raw_bytes": 251505,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/159934_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "510300",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh510300"
+    },
+    "params_json": "{\"symbol\":\"sh510300\"}",
+    "started_at": "2026-12-31T11:33:17+08:00",
+    "finished_at": "2026-12-31T11:33:19+08:00",
+    "rows": 3548,
+    "raw_sha256": "0101af08f26772048fe7d5d40fef2bb994f2f69564b252e1f0ecb327c696b8ee",
+    "raw_bytes": 289702,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/510300_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "510300",
+    "exchange": "SSE",
+    "group": "repeat_check",
+    "params": {
+      "symbol": "sh510300"
+    },
+    "params_json": "{\"symbol\":\"sh510300\"}",
+    "started_at": "2026-12-31T11:34:00+08:00",
+    "finished_at": "2026-12-31T11:34:01+08:00",
+    "rows": 3548,
+    "raw_sha256": "0101af08f26772048fe7d5d40fef2bb994f2f69564b252e1f0ecb327c696b8ee",
+    "raw_bytes": 289702,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/510300_fund_etf_hist_sina__repeat_check.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "510500",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh510500"
+    },
+    "params_json": "{\"symbol\":\"sh510500\"}",
+    "started_at": "2026-12-31T11:33:23+08:00",
+    "finished_at": "2026-12-31T11:33:24+08:00",
+    "rows": 3351,
+    "raw_sha256": "5d80f74551b07ae52e68506274b535afac3a7204f9b814547bb873495df70f26",
+    "raw_bytes": 269966,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/510500_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "511010",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh511010"
+    },
+    "params_json": "{\"symbol\":\"sh511010\"}",
+    "started_at": "2026-12-31T11:33:51+08:00",
+    "finished_at": "2026-12-31T11:33:51+08:00",
+    "rows": 3338,
+    "raw_sha256": "9649cc888e3f6a72499525a0c608f8192ce83630876029fb2f67c5054a2c2762",
+    "raw_bytes": 285299,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/511010_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "511260",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh511260"
+    },
+    "params_json": "{\"symbol\":\"sh511260\"}",
+    "started_at": "2026-12-31T11:33:57+08:00",
+    "finished_at": "2026-12-31T11:33:57+08:00",
+    "rows": 2269,
+    "raw_sha256": "6e9cb1fe49806d1acf2edcd4c5394eafa57e9a1c3284db78cc87d6d97766a97d",
+    "raw_bytes": 192862,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/511260_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "512480",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh512480"
+    },
+    "params_json": "{\"symbol\":\"sh512480\"}",
+    "started_at": "2026-12-31T11:33:32+08:00",
+    "finished_at": "2026-12-31T11:33:33+08:00",
+    "rows": 1834,
+    "raw_sha256": "2e7d5603b53528b19c9daa42d978988db37321b626d147093149f18f27709699",
+    "raw_bytes": 150357,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/512480_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "512880",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh512880"
+    },
+    "params_json": "{\"symbol\":\"sh512880\"}",
+    "started_at": "2026-12-31T11:33:35+08:00",
+    "finished_at": "2026-12-31T11:33:35+08:00",
+    "rows": 2525,
+    "raw_sha256": "294940df27d1f2d8c5ae58c9f88df3d11119ce811dd9e04bb791ea06c8424f0a",
+    "raw_bytes": 206463,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/512880_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "513050",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh513050"
+    },
+    "params_json": "{\"symbol\":\"sh513050\"}",
+    "started_at": "2026-12-31T11:33:41+08:00",
+    "finished_at": "2026-12-31T11:33:41+08:00",
+    "rows": 2405,
+    "raw_sha256": "a23faca833f7ded013d070397eae5568061f9e9099a75f37a9fe766cac11dfd8",
+    "raw_bytes": 207516,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/513050_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "513100",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh513100"
+    },
+    "params_json": "{\"symbol\":\"sh513100\"}",
+    "started_at": "2026-12-31T11:33:38+08:00",
+    "finished_at": "2026-12-31T11:33:38+08:00",
+    "rows": 3262,
+    "raw_sha256": "ce8fd81ac1df9628a446fd2ec4661882e0aefbfa8cb8ca70769bcee3157ac52d",
+    "raw_bytes": 257588,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/513100_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "515030",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh515030"
+    },
+    "params_json": "{\"symbol\":\"sh515030\"}",
+    "started_at": "2026-12-31T11:33:36+08:00",
+    "finished_at": "2026-12-31T11:33:36+08:00",
+    "rows": 1658,
+    "raw_sha256": "f170326b6b22e203eaad026f612b40a0af9b8dc083224e93908280f582087e9f",
+    "raw_bytes": 133782,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/515030_fund_etf_hist_sina.json"
+  },
+  {
+    "batch_id": "p0_1a_stage1_20261231_113309",
+    "source": "sina",
+    "interface": "fund_etf_hist_sina",
+    "code": "518880",
+    "exchange": "SSE",
+    "group": "main",
+    "params": {
+      "symbol": "sh518880"
+    },
+    "params_json": "{\"symbol\":\"sh518880\"}",
+    "started_at": "2026-12-31T11:33:45+08:00",
+    "finished_at": "2026-12-31T11:33:45+08:00",
+    "rows": 3265,
+    "raw_sha256": "285be2959a689b8f5e2a7c99a00034f063329473ff1d0bc52b829c516416a5c1",
+    "raw_bytes": 264230,
+    "raw_path": "raw/p0_1a_stage1_20261231_113309/sina/518880_fund_etf_hist_sina.json"
+  }
+]
