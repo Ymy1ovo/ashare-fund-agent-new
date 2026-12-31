@@ -1,15 +1,15 @@
 {
   "pipeline": "daily_formal_pipeline",
-  "date": "2026-12-29",
-  "started_at": "2026-12-30T09:00:02+08:00",
+  "date": "2026-12-30",
+  "started_at": "2026-12-31T09:00:03+08:00",
   "status": "ok",
   "db": "D:\\ymy\\jj-agent\\data\\fund_agent.db",
   "trading_day": true,
   "trading_day_basis": "trade_calendar",
-  "db_sha256_before": "a02a173ac55235c2b9fb7df23df294bb819666f4b4fc8411b5d2c84dc965c20d",
-  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent_before_daily_pipeline_20261230_090005.db",
+  "db_sha256_before": "db20630ba3536e3715e9218f7622f2a791adc703a556371e9d839a11b40bcf9f",
+  "backup_path": "D:\\ymy\\jj-agent\\data\\backups\\fund_agent_before_daily_pipeline_20261231_090046.db",
   "backups_pruned": [
-    "fund_agent_before_daily_pipeline_20261225_132813.db"
+    "fund_agent_before_daily_pipeline_20261225_230004.db"
   ],
   "refresh_codes": 86,
   "refresh": {
@@ -23,232 +23,232 @@
       {
         "code": "000001",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=6075",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=6076",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 6075,
+        "unchanged": 6076,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000003",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3334",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3335",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3334,
+        "unchanged": 3335,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000005",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3365",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3366",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3365,
+        "unchanged": 3366,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000006",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1891",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1892",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1891,
+        "unchanged": 1892,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000008",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3332",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3333",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3332,
+        "unchanged": 3333,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000009",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4857",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4858",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4857,
+        "unchanged": 4858,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000011",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=5442",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=5443",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 5442,
+        "unchanged": 5443,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000014",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3173",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3174",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3173,
+        "unchanged": 3174,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000015",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3338",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3339",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3338,
+        "unchanged": 3339,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000016",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3338",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3339",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3338,
+        "unchanged": 3339,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000017",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3332",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3333",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3332,
+        "unchanged": 3333,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000020",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3342",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3343",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3342,
+        "unchanged": 3343,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000021",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4891",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4892",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4891,
+        "unchanged": 4892,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000024",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3311",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3312",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3311,
+        "unchanged": 3312,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000028",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3318",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3319",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3318,
+        "unchanged": 3319,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000029",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3296",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3297",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3296,
+        "unchanged": 3297,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000030",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3325",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3326",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3325,
+        "unchanged": 3326,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000032",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3314",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3315",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3314,
+        "unchanged": 3315,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000033",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3314",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3315",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3314,
+        "unchanged": 3315,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000037",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1626",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1627",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1626,
+        "unchanged": 1627,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000045",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3307",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3308",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3307,
+        "unchanged": 3308,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000047",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3332",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3333",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3332,
+        "unchanged": 3333,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000051",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4248",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4249",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4248,
+        "unchanged": 4249,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000053",
@@ -263,637 +263,636 @@
       {
         "code": "000054",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3343",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3344",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3343,
+        "unchanged": 3344,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000067",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3326",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3327",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3326,
+        "unchanged": 3327,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000107",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3291",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3292",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3291,
+        "unchanged": 3292,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000176",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2898",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2899",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2898,
+        "unchanged": 2899,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000198",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4959",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4960",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4959,
+        "unchanged": 4960,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000203",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4846",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4847",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4846,
+        "unchanged": 4847,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000210",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3919",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3920",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3919,
+        "unchanged": 3920,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000300",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4261",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4262",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4261,
+        "unchanged": 4262,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000311",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3203",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3204",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3203,
+        "unchanged": 3204,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000312",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3207",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3208",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3207,
+        "unchanged": 3208,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000324",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3877",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3878",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3877,
+        "unchanged": 3878,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000478",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3124",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3125",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3124,
+        "unchanged": 3125,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000509",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4712",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4713",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4712,
+        "unchanged": 4713,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000613",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3057",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3058",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3057,
+        "unchanged": 3058,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000673",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1613",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1614",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1613,
+        "unchanged": 1614,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000961",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2908",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2909",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2908,
+        "unchanged": 2909,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "000962",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2908",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2909",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2908,
+        "unchanged": 2909,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001050",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2852",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2853",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2852,
+        "unchanged": 2853,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001051",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2860",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2861",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2860,
+        "unchanged": 2861,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001052",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2828",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2829",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2828,
+        "unchanged": 2829,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001214",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2820",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2821",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2820,
+        "unchanged": 2821,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001237",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2824",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2825",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2824,
+        "unchanged": 2825,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001351",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2805",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2806",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2805,
+        "unchanged": 2806,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001548",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2790",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2791",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2790,
+        "unchanged": 2791,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001549",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2790",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2791",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2790,
+        "unchanged": 2791,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001556",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2801",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2802",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2801,
+        "unchanged": 2802,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001592",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2797",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2798",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2797,
+        "unchanged": 2798,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001879",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2319",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2320",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2319,
+        "unchanged": 2320,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001883",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2738",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2739",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2738,
+        "unchanged": 2739,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001886",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2738",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2739",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2738,
+        "unchanged": 2739,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001888",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2738",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2739",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2738,
+        "unchanged": 2739,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001889",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2738",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2739",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2738,
+        "unchanged": 2739,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "001938",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2704",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2705",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2704,
+        "unchanged": 2705,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "002592",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2616",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2617",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2616,
+        "unchanged": 2617,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "002656",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2577",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2578",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2577,
+        "unchanged": 2578,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "002987",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2554",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2555",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2554,
+        "unchanged": 2555,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "003765",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2328",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2329",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2328,
+        "unchanged": 2329,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "004746",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2331",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2332",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2331,
+        "unchanged": 2332,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "005880",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1974",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1975",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1974,
+        "unchanged": 1975,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "007300",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1827",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1828",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1827,
+        "unchanged": 1828,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "007301",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1827",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1828",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1827,
+        "unchanged": 1828,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "011608",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1389",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1390",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1389,
+        "unchanged": 1390,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "011610",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1397",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1398",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1397,
+        "unchanged": 1398,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "011612",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1393",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1394",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1393,
+        "unchanged": 1394,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "012344",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1303",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1304",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1303,
+        "unchanged": 1304,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "012345",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1303",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1304",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1303,
+        "unchanged": 1304,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "012346",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1256",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1257",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1256,
+        "unchanged": 1257,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "012347",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1256",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1257",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1256,
+        "unchanged": 1257,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "012414",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1366",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1367",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1366,
+        "unchanged": 1367,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "013810",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1262",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=1263",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 1262,
+        "unchanged": 1263,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "019510",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=470",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=471",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 470,
+        "unchanged": 471,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "020073",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=179",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=180",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 179,
+        "unchanged": 180,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "022421",
-        "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=516",
-        "inserted": 1,
-        "updated": 0,
-        "unchanged": 516,
-        "rejected": 0,
-        "date_max": "2026-12-29"
-      },
-      {
-        "code": "022424",
-        "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=521",
-        "inserted": 1,
-        "updated": 0,
-        "unchanged": 521,
-        "rejected": 0,
-        "date_max": "2026-12-29"
-      },
-      {
-        "code": "022426",
-        "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=519",
-        "inserted": 1,
-        "updated": 0,
-        "unchanged": 519,
-        "rejected": 0,
-        "date_max": "2026-12-29"
-      },
-      {
-        "code": "022432",
         "status": "refreshed",
         "reason": "增量刷新完成：inserted=1, updated=0, unchanged=517",
         "inserted": 1,
         "updated": 0,
         "unchanged": 517,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
+      },
+      {
+        "code": "022424",
+        "status": "refreshed",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=522",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 522,
+        "rejected": 0,
+        "date_max": "2026-12-30"
+      },
+      {
+        "code": "022426",
+        "status": "refreshed",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=520",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 520,
+        "rejected": 0,
+        "date_max": "2026-12-30"
+      },
+      {
+        "code": "022432",
+        "status": "refreshed",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=518",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 518,
+        "rejected": 0,
+        "date_max": "2026-12-30"
       },
       {
         "code": "050002",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=5670",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=5671",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 5670,
+        "unchanged": 5671,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "110020",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4214",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4215",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4214,
+        "unchanged": 4215,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "110022",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3955",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=3956",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 3955,
+        "unchanged": 3956,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "161005",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=5152",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=5153",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 5152,
+        "unchanged": 5153,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "161725",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2822",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=2823",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 2822,
+        "unchanged": 2823,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       },
       {
         "code": "519066",
         "status": "refreshed",
-        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4487",
+        "reason": "增量刷新完成：inserted=1, updated=0, unchanged=4488",
         "inserted": 1,
         "updated": 0,
-        "unchanged": 4487,
+        "unchanged": 4488,
         "rejected": 0,
-        "date_max": "2026-12-29"
+        "date_max": "2026-12-30"
       }
     ]
   },
   "db_after": {
-    "sha256": "9849a9943f7bdb50a8a7adf36101a0760ea38f1ddb34a626a321f437479a50b7",
-    "latest_nav_date": "2026-12-29",
-    "nav_rows": 313203
+    "sha256": "bc8f48c09f3467bc8daf608e8f825d51e8c47e24335d1a0d0fbbc7756b715b19",
+    "latest_nav_date": "2026-12-30",
+    "nav_rows": 313288
   },
   "forward": {
     "skipped": false,
     "status_counts": {
-      "SUCCESS_WITH_NAV": 4,
-      "REQUEST_FAILED": 1
+      "SUCCESS_WITH_NAV": 5
     },
-    "new_forward": 4,
+    "new_forward": 6,
     "results": [
       {
         "fund_code": "050002",
@@ -904,14 +903,14 @@
         "source_kind": "third_party",
         "evidence_level": "L4_third_party_structured",
         "status": "SUCCESS_WITH_NAV",
-        "detail": "5671 net_value points",
-        "observation_id": "050002_2026-12-30T010335Z0000_a1ec7aa1dacb",
+        "detail": "5672 net_value points",
+        "observation_id": "050002_2026-12-31T010503Z0000_f36d94c481d0",
         "first_observed_at_utc": "",
-        "response_sha256": "a1ec7aa1dacb492e465094f0c29b03f0e2c04c0b9489c2b11e99315739ed5b25",
-        "n_records": 5671,
+        "response_sha256": "f36d94c481d051ab71a6c8e18744a54f0a3b0464c42de3885088b7f71eadf8f0",
+        "n_records": 5672,
         "first_observed_summary": {
           "new_first": 1,
-          "repeated": 5670,
+          "repeated": 5671,
           "new_forward": 1,
           "new_baseline": 0
         }
@@ -924,8 +923,18 @@
         "source_name": "eastmoney_pingzhongdata",
         "source_kind": "third_party",
         "evidence_level": "L4_third_party_structured",
-        "status": "REQUEST_FAILED",
-        "detail": "runner exception: OSError: [Errno 22] Invalid argument: 'D:\\\\ymy\\\\jj-agent\\\\data\\\\forward_observation\\\\registry.json'"
+        "status": "SUCCESS_WITH_NAV",
+        "detail": "4250 net_value points",
+        "observation_id": "000051_2026-12-31T010506Z0000_50b48fea9248",
+        "first_observed_at_utc": "",
+        "response_sha256": "50b48fea92483f364037a09bb0be49cb1009e355e781b5a33e91df4ac77dd40b",
+        "n_records": 4250,
+        "first_observed_summary": {
+          "new_first": 2,
+          "repeated": 4248,
+          "new_forward": 2,
+          "new_baseline": 0
+        }
       },
       {
         "fund_code": "000001",
@@ -936,14 +945,14 @@
         "source_kind": "third_party",
         "evidence_level": "L4_third_party_structured",
         "status": "SUCCESS_WITH_NAV",
-        "detail": "6076 net_value points",
-        "observation_id": "000001_2026-12-30T010338Z0000_930847c5b898",
+        "detail": "6077 net_value points",
+        "observation_id": "000001_2026-12-31T010507Z0000_64abde356a2f",
         "first_observed_at_utc": "",
-        "response_sha256": "930847c5b8987dcaa2d981ed7b32d918b58ccb751120909b9df7fcc3bc64b80b",
-        "n_records": 6076,
+        "response_sha256": "64abde356a2f0adab86507782e0b9125068e7adc08af03ca300282cb02fd85b9",
+        "n_records": 6077,
         "first_observed_summary": {
           "new_first": 1,
-          "repeated": 6075,
+          "repeated": 6076,
           "new_forward": 1,
           "new_baseline": 0
         }
@@ -957,14 +966,14 @@
         "source_kind": "third_party",
         "evidence_level": "L4_third_party_structured",
         "status": "SUCCESS_WITH_NAV",
-        "detail": "3366 net_value points",
-        "observation_id": "000005_2026-12-30T010340Z0000_672b020f70f1",
+        "detail": "3367 net_value points",
+        "observation_id": "000005_2026-12-31T010510Z0000_7a162d519371",
         "first_observed_at_utc": "",
-        "response_sha256": "672b020f70f1f6d4c0398bb67ba8d0403ede2797e48b5ed817c1ba1b5897527d",
-        "n_records": 3366,
+        "response_sha256": "7a162d519371cbf281b658bd15262c2e4fa549e8a7b752b38e1d9420cf7177fa",
+        "n_records": 3367,
         "first_observed_summary": {
           "new_first": 1,
-          "repeated": 3365,
+          "repeated": 3366,
           "new_forward": 1,
           "new_baseline": 0
         }
@@ -979,9 +988,9 @@
         "evidence_level": "L4_third_party_structured",
         "status": "SUCCESS_WITH_NAV",
         "detail": "20 money_yield points",
-        "observation_id": "000198_2026-12-30T010342Z0000_4873076071fe",
+        "observation_id": "000198_2026-12-31T010513Z0000_34dd0f38916d",
         "first_observed_at_utc": "",
-        "response_sha256": "4873076071fe43ba685e1c87847be5eaebccce0e3756ee3490cc57fb8ce84f3d",
+        "response_sha256": "34dd0f38916d23dab22787a91d5ab415db03ef5e7cbe781f121a178a518b1eca",
         "n_records": 20,
         "first_observed_summary": {
           "new_first": 1,
@@ -998,19 +1007,19 @@
         "type": "single",
         "key": "001938",
         "status": "archived",
-        "snapshot_id": "decision_snapshot_2026-12-29_single_001ff1da459c"
+        "snapshot_id": "decision_snapshot_2026-12-30_single_001ff1da459c"
       },
       {
         "type": "single",
         "key": "000509",
         "status": "archived",
-        "snapshot_id": "decision_snapshot_2026-12-29_single_8e4511af8e55"
+        "snapshot_id": "decision_snapshot_2026-12-30_single_8e4511af8e55"
       },
       {
         "type": "peer_group",
         "key": "active_equity|中证800",
         "status": "archived",
-        "snapshot_id": "decision_snapshot_2026-12-29_peer_group_46b0fb3ca4c9"
+        "snapshot_id": "decision_snapshot_2026-12-30_peer_group_46b0fb3ca4c9"
       }
     ],
     "archived": 3,
@@ -1028,7 +1037,7 @@
       "data_quality_non_ok"
     ],
     "summary": {
-      "latest_nav_date": "2026-12-29",
+      "latest_nav_date": "2026-12-30",
       "lag_days": 0,
       "series_count": 3,
       "validated_series_count": 0,
@@ -1048,5 +1057,5 @@
       "data_quality_non_ok_count": 5
     }
   },
-  "finished_at": "2026-12-30T09:03:51+08:00"
+  "finished_at": "2026-12-31T09:05:24+08:00"
 }
