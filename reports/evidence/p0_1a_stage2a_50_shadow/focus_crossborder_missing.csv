@@ -1,0 +1,9 @@
+code,name,baostock_first_date,sina_first_date,common_dates,union_dates,common_coverage_over_union_pct,historical_start_gap_count,historical_start_gap_first_date,historical_start_gap_last_date,single_source_missing_in_sina,missing_trading_days_sina,missing_trading_days_baostock,missing_in_both_dates
+159920,恒生ETF华夏,2012-10-22,2012-10-22,3449,3449,100.0,0,,,0,0,0,0
+159941,纳指ETF广发,2015-07-13,2015-07-13,2788,2788,100.0,0,,,0,0,0,0
+513030,德国ETF华安,2014-09-05,2014-09-05,2992,2993,99.9666,0,,,1,1,0,0
+513050,易方达中证海外中国互联网50(QDII-ETF),2017-01-18,2017-01-18,2405,2416,99.5447,0,,,11,11,0,0
+513100,国泰纳斯达克100(QDII-ETF),2013-05-15,2013-07-31,3262,3315,98.4012,52,2013-05-15,2013-07-30,1,1,0,0
+513180,恒生科技ETF华夏,2021-05-25,2021-05-25,1361,1361,100.0,0,,,0,0,0,0
+513500,标普500ETF博时,2014-01-15,2014-01-15,3150,3151,99.9683,0,,,1,1,0,0
+513520,日经ETF华夏,2019-06-25,2019-06-25,1826,1826,100.0,0,,,0,0,0,0

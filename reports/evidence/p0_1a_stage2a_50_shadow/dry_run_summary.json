@@ -1,0 +1,6191 @@
+{
+  "stage": "P0-1A Stage 2A 50-ETF shadow validation",
+  "batch_id": "p0_1a_stage2a_20261231_133507",
+  "config_version": "p0_1a_stage2a_50_config_v1.0.0",
+  "rule_version": "p0_1a_stage1_rules_v1",
+  "started_at": "2026-12-31T13:35:07+08:00",
+  "finished_at": "2026-12-31T13:38:29+08:00",
+  "cutoff": "2026-12-30",
+  "cutoff_resolution": {
+    "now_local": "2026-12-31T13:35:07+08:00",
+    "today": "2026-12-31",
+    "close_time": "15:00:00",
+    "timezone": "Asia/Shanghai",
+    "today_is_trading_day": true,
+    "today_complete": false,
+    "cutoff": "2026-12-30",
+    "resolution_rule": "latest trading day strictly before today, or today if today is trading day and now >= 15:00:00+08:00"
+  },
+  "calendar": {
+    "source": "D:/ymy/jj-agent/data/fund_agent.db::trade_calendar (sqlite mode=ro)",
+    "min_date": "1990-12-19",
+    "max_date": "2027-12-31",
+    "date_count": 9040,
+    "metadata": {
+      "database_path": "D:/ymy/jj-agent/data/fund_agent.db",
+      "table": "trade_calendar",
+      "sqlite_mode": "ro",
+      "row_count": 9040,
+      "stat_before": {
+        "size": 415129600,
+        "mtime_ns": 1798679100646792000
+      },
+      "stat_after": {
+        "size": 415129600,
+        "mtime_ns": 1798679100646792000
+      },
+      "mtime_unchanged": true
+    }
+  },
+  "request_limiter": {
+    "min_interval_seconds": 0.35,
+    "serial": true,
+    "wait_count": 111,
+    "total_slept_seconds": 29.322,
+    "sleep_calls": [
+      0.35,
+      0.288,
+      0.194,
+      0.288,
+      0.178,
+      0.303,
+      0.146,
+      0.319,
+      0.256,
+      0.319,
+      0.225,
+      0.318,
+      0.272,
+      0.303,
+      0.193,
+      0.319,
+      0.225,
+      0.287,
+      0.194,
+      0.303,
+      0.194,
+      0.287,
+      0.178,
+      0.319,
+      0.225,
+      0.335,
+      0.287,
+      0.335,
+      0.287,
+      0.272,
+      0.1,
+      0.288,
+      0.194,
+      0.287,
+      0.163,
+      0.21,
+      0.178,
+      0.303,
+      0.178,
+      0.303,
+      0.178,
+      0.303,
+      0.163,
+      0.319,
+      0.257,
+      0.318,
+      0.257,
+      0.319,
+      0.256,
+      0.257,
+      0.272,
+      0.1,
+      0.272,
+      0.1,
+      0.303,
+      0.241,
+      0.304,
+      0.178,
+      0.304,
+      0.24,
+      0.319,
+      0.257,
+      0.288,
+      0.038,
+      0.303,
+      0.209,
+      0.318,
+      0.241,
+      0.319,
+      0.256,
+      0.318,
+      0.257,
+      0.303,
+      0.256,
+      0.304,
+      0.209,
+      0.334,
+      0.272,
+      0.304,
+      0.1,
+      0.319,
+      0.272,
+      0.319,
+      0.256,
+      0.318,
+      0.272,
+      0.303,
+      0.272,
+      0.318,
+      0.288,
+      0.287,
+      0.194,
+      0.334,
+      0.272,
+      0.334,
+      0.303,
+      0.318,
+      0.162,
+      0.319,
+      0.272,
+      0.162,
+      0.288,
+      0.334,
+      0.319,
+      0.303,
+      0.288,
+      0.303,
+      0.303,
+      0.319,
+      0.303,
+      0.319
+    ]
+  },
+  "config": {
+    "config_version": "p0_1a_stage2a_50_config_v1.0.0",
+    "rule_version": "p0_1a_stage1_rules_v1",
+    "stage": "P0-1A Stage 2A 50-ETF shadow validation",
+    "scope": {
+      "stage": "P0-1A Stage 2A 50-ETF shadow validation",
+      "data_domain": "active_etf_daily_raw_shadow_50",
+      "active_only": true,
+      "allow_delisted": false,
+      "allow_full_market": false,
+      "allow_eastmoney_push2": false,
+      "allow_tushare": false,
+      "collect_baostock_aux_adjusted": false,
+      "sample_policy": "stage2a_active_etf_50"
+    },
+    "sample_codes": [
+      "510300",
+      "510500",
+      "159915",
+      "512480",
+      "512880",
+      "515030",
+      "513100",
+      "513050",
+      "518880",
+      "159934",
+      "511010",
+      "511260",
+      "159819",
+      "159852",
+      "159901",
+      "159920",
+      "159928",
+      "159929",
+      "159936",
+      "159937",
+      "159941",
+      "159972",
+      "159992",
+      "159995",
+      "510050",
+      "510150",
+      "510880",
+      "511030",
+      "511220",
+      "511360",
+      "511380",
+      "512010",
+      "512100",
+      "512170",
+      "512290",
+      "512690",
+      "512890",
+      "513030",
+      "513180",
+      "513500",
+      "513520",
+      "515070",
+      "515230",
+      "515880",
+      "516010",
+      "518800",
+      "588000",
+      "588200",
+      "159980",
+      "159985"
+    ],
+    "thresholds": {
+      "price_abs_yuan": "0.001",
+      "price_rel_pct": "0.05",
+      "volume_abs_floor_shares": "100",
+      "volume_rel_pct": "0.01",
+      "amount_abs_floor_yuan": "1",
+      "amount_rel_pct": "0.01"
+    },
+    "threshold_notes": {
+      "price_rel_definition": "abs(a-b)/max(abs(a),abs(b))*100",
+      "comparison_operators": {
+        "price": "abs_diff >= price_abs_yuan OR rel_pct >= price_rel_pct",
+        "volume": "abs_diff > max(volume_abs_floor_shares, volume_rel_pct/100 * max(a,b))",
+        "amount": "abs_diff > max(amount_abs_floor_yuan, amount_rel_pct/100 * max(a,b))"
+      },
+      "immutable_rule": "Initial gate thresholds are frozen for P0-1A Stage 1. Changing them requires product-owner approval, a new rule_version, and a full rerun; never loosen thresholds to raise pass rate."
+    },
+    "history_start_date": "2000-01-01",
+    "cutoff": {
+      "market_close_time": "15:00:00",
+      "timezone": "Asia/Shanghai",
+      "reject_trade_date_gt_cutoff": true,
+      "reject_cutoff_date_before_close": true
+    },
+    "request": {
+      "serial": true,
+      "min_interval_seconds": 0.35,
+      "timeout_seconds": 45.0,
+      "max_transient_retries": 1,
+      "transient_retry_backoff_seconds": 1.0,
+      "stop_source_on_rate_limit": true
+    },
+    "sources": {
+      "baostock": {
+        "enabled": true,
+        "role": "primary",
+        "interface": "query_history_k_data_plus",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,tradestatus",
+        "frequency": "d",
+        "adjustflag_core": "3",
+        "aux_adjust_flags": {
+          "qfq": "2",
+          "hfq": "1"
+        },
+        "symbol_prefix": {
+          "SSE": "sh",
+          "SZSE": "sz"
+        }
+      },
+      "sina": {
+        "enabled": true,
+        "role": "secondary",
+        "interface": "fund_etf_hist_sina",
+        "symbol_prefix": {
+          "SSE": "sh",
+          "SZSE": "sz"
+        }
+      },
+      "eastmoney_push2": {
+        "enabled": false,
+        "reason": "P0-0 formal batch hit IP rate limit; non-core and disabled for P0-1A"
+      },
+      "tushare": {
+        "enabled": false,
+        "reason": "No token; not API-tested; not used in P0-1A"
+      }
+    },
+    "quality": {
+      "required_ohlc_positive": true,
+      "require_ohlc_relation": true,
+      "reject_nonpositive_volume_amount": true,
+      "reject_duplicate_dates": true,
+      "no_forward_fill": true,
+      "no_silent_zero_imputation": true,
+      "no_silent_source_selection": true,
+      "canonical_policy": "dual_source_pair_preserved_no_implicit_selection",
+      "reasons": {
+        "CUT-01": [
+          "CUT_INTRADAY_OR_FUTURE_DATE"
+        ],
+        "OHLC-01": [
+          "OHLC_RELATION_INVALID",
+          "PRICE_NONPOSITIVE",
+          "NEGATIVE_VOLUME_OR_AMOUNT",
+          "DUPLICATE_DATE",
+          "INVALID_RAW_ROW"
+        ],
+        "SUSP-01": [
+          "SUSPENDED_STATUS_CONFLICT",
+          "SUSPENDED_STATUS_UNVERIFIED",
+          "SUSPENDED_NO_TRADE_ISOLATED",
+          "ZERO_VOLUME_UNVERIFIED",
+          "ZERO_VOLUME_BOTH_UNVERIFIED",
+          "ZERO_AMOUNT_BOTH_UNVERIFIED"
+        ],
+        "DATE-01": [
+          "HISTORICAL_START_GAP",
+          "SINGLE_SOURCE_DATE_MISSING_IN_BAOSTOCK",
+          "SINGLE_SOURCE_DATE_MISSING_IN_SINA",
+          "MISSING_TRADING_DAY_IN_BOTH_SOURCES"
+        ],
+        "PRICE-01": [
+          "PRICE_CONFLICT"
+        ],
+        "VOL-01": [
+          "ZERO_VOLUME_ANOMALY",
+          "VOLUME_CONFLICT"
+        ],
+        "AMT-01": [
+          "ZERO_AMOUNT_ANOMALY",
+          "AMOUNT_CONFLICT"
+        ]
+      }
+    }
+  },
+  "totals": {
+    "etf_count": 50,
+    "baostock_success_count": 50,
+    "sina_success_count": 50,
+    "baostock_success_rate_pct": 100.0,
+    "sina_success_rate_pct": 100.0,
+    "total_common_dates": 125319,
+    "total_union_dates": 126066,
+    "overall_common_coverage_over_union_pct": 99.4075,
+    "total_qualified_days": 125215,
+    "total_quarantined_scope_dates": 851,
+    "total_quarantine_entries": 1118,
+    "total_cutoff_violation_dates": 0,
+    "total_historical_start_gap_dates": 581,
+    "total_missing_trading_days_baostock": 0,
+    "total_missing_trading_days_sina": 166,
+    "total_missing_in_both_dates": 0,
+    "reason_totals": {
+      "HISTORICAL_START_GAP": 581,
+      "PRICE_CONFLICT": 48,
+      "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 166,
+      "SUSPENDED_NO_TRADE_ISOLATED": 17,
+      "SUSPENDED_STATUS_CONFLICT": 138,
+      "ZERO_AMOUNT_ANOMALY": 56,
+      "ZERO_VOLUME_ANOMALY": 56,
+      "ZERO_VOLUME_UNVERIFIED": 56
+    },
+    "reason_by_etf": {
+      "HISTORICAL_START_GAP": [
+        {
+          "code": "159937",
+          "count": 85
+        },
+        {
+          "code": "511010",
+          "count": 9
+        },
+        {
+          "code": "512010",
+          "count": 435
+        },
+        {
+          "code": "513100",
+          "count": 52
+        }
+      ],
+      "PRICE_CONFLICT": [
+        {
+          "code": "510050",
+          "count": 6
+        },
+        {
+          "code": "510150",
+          "count": 1
+        },
+        {
+          "code": "510300",
+          "count": 3
+        },
+        {
+          "code": "510500",
+          "count": 1
+        },
+        {
+          "code": "510880",
+          "count": 1
+        },
+        {
+          "code": "511010",
+          "count": 6
+        },
+        {
+          "code": "511220",
+          "count": 2
+        },
+        {
+          "code": "511260",
+          "count": 27
+        },
+        {
+          "code": "513050",
+          "count": 1
+        }
+      ],
+      "SINGLE_SOURCE_DATE_MISSING_IN_SINA": [
+        {
+          "code": "159901",
+          "count": 3
+        },
+        {
+          "code": "159915",
+          "count": 1
+        },
+        {
+          "code": "159936",
+          "count": 67
+        },
+        {
+          "code": "159972",
+          "count": 6
+        },
+        {
+          "code": "510150",
+          "count": 14
+        },
+        {
+          "code": "510500",
+          "count": 2
+        },
+        {
+          "code": "511030",
+          "count": 45
+        },
+        {
+          "code": "511220",
+          "count": 6
+        },
+        {
+          "code": "511260",
+          "count": 1
+        },
+        {
+          "code": "512010",
+          "count": 2
+        },
+        {
+          "code": "512100",
+          "count": 1
+        },
+        {
+          "code": "512170",
+          "count": 1
+        },
+        {
+          "code": "512480",
+          "count": 1
+        },
+        {
+          "code": "512690",
+          "count": 1
+        },
+        {
+          "code": "512890",
+          "count": 1
+        },
+        {
+          "code": "513030",
+          "count": 1
+        },
+        {
+          "code": "513050",
+          "count": 11
+        },
+        {
+          "code": "513100",
+          "count": 1
+        },
+        {
+          "code": "513500",
+          "count": 1
+        }
+      ],
+      "SUSPENDED_NO_TRADE_ISOLATED": [
+        {
+          "code": "159901",
+          "count": 3
+        },
+        {
+          "code": "159915",
+          "count": 1
+        },
+        {
+          "code": "510150",
+          "count": 1
+        },
+        {
+          "code": "510500",
+          "count": 2
+        },
+        {
+          "code": "511030",
+          "count": 1
+        },
+        {
+          "code": "512010",
+          "count": 1
+        },
+        {
+          "code": "512100",
+          "count": 1
+        },
+        {
+          "code": "512170",
+          "count": 1
+        },
+        {
+          "code": "512480",
+          "count": 1
+        },
+        {
+          "code": "512690",
+          "count": 1
+        },
+        {
+          "code": "512890",
+          "count": 1
+        },
+        {
+          "code": "513030",
+          "count": 1
+        },
+        {
+          "code": "513100",
+          "count": 1
+        },
+        {
+          "code": "513500",
+          "count": 1
+        }
+      ],
+      "SUSPENDED_STATUS_CONFLICT": [
+        {
+          "code": "159936",
+          "count": 67
+        },
+        {
+          "code": "159972",
+          "count": 6
+        },
+        {
+          "code": "510150",
+          "count": 13
+        },
+        {
+          "code": "511030",
+          "count": 44
+        },
+        {
+          "code": "511220",
+          "count": 6
+        },
+        {
+          "code": "511260",
+          "count": 1
+        },
+        {
+          "code": "512010",
+          "count": 1
+        }
+      ],
+      "ZERO_AMOUNT_ANOMALY": [
+        {
+          "code": "159819",
+          "count": 5
+        },
+        {
+          "code": "159852",
+          "count": 3
+        },
+        {
+          "code": "159901",
+          "count": 4
+        },
+        {
+          "code": "159915",
+          "count": 4
+        },
+        {
+          "code": "159920",
+          "count": 4
+        },
+        {
+          "code": "159928",
+          "count": 2
+        },
+        {
+          "code": "159929",
+          "count": 5
+        },
+        {
+          "code": "159934",
+          "count": 4
+        },
+        {
+          "code": "159936",
+          "count": 2
+        },
+        {
+          "code": "159937",
+          "count": 2
+        },
+        {
+          "code": "159941",
+          "count": 3
+        },
+        {
+          "code": "159980",
+          "count": 7
+        },
+        {
+          "code": "159985",
+          "count": 4
+        },
+        {
+          "code": "159992",
+          "count": 4
+        },
+        {
+          "code": "159995",
+          "count": 3
+        }
+      ],
+      "ZERO_VOLUME_ANOMALY": [
+        {
+          "code": "159819",
+          "count": 5
+        },
+        {
+          "code": "159852",
+          "count": 3
+        },
+        {
+          "code": "159901",
+          "count": 4
+        },
+        {
+          "code": "159915",
+          "count": 4
+        },
+        {
+          "code": "159920",
+          "count": 4
+        },
+        {
+          "code": "159928",
+          "count": 2
+        },
+        {
+          "code": "159929",
+          "count": 5
+        },
+        {
+          "code": "159934",
+          "count": 4
+        },
+        {
+          "code": "159936",
+          "count": 2
+        },
+        {
+          "code": "159937",
+          "count": 2
+        },
+        {
+          "code": "159941",
+          "count": 3
+        },
+        {
+          "code": "159980",
+          "count": 7
+        },
+        {
+          "code": "159985",
+          "count": 4
+        },
+        {
+          "code": "159992",
+          "count": 4
+        },
+        {
+          "code": "159995",
+          "count": 3
+        }
+      ],
+      "ZERO_VOLUME_UNVERIFIED": [
+        {
+          "code": "159819",
+          "count": 5
+        },
+        {
+          "code": "159852",
+          "count": 3
+        },
+        {
+          "code": "159901",
+          "count": 4
+        },
+        {
+          "code": "159915",
+          "count": 4
+        },
+        {
+          "code": "159920",
+          "count": 4
+        },
+        {
+          "code": "159928",
+          "count": 2
+        },
+        {
+          "code": "159929",
+          "count": 5
+        },
+        {
+          "code": "159934",
+          "count": 4
+        },
+        {
+          "code": "159936",
+          "count": 2
+        },
+        {
+          "code": "159937",
+          "count": 2
+        },
+        {
+          "code": "159941",
+          "count": 3
+        },
+        {
+          "code": "159980",
+          "count": 7
+        },
+        {
+          "code": "159985",
+          "count": 4
+        },
+        {
+          "code": "159992",
+          "count": 4
+        },
+        {
+          "code": "159995",
+          "count": 3
+        }
+      ]
+    },
+    "forward_filled_rows": 0,
+    "imputed_zero_rows": 0,
+    "silent_source_selected_rows": 0
+  },
+  "per_etf": [
+    {
+      "code": "510300",
+      "exchange": "SSE",
+      "name": "华泰柏瑞沪深300ETF",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3548,
+      "sina_raw_rows": 3548,
+      "baostock_parsed_rows": 3548,
+      "sina_parsed_rows": 3548,
+      "baostock_first_date": "2012-05-28",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2012-05-28",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "f97f5ce294396da2aaa1472107ee9d075bce95171b6e4a9928303d04a2b22d7d",
+      "sina_raw_sha256": "0101af08f26772048fe7d5d40fef2bb994f2f69564b252e1f0ecb327c696b8ee",
+      "baostock_content_sha256": "f3e28cb9a3b680e4dda274e091e2e6eb7579b0a36ce4a0310a63d7f20b3c6715",
+      "sina_content_sha256": "5f9e1dd021612570e3e08dcc80ef96da3027fac0e35bdf9a94948d6f81fe61a3",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3548,
+      "scope_dates_sina": 3548,
+      "union_dates": 3548,
+      "common_dates": 3548,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2012-05-28",
+        "sina_first_date": "2012-05-28"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3545,
+      "qualified_rate_of_common_pct": 99.9154,
+      "quarantined_scope_dates": 3,
+      "quarantine_entries": 3,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 3
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 3
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "510500",
+      "exchange": "SSE",
+      "name": "南方中证500ETF",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3353,
+      "sina_raw_rows": 3351,
+      "baostock_parsed_rows": 3353,
+      "sina_parsed_rows": 3351,
+      "baostock_first_date": "2013-03-15",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-03-15",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "d36a519740c532d98a0ae6fda95d27c5048e39c5bef79514b61d61d4958b663e",
+      "sina_raw_sha256": "5d80f74551b07ae52e68506274b535afac3a7204f9b814547bb873495df70f26",
+      "baostock_content_sha256": "1582019d4f3e621e31f6e482c95cb596fb23fe24385c46d9e2133de4ebd89b52",
+      "sina_content_sha256": "9cc92e397117d8925a80765c957821e9205179f89361e9e3ff6c6df249a34ad4",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3353,
+      "scope_dates_sina": 3351,
+      "union_dates": 3353,
+      "common_dates": 3351,
+      "only_baostock_dates": 2,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9404,
+      "common_coverage_over_longer_source_pct": 99.9404,
+      "common_coverage_over_baostock_pct": 99.9404,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2013-03-15",
+        "sina_first_date": "2013-03-15"
+      },
+      "single_source_missing_in_sina": {
+        "count": 2,
+        "dates": [
+          "2015-04-13",
+          "2015-04-14"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 2,
+        "dates": [
+          "2015-04-13",
+          "2015-04-14"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3350,
+      "qualified_rate_of_common_pct": 99.9702,
+      "quarantined_scope_dates": 3,
+      "quarantine_entries": 5,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 1,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 2,
+        "SUSPENDED_NO_TRADE_ISOLATED": 2
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 1,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 2,
+        "SUSPENDED_NO_TRADE_ISOLATED": 2
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159915",
+      "exchange": "SZSE",
+      "name": "易方达创业板ETF",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3657,
+      "sina_raw_rows": 3656,
+      "baostock_parsed_rows": 3657,
+      "sina_parsed_rows": 3656,
+      "baostock_first_date": "2011-12-09",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2011-12-09",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "3861f8ca185b06a639d88ce41a471fb418170e868d83163e95ffc792216ab3cd",
+      "sina_raw_sha256": "0b81e7f7afe7c451deab1128663482f06ef95217e501cf91828c3b59247a008f",
+      "baostock_content_sha256": "4f81064a4ca541f3bacffa59c3927ae67eecff2ba7c6c3785ec4b6b0a002fb52",
+      "sina_content_sha256": "8faa658643b54895fbec27c2653b8bcb02c5328eef4c59aed630842faec2008e",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3657,
+      "scope_dates_sina": 3656,
+      "union_dates": 3657,
+      "common_dates": 3656,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9727,
+      "common_coverage_over_longer_source_pct": 99.9727,
+      "common_coverage_over_baostock_pct": 99.9727,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2011-12-09",
+        "sina_first_date": "2011-12-09"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2021-02-08"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2021-02-08"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3652,
+      "qualified_rate_of_common_pct": 99.8906,
+      "quarantined_scope_dates": 5,
+      "quarantine_entries": 14,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512480",
+      "exchange": "SSE",
+      "name": "国联安半导体ETF",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1835,
+      "sina_raw_rows": 1834,
+      "baostock_parsed_rows": 1835,
+      "sina_parsed_rows": 1834,
+      "baostock_first_date": "2019-06-12",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-06-12",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "df0d5d4eeb5015a229a7450aeaeb133739710cb277da182abdf1eea04e9e32a3",
+      "sina_raw_sha256": "2e7d5603b53528b19c9daa42d978988db37321b626d147093149f18f27709699",
+      "baostock_content_sha256": "9a134cfb47e76334ac25eba2696c6d38ecdf9b7b262f1e860f70c9d923145570",
+      "sina_content_sha256": "e2088b48773a33e89f2f1eea9724149be3a138bf38f41712c51463052bf70ade",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1835,
+      "scope_dates_sina": 1834,
+      "union_dates": 1835,
+      "common_dates": 1834,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9455,
+      "common_coverage_over_longer_source_pct": 99.9455,
+      "common_coverage_over_baostock_pct": 99.9455,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-06-12",
+        "sina_first_date": "2019-06-12"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2021-03-26"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2021-03-26"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1834,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512880",
+      "exchange": "SSE",
+      "name": "国泰中证全指证券公司ETF",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2525,
+      "sina_raw_rows": 2525,
+      "baostock_parsed_rows": 2525,
+      "sina_parsed_rows": 2525,
+      "baostock_first_date": "2016-08-08",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2016-08-08",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "3e313b35119cf3d8265d53d6ccf7b1e2177fc7b979cb370c251e5a3fe1aeeaec",
+      "sina_raw_sha256": "294940df27d1f2d8c5ae58c9f88df3d11119ce811dd9e04bb791ea06c8424f0a",
+      "baostock_content_sha256": "14bd0be029ff0c34e633ecb054b3fa70d0df7eff4e3f5654af58f2cf7091914e",
+      "sina_content_sha256": "1c3ab6534dcf3b2ca55e773d1281ea6ea5ca5cdc24ce5f98deb606b018b1a6f2",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2525,
+      "scope_dates_sina": 2525,
+      "union_dates": 2525,
+      "common_dates": 2525,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2016-08-08",
+        "sina_first_date": "2016-08-08"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2525,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "515030",
+      "exchange": "SSE",
+      "name": "华夏中证新能源汽车ETF",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1658,
+      "sina_raw_rows": 1658,
+      "baostock_parsed_rows": 1658,
+      "sina_parsed_rows": 1658,
+      "baostock_first_date": "2020-03-04",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-03-04",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "5bd934c79afb2c0b57931ca85eaea860b62c5345ad251268510fa41a6ceaeb78",
+      "sina_raw_sha256": "f170326b6b22e203eaad026f612b40a0af9b8dc083224e93908280f582087e9f",
+      "baostock_content_sha256": "5ee956f9a5025bb0e4e6efa4ca8a283de6bf7ae363e7b517260fabe661a43947",
+      "sina_content_sha256": "5c6815b632f4b6b73b48731f6fe5f9b893b61bb0ccc8b43e9d927a6cefabf0b8",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1658,
+      "scope_dates_sina": 1658,
+      "union_dates": 1658,
+      "common_dates": 1658,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-03-04",
+        "sina_first_date": "2020-03-04"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1658,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "513100",
+      "exchange": "SSE",
+      "name": "国泰纳斯达克100(QDII-ETF)",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3315,
+      "sina_raw_rows": 3262,
+      "baostock_parsed_rows": 3315,
+      "sina_parsed_rows": 3262,
+      "baostock_first_date": "2013-05-15",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-07-31",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "f9310a61ee01d86410b1dcd69206332fdd02168cd75c42998c09289b3b1ede15",
+      "sina_raw_sha256": "ce8fd81ac1df9628a446fd2ec4661882e0aefbfa8cb8ca70769bcee3157ac52d",
+      "baostock_content_sha256": "7961ab877f5fc29823d4007bc3a0919f6b23445b03f3c5c5cabdd82dacd99c9a",
+      "sina_content_sha256": "1682e523f5d0bd66e8670c3451d14c2d4438ea287b05064cfea6dfb5452d68a3",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3315,
+      "scope_dates_sina": 3262,
+      "union_dates": 3315,
+      "common_dates": 3262,
+      "only_baostock_dates": 53,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 98.4012,
+      "common_coverage_over_longer_source_pct": 98.4012,
+      "common_coverage_over_baostock_pct": 98.4012,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 52,
+        "dates": [
+          "2013-05-15",
+          "2013-05-16",
+          "2013-05-17",
+          "2013-05-20",
+          "2013-05-21",
+          "2013-05-22",
+          "2013-05-23",
+          "2013-05-24",
+          "2013-05-27",
+          "2013-05-28",
+          "2013-05-29",
+          "2013-05-30",
+          "2013-05-31",
+          "2013-06-03",
+          "2013-06-04",
+          "2013-06-05",
+          "2013-06-06",
+          "2013-06-07",
+          "2013-06-13",
+          "2013-06-14",
+          "2013-06-17",
+          "2013-06-18",
+          "2013-06-19",
+          "2013-06-20",
+          "2013-06-21",
+          "2013-06-24",
+          "2013-06-25",
+          "2013-06-26",
+          "2013-06-27",
+          "2013-06-28",
+          "2013-07-01",
+          "2013-07-02",
+          "2013-07-03",
+          "2013-07-04",
+          "2013-07-05",
+          "2013-07-08",
+          "2013-07-09",
+          "2013-07-10",
+          "2013-07-11",
+          "2013-07-12",
+          "2013-07-15",
+          "2013-07-16",
+          "2013-07-17",
+          "2013-07-18",
+          "2013-07-19",
+          "2013-07-22",
+          "2013-07-23",
+          "2013-07-24",
+          "2013-07-25",
+          "2013-07-26",
+          "2013-07-29",
+          "2013-07-30"
+        ],
+        "baostock_first_date": "2013-05-15",
+        "sina_first_date": "2013-07-31"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2022-01-13"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2022-01-13"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3262,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 53,
+      "quarantine_entries": 54,
+      "quarantine_reason_counts": {
+        "HISTORICAL_START_GAP": 52,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "HISTORICAL_START_GAP": 52,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "513050",
+      "exchange": "SSE",
+      "name": "易方达中证海外中国互联网50(QDII-ETF)",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2416,
+      "sina_raw_rows": 2405,
+      "baostock_parsed_rows": 2416,
+      "sina_parsed_rows": 2405,
+      "baostock_first_date": "2017-01-18",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2017-01-18",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "ebd545a81b4da3a99a51d3fca9f4406089799d3183eb9403b0639ab9d50d44a5",
+      "sina_raw_sha256": "a23faca833f7ded013d070397eae5568061f9e9099a75f37a9fe766cac11dfd8",
+      "baostock_content_sha256": "39d7b2ee13d1c96177b56420a839cd10870e155cd54855d6278c8081f5268957",
+      "sina_content_sha256": "5535277e770d43a61fe43274907ce81477b1884b5e39ca742ce7b18ed322f186",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2416,
+      "scope_dates_sina": 2405,
+      "union_dates": 2416,
+      "common_dates": 2405,
+      "only_baostock_dates": 11,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.5447,
+      "common_coverage_over_longer_source_pct": 99.5447,
+      "common_coverage_over_baostock_pct": 99.5447,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2017-01-18",
+        "sina_first_date": "2017-01-18"
+      },
+      "single_source_missing_in_sina": {
+        "count": 11,
+        "dates": [
+          "2017-07-03",
+          "2017-07-04",
+          "2017-07-05",
+          "2017-07-06",
+          "2017-07-07",
+          "2017-07-10",
+          "2017-07-11",
+          "2017-07-12",
+          "2017-07-13",
+          "2017-07-14",
+          "2017-07-17"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 11,
+        "dates": [
+          "2017-07-03",
+          "2017-07-04",
+          "2017-07-05",
+          "2017-07-06",
+          "2017-07-07",
+          "2017-07-10",
+          "2017-07-11",
+          "2017-07-12",
+          "2017-07-13",
+          "2017-07-14",
+          "2017-07-17"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2404,
+      "qualified_rate_of_common_pct": 99.9584,
+      "quarantined_scope_dates": 12,
+      "quarantine_entries": 12,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 1,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 11
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 1,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 11
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "518880",
+      "exchange": "SSE",
+      "name": "华安黄金ETF",
+      "category": "黄金",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3265,
+      "sina_raw_rows": 3265,
+      "baostock_parsed_rows": 3265,
+      "sina_parsed_rows": 3265,
+      "baostock_first_date": "2013-07-29",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-07-29",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "791ddfef5624a3aacab08b60147c433dd9fa20dc5a52e3376f359dab190cf262",
+      "sina_raw_sha256": "285be2959a689b8f5e2a7c99a00034f063329473ff1d0bc52b829c516416a5c1",
+      "baostock_content_sha256": "0a9aba3e0fb1f61be576e475a379f65d5fad94a5ecad5cb15c2ecafce0d19233",
+      "sina_content_sha256": "4dbc897674afb69b6b4b7a9d86a12d23daf7a56b700dde8b277338ae5a4d6293",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3265,
+      "scope_dates_sina": 3265,
+      "union_dates": 3265,
+      "common_dates": 3265,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2013-07-29",
+        "sina_first_date": "2013-07-29"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3265,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159934",
+      "exchange": "SZSE",
+      "name": "易方达黄金ETF",
+      "category": "黄金",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3172,
+      "sina_raw_rows": 3172,
+      "baostock_parsed_rows": 3172,
+      "sina_parsed_rows": 3172,
+      "baostock_first_date": "2013-12-16",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-12-16",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "8c4a8ec5a26ec1a64fbee656965a52d5806de5af094bb91d9a514b7c25f14e23",
+      "sina_raw_sha256": "183cc7c00ee283c35913975fb57bf17e484405113fe8513222942e1feaac1a1d",
+      "baostock_content_sha256": "0bd3bea90726845ac0c3a867277dc359cba4ac516436a6e29b1b9bfdf232e2db",
+      "sina_content_sha256": "7d60656a1bc2954a5f6bc2bc4cca08d7796778974903bf0c0515950f0cea5e7e",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3172,
+      "scope_dates_sina": 3172,
+      "union_dates": 3172,
+      "common_dates": 3172,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2013-12-16",
+        "sina_first_date": "2013-12-16"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3168,
+      "qualified_rate_of_common_pct": 99.8739,
+      "quarantined_scope_dates": 4,
+      "quarantine_entries": 12,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "511010",
+      "exchange": "SSE",
+      "name": "国泰上证5年期国债ETF",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3347,
+      "sina_raw_rows": 3338,
+      "baostock_parsed_rows": 3347,
+      "sina_parsed_rows": 3338,
+      "baostock_first_date": "2013-03-25",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-04-09",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "1e475cfd6f668059bf4a8826d86c772c1f2eddfda2af94367c13c43759f02bb9",
+      "sina_raw_sha256": "9649cc888e3f6a72499525a0c608f8192ce83630876029fb2f67c5054a2c2762",
+      "baostock_content_sha256": "7e928b8ca2c013e462e70b5299e9dc25ec0bbb8693e6d208e446626253730be4",
+      "sina_content_sha256": "c40b7e7f23b0c14ef841b90e6e8cb22b3617fcbffcc5d5f32639248fc3e20768",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3347,
+      "scope_dates_sina": 3338,
+      "union_dates": 3347,
+      "common_dates": 3338,
+      "only_baostock_dates": 9,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.7311,
+      "common_coverage_over_longer_source_pct": 99.7311,
+      "common_coverage_over_baostock_pct": 99.7311,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 9,
+        "dates": [
+          "2013-03-25",
+          "2013-03-26",
+          "2013-03-27",
+          "2013-03-28",
+          "2013-03-29",
+          "2013-04-01",
+          "2013-04-02",
+          "2013-04-03",
+          "2013-04-08"
+        ],
+        "baostock_first_date": "2013-03-25",
+        "sina_first_date": "2013-04-09"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3332,
+      "qualified_rate_of_common_pct": 99.8203,
+      "quarantined_scope_dates": 15,
+      "quarantine_entries": 15,
+      "quarantine_reason_counts": {
+        "HISTORICAL_START_GAP": 9,
+        "PRICE_CONFLICT": 6
+      },
+      "quarantine_reason_distinct_dates": {
+        "HISTORICAL_START_GAP": 9,
+        "PRICE_CONFLICT": 6
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "511260",
+      "exchange": "SSE",
+      "name": "国泰上证10年期国债ETF",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2270,
+      "sina_raw_rows": 2269,
+      "baostock_parsed_rows": 2270,
+      "sina_parsed_rows": 2269,
+      "baostock_first_date": "2017-08-24",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2017-08-24",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "875e79741269bf578f8a764672699f9ce0b6f545b4a76fed81901ca778b3c8fa",
+      "sina_raw_sha256": "6e9cb1fe49806d1acf2edcd4c5394eafa57e9a1c3284db78cc87d6d97766a97d",
+      "baostock_content_sha256": "df08150902f833b804f24db8da092c3409ee27041eab1c3ee24b5fef528749f6",
+      "sina_content_sha256": "bda4d5760ff0f0f4fc438a97c28cf1cd398e3262f582f0fce37da502bbc27968",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2270,
+      "scope_dates_sina": 2269,
+      "union_dates": 2270,
+      "common_dates": 2269,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9559,
+      "common_coverage_over_longer_source_pct": 99.9559,
+      "common_coverage_over_baostock_pct": 99.9559,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2017-08-24",
+        "sina_first_date": "2017-08-24"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2018-08-17"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2018-08-17"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2242,
+      "qualified_rate_of_common_pct": 98.81,
+      "quarantined_scope_dates": 28,
+      "quarantine_entries": 29,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 27,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_STATUS_CONFLICT": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 27,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_STATUS_CONFLICT": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159819",
+      "exchange": "SZSE",
+      "name": "人工智能ETF易方达",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1519,
+      "sina_raw_rows": 1519,
+      "baostock_parsed_rows": 1519,
+      "sina_parsed_rows": 1519,
+      "baostock_first_date": "2020-09-23",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-09-23",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "2e25c10498cc09bb4c27cf231bebe89508a8cb71fbb65ffb67bbe57550fa626f",
+      "sina_raw_sha256": "c38b523a4088b4ea363b76505d1a96c0d1491374595a8bca5dc56251ef0d87f0",
+      "baostock_content_sha256": "1bd6986539fe93d94ff14c4e10c20ba52dd5e203a983c128403a48898be42358",
+      "sina_content_sha256": "c7403c09184dd287cfc689735de56a8f0e746619a8e10e5a2da1ec23f6c676b8",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1519,
+      "scope_dates_sina": 1519,
+      "union_dates": 1519,
+      "common_dates": 1519,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-09-23",
+        "sina_first_date": "2020-09-23"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1514,
+      "qualified_rate_of_common_pct": 99.6708,
+      "quarantined_scope_dates": 5,
+      "quarantine_entries": 15,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 5,
+        "ZERO_VOLUME_ANOMALY": 5,
+        "ZERO_VOLUME_UNVERIFIED": 5
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 5,
+        "ZERO_VOLUME_ANOMALY": 5,
+        "ZERO_VOLUME_UNVERIFIED": 5
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159852",
+      "exchange": "SZSE",
+      "name": "软件ETF嘉实",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1427,
+      "sina_raw_rows": 1427,
+      "baostock_parsed_rows": 1427,
+      "sina_parsed_rows": 1427,
+      "baostock_first_date": "2021-02-09",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2021-02-09",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "75cc2c165cb6930fdaf454eb767ecdbda0bb4fb95eb848cb938ec278ef743c87",
+      "sina_raw_sha256": "e925e203aeb2c17437290263f79151702d4efe695255e8f9b38134dfb4e13d07",
+      "baostock_content_sha256": "0591d0a9c3521953663a54fadb900a00674a3e3b2b35455e2577fef9a18f9af0",
+      "sina_content_sha256": "438e8a600fee7da08e8da789ec7e67251dd472fabd313780ecd0bc2e51b206fe",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1427,
+      "scope_dates_sina": 1427,
+      "union_dates": 1427,
+      "common_dates": 1427,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2021-02-09",
+        "sina_first_date": "2021-02-09"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1424,
+      "qualified_rate_of_common_pct": 99.7898,
+      "quarantined_scope_dates": 3,
+      "quarantine_entries": 9,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 3,
+        "ZERO_VOLUME_ANOMALY": 3,
+        "ZERO_VOLUME_UNVERIFIED": 3
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 3,
+        "ZERO_VOLUME_ANOMALY": 3,
+        "ZERO_VOLUME_UNVERIFIED": 3
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159901",
+      "exchange": "SZSE",
+      "name": "深证100ETF易方达",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 5029,
+      "sina_raw_rows": 5026,
+      "baostock_parsed_rows": 5029,
+      "sina_parsed_rows": 5026,
+      "baostock_first_date": "2006-04-24",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2006-04-24",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "21fe103e3378f6ef863ed89a8ddbd29fa3cefb8e1ff7d67b2586587a999e7798",
+      "sina_raw_sha256": "10b7098b091cb0ca4d6fb9534537416f03f41fbee502bea4c72b063e995085f1",
+      "baostock_content_sha256": "7738fb014935f9690d4588d6533dc615779c32e55928654eae0f897f55440a60",
+      "sina_content_sha256": "c00077a6e0e369eeb0ff44786320e19678c41299aff4421c654a87213e505c9e",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 5029,
+      "scope_dates_sina": 5026,
+      "union_dates": 5029,
+      "common_dates": 5026,
+      "only_baostock_dates": 3,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9403,
+      "common_coverage_over_longer_source_pct": 99.9403,
+      "common_coverage_over_baostock_pct": 99.9403,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2006-04-24",
+        "sina_first_date": "2006-04-24"
+      },
+      "single_source_missing_in_sina": {
+        "count": 3,
+        "dates": [
+          "2010-11-19",
+          "2014-08-29",
+          "2021-03-10"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 3,
+        "dates": [
+          "2010-11-19",
+          "2014-08-29",
+          "2021-03-10"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 5022,
+      "qualified_rate_of_common_pct": 99.9204,
+      "quarantined_scope_dates": 7,
+      "quarantine_entries": 18,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 3,
+        "SUSPENDED_NO_TRADE_ISOLATED": 3,
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 3,
+        "SUSPENDED_NO_TRADE_ISOLATED": 3,
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159920",
+      "exchange": "SZSE",
+      "name": "恒生ETF华夏",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3449,
+      "sina_raw_rows": 3449,
+      "baostock_parsed_rows": 3449,
+      "sina_parsed_rows": 3449,
+      "baostock_first_date": "2012-10-22",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2012-10-22",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "ebda682db90a1cb59558755488cac8599476831811340311edc97f1078a670d7",
+      "sina_raw_sha256": "8f4d065e2c24d1bd064150c8dfd9ed6994c062f2f08b17dbc385dd184bf4b7d8",
+      "baostock_content_sha256": "08ede87638a2e6b30142eb0e98ccdec0e6218c3cafd92e02a55adfab3fefa7aa",
+      "sina_content_sha256": "91f59726a510252cd0340b4bfb80a2b5b208d02be4c0f14ed2002ce55500fd41",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3449,
+      "scope_dates_sina": 3449,
+      "union_dates": 3449,
+      "common_dates": 3449,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2012-10-22",
+        "sina_first_date": "2012-10-22"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3445,
+      "qualified_rate_of_common_pct": 99.884,
+      "quarantined_scope_dates": 4,
+      "quarantine_entries": 12,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159928",
+      "exchange": "SZSE",
+      "name": "消费ETF汇添富",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3230,
+      "sina_raw_rows": 3230,
+      "baostock_parsed_rows": 3230,
+      "sina_parsed_rows": 3230,
+      "baostock_first_date": "2013-09-16",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-09-16",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "fb15f1ac2124f2ab55ed23a695766286e7c485759f0105cdfe85279fcb4f6be2",
+      "sina_raw_sha256": "4896df9687fbe8b95b0c0c0639519cb693c293c60e6137da7d0c59f5228800a6",
+      "baostock_content_sha256": "62e67b3d70a2d6066043e920ecd54b70e36d4a676011f857fc16534c127f7eff",
+      "sina_content_sha256": "4014a1d6d28678f8b770725fcbf5d6a7206a80b9b8bdf75d69677d24058865dd",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3230,
+      "scope_dates_sina": 3230,
+      "union_dates": 3230,
+      "common_dates": 3230,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2013-09-16",
+        "sina_first_date": "2013-09-16"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3228,
+      "qualified_rate_of_common_pct": 99.9381,
+      "quarantined_scope_dates": 2,
+      "quarantine_entries": 6,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 2,
+        "ZERO_VOLUME_ANOMALY": 2,
+        "ZERO_VOLUME_UNVERIFIED": 2
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 2,
+        "ZERO_VOLUME_ANOMALY": 2,
+        "ZERO_VOLUME_UNVERIFIED": 2
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159929",
+      "exchange": "SZSE",
+      "name": "医药ETF汇添富",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3230,
+      "sina_raw_rows": 3230,
+      "baostock_parsed_rows": 3230,
+      "sina_parsed_rows": 3230,
+      "baostock_first_date": "2013-09-16",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-09-16",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "d18408895586167071309f46b37806c91d003d2ea1749101ec9772e5e9e9d824",
+      "sina_raw_sha256": "9de21cc33558a9133aad3e02ef9df21d6d0dc20c461a9a4653989d9ab1ea5e72",
+      "baostock_content_sha256": "2dc86ef010f6949d082b1502fd6178eaf753d17af3eac1088240ada6987e8412",
+      "sina_content_sha256": "1ab594fad0ab13475ba709346f75ff4dca8b349845469acccfdab1f1ba833de9",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3230,
+      "scope_dates_sina": 3230,
+      "union_dates": 3230,
+      "common_dates": 3230,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2013-09-16",
+        "sina_first_date": "2013-09-16"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3225,
+      "qualified_rate_of_common_pct": 99.8452,
+      "quarantined_scope_dates": 5,
+      "quarantine_entries": 15,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 5,
+        "ZERO_VOLUME_ANOMALY": 5,
+        "ZERO_VOLUME_UNVERIFIED": 5
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 5,
+        "ZERO_VOLUME_ANOMALY": 5,
+        "ZERO_VOLUME_UNVERIFIED": 5
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159936",
+      "exchange": "SZSE",
+      "name": "可选消费ETF广发",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3045,
+      "sina_raw_rows": 2978,
+      "baostock_parsed_rows": 3045,
+      "sina_parsed_rows": 2978,
+      "baostock_first_date": "2014-06-25",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2014-06-25",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "8359d95be08a778d2d20db76cc532c6ed0a11bcf4307a931214e101dd3c5688f",
+      "sina_raw_sha256": "00c4a747b1cf545bc4f0ab94ee83ae20ef7fc30fef26a6e3fee2559887c68b8d",
+      "baostock_content_sha256": "e97bebfb359891b350cfe687f8351e3fa4d735e1bfc786c78e199278cc36a075",
+      "sina_content_sha256": "2d8a7b17c91984feed5a7ed9d77fb294d01db71b09c92df1eef871373b016f9d",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3045,
+      "scope_dates_sina": 2978,
+      "union_dates": 3045,
+      "common_dates": 2978,
+      "only_baostock_dates": 67,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 97.7997,
+      "common_coverage_over_longer_source_pct": 97.7997,
+      "common_coverage_over_baostock_pct": 97.7997,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2014-06-25",
+        "sina_first_date": "2014-06-25"
+      },
+      "single_source_missing_in_sina": {
+        "count": 67,
+        "dates": [
+          "2015-12-31",
+          "2016-05-04",
+          "2016-05-11",
+          "2016-05-30",
+          "2016-06-14",
+          "2016-06-16",
+          "2016-07-11",
+          "2016-07-22",
+          "2016-08-01",
+          "2016-08-02",
+          "2016-08-19",
+          "2016-08-29",
+          "2016-08-31",
+          "2016-09-01",
+          "2016-09-20",
+          "2016-10-13",
+          "2016-10-24",
+          "2016-10-31",
+          "2016-11-01",
+          "2016-11-07",
+          "2016-11-16",
+          "2016-12-09",
+          "2016-12-14",
+          "2016-12-16",
+          "2016-12-19",
+          "2016-12-20",
+          "2016-12-21",
+          "2016-12-27",
+          "2017-01-09",
+          "2017-01-11",
+          "2017-02-27",
+          "2017-03-08",
+          "2017-03-28",
+          "2017-03-29",
+          "2017-03-31",
+          "2017-04-10",
+          "2017-04-11",
+          "2017-04-12",
+          "2017-04-13",
+          "2017-04-19",
+          "2017-04-21",
+          "2017-04-24",
+          "2017-04-25",
+          "2017-05-10",
+          "2017-05-11",
+          "2017-05-22",
+          "2017-06-01",
+          "2017-06-14",
+          "2017-06-15",
+          "2017-06-16",
+          "2017-07-11",
+          "2017-07-24",
+          "2017-08-02",
+          "2017-08-04",
+          "2017-08-09",
+          "2017-08-10",
+          "2017-08-17",
+          "2017-08-18",
+          "2017-08-29",
+          "2017-09-14",
+          "2017-12-13",
+          "2017-12-26",
+          "2018-03-22",
+          "2018-04-13",
+          "2018-05-24",
+          "2018-06-11",
+          "2018-06-14"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 67,
+        "dates": [
+          "2015-12-31",
+          "2016-05-04",
+          "2016-05-11",
+          "2016-05-30",
+          "2016-06-14",
+          "2016-06-16",
+          "2016-07-11",
+          "2016-07-22",
+          "2016-08-01",
+          "2016-08-02",
+          "2016-08-19",
+          "2016-08-29",
+          "2016-08-31",
+          "2016-09-01",
+          "2016-09-20",
+          "2016-10-13",
+          "2016-10-24",
+          "2016-10-31",
+          "2016-11-01",
+          "2016-11-07",
+          "2016-11-16",
+          "2016-12-09",
+          "2016-12-14",
+          "2016-12-16",
+          "2016-12-19",
+          "2016-12-20",
+          "2016-12-21",
+          "2016-12-27",
+          "2017-01-09",
+          "2017-01-11",
+          "2017-02-27",
+          "2017-03-08",
+          "2017-03-28",
+          "2017-03-29",
+          "2017-03-31",
+          "2017-04-10",
+          "2017-04-11",
+          "2017-04-12",
+          "2017-04-13",
+          "2017-04-19",
+          "2017-04-21",
+          "2017-04-24",
+          "2017-04-25",
+          "2017-05-10",
+          "2017-05-11",
+          "2017-05-22",
+          "2017-06-01",
+          "2017-06-14",
+          "2017-06-15",
+          "2017-06-16",
+          "2017-07-11",
+          "2017-07-24",
+          "2017-08-02",
+          "2017-08-04",
+          "2017-08-09",
+          "2017-08-10",
+          "2017-08-17",
+          "2017-08-18",
+          "2017-08-29",
+          "2017-09-14",
+          "2017-12-13",
+          "2017-12-26",
+          "2018-03-22",
+          "2018-04-13",
+          "2018-05-24",
+          "2018-06-11",
+          "2018-06-14"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2976,
+      "qualified_rate_of_common_pct": 99.9328,
+      "quarantined_scope_dates": 69,
+      "quarantine_entries": 140,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 67,
+        "SUSPENDED_STATUS_CONFLICT": 67,
+        "ZERO_AMOUNT_ANOMALY": 2,
+        "ZERO_VOLUME_ANOMALY": 2,
+        "ZERO_VOLUME_UNVERIFIED": 2
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 67,
+        "SUSPENDED_STATUS_CONFLICT": 67,
+        "ZERO_AMOUNT_ANOMALY": 2,
+        "ZERO_VOLUME_ANOMALY": 2,
+        "ZERO_VOLUME_UNVERIFIED": 2
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159937",
+      "exchange": "SZSE",
+      "name": "黄金ETF博时",
+      "category": "黄金",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2997,
+      "sina_raw_rows": 2912,
+      "baostock_parsed_rows": 2997,
+      "sina_parsed_rows": 2912,
+      "baostock_first_date": "2014-09-01",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2015-01-08",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "1f641827241dd6f19a3c70691060d2ef0352ec9bb6c5367e0b47da0fd9085b76",
+      "sina_raw_sha256": "54b4f96b719b3f1fe91c38258d0e1253170c8465b3ad5f3099112886953e15e0",
+      "baostock_content_sha256": "65f26a448b6bb64e8369c57e61f5908b65917b4cc2474d4b9bf000dee5cb6813",
+      "sina_content_sha256": "ddfb5def2bdcf195102cd2df62f882a9626404697b4a4d00765cd1e9d0eedbc8",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2997,
+      "scope_dates_sina": 2912,
+      "union_dates": 2997,
+      "common_dates": 2912,
+      "only_baostock_dates": 85,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 97.1638,
+      "common_coverage_over_longer_source_pct": 97.1638,
+      "common_coverage_over_baostock_pct": 97.1638,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 85,
+        "dates": [
+          "2014-09-01",
+          "2014-09-02",
+          "2014-09-03",
+          "2014-09-04",
+          "2014-09-05",
+          "2014-09-09",
+          "2014-09-10",
+          "2014-09-11",
+          "2014-09-12",
+          "2014-09-15",
+          "2014-09-16",
+          "2014-09-17",
+          "2014-09-18",
+          "2014-09-19",
+          "2014-09-22",
+          "2014-09-23",
+          "2014-09-24",
+          "2014-09-25",
+          "2014-09-26",
+          "2014-09-29",
+          "2014-09-30",
+          "2014-10-08",
+          "2014-10-09",
+          "2014-10-10",
+          "2014-10-13",
+          "2014-10-14",
+          "2014-10-15",
+          "2014-10-16",
+          "2014-10-17",
+          "2014-10-20",
+          "2014-10-21",
+          "2014-10-22",
+          "2014-10-23",
+          "2014-10-24",
+          "2014-10-27",
+          "2014-10-28",
+          "2014-10-29",
+          "2014-10-30",
+          "2014-10-31",
+          "2014-11-03",
+          "2014-11-04",
+          "2014-11-05",
+          "2014-11-06",
+          "2014-11-07",
+          "2014-11-10",
+          "2014-11-11",
+          "2014-11-12",
+          "2014-11-13",
+          "2014-11-14",
+          "2014-11-17",
+          "2014-11-18",
+          "2014-11-19",
+          "2014-11-20",
+          "2014-11-21",
+          "2014-11-24",
+          "2014-11-25",
+          "2014-11-26",
+          "2014-11-27",
+          "2014-11-28",
+          "2014-12-01",
+          "2014-12-02",
+          "2014-12-03",
+          "2014-12-04",
+          "2014-12-05",
+          "2014-12-08",
+          "2014-12-09",
+          "2014-12-10",
+          "2014-12-11",
+          "2014-12-12",
+          "2014-12-15",
+          "2014-12-16",
+          "2014-12-17",
+          "2014-12-18",
+          "2014-12-19",
+          "2014-12-22",
+          "2014-12-23",
+          "2014-12-24",
+          "2014-12-25",
+          "2014-12-26",
+          "2014-12-29",
+          "2014-12-30",
+          "2014-12-31",
+          "2015-01-05",
+          "2015-01-06",
+          "2015-01-07"
+        ],
+        "baostock_first_date": "2014-09-01",
+        "sina_first_date": "2015-01-08"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2910,
+      "qualified_rate_of_common_pct": 99.9313,
+      "quarantined_scope_dates": 87,
+      "quarantine_entries": 91,
+      "quarantine_reason_counts": {
+        "HISTORICAL_START_GAP": 85,
+        "ZERO_AMOUNT_ANOMALY": 2,
+        "ZERO_VOLUME_ANOMALY": 2,
+        "ZERO_VOLUME_UNVERIFIED": 2
+      },
+      "quarantine_reason_distinct_dates": {
+        "HISTORICAL_START_GAP": 85,
+        "ZERO_AMOUNT_ANOMALY": 2,
+        "ZERO_VOLUME_ANOMALY": 2,
+        "ZERO_VOLUME_UNVERIFIED": 2
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159941",
+      "exchange": "SZSE",
+      "name": "纳指ETF广发",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2788,
+      "sina_raw_rows": 2788,
+      "baostock_parsed_rows": 2788,
+      "sina_parsed_rows": 2788,
+      "baostock_first_date": "2015-07-13",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2015-07-13",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "052d32ccee298b63b9edeb4ab61e9318fd3b1a170165c3da21ddbb13b27bd177",
+      "sina_raw_sha256": "376407e2463939310b4c46b4fc488017f58b7dc97fd5e8c22703ba37d343114d",
+      "baostock_content_sha256": "139ea58237008d44c1312268f5d93eb5fd0ba6a9d4fb47e2cb4fec429aee8475",
+      "sina_content_sha256": "87b7287f7fab9173acded775f7f3a6841e870f2418c7ee3572b4c45287bb5663",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2788,
+      "scope_dates_sina": 2788,
+      "union_dates": 2788,
+      "common_dates": 2788,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2015-07-13",
+        "sina_first_date": "2015-07-13"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2785,
+      "qualified_rate_of_common_pct": 99.8924,
+      "quarantined_scope_dates": 3,
+      "quarantine_entries": 9,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 3,
+        "ZERO_VOLUME_ANOMALY": 3,
+        "ZERO_VOLUME_UNVERIFIED": 3
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 3,
+        "ZERO_VOLUME_ANOMALY": 3,
+        "ZERO_VOLUME_UNVERIFIED": 3
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159972",
+      "exchange": "SZSE",
+      "name": "5年地方债ETF鹏华",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1734,
+      "sina_raw_rows": 1728,
+      "baostock_parsed_rows": 1734,
+      "sina_parsed_rows": 1728,
+      "baostock_first_date": "2019-11-08",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-11-08",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "ac6a961b2eb1ff578c9055961b62f77b692ac7629a0e1eb6b5a2df33c2050074",
+      "sina_raw_sha256": "1fc3d3c07728853cf5e47baed9174ce9eb4afafe5fd59cc0742998a5988f4dd1",
+      "baostock_content_sha256": "5b66b543c049863d52013f3b25e6b88205e257571a2c2242d44477b4ac42cbc8",
+      "sina_content_sha256": "bbe92b5c96e19a3c4d328a586f7348025336d1336972be6c2b13a32aad2acf5c",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1734,
+      "scope_dates_sina": 1728,
+      "union_dates": 1734,
+      "common_dates": 1728,
+      "only_baostock_dates": 6,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.654,
+      "common_coverage_over_longer_source_pct": 99.654,
+      "common_coverage_over_baostock_pct": 99.654,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-11-08",
+        "sina_first_date": "2019-11-08"
+      },
+      "single_source_missing_in_sina": {
+        "count": 6,
+        "dates": [
+          "2021-07-20",
+          "2021-07-22",
+          "2021-07-28",
+          "2021-07-30",
+          "2021-08-17",
+          "2026-09-28"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 6,
+        "dates": [
+          "2021-07-20",
+          "2021-07-22",
+          "2021-07-28",
+          "2021-07-30",
+          "2021-08-17",
+          "2026-09-28"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1728,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 6,
+      "quarantine_entries": 12,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 6,
+        "SUSPENDED_STATUS_CONFLICT": 6
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 6,
+        "SUSPENDED_STATUS_CONFLICT": 6
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159992",
+      "exchange": "SZSE",
+      "name": "创新药ETF银华",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1632,
+      "sina_raw_rows": 1632,
+      "baostock_parsed_rows": 1632,
+      "sina_parsed_rows": 1632,
+      "baostock_first_date": "2020-04-10",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-04-10",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "e8dce64a5bb9cf58ae524b985a5e048a20a98847adf6aba81e7ea849b728c976",
+      "sina_raw_sha256": "93893c0be76eb689f5d65e34cb7f4c41c4c885aec2c70e77c4ad7625b81a75ee",
+      "baostock_content_sha256": "2cd08d2a3d966530af1e0762db92977dd00185fd0afe0fbc33eb9493c0e24846",
+      "sina_content_sha256": "e2f32b2611a4a7a9cb6d0a9a77a43a83df85b4aac9c1e78afc7af9eef3d1ecbe",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1632,
+      "scope_dates_sina": 1632,
+      "union_dates": 1632,
+      "common_dates": 1632,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-04-10",
+        "sina_first_date": "2020-04-10"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1628,
+      "qualified_rate_of_common_pct": 99.7549,
+      "quarantined_scope_dates": 4,
+      "quarantine_entries": 12,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159995",
+      "exchange": "SZSE",
+      "name": "芯片ETF华夏",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1675,
+      "sina_raw_rows": 1675,
+      "baostock_parsed_rows": 1675,
+      "sina_parsed_rows": 1675,
+      "baostock_first_date": "2020-02-10",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-02-10",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "713b5e6b1355543fd8f29fcd920ff99ea8ceebd4188794fcc7c4b3605373595e",
+      "sina_raw_sha256": "271c3b3ac606b2857e189a6539b89c10e740dfc71b162c8f1ba07756743c4b94",
+      "baostock_content_sha256": "a755215eb533c3cf7076ddd96053e9b40e6bb2061efdc6b41e3c9dc4f5cb4be4",
+      "sina_content_sha256": "0912b7f28247028ffa451753ddc6c51f366a0bc08e9feee7c58ad43bd787bb75",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1675,
+      "scope_dates_sina": 1675,
+      "union_dates": 1675,
+      "common_dates": 1675,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-02-10",
+        "sina_first_date": "2020-02-10"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1672,
+      "qualified_rate_of_common_pct": 99.8209,
+      "quarantined_scope_dates": 3,
+      "quarantine_entries": 9,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 3,
+        "ZERO_VOLUME_ANOMALY": 3,
+        "ZERO_VOLUME_UNVERIFIED": 3
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 3,
+        "ZERO_VOLUME_ANOMALY": 3,
+        "ZERO_VOLUME_UNVERIFIED": 3
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "510050",
+      "exchange": "SSE",
+      "name": "上证50ETF华夏",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 5313,
+      "sina_raw_rows": 5313,
+      "baostock_parsed_rows": 5313,
+      "sina_parsed_rows": 5313,
+      "baostock_first_date": "2005-02-23",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2005-02-23",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "d1fdd321bf0b1fb9b22175cfbe1094b55bcb3b5b3c64f8dccec62b551b0c7090",
+      "sina_raw_sha256": "2e7bcfe0ed56ba0e9ebe9b72b9052875e1897724b08cf1165da8dae7e74b4b01",
+      "baostock_content_sha256": "fdfe146d15a99a37ab1b427b51c28c414de30e44ac7f433137b8d2e02fd4d14d",
+      "sina_content_sha256": "1c0c630383cb668c6da73f5a840a20350c94e29b4a184f6d2eb4cf3db9155416",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 5313,
+      "scope_dates_sina": 5313,
+      "union_dates": 5313,
+      "common_dates": 5313,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2005-02-23",
+        "sina_first_date": "2005-02-23"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 5307,
+      "qualified_rate_of_common_pct": 99.8871,
+      "quarantined_scope_dates": 6,
+      "quarantine_entries": 6,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 6
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 6
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "510150",
+      "exchange": "SSE",
+      "name": "消费ETF招商",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3852,
+      "sina_raw_rows": 3838,
+      "baostock_parsed_rows": 3852,
+      "sina_parsed_rows": 3838,
+      "baostock_first_date": "2011-02-25",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2011-02-25",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "41e1d4a4932c4f5a1471986f3d512e76989883b23354cdf8371798bcf652ddee",
+      "sina_raw_sha256": "499e98d4117bf2ebcff9b20bd34b73a62ded65d343c952f350c84df0ce3c6986",
+      "baostock_content_sha256": "17754aac10f37f68dba3db445b524e91ba377d88fbe484a9a0be0c20e9c7c5ab",
+      "sina_content_sha256": "73ff1db90e7de845f15fce4d30a8a72c9cfa0a52123fa695086ab674955ff854",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3852,
+      "scope_dates_sina": 3838,
+      "union_dates": 3852,
+      "common_dates": 3838,
+      "only_baostock_dates": 14,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.6366,
+      "common_coverage_over_longer_source_pct": 99.6366,
+      "common_coverage_over_baostock_pct": 99.6366,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2011-02-25",
+        "sina_first_date": "2011-02-25"
+      },
+      "single_source_missing_in_sina": {
+        "count": 14,
+        "dates": [
+          "2013-12-23",
+          "2014-05-09",
+          "2014-05-13",
+          "2014-05-23",
+          "2016-04-08",
+          "2016-05-25",
+          "2016-06-14",
+          "2017-02-03",
+          "2017-05-05",
+          "2017-05-11",
+          "2017-07-03",
+          "2017-09-01",
+          "2017-09-22",
+          "2021-05-28"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 14,
+        "dates": [
+          "2013-12-23",
+          "2014-05-09",
+          "2014-05-13",
+          "2014-05-23",
+          "2016-04-08",
+          "2016-05-25",
+          "2016-06-14",
+          "2017-02-03",
+          "2017-05-05",
+          "2017-05-11",
+          "2017-07-03",
+          "2017-09-01",
+          "2017-09-22",
+          "2021-05-28"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3837,
+      "qualified_rate_of_common_pct": 99.9739,
+      "quarantined_scope_dates": 15,
+      "quarantine_entries": 29,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 1,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 14,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "SUSPENDED_STATUS_CONFLICT": 13
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 1,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 14,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "SUSPENDED_STATUS_CONFLICT": 13
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "510880",
+      "exchange": "SSE",
+      "name": "红利ETF华泰柏瑞",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 4849,
+      "sina_raw_rows": 4849,
+      "baostock_parsed_rows": 4849,
+      "sina_parsed_rows": 4849,
+      "baostock_first_date": "2007-01-18",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2007-01-18",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "f889e605b3a36a1d76cca69a9abbac069748ad2c6dd6cc5203b1d61d487dd853",
+      "sina_raw_sha256": "e5af07490a598472c7002ee82634a929c50707a23c0030b317346565146445ad",
+      "baostock_content_sha256": "87def3ac8c9ec81fd18ff3c9cba3b90661acade93d199dfe33315d701e04edfe",
+      "sina_content_sha256": "fc149d6dc4732a51def38aeb3f92769819c39669cf22e4fd86656da057c73a28",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 4849,
+      "scope_dates_sina": 4849,
+      "union_dates": 4849,
+      "common_dates": 4849,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2007-01-18",
+        "sina_first_date": "2007-01-18"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 4848,
+      "qualified_rate_of_common_pct": 99.9794,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 1,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "511030",
+      "exchange": "SSE",
+      "name": "公司债ETF平安",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1888,
+      "sina_raw_rows": 1843,
+      "baostock_parsed_rows": 1888,
+      "sina_parsed_rows": 1843,
+      "baostock_first_date": "2019-03-22",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-03-22",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "200a2e3e449dfca21872f2d5efabb89703262a2e7560dd945bb53f859e69afca",
+      "sina_raw_sha256": "eae829e4a3630a82f5b6a842b5f2eec89838876d3369480ae17a357cd458a066",
+      "baostock_content_sha256": "ab01531cc7c92ebc5f62f943109cdf954f1a5a3495166107ad1f82068e68abd4",
+      "sina_content_sha256": "ca0ceebca156234b81b673964599c4545511c9a380c497148084f3df5da0571f",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1888,
+      "scope_dates_sina": 1843,
+      "union_dates": 1888,
+      "common_dates": 1843,
+      "only_baostock_dates": 45,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 97.6165,
+      "common_coverage_over_longer_source_pct": 97.6165,
+      "common_coverage_over_baostock_pct": 97.6165,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-03-22",
+        "sina_first_date": "2019-03-22"
+      },
+      "single_source_missing_in_sina": {
+        "count": 45,
+        "dates": [
+          "2019-05-22",
+          "2019-06-24",
+          "2019-07-17",
+          "2019-07-18",
+          "2019-07-22",
+          "2019-07-23",
+          "2019-08-07",
+          "2019-11-28",
+          "2020-01-15",
+          "2020-01-20",
+          "2020-01-21",
+          "2020-02-12",
+          "2020-03-30",
+          "2020-04-17",
+          "2020-05-11",
+          "2020-05-20",
+          "2020-05-27",
+          "2020-06-11",
+          "2020-06-17",
+          "2020-06-18",
+          "2020-06-19",
+          "2020-07-13",
+          "2020-07-23",
+          "2020-07-24",
+          "2020-07-30",
+          "2020-08-11",
+          "2020-08-12",
+          "2020-08-13",
+          "2020-08-24",
+          "2020-08-27",
+          "2020-09-09",
+          "2020-09-11",
+          "2020-09-21",
+          "2020-09-24",
+          "2020-09-28",
+          "2020-10-09",
+          "2020-10-28",
+          "2020-11-16",
+          "2020-11-26",
+          "2020-11-27",
+          "2020-12-01",
+          "2020-12-03",
+          "2020-12-30",
+          "2020-12-31",
+          "2021-01-08"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 45,
+        "dates": [
+          "2019-05-22",
+          "2019-06-24",
+          "2019-07-17",
+          "2019-07-18",
+          "2019-07-22",
+          "2019-07-23",
+          "2019-08-07",
+          "2019-11-28",
+          "2020-01-15",
+          "2020-01-20",
+          "2020-01-21",
+          "2020-02-12",
+          "2020-03-30",
+          "2020-04-17",
+          "2020-05-11",
+          "2020-05-20",
+          "2020-05-27",
+          "2020-06-11",
+          "2020-06-17",
+          "2020-06-18",
+          "2020-06-19",
+          "2020-07-13",
+          "2020-07-23",
+          "2020-07-24",
+          "2020-07-30",
+          "2020-08-11",
+          "2020-08-12",
+          "2020-08-13",
+          "2020-08-24",
+          "2020-08-27",
+          "2020-09-09",
+          "2020-09-11",
+          "2020-09-21",
+          "2020-09-24",
+          "2020-09-28",
+          "2020-10-09",
+          "2020-10-28",
+          "2020-11-16",
+          "2020-11-26",
+          "2020-11-27",
+          "2020-12-01",
+          "2020-12-03",
+          "2020-12-30",
+          "2020-12-31",
+          "2021-01-08"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1843,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 45,
+      "quarantine_entries": 90,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 45,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "SUSPENDED_STATUS_CONFLICT": 44
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 45,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "SUSPENDED_STATUS_CONFLICT": 44
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "511220",
+      "exchange": "SSE",
+      "name": "城投债ETF海富通",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2927,
+      "sina_raw_rows": 2921,
+      "baostock_parsed_rows": 2927,
+      "sina_parsed_rows": 2921,
+      "baostock_first_date": "2014-12-16",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2014-12-16",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "c797ddea1cbe54a4275bdf21962b872b8f4f6f043681042b46ee39263c159622",
+      "sina_raw_sha256": "f01f755d90302e594eeceb934b91ebf03c7bd7907a0d1d5fcabcecf2f5febd3f",
+      "baostock_content_sha256": "c249af3c44b6d6a0573c927f9d0688afdc1fef2af60cad09611f90e9c9964f95",
+      "sina_content_sha256": "53d4d40c09c9c7bb23176232bd224f447be7e4661e431347cc59e95dda5c5c9d",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2927,
+      "scope_dates_sina": 2921,
+      "union_dates": 2927,
+      "common_dates": 2921,
+      "only_baostock_dates": 6,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.795,
+      "common_coverage_over_longer_source_pct": 99.795,
+      "common_coverage_over_baostock_pct": 99.795,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2014-12-16",
+        "sina_first_date": "2014-12-16"
+      },
+      "single_source_missing_in_sina": {
+        "count": 6,
+        "dates": [
+          "2015-06-12",
+          "2015-06-30",
+          "2015-07-14",
+          "2015-09-10",
+          "2015-09-11",
+          "2015-09-29"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 6,
+        "dates": [
+          "2015-06-12",
+          "2015-06-30",
+          "2015-07-14",
+          "2015-09-10",
+          "2015-09-11",
+          "2015-09-29"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2919,
+      "qualified_rate_of_common_pct": 99.9315,
+      "quarantined_scope_dates": 8,
+      "quarantine_entries": 14,
+      "quarantine_reason_counts": {
+        "PRICE_CONFLICT": 2,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 6,
+        "SUSPENDED_STATUS_CONFLICT": 6
+      },
+      "quarantine_reason_distinct_dates": {
+        "PRICE_CONFLICT": 2,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 6,
+        "SUSPENDED_STATUS_CONFLICT": 6
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "511360",
+      "exchange": "SSE",
+      "name": "短融ETF海富通",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1517,
+      "sina_raw_rows": 1517,
+      "baostock_parsed_rows": 1517,
+      "sina_parsed_rows": 1517,
+      "baostock_first_date": "2020-09-25",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-09-25",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "6bf8e8bc954fb8a6a2e71358d1aa421be05c1310104687bfac620901367002b6",
+      "sina_raw_sha256": "9e799b1341512e96b4a1fd7b4207bc42e1a3d2f6d61549469dec58bb3cae05b1",
+      "baostock_content_sha256": "cc71408dcc5d60fed0dbec5a989d2d1d1b563107ea02463b5dd4b589b324bb00",
+      "sina_content_sha256": "c1bca68278e93a218efee39ac2f5fe5c5842819940df2023c262618c11008a5d",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1517,
+      "scope_dates_sina": 1517,
+      "union_dates": 1517,
+      "common_dates": 1517,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-09-25",
+        "sina_first_date": "2020-09-25"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1517,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "511380",
+      "exchange": "SSE",
+      "name": "可转债ETF博时",
+      "category": "债券",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1635,
+      "sina_raw_rows": 1635,
+      "baostock_parsed_rows": 1635,
+      "sina_parsed_rows": 1635,
+      "baostock_first_date": "2020-04-07",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-04-07",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "e6e674e15e9a2fbcfa4b7c8ed55eb0886d284cb3e155172274b50b69ca9665e7",
+      "sina_raw_sha256": "70bd726fe08d218d688d8b8517a023f71376cea2722616c061640fd0ff5d620c",
+      "baostock_content_sha256": "892b9ef9cba4df8add0d0683ab159f175c1aed3c1016fc19b54ef32e8baca4de",
+      "sina_content_sha256": "4154330190223246e7ebdfed3e0aae662745d9c831fa0b4479682e4016cd610a",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1635,
+      "scope_dates_sina": 1635,
+      "union_dates": 1635,
+      "common_dates": 1635,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-04-07",
+        "sina_first_date": "2020-04-07"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1635,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512010",
+      "exchange": "SSE",
+      "name": "医药ETF易方达",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3207,
+      "sina_raw_rows": 2770,
+      "baostock_parsed_rows": 3207,
+      "sina_parsed_rows": 2770,
+      "baostock_first_date": "2013-10-28",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2015-08-04",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "cee17cd97025fcf04f4565cc1f44093094e68bc2829a29e9d56084bad8753784",
+      "sina_raw_sha256": "e5e705995a2d7bc4339924e0378cd13eacaaf96602497b48f1d918aee1b98f44",
+      "baostock_content_sha256": "09865d6e157915df81cd978de306a17b58fb68c68f80c36a549fca6ab986c45e",
+      "sina_content_sha256": "e580ab587456456ec72a43089eff169964dfe720ce0adb5b53a18ecd91a6aba3",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3207,
+      "scope_dates_sina": 2770,
+      "union_dates": 3207,
+      "common_dates": 2770,
+      "only_baostock_dates": 437,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 86.3736,
+      "common_coverage_over_longer_source_pct": 86.3736,
+      "common_coverage_over_baostock_pct": 86.3736,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 435,
+        "dates": [
+          "2013-10-28",
+          "2013-10-29",
+          "2013-10-30",
+          "2013-10-31",
+          "2013-11-01",
+          "2013-11-04",
+          "2013-11-05",
+          "2013-11-06",
+          "2013-11-07",
+          "2013-11-08",
+          "2013-11-11",
+          "2013-11-12",
+          "2013-11-13",
+          "2013-11-14",
+          "2013-11-15",
+          "2013-11-18",
+          "2013-11-19",
+          "2013-11-20",
+          "2013-11-21",
+          "2013-11-22",
+          "2013-11-25",
+          "2013-11-26",
+          "2013-11-27",
+          "2013-11-28",
+          "2013-11-29",
+          "2013-12-02",
+          "2013-12-03",
+          "2013-12-04",
+          "2013-12-05",
+          "2013-12-06",
+          "2013-12-09",
+          "2013-12-10",
+          "2013-12-11",
+          "2013-12-12",
+          "2013-12-13",
+          "2013-12-16",
+          "2013-12-17",
+          "2013-12-18",
+          "2013-12-19",
+          "2013-12-20",
+          "2013-12-23",
+          "2013-12-24",
+          "2013-12-25",
+          "2013-12-26",
+          "2013-12-27",
+          "2013-12-30",
+          "2013-12-31",
+          "2014-01-02",
+          "2014-01-03",
+          "2014-01-06",
+          "2014-01-07",
+          "2014-01-08",
+          "2014-01-09",
+          "2014-01-10",
+          "2014-01-13",
+          "2014-01-14",
+          "2014-01-15",
+          "2014-01-16",
+          "2014-01-17",
+          "2014-01-20",
+          "2014-01-21",
+          "2014-01-22",
+          "2014-01-23",
+          "2014-01-24",
+          "2014-01-27",
+          "2014-01-28",
+          "2014-01-29",
+          "2014-01-30",
+          "2014-02-07",
+          "2014-02-10",
+          "2014-02-11",
+          "2014-02-12",
+          "2014-02-13",
+          "2014-02-14",
+          "2014-02-17",
+          "2014-02-18",
+          "2014-02-19",
+          "2014-02-20",
+          "2014-02-21",
+          "2014-02-24",
+          "2014-02-25",
+          "2014-02-26",
+          "2014-02-27",
+          "2014-02-28",
+          "2014-03-03",
+          "2014-03-04",
+          "2014-03-05",
+          "2014-03-06",
+          "2014-03-07",
+          "2014-03-10",
+          "2014-03-11",
+          "2014-03-12",
+          "2014-03-13",
+          "2014-03-14",
+          "2014-03-17",
+          "2014-03-18",
+          "2014-03-19",
+          "2014-03-20",
+          "2014-03-21",
+          "2014-03-24",
+          "2014-03-25",
+          "2014-03-26",
+          "2014-03-27",
+          "2014-03-28",
+          "2014-03-31",
+          "2014-04-01",
+          "2014-04-02",
+          "2014-04-03",
+          "2014-04-04",
+          "2014-04-08",
+          "2014-04-09",
+          "2014-04-10",
+          "2014-04-11",
+          "2014-04-14",
+          "2014-04-15",
+          "2014-04-16",
+          "2014-04-17",
+          "2014-04-18",
+          "2014-04-21",
+          "2014-04-22",
+          "2014-04-23",
+          "2014-04-24",
+          "2014-04-25",
+          "2014-04-28",
+          "2014-04-29",
+          "2014-04-30",
+          "2014-05-05",
+          "2014-05-06",
+          "2014-05-07",
+          "2014-05-08",
+          "2014-05-09",
+          "2014-05-12",
+          "2014-05-13",
+          "2014-05-14",
+          "2014-05-15",
+          "2014-05-16",
+          "2014-05-19",
+          "2014-05-20",
+          "2014-05-21",
+          "2014-05-22",
+          "2014-05-23",
+          "2014-05-26",
+          "2014-05-27",
+          "2014-05-28",
+          "2014-05-29",
+          "2014-05-30",
+          "2014-06-03",
+          "2014-06-04",
+          "2014-06-05",
+          "2014-06-06",
+          "2014-06-09",
+          "2014-06-10",
+          "2014-06-11",
+          "2014-06-12",
+          "2014-06-13",
+          "2014-06-16",
+          "2014-06-17",
+          "2014-06-18",
+          "2014-06-19",
+          "2014-06-20",
+          "2014-06-23",
+          "2014-06-24",
+          "2014-06-25",
+          "2014-06-26",
+          "2014-06-27",
+          "2014-06-30",
+          "2014-07-01",
+          "2014-07-02",
+          "2014-07-03",
+          "2014-07-04",
+          "2014-07-07",
+          "2014-07-08",
+          "2014-07-09",
+          "2014-07-10",
+          "2014-07-11",
+          "2014-07-14",
+          "2014-07-15",
+          "2014-07-16",
+          "2014-07-17",
+          "2014-07-18",
+          "2014-07-21",
+          "2014-07-22",
+          "2014-07-23",
+          "2014-07-24",
+          "2014-07-25",
+          "2014-07-28",
+          "2014-07-29",
+          "2014-07-30",
+          "2014-07-31",
+          "2014-08-01",
+          "2014-08-04",
+          "2014-08-05",
+          "2014-08-06",
+          "2014-08-07",
+          "2014-08-08",
+          "2014-08-11",
+          "2014-08-12",
+          "2014-08-13",
+          "2014-08-14",
+          "2014-08-15",
+          "2014-08-18",
+          "2014-08-19",
+          "2014-08-20",
+          "2014-08-21",
+          "2014-08-22",
+          "2014-08-25",
+          "2014-08-26",
+          "2014-08-27",
+          "2014-08-28",
+          "2014-08-29",
+          "2014-09-01",
+          "2014-09-02",
+          "2014-09-03",
+          "2014-09-04",
+          "2014-09-05",
+          "2014-09-09",
+          "2014-09-10",
+          "2014-09-11",
+          "2014-09-12",
+          "2014-09-15",
+          "2014-09-16",
+          "2014-09-17",
+          "2014-09-18",
+          "2014-09-19",
+          "2014-09-22",
+          "2014-09-23",
+          "2014-09-24",
+          "2014-09-25",
+          "2014-09-26",
+          "2014-09-29",
+          "2014-09-30",
+          "2014-10-08",
+          "2014-10-09",
+          "2014-10-10",
+          "2014-10-13",
+          "2014-10-14",
+          "2014-10-15",
+          "2014-10-16",
+          "2014-10-17",
+          "2014-10-20",
+          "2014-10-21",
+          "2014-10-22",
+          "2014-10-23",
+          "2014-10-24",
+          "2014-10-27",
+          "2014-10-28",
+          "2014-10-29",
+          "2014-10-30",
+          "2014-10-31",
+          "2014-11-03",
+          "2014-11-04",
+          "2014-11-05",
+          "2014-11-06",
+          "2014-11-07",
+          "2014-11-10",
+          "2014-11-11",
+          "2014-11-12",
+          "2014-11-13",
+          "2014-11-14",
+          "2014-11-17",
+          "2014-11-18",
+          "2014-11-19",
+          "2014-11-20",
+          "2014-11-21",
+          "2014-11-24",
+          "2014-11-25",
+          "2014-11-26",
+          "2014-11-27",
+          "2014-11-28",
+          "2014-12-01",
+          "2014-12-02",
+          "2014-12-03",
+          "2014-12-04",
+          "2014-12-05",
+          "2014-12-08",
+          "2014-12-09",
+          "2014-12-10",
+          "2014-12-11",
+          "2014-12-12",
+          "2014-12-15",
+          "2014-12-16",
+          "2014-12-17",
+          "2014-12-18",
+          "2014-12-19",
+          "2014-12-22",
+          "2014-12-23",
+          "2014-12-24",
+          "2014-12-25",
+          "2014-12-26",
+          "2014-12-29",
+          "2014-12-30",
+          "2014-12-31",
+          "2015-01-05",
+          "2015-01-06",
+          "2015-01-07",
+          "2015-01-08",
+          "2015-01-09",
+          "2015-01-12",
+          "2015-01-13",
+          "2015-01-14",
+          "2015-01-15",
+          "2015-01-16",
+          "2015-01-19",
+          "2015-01-20",
+          "2015-01-21",
+          "2015-01-22",
+          "2015-01-23",
+          "2015-01-26",
+          "2015-01-27",
+          "2015-01-28",
+          "2015-01-29",
+          "2015-01-30",
+          "2015-02-02",
+          "2015-02-03",
+          "2015-02-04",
+          "2015-02-05",
+          "2015-02-06",
+          "2015-02-09",
+          "2015-02-10",
+          "2015-02-11",
+          "2015-02-12",
+          "2015-02-13",
+          "2015-02-16",
+          "2015-02-17",
+          "2015-02-25",
+          "2015-02-26",
+          "2015-02-27",
+          "2015-03-02",
+          "2015-03-03",
+          "2015-03-04",
+          "2015-03-05",
+          "2015-03-06",
+          "2015-03-09",
+          "2015-03-10",
+          "2015-03-11",
+          "2015-03-12",
+          "2015-03-13",
+          "2015-03-16",
+          "2015-03-17",
+          "2015-03-18",
+          "2015-03-19",
+          "2015-03-20",
+          "2015-03-23",
+          "2015-03-24",
+          "2015-03-25",
+          "2015-03-26",
+          "2015-03-27",
+          "2015-03-30",
+          "2015-03-31",
+          "2015-04-01",
+          "2015-04-02",
+          "2015-04-03",
+          "2015-04-07",
+          "2015-04-08",
+          "2015-04-09",
+          "2015-04-10",
+          "2015-04-13",
+          "2015-04-14",
+          "2015-04-15",
+          "2015-04-16",
+          "2015-04-17",
+          "2015-04-20",
+          "2015-04-21",
+          "2015-04-22",
+          "2015-04-23",
+          "2015-04-24",
+          "2015-04-27",
+          "2015-04-28",
+          "2015-04-29",
+          "2015-04-30",
+          "2015-05-04",
+          "2015-05-05",
+          "2015-05-06",
+          "2015-05-07",
+          "2015-05-08",
+          "2015-05-11",
+          "2015-05-12",
+          "2015-05-13",
+          "2015-05-14",
+          "2015-05-15",
+          "2015-05-18",
+          "2015-05-19",
+          "2015-05-20",
+          "2015-05-21",
+          "2015-05-22",
+          "2015-05-25",
+          "2015-05-26",
+          "2015-05-27",
+          "2015-05-28",
+          "2015-05-29",
+          "2015-06-01",
+          "2015-06-02",
+          "2015-06-03",
+          "2015-06-04",
+          "2015-06-05",
+          "2015-06-08",
+          "2015-06-09",
+          "2015-06-10",
+          "2015-06-11",
+          "2015-06-12",
+          "2015-06-15",
+          "2015-06-16",
+          "2015-06-17",
+          "2015-06-18",
+          "2015-06-19",
+          "2015-06-23",
+          "2015-06-24",
+          "2015-06-25",
+          "2015-06-26",
+          "2015-06-29",
+          "2015-06-30",
+          "2015-07-01",
+          "2015-07-02",
+          "2015-07-03",
+          "2015-07-06",
+          "2015-07-07",
+          "2015-07-08",
+          "2015-07-09",
+          "2015-07-10",
+          "2015-07-13",
+          "2015-07-14",
+          "2015-07-15",
+          "2015-07-16",
+          "2015-07-17",
+          "2015-07-20",
+          "2015-07-21",
+          "2015-07-22",
+          "2015-07-23",
+          "2015-07-24",
+          "2015-07-27",
+          "2015-07-28",
+          "2015-07-29",
+          "2015-07-30",
+          "2015-07-31",
+          "2015-08-03"
+        ],
+        "baostock_first_date": "2013-10-28",
+        "sina_first_date": "2015-08-04"
+      },
+      "single_source_missing_in_sina": {
+        "count": 2,
+        "dates": [
+          "2017-01-12",
+          "2021-06-25"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 2,
+        "dates": [
+          "2017-01-12",
+          "2021-06-25"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2770,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 437,
+      "quarantine_entries": 439,
+      "quarantine_reason_counts": {
+        "HISTORICAL_START_GAP": 435,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 2,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "SUSPENDED_STATUS_CONFLICT": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "HISTORICAL_START_GAP": 435,
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 2,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1,
+        "SUSPENDED_STATUS_CONFLICT": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512100",
+      "exchange": "SSE",
+      "name": "中证1000ETF南方",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2468,
+      "sina_raw_rows": 2467,
+      "baostock_parsed_rows": 2468,
+      "sina_parsed_rows": 2467,
+      "baostock_first_date": "2016-11-04",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2016-11-04",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "d34474d0247fa394bb390e30520375be6629529f473605994b121fc907d5a1ce",
+      "sina_raw_sha256": "33496d7194cee487a0bc498a4cf2d2c990340ed83ec7d13fd27e531e06878174",
+      "baostock_content_sha256": "73bb39b9e9ff4646f0d25f6c0d85a27ac3fab2cfdc195b03ef7753bc9fb3ec6f",
+      "sina_content_sha256": "fc98a35d5d94b63b8bc4d0ccd3703039788063a894d3dc8c8bc04a265a1622cc",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2468,
+      "scope_dates_sina": 2467,
+      "union_dates": 2468,
+      "common_dates": 2467,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9595,
+      "common_coverage_over_longer_source_pct": 99.9595,
+      "common_coverage_over_baostock_pct": 99.9595,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2016-11-04",
+        "sina_first_date": "2016-11-04"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2022-09-02"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2022-09-02"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2467,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512170",
+      "exchange": "SSE",
+      "name": "医疗ETF华宝",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1832,
+      "sina_raw_rows": 1831,
+      "baostock_parsed_rows": 1832,
+      "sina_parsed_rows": 1831,
+      "baostock_first_date": "2019-06-17",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-06-17",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "504eb2543917ede8566e73b0aeb735762b5b3c0e5d4d1aadd710ba8a3c4c38fd",
+      "sina_raw_sha256": "ea2c3c2a20897646d49d817c7e9e23e3e9b44ecacaa67e5ef85bff9858db97ee",
+      "baostock_content_sha256": "8199628d4d24ef3044495e645ebecd6a2ba51f3d94c5642544dbc09b903d140c",
+      "sina_content_sha256": "5d98dee7c00907f198c9e7f81c63ca0f535a3503eb8819ec286ebadc88b85aa7",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1832,
+      "scope_dates_sina": 1831,
+      "union_dates": 1832,
+      "common_dates": 1831,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9454,
+      "common_coverage_over_longer_source_pct": 99.9454,
+      "common_coverage_over_baostock_pct": 99.9454,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-06-17",
+        "sina_first_date": "2019-06-17"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2021-02-24"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2021-02-24"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1831,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512290",
+      "exchange": "SSE",
+      "name": "生物医药ETF国泰",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1851,
+      "sina_raw_rows": 1851,
+      "baostock_parsed_rows": 1851,
+      "sina_parsed_rows": 1851,
+      "baostock_first_date": "2019-05-20",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-05-20",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "d8940c03d04d1c5d851d7dd6c466c318270e8f61b864d95aaef90d414132230f",
+      "sina_raw_sha256": "2835550c1cfcabb82ec80212cfefc646a80a7fafd427cc0da8d2487339ea94ba",
+      "baostock_content_sha256": "8bdf68b9ec5cb705cd854a155b7b50b00079bbd27aac4847f0db61dbe8771a44",
+      "sina_content_sha256": "72e78591422fd712091b4be92e1497f22c618693713f8d4e7747dd958f842a22",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1851,
+      "scope_dates_sina": 1851,
+      "union_dates": 1851,
+      "common_dates": 1851,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-05-20",
+        "sina_first_date": "2019-05-20"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1851,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512690",
+      "exchange": "SSE",
+      "name": "酒ETF鹏华",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1861,
+      "sina_raw_rows": 1860,
+      "baostock_parsed_rows": 1861,
+      "sina_parsed_rows": 1860,
+      "baostock_first_date": "2019-05-06",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-05-06",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "d704ab32ef64a795ff3dbf9bf7026b4ef377627749bbe348aa5cbcd3fb1e89cd",
+      "sina_raw_sha256": "030076777090317fb2e934b738c14d001269c885a213ce776655d0208ae90453",
+      "baostock_content_sha256": "0ea9ffc2e0279169d903a19fcab282d232903faf04e40c846c46640bf9fed741",
+      "sina_content_sha256": "c00a35bc40d4821879a594627d5191db79db73dd90c33f70cb30a78f102e3f36",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1861,
+      "scope_dates_sina": 1860,
+      "union_dates": 1861,
+      "common_dates": 1860,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9463,
+      "common_coverage_over_longer_source_pct": 99.9463,
+      "common_coverage_over_baostock_pct": 99.9463,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-05-06",
+        "sina_first_date": "2019-05-06"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2021-05-14"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2021-05-14"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1860,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "512890",
+      "exchange": "SSE",
+      "name": "红利低波ETF华泰柏瑞",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1928,
+      "sina_raw_rows": 1927,
+      "baostock_parsed_rows": 1928,
+      "sina_parsed_rows": 1927,
+      "baostock_first_date": "2019-01-18",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-01-18",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "a6f518507ec1d8d43f66249ff91ad1e166565bb1a1421db7ada17e575059b7c3",
+      "sina_raw_sha256": "11c7f07cc0ea26f0d42e8bf8a35f0e6383ca4d1ed9378bd5e1eabed89ce2a946",
+      "baostock_content_sha256": "8f5ac4d98795dfa571f574a6a1a5e07369e0da48a82481b016deedf25d5159f7",
+      "sina_content_sha256": "e87df90522e5033b0c3407f054775203fb3a54aac7723e6237c8816fade7a805",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1928,
+      "scope_dates_sina": 1927,
+      "union_dates": 1928,
+      "common_dates": 1927,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9481,
+      "common_coverage_over_longer_source_pct": 99.9481,
+      "common_coverage_over_baostock_pct": 99.9481,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-01-18",
+        "sina_first_date": "2019-01-18"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2021-10-22"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2021-10-22"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1927,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "513030",
+      "exchange": "SSE",
+      "name": "德国ETF华安",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 2993,
+      "sina_raw_rows": 2992,
+      "baostock_parsed_rows": 2993,
+      "sina_parsed_rows": 2992,
+      "baostock_first_date": "2014-09-05",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2014-09-05",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "2bb140425fc3d9c0c1da15100a5ad5d90cfc068e8498fdc41fdef2224a3ce0bf",
+      "sina_raw_sha256": "ae5904754dfc1c102d96b44ded30fc622675673457bfa8c7c3b6a69e3afa5b22",
+      "baostock_content_sha256": "855e4135303f88f0d2576546655b62a5c4fc9d6757df21de223cf14b87c88f73",
+      "sina_content_sha256": "26da62877f97e462778873de202b109dcc126e50bd36f65533f1677c2d55d097",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 2993,
+      "scope_dates_sina": 2992,
+      "union_dates": 2993,
+      "common_dates": 2992,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9666,
+      "common_coverage_over_longer_source_pct": 99.9666,
+      "common_coverage_over_baostock_pct": 99.9666,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2014-09-05",
+        "sina_first_date": "2014-09-05"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2025-01-23"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2025-01-23"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 2992,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "513180",
+      "exchange": "SSE",
+      "name": "恒生科技ETF华夏",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1361,
+      "sina_raw_rows": 1361,
+      "baostock_parsed_rows": 1361,
+      "sina_parsed_rows": 1361,
+      "baostock_first_date": "2021-05-25",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2021-05-25",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "10fef69fa20d0435f3cbcc60ac038c756ddfeb32d424180b30cb54a8f90b909c",
+      "sina_raw_sha256": "e6a7d90c9001aafa132aca04016065f84756a79545710089134b34db157dd07e",
+      "baostock_content_sha256": "08bd6ee7a86286455fa6d24eb5e9e730d070611689d5e576378594eaacd6b578",
+      "sina_content_sha256": "13960144d4f7f43000d2c59aec85e292550b27bab2b4b49cdaa8870c0650e3b0",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1361,
+      "scope_dates_sina": 1361,
+      "union_dates": 1361,
+      "common_dates": 1361,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2021-05-25",
+        "sina_first_date": "2021-05-25"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1361,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "513500",
+      "exchange": "SSE",
+      "name": "标普500ETF博时",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3151,
+      "sina_raw_rows": 3150,
+      "baostock_parsed_rows": 3151,
+      "sina_parsed_rows": 3150,
+      "baostock_first_date": "2014-01-15",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2014-01-15",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "e5c5bd340769c9268010a86b546fed07ba4fff6ac462f1d1672337fd7056bc74",
+      "sina_raw_sha256": "dba24c52fe5bc422ef260a3544f5f702ff45e6b27768fb561dddcfd5f92eb771",
+      "baostock_content_sha256": "50e594f4327df151262556f56b4ca1166c89ace6ed4e00863ef551b6fbe4511c",
+      "sina_content_sha256": "50334515962885cbbe027cb1e132e82eb16c2f8eba14090c283889da25983677",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3151,
+      "scope_dates_sina": 3150,
+      "union_dates": 3151,
+      "common_dates": 3150,
+      "only_baostock_dates": 1,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 99.9683,
+      "common_coverage_over_longer_source_pct": 99.9683,
+      "common_coverage_over_baostock_pct": 99.9683,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2014-01-15",
+        "sina_first_date": "2014-01-15"
+      },
+      "single_source_missing_in_sina": {
+        "count": 1,
+        "dates": [
+          "2022-03-29"
+        ]
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 1,
+        "dates": [
+          "2022-03-29"
+        ]
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3150,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 1,
+      "quarantine_entries": 2,
+      "quarantine_reason_counts": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "quarantine_reason_distinct_dates": {
+        "SINGLE_SOURCE_DATE_MISSING_IN_SINA": 1,
+        "SUSPENDED_NO_TRADE_ISOLATED": 1
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "513520",
+      "exchange": "SSE",
+      "name": "日经ETF华夏",
+      "category": "跨境/QDII",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1826,
+      "sina_raw_rows": 1826,
+      "baostock_parsed_rows": 1826,
+      "sina_parsed_rows": 1826,
+      "baostock_first_date": "2019-06-25",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-06-25",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "73e517575b7c10d59971334059a599779b99d2c2c890c62bdbd5c0f8f9a68062",
+      "sina_raw_sha256": "e23fad8e7adcd56d28fe6cbba61825ab2f0028d49265b8e2be731fad38af9287",
+      "baostock_content_sha256": "094e59b29e2f86820296fbcd2f08b14e1a6b251c190e118a8c2258ea5c4fa640",
+      "sina_content_sha256": "d018eea31413430909631f35a1fad212ee31856f9e6d3b7690914d18c03e3023",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1826,
+      "scope_dates_sina": 1826,
+      "union_dates": 1826,
+      "common_dates": 1826,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-06-25",
+        "sina_first_date": "2019-06-25"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1826,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "515070",
+      "exchange": "SSE",
+      "name": "人工智能ETF华夏",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1702,
+      "sina_raw_rows": 1702,
+      "baostock_parsed_rows": 1702,
+      "sina_parsed_rows": 1702,
+      "baostock_first_date": "2019-12-24",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-12-24",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "0fdeed3d6fb5df6aee6a57830a5dd36df0b9c06d93d20291eb348b66abafc34f",
+      "sina_raw_sha256": "fe491951d7073763bd67fb0d18c6c143de9258e0670a7402faa8480118fac1e1",
+      "baostock_content_sha256": "39c527b35a3ab4b8f7cc2e95f1b09580e0673665cd00fbe5b0335b4814864ba2",
+      "sina_content_sha256": "9a78e71f217697b6b327fdf1d3525300bb892db508a4e08ee3125fba4a020f31",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1702,
+      "scope_dates_sina": 1702,
+      "union_dates": 1702,
+      "common_dates": 1702,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-12-24",
+        "sina_first_date": "2019-12-24"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1702,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "515230",
+      "exchange": "SSE",
+      "name": "软件ETF国泰",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1417,
+      "sina_raw_rows": 1417,
+      "baostock_parsed_rows": 1417,
+      "sina_parsed_rows": 1417,
+      "baostock_first_date": "2021-03-02",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2021-03-02",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "b15554f975713609d74c6df8bb945fa99fbbe6e61d12003164f678391cb357ee",
+      "sina_raw_sha256": "028cc731b57a84ed63f38a61ac88421e1f17737f0d40dad94041d1df50ae2451",
+      "baostock_content_sha256": "7a30b23b2bb22bf08c8d075606754f797b8ceff0505e673b24f17c8c071bbdad",
+      "sina_content_sha256": "d8f50430ddd43a6b1f74ffb79826375b0653bb437a82a3d8388605f55552eeb8",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1417,
+      "scope_dates_sina": 1417,
+      "union_dates": 1417,
+      "common_dates": 1417,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2021-03-02",
+        "sina_first_date": "2021-03-02"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1417,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "515880",
+      "exchange": "SSE",
+      "name": "通信ETF国泰",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1773,
+      "sina_raw_rows": 1773,
+      "baostock_parsed_rows": 1773,
+      "sina_parsed_rows": 1773,
+      "baostock_first_date": "2019-09-06",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-09-06",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "dfb96dd79c1e63dc40dd48603464e026bbbfeb09519ad28c7a668f64809f69ff",
+      "sina_raw_sha256": "2ff87b5f2daf091f45fbc48386d28000ee31affe16f3a326a679a9ea4b92b34c",
+      "baostock_content_sha256": "f5527576ef67660dc788793ed8f4306a8b1c7548f45f5bb64c233a3b55f80ecd",
+      "sina_content_sha256": "7c69dfaec96d49516690653c8df546287282fd11b398065db4b81fce4520684a",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1773,
+      "scope_dates_sina": 1773,
+      "union_dates": 1773,
+      "common_dates": 1773,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-09-06",
+        "sina_first_date": "2019-09-06"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1773,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "516010",
+      "exchange": "SSE",
+      "name": "游戏ETF国泰",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1414,
+      "sina_raw_rows": 1414,
+      "baostock_parsed_rows": 1414,
+      "sina_parsed_rows": 1414,
+      "baostock_first_date": "2021-03-05",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2021-03-05",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "c1269dd2db20a11fe1609e2a544d406b7fa24243473cf3355ece3a65f40bd47c",
+      "sina_raw_sha256": "c300c8e66bd6f591f6ec4decac5234f38cd8f9200be696e16137dc3e56d7d4ae",
+      "baostock_content_sha256": "4331dfd5abab51aa1db2281991a3fcbf4a5e65e17e1454252094a14a74a9d91b",
+      "sina_content_sha256": "64629df2f0051db98bbadff6e0f585cf51ebe715b99d46f0a206588a3159ea63",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1414,
+      "scope_dates_sina": 1414,
+      "union_dates": 1414,
+      "common_dates": 1414,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2021-03-05",
+        "sina_first_date": "2021-03-05"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1414,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "518800",
+      "exchange": "SSE",
+      "name": "黄金ETF国泰",
+      "category": "黄金",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 3265,
+      "sina_raw_rows": 3265,
+      "baostock_parsed_rows": 3265,
+      "sina_parsed_rows": 3265,
+      "baostock_first_date": "2013-07-29",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2013-07-29",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "88d4ec4cca7b2d094c064d30ae797dd7d0b069dce2ad6de056975f749035fa17",
+      "sina_raw_sha256": "5530ab931e18672a7a254a5bb03a6ce1a7528d8927d7176453aaf0938ef5b7be",
+      "baostock_content_sha256": "b11f88b6ad83653e3e28b519972cc53c3d87dbc1b850f813596d9d816278bec5",
+      "sina_content_sha256": "b1bdcae323b56c7227dbc603e8ddc29d8265e90c0b2c60615e7bf7151ef0799a",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 3265,
+      "scope_dates_sina": 3265,
+      "union_dates": 3265,
+      "common_dates": 3265,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2013-07-29",
+        "sina_first_date": "2013-07-29"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 3265,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "588000",
+      "exchange": "SSE",
+      "name": "科创50ETF华夏",
+      "category": "A股宽基",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1487,
+      "sina_raw_rows": 1487,
+      "baostock_parsed_rows": 1487,
+      "sina_parsed_rows": 1487,
+      "baostock_first_date": "2020-11-16",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2020-11-16",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "210acdc3f9df3c9abe1979a43014e6ae724998674c1d829ae66c9e52eeab1fdf",
+      "sina_raw_sha256": "1925109fd9ddc793113a100aaecdb5bc3ac0b4405d4062d56a3ed980ed59dc17",
+      "baostock_content_sha256": "44f722734aaae658eb0e122d7744d8a4318665d0335b34df3b90cb830cb9349d",
+      "sina_content_sha256": "6e5f7a8a5465cac74f7ddd7d02b51dc49717168e7217f0c89d726f62df020d10",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1487,
+      "scope_dates_sina": 1487,
+      "union_dates": 1487,
+      "common_dates": 1487,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2020-11-16",
+        "sina_first_date": "2020-11-16"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1487,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "588200",
+      "exchange": "SSE",
+      "name": "科创芯片ETF嘉实",
+      "category": "行业主题",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1016,
+      "sina_raw_rows": 1016,
+      "baostock_parsed_rows": 1016,
+      "sina_parsed_rows": 1016,
+      "baostock_first_date": "2022-10-26",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2022-10-26",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "080202801aaf442a47ddd8da8a785d10ebb7e5aa5b712e6c9a29f39edffbb51c",
+      "sina_raw_sha256": "b8aa391ba7d6b50f9a38ca4e071dc90941c799e14c55858c28f84e086293834f",
+      "baostock_content_sha256": "a7427be03faf9e58c84a3d1d6fedbed9c3a391db0aef8039c12de9a713866c2f",
+      "sina_content_sha256": "37b0a5713dc1b86866885da45c3d92fc0507d4e5ae5b49be8cce750cc7b442a2",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1016,
+      "scope_dates_sina": 1016,
+      "union_dates": 1016,
+      "common_dates": 1016,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2022-10-26",
+        "sina_first_date": "2022-10-26"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1016,
+      "qualified_rate_of_common_pct": 100.0,
+      "quarantined_scope_dates": 0,
+      "quarantine_entries": 0,
+      "quarantine_reason_counts": {},
+      "quarantine_reason_distinct_dates": {},
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159980",
+      "exchange": "SZSE",
+      "name": "大成有色金属期货ETF",
+      "category": "商品",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1702,
+      "sina_raw_rows": 1702,
+      "baostock_parsed_rows": 1702,
+      "sina_parsed_rows": 1702,
+      "baostock_first_date": "2019-12-24",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-12-24",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "6b392c6c5d9aee420322c3a8c627870af461098c9774d3d3347d4e9d46bba291",
+      "sina_raw_sha256": "2727759ca5d2f0365b1a5dffa0a663dd61e84a1f7108be9554fb5aaec44d1a9a",
+      "baostock_content_sha256": "11149b038b5ff8767c85fc05610ca7f6bcf2bb38d577555b794094cb41ec1fe1",
+      "sina_content_sha256": "09cb4f9a30169572fa65d1baef313bf8c3183423cae95ad48c05fecd107c4e35",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1702,
+      "scope_dates_sina": 1702,
+      "union_dates": 1702,
+      "common_dates": 1702,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-12-24",
+        "sina_first_date": "2019-12-24"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1695,
+      "qualified_rate_of_common_pct": 99.5887,
+      "quarantined_scope_dates": 7,
+      "quarantine_entries": 21,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 7,
+        "ZERO_VOLUME_ANOMALY": 7,
+        "ZERO_VOLUME_UNVERIFIED": 7
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 7,
+        "ZERO_VOLUME_ANOMALY": 7,
+        "ZERO_VOLUME_UNVERIFIED": 7
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    },
+    {
+      "code": "159985",
+      "exchange": "SZSE",
+      "name": "华夏饲料豆粕期货ETF",
+      "category": "商品",
+      "baostock_status": "OK",
+      "baostock_contract_error": null,
+      "sina_status": "OK",
+      "sina_contract_error": null,
+      "baostock_raw_rows": 1715,
+      "sina_raw_rows": 1715,
+      "baostock_parsed_rows": 1715,
+      "sina_parsed_rows": 1715,
+      "baostock_first_date": "2019-12-05",
+      "baostock_last_date": "2026-12-30",
+      "sina_first_date": "2019-12-05",
+      "sina_last_date": "2026-12-30",
+      "baostock_parse_errors": 0,
+      "sina_parse_errors": 0,
+      "baostock_duplicate_dates": {},
+      "sina_duplicate_dates": {},
+      "baostock_raw_sha256": "f99e699bd252f76dec6ec8feece4392bf44ce1b83e9b01fc6a37378230f7b6d4",
+      "sina_raw_sha256": "7cd5d27eb16c1ae88f5b06f54d46b2f171199a84a70cbac8330b45767a0c8798",
+      "baostock_content_sha256": "cebf032e590177b5120af368df6eebcd4603ade1016e97f001caf55ea237e71e",
+      "sina_content_sha256": "70265d32c7ef9099e1562d1d11d7c485f9f7ea3350c363528e63d5cd4c7e7c67",
+      "baostock_cutoff_violation_dates": [],
+      "sina_cutoff_violation_dates": [],
+      "scope_dates_baostock": 1715,
+      "scope_dates_sina": 1715,
+      "union_dates": 1715,
+      "common_dates": 1715,
+      "only_baostock_dates": 0,
+      "only_sina_dates": 0,
+      "common_coverage_over_union_pct": 100.0,
+      "common_coverage_over_longer_source_pct": 100.0,
+      "common_coverage_over_baostock_pct": 100.0,
+      "common_coverage_over_sina_pct": 100.0,
+      "historical_start_gap": {
+        "count": 0,
+        "dates": [],
+        "baostock_first_date": "2019-12-05",
+        "sina_first_date": "2019-12-05"
+      },
+      "single_source_missing_in_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "single_source_missing_in_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_baostock": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_trading_days_sina": {
+        "count": 0,
+        "dates": []
+      },
+      "missing_in_both_dates": {
+        "count": 0,
+        "dates": []
+      },
+      "non_calendar_scope_dates": [],
+      "qualified_days": 1711,
+      "qualified_rate_of_common_pct": 99.7668,
+      "quarantined_scope_dates": 4,
+      "quarantine_entries": 12,
+      "quarantine_reason_counts": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "quarantine_reason_distinct_dates": {
+        "ZERO_AMOUNT_ANOMALY": 4,
+        "ZERO_VOLUME_ANOMALY": 4,
+        "ZERO_VOLUME_UNVERIFIED": 4
+      },
+      "cutoff_violation_dates": [],
+      "cutoff_violation_count": 0
+    }
+  ],
+  "repeat_consistency": {
+    "codes": [
+      "510300",
+      "512480",
+      "513100",
+      "159934",
+      "511260",
+      "159980"
+    ],
+    "results": {
+      "510300": {
+        "code": "510300",
+        "sources": {
+          "baostock": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "f3e28cb9a3b680e4dda274e091e2e6eb7579b0a36ce4a0310a63d7f20b3c6715",
+            "repeat_content_sha256": "f3e28cb9a3b680e4dda274e091e2e6eb7579b0a36ce4a0310a63d7f20b3c6715",
+            "same_content_sha256": true,
+            "main_raw_sha256": "f97f5ce294396da2aaa1472107ee9d075bce95171b6e4a9928303d04a2b22d7d",
+            "repeat_raw_sha256": "f97f5ce294396da2aaa1472107ee9d075bce95171b6e4a9928303d04a2b22d7d",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/baostock/510300_query_history_k_data_plus__repeat_check.json"
+          },
+          "sina": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "5f9e1dd021612570e3e08dcc80ef96da3027fac0e35bdf9a94948d6f81fe61a3",
+            "repeat_content_sha256": "5f9e1dd021612570e3e08dcc80ef96da3027fac0e35bdf9a94948d6f81fe61a3",
+            "same_content_sha256": true,
+            "main_raw_sha256": "0101af08f26772048fe7d5d40fef2bb994f2f69564b252e1f0ecb327c696b8ee",
+            "repeat_raw_sha256": "0101af08f26772048fe7d5d40fef2bb994f2f69564b252e1f0ecb327c696b8ee",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/sina/510300_fund_etf_hist_sina__repeat_check.json"
+          }
+        },
+        "content_hash_consistent_both_sources": true
+      },
+      "512480": {
+        "code": "512480",
+        "sources": {
+          "baostock": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "9a134cfb47e76334ac25eba2696c6d38ecdf9b7b262f1e860f70c9d923145570",
+            "repeat_content_sha256": "9a134cfb47e76334ac25eba2696c6d38ecdf9b7b262f1e860f70c9d923145570",
+            "same_content_sha256": true,
+            "main_raw_sha256": "df0d5d4eeb5015a229a7450aeaeb133739710cb277da182abdf1eea04e9e32a3",
+            "repeat_raw_sha256": "df0d5d4eeb5015a229a7450aeaeb133739710cb277da182abdf1eea04e9e32a3",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/baostock/512480_query_history_k_data_plus__repeat_check.json"
+          },
+          "sina": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "e2088b48773a33e89f2f1eea9724149be3a138bf38f41712c51463052bf70ade",
+            "repeat_content_sha256": "e2088b48773a33e89f2f1eea9724149be3a138bf38f41712c51463052bf70ade",
+            "same_content_sha256": true,
+            "main_raw_sha256": "2e7d5603b53528b19c9daa42d978988db37321b626d147093149f18f27709699",
+            "repeat_raw_sha256": "2e7d5603b53528b19c9daa42d978988db37321b626d147093149f18f27709699",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/sina/512480_fund_etf_hist_sina__repeat_check.json"
+          }
+        },
+        "content_hash_consistent_both_sources": true
+      },
+      "513100": {
+        "code": "513100",
+        "sources": {
+          "baostock": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "7961ab877f5fc29823d4007bc3a0919f6b23445b03f3c5c5cabdd82dacd99c9a",
+            "repeat_content_sha256": "7961ab877f5fc29823d4007bc3a0919f6b23445b03f3c5c5cabdd82dacd99c9a",
+            "same_content_sha256": true,
+            "main_raw_sha256": "f9310a61ee01d86410b1dcd69206332fdd02168cd75c42998c09289b3b1ede15",
+            "repeat_raw_sha256": "f9310a61ee01d86410b1dcd69206332fdd02168cd75c42998c09289b3b1ede15",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/baostock/513100_query_history_k_data_plus__repeat_check.json"
+          },
+          "sina": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "1682e523f5d0bd66e8670c3451d14c2d4438ea287b05064cfea6dfb5452d68a3",
+            "repeat_content_sha256": "1682e523f5d0bd66e8670c3451d14c2d4438ea287b05064cfea6dfb5452d68a3",
+            "same_content_sha256": true,
+            "main_raw_sha256": "ce8fd81ac1df9628a446fd2ec4661882e0aefbfa8cb8ca70769bcee3157ac52d",
+            "repeat_raw_sha256": "ce8fd81ac1df9628a446fd2ec4661882e0aefbfa8cb8ca70769bcee3157ac52d",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/sina/513100_fund_etf_hist_sina__repeat_check.json"
+          }
+        },
+        "content_hash_consistent_both_sources": true
+      },
+      "159934": {
+        "code": "159934",
+        "sources": {
+          "baostock": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "0bd3bea90726845ac0c3a867277dc359cba4ac516436a6e29b1b9bfdf232e2db",
+            "repeat_content_sha256": "0bd3bea90726845ac0c3a867277dc359cba4ac516436a6e29b1b9bfdf232e2db",
+            "same_content_sha256": true,
+            "main_raw_sha256": "8c4a8ec5a26ec1a64fbee656965a52d5806de5af094bb91d9a514b7c25f14e23",
+            "repeat_raw_sha256": "8c4a8ec5a26ec1a64fbee656965a52d5806de5af094bb91d9a514b7c25f14e23",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/baostock/159934_query_history_k_data_plus__repeat_check.json"
+          },
+          "sina": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "7d60656a1bc2954a5f6bc2bc4cca08d7796778974903bf0c0515950f0cea5e7e",
+            "repeat_content_sha256": "7d60656a1bc2954a5f6bc2bc4cca08d7796778974903bf0c0515950f0cea5e7e",
+            "same_content_sha256": true,
+            "main_raw_sha256": "183cc7c00ee283c35913975fb57bf17e484405113fe8513222942e1feaac1a1d",
+            "repeat_raw_sha256": "183cc7c00ee283c35913975fb57bf17e484405113fe8513222942e1feaac1a1d",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/sina/159934_fund_etf_hist_sina__repeat_check.json"
+          }
+        },
+        "content_hash_consistent_both_sources": true
+      },
+      "511260": {
+        "code": "511260",
+        "sources": {
+          "baostock": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "df08150902f833b804f24db8da092c3409ee27041eab1c3ee24b5fef528749f6",
+            "repeat_content_sha256": "df08150902f833b804f24db8da092c3409ee27041eab1c3ee24b5fef528749f6",
+            "same_content_sha256": true,
+            "main_raw_sha256": "875e79741269bf578f8a764672699f9ce0b6f545b4a76fed81901ca778b3c8fa",
+            "repeat_raw_sha256": "875e79741269bf578f8a764672699f9ce0b6f545b4a76fed81901ca778b3c8fa",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/baostock/511260_query_history_k_data_plus__repeat_check.json"
+          },
+          "sina": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "bda4d5760ff0f0f4fc438a97c28cf1cd398e3262f582f0fce37da502bbc27968",
+            "repeat_content_sha256": "bda4d5760ff0f0f4fc438a97c28cf1cd398e3262f582f0fce37da502bbc27968",
+            "same_content_sha256": true,
+            "main_raw_sha256": "6e9cb1fe49806d1acf2edcd4c5394eafa57e9a1c3284db78cc87d6d97766a97d",
+            "repeat_raw_sha256": "6e9cb1fe49806d1acf2edcd4c5394eafa57e9a1c3284db78cc87d6d97766a97d",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/sina/511260_fund_etf_hist_sina__repeat_check.json"
+          }
+        },
+        "content_hash_consistent_both_sources": true
+      },
+      "159980": {
+        "code": "159980",
+        "sources": {
+          "baostock": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "11149b038b5ff8767c85fc05610ca7f6bcf2bb38d577555b794094cb41ec1fe1",
+            "repeat_content_sha256": "11149b038b5ff8767c85fc05610ca7f6bcf2bb38d577555b794094cb41ec1fe1",
+            "same_content_sha256": true,
+            "main_raw_sha256": "6b392c6c5d9aee420322c3a8c627870af461098c9774d3d3347d4e9d46bba291",
+            "repeat_raw_sha256": "6b392c6c5d9aee420322c3a8c627870af461098c9774d3d3347d4e9d46bba291",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/baostock/159980_query_history_k_data_plus__repeat_check.json"
+          },
+          "sina": {
+            "main_status": "OK",
+            "repeat_status": "OK",
+            "repeat_request_status": "OK",
+            "main_content_sha256": "09cb4f9a30169572fa65d1baef313bf8c3183423cae95ad48c05fecd107c4e35",
+            "repeat_content_sha256": "09cb4f9a30169572fa65d1baef313bf8c3183423cae95ad48c05fecd107c4e35",
+            "same_content_sha256": true,
+            "main_raw_sha256": "2727759ca5d2f0365b1a5dffa0a663dd61e84a1f7108be9554fb5aaec44d1a9a",
+            "repeat_raw_sha256": "2727759ca5d2f0365b1a5dffa0a663dd61e84a1f7108be9554fb5aaec44d1a9a",
+            "same_raw_sha256": true,
+            "repeat_raw_path": "raw/p0_1a_stage2a_20261231_133507/sina/159980_fund_etf_hist_sina__repeat_check.json"
+          }
+        },
+        "content_hash_consistent_both_sources": true
+      }
+    },
+    "all_content_hash_consistent": true
+  },
+  "request_summary": {
+    "total_requests": 114,
+    "by_source": {
+      "baostock": 58,
+      "sina": 56
+    },
+    "by_source_status": {
+      "baostock": {
+        "OK": 58
+      },
+      "sina": {
+        "OK": 56
+      }
+    },
+    "by_interface": {
+      "baostock:login": 1,
+      "baostock:logout": 1,
+      "baostock:query_history_k_data_plus": 56,
+      "sina:fund_etf_hist_sina": 56
+    },
+    "by_group": {
+      "main": 100,
+      "repeat_check": 12,
+      "session": 2
+    },
+    "rate_limit_events": 0,
+    "skipped_after_rate_limit": 0,
+    "retry_attempts": 0,
+    "eastmoney_push2_calls": 0,
+    "tushare_calls": 0
+  },
+  "invariants": {
+    "qualified_and_quarantine_disjoint": true,
+    "qualified_unique_code_date": true,
+    "qualified_rows_dual_source": true,
+    "qualified_rows_within_cutoff": true,
+    "qualified_rows_no_zero_volume_or_amount": true,
+    "date_accounting_equal": true,
+    "date_accounting_by_etf": {
+      "510300": {
+        "qualified_plus_quarantined": 3548,
+        "union_dates": 3548,
+        "equal": true
+      },
+      "510500": {
+        "qualified_plus_quarantined": 3353,
+        "union_dates": 3353,
+        "equal": true
+      },
+      "159915": {
+        "qualified_plus_quarantined": 3657,
+        "union_dates": 3657,
+        "equal": true
+      },
+      "512480": {
+        "qualified_plus_quarantined": 1835,
+        "union_dates": 1835,
+        "equal": true
+      },
+      "512880": {
+        "qualified_plus_quarantined": 2525,
+        "union_dates": 2525,
+        "equal": true
+      },
+      "515030": {
+        "qualified_plus_quarantined": 1658,
+        "union_dates": 1658,
+        "equal": true
+      },
+      "513100": {
+        "qualified_plus_quarantined": 3315,
+        "union_dates": 3315,
+        "equal": true
+      },
+      "513050": {
+        "qualified_plus_quarantined": 2416,
+        "union_dates": 2416,
+        "equal": true
+      },
+      "518880": {
+        "qualified_plus_quarantined": 3265,
+        "union_dates": 3265,
+        "equal": true
+      },
+      "159934": {
+        "qualified_plus_quarantined": 3172,
+        "union_dates": 3172,
+        "equal": true
+      },
+      "511010": {
+        "qualified_plus_quarantined": 3347,
+        "union_dates": 3347,
+        "equal": true
+      },
+      "511260": {
+        "qualified_plus_quarantined": 2270,
+        "union_dates": 2270,
+        "equal": true
+      },
+      "159819": {
+        "qualified_plus_quarantined": 1519,
+        "union_dates": 1519,
+        "equal": true
+      },
+      "159852": {
+        "qualified_plus_quarantined": 1427,
+        "union_dates": 1427,
+        "equal": true
+      },
+      "159901": {
+        "qualified_plus_quarantined": 5029,
+        "union_dates": 5029,
+        "equal": true
+      },
+      "159920": {
+        "qualified_plus_quarantined": 3449,
+        "union_dates": 3449,
+        "equal": true
+      },
+      "159928": {
+        "qualified_plus_quarantined": 3230,
+        "union_dates": 3230,
+        "equal": true
+      },
+      "159929": {
+        "qualified_plus_quarantined": 3230,
+        "union_dates": 3230,
+        "equal": true
+      },
+      "159936": {
+        "qualified_plus_quarantined": 3045,
+        "union_dates": 3045,
+        "equal": true
+      },
+      "159937": {
+        "qualified_plus_quarantined": 2997,
+        "union_dates": 2997,
+        "equal": true
+      },
+      "159941": {
+        "qualified_plus_quarantined": 2788,
+        "union_dates": 2788,
+        "equal": true
+      },
+      "159972": {
+        "qualified_plus_quarantined": 1734,
+        "union_dates": 1734,
+        "equal": true
+      },
+      "159992": {
+        "qualified_plus_quarantined": 1632,
+        "union_dates": 1632,
+        "equal": true
+      },
+      "159995": {
+        "qualified_plus_quarantined": 1675,
+        "union_dates": 1675,
+        "equal": true
+      },
+      "510050": {
+        "qualified_plus_quarantined": 5313,
+        "union_dates": 5313,
+        "equal": true
+      },
+      "510150": {
+        "qualified_plus_quarantined": 3852,
+        "union_dates": 3852,
+        "equal": true
+      },
+      "510880": {
+        "qualified_plus_quarantined": 4849,
+        "union_dates": 4849,
+        "equal": true
+      },
+      "511030": {
+        "qualified_plus_quarantined": 1888,
+        "union_dates": 1888,
+        "equal": true
+      },
+      "511220": {
+        "qualified_plus_quarantined": 2927,
+        "union_dates": 2927,
+        "equal": true
+      },
+      "511360": {
+        "qualified_plus_quarantined": 1517,
+        "union_dates": 1517,
+        "equal": true
+      },
+      "511380": {
+        "qualified_plus_quarantined": 1635,
+        "union_dates": 1635,
+        "equal": true
+      },
+      "512010": {
+        "qualified_plus_quarantined": 3207,
+        "union_dates": 3207,
+        "equal": true
+      },
+      "512100": {
+        "qualified_plus_quarantined": 2468,
+        "union_dates": 2468,
+        "equal": true
+      },
+      "512170": {
+        "qualified_plus_quarantined": 1832,
+        "union_dates": 1832,
+        "equal": true
+      },
+      "512290": {
+        "qualified_plus_quarantined": 1851,
+        "union_dates": 1851,
+        "equal": true
+      },
+      "512690": {
+        "qualified_plus_quarantined": 1861,
+        "union_dates": 1861,
+        "equal": true
+      },
+      "512890": {
+        "qualified_plus_quarantined": 1928,
+        "union_dates": 1928,
+        "equal": true
+      },
+      "513030": {
+        "qualified_plus_quarantined": 2993,
+        "union_dates": 2993,
+        "equal": true
+      },
+      "513180": {
+        "qualified_plus_quarantined": 1361,
+        "union_dates": 1361,
+        "equal": true
+      },
+      "513500": {
+        "qualified_plus_quarantined": 3151,
+        "union_dates": 3151,
+        "equal": true
+      },
+      "513520": {
+        "qualified_plus_quarantined": 1826,
+        "union_dates": 1826,
+        "equal": true
+      },
+      "515070": {
+        "qualified_plus_quarantined": 1702,
+        "union_dates": 1702,
+        "equal": true
+      },
+      "515230": {
+        "qualified_plus_quarantined": 1417,
+        "union_dates": 1417,
+        "equal": true
+      },
+      "515880": {
+        "qualified_plus_quarantined": 1773,
+        "union_dates": 1773,
+        "equal": true
+      },
+      "516010": {
+        "qualified_plus_quarantined": 1414,
+        "union_dates": 1414,
+        "equal": true
+      },
+      "518800": {
+        "qualified_plus_quarantined": 3265,
+        "union_dates": 3265,
+        "equal": true
+      },
+      "588000": {
+        "qualified_plus_quarantined": 1487,
+        "union_dates": 1487,
+        "equal": true
+      },
+      "588200": {
+        "qualified_plus_quarantined": 1016,
+        "union_dates": 1016,
+        "equal": true
+      },
+      "159980": {
+        "qualified_plus_quarantined": 1702,
+        "union_dates": 1702,
+        "equal": true
+      },
+      "159985": {
+        "qualified_plus_quarantined": 1715,
+        "union_dates": 1715,
+        "equal": true
+      }
+    },
+    "raw_files_sha256_verified_count": 112,
+    "raw_files_sha256_all_match": true,
+    "forward_filled_rows": 0,
+    "imputed_zero_rows": 0,
+    "silent_source_selected_rows": 0,
+    "invariants_passed": true
+  },
+  "constraints": {
+    "production_database_written": false,
+    "production_code_modified": false,
+    "eastmoney_push2_called": false,
+    "tushare_called": false,
+    "aux_adjusted_qfq_hfq_collected": false,
+    "delisted_etf_collected": false,
+    "full_market_collected": false,
+    "production_dependencies_installed": false
+  },
+  "data_quality_gate": {
+    "qualified_dataset_rule": "both sources present, structurally valid, non-zero volume/amount, all PRICE/VOL/AMT/DATE/SUSP/CUT/OHLC gates passed",
+    "quarantine_dataset_rule": "any failed rule -> isolated; never forward-filled, never zero-imputed, never silently source-selected",
+    "canonical_policy": "dual_source_pair_preserved_no_implicit_selection"
+  },
+  "output_files": {
+    "qualified_daily.csv": {
+      "sha256": "bf9bb539d49c130549833f7f1c8279aa671ac2dc71eb7653b26799b2eb54e2c3",
+      "bytes": 25688727
+    },
+    "quarantine_manifest.csv": {
+      "sha256": "ecf478475e37061c626ea7dff9b8525f9b03a33244da29ad20498d3929338cd8",
+      "bytes": 356622
+    },
+    "quarantine_reason_summary.csv": {
+      "sha256": "1a58ec7fd1cf33dd352488feb2dc81eac23b3a051bdc36bb21d71113e8789f81",
+      "bytes": 6748
+    },
+    "coverage_summary.csv": {
+      "sha256": "f6db9da039f07a5f952c7045fcb2bbb7bf93722a9257720337a21e3853462677",
+      "bytes": 13721
+    },
+    "request_log.csv": {
+      "sha256": "280dad262f5707a30ba6509a163ea18e5ec333330236a5fecf11ec9a6a67e97f",
+      "bytes": 60672
+    },
+    "raw_manifest.csv": {
+      "sha256": "a117a92ac75fee05e04cad6b68152a2ca79f11d918c96e6cba42772698cc7a06",
+      "bytes": 45608
+    },
+    "raw_manifest.json": {
+      "sha256": "da6bc63f87f719c4c83be2dfc4e2ef96926f1408108710a2a668d0e82261fb0e",
+      "bytes": 92760
+    }
+  },
+  "raw_paths_note": "raw_path in raw_manifest is relative to this output directory; raw_sha256 is SHA256 of canonical uncompressed raw JSON bytes"
+}

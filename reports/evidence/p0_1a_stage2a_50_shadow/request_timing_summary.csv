@@ -1,0 +1,9 @@
+source,interface,scope,request_count,ok_count,success_rate_pct,avg_elapsed_s,max_elapsed_s,total_elapsed_s
+baostock,query_history_k_data_plus,all,56,56,100.0,2.6502,12.859,148.41
+baostock,query_history_k_data_plus,main,50,50,100.0,2.6373,12.859,131.863
+baostock,query_history_k_data_plus,repeat_check,6,6,100.0,2.7578,3.453,16.547
+sina,fund_etf_hist_sina,all,56,56,100.0,0.2202,1.235,12.331
+sina,fund_etf_hist_sina,main,50,50,100.0,0.2257,1.235,11.284
+sina,fund_etf_hist_sina,repeat_check,6,6,100.0,0.1745,0.25,1.047
+baostock,login,session,1,1,100.0,0.281,0.281,0.281
+baostock,logout,session,1,1,100.0,0.234,0.234,0.234

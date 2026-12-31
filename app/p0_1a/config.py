@@ -1,8 +1,8 @@
-"""Rule configuration loader and validation for P0-1A Stage 1.
+"""Rule configuration loader and validation for P0-1A Stage 1 / Stage 2A.
 
 All quality thresholds, sample scope, source policy and request limits are
-loaded from configs/p0_1a_stage1_rules.json. The quality engine never embeds
-numeric thresholds or silently changes rule_version.
+loaded from versioned JSON configs. Stage 2A only extends the sample whitelist
+to 50 authorized active ETFs; quality thresholds and rule_version are unchanged.
 """
 from __future__ import annotations
 
@@ -16,10 +16,22 @@ from app.p0_1a.models import Sample, Thresholds
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "p0_1a_stage1_rules.json"
+DEFAULT_STAGE2A_CONFIG_PATH = PROJECT_ROOT / "configs" / "p0_1a_stage2a_50_rules.json"
+
+STAGE1_SAMPLE_POLICY = "stage1_active_etf_12"
+STAGE2A_SAMPLE_POLICY = "stage2a_active_etf_50"
 
 AUTHORIZED_STAGE1_CODES = (
     "510300", "510500", "159915", "512480", "512880", "515030",
     "513100", "513050", "518880", "159934", "511010", "511260",
+)
+
+AUTHORIZED_STAGE2A_CODES = (
+    "510300", "510500", "159915", "512480", "512880", "515030", "513100", "513050", "518880", "159934",
+    "511010", "511260", "159819", "159852", "159901", "159920", "159928", "159929", "159936", "159937",
+    "159941", "159972", "159992", "159995", "510050", "510150", "510880", "511030", "511220", "511360",
+    "511380", "512010", "512100", "512170", "512290", "512690", "512890", "513030", "513180", "513500",
+    "513520", "515070", "515230", "515880", "516010", "518800", "588000", "588200", "159980", "159985",
 )
 
 
@@ -132,11 +144,26 @@ def load_rule_config(path: Path | str | None = None) -> RuleConfig:
     codes = [s.code for s in samples]
     if len(set(codes)) != len(codes):
         raise ConfigError("scope.samples 存在重复代码")
-    if tuple(codes) != AUTHORIZED_STAGE1_CODES:
-        raise ConfigError(
-            "P0-1A Stage 1 仅允许已授权的 12 只存续 ETF 样本；禁止扩池/混入退市 ETF: "
-            f"实际={codes}"
+    sample_policy = str(scope.get("sample_policy") or STAGE1_SAMPLE_POLICY)
+    if sample_policy == STAGE1_SAMPLE_POLICY:
+        expected_codes = AUTHORIZED_STAGE1_CODES
+        policy_label = "P0-1A Stage 1 仅允许已授权的 12 只存续 ETF 样本；禁止扩池/混入退市 ETF"
+    elif sample_policy == STAGE2A_SAMPLE_POLICY:
+        expected_codes = AUTHORIZED_STAGE2A_CODES
+        policy_label = (
+            "P0-1A Stage 2A 仅允许已授权的 50 只存续 ETF 样本（必须保留 Stage 1 12 只）；"
+            "禁止扩池/混入退市 ETF"
         )
+    else:
+        raise ConfigError(f"未知 sample_policy: {sample_policy!r}")
+    if sample_policy == STAGE1_SAMPLE_POLICY:
+        mismatch = tuple(codes) != expected_codes
+    else:
+        mismatch = len(codes) != len(expected_codes) or set(codes) != set(expected_codes)
+    if mismatch:
+        raise ConfigError(f"{policy_label}: 实际={codes}")
+    if sample_policy == STAGE2A_SAMPLE_POLICY and not set(AUTHORIZED_STAGE1_CODES).issubset(codes):
+        raise ConfigError("Stage 2A 必须保留 Stage 1 的 12 只 ETF 样本")
     for sample in samples:
         if sample.exchange not in {"SSE", "SZSE"}:
             raise ConfigError(f"未知交易所: {sample.exchange}")
@@ -147,9 +174,9 @@ def load_rule_config(path: Path | str | None = None) -> RuleConfig:
         if flag not in scope:
             raise ConfigError(f"scope 缺少字段: {flag}")
     if not scope["active_only"] or scope["allow_delisted"] or scope["allow_full_market"]:
-        raise ConfigError("Stage 1 只允许存续 ETF 小样本，禁止退市样本和全市场采集")
+        raise ConfigError("只允许存续 ETF 样本，禁止退市样本和全市场采集")
     if scope["allow_eastmoney_push2"] or scope["allow_tushare"] or scope["collect_baostock_aux_adjusted"]:
-        raise ConfigError("Stage 1 禁止东方财富 push2、Tushare，且不采集 qfq/hfq")
+        raise ConfigError("禁止东方财富 push2、Tushare，且不采集 qfq/hfq")
 
     sources = raw["sources"]
     if sources.get("eastmoney_push2", {}).get("enabled") is not False:
@@ -239,3 +266,10 @@ def load_rule_config(path: Path | str | None = None) -> RuleConfig:
         scope=dict(scope),
         raw=raw,
     )
+
+
+def load_stage2a_config(path: Path | str | None = None) -> RuleConfig:
+    cfg = load_rule_config(path or DEFAULT_STAGE2A_CONFIG_PATH)
+    if cfg.scope.get("sample_policy") != STAGE2A_SAMPLE_POLICY:
+        raise ConfigError("配置不是 Stage 2A 50-ETF 样本策略")
+    return cfg

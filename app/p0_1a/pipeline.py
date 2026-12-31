@@ -221,6 +221,7 @@ def run_dry_run(
     monotonic_fn: Callable[[], float] | None = None,
     sleeper: Callable[[float], None] | None = None,
     repeat_check_code: str | None = None,
+    repeat_check_codes: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     now_fn = now_fn or now_cst
     monotonic_fn = monotonic_fn or time.monotonic
@@ -287,6 +288,64 @@ def run_dry_run(
     main_parsed: dict[str, tuple[Any, Any]] = {}
     repeat_result: dict[str, Any] | None = None
 
+    def _run_repeat_sample(repeat_sample: Any) -> dict[str, Any]:
+        nonlocal raw_manifest_rows
+        bs_repeat_out = baostock_collector.fetch_history(
+            repeat_sample,
+            start_date=config.history_start_date,
+            end_date=cutoff,
+            batch_id=batch_id,
+            group="repeat_check",
+        )
+        bs_repeat = parse_outcome(bs_repeat_out)
+        raw_row = _raw_manifest_row(bs_repeat_out)
+        if raw_row:
+            raw_manifest_rows.append(raw_row)
+
+        sina_repeat_out = sina_collector.fetch_history(
+            repeat_sample,
+            start_date=config.history_start_date,
+            end_date=cutoff,
+            batch_id=batch_id,
+            group="repeat_check",
+        )
+        sina_repeat = parse_outcome(sina_repeat_out)
+        raw_row = _raw_manifest_row(sina_repeat_out)
+        if raw_row:
+            raw_manifest_rows.append(raw_row)
+
+        main_bs, main_sina = main_parsed[repeat_sample.code]
+        source_comparison: dict[str, Any] = {}
+        for source_name, main_data, repeat_data, repeat_outcome in (
+            ("baostock", main_bs, bs_repeat, bs_repeat_out),
+            ("sina", main_sina, sina_repeat, sina_repeat_out),
+        ):
+            same_content = bool(
+                main_data.content_sha256
+                and repeat_data.content_sha256
+                and main_data.content_sha256 == repeat_data.content_sha256
+            )
+            same_raw = bool(main_data.raw_sha256 and repeat_data.raw_sha256 and main_data.raw_sha256 == repeat_data.raw_sha256)
+            source_comparison[source_name] = {
+                "main_status": main_data.status,
+                "repeat_status": repeat_data.status,
+                "repeat_request_status": repeat_outcome.status,
+                "main_content_sha256": main_data.content_sha256,
+                "repeat_content_sha256": repeat_data.content_sha256,
+                "same_content_sha256": same_content,
+                "main_raw_sha256": main_data.raw_sha256,
+                "repeat_raw_sha256": repeat_data.raw_sha256,
+                "same_raw_sha256": same_raw,
+                "repeat_raw_path": repeat_outcome.raw_path,
+            }
+        return {
+            "code": repeat_sample.code,
+            "sources": source_comparison,
+            "content_hash_consistent_both_sources": all(
+                source_comparison[s]["same_content_sha256"] for s in ("baostock", "sina")
+            ),
+        }
+
     try:
         baostock_collector.connect(batch_id)
         for sample in config.samples:
@@ -329,7 +388,27 @@ def run_dry_run(
             quarantine_entries.extend(result.quarantine_entries)
             per_etf.append(result.summary)
 
-        if repeat_check_code:
+        if repeat_check_codes is not None:
+            repeat_codes = [str(c).strip() for c in repeat_check_codes if str(c).strip()]
+            repeat_results: dict[str, Any] = {}
+            for repeat_code in repeat_codes:
+                repeat_sample = next((s for s in config.samples if s.code == repeat_code), None)
+                if repeat_sample is None:
+                    repeat_results[repeat_code] = {
+                        "code": repeat_code,
+                        "error": "repeat_check_code not in authorized samples",
+                        "content_hash_consistent_both_sources": False,
+                    }
+                else:
+                    repeat_results[repeat_code] = _run_repeat_sample(repeat_sample)
+            repeat_result = {
+                "codes": repeat_codes,
+                "results": repeat_results,
+                "all_content_hash_consistent": bool(repeat_codes) and all(
+                    item.get("content_hash_consistent_both_sources") is True for item in repeat_results.values()
+                ),
+            }
+        elif repeat_check_code:
             repeat_sample = next((s for s in config.samples if s.code == repeat_check_code), None)
             if repeat_sample is None:
                 repeat_result = {
@@ -338,61 +417,7 @@ def run_dry_run(
                     "content_hash_consistent_both_sources": False,
                 }
             else:
-                bs_repeat_out = baostock_collector.fetch_history(
-                    repeat_sample,
-                    start_date=config.history_start_date,
-                    end_date=cutoff,
-                    batch_id=batch_id,
-                    group="repeat_check",
-                )
-                bs_repeat = parse_outcome(bs_repeat_out)
-                raw_row = _raw_manifest_row(bs_repeat_out)
-                if raw_row:
-                    raw_manifest_rows.append(raw_row)
-
-                sina_repeat_out = sina_collector.fetch_history(
-                    repeat_sample,
-                    start_date=config.history_start_date,
-                    end_date=cutoff,
-                    batch_id=batch_id,
-                    group="repeat_check",
-                )
-                sina_repeat = parse_outcome(sina_repeat_out)
-                raw_row = _raw_manifest_row(sina_repeat_out)
-                if raw_row:
-                    raw_manifest_rows.append(raw_row)
-
-                main_bs, main_sina = main_parsed[repeat_sample.code]
-                source_comparison: dict[str, Any] = {}
-                for source_name, main_data, repeat_data, repeat_outcome in (
-                    ("baostock", main_bs, bs_repeat, bs_repeat_out),
-                    ("sina", main_sina, sina_repeat, sina_repeat_out),
-                ):
-                    same_content = bool(
-                        main_data.content_sha256
-                        and repeat_data.content_sha256
-                        and main_data.content_sha256 == repeat_data.content_sha256
-                    )
-                    same_raw = bool(main_data.raw_sha256 and repeat_data.raw_sha256 and main_data.raw_sha256 == repeat_data.raw_sha256)
-                    source_comparison[source_name] = {
-                        "main_status": main_data.status,
-                        "repeat_status": repeat_data.status,
-                        "repeat_request_status": repeat_outcome.status,
-                        "main_content_sha256": main_data.content_sha256,
-                        "repeat_content_sha256": repeat_data.content_sha256,
-                        "same_content_sha256": same_content,
-                        "main_raw_sha256": main_data.raw_sha256,
-                        "repeat_raw_sha256": repeat_data.raw_sha256,
-                        "same_raw_sha256": same_raw,
-                        "repeat_raw_path": repeat_outcome.raw_path,
-                    }
-                repeat_result = {
-                    "code": repeat_sample.code,
-                    "sources": source_comparison,
-                    "content_hash_consistent_both_sources": all(
-                        source_comparison[s]["same_content_sha256"] for s in ("baostock", "sina")
-                    ),
-                }
+                repeat_result = _run_repeat_sample(repeat_sample)
     finally:
         baostock_collector.close(batch_id)
 

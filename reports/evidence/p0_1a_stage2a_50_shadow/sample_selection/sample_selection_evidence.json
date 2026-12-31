@@ -1,0 +1,160 @@
+{
+  "batch_id": "p0_1a_stage2a_sample_selection_20261231",
+  "started_at": "2026-12-31T13:17:43+08:00",
+  "finished_at": "2026-12-31T13:18:00+08:00",
+  "config_version": "p0_1a_stage2a_50_config_v1.0.0",
+  "sample_count": 50,
+  "stage1_retained_count": 12,
+  "new_codes_count": 38,
+  "baostock_basic": {
+    "interface": "query_stock_basic",
+    "params": {
+      "scope": "all"
+    },
+    "fields": [
+      "code",
+      "code_name",
+      "ipoDate",
+      "outDate",
+      "type",
+      "status"
+    ],
+    "rows": 9093,
+    "raw_path": "raw/p0_1a_stage2a_sample_selection_20261231/baostock/ALL_query_stock_basic__sample_selection.json",
+    "raw_sha256": "fe4c41fd056b074e40806a516a1fed4fcce0f95a230d762cb67ab7858735e839",
+    "raw_bytes": 529965,
+    "active_check": "all 50 selected samples have type=5 and status=1",
+    "missing_or_inactive": []
+  },
+  "probe_results": {
+    "508000": {
+      "code": "508000",
+      "exchange": "SSE",
+      "name": "华安张江光大REIT",
+      "category": "REITs",
+      "baostock_status": "EMPTY",
+      "baostock_rows": 0,
+      "baostock_first_date": null,
+      "baostock_last_date": null,
+      "baostock_raw_sha256": "c0a04cc4fea1042ff9d45c415889c7d7accbbe7952850d93292de692e14182e5",
+      "sina_status": "OK",
+      "sina_rows": 1342,
+      "sina_first_date": "2021-06-21",
+      "sina_last_date": "2026-12-30",
+      "sina_raw_sha256": "d152d8693b0331c674159984fa451c6985575b8c37bc5ce2fc896f5c81f007e7",
+      "dual_source_supported": false
+    },
+    "180101": {
+      "code": "180101",
+      "exchange": "SZSE",
+      "name": "博时蛇口产园REIT",
+      "category": "REITs",
+      "baostock_status": "EMPTY",
+      "baostock_rows": 0,
+      "baostock_first_date": null,
+      "baostock_last_date": null,
+      "baostock_raw_sha256": "8a6e8e857e994c1d6cfd18047aeca320a4858efb884ff823ca74b8cc2237659e",
+      "sina_status": "OK",
+      "sina_rows": 1340,
+      "sina_first_date": "2021-06-21",
+      "sina_last_date": "2026-12-30",
+      "sina_raw_sha256": "d6e6d0df37bf92f73241bccaed800a86166e08084c0c01df0c42baf0466b6236",
+      "dual_source_supported": false
+    },
+    "159980": {
+      "code": "159980",
+      "exchange": "SZSE",
+      "name": "大成有色金属期货ETF",
+      "category": "商品",
+      "baostock_status": "OK",
+      "baostock_rows": 4,
+      "baostock_first_date": "2026-12-25",
+      "baostock_last_date": "2026-12-30",
+      "baostock_raw_sha256": "91e701c3988f904505a85cc5e239468b0612b442579e06a9c7e32c8001e8f47d",
+      "sina_status": "OK",
+      "sina_rows": 1702,
+      "sina_first_date": "2019-12-24",
+      "sina_last_date": "2026-12-30",
+      "sina_raw_sha256": "2727759ca5d2f0365b1a5dffa0a663dd61e84a1f7108be9554fb5aaec44d1a9a",
+      "dual_source_supported": true
+    },
+    "159985": {
+      "code": "159985",
+      "exchange": "SZSE",
+      "name": "华夏饲料豆粕期货ETF",
+      "category": "商品",
+      "baostock_status": "OK",
+      "baostock_rows": 4,
+      "baostock_first_date": "2026-12-25",
+      "baostock_last_date": "2026-12-30",
+      "baostock_raw_sha256": "071edf6f715194a8502b7662b7b29427bc46793fb5dd0fce339fb0065d2348bb",
+      "sina_status": "OK",
+      "sina_rows": 1715,
+      "sina_first_date": "2019-12-05",
+      "sina_last_date": "2026-12-30",
+      "sina_raw_sha256": "7cd5d27eb16c1ae88f5b06f54d46b2f171199a84a70cbac8330b45767a0c8798",
+      "dual_source_supported": true
+    }
+  },
+  "reit_support": {
+    "probed_codes": [
+      "508000",
+      "180101"
+    ],
+    "baostock_history_status": {
+      "508000": "EMPTY",
+      "180101": "EMPTY"
+    },
+    "baostock_history_rows": {
+      "508000": 0,
+      "180101": 0
+    },
+    "sina_history_status": {
+      "508000": "OK",
+      "180101": "OK"
+    },
+    "sina_history_rows": {
+      "508000": 1342,
+      "180101": 1340
+    },
+    "dual_source_supported": false,
+    "included_in_50": false,
+    "conclusion": "REITs are not supported by Baostock (basic missing; history returns 0 rows), while Sina returns rows; dual-source requirement cannot be met. Disclosed and not included; no fabrication."
+  },
+  "commodity_support": {
+    "codes": [
+      "159980",
+      "159985"
+    ],
+    "baostock_status": {
+      "159980": "OK",
+      "159985": "OK"
+    },
+    "sina_status": {
+      "159980": "OK",
+      "159985": "OK"
+    },
+    "dual_source_supported": true
+  },
+  "request_summary": {
+    "total_requests": 11,
+    "by_source": {
+      "baostock": 7,
+      "sina": 4
+    },
+    "statuses": {
+      "EMPTY": 2,
+      "OK": 9
+    },
+    "min_interval_seconds": 0.35,
+    "eastmoney_push2_calls": 0,
+    "tushare_calls": 0
+  },
+  "constraints": {
+    "production_database_read_only": true,
+    "production_database_written": false,
+    "eastmoney_push2_called": false,
+    "tushare_called": false,
+    "delisted_etf_included": false
+  }
+}
